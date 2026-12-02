@@ -2,6 +2,8 @@
 
 Static forecast page for Meltwater CA Japan, Q4 2026. The page reads `data/summary.json` only. A separate process can refresh the inputs from Salesforce and Gong, then `calc.py` rebuilds the summary.
 
+GitHub Pages publishes this folder from the `cursor/pipeline-dashboard-8fd4` branch: https://jakeburrows.github.io/ca-japan/
+
 Data as of **1 Dec 2026**. Forecast rules are Jake's, **2 Dec 2026**.
 
 ## Headline on this seed
