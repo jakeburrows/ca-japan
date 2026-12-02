@@ -10,7 +10,11 @@ The page and any Grok bot read the same file: `data/hub.json`, schema `ca-japan.
 - **Meetings on the calendar.** First demos by the Salesforce meeting date. Inbound is marked. "Ahead" means the meeting date is after the extract date.
 - **Director calls.** Commit, Most likely and Upside on the director ladder, with the carried amount where one exists. This is the operating number. The 3-of-4 spec is shown beside it and is a different figure.
 - **Trials and movement.** Every open Q4 deal whose next step, evidence, action, or risk tags mention a trial, plus Salesforce stage totals and booked credit.
-- **Flags and risks.** Expired close dates, director-versus-Salesforce amount gaps, inactivity, deals pushed out of Q4, missing Gong on a director call, unassessed deals.
+- **Morning line.** Days left, the gap to target, the calls that hold the expected number, and whether upside covers what is left. The line under it is the Slack fact on this week's meetings and the largest quiet yen.
+- **Silence.** One row per quiet deal, ranked by yen: unassessed pipeline, expired close dates, no live trail, no Gong on a director call, deals pushed out since Monday. Amount gaps and the 3-of-4 gate sit under Hygiene.
+- **Pace.** Meetings booked, SQLs and pipeline created across the last four complete weeks. The open week is not in the average. Ayumi is named when she booked none of those meetings.
+- **Meeting click.** Forecast-change posts, content downloads and Gong posts from Slack, snapshotted in `data/slack.json`. A related hit is labeled as a different account. Rebuild after that file changes.
+- **Findings.** Bots append to `data/findings.json` and the hub is rebuilt. The board does not invent a finding. Empty means nothing has been written back yet.
 - **Feed.** A horizontal strip of first demos, Gong notes, recent closed-won lines, and changes since Monday.
 
 Amounts are integer yen. `as_of` is the extract date. The clock is Tokyo wall time and is not a data timestamp.
@@ -58,7 +62,11 @@ Top-level keys a bot can rely on:
 | `director_calls.groups` | Commit, Most likely, Upside. A `synthetic` row is not a Salesforce record. |
 | `trials` | `note` is a verbatim sentence from the deal, not a summary. |
 | `progression.stages` | Qualified, Evaluate, Commit, Booked. |
-| `alerts` | `high` or `watch`. |
+| `brief` | The morning sentence. `days_left` is counted to quarter end from `as_of`. |
+| `silence` | Quiet yen, largest first. One row per deal. |
+| `pace` | Four complete weeks. Excludes the open week. |
+| `findings` | What a bot wrote back. Empty until something is appended. |
+| `alerts` | `high` or `watch`. The monitor shows `silence` and files the smaller items under Hygiene. |
 | `feed` | Dated items, newest first. `source` is `gong` or `salesforce`. |
 | `deals` | Full drawer payload, keyed by Salesforce opportunity name. |
 | `connectors` | `snapshot` or `not_connected`. |

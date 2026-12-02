@@ -7,8 +7,12 @@
   "fx_jpy_per_usd": 150,
   "bot": {
     "read": "Read this file. Do not scrape the HTML.",
+    "write": "Append a finding to data/findings.json and rebuild. A finding needs at, source, account and text. Do not invent one.",
     "schema": "ca-japan.sales-intelligence.v1",
     "panels": [
+      "brief",
+      "silence",
+      "pace",
       "activity.week",
       "activity.month",
       "activity.weeks",
@@ -18,6 +22,7 @@
       "trials",
       "progression",
       "alerts",
+      "findings",
       "feed"
     ],
     "money": "Amounts are integer yen. director_calls and headline.director are the operating ladder. headline.spec is the 3-of-4 forecast and is a different number.",
@@ -78,7 +83,18 @@
       "id": "meltwater_listening",
       "label": "Meltwater listening",
       "state": "not_connected",
-      "detail": "No listening query is attached to this book yet."
+      "detail": "Not connected. When it lands, listen only on the director-call accounts.",
+      "accounts": [
+        "inglewood Co., Ltd.",
+        "Shiba Park Hotel",
+        "BYD Auto Japan",
+        "Hoshino Resort Co, Ltd",
+        "Shiga Bank",
+        "GENDA GiGO Entertainment Inc",
+        "MSD K.K.",
+        "JGC HOLDINGS CORPORATION",
+        "Niwaka"
+      ]
     }
   ],
   "reps": [
@@ -153,6 +169,82 @@
       "open_count": 13
     }
   ],
+  "brief": {
+    "as_of": "2026-12-01",
+    "quarter_end": "2026-12-31",
+    "days_left": 30,
+    "expected_jpy": 52436364,
+    "target_jpy": 71235275,
+    "gap_jpy": 18798911,
+    "upside_incremental_jpy": 14000000,
+    "holds": [
+      {
+        "account": "【Tier 2 - Manufacturing】BYD Auto Japan",
+        "amount_jpy": 10000000,
+        "director_call": "Most likely",
+        "deal_key": "【Tier 2 - Manufacturing】BYD Auto Japan - PR"
+      },
+      {
+        "account": "inglewood Co., Ltd.",
+        "amount_jpy": 6000000,
+        "director_call": "Commit",
+        "deal_key": "inglewood Co., Ltd. -"
+      },
+      {
+        "account": "Shiba Park Hotel",
+        "amount_jpy": 4000000,
+        "director_call": "Commit",
+        "deal_key": "Shiba Park Hotel -"
+      }
+    ],
+    "sentence": "30 days left in Q4. Expected ¥52.4M is ¥18.8M short of the ¥71.2M target. That number holds if BYD Auto Japan, inglewood Co., Ltd. and Shiba Park Hotel stay on the ladder. Upside adds ¥14.0M and does not cover the gap.",
+    "aside": "Milbon this week is a re-entry. Slack shows an October 2025 churn after a negative renewal. NOVARCA on Thursday downloaded the Kepios 2027 report on 25 November. Largest quiet yen: 9 new Q4 deals are unassessed (¥30.2M). The 3-of-4 spec is still ¥25.8M because 35 open deals are blank."
+  },
+  "pace": {
+    "definition": "Trailing four complete weeks, ending the Sunday before the extract week. Meetings booked exclude inbound. The open week is not in the average.",
+    "weeks": [
+      {
+        "start": "2026-11-23",
+        "end": "2026-11-29",
+        "meetings_booked": 9,
+        "sqls": 7,
+        "pipeline_jpy": 15800000
+      },
+      {
+        "start": "2026-11-16",
+        "end": "2026-11-22",
+        "meetings_booked": 5,
+        "sqls": 1,
+        "pipeline_jpy": 3600000
+      },
+      {
+        "start": "2026-11-09",
+        "end": "2026-11-15",
+        "meetings_booked": 11,
+        "sqls": 3,
+        "pipeline_jpy": 9600000
+      },
+      {
+        "start": "2026-11-02",
+        "end": "2026-11-08",
+        "meetings_booked": 6,
+        "sqls": 5,
+        "pipeline_jpy": 40000000
+      }
+    ],
+    "meetings_booked": 31,
+    "sqls": 16,
+    "pipeline_jpy": 69000000,
+    "pushed_jpy": 4200000,
+    "pushed_count": 2,
+    "quiet_reps": [
+      {
+        "rep": "Ayumi Mantoku",
+        "rep_short": "Ayumi"
+      }
+    ],
+    "sentence": "The last four full weeks averaged 7.8 meetings booked, 4.0 SQLs and ¥17.3M created a week. ¥4.2M left the quarter since Monday. Creation is covering what slipped. No meeting booked in those weeks: Ayumi. This week in the extract only runs through Monday, so do not read it as a stop."
+  },
   "activity": {
     "basis": {
       "meetings_booked": "First demos counted on the day they were booked. Inbound is excluded.",
@@ -2992,7 +3084,24 @@
           "source": "Email",
           "id": "006PH00000vIuKf",
           "deal_key": null,
-          "versus_extract": "before_extract"
+          "versus_extract": "before_extract",
+          "slack": [
+            {
+              "tag": "Churn",
+              "related": false,
+              "board": "Milbon this week is a re-entry. Slack shows an October 2025 churn after a negative renewal.",
+              "headline": "The previous contract churned in October 2025. ACV went from ¥2.2M to ¥0, the stage became Turn Churn Closed Lost, and the next step was that the renewal came back negative. Ayumi owned that contract.",
+              "ask": "Ask why the renewal went negative, and who owns the decision now, before the demo.",
+              "items": [
+                {
+                  "date": "2025-10-29",
+                  "channel": "smb_apac_forecast_changes",
+                  "text": "Milbon Co, Ltd moved to Turn Churn Closed Lost. ACV ¥2,200,000 to ¥0. Next step: got back to us with renewal negative, RM to call. Pod: Ayumi.",
+                  "url": null
+                }
+              ]
+            }
+          ]
         },
         {
           "rep": "Younkyung Jeon",
@@ -3003,7 +3112,8 @@
           "source": "Email",
           "id": "006PH00000wfiYL",
           "deal_key": null,
-          "versus_extract": "on_extract"
+          "versus_extract": "on_extract",
+          "slack": []
         },
         {
           "rep": "Yuji Sasaki",
@@ -3014,7 +3124,24 @@
           "source": "Email",
           "id": "006PH00000wdKOr",
           "deal_key": null,
-          "versus_extract": "on_extract"
+          "versus_extract": "on_extract",
+          "slack": [
+            {
+              "tag": "Content",
+              "related": false,
+              "board": "Aiful's PR desk downloaded a Kepios report in October 2025.",
+              "headline": "Aiful PR (aiful-senden@aiful.co.jp) downloaded the Kepios Digital 2026 report on 16 October 2025. Nothing newer turned up in the channels this board watches.",
+              "ask": "Ask whether the PR desk is still the buyer, and what they wanted from last year's report.",
+              "items": [
+                {
+                  "date": "2025-10-16",
+                  "channel": "jp-content-downloads",
+                  "text": "New content download. Lead Aiful PR, aiful-senden@aiful.co.jp, Aiful Corporation, program apac-jp-report-kepios_digital_report_2026.",
+                  "url": null
+                }
+              ]
+            }
+          ]
         },
         {
           "rep": "Yuji Sasaki",
@@ -3025,7 +3152,24 @@
           "source": "Email",
           "id": "006PH00000wgu7e",
           "deal_key": null,
-          "versus_extract": "on_extract"
+          "versus_extract": "on_extract",
+          "slack": [
+            {
+              "tag": "Related",
+              "related": true,
+              "board": "",
+              "headline": "This is not the Japan meeting. On 1 December Gong posted a 31-minute call with Yonex Tennis AU & NZ. Anthony Pinda of Gray Nickel Sports, the distributor, said global marketing decisions sit with the Japan head office. They monitor manually, and the part that interested them was product sentiment on the Ezone racket versus the Babolat Pure Drive. They declined a media-outreach tool. A follow-up is the same time next week.",
+              "ask": "Use the Australia call as background. Ask whether Japan is the team that would actually buy.",
+              "items": [
+                {
+                  "date": "2026-12-01",
+                  "channel": "mira-conversations",
+                  "text": "Gong recap, Yonex Tennis AU & NZ, 1 Dec, 31 minutes. Meltwater: Thomas Hansen and Arosh Kalansuriya. Yonex: Anthony Pinda. Follow-up agreed for the same time next week.",
+                  "url": "https://meltwater.slack.com/archives/C08KRHGPTDK/p1796180866505159"
+                }
+              ]
+            }
+          ]
         },
         {
           "rep": "Yuji Sasaki",
@@ -3036,7 +3180,24 @@
           "source": "Email",
           "id": "006PH00000wfWP7",
           "deal_key": null,
-          "versus_extract": "ahead"
+          "versus_extract": "ahead",
+          "slack": [
+            {
+              "tag": "Content",
+              "related": false,
+              "board": "Fuji Yakuhin downloaded the Kepios Japan report in April.",
+              "headline": "朝倉 大輝 (t-asakura@fujiyakuhin.co.jp) downloaded the Kepios Japan 2026 report on 21 April 2026.",
+              "ask": "Ask what they did with the April report, and who else has seen it.",
+              "items": [
+                {
+                  "date": "2026-04-21",
+                  "channel": "jp-content-downloads",
+                  "text": "New content download. 朝倉 大輝, t-asakura@fujiyakuhin.co.jp, 株式会社富士薬品, program apac-jp-report-kepios_digital_report_japan-2026.",
+                  "url": null
+                }
+              ]
+            }
+          ]
         },
         {
           "rep": "Gabriel Pradipta David Galvano",
@@ -3047,7 +3208,24 @@
           "source": "Email",
           "id": "006PH00000wh8fF",
           "deal_key": null,
-          "versus_extract": "ahead"
+          "versus_extract": "ahead",
+          "slack": [
+            {
+              "tag": "Content",
+              "related": false,
+              "board": "NOVARCA on Thursday downloaded the Kepios 2027 report on 25 November.",
+              "headline": "森下智史 (satoshi.morishita@novarca.jp) downloaded the Kepios Digital 2027 report on 25 November. The Thursday meeting is eight days after that download.",
+              "ask": "Ask what they were looking for in the Kepios 2027 report.",
+              "items": [
+                {
+                  "date": "2026-11-25",
+                  "channel": "jp-content-downloads",
+                  "text": "New content download. 智史 森下, satoshi.morishita@novarca.jp, 株式会社NOVARCA, program apac-jp-report-kepios_digital_2027.",
+                  "url": null
+                }
+              ]
+            }
+          ]
         },
         {
           "rep": "Younkyung Jeon",
@@ -3058,7 +3236,8 @@
           "source": "Inbound",
           "id": "006PH00000wmAZx",
           "deal_key": null,
-          "versus_extract": "ahead"
+          "versus_extract": "ahead",
+          "slack": []
         }
       ]
     },
@@ -3093,7 +3272,8 @@
           "source": "Email",
           "id": "006PH00000wfiYL",
           "deal_key": null,
-          "versus_extract": "on_extract"
+          "versus_extract": "on_extract",
+          "slack": []
         },
         {
           "rep": "Yuji Sasaki",
@@ -3104,7 +3284,24 @@
           "source": "Email",
           "id": "006PH00000wdKOr",
           "deal_key": null,
-          "versus_extract": "on_extract"
+          "versus_extract": "on_extract",
+          "slack": [
+            {
+              "tag": "Content",
+              "related": false,
+              "board": "Aiful's PR desk downloaded a Kepios report in October 2025.",
+              "headline": "Aiful PR (aiful-senden@aiful.co.jp) downloaded the Kepios Digital 2026 report on 16 October 2025. Nothing newer turned up in the channels this board watches.",
+              "ask": "Ask whether the PR desk is still the buyer, and what they wanted from last year's report.",
+              "items": [
+                {
+                  "date": "2025-10-16",
+                  "channel": "jp-content-downloads",
+                  "text": "New content download. Lead Aiful PR, aiful-senden@aiful.co.jp, Aiful Corporation, program apac-jp-report-kepios_digital_report_2026.",
+                  "url": null
+                }
+              ]
+            }
+          ]
         },
         {
           "rep": "Yuji Sasaki",
@@ -3115,7 +3312,24 @@
           "source": "Email",
           "id": "006PH00000wgu7e",
           "deal_key": null,
-          "versus_extract": "on_extract"
+          "versus_extract": "on_extract",
+          "slack": [
+            {
+              "tag": "Related",
+              "related": true,
+              "board": "",
+              "headline": "This is not the Japan meeting. On 1 December Gong posted a 31-minute call with Yonex Tennis AU & NZ. Anthony Pinda of Gray Nickel Sports, the distributor, said global marketing decisions sit with the Japan head office. They monitor manually, and the part that interested them was product sentiment on the Ezone racket versus the Babolat Pure Drive. They declined a media-outreach tool. A follow-up is the same time next week.",
+              "ask": "Use the Australia call as background. Ask whether Japan is the team that would actually buy.",
+              "items": [
+                {
+                  "date": "2026-12-01",
+                  "channel": "mira-conversations",
+                  "text": "Gong recap, Yonex Tennis AU & NZ, 1 Dec, 31 minutes. Meltwater: Thomas Hansen and Arosh Kalansuriya. Yonex: Anthony Pinda. Follow-up agreed for the same time next week.",
+                  "url": "https://meltwater.slack.com/archives/C08KRHGPTDK/p1796180866505159"
+                }
+              ]
+            }
+          ]
         },
         {
           "rep": "Yuji Sasaki",
@@ -3126,7 +3340,24 @@
           "source": "Email",
           "id": "006PH00000wfWP7",
           "deal_key": null,
-          "versus_extract": "ahead"
+          "versus_extract": "ahead",
+          "slack": [
+            {
+              "tag": "Content",
+              "related": false,
+              "board": "Fuji Yakuhin downloaded the Kepios Japan report in April.",
+              "headline": "朝倉 大輝 (t-asakura@fujiyakuhin.co.jp) downloaded the Kepios Japan 2026 report on 21 April 2026.",
+              "ask": "Ask what they did with the April report, and who else has seen it.",
+              "items": [
+                {
+                  "date": "2026-04-21",
+                  "channel": "jp-content-downloads",
+                  "text": "New content download. 朝倉 大輝, t-asakura@fujiyakuhin.co.jp, 株式会社富士薬品, program apac-jp-report-kepios_digital_report_japan-2026.",
+                  "url": null
+                }
+              ]
+            }
+          ]
         },
         {
           "rep": "Gabriel Pradipta David Galvano",
@@ -3137,7 +3368,24 @@
           "source": "Email",
           "id": "006PH00000wh8fF",
           "deal_key": null,
-          "versus_extract": "ahead"
+          "versus_extract": "ahead",
+          "slack": [
+            {
+              "tag": "Content",
+              "related": false,
+              "board": "NOVARCA on Thursday downloaded the Kepios 2027 report on 25 November.",
+              "headline": "森下智史 (satoshi.morishita@novarca.jp) downloaded the Kepios Digital 2027 report on 25 November. The Thursday meeting is eight days after that download.",
+              "ask": "Ask what they were looking for in the Kepios 2027 report.",
+              "items": [
+                {
+                  "date": "2026-11-25",
+                  "channel": "jp-content-downloads",
+                  "text": "New content download. 智史 森下, satoshi.morishita@novarca.jp, 株式会社NOVARCA, program apac-jp-report-kepios_digital_2027.",
+                  "url": null
+                }
+              ]
+            }
+          ]
         },
         {
           "rep": "Younkyung Jeon",
@@ -3148,7 +3396,8 @@
           "source": "Inbound",
           "id": "006PH00000wmAZx",
           "deal_key": null,
-          "versus_extract": "ahead"
+          "versus_extract": "ahead",
+          "slack": []
         },
         {
           "rep": "Yuji Sasaki",
@@ -3159,7 +3408,8 @@
           "source": "Email",
           "id": "006PH00000wmLtZ",
           "deal_key": null,
-          "versus_extract": "ahead"
+          "versus_extract": "ahead",
+          "slack": []
         }
       ]
     }
@@ -3675,6 +3925,170 @@
       }
     ]
   },
+  "silence": [
+    {
+      "severity": "high",
+      "kind": "unassessed",
+      "title": "9 new Q4 deals are unassessed",
+      "detail": "株式会社ジャパン・プロゴルフツアー, Ferrari Japan, Biko, MAMMUT Sports Group Japan, Roams Inc., ASOVIEW Inc., 一般社団法人零和会 (Clinic Zero Plus), Daily Information Co.Ltd., giftee",
+      "amount_jpy": 30200000,
+      "deal_key": null,
+      "account": null,
+      "rep_short": null
+    },
+    {
+      "severity": "high",
+      "kind": "expired_close",
+      "title": "CARTA ZERO INC. close date has passed",
+      "detail": "Salesforce still closes 2026-11-30. Re-date it before the month view is used.",
+      "amount_jpy": 10000000,
+      "deal_key": "CARTA ZERO INC.  Explore; Mira API",
+      "account": "CARTA ZERO INC.",
+      "rep_short": "Ayumi"
+    },
+    {
+      "severity": "high",
+      "kind": "no_gong",
+      "title": "No Gong on BYD Auto Japan",
+      "detail": "Yuji · Most likely · no call note on a director call.",
+      "amount_jpy": 10000000,
+      "deal_key": "【Tier 2 - Manufacturing】BYD Auto Japan - PR",
+      "account": "【Tier 2 - Manufacturing】BYD Auto Japan",
+      "rep_short": "Yuji"
+    },
+    {
+      "severity": "high",
+      "kind": "expired_close",
+      "title": "Asahi Broadcasting Corporation close date has passed",
+      "detail": "Salesforce still closes 2026-11-30. Re-date it before the month view is used.",
+      "amount_jpy": 9600000,
+      "deal_key": "Asahi Broadcasting Corporation - MCP",
+      "account": "Asahi Broadcasting Corporation",
+      "rep_short": "Ayumi"
+    },
+    {
+      "severity": "high",
+      "kind": "inactivity",
+      "title": "MSD K.K. has no live trail",
+      "detail": "Norihide to log the real status or explain this week; without evidence of a trial start it stays out of the forecast.",
+      "amount_jpy": 6300000,
+      "deal_key": "MSD K.K. -",
+      "account": "MSD K.K.",
+      "rep_short": "Norihide"
+    },
+    {
+      "severity": "high",
+      "kind": "no_gong",
+      "title": "No Gong on inglewood Co., Ltd.",
+      "detail": "Younkyung · Commit · no call note on a director call.",
+      "amount_jpy": 6000000,
+      "deal_key": "inglewood Co., Ltd. -",
+      "account": "inglewood Co., Ltd.",
+      "rep_short": "Younkyung"
+    },
+    {
+      "severity": "watch",
+      "kind": "no_gong",
+      "title": "No Gong on JGC HOLDINGS CORPORATION",
+      "detail": "Norihide · Upside · no call note on a director call.",
+      "amount_jpy": 4500000,
+      "deal_key": "JGC HOLDINGS CORPORATION -",
+      "account": "JGC HOLDINGS CORPORATION",
+      "rep_short": "Norihide"
+    },
+    {
+      "severity": "watch",
+      "kind": "no_gong",
+      "title": "No Gong on Shiba Park Hotel",
+      "detail": "Younkyung · Commit · no call note on a director call.",
+      "amount_jpy": 4000000,
+      "deal_key": "Shiba Park Hotel -",
+      "account": "Shiba Park Hotel",
+      "rep_short": "Younkyung"
+    },
+    {
+      "severity": "watch",
+      "kind": "pushed",
+      "title": "Meiji Gakuin University left Q4",
+      "detail": "Norihide moved the close from 2026-12-31 to 2027-03-31.",
+      "amount_jpy": 2400000,
+      "deal_key": null,
+      "account": null,
+      "rep_short": null
+    },
+    {
+      "severity": "watch",
+      "kind": "no_gong",
+      "title": "No Gong on Niwaka",
+      "detail": "Yuji · Upside · no call note on a director call.",
+      "amount_jpy": 2400000,
+      "deal_key": "Niwaka",
+      "account": "Niwaka",
+      "rep_short": "Yuji"
+    },
+    {
+      "severity": "watch",
+      "kind": "pushed",
+      "title": "Ohta's Isan Co., Ltd left Q4",
+      "detail": "Norihide moved the close from 2026-12-25 to 2027-01-31.",
+      "amount_jpy": 1800000,
+      "deal_key": null,
+      "account": null,
+      "rep_short": null
+    }
+  ],
+  "hygiene": [
+    {
+      "severity": "high",
+      "kind": "amount_gap",
+      "title": "inglewood Co., Ltd. amount differs",
+      "detail": "Director call carries ¥6,000,000 and Salesforce shows ¥6,800,000.",
+      "amount_jpy": 800000,
+      "deal_key": "inglewood Co., Ltd. -",
+      "account": "inglewood Co., Ltd.",
+      "rep_short": "Younkyung"
+    },
+    {
+      "severity": "high",
+      "kind": "amount_gap",
+      "title": "【Tier 2 - Manufacturing】BYD Auto Japan amount differs",
+      "detail": "Director call carries ¥10,000,000 and Salesforce shows ¥10,800,000.",
+      "amount_jpy": 800000,
+      "deal_key": "【Tier 2 - Manufacturing】BYD Auto Japan - PR",
+      "account": "【Tier 2 - Manufacturing】BYD Auto Japan",
+      "rep_short": "Yuji"
+    },
+    {
+      "severity": "watch",
+      "kind": "strength_mismatch",
+      "title": "5 director calls disagree with Salesforce strength",
+      "detail": "MSD K.K. (Upside vs Strong), JGC HOLDINGS CORPORATION (Upside vs Strong), Niwaka (Upside vs Strong), Shiga Bank (Most likely vs Commit), GENDA GiGO Entertainment Inc (Most likely vs Commit)",
+      "amount_jpy": null,
+      "deal_key": null,
+      "account": null,
+      "rep_short": null
+    },
+    {
+      "severity": "watch",
+      "kind": "spec_gate",
+      "title": "The 3-of-4 spec passes no open deal",
+      "detail": "35 open deals are still 3-of-4 unknown, so the spec forecast equals booked. The ladder on this board is the director call.",
+      "amount_jpy": null,
+      "deal_key": null,
+      "account": null,
+      "rep_short": null
+    },
+    {
+      "severity": "watch",
+      "kind": "no_bookings",
+      "title": "Two sellers have no booked credit",
+      "detail": "Gabriel ¥16.5M open; Ayumi ¥19.6M open",
+      "amount_jpy": null,
+      "deal_key": null,
+      "account": null,
+      "rep_short": null
+    }
+  ],
   "alerts": [
     {
       "severity": "high",
@@ -3797,6 +4211,7 @@
       "rep_short": null
     }
   ],
+  "findings": [],
   "feed": [
     {
       "date": "2026-12-07",

@@ -134,6 +134,63 @@ class HubTests(unittest.TestCase):
         self.assertEqual(activity["week"]["meetings_booked"], len(counted))
         self.assertTrue(any(row["inbound"] for row in activity["meetings"]))
 
+    def test_brief_names_the_gap_and_the_holds(self):
+        brief = self.hub["brief"]
+        director = self.hub["headline"]["director"]
+        self.assertEqual(brief["days_left"], 30)
+        self.assertEqual(brief["quarter_end"], "2026-12-31")
+        self.assertEqual(brief["gap_jpy"], director["gap_expected_jpy"])
+        self.assertLess(brief["upside_incremental_jpy"], brief["gap_jpy"])
+        self.assertIn("does not cover the gap", brief["sentence"])
+        self.assertIn("BYD Auto Japan", brief["sentence"])
+        self.assertIn("Milbon", brief["aside"])
+        self.assertIn("NOVARCA", brief["aside"])
+        self.assertIn("blank", brief["aside"])
+
+    def test_silence_is_ranked_by_yen(self):
+        silence = self.hub["silence"]
+        amounts = [row["amount_jpy"] for row in silence]
+        self.assertEqual(amounts, sorted(amounts, reverse=True))
+        self.assertEqual(silence[0]["kind"], "unassessed")
+        self.assertEqual(silence[0]["amount_jpy"], 30_200_000)
+        self.assertTrue(any(row["kind"] == "expired_close" and "CARTA ZERO" in row["title"] for row in silence))
+        self.assertTrue(any(row["kind"] == "no_gong" and "BYD" in row["title"] for row in silence))
+        self.assertTrue(any(row["kind"] == "inactivity" and row["account"] == "MSD K.K." for row in silence))
+        hygiene_kinds = {row["kind"] for row in self.hub["hygiene"]}
+        self.assertIn("amount_gap", hygiene_kinds)
+        self.assertNotIn("expired_close", hygiene_kinds)
+
+    def test_pace_uses_complete_weeks_only(self):
+        pace = self.hub["pace"]
+        starts = [row["start"] for row in pace["weeks"]]
+        self.assertEqual(starts[0], "2026-11-23")
+        self.assertEqual(len(starts), 4)
+        self.assertNotIn("2026-11-30", starts)
+        self.assertEqual(pace["meetings_booked"], 31)
+        self.assertEqual(pace["sqls"], 16)
+        self.assertEqual(pace["pushed_jpy"], 4_200_000)
+        self.assertEqual([row["rep_short"] for row in pace["quiet_reps"]], ["Ayumi"])
+        self.assertIn("Monday", pace["sentence"])
+        self.assertIn("Ayumi", pace["sentence"])
+
+    def test_meeting_click_carries_slack(self):
+        week = {row["account"]: row for row in self.hub["meetings"]["week"]["meetings"]}
+        milbon = next(row for name, row in week.items() if "Milbon" in name)
+        self.assertEqual(milbon["slack"][0]["tag"], "Churn")
+        self.assertIn("negative", milbon["slack"][0]["headline"])
+        novarca = week["NOVARCA Inc."]
+        self.assertEqual(novarca["slack"][0]["tag"], "Content")
+        self.assertIn("Kepios", novarca["slack"][0]["ask"])
+        yonex = next(row for name, row in week.items() if "YONEX" in name)
+        self.assertTrue(yonex["slack"][0]["related"])
+        self.assertIn("not the Japan meeting", yonex["slack"][0]["headline"])
+        pia = next(row for name, row in week.items() if "Pia" in name)
+        self.assertEqual(pia["slack"], [])
+        self.assertEqual(self.hub["findings"], [])
+        listening = next(row for row in self.hub["connectors"] if row["id"] == "meltwater_listening")
+        self.assertIn("BYD Auto Japan", listening["accounts"])
+        self.assertEqual(listening["state"], "not_connected")
+
     def test_week_bounds_helper(self):
         self.assertEqual(build_hub.week_bounds(date(2026, 12, 1)), (date(2026, 11, 30), date(2026, 12, 6)))
 

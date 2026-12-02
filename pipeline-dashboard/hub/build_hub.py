@@ -18,6 +18,8 @@ SCHEMA = "ca-japan.sales-intelligence.v1"
 ROOT = Path(__file__).resolve().parent
 SUMMARY_PATH = ROOT.parent / "data" / "summary.json"
 OUT_PATH = ROOT / "data" / "hub.json"
+SLACK_PATH = ROOT / "data" / "slack.json"
+FINDINGS_PATH = ROOT / "data" / "findings.json"
 
 SHORT = {
     "Norihide Kaseda": "Norihide",
@@ -75,6 +77,44 @@ def director_yen(deal: dict) -> int:
     if deal.get("director_amount_jpy") is not None:
         return yen(deal["director_amount_jpy"])
     return yen(deal.get("amount_jpy"))
+
+
+def plain_account(name: str | None) -> str:
+    text = TIER_RE.sub("", name or "")
+    return BRACKET_RE.sub("", text).strip()
+
+
+def yen_m_label(amount: int) -> str:
+    shown = int(abs(amount) / 1e5 + 0.5) / 10
+    sign = "−" if amount < 0 else ""
+    return f"{sign}¥{shown:.1f}M"
+
+
+def join_names(names: list[str]) -> str:
+    if not names:
+        return ""
+    if len(names) == 1:
+        return names[0]
+    if len(names) == 2:
+        return f"{names[0]} and {names[1]}"
+    return ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def quarter_end(period: str | None, as_of: date) -> date:
+    if period and len(period) >= 7 and period[4:6] == "-Q":
+        year = int(period[:4])
+        quarter = int(period[6])
+        month = quarter * 3
+        if month == 12:
+            return date(year, 12, 31)
+        return date(year, month + 1, 1) - timedelta(days=1)
+    return date(as_of.year, 12, 31)
+
+
+def load_optional(path: Path, fallback: dict) -> dict:
+    if not path.exists():
+        return fallback
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def bare_account(name: str | None) -> str:
@@ -649,7 +689,7 @@ def build_connectors(summary: dict, meetings: dict, gong_deals: int, silent_key_
             "id": "meltwater_listening",
             "label": "Meltwater listening",
             "state": "not_connected",
-            "detail": "No listening query is attached to this book yet.",
+            "detail": "Not connected. When it lands, listen only on the director-call accounts.",
         },
     ]
 
@@ -774,6 +814,285 @@ def build_activity(summary: dict, as_of: date) -> dict:
     }
 
 
+def build_silence(summary: dict, q4: list[dict]) -> list[dict]:
+    """One row per quiet deal, ranked by yen. Hygiene stays out of this list."""
+    rows: dict[str, dict] = {}
+    rank = {"expired_close": 0, "inactivity": 1, "no_gong": 2}
+
+    def consider(key, kind, title, detail, amount, deal, severity):
+        current = rows.get(key)
+        if current is not None and rank.get(current["kind"], 9) <= rank.get(kind, 9):
+            return
+        rows[key] = {
+            "severity": severity,
+            "kind": kind,
+            "title": title,
+            "detail": detail,
+            "amount_jpy": amount,
+            "deal_key": None if deal is None else deal.get("opp_name"),
+            "account": None if deal is None else deal.get("account"),
+            "rep_short": None if deal is None else short_rep(deal.get("rep")),
+        }
+
+    for deal in q4:
+        if not deal.get("expired"):
+            continue
+        consider(
+            deal["opp_name"],
+            "expired_close",
+            f"{plain_account(deal['account'])} close date has passed",
+            f"Salesforce still closes {deal.get('close_date')}. Re-date it before the month view is used.",
+            yen(deal.get("amount_jpy")),
+            deal,
+            "high",
+        )
+
+    ladder = [deal for deal in q4 if deal.get("director_call") in CALL_ORDER]
+    for deal in ladder:
+        amount = director_yen(deal)
+        if "inactivity" in (deal.get("risks") or []):
+            consider(
+                deal["opp_name"],
+                "inactivity",
+                f"{plain_account(deal['account'])} has no live trail",
+                deal.get("action") or "No emails, calls or contacts behind this director call.",
+                amount,
+                deal,
+                "high",
+            )
+        elif not (deal.get("gong") or deal.get("gong_last_activity")):
+            consider(
+                deal["opp_name"],
+                "no_gong",
+                f"No Gong on {plain_account(deal['account'])}",
+                f"{short_rep(deal.get('rep'))} · {deal.get('director_call')} · no call note on a director call.",
+                amount,
+                deal,
+                "high" if amount >= 5_000_000 else "watch",
+            )
+
+    for row in summary.get("changes", {}).get("pushed_since_monday") or []:
+        amount = yen(row.get("amount_jpy"))
+        consider(
+            f"pushed:{row.get('account')}",
+            "pushed",
+            f"{plain_account(row.get('account'))} left Q4",
+            f"{short_rep(row.get('rep'))} moved the close from {row.get('from')} to {row.get('to')}.",
+            amount,
+            None,
+            "watch",
+        )
+
+    fresh = [deal for deal in q4 if deal.get("unassessed")]
+    if fresh:
+        total = sum(yen(deal.get("amount_jpy")) for deal in fresh)
+        consider(
+            "unassessed",
+            "unassessed",
+            f"{len(fresh)} new Q4 deals are unassessed",
+            ", ".join(plain_account(deal["account"]) for deal in fresh),
+            total,
+            None,
+            "high" if total >= 5_000_000 else "watch",
+        )
+
+    ordered = list(rows.values())
+    ordered.sort(key=lambda row: (-(row["amount_jpy"] or 0), row["title"]))
+    return ordered
+
+
+def build_hygiene(alerts: list[dict]) -> list[dict]:
+    keep = {"amount_gap", "spec_gate", "strength_mismatch", "no_bookings"}
+    return [row for row in alerts if row["kind"] in keep]
+
+
+def build_pace(summary: dict, activity: dict) -> dict:
+    """Pace over the last four complete weeks. The current week is still open."""
+    trailing = [row for row in activity["weeks"] if not row["current"]][:4]
+    meetings = sum(row["meetings_booked"] for row in trailing)
+    sqls = sum(row["sqls"] for row in trailing)
+    pipeline = sum(row["pipeline_jpy"] for row in trailing)
+    weeks = len(trailing) or 1
+    booked_by_rep: dict[str, int] = {}
+    for row in trailing:
+        for rep in row["by_rep"]:
+            booked_by_rep[rep["rep"]] = booked_by_rep.get(rep["rep"], 0) + rep["meetings_booked"]
+    quiet = [
+        {"rep": rep["rep"], "rep_short": short_rep(rep["rep"])}
+        for rep in summary["reps"]
+        if booked_by_rep.get(rep["rep"], 0) == 0
+    ]
+    pushed_rows = summary.get("changes", {}).get("pushed_since_monday") or []
+    pushed = sum(yen(row.get("amount_jpy")) for row in pushed_rows)
+    per_meet = meetings / weeks
+    per_sql = sqls / weeks
+    per_pipe = pipeline / weeks
+    if quiet:
+        quiet_text = "No meeting booked in those weeks: " + join_names(
+            [row["rep_short"] for row in quiet]
+        ) + "."
+    else:
+        quiet_text = "Every seller booked at least one meeting in those four weeks."
+    replacing = "Creation is covering what slipped." if per_pipe >= pushed else (
+        "Creation is not covering what slipped."
+    )
+    sentence = (
+        f"The last four full weeks averaged {per_meet:.1f} meetings booked, "
+        f"{per_sql:.1f} SQLs and {yen_m_label(round(per_pipe))} created a week. "
+        f"{yen_m_label(pushed)} left the quarter since Monday. {replacing} "
+        f"{quiet_text} This week in the extract only runs through Monday, so do not read it as a stop."
+    )
+    return {
+        "definition": (
+            "Trailing four complete weeks, ending the Sunday before the extract week. "
+            "Meetings booked exclude inbound. The open week is not in the average."
+        ),
+        "weeks": [
+            {
+                "start": row["start"],
+                "end": row["end"],
+                "meetings_booked": row["meetings_booked"],
+                "sqls": row["sqls"],
+                "pipeline_jpy": row["pipeline_jpy"],
+            }
+            for row in trailing
+        ],
+        "meetings_booked": meetings,
+        "sqls": sqls,
+        "pipeline_jpy": pipeline,
+        "pushed_jpy": pushed,
+        "pushed_count": len(pushed_rows),
+        "quiet_reps": quiet,
+        "sentence": sentence,
+    }
+
+
+def attach_slack(meetings: dict, payload: dict) -> None:
+    notes = payload.get("notes") or []
+
+    def matched(account: str) -> list[dict]:
+        hay = (account or "").lower()
+        hits = []
+        for note in notes:
+            if not any(token.lower() in hay for token in note.get("match") or []):
+                continue
+            hits.append({
+                "tag": note.get("tag") or "",
+                "related": bool(note.get("related")),
+                "board": note.get("board") or "",
+                "headline": note.get("headline") or "",
+                "ask": note.get("ask") or "",
+                "items": [
+                    {
+                        "date": item.get("date"),
+                        "channel": item.get("channel") or "",
+                        "text": item.get("text") or "",
+                        "url": item.get("url") or None,
+                    }
+                    for item in note.get("items") or []
+                ],
+            })
+        return hits
+
+    for bucket in ("week", "month"):
+        for meeting in meetings[bucket]["meetings"]:
+            meeting["slack"] = matched(meeting["account"])
+
+
+def build_brief(summary: dict, as_of: date, calls: dict, meetings: dict, silence: list[dict]) -> dict:
+    cross = summary["director_call_crosscheck"]
+    end = quarter_end(summary.get("period"), as_of)
+    days_left = max(0, (end - as_of).days)
+    expected = cross["expected_jpy"]
+    target = cross["target_jpy"]
+    gap = target - expected
+    upside_incremental = cross["upside_jpy"] - expected
+    holds = []
+    for group in calls["groups"]:
+        if group["call"] not in ("Commit", "Most likely"):
+            continue
+        for deal in group["deals"]:
+            if deal.get("synthetic"):
+                continue
+            holds.append(deal)
+    holds.sort(key=lambda row: -row["amount_jpy"])
+    hold_names = [plain_account(row["account"]) for row in holds[:3]]
+    cover = "covers the gap" if upside_incremental >= gap else "does not cover the gap"
+    sentence = (
+        f"{days_left} days left in Q4. "
+        f"Expected {yen_m_label(expected)} is {yen_m_label(gap)} short of the {yen_m_label(target)} target. "
+        f"That number holds if {join_names(hold_names)} stay on the ladder. "
+        f"Upside adds {yen_m_label(upside_incremental)} and {cover}."
+    )
+    seen = set()
+    churns = []
+    contents = []
+    for bucket in ("week", "month"):
+        for meeting in meetings[bucket]["meetings"]:
+            for note in meeting.get("slack") or []:
+                if note.get("related") or not note.get("board"):
+                    continue
+                key = (meeting["account"], note["tag"])
+                if key in seen:
+                    continue
+                seen.add(key)
+                if note["tag"] == "Churn":
+                    churns.append((meeting["meeting_date"], note["board"]))
+                else:
+                    newest = max((item.get("date") or "" for item in note["items"]), default="")
+                    contents.append((newest, note["board"]))
+    churns.sort()
+    contents.sort(reverse=True)
+    parts = [row[1] for row in churns] + [row[1] for row in contents]
+    parts = parts[:2]
+    if silence:
+        top = silence[0]
+        parts.append(f"Largest quiet yen: {top['title']} ({yen_m_label(top['amount_jpy'])}).")
+    unknown = summary["headline"].get("unknown_3of4_count")
+    parts.append(
+        f"The 3-of-4 spec is still {yen_m_label(summary['headline']['booked_jpy'])} "
+        f"because {unknown} open deals are blank."
+    )
+    return {
+        "as_of": as_of.isoformat(),
+        "quarter_end": end.isoformat(),
+        "days_left": days_left,
+        "expected_jpy": expected,
+        "target_jpy": target,
+        "gap_jpy": gap,
+        "upside_incremental_jpy": upside_incremental,
+        "holds": [
+            {
+                "account": row["account"],
+                "amount_jpy": row["amount_jpy"],
+                "director_call": row["director_call"],
+                "deal_key": row["opp_name"],
+            }
+            for row in holds[:3]
+        ],
+        "sentence": sentence,
+        "aside": " ".join(parts),
+    }
+
+
+def load_findings() -> list[dict]:
+    payload = load_optional(FINDINGS_PATH, {"findings": []})
+    rows = []
+    for row in payload.get("findings") or []:
+        if not row.get("text") or not row.get("at"):
+            continue
+        rows.append({
+            "at": row.get("at"),
+            "source": row.get("source") or "bot",
+            "account": row.get("account") or "",
+            "deal_key": row.get("deal_key") or None,
+            "text": row["text"],
+            "url": row.get("url") or None,
+        })
+    rows.sort(key=lambda item: item["at"], reverse=True)
+    return rows
+
+
 def build(summary: dict) -> dict:
     as_of = parse_iso(summary["as_of"])
     if as_of is None:
@@ -798,6 +1117,36 @@ def build(summary: dict) -> dict:
         silent += sum(1 for row in group["deals"] if not row.get("synthetic") and not row["has_gong"])
 
     feed_deals = q4
+    activity = build_activity(summary, as_of)
+    alerts = build_alerts(summary, q4)
+    silence = build_silence(summary, q4)
+    attach_slack(meetings, load_optional(SLACK_PATH, {"notes": []}))
+    findings = load_findings()
+    feed = build_feed(summary, as_of, feed_deals, meetings)
+    for finding in findings:
+        when = parse_iso(finding["at"])
+        if when is None:
+            continue
+        deal_key = finding["deal_key"] if finding["deal_key"] in by_name else None
+        feed.append({
+            "date": when.isoformat(),
+            "kind": "finding",
+            "source": finding["source"],
+            "title": finding["account"] or finding["source"],
+            "detail": finding["text"],
+            "deal_key": deal_key,
+        })
+    feed.sort(key=lambda row: row["date"], reverse=True)
+    connectors = build_connectors(summary, meetings, gong_deals, silent)
+    ladder_accounts = []
+    for group in calls["groups"]:
+        for deal in group["deals"]:
+            if deal.get("synthetic"):
+                continue
+            ladder_accounts.append(plain_account(deal["account"]))
+    for connector in connectors:
+        if connector["id"] == "meltwater_listening":
+            connector["accounts"] = ladder_accounts
     return {
         "schema": SCHEMA,
         "as_of": summary["as_of"],
@@ -807,8 +1156,15 @@ def build(summary: dict) -> dict:
         "fx_jpy_per_usd": summary.get("fx_jpy_per_usd"),
         "bot": {
             "read": "Read this file. Do not scrape the HTML.",
+            "write": (
+                "Append a finding to data/findings.json and rebuild. "
+                "A finding needs at, source, account and text. Do not invent one."
+            ),
             "schema": SCHEMA,
             "panels": [
+                "brief",
+                "silence",
+                "pace",
                 "activity.week",
                 "activity.month",
                 "activity.weeks",
@@ -818,6 +1174,7 @@ def build(summary: dict) -> dict:
                 "trials",
                 "progression",
                 "alerts",
+                "findings",
                 "feed",
             ],
             "money": (
@@ -856,15 +1213,20 @@ def build(summary: dict) -> dict:
             "open_pipeline_jpy": headline["open_pipeline_jpy"],
             "open_pipeline_count": headline["open_pipeline_count"],
         },
-        "connectors": build_connectors(summary, meetings, gong_deals, silent),
+        "connectors": connectors,
         "reps": build_reps(summary, q4),
-        "activity": build_activity(summary, as_of),
+        "brief": build_brief(summary, as_of, calls, meetings, silence),
+        "pace": build_pace(summary, activity),
+        "activity": activity,
         "meetings": meetings,
         "director_calls": calls,
         "trials": build_trials(q4),
         "progression": build_progression(summary, q4),
-        "alerts": build_alerts(summary, q4),
-        "feed": build_feed(summary, as_of, feed_deals, meetings),
+        "silence": silence,
+        "hygiene": build_hygiene(alerts),
+        "alerts": alerts,
+        "findings": findings,
+        "feed": feed,
         "deals": by_name,
     }
 

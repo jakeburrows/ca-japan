@@ -156,8 +156,20 @@ function meetingRow(meeting) {
       h("div", { class: "who", text: label }),
       h("div", { class: "meta" },
         meeting.rep_short + " · " + timing,
-        meeting.source === "Inbound" ? h("span", { class: "chip inb" }, "Inbound") : null)),
+        meeting.source === "Inbound" ? h("span", { class: "chip inb" }, "Inbound") : null,
+        slackChip(meeting))),
     meeting.versus_extract === "ahead" ? h("span", { class: "chip ahead", text: "Ahead" }) : null);
+}
+
+function slackNote(meeting) {
+  const notes = meeting.slack || [];
+  return notes.find(function (note) { return !note.related; }) || notes[0] || null;
+}
+
+function slackChip(meeting) {
+  const note = slackNote(meeting);
+  if (!note) return null;
+  return h("span", { class: "chip slack", text: note.tag });
 }
 
 function periodName(row, grain) {
@@ -207,6 +219,7 @@ function renderActivityColumn(hub) {
   const now = hub.activity.week;
   return panel("activity", "Activity",
     now.meetings_booked + " booked · " + now.sqls + " SQLs · " + yenM(now.pipeline_jpy),
+    h("p", { class: "lead", text: hub.pace.sentence }),
     h("div", { class: "body" }, body));
 }
 
@@ -264,18 +277,13 @@ function dealButton(row, extra) {
 }
 
 function renderMast(hub) {
-  const director = hub.headline.director;
-  const spec = hub.headline.spec;
   return h("section", { class: "mast" },
     renderSources(hub),
     h("div", { class: "summary" },
       renderKpis(hub),
       renderLadder(hub),
-      h("p", { class: "read" },
-        "Expected " + yenM(director.expected_jpy) + " is " + pct(director.expected_pct_of_target)
-          + " of the " + yenM(director.target_jpy) + " target, " + yenM(director.gap_expected_jpy)
-          + " short. Upside reaches " + yenM(director.upside_jpy) + ". ",
-        h("span", { text: "3-of-4 spec " + yenM(spec.expected_jpy) + " · " + spec.in_forecast_deal_count + " open deals pass the gate." })),
+      h("p", { class: "brief", text: hub.brief.sentence }),
+      h("p", { class: "read", text: hub.brief.aside }),
       renderReps(hub)));
 }
 
@@ -323,24 +331,41 @@ function renderTrials(hub) {
     h("div", { class: "body" }, rows));
 }
 
-function renderAlerts(hub) {
-  const rows = hub.alerts.map(function (alert) {
+function renderSilence(hub) {
+  const rows = hub.silence.map(function (row) {
     return h("button", {
-      class: "row alert " + alert.severity,
+      class: "row alert " + row.severity,
       type: "button",
       onclick: function (event) {
         markSelected(event.currentTarget);
-        if (alert.deal_key) openDeal(alert.deal_key, alert.detail);
-        else openNote(alert.title, alert.detail, alert.severity);
+        if (row.deal_key) openDeal(row.deal_key, row.detail);
+        else openNote(row.title, row.detail, row.kind);
       },
     },
-      h("span", { class: "chip " + alert.severity, text: alert.severity === "high" ? "High" : "Watch" }),
+      h("span", { class: "chip " + row.severity, text: yenM(row.amount_jpy) }),
       h("div", null,
-        h("div", { class: "who", text: accountLabel(alert.title) }),
-        h("div", { class: "note", text: alert.detail })));
+        h("div", { class: "who", text: accountLabel(row.title) }),
+        h("div", { class: "note", text: row.detail })));
   });
-  const high = hub.alerts.filter(function (alert) { return alert.severity === "high"; }).length;
-  return panel("risks", "Flags and risks", high + " high",
+  if (hub.hygiene.length) {
+    rows.push(h("button", {
+      class: "row alert watch",
+      type: "button",
+      onclick: function (event) {
+        markSelected(event.currentTarget);
+        openDrawer(drawerShell("Hygiene",
+          h("p", { class: "sub", text: "These do not move the quarter number on their own." }),
+          h("ul", null, hub.hygiene.map(function (row) {
+            return h("li", { text: row.title + ". " + row.detail });
+          }))));
+      },
+    },
+      h("span", { class: "chip watch", text: String(hub.hygiene.length) }),
+      h("div", null,
+        h("div", { class: "who", text: "Hygiene" }),
+        h("div", { class: "note", text: "Amount gaps, strength mismatches, sellers with no booked credit, and the 3-of-4 gate." }))));
+  }
+  return panel("risks", "Silence", "Ranked by yen",
     h("div", { class: "body" }, rows));
 }
 
@@ -348,6 +373,7 @@ function feedButton(item) {
   const kind = item.kind === "gong" ? "Gong"
     : item.kind === "meeting" ? "First demo"
     : item.kind === "booked" ? "Booked"
+    : item.kind === "finding" ? "Finding"
     : "Change";
   return h("button", {
     type: "button",
@@ -481,6 +507,22 @@ function openMeeting(meeting) {
     kids.push(field("Matched deal", accountLabel(deal.account) + " · " + (deal.director_call || "no director call")));
     kids.push(field("Next step", deal.next_step));
   }
+  const notes = meeting.slack || [];
+  if (!notes.length) {
+    kids.push(field("Slack", "No mention in the channels this board watches: forecast changes, content downloads, and Gong posts."));
+  }
+  notes.forEach(function (note) {
+    kids.push(h("div", { class: "block" },
+      h("h4", { text: note.related ? "Slack · a related account, not this meeting" : "Slack · " + note.tag }),
+      h("p", { text: note.headline }),
+      note.ask ? h("p", { class: "ask", text: note.ask }) : null,
+      h("ul", null, note.items.map(function (item) {
+        const line = pretty(item.date) + " · #" + item.channel + " · " + item.text;
+        return h("li", null, item.url
+          ? h("a", { href: item.url, target: "_blank", rel: "noreferrer" }, line)
+          : line);
+      }))));
+  });
   openDrawer(drawerShell(accountLabel(meeting.account), kids));
 }
 
@@ -497,7 +539,7 @@ function render(hub) {
     renderMast(hub),
     renderActivityColumn(hub),
     renderCalls(hub),
-    h("div", { class: "side" }, renderAlerts(hub), renderTrials(hub)),
+    h("div", { class: "side" }, renderSilence(hub), renderTrials(hub)),
     renderFeed(hub));
 }
 
