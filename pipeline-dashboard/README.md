@@ -1,6 +1,6 @@
 # Japan MM/SMB pipeline dashboard
 
-Static forecast page for Meltwater CA Japan, Q4 2026. The page reads `data/summary.json` only. A separate process can refresh the inputs from Salesforce and Gong, then `calc.py` rebuilds the summary.
+The published page is the original Japan MM/SMB Q4 2026 forecast explorer (1 Dec 2026): stacked forecast bars, rep cards, the meetings grid, and the deal register. `index.html` is that self-contained page. `calc.py` and `data/*.json` are the separate refresh path and are not what the live page renders.
 
 GitHub Pages is set up to publish this folder from the `cursor/pipeline-dashboard-8fd4` branch at https://jakeburrows.github.io/ca-japan/ once the repository source is GitHub Actions. See `.github/workflows/pipeline-dashboard-pages.yml`.
 
