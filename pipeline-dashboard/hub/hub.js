@@ -1,0 +1,451 @@
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+function h(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props || {})) {
+    if (value == null || value === false) continue;
+    if (key === "class") node.className = value;
+    else if (key === "text") node.textContent = value;
+    else if (key.startsWith("on") && typeof value === "function") node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    node.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return node;
+}
+
+function yenM(value) {
+  const amount = Number(value) || 0;
+  const sign = amount < 0 ? "−" : "";
+  return sign + "¥" + (Math.abs(amount) / 1e6).toFixed(1) + "M";
+}
+
+function yenExact(value) {
+  return "¥" + Math.round(Number(value) || 0).toLocaleString("en-US");
+}
+
+function pct(value) {
+  if (value == null || Number.isNaN(Number(value))) return "—";
+  return Math.round(Number(value) * 100) + "%";
+}
+
+function pretty(iso) {
+  if (!iso) return "—";
+  const [year, month, day] = iso.split("-").map(Number);
+  if (!year || !month || !day) return iso;
+  const stamp = new Date(Date.UTC(year, month - 1, day));
+  return DAYS[stamp.getUTCDay()] + " " + day + " " + MONTHS[month - 1];
+}
+
+function accountLabel(name) {
+  return String(name || "")
+    .replace(/^【[^】]*】\s*/, "")
+    .replace(/^\[[^\]]*\]\s*/, "");
+}
+
+function callChip(call) {
+  const kind = call === "Commit" ? "commit"
+    : call === "Most likely" ? "likely"
+    : call === "Upside" ? "upside"
+    : call === "Feeling lucky" ? "lucky" : "";
+  return h("span", { class: "chip " + kind }, call || "No call");
+}
+
+let HUB = null;
+let selected = null;
+
+function panel(className, title, meta, ...body) {
+  return h("section", { class: "panel " + className },
+    h("div", { class: "ph" }, h("h2", { text: title }), meta ? h("span", { text: meta }) : null),
+    ...body);
+}
+
+function renderTop(hub) {
+  const bar = document.getElementById("topbar");
+  bar.replaceChildren(
+    h("div", { class: "brand" },
+      h("h1", { text: "CA Japan sales intelligence" }),
+      h("p", { text: "Q4 2026 · Salesforce, Gong, first demos and the director review · data as of " + pretty(hub.as_of) + " 2026" })),
+    h("div", { class: "tools" },
+      h("div", { class: "clock", id: "clock" }),
+      h("a", { href: "../" }, "Forecast explorer"),
+      h("a", { href: "data/hub.json" }, "Bot JSON")));
+}
+
+function renderSources(hub) {
+  return h("div", { class: "sources" }, hub.connectors.map(function (source) {
+    return h("div", { class: "source" + (source.state === "not_connected" ? " off" : ""), title: source.detail },
+      h("b", { text: source.label }),
+      h("span", { text: source.state === "not_connected" ? "Not connected" : source.detail }));
+  }));
+}
+
+function renderKpis(hub) {
+  const director = hub.headline.director;
+  const tiles = [
+    ["Booked", yenM(director.booked_jpy), pct(director.booked_pct_of_target) + " of target", false],
+    ["Commit", yenM(director.commit_jpy), pct(director.commit_pct_of_target) + " · booked + commit calls", false],
+    ["Expected", yenM(director.expected_jpy), pct(director.expected_pct_of_target) + " · commit + most likely", true],
+    ["Gap to target", yenM(director.gap_expected_jpy), "After the most-likely list", false],
+    ["Open pipeline", yenM(hub.headline.open_pipeline_jpy), hub.headline.open_pipeline_count + " Q4 deals", false],
+  ];
+  return h("div", { class: "kpis" }, tiles.map(function (tile) {
+    return h("article", { class: "kpi" + (tile[3] ? " hero" : "") },
+      h("div", { class: "l", text: tile[0] }),
+      h("div", { class: "v", text: tile[1] }),
+      h("div", { class: "s", text: tile[2] }));
+  }));
+}
+
+function renderLadder(hub) {
+  const director = hub.headline.director;
+  const scale = Math.max(director.upside_jpy, director.target_jpy, 1);
+  const width = function (amount) { return Math.max(0, amount) / scale * 100; };
+  const booked = width(director.booked_jpy);
+  const commit = width(director.commit_jpy - director.booked_jpy);
+  const likely = width(director.expected_jpy - director.commit_jpy);
+  const upside = width(director.upside_jpy - director.expected_jpy);
+  const tick = Math.min(100, director.target_jpy / scale * 100);
+  return h("div", { class: "ladder" },
+    h("div", { class: "ladder-bar" },
+      h("i", { class: "b", style: "left:0;width:" + booked + "%" }),
+      h("i", { class: "c", style: "left:" + booked + "%;width:" + commit + "%" }),
+      h("i", { class: "l", style: "left:" + (booked + commit) + "%;width:" + likely + "%" }),
+      h("i", { class: "u", style: "left:" + (booked + commit + likely) + "%;width:" + upside + "%" }),
+      h("div", { class: "tick", style: "left:" + tick + "%" })),
+    h("div", { class: "legend" },
+      h("span", null, "Booked ", h("b", { text: yenM(director.booked_jpy) })),
+      h("span", null, "Commit ", h("b", { text: yenM(director.commit_jpy - director.booked_jpy) })),
+      h("span", null, "Most likely ", h("b", { text: yenM(director.expected_jpy - director.commit_jpy) })),
+      h("span", null, "Upside ", h("b", { text: yenM(director.upside_jpy - director.expected_jpy) })),
+      h("span", null, "Target ", h("b", { text: yenM(director.target_jpy) }))));
+}
+
+function renderReps(hub) {
+  return h("div", { class: "reps" }, hub.reps.map(function (rep) {
+    const booked = Math.min(100, (rep.booked_attainment || 0) * 100);
+    return h("div", { class: "rep", title: rep.rep },
+      h("b", { text: rep.rep_short }),
+      h("span", { text: pct(rep.booked_attainment) + " booked" }),
+      h("span", { text: pct(rep.likely_attainment) + " likely" }),
+      h("div", { class: "meter" }, h("i", { style: "width:" + booked + "%" })));
+  }));
+}
+
+function markSelected(node) {
+  if (selected) selected.classList.remove("sel");
+  selected = node;
+  if (node) node.classList.add("sel");
+}
+
+function meetingRow(meeting) {
+  const label = accountLabel(meeting.account);
+  const timing = meeting.versus_extract === "ahead" ? "Coming up"
+    : meeting.versus_extract === "on_extract" ? "Extract day" : "Date reached";
+  return h("button", {
+    class: "row meet",
+    type: "button",
+    title: meeting.account,
+    onclick: function (event) { markSelected(event.currentTarget); openMeeting(meeting); },
+  },
+    h("div", { class: "when", text: pretty(meeting.meeting_date) }),
+    h("div", null,
+      h("div", { class: "who", text: label }),
+      h("div", { class: "meta" },
+        meeting.rep_short + " · " + timing,
+        meeting.source === "Inbound" ? h("span", { class: "chip inb" }, "Inbound") : null)),
+    meeting.versus_extract === "ahead" ? h("span", { class: "chip ahead", text: "Ahead" }) : null);
+}
+
+function renderMeetings(className, title, bucket) {
+  const rows = bucket.meetings.length
+    ? bucket.meetings.map(meetingRow)
+    : [h("p", { class: "lead", text: "No first demos in this window." })];
+  return panel(className, title, String(bucket.count),
+    h("p", { class: "sub", text: pretty(bucket.start) + " – " + pretty(bucket.end) + " · first demos by meeting date" }),
+    h("div", { class: "body" }, rows));
+}
+
+function renderMonth(bucket, week) {
+  const later = bucket.meetings.filter(function (meeting) { return meeting.meeting_date > week.end; });
+  const during = bucket.meetings.filter(function (meeting) { return meeting.meeting_date <= week.end; });
+  const body = [
+    h("div", { class: "group-h", text: "After this week · " + later.length }),
+  ];
+  if (later.length) body.push(...later.map(meetingRow));
+  else body.push(h("p", { class: "sub", text: "Nothing else is dated after Sunday." }));
+  body.push(h("div", { class: "group-h", text: "Already in this week · " + during.length }));
+  body.push(...during.map(meetingRow));
+  return panel("month", "Meetings this month", String(bucket.count),
+    h("p", { class: "sub", text: pretty(bucket.start) + " – " + pretty(bucket.end) + " · first demos by meeting date" }),
+    h("div", { class: "body" }, body));
+}
+
+function dealButton(row, extra) {
+  const label = accountLabel(row.account);
+  return h("button", {
+    class: "row deal",
+    type: "button",
+    title: row.account,
+    onclick: function (event) {
+      markSelected(event.currentTarget);
+      openDeal(row.opp_name, extra);
+    },
+  },
+    h("div", null,
+      h("div", { class: "who", text: label }),
+      h("div", { class: "meta" },
+        callChip(row.director_call),
+        " " + row.rep_short,
+        row.close_date ? " · close " + pretty(row.close_date) : "",
+        row.has_gong ? "" : (row.synthetic ? "" : " · no Gong"))),
+    h("div", { class: "amt", text: yenM(row.amount_jpy) }),
+    row.synthetic
+      ? h("div", { class: "note", text: row.note })
+      : (row.action || row.next_step
+        ? h("div", { class: "note", text: row.action || row.next_step })
+        : null));
+}
+
+function renderCalls(hub) {
+  const director = hub.headline.director;
+  const spec = hub.headline.spec;
+  const sentence = "Expected " + yenM(director.expected_jpy) + " is " + pct(director.expected_pct_of_target)
+    + " of the " + yenM(director.target_jpy) + " target, " + yenM(director.gap_expected_jpy)
+    + " short. Upside reaches " + yenM(director.upside_jpy) + ".";
+  const specLine = "3-of-4 spec expected " + yenM(spec.expected_jpy) + " · "
+    + spec.in_forecast_deal_count + " open deals pass the gate.";
+  const groups = hub.director_calls.groups.map(function (group) {
+    return h("div", null,
+      h("div", { class: "group-h", text: group.call + " · " + yenM(group.amount_jpy) }),
+      group.deals.map(function (row) { return dealButton(row, row.synthetic ? row.note : ""); }));
+  });
+  return panel("calls", "Director calls", null,
+    h("p", { class: "lead", text: sentence }),
+    h("p", { class: "sub", text: specLine }),
+    renderLadder(hub),
+    renderReps(hub),
+    h("div", { class: "body" }, groups));
+}
+
+function renderProgression(hub) {
+  const max = Math.max.apply(null, hub.progression.stages.map(function (stage) { return stage.amount_jpy; })) || 1;
+  return h("div", { class: "funnel" }, hub.progression.stages.map(function (stage) {
+    return h("div", { class: "stage" + (stage.stage === "Booked" ? " booked" : ""), title: stage.count + " · " + yenExact(stage.amount_jpy) },
+      h("div", { class: "bar" }, h("i", { style: "width:" + (stage.amount_jpy / max * 100) + "%" })),
+      h("b", { text: yenM(stage.amount_jpy) }),
+      h("span", { text: stage.stage + " · " + stage.count }));
+  }));
+}
+
+function renderTrials(hub) {
+  const rows = hub.trials.map(function (trial) {
+    return h("button", {
+      class: "row trial",
+      type: "button",
+      title: trial.account,
+      onclick: function (event) { markSelected(event.currentTarget); openDeal(trial.opp_name); },
+    },
+      h("div", null,
+        h("div", { class: "who", text: accountLabel(trial.account) }),
+        h("div", { class: "meta" },
+          callChip(trial.director_call),
+          " " + trial.rep_short + " · " + trial.stage + (trial.close_date ? " · " + pretty(trial.close_date) : ""))),
+      h("div", { class: "amt", text: yenM(trial.amount_jpy) }),
+      h("div", { class: "note", text: trial.note || trial.next_step }));
+  });
+  return panel("trials", "Trials and movement", String(hub.trials.length),
+    renderProgression(hub),
+    h("div", { class: "body" }, rows));
+}
+
+function renderAlerts(hub) {
+  const rows = hub.alerts.map(function (alert) {
+    return h("button", {
+      class: "row alert " + alert.severity,
+      type: "button",
+      onclick: function (event) {
+        markSelected(event.currentTarget);
+        if (alert.deal_key) openDeal(alert.deal_key, alert.detail);
+        else openNote(alert.title, alert.detail, alert.severity);
+      },
+    },
+      h("span", { class: "chip " + alert.severity, text: alert.severity === "high" ? "High" : "Watch" }),
+      h("div", null,
+        h("div", { class: "who", text: accountLabel(alert.title) }),
+        h("div", { class: "note", text: alert.detail })));
+  });
+  const high = hub.alerts.filter(function (alert) { return alert.severity === "high"; }).length;
+  return panel("risks", "Flags and risks", high + " high",
+    h("div", { class: "body" }, rows));
+}
+
+function feedButton(item) {
+  const kind = item.kind === "gong" ? "Gong"
+    : item.kind === "meeting" ? "First demo"
+    : item.kind === "booked" ? "Booked"
+    : "Change";
+  return h("button", {
+    type: "button",
+    onclick: function () {
+      if (item.deal_key) openDeal(item.deal_key, item.detail);
+      else openNote(item.title, pretty(item.date) + " · " + kind + " · " + item.detail, item.source);
+    },
+  }, pretty(item.date) + "  " + kind + "  " + accountLabel(item.title) + "  " + item.detail);
+}
+
+function renderFeed(hub) {
+  const once = hub.feed.map(feedButton);
+  return h("section", { class: "feed", "aria-label": "Rolling feed" },
+    h("div", { class: "feed-label", text: "Feed" }),
+    h("div", { class: "ticker" },
+      h("div", { class: "ticker-track" }, once, once)));
+}
+
+function field(title, text) {
+  if (!text) return null;
+  return h("div", { class: "block" }, h("h4", { text: title }), h("p", { text: text }));
+}
+
+function listBlock(title, rows, line) {
+  if (!rows || !rows.length) return null;
+  return h("div", { class: "block" },
+    h("h4", { text: title }),
+    h("ul", null, rows.map(function (row) {
+      return h("li", { text: line(row) });
+    })));
+}
+
+function openDrawer(node) {
+  const drawer = document.getElementById("drawer");
+  const backdrop = document.getElementById("backdrop");
+  drawer.replaceChildren(node);
+  drawer.hidden = false;
+  backdrop.hidden = false;
+  const close = drawer.querySelector(".close");
+  if (close) close.focus();
+}
+
+function closeDrawer() {
+  document.getElementById("drawer").hidden = true;
+  document.getElementById("backdrop").hidden = true;
+  if (selected) selected.classList.remove("sel");
+  selected = null;
+}
+
+function drawerShell(title, ...kids) {
+  return h("div", null,
+    h("button", { class: "close", type: "button", onclick: closeDrawer }, "Close"),
+    h("h3", { id: "drawer-title", text: title }),
+    ...kids);
+}
+
+function openDeal(key, preface) {
+  const deal = HUB.deals[key];
+  if (!deal) {
+    openNote(key, preface || "No record in this snapshot.", "");
+    return;
+  }
+  openDrawer(drawerShell(accountLabel(deal.account),
+    h("div", { class: "kv" },
+      h("span", null, "Rep ", h("b", { text: deal.rep })),
+      h("span", null, "Stage ", h("b", { text: deal.stage || "—" })),
+      h("span", null, "Call ", h("b", { text: deal.director_call || "—" })),
+      h("span", null, "Salesforce ", h("b", { text: yenExact(deal.amount_jpy) })),
+      deal.director_amount_jpy != null
+        ? h("span", null, "Director amount ", h("b", { text: yenExact(deal.director_amount_jpy) }))
+        : null,
+      h("span", null, "Close ", h("b", { text: pretty(deal.close_date) }))),
+    preface ? field("Why this is on the board", preface) : null,
+    field("Next step", deal.next_step),
+    field("Recommended action", deal.action),
+    field("Evidence", deal.evidence),
+    field("Amount note", deal.amount_note),
+    deal.competitor ? field("Competitor", deal.competitor) : null,
+    listBlock("Gong", deal.gong, function (row) { return pretty(row.date) + " · " + row.note; }),
+    listBlock("Email", deal.email, function (row) { return (row.date || "—") + " · " + row.note; }),
+    deal.risks.length ? field("Risks on the record", deal.risks.join(", ")) : null,
+    deal.flags.length ? field("Flags", deal.flags.join(", ")) : null,
+    h("p", { class: "sub", text: "Gong last activity " + pretty(deal.gong_last_activity) + " · Salesforce last activity " + pretty(deal.sf_last_activity) })));
+}
+
+function openMeeting(meeting) {
+  const kids = [
+    h("div", { class: "kv" },
+      h("span", null, "Rep ", h("b", { text: meeting.rep })),
+      h("span", null, "Meeting ", h("b", { text: pretty(meeting.meeting_date) })),
+      h("span", null, "Booked ", h("b", { text: pretty(meeting.booked_date) })),
+      h("span", null, "Source ", h("b", { text: meeting.source }))),
+    field("What this is", "A first demo from the Snowflake activity model, counted on the Salesforce meeting date. It is not a Gong transcript."),
+    meeting.id ? field("Salesforce id", meeting.id) : null,
+  ];
+  if (meeting.deal_key && HUB.deals[meeting.deal_key]) {
+    const deal = HUB.deals[meeting.deal_key];
+    kids.push(field("Matched deal", accountLabel(deal.account) + " · " + (deal.director_call || "no director call")));
+    kids.push(field("Next step", deal.next_step));
+  }
+  openDrawer(drawerShell(accountLabel(meeting.account), kids));
+}
+
+function openNote(title, detail, eyebrow) {
+  openDrawer(drawerShell(accountLabel(title),
+    eyebrow ? h("p", { class: "sub", text: eyebrow }) : null,
+    field("Detail", detail)));
+}
+
+function render(hub) {
+  HUB = hub;
+  renderTop(hub);
+  document.getElementById("board").replaceChildren(
+    renderSources(hub),
+    renderKpis(hub),
+    renderMeetings("week", "Meetings this week", hub.meetings.week),
+    renderCalls(hub),
+    renderAlerts(hub),
+    renderMonth(hub.meetings.month, hub.meetings.week),
+    renderTrials(hub),
+    renderFeed(hub));
+}
+
+function tickClock() {
+  const node = document.getElementById("clock");
+  if (!node) return;
+  node.textContent = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Tokyo",
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).format(new Date()) + " JST";
+}
+
+function showError(message) {
+  document.getElementById("board").replaceChildren(
+    h("section", { class: "panel", style: "grid-column:1/-1;padding:16px" },
+      h("h2", { text: "The board could not load" }),
+      h("p", { text: message })));
+}
+
+document.getElementById("backdrop").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") closeDrawer();
+});
+
+fetch("data/hub.json")
+  .then(function (response) {
+    if (!response.ok) throw new Error("data/hub.json returned " + response.status);
+    return response.json();
+  })
+  .then(function (hub) {
+    render(hub);
+    tickClock();
+    setInterval(tickClock, 30000);
+  })
+  .catch(function (error) {
+    showError(error.message + ". Serve the pipeline-dashboard folder and open /hub/ . Opening the file directly will not load the snapshot.");
+  });

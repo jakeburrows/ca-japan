@@ -1,0 +1,63 @@
+# CA Japan sales intelligence hub
+
+Always-on board for the Japan MM/SMB book. Open `index.html` from a local server (or GitHub Pages at `/hub/`) and leave it on the monitor.
+
+The page and any Grok bot read the same file: `data/hub.json`, schema `ca-japan.sales-intelligence.v1`. Bots should read that JSON and not scrape the HTML.
+
+## What is on the board
+
+- **Meetings this week and this month.** First demos from the Snowflake activity model, by the Salesforce meeting date. Inbound is marked. "Ahead" means the meeting date is after the extract date.
+- **Director calls.** Commit, Most likely and Upside on the director ladder, with the carried amount where one exists. This is the operating number. The 3-of-4 spec is shown beside it and is a different figure.
+- **Trials and movement.** Every open Q4 deal whose next step, evidence, action, or risk tags mention a trial, plus Salesforce stage totals and booked credit.
+- **Flags and risks.** Expired close dates, director-versus-Salesforce amount gaps, inactivity, deals pushed out of Q4, missing Gong on a director call, unassessed deals.
+- **Feed.** A horizontal strip of first demos, Gong notes, recent closed-won lines, and changes since Monday.
+
+Amounts are integer yen. `as_of` is the extract date. The clock is Tokyo wall time and is not a data timestamp.
+
+## Sources in this snapshot
+
+| Source | State |
+|---|---|
+| Salesforce opportunities, via the Snowflake extract in `data/summary.json` | Snapshot |
+| Gong notes and last-activity dates carried on each deal | Snapshot |
+| First-demo bookings in `data/activity.json` | Snapshot |
+| Director review (call, evidence, action) | Snapshot |
+| Meltwater listening | Not connected. No query is attached to this book. |
+
+Live Gong and Snowflake sign-in were not available when this board was built. A refresh still lands in the JSON files below, then the hub is rebuilt. Do not invent rows for a connector that is `not_connected`.
+
+## Refresh
+
+From `pipeline-dashboard`, after `data/deals.json`, `data/booked.json`, `data/activity.json` and `data/quotas.json` are updated and `calc.py` has rewritten `data/summary.json`:
+
+```bash
+python3 hub/build_hub.py
+python3 hub/test_hub.py
+```
+
+Serve the folder and open the hub:
+
+```bash
+python3 -m http.server 8765
+```
+
+Then open `http://localhost:8765/hub/`.
+
+## Bot contract
+
+Top-level keys a bot can rely on:
+
+| Key | Use |
+|---|---|
+| `schema` | `ca-japan.sales-intelligence.v1` |
+| `as_of` | Extract date, `YYYY-MM-DD` |
+| `headline.director` | Booked, commit, expected, upside, gap. The ladder the week is managed on. |
+| `headline.spec` | The 3-of-4 forecast. Do not mix it with `headline.director`. |
+| `meetings.week` / `meetings.month` | First demos in those windows. |
+| `director_calls.groups` | Commit, Most likely, Upside. A `synthetic` row is not a Salesforce record. |
+| `trials` | `note` is a verbatim sentence from the deal, not a summary. |
+| `progression.stages` | Qualified, Evaluate, Commit, Booked. |
+| `alerts` | `high` or `watch`. |
+| `feed` | Dated items, newest first. `source` is `gong` or `salesforce`. |
+| `deals` | Full drawer payload, keyed by Salesforce opportunity name. |
+| `connectors` | `snapshot` or `not_connected`. |

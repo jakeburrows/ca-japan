@@ -2,6 +2,8 @@
 
 The published page is the original Japan MM/SMB Q4 2026 forecast explorer (1 Dec 2026): stacked forecast bars, rep cards, the meetings grid, and the deal register. `index.html` is that self-contained page. `calc.py` and `data/*.json` are the separate refresh path and are not what the live page renders.
 
+The always-on monitor is `hub/`. It reads the same snapshot and shows meetings this week and this month, the director-call ladder, trials, deal movement, flags, and a rolling feed. Bots read `hub/data/hub.json` rather than the page. See `hub/README.md`.
+
 GitHub Pages is set up to publish this folder from the `cursor/pipeline-dashboard-8fd4` branch at https://jakeburrows.github.io/ca-japan/ once the repository source is GitHub Actions. See `.github/workflows/pipeline-dashboard-pages.yml`.
 
 Data as of **1 Dec 2026**. Forecast rules are Jake's, **2 Dec 2026**.

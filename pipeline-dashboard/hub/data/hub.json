@@ -1,0 +1,2899 @@
+{
+  "schema": "ca-japan.sales-intelligence.v1",
+  "as_of": "2026-12-01",
+  "calculated_at": "2026-12-02 05:50 UTC",
+  "built_for": "CA Japan sales intelligence hub",
+  "period": "2026-Q4",
+  "fx_jpy_per_usd": 150,
+  "bot": {
+    "read": "Read this file. Do not scrape the HTML.",
+    "schema": "ca-japan.sales-intelligence.v1",
+    "panels": [
+      "meetings.week",
+      "meetings.month",
+      "director_calls",
+      "trials",
+      "progression",
+      "alerts",
+      "feed"
+    ],
+    "money": "Amounts are integer yen. director_calls and headline.director are the operating ladder. headline.spec is the 3-of-4 forecast and is a different number.",
+    "time": "as_of is the extract date. A clock on the page is Tokyo wall time and is not a data timestamp."
+  },
+  "headline": {
+    "target_jpy": 71235275,
+    "director": {
+      "target_jpy": 71235275,
+      "booked_jpy": 25836364,
+      "commit_jpy": 35836364,
+      "expected_jpy": 52436364,
+      "upside_jpy": 66436364,
+      "booked_pct_of_target": 0.3626905911432222,
+      "commit_pct_of_target": 0.5030704801799389,
+      "expected_pct_of_target": 0.7361010959808887,
+      "upside_pct_of_target": 0.9326329406322921,
+      "gap_expected_jpy": 18798911
+    },
+    "spec": {
+      "booked_jpy": 25836364,
+      "commit_case_jpy": 25836364,
+      "expected_jpy": 25836364,
+      "in_forecast_deal_count": 0,
+      "unknown_3of4_count": 35,
+      "expired_count": 2,
+      "expired_jpy": 19600000
+    },
+    "open_pipeline_jpy": 146840000,
+    "open_pipeline_count": 35
+  },
+  "connectors": [
+    {
+      "id": "salesforce",
+      "label": "Salesforce",
+      "state": "snapshot",
+      "detail": "35 open Q4 deals"
+    },
+    {
+      "id": "gong",
+      "label": "Gong",
+      "state": "snapshot",
+      "detail": "5 notes · 6 calls with none"
+    },
+    {
+      "id": "first_demos",
+      "label": "First demos",
+      "state": "snapshot",
+      "detail": "7 this week · 7 this month"
+    },
+    {
+      "id": "director_review",
+      "label": "Director review",
+      "state": "snapshot",
+      "detail": "Commit, most likely and upside"
+    },
+    {
+      "id": "meltwater_listening",
+      "label": "Meltwater listening",
+      "state": "not_connected",
+      "detail": "No listening query is attached to this book yet."
+    }
+  ],
+  "reps": [
+    {
+      "rep": "Norihide Kaseda",
+      "rep_short": "Norihide",
+      "quota_jpy": 6750000,
+      "booked_jpy": 8236364,
+      "booked_attainment": 1.220202074074074,
+      "commit_jpy": 0,
+      "most_likely_jpy": 0,
+      "upside_jpy": 10800000,
+      "likely_jpy": 8236364,
+      "likely_attainment": 1.220202074074074,
+      "open_pipeline_jpy": 17400000,
+      "open_count": 3
+    },
+    {
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "quota_jpy": 6750000,
+      "booked_jpy": 11400000,
+      "booked_attainment": 1.6888888888888889,
+      "commit_jpy": 10000000,
+      "most_likely_jpy": 3000000,
+      "upside_jpy": 0,
+      "likely_jpy": 24400000,
+      "likely_attainment": 3.6148148148148147,
+      "open_pipeline_jpy": 30700000,
+      "open_count": 9
+    },
+    {
+      "rep": "Gabriel Pradipta David Galvano",
+      "rep_short": "Gabriel",
+      "quota_jpy": 6750000,
+      "booked_jpy": 0,
+      "booked_attainment": 0.0,
+      "commit_jpy": 0,
+      "most_likely_jpy": 0,
+      "upside_jpy": 0,
+      "likely_jpy": 0,
+      "likely_attainment": 0.0,
+      "open_pipeline_jpy": 16500000,
+      "open_count": 8
+    },
+    {
+      "rep": "Ayumi Mantoku",
+      "rep_short": "Ayumi",
+      "quota_jpy": 11479500,
+      "booked_jpy": 0,
+      "booked_attainment": 0.0,
+      "commit_jpy": 0,
+      "most_likely_jpy": 0,
+      "upside_jpy": 0,
+      "likely_jpy": 0,
+      "likely_attainment": 0.0,
+      "open_pipeline_jpy": 19600000,
+      "open_count": 2
+    },
+    {
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "quota_jpy": 11880000,
+      "booked_jpy": 4800000,
+      "booked_attainment": 0.40404040404040403,
+      "commit_jpy": 0,
+      "most_likely_jpy": 13600000,
+      "upside_jpy": 2400000,
+      "likely_jpy": 18400000,
+      "likely_attainment": 1.5488215488215489,
+      "open_pipeline_jpy": 62640000,
+      "open_count": 13
+    }
+  ],
+  "meetings": {
+    "definition": "Meetings booked = first demos booked, from the Snowflake MOFU activity model: opportunity-related demo events owned by the rep, counted on the day the record was created in Salesforce (the day it was booked, as in the Salesforce CA Bookings dashboard). Inbound-sourced bookings (demo source = Inbound) are excluded unless the toggle includes them. The meeting itself can be on a later date.",
+    "week": {
+      "start": "2026-11-30",
+      "end": "2026-12-06",
+      "count": 7,
+      "by_rep": [
+        {
+          "rep": "Yuji Sasaki",
+          "rep_short": "Yuji",
+          "count": 4
+        },
+        {
+          "rep": "Younkyung Jeon",
+          "rep_short": "Younkyung",
+          "count": 2
+        },
+        {
+          "rep": "Gabriel Pradipta David Galvano",
+          "rep_short": "Gabriel",
+          "count": 1
+        }
+      ],
+      "meetings": [
+        {
+          "rep": "Yuji Sasaki",
+          "rep_short": "Yuji",
+          "booked_date": "2026-10-25",
+          "meeting_date": "2026-11-30",
+          "account": "【Big Bet】Milbon Co, Ltd",
+          "source": "Email",
+          "id": "006PH00000vIuKf",
+          "deal_key": null,
+          "versus_extract": "before_extract"
+        },
+        {
+          "rep": "Younkyung Jeon",
+          "rep_short": "Younkyung",
+          "booked_date": "2026-11-26",
+          "meeting_date": "2026-12-01",
+          "account": "[CA Freeze] Pia Corporation",
+          "source": "Email",
+          "id": "006PH00000wfiYL",
+          "deal_key": null,
+          "versus_extract": "on_extract"
+        },
+        {
+          "rep": "Yuji Sasaki",
+          "rep_short": "Yuji",
+          "booked_date": "2026-11-25",
+          "meeting_date": "2026-12-01",
+          "account": "【Tier 1 - BFSI】Muninova Corporation (Aiful)",
+          "source": "Email",
+          "id": "006PH00000wdKOr",
+          "deal_key": null,
+          "versus_extract": "on_extract"
+        },
+        {
+          "rep": "Yuji Sasaki",
+          "rep_short": "Yuji",
+          "booked_date": "2026-11-27",
+          "meeting_date": "2026-12-01",
+          "account": "【Tier 1 - Sports】YONEX",
+          "source": "Email",
+          "id": "006PH00000wgu7e",
+          "deal_key": null,
+          "versus_extract": "on_extract"
+        },
+        {
+          "rep": "Yuji Sasaki",
+          "rep_short": "Yuji",
+          "booked_date": "2026-11-26",
+          "meeting_date": "2026-12-02",
+          "account": "【Tier 3 - Pharmaceuticals】FUJI YAKUHIN CO., LTD",
+          "source": "Email",
+          "id": "006PH00000wfWP7",
+          "deal_key": null,
+          "versus_extract": "ahead"
+        },
+        {
+          "rep": "Gabriel Pradipta David Galvano",
+          "rep_short": "Gabriel",
+          "booked_date": "2026-11-27",
+          "meeting_date": "2026-12-03",
+          "account": "NOVARCA Inc.",
+          "source": "Email",
+          "id": "006PH00000wh8fF",
+          "deal_key": null,
+          "versus_extract": "ahead"
+        },
+        {
+          "rep": "Younkyung Jeon",
+          "rep_short": "Younkyung",
+          "booked_date": "2026-11-30",
+          "meeting_date": "2026-12-03",
+          "account": "KOREAZINC CO., LTD",
+          "source": "Inbound",
+          "id": "006PH00000wmAZx",
+          "deal_key": null,
+          "versus_extract": "ahead"
+        }
+      ]
+    },
+    "month": {
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "count": 7,
+      "by_rep": [
+        {
+          "rep": "Yuji Sasaki",
+          "rep_short": "Yuji",
+          "count": 4
+        },
+        {
+          "rep": "Younkyung Jeon",
+          "rep_short": "Younkyung",
+          "count": 2
+        },
+        {
+          "rep": "Gabriel Pradipta David Galvano",
+          "rep_short": "Gabriel",
+          "count": 1
+        }
+      ],
+      "meetings": [
+        {
+          "rep": "Younkyung Jeon",
+          "rep_short": "Younkyung",
+          "booked_date": "2026-11-26",
+          "meeting_date": "2026-12-01",
+          "account": "[CA Freeze] Pia Corporation",
+          "source": "Email",
+          "id": "006PH00000wfiYL",
+          "deal_key": null,
+          "versus_extract": "on_extract"
+        },
+        {
+          "rep": "Yuji Sasaki",
+          "rep_short": "Yuji",
+          "booked_date": "2026-11-25",
+          "meeting_date": "2026-12-01",
+          "account": "【Tier 1 - BFSI】Muninova Corporation (Aiful)",
+          "source": "Email",
+          "id": "006PH00000wdKOr",
+          "deal_key": null,
+          "versus_extract": "on_extract"
+        },
+        {
+          "rep": "Yuji Sasaki",
+          "rep_short": "Yuji",
+          "booked_date": "2026-11-27",
+          "meeting_date": "2026-12-01",
+          "account": "【Tier 1 - Sports】YONEX",
+          "source": "Email",
+          "id": "006PH00000wgu7e",
+          "deal_key": null,
+          "versus_extract": "on_extract"
+        },
+        {
+          "rep": "Yuji Sasaki",
+          "rep_short": "Yuji",
+          "booked_date": "2026-11-26",
+          "meeting_date": "2026-12-02",
+          "account": "【Tier 3 - Pharmaceuticals】FUJI YAKUHIN CO., LTD",
+          "source": "Email",
+          "id": "006PH00000wfWP7",
+          "deal_key": null,
+          "versus_extract": "ahead"
+        },
+        {
+          "rep": "Gabriel Pradipta David Galvano",
+          "rep_short": "Gabriel",
+          "booked_date": "2026-11-27",
+          "meeting_date": "2026-12-03",
+          "account": "NOVARCA Inc.",
+          "source": "Email",
+          "id": "006PH00000wh8fF",
+          "deal_key": null,
+          "versus_extract": "ahead"
+        },
+        {
+          "rep": "Younkyung Jeon",
+          "rep_short": "Younkyung",
+          "booked_date": "2026-11-30",
+          "meeting_date": "2026-12-03",
+          "account": "KOREAZINC CO., LTD",
+          "source": "Inbound",
+          "id": "006PH00000wmAZx",
+          "deal_key": null,
+          "versus_extract": "ahead"
+        },
+        {
+          "rep": "Yuji Sasaki",
+          "rep_short": "Yuji",
+          "booked_date": "2026-11-30",
+          "meeting_date": "2026-12-07",
+          "account": "【Tier 1 - Travel, Recreation & Leisure】Fujikyuko Co.",
+          "source": "Email",
+          "id": "006PH00000wmLtZ",
+          "deal_key": null,
+          "versus_extract": "ahead"
+        }
+      ]
+    }
+  },
+  "director_calls": {
+    "basis": "Director-call ladder. Commit, Most likely and Upside use the director amount where one was carried, otherwise the Salesforce amount. Expired close dates stay in their call, matching the 30 Nov ladder.",
+    "commit_jpy": 35836364,
+    "expected_jpy": 52436364,
+    "upside_jpy": 66436364,
+    "booked_jpy": 25836364,
+    "target_jpy": 71235275,
+    "groups": [
+      {
+        "call": "Commit",
+        "amount_jpy": 10000000,
+        "deals": [
+          {
+            "opp_name": "inglewood Co., Ltd. -",
+            "account": "inglewood Co., Ltd.",
+            "rep": "Younkyung Jeon",
+            "rep_short": "Younkyung",
+            "amount_jpy": 6000000,
+            "salesforce_amount_jpy": 6800000,
+            "stage": "Commit",
+            "close_date": "2026-12-31",
+            "director_call": "Commit",
+            "next_step": "",
+            "action": "Confirm the decision maker and the data-handling sign-off from the 26 Nov call, then send the order form at ¥6.0M.",
+            "gong_last_activity": null,
+            "has_gong": false,
+            "risks": [
+              "procurement",
+              "budget"
+            ]
+          },
+          {
+            "opp_name": "Shiba Park Hotel -",
+            "account": "Shiba Park Hotel",
+            "rep": "Younkyung Jeon",
+            "rep_short": "Younkyung",
+            "amount_jpy": 4000000,
+            "salesforce_amount_jpy": 4000000,
+            "stage": "Commit",
+            "close_date": "2026-12-31",
+            "director_call": "Commit",
+            "next_step": "資料をまず送って、トライアルの実施有無を確認、年度末に合わせた特別パッケージも提案できそうの旨伝える",
+            "action": "Send the one-year contract at ¥4.0M, fix the trial account's SNS login and settle the year-two price before the 27 Nov review.",
+            "gong_last_activity": null,
+            "has_gong": false,
+            "risks": [
+              "trial",
+              "budget"
+            ]
+          }
+        ]
+      },
+      {
+        "call": "Most likely",
+        "amount_jpy": 16600000,
+        "deals": [
+          {
+            "opp_name": "【Tier 2 - Manufacturing】BYD Auto Japan - PR",
+            "account": "【Tier 2 - Manufacturing】BYD Auto Japan",
+            "rep": "Yuji Sasaki",
+            "rep_short": "Yuji",
+            "amount_jpy": 10000000,
+            "salesforce_amount_jpy": 10800000,
+            "stage": "Evaluate",
+            "close_date": "2026-12-31",
+            "director_call": "Most likely",
+            "next_step": "Offered ▶︎ CEO & 購買部の承認(来年にずれ込む可能性あり) + 特別パッケージ：12/18(金)まで",
+            "action": "Record the trial dates and a decision date in Salesforce; book the post-trial review for 18-19 Nov so a December signature is possible.",
+            "gong_last_activity": null,
+            "has_gong": false,
+            "risks": [
+              "budget",
+              "procurement"
+            ]
+          },
+          {
+            "opp_name": "Hoshino Resort - Public Relations Group Platform (100 Users) [Big Bet]",
+            "account": "【Tier 2 - Travel, Recreation】Hoshino Resort Co, Ltd",
+            "rep": "Yuji Sasaki",
+            "rep_short": "Yuji",
+            "amount_jpy": 3600000,
+            "salesforce_amount_jpy": 3600000,
+            "stage": "Evaluate",
+            "close_date": "2026-12-11",
+            "director_call": "Most likely",
+            "next_step": "Offered：CEOの承認(12/8) ▶︎ 2026年12月15日スタート",
+            "action": "Land the Instagram proof on 4 Nov, then ask for the order form against the ¥3.6M proposal for a November signature.",
+            "gong_last_activity": "2026-09-01",
+            "has_gong": true,
+            "risks": [
+              "slippage",
+              "trial"
+            ]
+          },
+          {
+            "opp_name": "Shiga Bank -",
+            "account": "Shiga Bank",
+            "rep": "Younkyung Jeon",
+            "rep_short": "Younkyung",
+            "amount_jpy": 1800000,
+            "salesforce_amount_jpy": 1800000,
+            "stage": "Evaluate",
+            "close_date": "2026-12-31",
+            "director_call": "Most likely",
+            "next_step": "社内稟議通過、残るのはセキュリティチェック + 既存ツール解約通知（約2ヶ月間）、今日話した内容を整理して導入タイムラインを伝える",
+            "action": "Move close to 30 Nov, get the security questionnaire owner named, and confirm whether the start date is December (Q4) or January (Q1).",
+            "gong_last_activity": "2026-09-14",
+            "has_gong": true,
+            "risks": [
+              "slippage",
+              "procurement"
+            ]
+          },
+          {
+            "opp_name": "GENDA GiGO Entertainment Inc -",
+            "account": "GENDA GiGO Entertainment Inc",
+            "rep": "Younkyung Jeon",
+            "rep_short": "Younkyung",
+            "amount_jpy": 1200000,
+            "salesforce_amount_jpy": 1200000,
+            "stage": "Evaluate",
+            "close_date": "2026-12-14",
+            "director_call": "Most likely",
+            "next_step": "23日までに資料にか過不足ないか確認してもらう、プラン確定▶︎稟議申請・承認▶︎サイン（11月まで有効）",
+            "action": "Confirm the ringi submission date; if approval slips past 30 Nov, re-issue the quote validity rather than lose the price.",
+            "gong_last_activity": "2026-09-30",
+            "has_gong": true,
+            "risks": [
+              "slippage",
+              "budget"
+            ]
+          }
+        ]
+      },
+      {
+        "call": "Upside",
+        "amount_jpy": 14000000,
+        "deals": [
+          {
+            "opp_name": "MSD K.K. -",
+            "account": "MSD K.K.",
+            "rep": "Norihide Kaseda",
+            "rep_short": "Norihide",
+            "amount_jpy": 6300000,
+            "salesforce_amount_jpy": 6300000,
+            "stage": "Qualified",
+            "close_date": "2026-12-18",
+            "director_call": "Upside",
+            "next_step": "Commit：トライアル開始日を確定、レクチャーMTGも確定",
+            "action": "Norihide to log the real status or explain this week; without evidence of a trial start it stays out of the forecast.",
+            "gong_last_activity": null,
+            "has_gong": false,
+            "risks": [
+              "champion",
+              "inactivity"
+            ]
+          },
+          {
+            "opp_name": "JGC HOLDINGS CORPORATION -",
+            "account": "JGC HOLDINGS CORPORATION",
+            "rep": "Norihide Kaseda",
+            "rep_short": "Norihide",
+            "amount_jpy": 4500000,
+            "salesforce_amount_jpy": 4500000,
+            "stage": "Qualified",
+            "close_date": "2026-12-31",
+            "director_call": "Upside",
+            "next_step": "次回MTG：トライアルに向けて環境設定と操作方法説明(訪問)",
+            "action": "Start the paperwork (legal intake, ringi) during the trial rather than after the 11 Dec review, or re-date the close to January.",
+            "gong_last_activity": null,
+            "has_gong": false,
+            "risks": [
+              "procurement",
+              "slippage"
+            ]
+          },
+          {
+            "opp_name": "Niwaka",
+            "account": "Niwaka",
+            "rep": "Yuji Sasaki",
+            "rep_short": "Yuji",
+            "amount_jpy": 2400000,
+            "salesforce_amount_jpy": 2400000,
+            "stage": "Qualified",
+            "close_date": "2026-12-11",
+            "director_call": "Upside",
+            "next_step": "Offered ▶︎ 社内検討 + 特別パッケージ(ユーザー数 / GenAI Lens)：12/18(金)まで",
+            "action": "Re-date the Salesforce close into December, get a reply on the 24 to 27 Nov slots and name the decision maker.",
+            "gong_last_activity": null,
+            "has_gong": false,
+            "risks": [
+              "champion",
+              "slippage"
+            ]
+          },
+          {
+            "opp_name": "GENDA GiGO Entertainment Inc -",
+            "account": "GENDA GiGO Entertainment Inc",
+            "rep": "Younkyung Jeon",
+            "rep_short": "Younkyung",
+            "amount_jpy": 800000,
+            "salesforce_amount_jpy": 0,
+            "stage": "",
+            "close_date": null,
+            "director_call": "Upside",
+            "next_step": "",
+            "action": "",
+            "gong_last_activity": null,
+            "has_gong": false,
+            "risks": [],
+            "synthetic": true,
+            "note": "Chinese-SNS option. Not a Salesforce record. Counted only in the director upside total."
+          }
+        ],
+        "option_jpy": 800000
+      }
+    ]
+  },
+  "trials": [
+    {
+      "opp_name": "inglewood Co., Ltd. -",
+      "account": "inglewood Co., Ltd.",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 6000000,
+      "salesforce_amount_jpy": 6800000,
+      "stage": "Commit",
+      "close_date": "2026-12-31",
+      "director_call": "Commit",
+      "next_step": "",
+      "note": "The trial ran to 25 Nov.",
+      "from_risk_tag": false
+    },
+    {
+      "opp_name": "Shiba Park Hotel -",
+      "account": "Shiba Park Hotel",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 4000000,
+      "salesforce_amount_jpy": 4000000,
+      "stage": "Commit",
+      "close_date": "2026-12-31",
+      "director_call": "Commit",
+      "next_step": "資料をまず送って、トライアルの実施有無を確認、年度末に合わせた特別パッケージも提案できそうの旨伝える",
+      "note": "資料をまず送って、トライアルの実施有無を確認、年度末に合わせた特別パッケージも提案できそうの旨伝える",
+      "from_risk_tag": true
+    },
+    {
+      "opp_name": "Hoshino Resort - Public Relations Group Platform (100 Users) [Big Bet]",
+      "account": "【Tier 2 - Travel, Recreation】Hoshino Resort Co, Ltd",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 3600000,
+      "salesforce_amount_jpy": 3600000,
+      "stage": "Evaluate",
+      "close_date": "2026-12-11",
+      "director_call": "Most likely",
+      "next_step": "Offered：CEOの承認(12/8) ▶︎ 2026年12月15日スタート",
+      "note": "Offered：CEOの承認(12/8) ▶︎ 2026年12月15日スタート",
+      "from_risk_tag": true
+    },
+    {
+      "opp_name": "【Tier 2 - Manufacturing】BYD Auto Japan - PR",
+      "account": "【Tier 2 - Manufacturing】BYD Auto Japan",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 10000000,
+      "salesforce_amount_jpy": 10800000,
+      "stage": "Evaluate",
+      "close_date": "2026-12-31",
+      "director_call": "Most likely",
+      "next_step": "Offered ▶︎ CEO & 購買部の承認(来年にずれ込む可能性あり) + 特別パッケージ：12/18(金)まで",
+      "note": "Trial confirmed for 4-17 Nov; plans A ¥10.8M and B ¥15.6M presented.",
+      "from_risk_tag": false
+    },
+    {
+      "opp_name": "MSD K.K. -",
+      "account": "MSD K.K.",
+      "rep": "Norihide Kaseda",
+      "rep_short": "Norihide",
+      "amount_jpy": 6300000,
+      "salesforce_amount_jpy": 6300000,
+      "stage": "Qualified",
+      "close_date": "2026-12-18",
+      "director_call": "Upside",
+      "next_step": "Commit：トライアル開始日を確定、レクチャーMTGも確定",
+      "note": "Commit：トライアル開始日を確定、レクチャーMTGも確定",
+      "from_risk_tag": false
+    },
+    {
+      "opp_name": "JGC HOLDINGS CORPORATION -",
+      "account": "JGC HOLDINGS CORPORATION",
+      "rep": "Norihide Kaseda",
+      "rep_short": "Norihide",
+      "amount_jpy": 4500000,
+      "salesforce_amount_jpy": 4500000,
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "director_call": "Upside",
+      "next_step": "次回MTG：トライアルに向けて環境設定と操作方法説明(訪問)",
+      "note": "次回MTG：トライアルに向けて環境設定と操作方法説明(訪問)",
+      "from_risk_tag": false
+    },
+    {
+      "opp_name": "CARTA ZERO INC.  Explore; Mira API",
+      "account": "CARTA ZERO INC.",
+      "rep": "Ayumi Mantoku",
+      "rep_short": "Ayumi",
+      "amount_jpy": 10000000,
+      "salesforce_amount_jpy": 10000000,
+      "stage": "Evaluate",
+      "close_date": "2026-11-30",
+      "director_call": "Feeling lucky",
+      "next_step": "MCP trial after internal check on MW side",
+      "note": "MCP trial after internal check on MW side",
+      "from_risk_tag": false
+    },
+    {
+      "opp_name": "Asahi Broadcasting Corporation - MCP",
+      "account": "Asahi Broadcasting Corporation",
+      "rep": "Ayumi Mantoku",
+      "rep_short": "Ayumi",
+      "amount_jpy": 9600000,
+      "salesforce_amount_jpy": 9600000,
+      "stage": "Qualified",
+      "close_date": "2026-11-30",
+      "director_call": "Feeling lucky",
+      "next_step": "start MCP trial asap",
+      "note": "start MCP trial asap",
+      "from_risk_tag": false
+    },
+    {
+      "opp_name": "Mercedes-Benz Japan Co, Ltd",
+      "account": "Mercedes-Benz Japan Co, Ltd (Hakuhodo Inc.)",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 6000000,
+      "salesforce_amount_jpy": 6000000,
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "director_call": "Feeling lucky",
+      "next_step": "11/27までに判断：広報チームを巻き込む：11月24日 or 翌週からTrial利用",
+      "note": "11/27までに判断：広報チームを巻き込む：11月24日 or 翌週からTrial利用",
+      "from_risk_tag": true
+    },
+    {
+      "opp_name": "Animate Ltd.",
+      "account": "Animate Ltd.",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 3600000,
+      "salesforce_amount_jpy": 3600000,
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "director_call": "Feeling lucky",
+      "next_step": "Trial：(11/9-11/30) ▶︎ Trial総評MTG：日程調整",
+      "note": "Trial：(11/9-11/30) ▶︎ Trial総評MTG：日程調整",
+      "from_risk_tag": false
+    },
+    {
+      "opp_name": "Biko -",
+      "account": "Biko",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 3600000,
+      "salesforce_amount_jpy": 3600000,
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "director_call": "Feeling lucky",
+      "next_step": "内部利用での検討、まずはフォローと料金を送付、トライアルを打診",
+      "note": "内部利用での検討、まずはフォローと料金を送付、トライアルを打診",
+      "from_risk_tag": false
+    },
+    {
+      "opp_name": "Ikyu Corporation -",
+      "account": "Ikyu Corporation",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 3600000,
+      "salesforce_amount_jpy": 3600000,
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "director_call": "Feeling lucky",
+      "next_step": "まだMTG後のフォローができていない、19日に内容整理とトライアル打診",
+      "note": "まだMTG後のフォローができていない、19日に内容整理とトライアル打診",
+      "from_risk_tag": false
+    },
+    {
+      "opp_name": "Kärcher Japan -",
+      "account": "Kärcher Japan",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 3600000,
+      "salesforce_amount_jpy": 3600000,
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "director_call": "Feeling lucky",
+      "next_step": "次回デモの日程を確定する、もう一度フォロー",
+      "note": "Gong 23 Oct: on Hootsuite, wants risk alerts and competitor comparison, pricing asked for 5-6 users, two-week trial agreed for December.",
+      "from_risk_tag": false
+    },
+    {
+      "opp_name": "MAMMUT Sports Group Japan",
+      "account": "MAMMUT Sports Group Japan",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 3600000,
+      "salesforce_amount_jpy": 3600000,
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "director_call": "Feeling lucky",
+      "next_step": "社内検討：12/1まで ▶︎ Trial",
+      "note": "社内検討：12/1まで ▶︎ Trial",
+      "from_risk_tag": false
+    },
+    {
+      "opp_name": "UHA Mikakuto Co.,Ltd. -",
+      "account": "UHA Mikakuto Co.,Ltd.",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 3600000,
+      "salesforce_amount_jpy": 3600000,
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "director_call": "Feeling lucky",
+      "next_step": "",
+      "note": "Younkyung has offered trial slots for 1 to 7 Dec; he is taking it to his department head and no budget has been discussed.",
+      "from_risk_tag": false
+    },
+    {
+      "opp_name": "【Big Bet】Sansan, Inc.",
+      "account": "【Big Bet】Sansan, Inc.",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 3600000,
+      "salesforce_amount_jpy": 3600000,
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "director_call": "Feeling lucky",
+      "next_step": "vs Talkwalker | 価格勝負な気がする。",
+      "note": "¥3.6M, close 30 Nov; next step: check comparison status and propose a one-week trial.",
+      "from_risk_tag": false
+    },
+    {
+      "opp_name": "Tobu Department Store Co, Ltd -",
+      "account": "Tobu Department Store Co, Ltd",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 2500000,
+      "salesforce_amount_jpy": 2500000,
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "director_call": "Feeling lucky",
+      "next_step": "Oct 22:トライアルに向けたメールを送る、レクチャーの日程も打診",
+      "note": "Oct 22:トライアルに向けたメールを送る、レクチャーの日程も打診",
+      "from_risk_tag": true
+    },
+    {
+      "opp_name": "WEEVA -",
+      "account": "WEEVA",
+      "rep": "Gabriel Pradipta David Galvano",
+      "rep_short": "Gabriel",
+      "amount_jpy": 2500000,
+      "salesforce_amount_jpy": 2500000,
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "director_call": "Feeling lucky",
+      "next_step": "バリュー提供、ROI→トライアル",
+      "note": "バリュー提供、ROI→トライアル",
+      "from_risk_tag": true
+    },
+    {
+      "opp_name": "ENRICH -",
+      "account": "ENRICH",
+      "rep": "Gabriel Pradipta David Galvano",
+      "rep_short": "Gabriel",
+      "amount_jpy": 1800000,
+      "salesforce_amount_jpy": 1800000,
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "director_call": "Feeling lucky",
+      "next_step": "ゴール設定、バリューを感じさせる→ Trial",
+      "note": "ゴール設定、バリューを感じさせる→ Trial",
+      "from_risk_tag": true
+    }
+  ],
+  "progression": {
+    "definition": "Open Q4 deals by Salesforce stage, plus Closed Won quota credit. Yen on open stages is the Salesforce amount. Booked is approved quota credit.",
+    "stages": [
+      {
+        "stage": "Qualified",
+        "count": 26,
+        "amount_jpy": 98800000
+      },
+      {
+        "stage": "Evaluate",
+        "count": 7,
+        "amount_jpy": 37240000
+      },
+      {
+        "stage": "Commit",
+        "count": 2,
+        "amount_jpy": 10800000
+      },
+      {
+        "stage": "Booked",
+        "count": 11,
+        "amount_jpy": 25836364
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "severity": "high",
+      "kind": "expired_close",
+      "title": "CARTA ZERO INC. close date has passed",
+      "detail": "Salesforce still closes 2026-11-30. Re-date it before the month view is used.",
+      "amount_jpy": 10000000,
+      "deal_key": "CARTA ZERO INC.  Explore; Mira API",
+      "account": "CARTA ZERO INC.",
+      "rep_short": "Ayumi"
+    },
+    {
+      "severity": "high",
+      "kind": "expired_close",
+      "title": "Asahi Broadcasting Corporation close date has passed",
+      "detail": "Salesforce still closes 2026-11-30. Re-date it before the month view is used.",
+      "amount_jpy": 9600000,
+      "deal_key": "Asahi Broadcasting Corporation - MCP",
+      "account": "Asahi Broadcasting Corporation",
+      "rep_short": "Ayumi"
+    },
+    {
+      "severity": "high",
+      "kind": "inactivity",
+      "title": "MSD K.K. has no live trail",
+      "detail": "Norihide to log the real status or explain this week; without evidence of a trial start it stays out of the forecast.",
+      "amount_jpy": 6300000,
+      "deal_key": "MSD K.K. -",
+      "account": "MSD K.K.",
+      "rep_short": "Norihide"
+    },
+    {
+      "severity": "high",
+      "kind": "amount_gap",
+      "title": "inglewood Co., Ltd. amount differs",
+      "detail": "Director call carries ¥6,000,000 and Salesforce shows ¥6,800,000.",
+      "amount_jpy": 800000,
+      "deal_key": "inglewood Co., Ltd. -",
+      "account": "inglewood Co., Ltd.",
+      "rep_short": "Younkyung"
+    },
+    {
+      "severity": "high",
+      "kind": "amount_gap",
+      "title": "【Tier 2 - Manufacturing】BYD Auto Japan amount differs",
+      "detail": "Director call carries ¥10,000,000 and Salesforce shows ¥10,800,000.",
+      "amount_jpy": 800000,
+      "deal_key": "【Tier 2 - Manufacturing】BYD Auto Japan - PR",
+      "account": "【Tier 2 - Manufacturing】BYD Auto Japan",
+      "rep_short": "Yuji"
+    },
+    {
+      "severity": "watch",
+      "kind": "unassessed",
+      "title": "9 new Q4 deals are unassessed",
+      "detail": "株式会社ジャパン・プロゴルフツアー, Ferrari Japan, Biko, MAMMUT Sports Group Japan, Roams Inc., ASOVIEW Inc., 一般社団法人零和会 (Clinic Zero Plus), Daily Information Co.Ltd., giftee",
+      "amount_jpy": 30200000,
+      "deal_key": null,
+      "account": null,
+      "rep_short": null
+    },
+    {
+      "severity": "watch",
+      "kind": "pushed",
+      "title": "Meiji Gakuin University left Q4",
+      "detail": "Norihide moved the close from 2026-12-31 to 2027-03-31.",
+      "amount_jpy": 2400000,
+      "deal_key": null,
+      "account": null,
+      "rep_short": null
+    },
+    {
+      "severity": "watch",
+      "kind": "pushed",
+      "title": "Ohta's Isan Co., Ltd left Q4",
+      "detail": "Norihide moved the close from 2026-12-25 to 2027-01-31.",
+      "amount_jpy": 1800000,
+      "deal_key": null,
+      "account": null,
+      "rep_short": null
+    },
+    {
+      "severity": "watch",
+      "kind": "strength_mismatch",
+      "title": "5 director calls disagree with Salesforce strength",
+      "detail": "MSD K.K. (Upside vs Strong), JGC HOLDINGS CORPORATION (Upside vs Strong), Niwaka (Upside vs Strong), Shiga Bank (Most likely vs Commit), GENDA GiGO Entertainment Inc (Most likely vs Commit)",
+      "amount_jpy": null,
+      "deal_key": null,
+      "account": null,
+      "rep_short": null
+    },
+    {
+      "severity": "watch",
+      "kind": "no_gong",
+      "title": "No Gong on 6 director calls",
+      "detail": "【Tier 2 - Manufacturing】BYD Auto Japan, inglewood Co., Ltd., MSD K.K., JGC HOLDINGS CORPORATION, Shiba Park Hotel, Niwaka",
+      "amount_jpy": null,
+      "deal_key": null,
+      "account": null,
+      "rep_short": null
+    },
+    {
+      "severity": "watch",
+      "kind": "spec_gate",
+      "title": "The 3-of-4 spec passes no open deal",
+      "detail": "35 open deals are still 3-of-4 unknown, so the spec forecast equals booked. The ladder on this board is the director call.",
+      "amount_jpy": null,
+      "deal_key": null,
+      "account": null,
+      "rep_short": null
+    },
+    {
+      "severity": "watch",
+      "kind": "no_bookings",
+      "title": "Two sellers have no booked credit",
+      "detail": "Gabriel ¥16.5M open; Ayumi ¥19.6M open",
+      "amount_jpy": null,
+      "deal_key": null,
+      "account": null,
+      "rep_short": null
+    }
+  ],
+  "feed": [
+    {
+      "date": "2026-12-07",
+      "kind": "meeting",
+      "source": "salesforce",
+      "title": "【Tier 1 - Travel, Recreation & Leisure】Fujikyuko Co.",
+      "detail": "Yuji · Email",
+      "deal_key": null
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "meeting",
+      "source": "salesforce",
+      "title": "NOVARCA Inc.",
+      "detail": "Gabriel · Email",
+      "deal_key": null
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "meeting",
+      "source": "salesforce",
+      "title": "KOREAZINC CO., LTD",
+      "detail": "Younkyung · Inbound",
+      "deal_key": null
+    },
+    {
+      "date": "2026-12-02",
+      "kind": "meeting",
+      "source": "salesforce",
+      "title": "【Tier 3 - Pharmaceuticals】FUJI YAKUHIN CO., LTD",
+      "detail": "Yuji · Email",
+      "deal_key": null
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "meeting",
+      "source": "salesforce",
+      "title": "【Tier 1 - Sports】YONEX",
+      "detail": "Yuji · Email",
+      "deal_key": null
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "meeting",
+      "source": "salesforce",
+      "title": "【Tier 1 - BFSI】Muninova Corporation (Aiful)",
+      "detail": "Yuji · Email",
+      "deal_key": null
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "meeting",
+      "source": "salesforce",
+      "title": "[CA Freeze] Pia Corporation",
+      "detail": "Younkyung · Email",
+      "deal_key": null
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "change",
+      "source": "salesforce",
+      "title": "inglewood Co., Ltd.",
+      "detail": "Younkyung · Salesforce strength Strong → Commit",
+      "deal_key": null
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "change",
+      "source": "salesforce",
+      "title": "Shiba Park Hotel",
+      "detail": "Younkyung · Salesforce strength Strong → Commit",
+      "deal_key": null
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "change",
+      "source": "salesforce",
+      "title": "Ohta's Isan Co., Ltd",
+      "detail": "Norihide · close 2026-12-25 → 2027-01-31",
+      "deal_key": null
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "change",
+      "source": "salesforce",
+      "title": "Meiji Gakuin University",
+      "detail": "Norihide · close 2026-12-31 → 2027-03-31",
+      "deal_key": null
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "meeting",
+      "source": "salesforce",
+      "title": "【Big Bet】Milbon Co, Ltd",
+      "detail": "Yuji · Email",
+      "deal_key": null
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "booked",
+      "source": "salesforce",
+      "title": "PlatinumGames Inc.",
+      "detail": "Younkyung · closed won · ¥3,600,000",
+      "deal_key": null
+    },
+    {
+      "date": "2026-11-11",
+      "kind": "booked",
+      "source": "salesforce",
+      "title": "Beacon Communications for HARIBO Japan",
+      "detail": "Yuji · closed won · ¥2,400,000",
+      "deal_key": null
+    },
+    {
+      "date": "2026-11-09",
+      "kind": "booked",
+      "source": "salesforce",
+      "title": "Kakaku.com, Inc.",
+      "detail": "Younkyung · closed won · ¥5,400,000",
+      "deal_key": null
+    },
+    {
+      "date": "2026-10-23",
+      "kind": "gong",
+      "source": "gong",
+      "title": "Kärcher Japan",
+      "detail": "Report hand-over with the web team: on Hootsuite, wants risk alerts and competitor comparison; pricing asked for 5–6 users; two-week trial agreed for December.",
+      "deal_key": "Kärcher Japan -"
+    },
+    {
+      "date": "2026-10-01",
+      "kind": "gong",
+      "source": "gong",
+      "title": "CARTA ZERO INC.",
+      "detail": "Tool consolidation check: X data access, download limits, spam exclusion; decision by end of October; Quid and Talkwalker named; renewal at risk.",
+      "deal_key": "CARTA ZERO INC.  Explore; Mira API"
+    },
+    {
+      "date": "2026-09-30",
+      "kind": "gong",
+      "source": "gong",
+      "title": "GENDA GiGO Entertainment Inc",
+      "detail": "Trial wrap-up: valued insight beyond PV but too busy to use fully; asked for costs to be re-explained; gaps on TV exposure and Chinese SNS; Sprout mentioned.",
+      "deal_key": "GENDA GiGO Entertainment Inc -"
+    },
+    {
+      "date": "2026-09-16",
+      "kind": "gong",
+      "source": "gong",
+      "title": "CARTA ZERO INC.",
+      "detail": "MCP implementation: consolidate contracts post-merger; Talkwalker named; churn risk flagged.",
+      "deal_key": "CARTA ZERO INC.  Explore; Mira API"
+    },
+    {
+      "date": "2026-09-14",
+      "kind": "gong",
+      "source": "gong",
+      "title": "Shiga Bank",
+      "detail": "Trial results: wants real-time alerts and dashboards; considering Plan II at ¥1.8M; implementation aimed at December or January; support offered for internal approval.",
+      "deal_key": "Shiga Bank -"
+    },
+    {
+      "date": "2026-09-01",
+      "kind": "gong",
+      "source": "gong",
+      "title": "【Tier 2 - Travel, Recreation】Hoshino Resort Co, Ltd",
+      "detail": "Pre-trial alignment: keyword setup, logo/video/audio recognition, ad-conversion customisation, influencer analysis; high interest in advanced features.",
+      "deal_key": "Hoshino Resort - Public Relations Group Platform (100 Users) [Big Bet]"
+    },
+    {
+      "date": "2026-08-31",
+      "kind": "gong",
+      "source": "gong",
+      "title": "Shiga Bank",
+      "detail": "Mid-trial: useful for risk and PR measurement; asked about payment process and ad-equivalency logic.",
+      "deal_key": "Shiga Bank -"
+    },
+    {
+      "date": "2026-08-26",
+      "kind": "gong",
+      "source": "gong",
+      "title": "GENDA GiGO Entertainment Inc",
+      "detail": "Discovery demo: budget band ¥300k–500k/month discussed.",
+      "deal_key": "GENDA GiGO Entertainment Inc -"
+    },
+    {
+      "date": "2026-08-20",
+      "kind": "gong",
+      "source": "gong",
+      "title": "Shiga Bank",
+      "detail": "Trial kickoff: crisis detection, competitor clipping.",
+      "deal_key": "Shiga Bank -"
+    },
+    {
+      "date": "2026-07-27",
+      "kind": "gong",
+      "source": "gong",
+      "title": "Shiga Bank",
+      "detail": "Discovery: no cost issues noted; August trial agreed.",
+      "deal_key": "Shiga Bank -"
+    },
+    {
+      "date": "2026-07-07",
+      "kind": "gong",
+      "source": "gong",
+      "title": "【Tier 2 - Travel, Recreation】Hoshino Resort Co, Ltd",
+      "detail": "AI features demo and reintroduction: multiple information-gathering processes, goal-setting on ad conversion value; pricing concern noted; positive attitude to reconsidering Meltwater.",
+      "deal_key": "Hoshino Resort - Public Relations Group Platform (100 Users) [Big Bet]"
+    }
+  ],
+  "deals": {
+    "【Tier 2 - Manufacturing】BYD Auto Japan - PR": {
+      "opp_name": "【Tier 2 - Manufacturing】BYD Auto Japan - PR",
+      "account": "【Tier 2 - Manufacturing】BYD Auto Japan",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 10800000,
+      "director_amount_jpy": 10000000,
+      "amount_note": "Salesforce amount. The 30 Nov ladder used ¥10,000,000.",
+      "stage": "Evaluate",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Most likely",
+      "sf_forecast_strength": "Strong",
+      "next_step": "Offered ▶︎ CEO & 購買部の承認(来年にずれ込む可能性あり) + 特別パッケージ：12/18(金)まで",
+      "action": "Record the trial dates and a decision date in Salesforce; book the post-trial review for 18-19 Nov so a December signature is possible.",
+      "evidence": "Director decision 26 Nov 2026: carried at ¥10.0M against ¥10.8M in Salesforce; stays Strong on the most-likely list. Director decision 2 Nov: moved from the upside list to most likely. Salesforce 1 Nov: ¥10.8M, Evaluate, Feeling Lucky, close 31 Dec. Trial confirmed for 4-17 Nov; plans A ¥10.8M and B ¥15.6M presented. No next step recorded in Salesforce.",
+      "risks": [
+        "budget",
+        "procurement"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "No Competitor",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-30",
+      "gong": [],
+      "email": [
+        {
+          "date": "26-31 Oct",
+          "note": "Trial confirmed for 4-17 Nov; plan A ¥10.8M and plan B ¥15.6M presented."
+        }
+      ],
+      "unassessed": false,
+      "expired": false
+    },
+    "CARTA ZERO INC.  Explore; Mira API": {
+      "opp_name": "CARTA ZERO INC.  Explore; Mira API",
+      "account": "CARTA ZERO INC.",
+      "rep": "Ayumi Mantoku",
+      "rep_short": "Ayumi",
+      "amount_jpy": 10000000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Evaluate",
+      "close_date": "2026-11-30",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Strong",
+      "next_step": "MCP trial after internal check on MW side",
+      "action": "Use the 6 Nov meeting to get a written decision timeline and the Talkwalker notice date; move close to 15 Dec if the decision is December.",
+      "evidence": "Director decision 23 Nov 2026: removed from the upside list (now Feeling lucky). Salesforce 1 Nov: ¥10M, Evaluate, Feeling Lucky, close 30 Nov. Email: tool-switch meeting set for 6 Nov 10:00 with six attendees; Talkwalker renewal falls at end of December, so the decision window is November.",
+      "risks": [
+        "competition",
+        "budget",
+        "slippage"
+      ],
+      "flags": [
+        "expired close date",
+        "3-of-4 unknown",
+        "mismatch"
+      ],
+      "competitor": "Talkwalker",
+      "gong_last_activity": "2026-10-01",
+      "sf_last_activity": "2026-09-11",
+      "gong": [
+        {
+          "date": "2026-10-01",
+          "note": "Tool consolidation check: X data access, download limits, spam exclusion; decision by end of October; Quid and Talkwalker named; renewal at risk."
+        },
+        {
+          "date": "2026-09-16",
+          "note": "MCP implementation: consolidate contracts post-merger; Talkwalker named; churn risk flagged."
+        }
+      ],
+      "email": [
+        {
+          "date": "2026-10-30",
+          "note": "Tool-switch meeting fixed for 6 Nov 10:00 with six customer attendees; Talkwalker renewal falls at end of December."
+        },
+        {
+          "date": "2026-10-20",
+          "note": "CXC division told add-on can start within 2 business days of signature; asked for target start date."
+        },
+        {
+          "date": "2026-10-19",
+          "note": "CXC asks about add-on start timing and pro-rata."
+        },
+        {
+          "date": "2026-10-08",
+          "note": "Quote for CXC division (5 accounts or Explore+) sent."
+        }
+      ],
+      "unassessed": false,
+      "expired": true
+    },
+    "Asahi Broadcasting Corporation - MCP": {
+      "opp_name": "Asahi Broadcasting Corporation - MCP",
+      "account": "Asahi Broadcasting Corporation",
+      "rep": "Ayumi Mantoku",
+      "rep_short": "Ayumi",
+      "amount_jpy": 9600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-11-30",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "start MCP trial asap",
+      "action": "One more executive-level touch; otherwise move to Q1.",
+      "evidence": "MCP trial contract draft with the customer since 1 Sep; no reply since 9 Sep despite a 29 Sep chase and the 27 Oct forum invitation. Close 30 Nov is not credible without a signed trial.",
+      "risks": [
+        "inactivity",
+        "slippage"
+      ],
+      "flags": [
+        "expired close date",
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-09-29",
+      "gong": [],
+      "email": [
+        {
+          "date": "2026-09-29",
+          "note": "Meltwater chased MCP trial contract status; invited to 27 Oct Intelligence Forum."
+        },
+        {
+          "date": "2026-09-09",
+          "note": "Customer: ABC TV also wants API; requested API spec and samples."
+        }
+      ],
+      "unassessed": false,
+      "expired": true
+    },
+    "inglewood Co., Ltd. -": {
+      "opp_name": "inglewood Co., Ltd. -",
+      "account": "inglewood Co., Ltd.",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 6800000,
+      "director_amount_jpy": 6000000,
+      "amount_note": "Salesforce amount. The 30 Nov ladder used ¥6,000,000.",
+      "stage": "Commit",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Commit",
+      "sf_forecast_strength": "Commit",
+      "next_step": "",
+      "action": "Confirm the decision maker and the data-handling sign-off from the 26 Nov call, then send the order form at ¥6.0M.",
+      "evidence": "Director decision 26 Nov 2026: moved from the upside list to Commit at ¥6.0M (Salesforce still shows ¥6.8M, so ask Younkyung to update the record). ¥6.0M a year is ¥500k a month, which matches the customer's own target of about ¥500k a month for at least 5 users. Their IT team was still reviewing our AI data-handling answers and the decision maker still needed to be named on the 26 Nov 14:00 call. The trial ran to 25 Nov.",
+      "risks": [
+        "procurement",
+        "budget"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "Unknown Competitor",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-30",
+      "gong": [],
+      "email": [
+        {
+          "date": "Nov 2026",
+          "note": "Customer target at least 5 users at about ¥500k a month; IT team reviewing AI data-handling answers; two senior contacts join 26 Nov 14:00; trial runs to 25 Nov."
+        }
+      ],
+      "unassessed": false,
+      "expired": false
+    },
+    "株式会社ジャパン・プロゴルフツアー -": {
+      "opp_name": "株式会社ジャパン・プロゴルフツアー -",
+      "account": "株式会社ジャパン・プロゴルフツアー",
+      "rep": "Norihide Kaseda",
+      "rep_short": "Norihide",
+      "amount_jpy": 6600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-25",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "",
+      "action": "Qualify, record the next step, and bring to the next director review.",
+      "evidence": "New in Salesforce (Feeling Lucky, Qualified, created 2026-11-24); not yet assessed by the director.",
+      "risks": [
+        "hygiene"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "unassessed"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-30",
+      "gong": [],
+      "email": [],
+      "unassessed": true,
+      "expired": false
+    },
+    "MSD K.K. -": {
+      "opp_name": "MSD K.K. -",
+      "account": "MSD K.K.",
+      "rep": "Norihide Kaseda",
+      "rep_short": "Norihide",
+      "amount_jpy": 6300000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-18",
+      "quarter": "2026-Q4",
+      "director_call": "Upside",
+      "sf_forecast_strength": "Strong",
+      "next_step": "Commit：トライアル開始日を確定、レクチャーMTGも確定",
+      "action": "Norihide to log the real status or explain this week; without evidence of a trial start it stays out of the forecast.",
+      "evidence": "Director decision 26 Nov 2026: moved from Feeling lucky to the upside list. Director review 23 Nov 2026: not forecastable as it stands, moved from most likely to Feeling lucky. There are no emails, calls or contacts in Salesforce or Gong, only a meeting on 9 Oct. Either it is all happening outside the systems or it has stalled. Salesforce shows Strong, ¥6.3M, close 18 Dec.",
+      "risks": [
+        "champion",
+        "inactivity"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "not forecast",
+        "mismatch"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-25",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Ferrari Japan": {
+      "opp_name": "Ferrari Japan",
+      "account": "Ferrari Japan",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 6000000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "Ferrari APAC 確認 + Meltwater 社内確認",
+      "action": "Qualify, record the next step, and bring to the next director review.",
+      "evidence": "New in Salesforce (Feeling Lucky, Qualified, created 2026-11-09); not yet assessed by the director.",
+      "risks": [
+        "hygiene"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "unassessed"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-12",
+      "gong": [],
+      "email": [],
+      "unassessed": true,
+      "expired": false
+    },
+    "Medecins Sans Frontieres  MSFJapan -": {
+      "opp_name": "Medecins Sans Frontieres  MSFJapan -",
+      "account": "Medecins Sans Frontieres MSFJapan",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 6000000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "",
+      "action": "Re-engage or close out.",
+      "evidence": "No activity since 13 Jul; no next step; SPICCEDD 0.",
+      "risks": [
+        "inactivity",
+        "hygiene"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-01",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Mercedes-Benz Japan Co, Ltd": {
+      "opp_name": "Mercedes-Benz Japan Co, Ltd",
+      "account": "Mercedes-Benz Japan Co, Ltd (Hakuhodo Inc.)",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 6000000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "11/27までに判断：広報チームを巻き込む：11月24日 or 翌週からTrial利用",
+      "action": "Lock the trial start at 24 Nov with the PR team in the room; agree the decision date before the trial begins so a December signature is possible.",
+      "evidence": "Director decision 23 Nov 2026: moved from most likely back to Feeling lucky. Created 4 Nov via Hakuhodo at ¥6.0M, qualified 5 Nov; next step: bring in the PR team, trial from 24 Nov or the following week; close 31 Dec.",
+      "risks": [
+        "trial",
+        "champion"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-25",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Video Research Ltd": {
+      "opp_name": "Video Research Ltd",
+      "account": "【Tier 4 - Software】Video Research Ltd",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 6000000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Evaluate",
+      "close_date": "2026-12-18",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "Validating Company details with client and waiting for OC signature",
+      "action": "Re-date or close; no October customer contact.",
+      "evidence": "Salesforce 1 Nov: category downgraded Strong to Feeling Lucky; close 31 Oct (past); next step still 'waiting for OC signature' from September; last activity 11 Sep.",
+      "risks": [
+        "budget",
+        "champion",
+        "slippage"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "Unknown Competitor",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-04",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "JGC HOLDINGS CORPORATION -": {
+      "opp_name": "JGC HOLDINGS CORPORATION -",
+      "account": "JGC HOLDINGS CORPORATION",
+      "rep": "Norihide Kaseda",
+      "rep_short": "Norihide",
+      "amount_jpy": 4500000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Upside",
+      "sf_forecast_strength": "Strong",
+      "next_step": "次回MTG：トライアルに向けて環境設定と操作方法説明(訪問)",
+      "action": "Start the paperwork (legal intake, ringi) during the trial rather than after the 11 Dec review, or re-date the close to January.",
+      "evidence": "Director decision 26 Nov 2026: moved from Feeling lucky to the upside list. Director review 23 Nov 2026: Strong is premature, moved from most likely to Feeling lucky. The trial has not started: kickoff is 3 Dec, with reviews on 7 and 11 Dec. Two PR contacts have sent 10 trial users. No contract discussion yet, and a final review on 11 Dec leaves about a week before the customer's legal team goes on leave. Forecast January unless the paperwork starts during the trial.",
+      "risks": [
+        "procurement",
+        "slippage"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "not forecast",
+        "mismatch"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-12-02",
+      "gong": [],
+      "email": [
+        {
+          "date": "Nov 2026",
+          "note": "Trial kickoff 3 Dec, reviews 7 and 11 Dec; 10 trial users sent; no contract discussion yet."
+        }
+      ],
+      "unassessed": false,
+      "expired": false
+    },
+    "Shiba Park Hotel -": {
+      "opp_name": "Shiba Park Hotel -",
+      "account": "Shiba Park Hotel",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 4000000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Commit",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Commit",
+      "sf_forecast_strength": "Commit",
+      "next_step": "資料をまず送って、トライアルの実施有無を確認、年度末に合わせた特別パッケージも提案できそうの旨伝える",
+      "action": "Send the one-year contract at ¥4.0M, fix the trial account's SNS login and settle the year-two price before the 27 Nov review.",
+      "evidence": "Update 30 Nov 2026 (Jake): the customer has committed. Director review 23 Nov 2026: upgraded from Feeling lucky to Commit. The customer's PR Director said ¥4.0M a year already has internal approval and asked Younkyung to send a one-year contract at that price. The one open point is year two, because the customer was told the discount applies to year one only. The trial account's SNS login is still not working. Mid-trial review is 27 Nov at 12:00.",
+      "risks": [
+        "trial",
+        "budget"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "Unknown Competitor",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-26",
+      "gong": [],
+      "email": [
+        {
+          "date": "Nov 2026",
+          "note": "PR Director: ¥4.0M a year already has internal approval; asked for a one-year contract at that price; year-two discount still open; trial SNS login failing; mid-trial review 27 Nov 12:00."
+        }
+      ],
+      "unassessed": false,
+      "expired": false
+    },
+    "Iconia Hospitality - Platform": {
+      "opp_name": "Iconia Hospitality - Platform",
+      "account": "【Tier 2 - Travel & Recreation】MYSTAYS HOTEL MANAGEMENT Co., Ltd",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 3840000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Evaluate",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Strong",
+      "next_step": "",
+      "action": "Record next step and decision date; otherwise downgrade.",
+      "evidence": "SFDC Strong / Evaluate, SPICCEDD 47.8, unknown competitor, no next step recorded, last activity 23 Sep.",
+      "risks": [
+        "champion",
+        "competition"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "mismatch"
+      ],
+      "competitor": "Unknown Competitor",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-08",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Animate Ltd.": {
+      "opp_name": "Animate Ltd.",
+      "account": "Animate Ltd.",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 3600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "Trial：(11/9-11/30) ▶︎ Trial総評MTG：日程調整",
+      "action": "Qualify at the 9 Nov meeting; Dec close is tight.",
+      "evidence": "Re-created 25 Sep after an earlier opportunity was closed lost 28 Sep; meeting logged 9 Nov.",
+      "risks": [
+        "hygiene"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-12-02",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Biko -": {
+      "opp_name": "Biko -",
+      "account": "Biko",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 3600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "内部利用での検討、まずはフォローと料金を送付、トライアルを打診",
+      "action": "Qualify, record the next step, and bring to the next director review.",
+      "evidence": "New in Salesforce (Feeling Lucky, Qualified, created 2026-11-02); not yet assessed by the director.",
+      "risks": [
+        "hygiene"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "unassessed"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-12-01",
+      "gong": [],
+      "email": [],
+      "unassessed": true,
+      "expired": false
+    },
+    "Ikyu Corporation -": {
+      "opp_name": "Ikyu Corporation -",
+      "account": "Ikyu Corporation",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 3600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "まだMTG後のフォローができていない、19日に内容整理とトライアル打診",
+      "action": "Send trial proposal.",
+      "evidence": "New since 6 Oct (created 1 Oct, Jeon). ¥3.6M, close 31 Dec; post-meeting follow-up and trial proposal still pending.",
+      "risks": [
+        "slippage"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-12",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Kärcher Japan -": {
+      "opp_name": "Kärcher Japan -",
+      "account": "Kärcher Japan",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 3600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "次回デモの日程を確定する、もう一度フォロー",
+      "action": "Pull the trial into November; a December trial cannot close in Q4.",
+      "evidence": "Director decision 23 Nov 2026: removed from the upside list (now Feeling lucky). Salesforce 1 Nov: ¥3.6M, Feeling Lucky, close 31 Dec; next step: fix the next demo date, follow up again. Gong 23 Oct: on Hootsuite, wants risk alerts and competitor comparison, pricing asked for 5-6 users, two-week trial agreed for December.",
+      "risks": [
+        "slippage"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": "2026-10-23",
+      "sf_last_activity": "2026-11-30",
+      "gong": [
+        {
+          "date": "2026-10-23",
+          "note": "Report hand-over with the web team: on Hootsuite, wants risk alerts and competitor comparison; pricing asked for 5–6 users; two-week trial agreed for December."
+        }
+      ],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "MAMMUT Sports Group Japan": {
+      "opp_name": "MAMMUT Sports Group Japan",
+      "account": "MAMMUT Sports Group Japan",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 3600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "社内検討：12/1まで ▶︎ Trial",
+      "action": "Qualify, record the next step, and bring to the next director review.",
+      "evidence": "New in Salesforce (Feeling Lucky, Qualified, created 2026-11-09); not yet assessed by the director.",
+      "risks": [
+        "hygiene"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "unassessed"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-18",
+      "gong": [],
+      "email": [],
+      "unassessed": true,
+      "expired": false
+    },
+    "UHA Mikakuto Co.,Ltd. -": {
+      "opp_name": "UHA Mikakuto Co.,Ltd. -",
+      "account": "UHA Mikakuto Co.,Ltd.",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 3600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "",
+      "action": "Re-date the Salesforce close to January or later and secure a trial slot in the 1 to 7 Dec window.",
+      "evidence": "Director review 23 Nov 2026: move to January or later. The customer contact has not replied since the 6 Nov meeting. Younkyung has offered trial slots for 1 to 7 Dec; he is taking it to his department head and no budget has been discussed.",
+      "risks": [
+        "champion",
+        "budget"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-26",
+      "gong": [],
+      "email": [
+        {
+          "date": "2026-11-06",
+          "note": "Meeting held; no reply since; trial slots 1 to 7 Dec offered; contact taking it to his department head; no budget discussed."
+        }
+      ],
+      "unassessed": false,
+      "expired": false
+    },
+    "【Big Bet】Sansan, Inc.": {
+      "opp_name": "【Big Bet】Sansan, Inc.",
+      "account": "【Big Bet】Sansan, Inc.",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 3600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "vs Talkwalker | 価格勝負な気がする。",
+      "action": "Run the trial in early November.",
+      "evidence": "New since 6 Oct (created 14 Oct, Yuji). ¥3.6M, close 30 Nov; next step: check comparison status and propose a one-week trial.",
+      "risks": [
+        "competition",
+        "slippage"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-26",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Aoyama Trading Co, Ltd - - Platform": {
+      "opp_name": "Aoyama Trading Co, Ltd - - Platform",
+      "account": "【Tier 1 - Retail】Aoyama Trading Co, Ltd",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 3600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-18",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "Still stuck of establishing value and ROI. We have engaged with the EB which is good but still need overall conses from the team as we are multithreading. Setting up next meeting after GW",
+      "action": "Move close date; needs a value workshop, not a follow-up.",
+      "evidence": "Stuck on value and ROI; economic buyer engaged but consensus missing; created March; close 31 Oct.",
+      "risks": [
+        "champion",
+        "budget",
+        "slippage"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-30",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Hoshino Resort - Public Relations Group Platform (100 Users) [Big Bet]": {
+      "opp_name": "Hoshino Resort - Public Relations Group Platform (100 Users) [Big Bet]",
+      "account": "【Tier 2 - Travel, Recreation】Hoshino Resort Co, Ltd",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 3600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Evaluate",
+      "close_date": "2026-12-11",
+      "quarter": "2026-Q4",
+      "director_call": "Most likely",
+      "sf_forecast_strength": "Strong",
+      "next_step": "Offered：CEOの承認(12/8) ▶︎ 2026年12月15日スタート",
+      "action": "Land the Instagram proof on 4 Nov, then ask for the order form against the ¥3.6M proposal for a November signature.",
+      "evidence": "Director decision 2 Nov: forecast now carries the Salesforce value of ¥3.6M (Explore+ package at about ¥300k per month), replacing the ¥12M record. 28 Oct meeting held: 30-facility list received, Instagram difference results due around 4 Nov, Explore+ proposal sent 30 Oct. Close 30 Nov; Strong.",
+      "risks": [
+        "slippage",
+        "trial"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "Other",
+      "gong_last_activity": "2026-09-01",
+      "sf_last_activity": "2026-11-30",
+      "gong": [
+        {
+          "date": "2026-09-01",
+          "note": "Pre-trial alignment: keyword setup, logo/video/audio recognition, ad-conversion customisation, influencer analysis; high interest in advanced features."
+        },
+        {
+          "date": "2026-07-07",
+          "note": "AI features demo and reintroduction: multiple information-gathering processes, goal-setting on ad conversion value; pricing concern noted; positive attitude to reconsidering Meltwater."
+        }
+      ],
+      "email": [
+        {
+          "date": "2026-10-30",
+          "note": "Explore+ proposal sent; saving pitch framed as ¥500k to ¥300k per month."
+        },
+        {
+          "date": "2026-10-28",
+          "note": "Proposal meeting held; 30-facility list received; Instagram difference results promised around 4 Nov."
+        },
+        {
+          "date": "2026-10-26",
+          "note": "Confirmed 28 Oct 15:00 proposal meeting."
+        },
+        {
+          "date": "2026-10-23",
+          "note": "Two reaction reports shared (new facilities, 22 Oct release)."
+        },
+        {
+          "date": "2026-10-19",
+          "note": "Explore+ recommendation and plan comparison sent; customer defers a week for a press event."
+        }
+      ],
+      "unassessed": false,
+      "expired": false
+    },
+    "iNova Pharmaceuticals Japan - Platform": {
+      "opp_name": "iNova Pharmaceuticals Japan - Platform",
+      "account": "【Tier 4 - Pharmaceuticals - - DEC】iNova Pharmaceuticals Japan",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 3600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Strong",
+      "next_step": "Aligning with global team - awaiting final approval",
+      "action": "Re-qualify or move out of Q4; current Strong category overstates it.",
+      "evidence": "SFDC Strong but last activity 28 Apr 2026 (over five months). Awaiting global approval.",
+      "risks": [
+        "inactivity",
+        "procurement",
+        "hygiene"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "mismatch"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-08",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Roams Inc. -": {
+      "opp_name": "Roams Inc. -",
+      "account": "Roams Inc.",
+      "rep": "Gabriel Pradipta David Galvano",
+      "rep_short": "Gabriel",
+      "amount_jpy": 2800000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "",
+      "action": "Qualify, record the next step, and bring to the next director review.",
+      "evidence": "New in Salesforce (Feeling Lucky, Qualified, created 2026-11-25); not yet assessed by the director.",
+      "risks": [
+        "hygiene"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "unassessed"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-27",
+      "gong": [],
+      "email": [],
+      "unassessed": true,
+      "expired": false
+    },
+    "Tobu Department Store Co, Ltd -": {
+      "opp_name": "Tobu Department Store Co, Ltd -",
+      "account": "Tobu Department Store Co, Ltd",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 2500000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "Oct 22:トライアルに向けたメールを送る、レクチャーの日程も打診",
+      "action": "Start trial in October.",
+      "evidence": "Sending trial email and proposing a lecture date.",
+      "risks": [
+        "trial"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-03",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "WEEVA -": {
+      "opp_name": "WEEVA -",
+      "account": "WEEVA",
+      "rep": "Gabriel Pradipta David Galvano",
+      "rep_short": "Gabriel",
+      "amount_jpy": 2500000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "バリュー提供、ROI→トライアル",
+      "action": "Run trial; move close to December.",
+      "evidence": "New since 6 Oct (created 15 Oct, Galvano). ¥2.5M, close 31 Oct; Gong 20 Oct demo agreed a two-week trial; Brandwatch named.",
+      "risks": [
+        "trial",
+        "competition"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "Brandwatch",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-25",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Niwaka": {
+      "opp_name": "Niwaka",
+      "account": "Niwaka",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 2400000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-11",
+      "quarter": "2026-Q4",
+      "director_call": "Upside",
+      "sf_forecast_strength": "Strong",
+      "next_step": "Offered ▶︎ 社内検討 + 特別パッケージ(ユーザー数 / GenAI Lens)：12/18(金)まで",
+      "action": "Re-date the Salesforce close into December, get a reply on the 24 to 27 Nov slots and name the decision maker.",
+      "evidence": "Director decision 26 Nov 2026: moved from Feeling lucky to the upside list. Director review 23 Nov 2026: downgraded from most likely to Feeling lucky. The customer's PR contact has been off sick, the 18 Nov meeting was cancelled and Yuji's 24 to 27 Nov slots have not been answered. No plan is agreed and no decision maker is named, so a 1 Dec start and a 30 Nov close look unrealistic. Salesforce still shows Strong with a 30 Nov close.",
+      "risks": [
+        "champion",
+        "slippage"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "not forecast",
+        "mismatch"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-30",
+      "gong": [],
+      "email": [
+        {
+          "date": "Nov 2026",
+          "note": "PR contact off sick; 18 Nov meeting cancelled; 24 to 27 Nov slots unanswered; no plan or decision maker named."
+        }
+      ],
+      "unassessed": false,
+      "expired": false
+    },
+    "ASOVIEW Inc. -": {
+      "opp_name": "ASOVIEW Inc. -",
+      "account": "ASOVIEW Inc.",
+      "rep": "Gabriel Pradipta David Galvano",
+      "rep_short": "Gabriel",
+      "amount_jpy": 2000000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "",
+      "action": "Qualify, record the next step, and bring to the next director review.",
+      "evidence": "New in Salesforce (Feeling Lucky, Qualified, created 2026-11-24); not yet assessed by the director.",
+      "risks": [
+        "hygiene"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "unassessed"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-26",
+      "gong": [],
+      "email": [],
+      "unassessed": true,
+      "expired": false
+    },
+    "一般社団法人零和会 (Clinic Zero Plus) -": {
+      "opp_name": "一般社団法人零和会 (Clinic Zero Plus) -",
+      "account": "一般社団法人零和会 (Clinic Zero Plus)",
+      "rep": "Gabriel Pradipta David Galvano",
+      "rep_short": "Gabriel",
+      "amount_jpy": 2000000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "",
+      "action": "Qualify, record the next step, and bring to the next director review.",
+      "evidence": "New in Salesforce (Feeling Lucky, Qualified, created 2026-11-24); not yet assessed by the director.",
+      "risks": [
+        "hygiene"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "unassessed"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-26",
+      "gong": [],
+      "email": [],
+      "unassessed": true,
+      "expired": false
+    },
+    "Daily Information Co.Ltd. -": {
+      "opp_name": "Daily Information Co.Ltd. -",
+      "account": "Daily Information Co.Ltd.",
+      "rep": "Gabriel Pradipta David Galvano",
+      "rep_short": "Gabriel",
+      "amount_jpy": 1800000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "",
+      "action": "Qualify, record the next step, and bring to the next director review.",
+      "evidence": "New in Salesforce (Feeling Lucky, Qualified, created 2026-11-20); not yet assessed by the director.",
+      "risks": [
+        "hygiene"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "unassessed"
+      ],
+      "competitor": "No Competitor",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-30",
+      "gong": [],
+      "email": [],
+      "unassessed": true,
+      "expired": false
+    },
+    "ENRICH -": {
+      "opp_name": "ENRICH -",
+      "account": "ENRICH",
+      "rep": "Gabriel Pradipta David Galvano",
+      "rep_short": "Gabriel",
+      "amount_jpy": 1800000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "ゴール設定、バリューを感じさせる→ Trial",
+      "action": "Run the trial; move close to December.",
+      "evidence": "Salesforce 26 Oct: ¥1.8M, close 31 Oct; next step goal-setting then trial. Demo 20 Oct.",
+      "risks": [
+        "trial"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-11",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Shiga Bank -": {
+      "opp_name": "Shiga Bank -",
+      "account": "Shiga Bank",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 1800000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Evaluate",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Most likely",
+      "sf_forecast_strength": "Commit",
+      "next_step": "社内稟議通過、残るのはセキュリティチェック + 既存ツール解約通知（約2ヶ月間）、今日話した内容を整理して導入タイムラインを伝える",
+      "action": "Move close to 30 Nov, get the security questionnaire owner named, and confirm whether the start date is December (Q4) or January (Q1).",
+      "evidence": "Salesforce 1 Nov: ¥1.8M, rep category Commit, close 31 Oct (past). Ringi passed; remaining: security check and two-month cancellation notice to the incumbent; chased 27 Oct, no reply yet. Start December or January.",
+      "risks": [
+        "slippage",
+        "procurement"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "mismatch"
+      ],
+      "competitor": "Unknown Competitor",
+      "gong_last_activity": "2026-09-14",
+      "sf_last_activity": "2026-12-03",
+      "gong": [
+        {
+          "date": "2026-09-14",
+          "note": "Trial results: wants real-time alerts and dashboards; considering Plan II at ¥1.8M; implementation aimed at December or January; support offered for internal approval."
+        },
+        {
+          "date": "2026-08-31",
+          "note": "Mid-trial: useful for risk and PR measurement; asked about payment process and ad-equivalency logic."
+        },
+        {
+          "date": "2026-08-20",
+          "note": "Trial kickoff: crisis detection, competitor clipping."
+        },
+        {
+          "date": "2026-07-27",
+          "note": "Discovery: no cost issues noted; August trial agreed."
+        }
+      ],
+      "email": [
+        {
+          "date": "2026-10-27",
+          "note": "Meltwater chased for the security questionnaire and timeline; no reply yet."
+        },
+        {
+          "date": "2026-10-20",
+          "note": "Recap of 19 Oct call: approval obtained; security docs and incumbent cancellation next; start Dec or Jan."
+        }
+      ],
+      "unassessed": false,
+      "expired": false
+    },
+    "ValueCommerce Co, Ltd -": {
+      "opp_name": "ValueCommerce Co, Ltd -",
+      "account": "ValueCommerce Co, Ltd",
+      "rep": "Gabriel Pradipta David Galvano",
+      "rep_short": "Gabriel",
+      "amount_jpy": 1800000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "社内共有し、関連部署から連絡くる",
+      "action": "Identify the deciding department; move close to December.",
+      "evidence": "New since 6 Oct (created 15 Oct, Galvano). ¥1.8M, close 31 Oct; demo 21 Oct, customer sharing internally.",
+      "risks": [
+        "champion"
+      ],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "No Competitor",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-23",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "giftee -": {
+      "opp_name": "giftee -",
+      "account": "giftee",
+      "rep": "Gabriel Pradipta David Galvano",
+      "rep_short": "Gabriel",
+      "amount_jpy": 1800000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2026-12-31",
+      "quarter": "2026-Q4",
+      "director_call": "Feeling lucky",
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "",
+      "action": "Qualify, record the next step, and bring to the next director review.",
+      "evidence": "New in Salesforce (Feeling Lucky, Qualified, created 2026-10-22); not yet assessed by the director.",
+      "risks": [
+        "hygiene"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "unassessed"
+      ],
+      "competitor": "No Competitor",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-19",
+      "gong": [],
+      "email": [],
+      "unassessed": true,
+      "expired": false
+    },
+    "GENDA GiGO Entertainment Inc -": {
+      "opp_name": "GENDA GiGO Entertainment Inc -",
+      "account": "GENDA GiGO Entertainment Inc",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 1200000,
+      "director_amount_jpy": null,
+      "amount_note": "30 Nov upside added a ¥800,000 option that is not a Salesforce record. Dropped here.",
+      "stage": "Evaluate",
+      "close_date": "2026-12-14",
+      "quarter": "2026-Q4",
+      "director_call": "Most likely",
+      "sf_forecast_strength": "Commit",
+      "next_step": "23日までに資料にか過不足ないか確認してもらう、プラン確定▶︎稟議申請・承認▶︎サイン（11月まで有効）",
+      "action": "Confirm the ringi submission date; if approval slips past 30 Nov, re-issue the quote validity rather than lose the price.",
+      "evidence": "Salesforce 1 Nov: ¥1.2M, rep category Commit, close moved to 14 Dec. Email 26-31 Oct: customer promised ringi (internal approval) by end of November; quotes ¥1.2M / ¥2.0M valid through November; Chinese-SNS option (+¥0.8M) still open.",
+      "risks": [
+        "slippage",
+        "budget"
+      ],
+      "flags": [
+        "3-of-4 unknown",
+        "mismatch"
+      ],
+      "competitor": "No Competitor",
+      "gong_last_activity": "2026-09-30",
+      "sf_last_activity": "2026-11-26",
+      "gong": [
+        {
+          "date": "2026-09-30",
+          "note": "Trial wrap-up: valued insight beyond PV but too busy to use fully; asked for costs to be re-explained; gaps on TV exposure and Chinese SNS; Sprout mentioned."
+        },
+        {
+          "date": "2026-08-26",
+          "note": "Discovery demo: budget band ¥300k–500k/month discussed."
+        }
+      ],
+      "email": [
+        {
+          "date": "26-31 Oct",
+          "note": "Customer promised ringi approval by end of November."
+        },
+        {
+          "date": "2026-10-26",
+          "note": "Chase for management-meeting timeline; new-store media report shared."
+        },
+        {
+          "date": "2026-10-16",
+          "note": "Customer asks for one more week (store opening 23 Oct)."
+        },
+        {
+          "date": "2026-10-13",
+          "note": "Quotes ¥1.2M / ¥2.0M and exec deck delivered; special price to 30 Nov, start 1 Dec."
+        }
+      ],
+      "unassessed": false,
+      "expired": false
+    },
+    "KPMG Consulting Co, Ltd - [Big Bet]": {
+      "opp_name": "KPMG Consulting Co, Ltd - [Big Bet]",
+      "account": "KPMG Consulting Co, Ltd",
+      "rep": "Norihide Kaseda",
+      "rep_short": "Norihide",
+      "amount_jpy": 24000000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2027-03-31",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-09",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Odakyu Electric Railway": {
+      "opp_name": "Odakyu Electric Railway",
+      "account": "Odakyu Electric Railway",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 6000000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Evaluate",
+      "close_date": "2027-03-31",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "Push back on budget, need to get the champion to attain new budget for this project in the PR team which will be done after trial feedback is discussed internally after GW",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-08-09",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Digital Garage, Inc.": {
+      "opp_name": "Digital Garage, Inc.",
+      "account": "Digital Garage, Inc.",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 5000000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2027-03-31",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "来期に向けて、Trial",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-17",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Takara Standard": {
+      "opp_name": "Takara Standard",
+      "account": "Takara Standard",
+      "rep": "Ayumi Mantoku",
+      "rep_short": "Ayumi",
+      "amount_jpy": 4400000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2027-03-31",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "pitch to markeitng team under 企画グループ",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-09-14",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Central Japan International Airport (Centrair)": {
+      "opp_name": "Central Japan International Airport (Centrair)",
+      "account": "Central Japan International Airport (Centrair)",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 3600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2027-01-29",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "26日までに返事がなければトライアルのキックオフの調整に関して再フォロー",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-29",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "GRAPHICO -": {
+      "opp_name": "GRAPHICO -",
+      "account": "GRAPHICO",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 3600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2027-03-31",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-24",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "KEIO AGENCY IN": {
+      "opp_name": "KEIO AGENCY IN",
+      "account": "KEIO AGENCY IN",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 3600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2027-03-31",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-25",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Tokyo Metropolitan Television Broadcasting": {
+      "opp_name": "Tokyo Metropolitan Television Broadcasting",
+      "account": "Tokyo Metropolitan Television Broadcasting",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 3600000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2027-03-31",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "来期の予算に向けて、ツールの精査 + 1月5-19日でTrial",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-10-12",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Fukuoka International Airport Co., Ltd. (Fukuoka Airport Building Company)": {
+      "opp_name": "Fukuoka International Airport Co., Ltd. (Fukuoka Airport Building Company)",
+      "account": "Fukuoka International Airport Co., Ltd. (Fukuoka Airport Building Company)",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 2400000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Evaluate",
+      "close_date": "2027-03-31",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Strong",
+      "next_step": "Offered：2027/4/1スタート | いつ署名できるかを確認中",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-30",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Meiji Gakuin University -": {
+      "opp_name": "Meiji Gakuin University -",
+      "account": "Meiji Gakuin University",
+      "rep": "Norihide Kaseda",
+      "rep_short": "Norihide",
+      "amount_jpy": 2400000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2027-03-31",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "次回タッチポイント ・audienseレポート▶︎媒体分析でも可能？・見積もり（5users 10 searches)） / 来年度予算への組み込みを考えてくれるとのこと",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-10-15",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "FM Nack5 -": {
+      "opp_name": "FM Nack5 -",
+      "account": "FM Nack5",
+      "rep": "Norihide Kaseda",
+      "rep_short": "Norihide",
+      "amount_jpy": 1800000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2027-03-31",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Strong",
+      "next_step": "",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-30",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "FURUYA MILK PRODUCTS": {
+      "opp_name": "FURUYA MILK PRODUCTS",
+      "account": "FURUYA MILK PRODUCTS",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 1800000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2027-03-31",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "10月29日からトライアル開始",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-12-06",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Koito Manufacturing Co, Ltd -": {
+      "opp_name": "Koito Manufacturing Co, Ltd -",
+      "account": "Koito Manufacturing Co, Ltd",
+      "rep": "Norihide Kaseda",
+      "rep_short": "Norihide",
+      "amount_jpy": 1800000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2027-03-31",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Strong",
+      "next_step": "広報ユースケースのデモを提案、同時並行で室長へのアウトバウンドを進める",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-01",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Ohta's Isan Co., Ltd -": {
+      "opp_name": "Ohta's Isan Co., Ltd -",
+      "account": "Ohta's Isan Co., Ltd",
+      "rep": "Norihide Kaseda",
+      "rep_short": "Norihide",
+      "amount_jpy": 1800000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2027-01-31",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-11",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Sophia University": {
+      "opp_name": "Sophia University",
+      "account": "Sophia University",
+      "rep": "Younkyung Jeon",
+      "rep_short": "Younkyung",
+      "amount_jpy": 1800000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2027-03-31",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Strong",
+      "next_step": "電話で検討状況を確認",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-30",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    },
+    "Yamaguchi Financial Group": {
+      "opp_name": "Yamaguchi Financial Group",
+      "account": "Yamaguchi Financial Group",
+      "rep": "Yuji Sasaki",
+      "rep_short": "Yuji",
+      "amount_jpy": 1800000,
+      "director_amount_jpy": null,
+      "amount_note": "",
+      "stage": "Qualified",
+      "close_date": "2027-03-31",
+      "quarter": "2027-Q1",
+      "director_call": null,
+      "sf_forecast_strength": "Feeling Lucky",
+      "next_step": "Trial(7/22 - 8/4) ▶︎11月からトライアル、10月最終週にフォロー",
+      "action": "",
+      "evidence": "",
+      "risks": [],
+      "flags": [
+        "3-of-4 unknown"
+      ],
+      "competitor": "",
+      "gong_last_activity": null,
+      "sf_last_activity": "2026-11-30",
+      "gong": [],
+      "email": [],
+      "unassessed": false,
+      "expired": false
+    }
+  }
+}
