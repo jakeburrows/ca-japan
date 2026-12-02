@@ -298,12 +298,45 @@ function feedButton(item) {
 }
 
 function renderFeed(hub) {
-  const once = hub.feed.map(feedButton);
+  const track = h("div", { class: "ticker-track" },
+    h("div", { class: "ticker-set" }, hub.feed.map(feedButton)),
+    h("div", { class: "ticker-set", "aria-hidden": "true" }, hub.feed.map(feedButton)));
+  requestAnimationFrame(function () { startTicker(track); });
   return h("section", { class: "feed", "aria-label": "Rolling feed" },
     h("div", { class: "feed-label", text: "Feed" }),
-    h("div", { class: "ticker" },
-      h("div", { class: "ticker-track" }, once, once)));
+    h("div", { class: "ticker" }, track));
 }
+
+let activeTicker = null;
+let tickerListening = false;
+
+function startTicker(track) {
+  activeTicker = track;
+  measureTicker(track);
+  if (tickerListening || !document.fonts) return;
+  tickerListening = true;
+  document.fonts.addEventListener("loadingdone", function () {
+    if (!activeTicker) return;
+    requestAnimationFrame(function () { measureTicker(activeTicker); });
+  });
+}
+
+function measureTicker(track) {
+  const set = track.firstElementChild;
+  if (!set) return;
+  const width = set.getBoundingClientRect().width;
+  if (width < 10) {
+    requestAnimationFrame(function () { measureTicker(track); });
+    return;
+  }
+  const pixelsPerSecond = 70;
+  track.style.setProperty("--ticker-shift", width + "px");
+  track.style.animationDuration = (width / pixelsPerSecond) + "s";
+}
+
+window.addEventListener("resize", function () {
+  if (activeTicker) startTicker(activeTicker);
+});
 
 function field(title, text) {
   if (!text) return null;

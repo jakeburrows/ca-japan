@@ -288,19 +288,39 @@ header {
   display: flex;
   align-items: center;
 }
-.ticker { overflow: hidden; flex: 1; }
-.ticker-track { display: flex; width: max-content; animation: roll 90s linear infinite; }
+.ticker { overflow: hidden; flex: 1; min-width: 0; }
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: roll linear infinite;
+  animation-duration: var(--ticker-duration, 40s);
+  will-change: transform;
+}
+.ticker-set { display: flex; flex: 0 0 auto; }
 .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
 .ticker button {
   border: 0;
   background: transparent;
   color: #fff;
-  padding: 6px 0 6px 22px;
+  padding: 6px 22px 6px 0;
   white-space: nowrap;
   font-size: 12px;
 }
+.ticker button::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 12px 1px 0;
+  border-radius: 50%;
+  background: var(--teal);
+  vertical-align: middle;
+}
 .ticker button:hover, .ticker button:focus-visible { text-decoration: underline; outline: none; }
-@keyframes roll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes roll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-1 * var(--ticker-shift, 50%))); }
+}
 
 #backdrop { position: fixed; inset: 0; background: rgba(26, 26, 26, 0.35); z-index: 20; }
 #drawer {
@@ -332,11 +352,6 @@ header {
 .block p { margin: 0; font-size: 13px; }
 .block ul { margin: 0; padding-left: 16px; }
 .block li { margin: 3px 0; }
-
-@media (prefers-reduced-motion: reduce) {
-  .ticker-track { animation: none; }
-  .ticker { overflow-x: auto; }
-}
 
 @media (max-width: 1100px), (max-height: 720px) {
   #app { height: auto; min-height: 100dvh; }
