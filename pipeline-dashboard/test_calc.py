@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Seed validation and the 2 Dec 2026 forecast rules."""
 
+import json
 import unittest
 from pathlib import Path
 
@@ -125,6 +126,29 @@ class SeedTests(unittest.TestCase):
         self.assertFalse(by_name["Shiba Park Hotel -"]["mismatch"])
         self.assertTrue(by_name["MSD K.K. -"]["mismatch"])
         self.assertIn("not forecast", by_name["MSD K.K. -"]["flags"])
+
+    def test_standalone_file_inlines_every_json(self):
+        import tempfile
+
+        import build_standalone
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "pipeline-dashboard-standalone.html"
+            build_standalone.build(ROOT, out)
+            text = out.read_text(encoding="utf-8")
+        self.assertNotIn('src="app.js"', text)
+        self.assertNotIn('href="styles.css"', text)
+        self.assertNotIn("http://", text)
+        self.assertNotIn("https://", text)
+        for element_id in ("data-deals", "data-booked", "data-quotas", "data-summary"):
+            self.assertIn(f'id="{element_id}"', text)
+        start = text.index('<script type="application/json" id="data-summary">')
+        start = text.index(">", start) + 1
+        end = text.index("</script>", start)
+        summary = json.loads(text[start:end])
+        self.assertEqual(summary["headline"]["booked_jpy"], 25_836_364)
+        self.assertEqual(summary["headline"]["target_jpy"], 71_235_275)
+        self.assertIn("function render", text)
 
     def test_page_has_no_export(self):
         text = (ROOT / "index.html").read_text(encoding="utf-8")

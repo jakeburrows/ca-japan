@@ -438,7 +438,18 @@ function render(summary) {
     renderBooked(summary));
 }
 
+function embeddedSummary() {
+  const node = document.getElementById("data-summary");
+  if (!node || !node.textContent.trim()) return null;
+  return JSON.parse(node.textContent);
+}
+
 async function main() {
+  const embedded = embeddedSummary();
+  if (embedded) {
+    render(embedded);
+    return;
+  }
   try {
     const response = await fetch("data/summary.json", { cache: "no-store" });
     if (!response.ok) throw new Error(String(response.status));

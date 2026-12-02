@@ -37,13 +37,21 @@ cd pipeline-dashboard
 python3 calc.py
 ```
 
-4. Serve the folder and reload. Opening the HTML as a file will not load the JSON.
+4. Serve the folder and reload. `index.html` reads `data/summary.json`, so opening that file directly will not load the data.
 
 ```bash
 python3 -m http.server 8765
 ```
 
 Then open `http://localhost:8765/`. The header shows the data as-of date and the time `calc.py` ran.
+
+To open one self-contained file instead, with the CSS, the script, and every `data/*.json` file inlined:
+
+```bash
+python3 build_standalone.py
+```
+
+That writes `dist/pipeline-dashboard-standalone.html` (gitignored). Open that file directly. Run `calc.py` first so `summary.json` is current.
 
 Check the rules against the seed:
 
