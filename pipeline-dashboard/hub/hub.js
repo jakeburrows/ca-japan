@@ -160,28 +160,81 @@ function meetingRow(meeting) {
     meeting.versus_extract === "ahead" ? h("span", { class: "chip ahead", text: "Ahead" }) : null);
 }
 
-function renderMeetings(className, title, bucket) {
-  const rows = bucket.meetings.length
-    ? bucket.meetings.map(meetingRow)
-    : [h("p", { class: "lead", text: "No first demos in this window." })];
-  return panel(className, title, String(bucket.count),
-    h("p", { class: "sub", text: pretty(bucket.start) + " – " + pretty(bucket.end) + " · first demos by meeting date" }),
-    h("div", { class: "body" }, rows));
+function periodName(row, grain) {
+  const parts = pretty(row.start).split(" ");
+  if (row.current) return grain === "week" ? "This week" : "This month";
+  return grain === "week" ? parts[1] + " " + parts[2] : parts[2];
 }
 
-function renderMonth(bucket, week) {
-  const later = bucket.meetings.filter(function (meeting) { return meeting.meeting_date > week.end; });
-  const during = bucket.meetings.filter(function (meeting) { return meeting.meeting_date <= week.end; });
+function activityHead() {
+  return h("div", { class: "row act head" },
+    h("span", { text: "Period" }),
+    h("span", { class: "num", text: "Booked" }),
+    h("span", { class: "num", text: "SQLs" }),
+    h("span", { class: "num", text: "Pipeline" }));
+}
+
+function activityRow(row, grain) {
+  return h("button", {
+    class: "row act" + (row.current ? " now" : ""),
+    type: "button",
+    onclick: function (event) { markSelected(event.currentTarget); openActivity(row, grain); },
+  },
+    h("span", { text: periodName(row, grain) }),
+    h("span", { class: "num", text: String(row.meetings_booked) }),
+    h("span", { class: "num", text: String(row.sqls) }),
+    h("span", { class: "num", text: yenM(row.pipeline_jpy) }));
+}
+
+function renderActivityColumn(hub) {
+  const week = hub.meetings.week;
+  const month = hub.meetings.month;
+  const later = month.meetings.filter(function (meeting) { return meeting.meeting_date > week.end; });
   const body = [
-    h("div", { class: "group-h", text: "After this week · " + later.length }),
+    h("div", { class: "group-h", text: "On the calendar · " + pretty(week.start) + " – " + pretty(week.end) }),
   ];
+  if (week.meetings.length) body.push(...week.meetings.map(meetingRow));
+  else body.push(h("p", { class: "sub", text: "No first demos this week." }));
+  body.push(h("div", { class: "group-h", text: "Later this month · " + later.length }));
   if (later.length) body.push(...later.map(meetingRow));
   else body.push(h("p", { class: "sub", text: "Nothing else is dated after Sunday." }));
-  body.push(h("div", { class: "group-h", text: "Already in this week · " + during.length }));
-  body.push(...during.map(meetingRow));
-  return panel("month", "Meetings this month", String(bucket.count),
-    h("p", { class: "sub", text: pretty(bucket.start) + " – " + pretty(bucket.end) + " · first demos by meeting date" }),
+  body.push(h("div", { class: "group-h", text: "Booked, SQLs and pipeline · by week" }));
+  body.push(activityHead());
+  body.push(...hub.activity.weeks.map(function (row) { return activityRow(row, "week"); }));
+  body.push(h("div", { class: "group-h", text: "By month" }));
+  body.push(activityHead());
+  body.push(...hub.activity.months.map(function (row) { return activityRow(row, "month"); }));
+  const now = hub.activity.week;
+  return panel("activity", "Activity",
+    now.meetings_booked + " booked · " + now.sqls + " SQLs · " + yenM(now.pipeline_jpy),
     h("div", { class: "body" }, body));
+}
+
+function inPeriod(iso, row) {
+  return !!iso && iso >= row.start && iso <= row.end;
+}
+
+function openActivity(row, grain) {
+  const activity = HUB.activity;
+  const booked = activity.meetings.filter(function (meeting) {
+    return !meeting.inbound && inPeriod(meeting.booked_date, row);
+  });
+  const sqls = activity.opportunities.filter(function (opp) { return inPeriod(opp.qualified, row); });
+  const created = activity.opportunities.filter(function (opp) { return inPeriod(opp.created, row); });
+  const title = row.current || grain === "month"
+    ? periodName(row, grain)
+    : "Week of " + periodName(row, grain);
+  openDrawer(drawerShell(title,
+    h("p", { class: "sub", text: pretty(row.start) + " – " + pretty(row.end) + " · inbound meetings are excluded from booked" }),
+    listBlock("Meetings booked", booked, function (meeting) {
+      return pretty(meeting.booked_date) + " · " + meeting.rep_short + " · " + accountLabel(meeting.account);
+    }),
+    listBlock("SQLs qualified", sqls, function (opp) {
+      return pretty(opp.qualified) + " · " + opp.rep_short + " · " + accountLabel(opp.account) + " · " + opp.stage;
+    }),
+    listBlock("Pipeline created", created, function (opp) {
+      return pretty(opp.created) + " · " + opp.rep_short + " · " + accountLabel(opp.account) + " · " + yenM(opp.pipeline_jpy);
+    })));
 }
 
 function dealButton(row, extra) {
@@ -210,25 +263,33 @@ function dealButton(row, extra) {
         : null));
 }
 
-function renderCalls(hub) {
+function renderMast(hub) {
   const director = hub.headline.director;
   const spec = hub.headline.spec;
-  const sentence = "Expected " + yenM(director.expected_jpy) + " is " + pct(director.expected_pct_of_target)
-    + " of the " + yenM(director.target_jpy) + " target, " + yenM(director.gap_expected_jpy)
-    + " short. Upside reaches " + yenM(director.upside_jpy) + ".";
-  const specLine = "3-of-4 spec expected " + yenM(spec.expected_jpy) + " · "
-    + spec.in_forecast_deal_count + " open deals pass the gate.";
+  return h("section", { class: "mast" },
+    renderSources(hub),
+    h("div", { class: "summary" },
+      renderKpis(hub),
+      renderLadder(hub),
+      h("p", { class: "read" },
+        "Expected " + yenM(director.expected_jpy) + " is " + pct(director.expected_pct_of_target)
+          + " of the " + yenM(director.target_jpy) + " target, " + yenM(director.gap_expected_jpy)
+          + " short. Upside reaches " + yenM(director.upside_jpy) + ". ",
+        h("span", { text: "3-of-4 spec " + yenM(spec.expected_jpy) + " · " + spec.in_forecast_deal_count + " open deals pass the gate." })),
+      renderReps(hub)));
+}
+
+function renderCalls(hub) {
+  const count = hub.director_calls.groups.reduce(function (sum, group) {
+    return sum + group.deals.filter(function (row) { return !row.synthetic; }).length;
+  }, 0);
   const groups = hub.director_calls.groups.map(function (group) {
-    return h("div", null,
+    return [
       h("div", { class: "group-h", text: group.call + " · " + yenM(group.amount_jpy) }),
-      group.deals.map(function (row) { return dealButton(row, row.synthetic ? row.note : ""); }));
+    ].concat(group.deals.map(function (row) { return dealButton(row, row.synthetic ? row.note : ""); }));
   });
-  return panel("calls", "Director calls", null,
-    h("p", { class: "lead", text: sentence }),
-    h("p", { class: "sub", text: specLine }),
-    renderLadder(hub),
-    renderReps(hub),
-    h("div", { class: "body" }, groups));
+  return panel("calls", "Director calls", String(count),
+    h("div", { class: "body" }, ...groups));
 }
 
 function renderProgression(hub) {
@@ -433,13 +494,10 @@ function render(hub) {
   HUB = hub;
   renderTop(hub);
   document.getElementById("board").replaceChildren(
-    renderSources(hub),
-    renderKpis(hub),
-    renderMeetings("week", "Meetings this week", hub.meetings.week),
+    renderMast(hub),
+    renderActivityColumn(hub),
     renderCalls(hub),
-    renderAlerts(hub),
-    renderMonth(hub.meetings.month, hub.meetings.week),
-    renderTrials(hub),
+    h("div", { class: "side" }, renderAlerts(hub), renderTrials(hub)),
     renderFeed(hub));
 }
 

@@ -654,6 +654,126 @@ def build_connectors(summary: dict, meetings: dict, gong_deals: int, silent_key_
     ]
 
 
+def _index(columns: list) -> dict:
+    return {name: pos for pos, name in enumerate(columns)}
+
+
+def _in_window(iso: str | None, start: date, end: date) -> bool:
+    when = parse_iso(iso)
+    return when is not None and start <= when <= end
+
+
+def _week_start(iso: str) -> date | None:
+    when = parse_iso(iso)
+    if when is None:
+        return None
+    return when - timedelta(days=when.weekday())
+
+
+def build_activity(summary: dict, as_of: date) -> dict:
+    """Week and month activity from the same Snowflake models as the activity board.
+
+    Meetings booked are counted on the day the meeting was booked, inbound excluded.
+    SQLs are opportunities with a qualified date in the period.
+    Pipeline is Salesforce ACV in yen for opportunities created in the period.
+    """
+    act = summary.get("activity") or {}
+    booking_ix = _index(act.get("booking_columns") or [])
+    opp_ix = _index(act.get("opp_columns") or [])
+    meetings = []
+    for row in act.get("bookings") or []:
+        meetings.append({
+            "rep": row[booking_ix["rep"]],
+            "rep_short": short_rep(row[booking_ix["rep"]]),
+            "booked_date": row[booking_ix["booked_date"]],
+            "meeting_date": row[booking_ix["meeting_date"]],
+            "account": row[booking_ix["account"]],
+            "source": row[booking_ix["source"]],
+            "inbound": row[booking_ix["source"]] == "Inbound",
+        })
+    opportunities = []
+    for row in act.get("opps") or []:
+        opportunities.append({
+            "name": row[opp_ix["name"]],
+            "account": row[opp_ix["account"]],
+            "rep": row[opp_ix["owner"]],
+            "rep_short": short_rep(row[opp_ix["owner"]]),
+            "created": row[opp_ix["created"]],
+            "qualified": row[opp_ix["qualified"]] or None,
+            "stage": row[opp_ix["stage"]] or "",
+            "pipeline_jpy": yen(row[opp_ix["jpy"]]),
+        })
+
+    def tally(start: date, end: date) -> dict:
+        by_rep: dict[str, dict] = {}
+
+        def slot(rep: str) -> dict:
+            return by_rep.setdefault(rep, {
+                "rep": rep,
+                "rep_short": short_rep(rep),
+                "meetings_booked": 0,
+                "sqls": 0,
+                "pipeline_jpy": 0,
+            })
+
+        booked = sqls = pipe = 0
+        for meeting in meetings:
+            if meeting["inbound"] or not _in_window(meeting["booked_date"], start, end):
+                continue
+            booked += 1
+            slot(meeting["rep"])["meetings_booked"] += 1
+        for opp in opportunities:
+            if _in_window(opp["qualified"], start, end):
+                sqls += 1
+                slot(opp["rep"])["sqls"] += 1
+            if _in_window(opp["created"], start, end):
+                pipe += opp["pipeline_jpy"]
+                slot(opp["rep"])["pipeline_jpy"] += opp["pipeline_jpy"]
+        order = [rep["rep"] for rep in summary.get("reps") or []]
+        rows = [by_rep[name] for name in order if name in by_rep]
+        rows.extend(row for name, row in sorted(by_rep.items()) if name not in order)
+        return {
+            "start": start.isoformat(),
+            "end": end.isoformat(),
+            "meetings_booked": booked,
+            "sqls": sqls,
+            "pipeline_jpy": pipe,
+            "by_rep": rows,
+        }
+
+    week_start, week_end = week_bounds(as_of)
+    month_start, month_end = month_bounds(as_of)
+    weeks = []
+    cursor = week_start
+    for _ in range(8):
+        item = tally(cursor, cursor + timedelta(days=6))
+        item["current"] = cursor == week_start
+        weeks.append(item)
+        cursor -= timedelta(days=7)
+    months = []
+    cursor_month = month_start
+    window_start = parse_iso((act.get("window") or [None])[0]) or date(as_of.year, as_of.month, 1)
+    while cursor_month >= date(window_start.year, window_start.month, 1):
+        item = tally(*month_bounds(cursor_month))
+        item["current"] = cursor_month == month_start
+        months.append(item)
+        cursor_month = (cursor_month.replace(day=1) - timedelta(days=1)).replace(day=1)
+
+    return {
+        "basis": {
+            "meetings_booked": "First demos counted on the day they were booked. Inbound is excluded.",
+            "sqls": "Opportunities with a qualified date in the period.",
+            "pipeline": "Salesforce ACV in yen for opportunities created in the period, any stage.",
+        },
+        "week": tally(week_start, week_end) | {"current": True},
+        "month": tally(month_start, month_end) | {"current": True},
+        "weeks": weeks,
+        "months": months,
+        "meetings": meetings,
+        "opportunities": opportunities,
+    }
+
+
 def build(summary: dict) -> dict:
     as_of = parse_iso(summary["as_of"])
     if as_of is None:
@@ -689,6 +809,9 @@ def build(summary: dict) -> dict:
             "read": "Read this file. Do not scrape the HTML.",
             "schema": SCHEMA,
             "panels": [
+                "activity.week",
+                "activity.month",
+                "activity.weeks",
                 "meetings.week",
                 "meetings.month",
                 "director_calls",
@@ -735,6 +858,7 @@ def build(summary: dict) -> dict:
         },
         "connectors": build_connectors(summary, meetings, gong_deals, silent),
         "reps": build_reps(summary, q4),
+        "activity": build_activity(summary, as_of),
         "meetings": meetings,
         "director_calls": calls,
         "trials": build_trials(q4),

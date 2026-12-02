@@ -114,6 +114,26 @@ class HubTests(unittest.TestCase):
         listening = next(row for row in self.hub["connectors"] if row["id"] == "meltwater_listening")
         self.assertEqual(listening["state"], "not_connected")
 
+    def test_activity_week_and_month(self):
+        activity = self.hub["activity"]
+        current = next(row for row in activity["weeks"] if row["current"])
+        self.assertEqual(current["start"], "2026-11-30")
+        self.assertEqual(current["meetings_booked"], 1)
+        self.assertEqual(current["sqls"], 0)
+        prior = next(row for row in activity["weeks"] if row["start"] == "2026-11-23")
+        self.assertEqual(prior["meetings_booked"], 9)
+        self.assertEqual(prior["sqls"], 7)
+        self.assertGreater(prior["pipeline_jpy"], 0)
+        november = next(row for row in activity["months"] if row["start"] == "2026-11-01")
+        self.assertGreater(november["meetings_booked"], 0)
+        self.assertGreater(november["sqls"], 0)
+        counted = [
+            row for row in activity["meetings"]
+            if not row["inbound"] and "2026-11-30" <= row["booked_date"] <= "2026-12-06"
+        ]
+        self.assertEqual(activity["week"]["meetings_booked"], len(counted))
+        self.assertTrue(any(row["inbound"] for row in activity["meetings"]))
+
     def test_week_bounds_helper(self):
         self.assertEqual(build_hub.week_bounds(date(2026, 12, 1)), (date(2026, 11, 30), date(2026, 12, 6)))
 

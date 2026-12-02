@@ -6,7 +6,8 @@ The page and any Grok bot read the same file: `data/hub.json`, schema `ca-japan.
 
 ## What is on the board
 
-- **Meetings this week and this month.** First demos from the Snowflake activity model, by the Salesforce meeting date. Inbound is marked. "Ahead" means the meeting date is after the extract date.
+- **Activity.** Meetings booked (the day they were booked, inbound excluded), SQLs qualified, and pipeline created, for this week, the previous seven weeks, and each month since September. The same column lists the first demos actually dated this week. Click a period for the records.
+- **Meetings on the calendar.** First demos by the Salesforce meeting date. Inbound is marked. "Ahead" means the meeting date is after the extract date.
 - **Director calls.** Commit, Most likely and Upside on the director ladder, with the carried amount where one exists. This is the operating number. The 3-of-4 spec is shown beside it and is a different figure.
 - **Trials and movement.** Every open Q4 deal whose next step, evidence, action, or risk tags mention a trial, plus Salesforce stage totals and booked credit.
 - **Flags and risks.** Expired close dates, director-versus-Salesforce amount gaps, inactivity, deals pushed out of Q4, missing Gong on a director call, unassessed deals.
