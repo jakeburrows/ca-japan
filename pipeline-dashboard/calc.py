@@ -178,6 +178,19 @@ def load_inputs(data_dir: Path) -> dict:
             "as_of": raw.get("as_of") or as_of,
             "unassessed": bool(raw.get("unassessed")),
             "pushed_from_q4": bool(raw.get("pushed_from_q4")),
+            "created": raw.get("created") or None,
+            "sf_last_activity": raw.get("sf_last_activity") or None,
+            "score": raw.get("score"),
+            "competitor": raw.get("competitor") or "",
+            "risks": raw.get("risks") or [],
+            "evidence": raw.get("evidence") or "",
+            "action": raw.get("action") or "",
+            "activities": raw.get("activities") or [],
+            "gong": raw.get("gong") or [],
+            "email": raw.get("email") or [],
+            "director_p": raw.get("director_p"),
+            "prev": _normalize_prev(raw.get("prev")),
+            "prev_close_date": raw.get("prev_close_date") or None,
         })
 
     booked = []
@@ -212,7 +225,27 @@ def load_inputs(data_dir: Path) -> dict:
         "deals": deals,
         "booked": booked,
         "warnings": warnings,
+        "activity": _load_activity(data_dir),
     }
+
+
+def _normalize_prev(raw):
+    if not isinstance(raw, dict):
+        return None
+    amount = raw.get("amount_jpy")
+    return {
+        "amount_jpy": yen(amount) if amount is not None else None,
+        "director_call": canon_call(raw.get("director_call")),
+        "close_date": raw.get("close_date") or "",
+        "sf_forecast_strength": canon_strength(raw.get("sf_forecast_strength")),
+    }
+
+
+def _load_activity(data_dir: Path):
+    path = Path(data_dir) / "activity.json"
+    if not path.exists():
+        return None
+    return load_json(path)
 
 
 def assess_deal(deal: dict, as_of: str) -> dict:
@@ -380,6 +413,73 @@ def director_ladder(deals: list, booked: list, target_jpy: int) -> dict:
     }
 
 
+def _changed_since_monday(deal: dict) -> bool:
+    prev = deal.get("prev") or {}
+    if deal.get("prev_close_date"):
+        return True
+    if not prev:
+        return bool(deal.get("unassessed"))
+    compared = deal.get("director_amount_jpy")
+    if compared is None:
+        compared = deal.get("amount_jpy")
+    amount_moved = prev.get("amount_jpy") is not None and abs(prev["amount_jpy"] - compared) > 1
+    return bool(
+        amount_moved
+        or (prev.get("close_date") or "") != (deal.get("close_date") or "")
+        or (prev.get("sf_forecast_strength") or "") != (deal.get("sf_forecast_strength") or "")
+        or canon_call(prev.get("director_call")) != canon_call(deal.get("director_call"))
+    )
+
+
+def _movement(deals: list) -> dict:
+    close_moves = []
+    category_changes = []
+    call_changes = []
+    resized = []
+    for deal in deals:
+        prev = deal.get("prev")
+        if not prev:
+            continue
+        if (prev.get("close_date") or "") != (deal.get("close_date") or ""):
+            close_moves.append({
+                "account": deal["account"],
+                "rep": deal["rep"],
+                "from": prev.get("close_date"),
+                "to": deal.get("close_date"),
+            })
+        if (prev.get("sf_forecast_strength") or "") != (deal.get("sf_forecast_strength") or ""):
+            category_changes.append({
+                "account": deal["account"],
+                "rep": deal["rep"],
+                "from": prev.get("sf_forecast_strength"),
+                "to": deal.get("sf_forecast_strength"),
+            })
+        if canon_call(prev.get("director_call")) != canon_call(deal.get("director_call")):
+            call_changes.append({
+                "account": deal["account"],
+                "rep": deal["rep"],
+                "from": prev.get("director_call"),
+                "to": deal.get("director_call"),
+            })
+        compared = deal.get("director_amount_jpy")
+        if compared is None:
+            compared = deal.get("amount_jpy")
+        if prev.get("amount_jpy") is not None and abs(prev["amount_jpy"] - compared) > 1:
+            resized.append({
+                "account": deal["account"],
+                "rep": deal["rep"],
+                "from_jpy": prev["amount_jpy"],
+                "to_jpy": compared,
+            })
+    return {
+        "since": "2026-11-30",
+        "close_date_moves": close_moves,
+        "category_changes": category_changes,
+        "director_call_changes": call_changes,
+        "resized": resized,
+    }
+
+
 def _blank_rep(name: str, quota_jpy: int, note: str = "") -> dict:
     return {
         "rep": name,
@@ -454,7 +554,13 @@ def build_summary(inputs: dict) -> dict:
             "weight_pct", "in_forecast", "weighted_jpy", "commit_face_jpy",
             "exclusion", "flags", "mismatch", "checks_true", "checks_unknown",
             "checks_label", "expired",
+            "created", "sf_last_activity", "score", "competitor", "risks",
+            "evidence", "action", "activities", "gong", "email", "director_p",
+            "prev", "prev_close_date", "changed_since_monday", "amount_usd",
         )
+        deal = dict(deal)
+        deal["changed_since_monday"] = _changed_since_monday(deal)
+        deal["amount_usd"] = usd_from_jpy(deal.get("amount_jpy") or 0, fx)
         return {key: deal.get(key) for key in keep}
 
     rep_rows = {
@@ -606,7 +712,50 @@ def build_summary(inputs: dict) -> dict:
         "booked": booked_out,
         "open_pipeline_jpy": headline["open_pipeline_jpy"],
         "open_pipeline_count": headline["open_pipeline_count"],
+        "changes": _changes(q4, enriched),
+        "q4_by_month": _q4_months(q4),
+        "activity": inputs.get("activity"),
     }
+
+
+def _q4_months(deals: list) -> list:
+    months = {}
+    for deal in deals:
+        key = (deal.get("close_date") or "")[:7]
+        slot = months.setdefault(key, {
+            "month": key,
+            "deal_count": 0,
+            "open_jpy": 0,
+            "commit_face_jpy": 0,
+            "weighted_jpy": 0,
+            "expired": False,
+        })
+        slot["deal_count"] += 1
+        slot["open_jpy"] += deal.get("amount_jpy") or 0
+        slot["commit_face_jpy"] += deal.get("commit_face_jpy") or 0
+        slot["weighted_jpy"] += deal.get("weighted_jpy") or 0
+        if deal.get("expired"):
+            slot["expired"] = True
+    return [months[key] for key in sorted(months)]
+
+
+def _changes(q4: list, all_deals: list) -> dict:
+    movement = _movement(q4)
+    movement["new_unassessed"] = [
+        {"account": deal["account"], "rep": deal["rep"], "amount_jpy": deal["amount_jpy"]}
+        for deal in q4 if deal.get("unassessed")
+    ]
+    movement["pushed_since_monday"] = [
+        {
+            "account": deal["account"],
+            "rep": deal["rep"],
+            "amount_jpy": deal["amount_jpy"],
+            "from": deal.get("prev_close_date"),
+            "to": deal.get("close_date"),
+        }
+        for deal in all_deals if deal.get("prev_close_date")
+    ]
+    return movement
 
 
 def main(argv=None) -> int:

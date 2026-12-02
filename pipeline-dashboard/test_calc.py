@@ -150,6 +150,18 @@ class SeedTests(unittest.TestCase):
         self.assertEqual(summary["headline"]["target_jpy"], 71_235_275)
         self.assertIn("function render", text)
 
+    def test_weekly_changes_and_activity_are_present(self):
+        changes = self.summary["changes"]
+        moved = {(row["account"], row["from"], row["to"]) for row in changes["category_changes"]}
+        self.assertIn(("inglewood Co., Ltd.", "Strong", "Commit"), moved)
+        self.assertIn(("Shiba Park Hotel", "Strong", "Commit"), moved)
+        self.assertEqual(changes["director_call_changes"], [])
+        self.assertEqual(len(changes["pushed_since_monday"]), 2)
+        self.assertEqual(len(changes["new_unassessed"]), 9)
+        self.assertEqual(len(self.summary["activity"]["bookings"]), 112)
+        self.assertEqual(len(self.summary["activity"]["closed_lost"]), 34)
+        self.assertTrue(self.summary["q4_deals"][0]["evidence"])
+
     def test_page_has_no_export(self):
         text = (ROOT / "index.html").read_text(encoding="utf-8")
         text += (ROOT / "app.js").read_text(encoding="utf-8")

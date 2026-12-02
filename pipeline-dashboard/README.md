@@ -47,6 +47,8 @@ python3 -m http.server 8765
 
 Then open `http://localhost:8765/`. The header shows the data as-of date and the time `calc.py` ran.
 
+The page is interactive. Click a deal row for evidence, Gong, email and the recommended action. Filter the register by rep, month, director call, Salesforce category and what changed since Monday. In Meetings and pipe, switch week or month, the metric, inbound and date basis, then click a cell to list the records behind it. `data/activity.json` feeds that grid.
+
 To open one self-contained file instead, with the CSS, the script, and every `data/*.json` file inlined:
 
 ```bash
