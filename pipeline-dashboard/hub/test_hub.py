@@ -99,7 +99,7 @@ class HubTests(unittest.TestCase):
         self.assertEqual(wire["from"], "2026-11-18")
         self.assertEqual(wire["through"], "2026-12-01")
         self.assertEqual(wire["cadence"], "hourly")
-        self.assertEqual(wire["refreshed_label"], "3 Dec 18:00 JST")
+        self.assertEqual(wire["refreshed_label"], "3 Dec 19:00 JST")
         self.assertTrue(any(row["kind"] == "book" and row["source"] == "slack" and "TKP" in row["title"] for row in self.hub["feed"]))
         self.assertTrue(any(row["kind"] == "book" and "Kitamura" in row["title"] for row in self.hub["feed"]))
         dates = [row["date"] for row in self.hub["feed"]]
@@ -313,11 +313,19 @@ class HubTests(unittest.TestCase):
         self.assertNotIn("meeting", {row["kind"] for row in self.hub["feed"]})
         self.assertIn("PlatinumGames", titles)
 
-    def test_calendar_is_the_thursday_snapshot(self):
-        titles = [row["title"] for row in self.hub["calendar"]["events"]]
-        self.assertIn("TKP", titles)
-        self.assertIn("Muninova demo", titles)
-        self.assertIn("Break", titles)
+    def test_calendar_times_come_from_each_rep(self):
+        events = self.hub["calendar"]["events"]
+        by_title = {row["title"]: row for row in events}
+        self.assertEqual(by_title["TKP"]["start"], "15:00")
+        self.assertEqual(by_title["TKP"]["rep_short"], "Norihide")
+        self.assertEqual(by_title["Muninova demo"]["start"], "13:00")
+        self.assertEqual(by_title["JGC kickoff"]["start"], "09:00")
+        self.assertEqual(by_title["Fujikyuko demo"]["start"], "11:00")
+        self.assertEqual(by_title["Fujikyuko demo"]["rep_short"], "Yuji")
+        self.assertEqual(by_title["KOREAZINC"]["start"], "17:00")
+        self.assertEqual(by_title["bucks"]["start"], "11:00")
+        self.assertEqual(by_title["FM NACK5 review"]["start"], "16:00")
+        self.assertFalse(any(row["rep_short"] == "Ayumi" for row in events))
         blob = json.dumps(self.hub["calendar"])
         self.assertNotIn("pwd", blob)
         self.assertNotIn("zoom.us", blob)

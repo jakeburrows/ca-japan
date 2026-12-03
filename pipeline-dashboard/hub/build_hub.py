@@ -1839,6 +1839,8 @@ def build_calendar() -> dict:
             "rep": row.get("rep") or "",
             "rep_short": short_rep(row.get("rep")),
             "match": row.get("match") or "",
+            "kind": row.get("kind") or "meeting",
+            "on_jake": bool(row.get("on_jake")),
         })
     return {"source": payload.get("source") or "", "events": events}
 

@@ -294,59 +294,77 @@ function paceCell(hub, shortName) {
   return { text: "Calls " + pct(calls.pct), width: width, tone: tone };
 }
 
+function sortByClock(rows, key) {
+  return rows.slice().sort(function (a, b) {
+    const left = a[key] || "";
+    const right = b[key] || "";
+    if (!left) return 1;
+    if (!right) return -1;
+    return left < right ? -1 : left > right ? 1 : 0;
+  });
+}
+
+function dayEvents(hub, today) {
+  return ((hub.calendar && hub.calendar.events) || []).filter(function (event) {
+    return event.date === today;
+  });
+}
+
 function renderDayGrid(hub, today) {
   const order = ["Norihide", "Younkyung", "Yuji", "Gabriel", "Ayumi"];
   const people = order.map(function (name) {
     return (hub.reps || []).find(function (rep) { return rep.rep_short === name; });
   }).filter(Boolean);
   const meetings = allMeetings(hub);
-  const events = ((hub.calendar && hub.calendar.events) || []).filter(function (event) {
-    return event.date === today;
-  });
+  const events = dayEvents(hub, today);
   const columns = people.map(function (person) {
     const cards = [];
-    meetings.forEach(function (meeting) {
-      if (meeting.meeting_date !== today || meeting.rep_short !== person.rep_short) return;
-      const timed = events.find(function (event) {
-        return event.match && accountHit(meeting.account, event.match) && !/^spar/i.test(event.title);
-      });
-      cards.push({
-        time: timed ? timed.start : "—",
-        title: accountLabel(meeting.account),
-        who: meeting.cajp && meeting.cajp.contact ? meeting.cajp.contact : "",
-        line: questionLine(meeting),
-        meeting: meeting,
-      });
-    });
     events.forEach(function (event) {
-      if (!event.match || event.rep_short !== person.rep_short || /^spar/i.test(event.title)) return;
-      if (cards.some(function (card) { return card.meeting && accountHit(card.meeting.account, event.match); })) return;
-      const meeting = meetings.find(function (row) { return accountHit(row.account, event.match); });
+      if (event.rep_short !== person.rep_short) return;
+      const meeting = event.match
+        ? meetings.find(function (row) { return accountHit(row.account, event.match); })
+        : null;
       cards.push({
         time: event.start || "—",
-        title: meeting ? accountLabel(meeting.account) : event.title,
+        title: event.title,
         who: meeting && meeting.cajp && meeting.cajp.contact ? meeting.cajp.contact : "",
-        line: questionLine(meeting),
+        line: event.kind === "meeting" ? questionLine(meeting) : "",
+        match: event.match || "",
         meeting: meeting || null,
+      });
+    });
+    meetings.forEach(function (meeting) {
+      if (meeting.meeting_date !== today || meeting.rep_short !== person.rep_short) return;
+      if (cards.some(function (card) { return card.match && accountHit(meeting.account, card.match); })) return;
+      cards.push({
+        time: "—",
+        title: accountLabel(meeting.account),
+        who: meeting.cajp && meeting.cajp.contact ? meeting.cajp.contact : "",
+        line: questionLine(meeting) || "Salesforce date. Not on today's calendar.",
+        match: "",
+        meeting: meeting,
       });
     });
     (hub.trials || []).forEach(function (trial) {
       if (trial.rep_short !== person.rep_short) return;
       (trial.marks || []).forEach(function (mark) {
         if (mark.date !== today) return;
+        if (cards.some(function (card) { return card.match && accountHit(trial.account, card.match); })) return;
         cards.push({
           time: mark.time || "—",
           title: accountLabel(trial.account),
           who: "",
           line: mark.label,
+          match: "",
           trial: trial,
         });
       });
     });
+    const ordered = sortByClock(cards, "time");
     return h("div", { class: "day-col" },
       h("b", { text: person.rep_short }),
-      cards.length
-        ? cards.map(function (card) {
+      ordered.length
+        ? ordered.map(function (card) {
           return h("button", {
             class: "day-card",
             type: "button",
@@ -360,15 +378,15 @@ function renderDayGrid(hub, today) {
             card.who ? h("span", { class: "who", text: card.who }) : null,
             card.line ? h("span", { class: "q", text: clipText(card.line, 90) }) : null);
         })
-        : h("p", { class: "empty", text: "Nothing dated today" }));
+        : h("p", { class: "empty", text: "Nothing on the calendar" }));
   });
   return h("div", { class: "day-grid" }, columns);
 }
 
 function renderJakeDay(hub, today) {
-  const events = ((hub.calendar && hub.calendar.events) || []).filter(function (event) {
-    return event.date === today;
-  });
+  const events = sortByClock(dayEvents(hub, today).filter(function (event) {
+    return event.on_jake;
+  }), "start");
   if (!events.length) {
     return h("p", { class: "sub", text: "Nothing from your calendar is snapshotted for " + pretty(today) + "." });
   }
@@ -378,6 +396,24 @@ function renderJakeDay(hub, today) {
         h("b", { text: event.start + (event.end ? "–" + event.end : "") }),
         h("span", { text: event.title }));
     })));
+}
+
+function renderCalendarActivity(hub, today) {
+  const events = sortByClock(dayEvents(hub, today).filter(function (event) {
+    return event.rep_short;
+  }), "start");
+  const meetings = events.filter(function (event) { return event.kind === "meeting"; });
+  const order = ["Norihide", "Younkyung", "Yuji", "Gabriel", "Ayumi"];
+  const rows = order.map(function (name) {
+    const mine = events.filter(function (event) { return event.rep_short === name; });
+    if (!mine.length) return h("p", { class: "sub", text: name + " · nothing on the calendar" });
+    return h("p", { class: "sub", text: name + " · " + mine.map(function (event) {
+      return event.start + " " + event.title;
+    }).join(" · ") });
+  });
+  return h("div", null,
+    h("div", { class: "group-h", text: "Today from calendars · " + pretty(today) + " · " + meetings.length + " customer meetings" }),
+    rows);
 }
 
 function renderToday(hub) {
@@ -930,6 +966,7 @@ function renderActivityColumn(hub) {
   const month = hub.meetings.month;
   const later = month.meetings.filter(function (meeting) { return meeting.meeting_date > week.end; });
   const body = [
+    renderCalendarActivity(hub, tokyoToday()),
     renderSop(hub),
     h("div", { class: "group-h", text: "On the calendar · " + pretty(week.start) + " – " + pretty(week.end) }),
   ];
@@ -1310,14 +1347,24 @@ function cajpBlock(brief) {
       : null);
 }
 
+function calendarClocks(account) {
+  return ((HUB.calendar && HUB.calendar.events) || []).filter(function (event) {
+    return event.kind === "meeting" && event.match && accountHit(account, event.match);
+  });
+}
+
 function openMeeting(meeting) {
   const brief = meeting.cajp || null;
+  const clocks = calendarClocks(meeting.account);
   const kids = [
     h("div", { class: "kv" },
       h("span", null, "Rep ", h("b", { text: meeting.rep })),
       h("span", null, "Meeting ", h("b", { text: pretty(meeting.meeting_date) })),
       h("span", null, "Booked ", h("b", { text: pretty(meeting.booked_date) })),
       h("span", null, "Source ", h("b", { text: meeting.source }))),
+    clocks.length ? field("On the calendar", clocks.map(function (event) {
+      return pretty(event.date) + " " + event.start + (event.end ? "–" + event.end : "") + " " + event.title;
+    }).join(" · ")) : null,
     meeting.follow_up && meeting.prep ? h("div", { class: "block" },
       h("h4", { text: "Follow-up" }),
       h("p", { text: meeting.prep.brief }),
