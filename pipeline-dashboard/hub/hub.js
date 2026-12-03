@@ -82,8 +82,25 @@ function renderTop(hub) {
       h("p", { text: "Q4 2026 · Salesforce, Gong, first demos and the director review · data as of " + pretty(hub.as_of) + " 2026" })),
     h("div", { class: "tools" },
       h("div", { class: "clock", id: "clock" }),
-      h("a", { href: "../" }, "Forecast explorer"),
-      h("a", { href: "data/hub.json" }, "Bot JSON")));
+      h("a", { href: "forecast.html" }, "Forecast explorer"),
+      h("button", { class: "tool", type: "button", onclick: openBotJson }, "Bot JSON")));
+}
+
+function openBotJson() {
+  fetch("data/hub.json").then(function (response) {
+    if (!response.ok) throw new Error("The snapshot returned " + response.status);
+    return response.text();
+  }).then(function (text) {
+    const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    const opened = window.open(url, "_blank");
+    if (opened) return;
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "hub.json";
+    link.click();
+  }).catch(function (error) {
+    openNote("Bot JSON", error.message, "data/hub.json");
+  });
 }
 
 function renderSources(hub) {
@@ -620,15 +637,55 @@ function openNote(title, detail, eyebrow) {
     field("Detail", detail)));
 }
 
+function renderTabs() {
+  const tabs = [
+    ["morning", "Morning"],
+    ["activity", "Activity"],
+    ["calls", "Calls"],
+    ["silence", "Silence"],
+    ["trials", "Trials"],
+  ];
+  return h("div", { class: "tabs", role: "tablist" }, tabs.map(function (tab) {
+    return h("button", {
+      class: "tab",
+      type: "button",
+      role: "tab",
+      "data-tab": tab[0],
+      onclick: function () { selectTab(tab[0]); },
+    }, tab[1]);
+  }));
+}
+
+function selectTab(id) {
+  document.querySelectorAll(".screen").forEach(function (node) {
+    node.classList.toggle("on", node.dataset.screen === id);
+  });
+  document.querySelectorAll(".tab").forEach(function (node) {
+    const on = node.dataset.tab === id;
+    node.classList.toggle("on", on);
+    node.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  try { sessionStorage.setItem("hub-tab", id); } catch (error) { /* private mode */ }
+}
+
+function screen(id, node) {
+  return h("div", { class: "screen", "data-screen": id }, node);
+}
+
 function render(hub) {
   HUB = hub;
   renderTop(hub);
   document.getElementById("board").replaceChildren(
-    renderMast(hub),
-    renderActivityColumn(hub),
-    renderCalls(hub),
-    h("div", { class: "side" }, renderSilence(hub), renderTrials(hub)),
-    renderFeed(hub));
+    renderFeed(hub),
+    renderTabs(),
+    screen("morning", h("div", { class: "screen-scroll" }, renderMast(hub))),
+    screen("activity", renderActivityColumn(hub)),
+    screen("calls", renderCalls(hub)),
+    screen("silence", renderSilence(hub)),
+    screen("trials", renderTrials(hub)));
+  let saved = "morning";
+  try { saved = sessionStorage.getItem("hub-tab") || "morning"; } catch (error) { /* private mode */ }
+  selectTab(saved);
 }
 
 function tickClock() {

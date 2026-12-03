@@ -1,6 +1,6 @@
 # CA Japan sales intelligence hub
 
-Always-on board for the Japan MM/SMB book. Open `index.html` from a local server (or GitHub Pages at `/hub/`) and leave it on the monitor.
+Always-on board for the Japan MM/SMB book. Open `index.html` from a local server (or GitHub Pages at `/hub/`) and leave it on the monitor. The feed sits under the title. Morning, Activity, Calls, Silence and Trials are separate screens, so the page itself does not scroll. Forecast explorer opens `forecast.html`. Bot JSON opens the snapshot in a new tab.
 
 The page and any Grok bot read the same file: `data/hub.json`, schema `ca-japan.sales-intelligence.v1`. Bots should read that JSON and not scrape the HTML.
 
@@ -15,7 +15,7 @@ The page and any Grok bot read the same file: `data/hub.json`, schema `ca-japan.
 - **Pace.** Meetings booked, SQLs and pipeline created across the last four complete weeks. The open week is not in the average. Ayumi is named when she booked none of those meetings.
 - **Meeting click.** Forecast-change posts, content downloads and Gong posts from Slack, snapshotted in `data/slack.json`. A related hit is labeled as a different account. Rebuild after that file changes.
 - **Findings.** Bots append to `data/findings.json` and the hub is rebuilt. The board does not invent a finding. Empty means nothing has been written back yet.
-- **Feed.** A horizontal strip of first demos, Gong notes, recent closed-won lines, and changes since Monday.
+- **Feed.** A horizontal strip under the title: first demos, Gong notes, recent closed-won lines, and changes since Monday.
 
 Amounts are integer yen. `as_of` is the extract date. The clock is Tokyo wall time and is not a data timestamp.
 

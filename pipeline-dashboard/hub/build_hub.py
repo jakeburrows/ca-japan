@@ -1374,7 +1374,18 @@ def build(summary: dict) -> dict:
     }
 
 
+def publish_explorer() -> None:
+    """The live app is only this folder, so the explorer has to travel with it."""
+    source = ROOT.parent / "index.html"
+    if not source.exists():
+        return
+    text = source.read_text(encoding="utf-8")
+    text = text.replace('href="hub/"', 'href="./"', 1)
+    (ROOT / "forecast.html").write_text(text, encoding="utf-8")
+
+
 def main() -> int:
+    publish_explorer()
     summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
     hub = build(summary)
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
