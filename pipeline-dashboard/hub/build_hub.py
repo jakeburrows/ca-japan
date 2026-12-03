@@ -20,6 +20,8 @@ SUMMARY_PATH = ROOT.parent / "data" / "summary.json"
 OUT_PATH = ROOT / "data" / "hub.json"
 SLACK_PATH = ROOT / "data" / "slack.json"
 FINDINGS_PATH = ROOT / "data" / "findings.json"
+CAJP_PATH = ROOT / "data" / "cajp.json"
+SOP_PATH = ROOT / "data" / "sop_pace.json"
 
 SHORT = {
     "Norihide Kaseda": "Norihide",
@@ -999,6 +1001,170 @@ def attach_slack(meetings: dict, payload: dict) -> None:
             meeting["slack"] = matched(meeting["account"])
 
 
+def build_moves(q4: list[dict]) -> list[dict]:
+    """The actions that change expected, taken from the deal record."""
+    specs = [
+        (
+            "MSD K.K.",
+            "add",
+            "Norihide confirms the trial start and the lecture meeting this week. "
+            "Without that evidence this stays upside, and expected does not move.",
+        ),
+        (
+            "CARTA ZERO",
+            "add",
+            "Ayumi gets a written December decision and re-dates the close, or this comes out. "
+            "Salesforce still closes 30 Nov, so the yen is not in the quarter until she says it is.",
+        ),
+        (
+            "プロゴルフ",
+            "add",
+            "Norihide qualifies it and puts a director call on it. "
+            "It closes 25 Dec and is still unassessed, so it cannot be used against the gap.",
+        ),
+        (
+            "Hoshino",
+            "hold",
+            "CEO approval is 8 Dec and the close is 11 Dec. "
+            "If that approval does not happen, this most-likely yen leaves expected.",
+        ),
+        (
+            "BYD",
+            "hold",
+            "There is no Gong, and the next step says CEO and procurement approval may slip into next year. "
+            "Get a decision date this week, or take it out of most likely.",
+        ),
+    ]
+    moves = []
+    for needle, kind, step in specs:
+        deal = next(
+            (row for row in q4 if needle.lower() in (row.get("account") or "").lower()),
+            None,
+        )
+        if deal is None:
+            continue
+        amount = yen(deal.get("amount_jpy")) if kind == "add" and deal.get("expired") else director_yen(deal)
+        if needle == "プロゴルフ":
+            amount = yen(deal.get("amount_jpy"))
+        moves.append({
+            "kind": kind,
+            "account": deal["account"],
+            "deal_key": deal["opp_name"],
+            "amount_jpy": amount,
+            "rep_short": short_rep(deal.get("rep")),
+            "close_date": deal.get("close_date"),
+            "step": step,
+        })
+    return moves
+
+
+def build_sop(summary: dict) -> dict:
+    payload = load_optional(SOP_PATH, {"reps": [], "metrics": []})
+    rows = []
+    for rep in payload.get("reps") or []:
+        metrics = {}
+        for metric in payload.get("metrics") or []:
+            done = int(rep.get(metric["id"]) or 0)
+            pace = metric.get("pace") or 0
+            metrics[metric["id"]] = {
+                "done": done,
+                "pace": pace,
+                "goal": metric.get("goal"),
+                "pct": (done / pace) if pace else None,
+            }
+        rows.append({
+            "rep": rep["rep"],
+            "rep_short": short_rep(rep["rep"]),
+            "metrics": metrics,
+        })
+    known = {row["rep"] for row in rows}
+    return {
+        "as_of": payload.get("as_of"),
+        "source": payload.get("source") or "",
+        "elapsed_workdays": payload.get("elapsed_workdays"),
+        "workdays": payload.get("workdays"),
+        "metrics": payload.get("metrics") or [],
+        "reps": rows,
+        "not_on_sheet": [
+            short_rep(rep["rep"]) for rep in summary.get("reps") or [] if rep["rep"] not in known
+        ],
+    }
+
+
+def _cajp_public(note: dict) -> dict:
+    return {
+        "account": note.get("account") or "",
+        "rep": note.get("rep") or "",
+        "rep_short": short_rep(note.get("rep")),
+        "meeting_date": note.get("meeting_date"),
+        "industry": note.get("industry") or "",
+        "origin": note.get("origin") or "",
+        "contact": note.get("contact") or "",
+        "use_cases": list(note.get("use_cases") or []),
+        "note": note.get("note") or "",
+        "demo_url": note.get("demo_url") or None,
+        "demo_label": note.get("demo_label") or "",
+        "demo": list(note.get("demo") or []),
+        "questions": list(note.get("questions") or []),
+    }
+
+
+def _match_cajp(account: str, notes: list[dict]) -> dict | None:
+    hay = (account or "").lower()
+    for note in notes:
+        if any(token.lower() in hay for token in note.get("match") or []):
+            return _cajp_public(note)
+    return None
+
+
+def attach_cajp(meetings: dict, as_of: date) -> None:
+    payload = load_optional(CAJP_PATH, {"briefs": []})
+    notes = payload.get("briefs") or []
+    week_start, week_end = week_bounds(as_of)
+    month_start, month_end = month_bounds(as_of)
+    seen = set()
+    for bucket in ("week", "month"):
+        for meeting in meetings[bucket]["meetings"]:
+            meeting["cajp"] = _match_cajp(meeting["account"], notes)
+            seen.add(meeting["account"].lower())
+
+    def blank(note: dict, when: date) -> dict:
+        return {
+            "rep": note.get("rep") or "",
+            "rep_short": short_rep(note.get("rep")),
+            "booked_date": None,
+            "meeting_date": when.isoformat(),
+            "account": note.get("account") or "",
+            "source": note.get("origin") or "ca-jp",
+            "id": None,
+            "deal_key": None,
+            "versus_extract": (
+                "ahead" if when > as_of else "on_extract" if when == as_of else "before_extract"
+            ),
+            "slack": [],
+            "cajp": _cajp_public(note),
+            "from_cajp": True,
+        }
+
+    for note in notes:
+        account = (note.get("account") or "")
+        if account.lower() in seen:
+            continue
+        when = parse_iso(note.get("meeting_date"))
+        if when is None:
+            continue
+        if week_start <= when <= week_end:
+            meetings["week"]["meetings"].append(blank(note, when))
+        if month_start <= when <= month_end:
+            meetings["month"]["meetings"].append(blank(note, when))
+        seen.add(account.lower())
+    for bucket in ("week", "month"):
+        meetings[bucket]["meetings"].sort(
+            key=lambda item: (item["meeting_date"] or "", item["rep"], item["account"])
+        )
+        meetings[bucket]["count"] = len(meetings[bucket]["meetings"])
+
+
 def build_brief(summary: dict, as_of: date, calls: dict, meetings: dict, silence: list[dict]) -> dict:
     cross = summary["director_call_crosscheck"]
     end = quarter_end(summary.get("period"), as_of)
@@ -1016,40 +1182,13 @@ def build_brief(summary: dict, as_of: date, calls: dict, meetings: dict, silence
                 continue
             holds.append(deal)
     holds.sort(key=lambda row: -row["amount_jpy"])
-    hold_names = [plain_account(row["account"]) for row in holds[:3]]
-    cover = "covers the gap" if upside_incremental >= gap else "does not cover the gap"
     sentence = (
-        f"{days_left} days left in Q4. "
-        f"Expected {yen_m_label(expected)} is {yen_m_label(gap)} short of the {yen_m_label(target)} target. "
-        f"That number holds if {join_names(hold_names)} stay on the ladder. "
-        f"Upside adds {yen_m_label(upside_incremental)} and {cover}."
+        f"Closing the {yen_m_label(gap)} gap needs yen that is not on the ladder. "
+        f"Upside in total is only {yen_m_label(upside_incremental)}."
     )
-    seen = set()
-    churns = []
-    contents = []
-    for bucket in ("week", "month"):
-        for meeting in meetings[bucket]["meetings"]:
-            for note in meeting.get("slack") or []:
-                if note.get("related") or not note.get("board"):
-                    continue
-                key = (meeting["account"], note["tag"])
-                if key in seen:
-                    continue
-                seen.add(key)
-                if note["tag"] == "Churn":
-                    churns.append((meeting["meeting_date"], note["board"]))
-                else:
-                    newest = max((item.get("date") or "" for item in note["items"]), default="")
-                    contents.append((newest, note["board"]))
-    churns.sort()
-    contents.sort(reverse=True)
-    parts = [row[1] for row in churns] + [row[1] for row in contents]
-    parts = parts[:2]
-    if silence:
-        top = silence[0]
-        parts.append(f"Largest quiet yen: {top['title']} ({yen_m_label(top['amount_jpy'])}).")
     unknown = summary["headline"].get("unknown_3of4_count")
-    parts.append(
+    aside = (
+        f"{days_left} days left. "
         f"The 3-of-4 spec is still {yen_m_label(summary['headline']['booked_jpy'])} "
         f"because {unknown} open deals are blank."
     )
@@ -1071,7 +1210,8 @@ def build_brief(summary: dict, as_of: date, calls: dict, meetings: dict, silence
             for row in holds[:3]
         ],
         "sentence": sentence,
-        "aside": " ".join(parts),
+        "aside": aside,
+        "moves": build_moves(summary["q4_deals"]),
     }
 
 
@@ -1121,6 +1261,7 @@ def build(summary: dict) -> dict:
     alerts = build_alerts(summary, q4)
     silence = build_silence(summary, q4)
     attach_slack(meetings, load_optional(SLACK_PATH, {"notes": []}))
+    attach_cajp(meetings, as_of)
     findings = load_findings()
     feed = build_feed(summary, as_of, feed_deals, meetings)
     for finding in findings:
@@ -1163,6 +1304,7 @@ def build(summary: dict) -> dict:
             "schema": SCHEMA,
             "panels": [
                 "brief",
+                "sop",
                 "silence",
                 "pace",
                 "activity.week",
@@ -1216,6 +1358,7 @@ def build(summary: dict) -> dict:
         "connectors": connectors,
         "reps": build_reps(summary, q4),
         "brief": build_brief(summary, as_of, calls, meetings, silence),
+        "sop": build_sop(summary),
         "pace": build_pace(summary, activity),
         "activity": activity,
         "meetings": meetings,

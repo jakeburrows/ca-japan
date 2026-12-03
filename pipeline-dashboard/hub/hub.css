@@ -178,9 +178,6 @@ header {
 .meter i { display: block; height: 100%; background: var(--td); border-radius: 99px; }
 
 .group-h {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   margin: 0;
   padding: 7px 12px;
   font-size: 11px;
@@ -189,6 +186,41 @@ header {
   background: var(--gray);
   border-bottom: 1px solid var(--line);
 }
+
+.moves { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.move {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  align-items: baseline;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+.move:hover, .move:focus-visible { background: var(--gray); outline: none; }
+.move b { font-size: 12.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.move .who { font-size: 11px; color: var(--muted); }
+.move p { grid-column: 1 / -1; margin: 1px 0 0; font-size: 12px; font-weight: 400; line-height: 1.35; }
+
+.sop-wrap { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.sop {
+  display: grid;
+  grid-template-columns: 1.15fr repeat(4, 1fr);
+  gap: 4px;
+  padding: 3px 12px;
+  font-size: 11px;
+  align-items: baseline;
+}
+.sop.head { color: var(--muted); font-weight: 600; font-size: 10.5px; padding-top: 6px; }
+.sop .cell { display: flex; gap: 4px; align-items: baseline; font-variant-numeric: tabular-nums; }
+.sop .cell.low b { color: var(--orange); }
+.sop .cell.mid b { color: #8a6a12; }
+.sop .cell.good b { color: var(--td); }
+.sop small { color: var(--muted); font-size: 10px; }
 
 .row {
   display: grid;

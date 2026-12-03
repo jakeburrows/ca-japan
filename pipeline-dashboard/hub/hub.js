@@ -40,6 +40,17 @@ function pretty(iso) {
   return DAYS[stamp.getUTCDay()] + " " + day + " " + MONTHS[month - 1];
 }
 
+function safeUrl(url) {
+  if (typeof url !== "string") return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.href;
+  } catch (error) {
+    return null;
+  }
+  return null;
+}
+
 function accountLabel(name) {
   return String(name || "")
     .replace(/^【[^】]*】\s*/, "")
@@ -157,7 +168,7 @@ function meetingRow(meeting) {
       h("div", { class: "meta" },
         meeting.rep_short + " · " + timing,
         meeting.source === "Inbound" ? h("span", { class: "chip inb" }, "Inbound") : null,
-        slackChip(meeting))),
+        meeting.cajp ? h("span", { class: "chip slack", text: "Brief" }) : slackChip(meeting))),
     meeting.versus_extract === "ahead" ? h("span", { class: "chip ahead", text: "Ahead" }) : null);
 }
 
@@ -198,11 +209,39 @@ function activityRow(row, grain) {
     h("span", { class: "num", text: yenM(row.pipeline_jpy) }));
 }
 
+function renderSop(hub) {
+  const sop = hub.sop;
+  if (!sop || !sop.reps || !sop.reps.length) return null;
+  const head = h("div", { class: "sop head" },
+    h("span", { text: "Rep" }),
+    sop.metrics.map(function (metric) { return h("span", { text: metric.label }); }));
+  const rows = sop.reps.map(function (rep) {
+    return h("div", { class: "sop" },
+      h("span", { text: rep.rep_short }),
+      sop.metrics.map(function (metric) {
+        const cell = rep.metrics[metric.id];
+        const tone = cell.pct == null ? "" : cell.pct >= 1 ? " good" : cell.pct >= 0.5 ? " mid" : " low";
+        return h("span", { class: "cell" + tone },
+          h("b", { text: String(cell.done) }),
+          h("small", { text: pct(cell.pct) }));
+      }));
+  });
+  const missing = (sop.not_on_sheet || []).length
+    ? h("p", { class: "sub", text: sop.not_on_sheet.join(", ") + " is not on this pace sheet." })
+    : null;
+  return h("div", { class: "sop-wrap" },
+    h("div", { class: "group-h", text: "Pace by rep · " + sop.elapsed_workdays + " of " + sop.workdays + " workdays · prospects, calls, emails, meetings" }),
+    head,
+    rows,
+    missing);
+}
+
 function renderActivityColumn(hub) {
   const week = hub.meetings.week;
   const month = hub.meetings.month;
   const later = month.meetings.filter(function (meeting) { return meeting.meeting_date > week.end; });
   const body = [
+    renderSop(hub),
     h("div", { class: "group-h", text: "On the calendar · " + pretty(week.start) + " – " + pretty(week.end) }),
   ];
   if (week.meetings.length) body.push(...week.meetings.map(meetingRow));
@@ -276,6 +315,22 @@ function dealButton(row, extra) {
         : null));
 }
 
+function renderMoves(hub) {
+  const moves = (hub.brief && hub.brief.moves) || [];
+  if (!moves.length) return null;
+  return h("ol", { class: "moves" }, moves.map(function (move) {
+    return h("li", null, h("button", {
+      class: "move",
+      type: "button",
+      onclick: function () { openDeal(move.deal_key, move.step); },
+    },
+      h("span", { class: "chip " + (move.kind === "add" ? "ahead" : "watch"), text: move.kind === "add" ? "Add" : "Hold" }),
+      h("b", { text: accountLabel(move.account) + " · " + yenM(move.amount_jpy) }),
+      h("span", { class: "who", text: move.rep_short + " · close " + pretty(move.close_date) }),
+      h("p", { text: move.step })));
+  }));
+}
+
 function renderMast(hub) {
   return h("section", { class: "mast" },
     renderSources(hub),
@@ -283,6 +338,7 @@ function renderMast(hub) {
       renderKpis(hub),
       renderLadder(hub),
       h("p", { class: "brief", text: hub.brief.sentence }),
+      renderMoves(hub),
       h("p", { class: "read", text: hub.brief.aside }),
       renderReps(hub)));
 }
@@ -327,8 +383,7 @@ function renderTrials(hub) {
       h("div", { class: "note", text: trial.note || trial.next_step }));
   });
   return panel("trials", "Trials and movement", String(hub.trials.length),
-    renderProgression(hub),
-    h("div", { class: "body" }, rows));
+    h("div", { class: "body" }, renderProgression(hub), rows));
 }
 
 function renderSilence(hub) {
@@ -492,14 +547,46 @@ function openDeal(key, preface) {
     h("p", { class: "sub", text: "Gong last activity " + pretty(deal.gong_last_activity) + " · Salesforce last activity " + pretty(deal.sf_last_activity) })));
 }
 
+function cajpBlock(brief) {
+  const url = safeUrl(brief.demo_url);
+  return h("div", { class: "block cajp" },
+    h("h4", { text: "From #ca-jp" }),
+    h("div", { class: "kv" },
+      h("span", null, "担当 ", h("b", { text: brief.rep || "—" })),
+      h("span", null, "コンタクト ", h("b", { text: brief.contact || "—" })),
+      h("span", null, "ソース ", h("b", { text: brief.origin || "—" }))),
+    brief.industry ? field("業界", brief.industry) : null,
+    brief.note ? h("p", { class: "ask", text: brief.note }) : null,
+    brief.use_cases.length
+      ? h("div", null,
+        h("h4", { text: "ユースケース" }),
+        h("ol", null, brief.use_cases.map(function (line) { return h("li", { text: line }); })))
+      : null,
+    brief.demo.length
+      ? h("div", null,
+        h("h4", { text: "デモでの使い方（約2分半）" }),
+        url ? h("p", null, h("a", { href: url, target: "_blank", rel: "noreferrer" }, brief.demo_label || url)) : null,
+        h("ul", null, brief.demo.map(function (line) { return h("li", { text: line }); })))
+      : h("p", { text: "No demo reply in the #ca-jp thread yet." }),
+    brief.questions.length
+      ? h("div", null,
+        h("h4", { text: "状況確認の質問" }),
+        h("ol", null, brief.questions.map(function (line) { return h("li", { text: line }); })))
+      : null);
+}
+
 function openMeeting(meeting) {
+  const brief = meeting.cajp || null;
   const kids = [
     h("div", { class: "kv" },
       h("span", null, "Rep ", h("b", { text: meeting.rep })),
       h("span", null, "Meeting ", h("b", { text: pretty(meeting.meeting_date) })),
       h("span", null, "Booked ", h("b", { text: pretty(meeting.booked_date) })),
       h("span", null, "Source ", h("b", { text: meeting.source }))),
-    field("What this is", "A first demo from the Snowflake activity model, counted on the Salesforce meeting date. It is not a Gong transcript."),
+    brief ? cajpBlock(brief) : field("From #ca-jp", "No booking brief in the #ca-jp snapshot for this meeting."),
+    meeting.from_cajp
+      ? field("Calendar", "Posted in #ca-jp. It is not in the Snowflake extract yet, so it is not counted in booked meetings.")
+      : field("What this is", "A first demo from the Snowflake activity model, counted on the Salesforce meeting date. It is not a Gong transcript."),
     meeting.id ? field("Salesforce id", meeting.id) : null,
   ];
   if (meeting.deal_key && HUB.deals[meeting.deal_key]) {
@@ -508,7 +595,7 @@ function openMeeting(meeting) {
     kids.push(field("Next step", deal.next_step));
   }
   const notes = meeting.slack || [];
-  if (!notes.length) {
+  if (!notes.length && !brief) {
     kids.push(field("Slack", "No mention in the channels this board watches: forecast changes, content downloads, and Gong posts."));
   }
   notes.forEach(function (note) {
@@ -518,8 +605,9 @@ function openMeeting(meeting) {
       note.ask ? h("p", { class: "ask", text: note.ask }) : null,
       h("ul", null, note.items.map(function (item) {
         const line = pretty(item.date) + " · #" + item.channel + " · " + item.text;
-        return h("li", null, item.url
-          ? h("a", { href: item.url, target: "_blank", rel: "noreferrer" }, line)
+        const href = safeUrl(item.url);
+        return h("li", null, href
+          ? h("a", { href: href, target: "_blank", rel: "noreferrer" }, line)
           : line);
       }))));
   });

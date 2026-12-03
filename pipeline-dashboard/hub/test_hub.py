@@ -141,11 +141,20 @@ class HubTests(unittest.TestCase):
         self.assertEqual(brief["quarter_end"], "2026-12-31")
         self.assertEqual(brief["gap_jpy"], director["gap_expected_jpy"])
         self.assertLess(brief["upside_incremental_jpy"], brief["gap_jpy"])
-        self.assertIn("does not cover the gap", brief["sentence"])
-        self.assertIn("BYD Auto Japan", brief["sentence"])
-        self.assertIn("Milbon", brief["aside"])
-        self.assertIn("NOVARCA", brief["aside"])
+        self.assertIn("not on the ladder", brief["sentence"])
         self.assertIn("blank", brief["aside"])
+        by_account = {row["account"]: row for row in brief["moves"]}
+        msd = next(row for name, row in by_account.items() if "MSD" in name)
+        carta = next(row for name, row in by_account.items() if "CARTA" in name)
+        hoshino = next(row for name, row in by_account.items() if "Hoshino" in name)
+        byd = next(row for name, row in by_account.items() if "BYD" in name)
+        self.assertEqual(msd["kind"], "add")
+        self.assertEqual(msd["amount_jpy"], 6_300_000)
+        self.assertEqual(carta["kind"], "add")
+        self.assertEqual(carta["amount_jpy"], 10_000_000)
+        self.assertEqual(hoshino["kind"], "hold")
+        self.assertEqual(byd["kind"], "hold")
+        self.assertEqual(byd["amount_jpy"], 10_000_000)
 
     def test_silence_is_ranked_by_yen(self):
         silence = self.hub["silence"]
@@ -190,6 +199,43 @@ class HubTests(unittest.TestCase):
         listening = next(row for row in self.hub["connectors"] if row["id"] == "meltwater_listening")
         self.assertIn("BYD Auto Japan", listening["accounts"])
         self.assertEqual(listening["state"], "not_connected")
+
+    def test_sop_pace_by_rep(self):
+        sop = self.hub["sop"]
+        self.assertEqual(sop["elapsed_workdays"], 42)
+        self.assertEqual([row["id"] for row in sop["metrics"]], ["prospecting", "calls", "emails", "meetings"])
+        self.assertEqual(sop["metrics"][0]["pace"], 200)
+        ayumi = next(row for row in sop["reps"] if row["rep"] == "Ayumi Mantoku")
+        yuji = next(row for row in sop["reps"] if row["rep"] == "Yuji Sasaki")
+        self.assertEqual(ayumi["metrics"]["meetings"]["done"], 0)
+        self.assertEqual(ayumi["metrics"]["prospecting"]["pct"], 0)
+        self.assertEqual(yuji["metrics"]["calls"]["done"], 26)
+        self.assertEqual(yuji["metrics"]["emails"]["done"], 689)
+        self.assertIn("Gabriel", sop["not_on_sheet"])
+
+    def test_cajp_brief_on_the_meeting(self):
+        week = self.hub["meetings"]["week"]["meetings"]
+        tkp = next(row for row in week if "TKP" in row["account"])
+        self.assertTrue(tkp["from_cajp"])
+        self.assertIn("demo-tkp", tkp["cajp"]["demo_url"])
+        self.assertIn("河内", tkp["cajp"]["contact"])
+        self.assertTrue(any("ISHINOYA" in line for line in tkp["cajp"]["demo"]))
+        self.assertEqual(len(tkp["cajp"]["questions"]), 4)
+        month = self.hub["meetings"]["month"]["meetings"]
+        fuji = next(row for row in month if "Fujikyuko" in row["account"])
+        self.assertIn("中島", fuji["cajp"]["contact"])
+        self.assertTrue(any("GenAI" in line for line in fuji["cajp"]["use_cases"]))
+        korea = next(row for row in week if "KOREAZINC" in row["account"])
+        self.assertEqual(korea["cajp"]["demo"], [])
+        self.assertIsNone(korea["cajp"]["demo_url"])
+        novarca = next(row for row in week if row["account"] == "NOVARCA Inc.")
+        self.assertIsNone(novarca["cajp"])
+        self.assertEqual(novarca["slack"][0]["tag"], "Content")
+        counted = [
+            row for row in self.hub["activity"]["meetings"]
+            if "TKP" in row["account"]
+        ]
+        self.assertEqual(counted, [])
 
     def test_week_bounds_helper(self):
         self.assertEqual(build_hub.week_bounds(date(2026, 12, 1)), (date(2026, 11, 30), date(2026, 12, 6)))

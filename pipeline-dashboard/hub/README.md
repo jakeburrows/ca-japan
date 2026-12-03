@@ -58,11 +58,12 @@ Top-level keys a bot can rely on:
 | `as_of` | Extract date, `YYYY-MM-DD` |
 | `headline.director` | Booked, commit, expected, upside, gap. The ladder the week is managed on. |
 | `headline.spec` | The 3-of-4 forecast. Do not mix it with `headline.director`. |
-| `meetings.week` / `meetings.month` | First demos in those windows. |
+| `meetings.week` / `meetings.month` | First demos in those windows. `cajp` is the #ca-jp booking brief when one was posted. `from_cajp` means the meeting is not in the Snowflake extract and is not counted as booked. |
 | `director_calls.groups` | Commit, Most likely, Upside. A `synthetic` row is not a Salesforce record. |
 | `trials` | `note` is a verbatim sentence from the deal, not a summary. |
 | `progression.stages` | Qualified, Evaluate, Commit, Booked. |
-| `brief` | The morning sentence. `days_left` is counted to quarter end from `as_of`. |
+| `brief` | The morning line, plus `moves`. An `add` changes expected. A `hold` is yen already in expected that can leave it. |
+| `sop` | Quarterly pace by rep: prospects, calls, emails, meetings. Separate from the Snowflake booked series. |
 | `silence` | Quiet yen, largest first. One row per deal. |
 | `pace` | Four complete weeks. Excludes the open week. |
 | `findings` | What a bot wrote back. Empty until something is appended. |
