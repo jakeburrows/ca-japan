@@ -311,8 +311,7 @@ function renderDayGrid(hub, today) {
         return event.match && accountHit(meeting.account, event.match) && !/^spar/i.test(event.title);
       });
       cards.push({
-        kind: "Meeting",
-        time: timed ? timed.start : "",
+        time: timed ? timed.start : "—",
         title: accountLabel(meeting.account),
         who: meeting.cajp && meeting.cajp.contact ? meeting.cajp.contact : "",
         line: questionLine(meeting),
@@ -324,11 +323,10 @@ function renderDayGrid(hub, today) {
       if (cards.some(function (card) { return card.meeting && accountHit(card.meeting.account, event.match); })) return;
       const meeting = meetings.find(function (row) { return accountHit(row.account, event.match); });
       cards.push({
-        kind: "Meeting",
-        time: event.start,
-        title: event.title,
+        time: event.start || "—",
+        title: meeting ? accountLabel(meeting.account) : event.title,
         who: meeting && meeting.cajp && meeting.cajp.contact ? meeting.cajp.contact : "",
-        line: questionLine(meeting) || "On your calendar today",
+        line: questionLine(meeting),
         meeting: meeting || null,
       });
     });
@@ -337,8 +335,7 @@ function renderDayGrid(hub, today) {
       (trial.marks || []).forEach(function (mark) {
         if (mark.date !== today) return;
         cards.push({
-          kind: "On the deal",
-          time: "",
+          time: mark.time || "—",
           title: accountLabel(trial.account),
           who: "",
           line: mark.label,
@@ -346,7 +343,6 @@ function renderDayGrid(hub, today) {
         });
       });
     });
-    const pace = paceCell(hub, person.rep_short);
     return h("div", { class: "day-col" },
       h("b", { text: person.rep_short }),
       cards.length
@@ -359,22 +355,14 @@ function renderDayGrid(hub, today) {
               else if (card.trial) openDeal(card.trial.opp_name, card.line);
             },
           },
-            h("span", { class: "k", text: card.kind + (card.time ? " · " + card.time : "") }),
+            h("span", { class: "k", text: card.time || "—" }),
             h("strong", { text: card.title }),
             card.who ? h("span", { class: "who", text: card.who }) : null,
             card.line ? h("span", { class: "q", text: clipText(card.line, 90) }) : null);
         })
-        : h("p", { class: "empty", text: "Nothing dated today" }),
-      h("div", { class: "pace-bit " + pace.tone },
-        h("span", { text: pace.text }),
-        h("i", { style: "width:" + pace.width + "%" })));
+        : h("p", { class: "empty", text: "Nothing dated today" }));
   });
-  const calls = (hub.sop.reps || []).reduce(function (sum, rep) {
-    return { done: sum.done + rep.metrics.calls.done, pace: sum.pace + rep.metrics.calls.pace };
-  }, { done: 0, pace: 0 });
-  return h("div", { class: "day" },
-    h("p", { class: "sub", text: "Calls are the hole: " + calls.done + " of " + calls.pace + " pace across the sheet. Ayumi is at zero. Bars are the 2 Dec morning standing, not a count since midnight." }),
-    h("div", { class: "day-grid" }, columns));
+  return h("div", { class: "day-grid" }, columns);
 }
 
 function renderJakeDay(hub, today) {
@@ -385,7 +373,6 @@ function renderJakeDay(hub, today) {
     return h("p", { class: "sub", text: "Nothing from your calendar is snapshotted for " + pretty(today) + "." });
   }
   return h("div", { class: "jake" },
-    h("div", { class: "group-h", text: "Your calendar · " + pretty(today) }),
     h("div", { class: "jake-row" }, events.map(function (event) {
       return h("div", { class: "jake-card" },
         h("b", { text: event.start + (event.end ? "–" + event.end : "") }),
@@ -396,8 +383,7 @@ function renderJakeDay(hub, today) {
 function renderToday(hub) {
   const today = tokyoToday();
   return panel("today", "Today", pretty(today),
-    h("p", { class: "lead", text: "Key deals, pace and the rest of your day. Columns stay blank when that person has nothing dated today." }),
-    h("div", { class: "body" }, renderDayGrid(hub, today), renderJakeDay(hub, today)));
+    h("div", { class: "body" }, renderJakeDay(hub, today), renderDayGrid(hub, today), renderPaceTable(hub, today, today)));
 }
 
 function renderChanges(hub) {
@@ -420,10 +406,142 @@ function renderChanges(hub) {
     })));
 }
 
+function coverageLabel(value) {
+  if (value == null || Number.isNaN(Number(value))) return "—";
+  return Number(value).toFixed(1) + "x";
+}
+
+function renderQ1(hub) {
+  const outlook = hub.q1;
+  if (!outlook) return null;
+  const tiles = [
+    ["Open pipeline", yenM(outlook.pipeline_jpy), outlook.deal_count + " deals" + (outlook.since_monday_jpy ? " · +" + yenM(outlook.since_monday_jpy) + " since Mon" : "")],
+    ["Coverage", coverageLabel(outlook.coverage), "of the " + yenM(outlook.target_jpy) + " stand-in"],
+    ["Strong or Commit", yenM(outlook.strong_jpy), outlook.strong_count + " deals"],
+    ["Pushed from Q4", yenM(outlook.pushed_jpy), outlook.pushed_count + " deals"],
+  ];
+  return h("section", { class: "panel q1" },
+    h("div", { class: "ph" }, h("h2", { text: "Q1 2027" }), h("span", { text: "Salesforce category. No director probabilities yet." })),
+    h("div", { class: "kpis q1-kpis" }, tiles.map(function (tile) {
+      return h("article", { class: "kpi" },
+        h("div", { class: "l", text: tile[0] }),
+        h("div", { class: "v", text: tile[1] }),
+        h("div", { class: "s", text: tile[2] }));
+    })),
+    outlook.coverage_note ? h("p", { class: "sub", text: outlook.coverage_note }) : null,
+    h("div", { class: "reg-wrap" },
+      h("table", { class: "reg" },
+        h("thead", null, h("tr", null,
+          ["Seller", "Quota", "Open pipeline", "Coverage", "Strong or Commit", "Pushed"].map(function (label) {
+            return h("th", { text: label });
+          }))),
+        h("tbody", null, outlook.by_rep.map(function (row) {
+          return h("tr", null,
+            h("td", { text: row.rep_short }),
+            h("td", { class: "num", text: yenM(row.quota_jpy) }),
+            h("td", { class: "num", text: yenM(row.pipeline_jpy) + " (" + row.deal_count + ")" }),
+            h("td", { class: "num", text: coverageLabel(row.coverage) }),
+            h("td", { class: "num", text: yenM(row.strong_jpy) }),
+            h("td", { class: "num", text: yenM(row.pushed_jpy) }));
+        })))),
+    h("div", { class: "body" }, outlook.deals.map(function (deal) {
+      return h("button", {
+        class: "row",
+        type: "button",
+        onclick: function () { openDeal(deal.opp_name, deal.next_step); },
+      },
+        h("div", null,
+          h("div", { class: "who", text: accountLabel(deal.account) }),
+          h("div", { class: "meta", text: deal.rep_short + " · " + (deal.category || "No category") + " · " + deal.stage + (deal.pushed_from_q4 ? " · pushed from Q4" : "") })),
+        h("div", { class: "amt", text: yenM(deal.amount_jpy) }));
+    })));
+}
+
+let regFilter = { q: "", rep: "", month: "", call: "" };
+
+function regRows(hub) {
+  return (hub.register || []).filter(function (row) {
+    if (regFilter.rep && row.rep !== regFilter.rep) return false;
+    if (regFilter.month && row.month !== regFilter.month) return false;
+    if (regFilter.call && row.director_call !== regFilter.call) return false;
+    if (!regFilter.q) return true;
+    const hay = (row.account + " " + row.opp_name + " " + row.stage + " " + (row.category || "")).toLowerCase();
+    return hay.indexOf(regFilter.q.toLowerCase()) !== -1;
+  });
+}
+
+function paintRegister() {
+  const body = document.getElementById("regbody");
+  if (!body || !HUB) return;
+  const rows = regRows(HUB);
+  const count = document.getElementById("regcount");
+  if (count) {
+    const yen = rows.reduce(function (sum, row) { return sum + row.amount_jpy; }, 0);
+    count.textContent = rows.length + " of " + HUB.register.length + " · " + yenM(yen);
+  }
+  body.replaceChildren(h("table", { class: "reg" },
+    h("thead", null, h("tr", null, ["Account", "Seller", "Yen", "Close", "Call", "Category"].map(function (label) {
+      return h("th", { text: label });
+    }))),
+    h("tbody", null, rows.map(function (row) {
+      return h("tr", null,
+        h("td", null, h("button", {
+          type: "button",
+          class: "linkish",
+          onclick: function () { openDeal(row.opp_name); },
+        }, accountLabel(row.account))),
+        h("td", { text: row.rep_short }),
+        h("td", { class: "num", text: yenM(row.amount_jpy) }),
+        h("td", { text: pretty(row.close_date) }),
+        h("td", { text: row.director_call || "—" }),
+        h("td", { text: (row.category || "—") + " · " + row.stage }));
+    }))));
+}
+
+function setReg(key, value) {
+  regFilter[key] = value;
+  paintRegister();
+}
+
+function renderRegister(hub) {
+  const reps = [];
+  const months = [];
+  (hub.register || []).forEach(function (row) {
+    if (reps.indexOf(row.rep) === -1) reps.push(row.rep);
+    if (row.month && months.indexOf(row.month) === -1) months.push(row.month);
+  });
+  months.sort();
+  const node = h("section", { class: "panel register" },
+    h("div", { class: "ph" }, h("h2", { text: "Deal register" }), h("span", { id: "regcount" })),
+    h("div", { class: "actbar" },
+      h("input", {
+        class: "reg-q",
+        type: "search",
+        placeholder: "Search account",
+        value: regFilter.q,
+        oninput: function (event) { setReg("q", event.target.value); },
+      }),
+      h("select", { onchange: function (event) { setReg("rep", event.target.value); } },
+        h("option", { value: "", text: "All sellers" }),
+        reps.map(function (rep) { return h("option", { value: rep, text: shortRepName(rep) }); })),
+      h("select", { onchange: function (event) { setReg("month", event.target.value); } },
+        h("option", { value: "", text: "All months" }),
+        months.map(function (month) { return h("option", { value: month, text: month }); })),
+      h("select", { onchange: function (event) { setReg("call", event.target.value); } },
+        ["", "Commit", "Most likely", "Upside", "Feeling lucky"].map(function (call) {
+          return h("option", { value: call, text: call || "All calls" });
+        }))),
+    h("div", { id: "regbody" }));
+  requestAnimationFrame(paintRegister);
+  return node;
+}
+
 function renderForecast(hub) {
   return h("div", { class: "screen-scroll forecast-scroll" },
     renderMast(hub),
     renderChanges(hub),
+    renderQ1(hub),
+    renderRegister(hub),
     renderCalls(hub));
 }
 
@@ -516,8 +634,110 @@ function shortRepName(name) {
   return hit ? hit.rep_short : String(name || "").split(" ")[0];
 }
 
+const PACE_METRICS = [
+  ["prospects", "Prospects"],
+  ["calls", "Calls"],
+  ["emails", "Emails"],
+  ["bookings", "Bookings"],
+];
+
+function workdaysBetween(from, to) {
+  if (!from || !to || from > to) return 1;
+  const start = Date.parse(from + "T00:00:00Z");
+  const end = Date.parse(to + "T00:00:00Z");
+  let count = 0;
+  for (let stamp = start; stamp <= end; stamp += 86400000) {
+    const day = new Date(stamp).getUTCDay();
+    if (day !== 0 && day !== 6) count += 1;
+  }
+  return count || 1;
+}
+
+function paceHeat(done, expected) {
+  if (done == null || expected == null || expected <= 0) return "";
+  const ratio = done / expected;
+  if (ratio < 0.25) return "heat-red";
+  if (ratio < 0.5) return "heat-orange";
+  if (ratio < 0.85) return "heat-yellow";
+  return "heat-green";
+}
+
+function paceCount(hub, key, repShort, from, to) {
+  const log = hub.pace_log || {};
+  if (log.logged && log.logged[key] === false) return null;
+  return (log[key] || []).filter(function (row) {
+    if (!row.date || row.date < from || row.date > to) return false;
+    return !repShort || row.rep_short === repShort;
+  }).length;
+}
+
+function paceDays(hub, from, to) {
+  if (hub.as_of && from > hub.as_of) return 1;
+  const end = hub.as_of && to > hub.as_of ? hub.as_of : to;
+  return workdaysBetween(from, end);
+}
+
+function renderPaceTable(hub, from, to) {
+  const days = paceDays(hub, from, to);
+  const daily = (hub.pace_log && hub.pace_log.daily_per_rep) || {};
+  const people = [
+    { rep_short: "Team", team: true },
+    { rep_short: "Norihide" },
+    { rep_short: "Younkyung" },
+    { rep_short: "Yuji" },
+    { rep_short: "Gabriel" },
+    { rep_short: "Ayumi" },
+  ];
+  const head = h("div", { class: "pace-row head" },
+    h("span", { text: from === to ? pretty(from) : pretty(from) + " – " + pretty(to) }),
+    PACE_METRICS.map(function (metric) { return h("span", { text: metric[1] }); }));
+  const rows = people.map(function (person) {
+    return h("div", { class: "pace-row" + (person.team ? " team" : "") },
+      h("span", { text: person.rep_short }),
+      PACE_METRICS.map(function (metric) {
+        const done = paceCount(hub, metric[0], person.team ? "" : person.rep_short, from, to);
+        const rate = daily[metric[0]];
+        const expected = rate == null ? null : rate * days * (person.team ? 5 : 1);
+        return h("button", {
+          type: "button",
+          class: "heat " + paceHeat(done, expected),
+          onclick: function () { openPace(hub, metric[0], person, from, to); },
+        }, done == null ? "—" : String(done));
+      }));
+  });
+  return h("div", { class: "pace-board" },
+    h("div", { class: "heat-key" },
+      h("i", { class: "swatch heat-red" }), h("span", { text: "Behind" }),
+      h("i", { class: "swatch heat-orange" }), h("span", { text: "Low" }),
+      h("i", { class: "swatch heat-yellow" }), h("span", { text: "Close" }),
+      h("i", { class: "swatch heat-green" }), h("span", { text: "On pace" })),
+    head,
+    rows);
+}
+
+function openPace(hub, key, person, from, to) {
+  const log = hub.pace_log || {};
+  const title = person.rep_short + " · " + key;
+  if (log.logged && log.logged[key] === false) {
+    openNote(title, "No " + key + " rows are in this extract, so this is not a count of zero.", pretty(from) + " – " + pretty(to));
+    return;
+  }
+  const rows = (log[key] || []).filter(function (row) {
+    if (!row.date || row.date < from || row.date > to) return false;
+    return person.team || row.rep_short === person.rep_short;
+  });
+  openDrawer(drawerShell(title,
+    h("p", { class: "sub", text: pretty(from) + " – " + pretty(to) }),
+    rows.length
+      ? h("ul", null, rows.map(function (row) {
+        return h("li", { text: pretty(row.date) + " · " + row.rep_short + " · " + accountLabel(row.account) });
+      }))
+      : h("p", { text: "Nothing dated in this range." })));
+}
+
 function renderActGrid(hub) {
   const filter = ensureAct(hub);
+  if (filter.metric === "pace") return renderPaceTable(hub, filter.from, filter.to);
   const periods = actPeriods(hub, filter);
   if (!periods.length) return h("p", { class: "sub", text: "No week or month falls in that date range." });
   const reps = actReps(hub);
@@ -557,6 +777,21 @@ function refreshAct() {
 
 function setAct(key, value) {
   ensureAct(HUB);
+  if (key === "metric" && value === "pace" && actFilter.metric !== "pace") {
+    actFilter._from = actFilter.from;
+    actFilter._to = actFilter.to;
+    const row = actFilter.grain === "month" ? HUB.activity.month : HUB.activity.week;
+    actFilter.from = row.start;
+    actFilter.to = row.end;
+  } else if (key === "metric" && value !== "pace" && actFilter.metric === "pace" && actFilter._from) {
+    actFilter.from = actFilter._from;
+    actFilter.to = actFilter._to;
+  }
+  if (key === "grain" && (actFilter.metric === "pace" || value && actFilter.metric === "pace")) {
+    const row = value === "month" ? HUB.activity.month : HUB.activity.week;
+    actFilter.from = row.start;
+    actFilter.to = row.end;
+  }
   actFilter[key] = value;
   refreshAct();
   const host = document.getElementById("actbar");
@@ -567,9 +802,11 @@ function actBarKids(hub) {
   const filter = ensureAct(hub);
   const kids = [
     seg("grain", [["week", "Week"], ["month", "Month"]], filter.grain, function (value) { setAct("grain", value); }),
-    seg("metric", [["meet_booked", "Meetings booked"], ["pg_count", "Opp count"], ["pg_value", "Pipeline ¥"]], filter.metric, function (value) { setAct("metric", value); }),
+    seg("metric", [["meet_booked", "Meetings booked"], ["pg_count", "Opp count"], ["pg_value", "Pipeline ¥"], ["pace", "Pace"]], filter.metric, function (value) { setAct("metric", value); }),
   ];
-  if (filter.metric === "meet_booked") {
+  if (filter.metric === "pace") {
+    /* Date range is the filter. Prospects and calls stay blank where the extract has no log. */
+  } else if (filter.metric === "meet_booked") {
     kids.push(seg("inbound", [["excl", "Inbound out"], ["incl", "Inbound in"]], filter.inbound, function (value) { setAct("inbound", value); }));
   } else {
     kids.push(seg("basis", [["created", "Created"], ["qualified", "Qualified"]], filter.basis, function (value) { setAct("basis", value); }));
@@ -602,59 +839,90 @@ function daySpan(start, end) {
   return Math.round((to - from) / 86400000);
 }
 
-function renderTrialCalendar(hub) {
-  const trials = (hub.trials || []).filter(function (trial) {
-    return trial.span || (trial.marks && trial.marks.length) || trial.agreed_days;
-  });
-  const dates = [];
-  trials.forEach(function (trial) {
-    if (trial.span) dates.push(trial.span.start, trial.span.end);
-    (trial.marks || []).forEach(function (mark) { if (mark.date) dates.push(mark.date); });
-  });
-  dates.sort();
-  if (!dates.length) return h("p", { class: "sub", text: "No trial date is written on these records." });
-  const first = dates[0];
-  const last = dates[dates.length - 1];
-  const span = Math.max(1, daySpan(first, last));
-  function left(iso) { return (daySpan(first, iso) / span) * 100; }
-  return h("div", { class: "tcal" },
-    h("div", { class: "tcal-scale" }, h("span", { text: pretty(first) }), h("span", { text: pretty(last) })),
-    trials.map(function (trial) {
-      const bar = trial.span
-        ? h("i", { style: "left:" + left(trial.span.start) + "%;width:" + Math.max(1.5, (trial.span.days / (span + 1)) * 100) + "%" })
-        : null;
-      const dots = (trial.marks || []).map(function (mark) {
-        return h("b", { style: "left:" + left(mark.date) + "%", title: mark.label + " · " + pretty(mark.date) });
-      });
-      const caption = trial.span
-        ? trial.span.days + " days"
-        : (trial.agreed_days ? trial.agreed_days + " days agreed, no dates" : "Date on the record");
-      return h("button", {
-        class: "trow",
-        type: "button",
-        onclick: function () { openDeal(trial.opp_name); },
-      },
-        h("span", { text: accountLabel(trial.account) }),
-        h("div", { class: "track" }, bar, dots),
-        h("em", { text: caption }));
+function isoShift(iso, days) {
+  return new Date(Date.parse(iso + "T00:00:00Z") + days * 86400000).toISOString().slice(0, 10);
+}
+
+function monthWeeks(year, month) {
+  const first = year + "-" + String(month).padStart(2, "0") + "-01";
+  const shift = (new Date(first + "T00:00:00Z").getUTCDay() + 6) % 7;
+  const end = new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10);
+  const weeks = [];
+  let cursor = isoShift(first, -shift);
+  while (cursor <= end) {
+    const days = [];
+    for (let i = 0; i < 7; i += 1) days.push(isoShift(cursor, i));
+    weeks.push(days);
+    cursor = isoShift(cursor, 7);
+  }
+  return weeks;
+}
+
+function renderMonthCalendar(hub) {
+  const today = tokyoToday();
+  const year = Number(today.slice(0, 4));
+  const month = Number(today.slice(5, 7));
+  const weeks = monthWeeks(year, month);
+  const names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const legend = [
+    ["start", "Start"],
+    ["finish", "Finish"],
+    ["interim", "Interim"],
+    ["final", "Final"],
+    ["qa", "Q&A"],
+    ["decision", "Decision"],
+  ];
+  return h("div", { class: "month" },
+    h("div", { class: "month-h" },
+      h("b", { text: MONTHS[month - 1] + " " + year }),
+      h("div", { class: "legend" }, legend.map(function (item) {
+        return h("span", null, h("i", { class: "mk " + item[0] }), item[1]);
+      }))),
+    h("div", { class: "mhead" }, names.map(function (name) { return h("span", { text: name }); })),
+    weeks.map(function (days) {
+      const lanes = (hub.trials || []).map(function (trial) {
+        const span = trial.span;
+        const marks = (trial.marks || []).filter(function (mark) {
+          return mark.date >= days[0] && mark.date <= days[6];
+        });
+        const hits = span && span.start <= days[6] && span.end >= days[0];
+        if (!hits && !marks.length) return null;
+        const barStart = hits ? (span.start < days[0] ? days[0] : span.start) : "";
+        const barEnd = hits ? (span.end > days[6] ? days[6] : span.end) : "";
+        return h("button", {
+          class: "mlane",
+          type: "button",
+          title: accountLabel(trial.account),
+          onclick: function () { openDeal(trial.opp_name); },
+        },
+          hits ? h("i", {
+            class: "mbar",
+            style: "grid-column:" + (days.indexOf(barStart) + 1) + " / " + (days.indexOf(barEnd) + 2),
+          }, h("b", { text: accountLabel(trial.account) })) : null,
+          marks.map(function (mark) {
+            const column = days.indexOf(mark.date) + 1;
+            return h("span", {
+              class: "mk " + (mark.kind || "interim"),
+              style: "grid-column:" + column,
+              title: accountLabel(trial.account) + " · " + mark.label + (mark.time ? " · " + mark.time : ""),
+            });
+          }));
+      }).filter(Boolean);
+      return h("div", { class: "mweek" },
+        h("div", { class: "mdays" }, days.map(function (iso) {
+          const outside = Number(iso.slice(5, 7)) !== month;
+          return h("div", { class: "mday" + (outside ? " out" : "") + (iso === today ? " now" : "") },
+            h("b", { text: String(Number(iso.slice(8))) }));
+        })),
+        lanes.length ? h("div", { class: "mlanes" }, lanes) : null);
     }));
 }
 
 function renderTrialStats(hub) {
   const summary = hub.trial_summary || {};
-  const known = summary.known || [];
-  const average = summary.average_days == null
-    ? "No trial has both a start and a finish written down"
-    : summary.average_days + " days";
-  return h("div", { class: "tstats" },
-    h("p", { class: "brief", text: average + " average · target " + (summary.target_days || 5) + " days" }),
-    known.length
-      ? h("p", { class: "sub", text: known.map(function (row) { return accountLabel(row.account) + " " + row.days + "d"; }).join(" · ") })
-      : null,
-    h("p", { class: "sub", text: summary.hours_note || "" }),
-    (summary.meetings_seen || []).length
-      ? h("p", { class: "sub", text: summary.meetings_seen.length + (summary.meetings_seen.length === 1 ? " trial meeting is" : " trial meetings are") + " named on the record, and none of them has a length." })
-      : null);
+  const total = (hub.trials || []).reduce(function (sum, trial) { return sum + (trial.amount_jpy || 0); }, 0);
+  const average = summary.average_days == null ? "no full start and finish" : summary.average_days + " day average";
+  return h("p", { class: "sub", text: yenExact(total) + " trial pipeline · " + average + " · target " + (summary.target_days || 5) + " days · hours are not logged" });
 }
 
 function renderActivityColumn(hub) {
@@ -800,8 +1068,9 @@ function renderTrials(hub) {
       h("div", { class: "amt", text: yenM(trial.amount_jpy) }),
       h("div", { class: "note", text: trial.note || trial.next_step }));
   });
-  return panel("trials", "Trials and movement", String(hub.trials.length),
-    h("div", { class: "body" }, renderTrialStats(hub), renderTrialCalendar(hub), renderProgression(hub), rows));
+  const total = hub.trials.reduce(function (sum, trial) { return sum + (trial.amount_jpy || 0); }, 0);
+  return panel("trials", "Trials", yenM(total) + " · " + hub.trials.length,
+    h("div", { class: "body" }, renderTrialStats(hub), renderMonthCalendar(hub), rows));
 }
 
 function renderSilence(hub) {
@@ -850,17 +1119,19 @@ function clipText(text, limit) {
 
 function feedButton(item) {
   const kind = item.kind === "gong" ? "Gong"
-    : item.kind === "meeting" ? "First demo"
-    : item.kind === "booked" ? "Booked"
-    : item.kind === "finding" ? "Finding"
-    : "Change";
+    : item.kind === "meeting" ? "Demo"
+    : item.kind === "booked" ? "Won"
+    : item.kind === "finding" ? "Note"
+    : "Move";
+  const parts = (item.date || "").split("-");
+  const when = parts.length === 3 ? Number(parts[2]) + " " + MONTHS[Number(parts[1]) - 1] : pretty(item.date);
   return h("button", {
     type: "button",
     onclick: function () {
       if (item.deal_key) openDeal(item.deal_key, item.detail);
-      else openNote(item.title, pretty(item.date) + " · " + kind + " · " + item.detail, item.source);
+      else openNote(item.title, when + " · " + kind, item.source);
     },
-  }, pretty(item.date) + "  " + kind + "  " + accountLabel(item.title) + "  " + clipText(item.detail, 72));
+  }, when + " · " + kind + " · " + accountLabel(item.title));
 }
 
 function renderFeed(hub) {
@@ -1059,8 +1330,8 @@ function renderTabs() {
     ["today", "Today"],
     ["activity", "Activity"],
     ["forecast", "Forecast"],
-    ["silence", "Silence"],
     ["trials", "Trials"],
+    ["silence", "Silence"],
   ];
   return h("div", { class: "tabs", role: "tablist" }, tabs.map(function (tab) {
     return h("button", {
@@ -1106,8 +1377,8 @@ function render(hub) {
     screen("today", renderToday(hub)),
     screen("activity", renderActivityColumn(hub)),
     screen("forecast", renderForecast(hub)),
-    screen("silence", renderSilence(hub)),
-    screen("trials", renderTrials(hub)));
+    screen("trials", renderTrials(hub)),
+    screen("silence", renderSilence(hub)));
   let saved = "today";
   try { saved = sessionStorage.getItem("hub-tab") || "today"; } catch (error) { /* private mode */ }
   selectTab(saved);

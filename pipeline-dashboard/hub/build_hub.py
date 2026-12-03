@@ -371,6 +371,27 @@ def _span(start: str | None, end: str | None) -> dict | None:
     return {"start": start, "end": end, "days": days}
 
 
+def _clock(text: str, day: int, month_name: str) -> str:
+    found = re.search(rf"\b{day}\s+{month_name}\b.{{0,20}}?(\d{{1,2}}:\d{{2}})", text, re.IGNORECASE)
+    if not found:
+        return ""
+    hour, minute = found.group(1).split(":")
+    return f"{int(hour):02d}:{minute}"
+
+
+MARK_KIND = {
+    "Start": "start",
+    "Kickoff": "start",
+    "Offered start": "start",
+    "Finish": "finish",
+    "Offered finish": "finish",
+    "Review": "interim",
+    "Mid-trial review": "interim",
+    "Final review": "final",
+    "CEO approval": "decision",
+}
+
+
 def trial_schedule(deal: dict, year: int = 2026) -> tuple[dict | None, list[dict], int | None]:
     """Dates that are written on the deal. No start or finish is guessed."""
     text = " ".join(deal.get(field) or "" for field in ("next_step", "evidence", "action"))
@@ -436,6 +457,15 @@ def trial_schedule(deal: dict, year: int = 2026) -> tuple[dict | None, list[dict
             continue
         seen.add((mark["date"], mark["label"]))
         clean.append(mark)
+    month_name = {9: "Sep", 10: "Oct", 11: "Nov", 12: "Dec", 1: "Jan"}
+    for mark in clean:
+        mark["kind"] = MARK_KIND.get(mark["label"], "interim")
+        parts = (mark.get("date") or "").split("-")
+        mark["time"] = ""
+        if len(parts) == 3:
+            name = month_name.get(int(parts[1]), "")
+            if name:
+                mark["time"] = _clock(text, int(parts[2]), name)
     return span, clean, agreed
 
 
@@ -744,7 +774,7 @@ def build_feed(summary: dict, as_of: date, deals: list[dict], meetings: dict) ->
                 "meeting",
                 "salesforce",
                 meeting["account"],
-                f"{meeting['rep_short']} · {meeting['source']}",
+                meeting["rep_short"],
                 meeting.get("deal_key"),
             )
 
@@ -756,7 +786,7 @@ def build_feed(summary: dict, as_of: date, deals: list[dict], meetings: dict) ->
                 "gong",
                 "gong",
                 deal.get("account") or "",
-                note.get("note") or "",
+                "Gong",
                 deal.get("opp_name"),
             )
 
@@ -771,7 +801,7 @@ def build_feed(summary: dict, as_of: date, deals: list[dict], meetings: dict) ->
             "booked",
             "salesforce",
             line.get("account") or line.get("opp_name") or "Closed won",
-            f"{short_rep(line.get('rep'))} · closed won · ¥{yen(line.get('amount_jpy')):,}",
+            f"{short_rep(line.get('rep'))} closed won",
         )
 
     changes = summary.get("changes") or {}
@@ -782,7 +812,7 @@ def build_feed(summary: dict, as_of: date, deals: list[dict], meetings: dict) ->
             "change",
             "salesforce",
             row["account"],
-            f"{short_rep(row['rep'])} · Salesforce strength {row.get('from')} → {row.get('to')}",
+            f"{row.get('from')} → {row.get('to')}",
         )
     for row in changes.get("pushed_since_monday") or []:
         push(
@@ -790,7 +820,7 @@ def build_feed(summary: dict, as_of: date, deals: list[dict], meetings: dict) ->
             "change",
             "salesforce",
             row["account"],
-            f"{short_rep(row['rep'])} · close {row.get('from')} → {row.get('to')}",
+            f"Close {row.get('from')} → {row.get('to')}",
         )
 
     items.sort(key=lambda row: (row["date"], row["kind"], row["title"]), reverse=True)
@@ -1497,6 +1527,140 @@ def build_calendar() -> dict:
     return {"source": payload.get("source") or "", "events": events}
 
 
+def build_register(q4: list[dict]) -> list[dict]:
+    rows = []
+    for deal in q4:
+        close = deal.get("close_date") or ""
+        rows.append({
+            "opp_name": deal.get("opp_name") or "",
+            "account": deal.get("account") or "",
+            "rep": deal.get("rep") or "",
+            "rep_short": short_rep(deal.get("rep")),
+            "amount_jpy": yen(deal.get("amount_jpy")),
+            "close_date": close or None,
+            "month": close[:7],
+            "director_call": deal.get("director_call") or "",
+            "category": deal.get("sf_forecast_strength") or "",
+            "stage": deal.get("stage") or "",
+            "score": deal.get("score"),
+            "probability": deal.get("director_p"),
+            "risks": list(deal.get("risks") or []),
+            "last_activity": deal.get("sf_last_activity") or deal.get("gong_last_activity"),
+            "changed": bool(deal.get("changed_since_monday")),
+            "unassessed": bool(deal.get("unassessed")),
+            "expired": bool(deal.get("expired")),
+        })
+    rows.sort(key=lambda row: (-row["amount_jpy"], row["account"]))
+    return rows
+
+
+def build_q1_outlook(summary: dict) -> dict:
+    payload = summary.get("q1") or {}
+    deals = list(payload.get("deals") or [])
+    strong = [deal for deal in deals if deal.get("sf_forecast_strength") in {"Strong", "Commit"}]
+    strong_by_rep: dict[str, int] = {}
+    for deal in strong:
+        name = deal.get("rep") or ""
+        strong_by_rep[name] = strong_by_rep.get(name, 0) + yen(deal.get("amount_jpy"))
+    target = summary["director_call_crosscheck"]["target_jpy"]
+    pushed_rows = (summary.get("changes") or {}).get("pushed_since_monday") or []
+    reps = []
+    for row in payload.get("by_rep") or []:
+        quota = yen(row.get("quota_jpy"))
+        pipe = yen(row.get("pipeline_jpy"))
+        reps.append({
+            "rep": row.get("rep") or "",
+            "rep_short": short_rep(row.get("rep")),
+            "quota_jpy": quota,
+            "pipeline_jpy": pipe,
+            "deal_count": row.get("deal_count") or 0,
+            "strong_jpy": strong_by_rep.get(row.get("rep") or "", 0),
+            "pushed_jpy": yen(row.get("pushed_from_q4_jpy")),
+            "coverage": (pipe / quota) if quota else None,
+        })
+    listed = []
+    for deal in sorted(deals, key=lambda item: -yen(item.get("amount_jpy"))):
+        listed.append({
+            "opp_name": deal.get("opp_name") or "",
+            "account": deal.get("account") or "",
+            "rep_short": short_rep(deal.get("rep")),
+            "amount_jpy": yen(deal.get("amount_jpy")),
+            "close_date": deal.get("close_date"),
+            "category": deal.get("sf_forecast_strength") or "",
+            "stage": deal.get("stage") or "",
+            "next_step": deal.get("next_step") or "",
+            "pushed_from_q4": bool(deal.get("pushed_from_q4")),
+        })
+    return {
+        "pipeline_jpy": yen(payload.get("pipeline_jpy")),
+        "deal_count": payload.get("deal_count") if payload.get("deal_count") is not None else len(deals),
+        "coverage": payload.get("coverage_vs_q4_target"),
+        "coverage_note": payload.get("coverage_note") or "",
+        "target_jpy": target,
+        "strong_jpy": sum(yen(deal.get("amount_jpy")) for deal in strong),
+        "strong_count": len(strong),
+        "pushed_jpy": yen(payload.get("pushed_from_q4_jpy")),
+        "pushed_count": payload.get("pushed_from_q4_count") or 0,
+        "since_monday_jpy": sum(yen(row.get("amount_jpy")) for row in pushed_rows),
+        "by_rep": reps,
+        "by_month": list(payload.get("by_month") or []),
+        "deals": listed,
+    }
+
+
+def build_pace_log(summary: dict, deals: list[dict]) -> dict:
+    """Dated activity the extract actually has. An empty list means that log is absent."""
+    act = summary.get("activity") or {}
+    index = _index(act.get("booking_columns") or [])
+    bookings = []
+    for row in act.get("bookings") or []:
+        bookings.append({
+            "date": row[index["booked_date"]],
+            "rep": row[index["rep"]],
+            "rep_short": short_rep(row[index["rep"]]),
+            "account": row[index["account"]],
+        })
+    emails: list[dict] = []
+    calls: list[dict] = []
+    for deal in deals:
+        for activity in deal.get("activities") or []:
+            when = (activity.get("date") or "")[:10]
+            if len(when) < 10:
+                continue
+            item = {
+                "date": when,
+                "rep": deal.get("rep") or "",
+                "rep_short": short_rep(deal.get("rep")),
+                "account": deal.get("account") or "",
+            }
+            if activity.get("type") == "Email":
+                emails.append(item)
+            elif activity.get("type") == "Call":
+                calls.append(item)
+    sop = load_optional(SOP_PATH, {"metrics": [], "elapsed_workdays": 0})
+    elapsed = sop.get("elapsed_workdays") or 0
+    daily = {}
+    for metric in sop.get("metrics") or []:
+        pace = metric.get("pace") or 0
+        key = "bookings" if metric.get("id") == "meetings" else metric.get("id")
+        if key == "prospecting":
+            key = "prospects"
+        daily[key] = (pace / elapsed) if elapsed else None
+    return {
+        "prospects": [],
+        "calls": calls,
+        "emails": emails,
+        "bookings": bookings,
+        "daily_per_rep": daily,
+        "logged": {
+            "prospects": False,
+            "calls": bool(calls),
+            "emails": True,
+            "bookings": True,
+        },
+    }
+
+
 def build(summary: dict) -> dict:
     as_of = parse_iso(summary["as_of"])
     if as_of is None:
@@ -1582,6 +1746,9 @@ def build(summary: dict) -> dict:
                 "trial_summary",
                 "changes",
                 "calendar",
+                "register",
+                "q1",
+                "pace_log",
                 "progression",
                 "alerts",
                 "findings",
@@ -1633,6 +1800,9 @@ def build(summary: dict) -> dict:
         "director_calls": calls,
         "changes": build_changes(summary, q4 + q1),
         "calendar": build_calendar(),
+        "register": build_register(q4),
+        "q1": build_q1_outlook(summary),
+        "pace_log": build_pace_log(summary, q4 + q1),
         "trials": (trials := build_trials(q4)),
         "trial_summary": build_trial_summary(q4, trials),
         "progression": build_progression(summary, q4),

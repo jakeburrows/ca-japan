@@ -185,7 +185,8 @@ class HubTests(unittest.TestCase):
     def test_meeting_click_carries_slack(self):
         week = {row["account"]: row for row in self.hub["meetings"]["week"]["meetings"]}
         milbon = next(row for name, row in week.items() if "Milbon" in name)
-        self.assertEqual(milbon["slack"][0]["tag"], "Churn")
+        self.assertEqual(milbon["slack"][0]["tag"], "Former Customer")
+        self.assertNotIn("churn", milbon["slack"][0]["tag"].lower())
         self.assertIn("negative", milbon["slack"][0]["headline"])
         novarca = week["NOVARCA Inc."]
         self.assertEqual(novarca["slack"][0]["tag"], "Content")
@@ -281,7 +282,10 @@ class HubTests(unittest.TestCase):
 
     def test_feed_lines_stay_short(self):
         for row in self.hub["feed"]:
-            self.assertLessEqual(len(row["detail"]), 72)
+            self.assertLessEqual(len(row["detail"]), 48)
+        gong = [row for row in self.hub["feed"] if row["kind"] == "gong"]
+        self.assertTrue(gong)
+        self.assertTrue(all(row["detail"] == "Gong" for row in gong))
 
     def test_calendar_is_the_thursday_snapshot(self):
         titles = [row["title"] for row in self.hub["calendar"]["events"]]
@@ -292,6 +296,29 @@ class HubTests(unittest.TestCase):
         self.assertNotIn("pwd", blob)
         self.assertNotIn("zoom.us", blob)
         self.assertEqual(self.hub["activity"]["window"]["from"], "2026-09-01")
+        self.assertEqual(sum(1 for row in self.hub["pace_log"]["bookings"] if row["date"] == "2026-12-03"), 0)
+        self.assertFalse(self.hub["pace_log"]["logged"]["prospects"])
+        self.assertFalse(self.hub["pace_log"]["logged"]["calls"])
+        self.assertTrue(self.hub["pace_log"]["logged"]["emails"])
+
+    def test_register_and_q1_match_the_extract(self):
+        self.assertEqual(len(self.hub["register"]), len(SUMMARY["q4_deals"]))
+        inglewood = next(row for row in self.hub["register"] if row["account"] == "inglewood Co., Ltd.")
+        self.assertEqual(inglewood["director_call"], "Commit")
+        outlook = self.hub["q1"]
+        self.assertEqual(outlook["pipeline_jpy"], 69_400_000)
+        self.assertEqual(outlook["deal_count"], 16)
+        self.assertEqual(outlook["strong_jpy"], 7_800_000)
+        self.assertEqual(outlook["strong_count"], 4)
+        self.assertEqual(outlook["pushed_jpy"], 13_200_000)
+        self.assertEqual(outlook["since_monday_jpy"], 4_200_000)
+        jgc = next(row for row in self.hub["trials"] if "JGC" in row["account"])
+        kick = next(mark for mark in jgc["marks"] if mark["label"] == "Kickoff")
+        self.assertEqual(kick["kind"], "start")
+        shiba = next(row for row in self.hub["trials"] if row["account"] == "Shiba Park Hotel")
+        review = next(mark for mark in shiba["marks"] if "review" in mark["label"].lower())
+        self.assertEqual(review["time"], "12:00")
+        self.assertEqual(review["kind"], "interim")
 
     def test_week_bounds_helper(self):
         self.assertEqual(build_hub.week_bounds(date(2026, 12, 1)), (date(2026, 11, 30), date(2026, 12, 6)))

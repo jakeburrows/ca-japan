@@ -6,12 +6,12 @@ The page and any Grok bot read the same file: `data/hub.json`, schema `ca-japan.
 
 ## What is on the board
 
-- **Today.** Five people columns for Tokyo today: the meeting, a trial or decision dated today, and the calls bar from the 2 Dec pace sheet. Empty means nothing is dated today. Jake's calendar for that date sits underneath, from `data/calendar.json`.
+- **Today.** Jake's calendar is at the top. Under it, five people columns for Tokyo today. Each card leads with the clock time written on the record. The pace row is prospects, calls, emails and bookings dated that day, for the team and each rep. A dash means that log is not in the extract.
 - **Activity.** The same filters as the forecast explorer: week or month, meetings booked / opportunity count / pipeline yen, inbound in or out, created or qualified date, and open or qualified scope. Click a cell for the records. Follow-up meetings (a later booking for the same account) are marked. The prep on those uses notes already on the deal. The live Gong inbox was not opened.
 - **Meetings on the calendar.** First demos by the Salesforce meeting date. Inbound is marked. "Ahead" means the meeting date is after the extract date.
 - **Director calls.** Commit, Most likely and Upside on the director ladder, with the carried amount where one exists. This is the operating number. The 3-of-4 spec is shown beside it and is a different figure.
-- **Forecast.** The director ladder, the five moves, and the strength and close-date changes since Monday. Unassessed deals are not treated as this week's changes. Director calls sit on this screen.
-- **Trials and movement.** Start and finish only where the record writes both dates, against a 5-day target. Hours are omitted when no meeting length is logged.
+- **Forecast.** The director ladder, the five moves, the changes since Monday, the Q1 2027 outlook, and the Q4 deal register. Director calls sit on this screen.
+- **Trials.** A month calendar, with the overlapping days of the previous and next month. Start, finish, interim, final, Q&A and decision marks use different shapes. The yen on this screen is the trial pipeline only.
 - **Silence.** One row per quiet deal, ranked by yen: unassessed pipeline, expired close dates, no live trail, no Gong on a director call, deals pushed out since Monday. Amount gaps and the 3-of-4 gate sit under Hygiene.
 - **Pace.** Meetings booked, SQLs and pipeline created across the last four complete weeks. The open week is not in the average. Ayumi is named when she booked none of those meetings.
 - **Meeting click.** Forecast-change posts, content downloads and Gong posts from Slack, snapshotted in `data/slack.json`. A related hit is labeled as a different account. Rebuild after that file changes.
