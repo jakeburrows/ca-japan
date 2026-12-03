@@ -99,7 +99,7 @@ class HubTests(unittest.TestCase):
         self.assertEqual(wire["from"], "2026-11-18")
         self.assertEqual(wire["through"], "2026-12-01")
         self.assertEqual(wire["cadence"], "hourly")
-        self.assertEqual(wire["refreshed_label"], "4 Dec 03:00 JST")
+        self.assertEqual(wire["refreshed_label"], "4 Dec 04:00 JST")
         self.assertTrue(any(row["kind"] == "book" and row["source"] == "slack" and "TKP" in row["title"] for row in self.hub["feed"]))
         self.assertTrue(any(row["kind"] == "book" and "Kitamura" in row["title"] for row in self.hub["feed"]))
         dates = [row["date"] for row in self.hub["feed"]]
