@@ -185,6 +185,7 @@ function meetingRow(meeting) {
       h("div", { class: "meta" },
         meeting.rep_short + " · " + timing,
         meeting.source === "Inbound" ? h("span", { class: "chip inb" }, "Inbound") : null,
+        meeting.follow_up ? h("span", { class: "chip watch", text: "Follow-up" }) : null,
         meeting.cajp ? h("span", { class: "chip slack", text: "Brief" }) : slackChip(meeting))),
     meeting.versus_extract === "ahead" ? h("span", { class: "chip ahead", text: "Ahead" }) : null);
 }
@@ -253,6 +254,409 @@ function renderSop(hub) {
     missing);
 }
 
+function tokyoToday() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(new Date());
+}
+
+function allMeetings(hub) {
+  const seen = {};
+  const rows = [];
+  ["week", "month"].forEach(function (bucket) {
+    (hub.meetings[bucket].meetings || []).forEach(function (meeting) {
+      const key = (meeting.account || "") + "|" + (meeting.meeting_date || "") + "|" + (meeting.rep || "");
+      if (seen[key]) return;
+      seen[key] = true;
+      rows.push(meeting);
+    });
+  });
+  return rows;
+}
+
+function accountHit(account, token) {
+  if (!token) return false;
+  return accountLabel(account).toLowerCase().indexOf(token.toLowerCase()) !== -1;
+}
+
+function questionLine(meeting) {
+  if (!meeting) return "";
+  if (meeting.cajp && meeting.cajp.questions && meeting.cajp.questions.length) return meeting.cajp.questions[0];
+  const note = slackNote(meeting);
+  if (note && note.ask) return note.ask;
+  return "";
+}
+
+function paceCell(hub, shortName) {
+  const row = (hub.sop.reps || []).find(function (rep) { return rep.rep_short === shortName; });
+  if (!row || !row.metrics || !row.metrics.calls) return { text: "Not on the sheet", width: 0, tone: "" };
+  const calls = row.metrics.calls;
+  const width = Math.max(0, Math.min(100, (calls.pct || 0) * 100));
+  const tone = calls.pct >= 1 ? "good" : calls.pct >= 0.5 ? "mid" : "low";
+  return { text: "Calls " + pct(calls.pct), width: width, tone: tone };
+}
+
+function renderDayGrid(hub, today) {
+  const order = ["Norihide", "Younkyung", "Yuji", "Gabriel", "Ayumi"];
+  const people = order.map(function (name) {
+    return (hub.reps || []).find(function (rep) { return rep.rep_short === name; });
+  }).filter(Boolean);
+  const meetings = allMeetings(hub);
+  const events = ((hub.calendar && hub.calendar.events) || []).filter(function (event) {
+    return event.date === today;
+  });
+  const columns = people.map(function (person) {
+    const cards = [];
+    meetings.forEach(function (meeting) {
+      if (meeting.meeting_date !== today || meeting.rep_short !== person.rep_short) return;
+      const timed = events.find(function (event) {
+        return event.match && accountHit(meeting.account, event.match) && !/^spar/i.test(event.title);
+      });
+      cards.push({
+        kind: "Meeting",
+        time: timed ? timed.start : "",
+        title: accountLabel(meeting.account),
+        who: meeting.cajp && meeting.cajp.contact ? meeting.cajp.contact : "",
+        line: questionLine(meeting),
+        meeting: meeting,
+      });
+    });
+    events.forEach(function (event) {
+      if (!event.match || event.rep_short !== person.rep_short || /^spar/i.test(event.title)) return;
+      if (cards.some(function (card) { return card.meeting && accountHit(card.meeting.account, event.match); })) return;
+      const meeting = meetings.find(function (row) { return accountHit(row.account, event.match); });
+      cards.push({
+        kind: "Meeting",
+        time: event.start,
+        title: event.title,
+        who: meeting && meeting.cajp && meeting.cajp.contact ? meeting.cajp.contact : "",
+        line: questionLine(meeting) || "On your calendar today",
+        meeting: meeting || null,
+      });
+    });
+    (hub.trials || []).forEach(function (trial) {
+      if (trial.rep_short !== person.rep_short) return;
+      (trial.marks || []).forEach(function (mark) {
+        if (mark.date !== today) return;
+        cards.push({
+          kind: "On the deal",
+          time: "",
+          title: accountLabel(trial.account),
+          who: "",
+          line: mark.label,
+          trial: trial,
+        });
+      });
+    });
+    const pace = paceCell(hub, person.rep_short);
+    return h("div", { class: "day-col" },
+      h("b", { text: person.rep_short }),
+      cards.length
+        ? cards.map(function (card) {
+          return h("button", {
+            class: "day-card",
+            type: "button",
+            onclick: function () {
+              if (card.meeting) openMeeting(card.meeting);
+              else if (card.trial) openDeal(card.trial.opp_name, card.line);
+            },
+          },
+            h("span", { class: "k", text: card.kind + (card.time ? " · " + card.time : "") }),
+            h("strong", { text: card.title }),
+            card.who ? h("span", { class: "who", text: card.who }) : null,
+            card.line ? h("span", { class: "q", text: clipText(card.line, 90) }) : null);
+        })
+        : h("p", { class: "empty", text: "Nothing dated today" }),
+      h("div", { class: "pace-bit " + pace.tone },
+        h("span", { text: pace.text }),
+        h("i", { style: "width:" + pace.width + "%" })));
+  });
+  const calls = (hub.sop.reps || []).reduce(function (sum, rep) {
+    return { done: sum.done + rep.metrics.calls.done, pace: sum.pace + rep.metrics.calls.pace };
+  }, { done: 0, pace: 0 });
+  return h("div", { class: "day" },
+    h("p", { class: "sub", text: "Calls are the hole: " + calls.done + " of " + calls.pace + " pace across the sheet. Ayumi is at zero. Bars are the 2 Dec morning standing, not a count since midnight." }),
+    h("div", { class: "day-grid" }, columns));
+}
+
+function renderJakeDay(hub, today) {
+  const events = ((hub.calendar && hub.calendar.events) || []).filter(function (event) {
+    return event.date === today;
+  });
+  if (!events.length) {
+    return h("p", { class: "sub", text: "Nothing from your calendar is snapshotted for " + pretty(today) + "." });
+  }
+  return h("div", { class: "jake" },
+    h("div", { class: "group-h", text: "Your calendar · " + pretty(today) }),
+    h("div", { class: "jake-row" }, events.map(function (event) {
+      return h("div", { class: "jake-card" },
+        h("b", { text: event.start + (event.end ? "–" + event.end : "") }),
+        h("span", { text: event.title }));
+    })));
+}
+
+function renderToday(hub) {
+  const today = tokyoToday();
+  return panel("today", "Today", pretty(today),
+    h("p", { class: "lead", text: "Key deals, pace and the rest of your day. Columns stay blank when that person has nothing dated today." }),
+    h("div", { class: "body" }, renderDayGrid(hub, today), renderJakeDay(hub, today)));
+}
+
+function renderChanges(hub) {
+  const change = hub.changes || { rows: [] };
+  if (!change.rows || !change.rows.length) return null;
+  return h("section", { class: "panel changes" },
+    h("div", { class: "ph" },
+      h("h2", { text: "Since " + pretty(change.since) }),
+      h("span", { text: "Strength and pushed close dates. Unassessed deals are not in this list." })),
+    h("div", { class: "body" }, change.rows.map(function (row) {
+      return h("button", {
+        class: "row",
+        type: "button",
+        onclick: function () { if (row.deal_key) openDeal(row.deal_key, row.text); },
+      },
+        h("span", { class: "chip " + (row.kind === "pushed" ? "watch" : "ahead"), text: row.kind === "pushed" ? "Pushed" : "Strength" }),
+        h("div", null,
+          h("div", { class: "who", text: accountLabel(row.account) + (row.amount_jpy ? " · " + yenM(row.amount_jpy) : "") }),
+          h("div", { class: "meta", text: row.rep_short + " · " + row.text })));
+    })));
+}
+
+function renderForecast(hub) {
+  return h("div", { class: "screen-scroll forecast-scroll" },
+    renderMast(hub),
+    renderChanges(hub),
+    renderCalls(hub));
+}
+
+let actFilter = null;
+
+function ensureAct(hub) {
+  if (actFilter) return actFilter;
+  const window = (hub.activity && hub.activity.window) || {};
+  actFilter = {
+    grain: "week",
+    metric: "meet_booked",
+    inbound: "excl",
+    basis: "created",
+    scope: "all",
+    from: window.from || "2026-09-01",
+    to: window.to || hub.as_of,
+  };
+  return actFilter;
+}
+
+function actPeriods(hub, filter) {
+  const rows = filter.grain === "week" ? hub.activity.weeks : hub.activity.months;
+  return rows.filter(function (row) {
+    return row.end >= filter.from && row.start <= filter.to;
+  }).slice().reverse();
+}
+
+function actReps(hub) {
+  const order = (hub.reps || []).map(function (rep) { return rep.rep; });
+  const seen = {};
+  const names = [];
+  function add(name) {
+    if (!name || seen[name]) return;
+    seen[name] = true;
+    names.push(name);
+  }
+  order.forEach(add);
+  hub.activity.meetings.forEach(function (row) { add(row.rep); });
+  hub.activity.opportunities.forEach(function (row) { add(row.rep); });
+  return names;
+}
+
+function actRecords(hub, filter, rep, period) {
+  if (filter.metric === "meet_booked") {
+    return hub.activity.meetings.filter(function (meeting) {
+      if (meeting.rep !== rep) return false;
+      if (filter.inbound === "excl" && meeting.inbound) return false;
+      const when = meeting.booked_date;
+      if (!when || when < filter.from || when > filter.to) return false;
+      return when >= period.start && when <= period.end;
+    });
+  }
+  const key = filter.basis === "qualified" ? "qualified" : "created";
+  return hub.activity.opportunities.filter(function (opp) {
+    if (opp.rep !== rep) return false;
+    const when = opp[key];
+    if (!when || when < filter.from || when > filter.to) return false;
+    if (when < period.start || when > period.end) return false;
+    if (filter.basis === "created" && filter.scope === "open" && /^Closed|Dead/.test(opp.stage || "")) return false;
+    if (filter.basis === "created" && filter.scope === "qual" && (opp.stage === "Discovery" || /Closed Lost|Dead|Consolidated/.test(opp.stage || ""))) return false;
+    return true;
+  });
+}
+
+function actValue(filter, rows) {
+  if (filter.metric === "pg_value") {
+    return yenM(rows.reduce(function (sum, row) { return sum + (row.pipeline_jpy || 0); }, 0));
+  }
+  return String(rows.length);
+}
+
+function openActCell(filter, rep, period, rows) {
+  const title = shortRepName(rep) + " · " + periodName(period, filter.grain);
+  const line = filter.metric === "meet_booked"
+    ? function (row) {
+      return pretty(row.booked_date) + " · meets " + pretty(row.meeting_date) + " · " + accountLabel(row.account)
+        + (row.follow_up ? " · follow-up" : "") + (row.inbound ? " · inbound" : "");
+    }
+    : function (row) {
+      const when = filter.basis === "qualified" ? row.qualified : row.created;
+      return pretty(when) + " · " + accountLabel(row.account) + " · " + row.stage + " · " + yenM(row.pipeline_jpy);
+    };
+  openDrawer(drawerShell(title,
+    h("p", { class: "sub", text: pretty(period.start) + " – " + pretty(period.end) }),
+    listBlock(rows.length + " records", rows, line)));
+}
+
+function shortRepName(name) {
+  const hit = (HUB.reps || []).find(function (rep) { return rep.rep === name; });
+  return hit ? hit.rep_short : String(name || "").split(" ")[0];
+}
+
+function renderActGrid(hub) {
+  const filter = ensureAct(hub);
+  const periods = actPeriods(hub, filter);
+  if (!periods.length) return h("p", { class: "sub", text: "No week or month falls in that date range." });
+  const reps = actReps(hub);
+  const columns = "88px repeat(" + periods.length + ", minmax(48px, 1fr))";
+  const head = h("div", { class: "actx head", style: "grid-template-columns:" + columns },
+    h("span", { text: "Rep" }),
+    periods.map(function (period) { return h("span", { text: periodName(period, filter.grain) }); }));
+  const rows = reps.map(function (rep) {
+    return h("div", { class: "actx", style: "grid-template-columns:" + columns },
+      h("span", { text: shortRepName(rep) }),
+      periods.map(function (period) {
+        const records = actRecords(hub, filter, rep, period);
+        return h("button", {
+          type: "button",
+          class: "num",
+          onclick: function () { openActCell(filter, rep, period, records); },
+        }, actValue(filter, records));
+      }));
+  });
+  return h("div", { class: "actx-wrap" }, head, rows);
+}
+
+function seg(name, options, current, onPick) {
+  return h("span", { class: "seg", "data-act": name }, options.map(function (option) {
+    return h("button", {
+      type: "button",
+      class: option[0] === current ? "on" : "",
+      onclick: function () { onPick(option[0]); },
+    }, option[1]);
+  }));
+}
+
+function refreshAct() {
+  const grid = document.getElementById("actgrid");
+  if (grid && HUB) grid.replaceChildren(renderActGrid(HUB));
+}
+
+function setAct(key, value) {
+  ensureAct(HUB);
+  actFilter[key] = value;
+  refreshAct();
+  const host = document.getElementById("actbar");
+  if (host && HUB) host.replaceChildren(...actBarKids(HUB));
+}
+
+function actBarKids(hub) {
+  const filter = ensureAct(hub);
+  const kids = [
+    seg("grain", [["week", "Week"], ["month", "Month"]], filter.grain, function (value) { setAct("grain", value); }),
+    seg("metric", [["meet_booked", "Meetings booked"], ["pg_count", "Opp count"], ["pg_value", "Pipeline ¥"]], filter.metric, function (value) { setAct("metric", value); }),
+  ];
+  if (filter.metric === "meet_booked") {
+    kids.push(seg("inbound", [["excl", "Inbound out"], ["incl", "Inbound in"]], filter.inbound, function (value) { setAct("inbound", value); }));
+  } else {
+    kids.push(seg("basis", [["created", "Created"], ["qualified", "Qualified"]], filter.basis, function (value) { setAct("basis", value); }));
+    if (filter.basis === "created") {
+      kids.push(seg("scope", [["all", "All"], ["open", "Open"], ["qual", "Qualified or later"]], filter.scope, function (value) { setAct("scope", value); }));
+    }
+  }
+  kids.push(h("label", { class: "dater" }, "From ", h("input", {
+    type: "date",
+    value: filter.from,
+    onchange: function (event) { setAct("from", event.target.value); },
+  })));
+  kids.push(h("label", { class: "dater" }, "To ", h("input", {
+    type: "date",
+    value: filter.to,
+    onchange: function (event) { setAct("to", event.target.value); },
+  })));
+  return kids;
+}
+
+function renderActBar(hub) {
+  return h("div", { class: "actbar", id: "actbar" }, actBarKids(hub));
+}
+
+function daySpan(start, end) {
+  const a = start.split("-").map(Number);
+  const b = end.split("-").map(Number);
+  const from = Date.UTC(a[0], a[1] - 1, a[2]);
+  const to = Date.UTC(b[0], b[1] - 1, b[2]);
+  return Math.round((to - from) / 86400000);
+}
+
+function renderTrialCalendar(hub) {
+  const trials = (hub.trials || []).filter(function (trial) {
+    return trial.span || (trial.marks && trial.marks.length) || trial.agreed_days;
+  });
+  const dates = [];
+  trials.forEach(function (trial) {
+    if (trial.span) dates.push(trial.span.start, trial.span.end);
+    (trial.marks || []).forEach(function (mark) { if (mark.date) dates.push(mark.date); });
+  });
+  dates.sort();
+  if (!dates.length) return h("p", { class: "sub", text: "No trial date is written on these records." });
+  const first = dates[0];
+  const last = dates[dates.length - 1];
+  const span = Math.max(1, daySpan(first, last));
+  function left(iso) { return (daySpan(first, iso) / span) * 100; }
+  return h("div", { class: "tcal" },
+    h("div", { class: "tcal-scale" }, h("span", { text: pretty(first) }), h("span", { text: pretty(last) })),
+    trials.map(function (trial) {
+      const bar = trial.span
+        ? h("i", { style: "left:" + left(trial.span.start) + "%;width:" + Math.max(1.5, (trial.span.days / (span + 1)) * 100) + "%" })
+        : null;
+      const dots = (trial.marks || []).map(function (mark) {
+        return h("b", { style: "left:" + left(mark.date) + "%", title: mark.label + " · " + pretty(mark.date) });
+      });
+      const caption = trial.span
+        ? trial.span.days + " days"
+        : (trial.agreed_days ? trial.agreed_days + " days agreed, no dates" : "Date on the record");
+      return h("button", {
+        class: "trow",
+        type: "button",
+        onclick: function () { openDeal(trial.opp_name); },
+      },
+        h("span", { text: accountLabel(trial.account) }),
+        h("div", { class: "track" }, bar, dots),
+        h("em", { text: caption }));
+    }));
+}
+
+function renderTrialStats(hub) {
+  const summary = hub.trial_summary || {};
+  const known = summary.known || [];
+  const average = summary.average_days == null
+    ? "No trial has both a start and a finish written down"
+    : summary.average_days + " days";
+  return h("div", { class: "tstats" },
+    h("p", { class: "brief", text: average + " average · target " + (summary.target_days || 5) + " days" }),
+    known.length
+      ? h("p", { class: "sub", text: known.map(function (row) { return accountLabel(row.account) + " " + row.days + "d"; }).join(" · ") })
+      : null,
+    h("p", { class: "sub", text: summary.hours_note || "" }),
+    (summary.meetings_seen || []).length
+      ? h("p", { class: "sub", text: summary.meetings_seen.length + (summary.meetings_seen.length === 1 ? " trial meeting is" : " trial meetings are") + " named on the record, and none of them has a length." })
+      : null);
+}
+
 function renderActivityColumn(hub) {
   const week = hub.meetings.week;
   const month = hub.meetings.month;
@@ -266,12 +670,9 @@ function renderActivityColumn(hub) {
   body.push(h("div", { class: "group-h", text: "Later this month · " + later.length }));
   if (later.length) body.push(...later.map(meetingRow));
   else body.push(h("p", { class: "sub", text: "Nothing else is dated after Sunday." }));
-  body.push(h("div", { class: "group-h", text: "Booked, SQLs and pipeline · by week" }));
-  body.push(activityHead());
-  body.push(...hub.activity.weeks.map(function (row) { return activityRow(row, "week"); }));
-  body.push(h("div", { class: "group-h", text: "By month" }));
-  body.push(activityHead());
-  body.push(...hub.activity.months.map(function (row) { return activityRow(row, "month"); }));
+  body.push(h("div", { class: "group-h", text: "Booked, SQLs and pipeline" }));
+  body.push(renderActBar(hub));
+  body.push(h("div", { id: "actgrid" }, renderActGrid(hub)));
   const now = hub.activity.week;
   return panel("activity", "Activity",
     now.meetings_booked + " booked · " + now.sqls + " SQLs · " + yenM(now.pipeline_jpy),
@@ -400,7 +801,7 @@ function renderTrials(hub) {
       h("div", { class: "note", text: trial.note || trial.next_step }));
   });
   return panel("trials", "Trials and movement", String(hub.trials.length),
-    h("div", { class: "body" }, renderProgression(hub), rows));
+    h("div", { class: "body" }, renderTrialStats(hub), renderTrialCalendar(hub), renderProgression(hub), rows));
 }
 
 function renderSilence(hub) {
@@ -441,6 +842,12 @@ function renderSilence(hub) {
     h("div", { class: "body" }, rows));
 }
 
+function clipText(text, limit) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= limit) return clean;
+  return clean.slice(0, limit - 1).trim() + "…";
+}
+
 function feedButton(item) {
   const kind = item.kind === "gong" ? "Gong"
     : item.kind === "meeting" ? "First demo"
@@ -453,7 +860,7 @@ function feedButton(item) {
       if (item.deal_key) openDeal(item.deal_key, item.detail);
       else openNote(item.title, pretty(item.date) + " · " + kind + " · " + item.detail, item.source);
     },
-  }, pretty(item.date) + "  " + kind + "  " + accountLabel(item.title) + "  " + item.detail);
+  }, pretty(item.date) + "  " + kind + "  " + accountLabel(item.title) + "  " + clipText(item.detail, 72));
 }
 
 function renderFeed(hub) {
@@ -488,7 +895,7 @@ function measureTicker(track) {
     requestAnimationFrame(function () { measureTicker(track); });
     return;
   }
-  const pixelsPerSecond = 70;
+  const pixelsPerSecond = 28;
   track.style.setProperty("--ticker-shift", width + "px");
   track.style.animationDuration = (width / pixelsPerSecond) + "s";
 }
@@ -600,6 +1007,16 @@ function openMeeting(meeting) {
       h("span", null, "Meeting ", h("b", { text: pretty(meeting.meeting_date) })),
       h("span", null, "Booked ", h("b", { text: pretty(meeting.booked_date) })),
       h("span", null, "Source ", h("b", { text: meeting.source }))),
+    meeting.follow_up && meeting.prep ? h("div", { class: "block" },
+      h("h4", { text: "Follow-up" }),
+      h("p", { text: meeting.prep.brief }),
+      meeting.prep.discuss.length
+        ? h("div", null, h("h4", { text: "Discuss" }), h("ul", null, meeting.prep.discuss.map(function (line) { return h("li", { text: line }); })))
+        : null,
+      meeting.prep.questions.length
+        ? h("div", null, h("h4", { text: "Ask" }), h("ul", null, meeting.prep.questions.map(function (line) { return h("li", { text: line }); })))
+        : null,
+      h("p", { class: "sub", text: meeting.prep.source })) : null,
     brief ? cajpBlock(brief) : field("From #ca-jp", "No booking brief in the #ca-jp snapshot for this meeting."),
     meeting.from_cajp
       ? field("Calendar", "Posted in #ca-jp. It is not in the Snowflake extract yet, so it is not counted in booked meetings.")
@@ -639,9 +1056,9 @@ function openNote(title, detail, eyebrow) {
 
 function renderTabs() {
   const tabs = [
-    ["morning", "Morning"],
+    ["today", "Today"],
     ["activity", "Activity"],
-    ["calls", "Calls"],
+    ["forecast", "Forecast"],
     ["silence", "Silence"],
     ["trials", "Trials"],
   ];
@@ -656,7 +1073,15 @@ function renderTabs() {
   }));
 }
 
+function normalizeTab(id) {
+  if (id === "morning") return "today";
+  if (id === "calls") return "forecast";
+  if (id === "today" || id === "activity" || id === "forecast" || id === "silence" || id === "trials") return id;
+  return "today";
+}
+
 function selectTab(id) {
+  id = normalizeTab(id);
   document.querySelectorAll(".screen").forEach(function (node) {
     node.classList.toggle("on", node.dataset.screen === id);
   });
@@ -678,13 +1103,13 @@ function render(hub) {
   document.getElementById("board").replaceChildren(
     renderFeed(hub),
     renderTabs(),
-    screen("morning", h("div", { class: "screen-scroll" }, renderMast(hub))),
+    screen("today", renderToday(hub)),
     screen("activity", renderActivityColumn(hub)),
-    screen("calls", renderCalls(hub)),
+    screen("forecast", renderForecast(hub)),
     screen("silence", renderSilence(hub)),
     screen("trials", renderTrials(hub)));
-  let saved = "morning";
-  try { saved = sessionStorage.getItem("hub-tab") || "morning"; } catch (error) { /* private mode */ }
+  let saved = "today";
+  try { saved = sessionStorage.getItem("hub-tab") || "today"; } catch (error) { /* private mode */ }
   selectTab(saved);
 }
 

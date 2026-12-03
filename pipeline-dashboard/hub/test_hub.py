@@ -237,6 +237,62 @@ class HubTests(unittest.TestCase):
         ]
         self.assertEqual(counted, [])
 
+    def test_follow_ups_are_second_meetings(self):
+        week = self.hub["meetings"]["week"]["meetings"]
+        milbon = next(row for row in week if "Milbon" in row["account"])
+        self.assertTrue(milbon["follow_up"])
+        self.assertIn("First was", milbon["prep"]["brief"])
+        self.assertIn("live Gong inbox was not opened", milbon["prep"]["source"])
+        self.assertTrue(milbon["prep"]["questions"])
+        tkp = next(row for row in week if "TKP" in row["account"])
+        self.assertFalse(tkp["follow_up"])
+        self.assertIsNone(tkp["prep"])
+        bookings = self.hub["activity"]["meetings"]
+        self.assertTrue(any(row["follow_up"] and "Milbon" in row["account"] for row in bookings))
+        self.assertFalse(any(row["follow_up"] and row["meeting_date"] == min(
+            item["meeting_date"] for item in bookings if "Milbon" in item["account"]
+        ) and "Milbon" in row["account"] for row in bookings))
+
+    def test_changes_since_monday_are_not_the_unassessed_list(self):
+        change = self.hub["changes"]
+        self.assertEqual(change["since"], "2026-11-30")
+        kinds = {(row["account"], row["kind"], row["text"]) for row in change["rows"]}
+        self.assertIn(("inglewood Co., Ltd.", "strength", "Strong → Commit"), kinds)
+        self.assertIn(("Shiba Park Hotel", "strength", "Strong → Commit"), kinds)
+        pushed = {row["account"]: row for row in change["rows"] if row["kind"] == "pushed"}
+        self.assertEqual(pushed["Meiji Gakuin University"]["amount_jpy"], 2_400_000)
+        self.assertEqual(pushed["Ohta's Isan Co., Ltd"]["amount_jpy"], 1_800_000)
+        self.assertEqual(pushed["Meiji Gakuin University"]["text"], "2026-12-31 → 2027-03-31")
+        self.assertTrue(all("プロゴルフ" not in row["account"] for row in change["rows"]))
+
+    def test_trial_dates_come_from_the_record(self):
+        by_account = {row["account"]: row for row in self.hub["trials"]}
+        byd = next(row for row in self.hub["trials"] if "BYD" in row["account"])
+        self.assertEqual(byd["span"]["days"], 14)
+        self.assertEqual(byd["span"]["start"], "2026-11-04")
+        self.assertEqual(byd["span"]["end"], "2026-11-17")
+        jgc = by_account["JGC HOLDINGS CORPORATION"]
+        self.assertTrue(any(mark["date"] == "2026-12-03" and mark["label"] == "Kickoff" for mark in jgc["marks"]))
+        summary = self.hub["trial_summary"]
+        self.assertEqual(summary["target_days"], 5)
+        self.assertIsNone(summary["hours"])
+        self.assertIn("not a number", summary["hours_note"])
+        self.assertGreaterEqual(len(summary["known"]), 2)
+
+    def test_feed_lines_stay_short(self):
+        for row in self.hub["feed"]:
+            self.assertLessEqual(len(row["detail"]), 72)
+
+    def test_calendar_is_the_thursday_snapshot(self):
+        titles = [row["title"] for row in self.hub["calendar"]["events"]]
+        self.assertIn("TKP", titles)
+        self.assertIn("Muninova demo", titles)
+        self.assertIn("Break", titles)
+        blob = json.dumps(self.hub["calendar"])
+        self.assertNotIn("pwd", blob)
+        self.assertNotIn("zoom.us", blob)
+        self.assertEqual(self.hub["activity"]["window"]["from"], "2026-09-01")
+
     def test_week_bounds_helper(self):
         self.assertEqual(build_hub.week_bounds(date(2026, 12, 1)), (date(2026, 11, 30), date(2026, 12, 6)))
 

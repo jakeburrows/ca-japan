@@ -22,6 +22,7 @@ SLACK_PATH = ROOT / "data" / "slack.json"
 FINDINGS_PATH = ROOT / "data" / "findings.json"
 CAJP_PATH = ROOT / "data" / "cajp.json"
 SOP_PATH = ROOT / "data" / "sop_pace.json"
+CALENDAR_PATH = ROOT / "data" / "calendar.json"
 
 SHORT = {
     "Norihide Kaseda": "Norihide",
@@ -239,6 +240,9 @@ def build_meetings(summary: dict, as_of: date, deals: list[dict]) -> dict:
             week.append(meeting)
         if month_start <= when <= month_end:
             month.append(meeting)
+    for meeting in week + month:
+        meeting["follow_up"] = False
+        meeting["prep"] = None
     week.sort(key=lambda item: (item["meeting_date"], item["rep"], item["account"]))
     month.sort(key=lambda item: (item["meeting_date"], item["rep"], item["account"]))
 
@@ -344,12 +348,104 @@ def build_director_calls(summary: dict, q4: list[dict]) -> dict:
     }
 
 
+def _clip(text: str, limit: int = 72) -> str:
+    clean = re.sub(r"\s+", " ", text or "").strip()
+    if len(clean) <= limit:
+        return clean
+    return clean[: limit - 1].rstrip() + "…"
+
+
+def _iso_day(year: int, month: int, day: int) -> str | None:
+    try:
+        return date(year, month, day).isoformat()
+    except ValueError:
+        return None
+
+
+def _span(start: str | None, end: str | None) -> dict | None:
+    if not start or not end:
+        return None
+    days = (date.fromisoformat(end) - date.fromisoformat(start)).days + 1
+    if days <= 0:
+        return None
+    return {"start": start, "end": end, "days": days}
+
+
+def trial_schedule(deal: dict, year: int = 2026) -> tuple[dict | None, list[dict], int | None]:
+    """Dates that are written on the deal. No start or finish is guessed."""
+    text = " ".join(deal.get(field) or "" for field in ("next_step", "evidence", "action"))
+    marks: list[dict] = []
+    span = None
+    agreed = None
+    ranged = re.search(r"(\d{1,2})\s*[-–]\s*(\d{1,2})\s+Nov", text, re.IGNORECASE)
+    if ranged:
+        span = _span(_iso_day(year, 11, int(ranged.group(1))), _iso_day(year, 11, int(ranged.group(2))))
+    slashed = re.search(r"\((\d{1,2})/(\d{1,2})\s*[-–]\s*(\d{1,2})/(\d{1,2})\)", text)
+    if slashed and span is None:
+        span = _span(
+            _iso_day(year, int(slashed.group(1)), int(slashed.group(2))),
+            _iso_day(year, int(slashed.group(3)), int(slashed.group(4))),
+        )
+    kick = re.search(
+        r"kickoff is (\d{1,2}) Dec, with reviews on (\d{1,2}) and (\d{1,2}) Dec",
+        text,
+        re.IGNORECASE,
+    )
+    if kick:
+        start = _iso_day(year, 12, int(kick.group(1)))
+        review = _iso_day(year, 12, int(kick.group(2)))
+        final = _iso_day(year, 12, int(kick.group(3)))
+        marks.extend([
+            {"date": start, "label": "Kickoff"},
+            {"date": review, "label": "Review"},
+            {"date": final, "label": "Final review"},
+        ])
+        span = span or _span(start, final)
+    if span:
+        if not any(mark.get("date") == span["start"] for mark in marks):
+            marks.append({"date": span["start"], "label": "Start"})
+        if not any(mark.get("date") == span["end"] for mark in marks):
+            marks.append({"date": span["end"], "label": "Finish"})
+    review = re.search(r"mid-trial review is (\d{1,2}) Nov", text, re.IGNORECASE)
+    if review:
+        marks.append({"date": _iso_day(year, 11, int(review.group(1))), "label": "Mid-trial review"})
+    finish = re.search(r"ran to (\d{1,2}) Nov", text, re.IGNORECASE)
+    if finish and span is None:
+        marks.append({"date": _iso_day(year, 11, int(finish.group(1))), "label": "Finish"})
+    begin = re.search(r"trial from (\d{1,2}) Nov", text, re.IGNORECASE)
+    if begin:
+        marks.append({"date": _iso_day(year, 11, int(begin.group(1))), "label": "Start"})
+    approval = re.search(r"approval is (\d{1,2}) Dec", text, re.IGNORECASE)
+    if approval:
+        marks.append({"date": _iso_day(year, 12, int(approval.group(1))), "label": "CEO approval"})
+    begin_dec = re.search(r"\bstart (\d{1,2}) Dec", text, re.IGNORECASE)
+    if begin_dec:
+        marks.append({"date": _iso_day(year, 12, int(begin_dec.group(1))), "label": "Start"})
+    offered = re.search(r"(\d{1,2}) to (\d{1,2}) Dec", text, re.IGNORECASE)
+    if offered:
+        marks.append({"date": _iso_day(year, 12, int(offered.group(1))), "label": "Offered start"})
+        marks.append({"date": _iso_day(year, 12, int(offered.group(2))), "label": "Offered finish"})
+    if re.search(r"two-week trial", text, re.IGNORECASE):
+        agreed = 14
+    elif re.search(r"one-week trial", text, re.IGNORECASE):
+        agreed = 7
+    seen = set()
+    clean = []
+    for mark in marks:
+        if not mark.get("date") or (mark["date"], mark["label"]) in seen:
+            continue
+        seen.add((mark["date"], mark["label"]))
+        clean.append(mark)
+    return span, clean, agreed
+
+
 def build_trials(q4: list[dict]) -> list[dict]:
     rank = {"Commit": 0, "Most likely": 1, "Upside": 2, "Feeling lucky": 3}
     rows = []
     for deal in q4:
         if not is_trial(deal):
             continue
+        span, marks, agreed_days = trial_schedule(deal)
         rows.append({
             "opp_name": deal["opp_name"],
             "account": deal["account"],
@@ -363,6 +459,9 @@ def build_trials(q4: list[dict]) -> list[dict]:
             "next_step": deal.get("next_step") or "",
             "note": trial_sentence(deal),
             "from_risk_tag": "trial" in (deal.get("risks") or []),
+            "span": span,
+            "marks": marks,
+            "agreed_days": agreed_days,
         })
     rows.sort(key=lambda row: (
         rank.get(row["director_call"], 9),
@@ -371,6 +470,46 @@ def build_trials(q4: list[dict]) -> list[dict]:
         row["account"],
     ))
     return rows
+
+
+def build_trial_summary(q4: list[dict], trials: list[dict]) -> dict:
+    known = [
+        {
+            "account": row["account"],
+            "rep_short": row["rep_short"],
+            "start": row["span"]["start"],
+            "end": row["span"]["end"],
+            "days": row["span"]["days"],
+        }
+        for row in trials if row.get("span")
+    ]
+    average = round(sum(row["days"] for row in known) / len(known)) if known else None
+    seen = []
+    for deal in q4:
+        if not is_trial(deal):
+            continue
+        for activity in deal.get("activities") or []:
+            subject = activity.get("subject") or ""
+            kind = activity.get("type") or ""
+            if kind not in {"Meeting", "Demo"} or not TRIAL_RE.search(subject):
+                continue
+            seen.append({
+                "date": activity.get("date"),
+                "rep_short": short_rep(deal.get("rep")),
+                "account": deal.get("account") or "",
+                "subject": subject,
+            })
+    return {
+        "target_days": 5,
+        "known": known,
+        "average_days": average,
+        "meetings_seen": seen,
+        "hours": None,
+        "hours_note": (
+            "No trial meeting length is written on the Salesforce or Gong notes in this extract, "
+            "so hours and prep time are not a number yet."
+        ),
+    }
 
 
 def build_progression(summary: dict, q4: list[dict]) -> dict:
@@ -586,7 +725,7 @@ def build_feed(summary: dict, as_of: date, deals: list[dict], meetings: dict) ->
             "kind": kind,
             "source": source,
             "title": title,
-            "detail": detail,
+            "detail": _clip(detail),
             "deal_key": deal_key,
         })
 
@@ -732,7 +871,18 @@ def build_activity(summary: dict, as_of: date) -> dict:
             "account": row[booking_ix["account"]],
             "source": row[booking_ix["source"]],
             "inbound": row[booking_ix["source"]] == "Inbound",
+            "follow_up": False,
         })
+    first_seen: dict[str, str] = {}
+    for meeting in meetings:
+        key = plain_account(meeting["account"]).lower()
+        when = meeting["meeting_date"] or ""
+        if when and (key not in first_seen or when < first_seen[key]):
+            first_seen[key] = when
+    for meeting in meetings:
+        key = plain_account(meeting["account"]).lower()
+        when = meeting["meeting_date"] or ""
+        meeting["follow_up"] = bool(when and first_seen.get(key) and when > first_seen[key])
     opportunities = []
     for row in act.get("opps") or []:
         opportunities.append({
@@ -809,6 +959,10 @@ def build_activity(summary: dict, as_of: date) -> dict:
         },
         "week": tally(week_start, week_end) | {"current": True},
         "month": tally(month_start, month_end) | {"current": True},
+        "window": {
+            "from": (act.get("window") or [None, None])[0],
+            "to": (act.get("window") or [None, None])[1] if len(act.get("window") or []) > 1 else None,
+        },
         "weeks": weeks,
         "months": months,
         "meetings": meetings,
@@ -1233,6 +1387,116 @@ def load_findings() -> list[dict]:
     return rows
 
 
+def follow_up_index(summary: dict) -> tuple[set[tuple[str, str]], dict[str, str]]:
+    columns = summary["activity"]["booking_columns"]
+    index = {name: pos for pos, name in enumerate(columns)}
+    dates: dict[str, list[str]] = {}
+    for row in summary["activity"]["bookings"]:
+        key = plain_account(row[index["account"]]).lower()
+        when = row[index["meeting_date"]] or ""
+        if when:
+            dates.setdefault(key, []).append(when)
+    flagged: set[tuple[str, str]] = set()
+    firsts: dict[str, str] = {}
+    for key, values in dates.items():
+        ordered = sorted(set(values))
+        firsts[key] = ordered[0]
+        for extra in ordered[1:]:
+            flagged.add((key, extra))
+    return flagged, firsts
+
+
+def prep_from(deal: dict | None, meeting: dict, first_date: str | None) -> dict:
+    emails = [row for row in (deal.get("email") if deal else []) or [] if row.get("note")]
+    gongs = [row for row in (deal.get("gong") if deal else []) or [] if row.get("note")]
+    lines = [
+        f"Second meeting. First was {first_date}." if first_date else "Second meeting for this account."
+    ]
+    if emails:
+        latest = emails[-1]
+        lines.append(f"{latest.get('date') or ''}: {latest['note']}".strip())
+    if gongs:
+        latest = gongs[-1]
+        lines.append(f"Gong {latest.get('date') or ''}: {latest['note']}".strip())
+    for note in meeting.get("slack") or []:
+        if note.get("headline"):
+            lines.append(note["headline"])
+    discuss = []
+    if deal and deal.get("next_step"):
+        discuss.append(deal["next_step"])
+    questions = []
+    for note in meeting.get("slack") or []:
+        if note.get("ask"):
+            questions.append(note["ask"])
+    if not emails and not gongs:
+        questions.append("No email thread is on this record. What was agreed on the first meeting?")
+    return {
+        "source": "Notes already on the deal and the Slack snapshot. The live Gong inbox was not opened.",
+        "brief": " ".join(part for part in lines if part),
+        "discuss": discuss,
+        "questions": questions,
+    }
+
+
+def attach_prep(summary: dict, meetings: dict, deals: dict) -> None:
+    flagged, firsts = follow_up_index(summary)
+    for bucket in ("week", "month"):
+        for meeting in meetings[bucket]["meetings"]:
+            if meeting.get("from_cajp"):
+                meeting["follow_up"] = False
+                meeting["prep"] = None
+                continue
+            key = plain_account(meeting["account"]).lower()
+            meeting["follow_up"] = (key, meeting.get("meeting_date") or "") in flagged
+            if not meeting["follow_up"]:
+                meeting["prep"] = None
+                continue
+            deal = deals.get(meeting.get("deal_key") or "")
+            meeting["prep"] = prep_from(deal, meeting, firsts.get(key))
+
+
+def build_changes(summary: dict, deals: list[dict]) -> dict:
+    payload = summary.get("changes") or {}
+    rows = []
+    for row in payload.get("category_changes") or []:
+        rows.append({
+            "kind": "strength",
+            "account": row.get("account") or "",
+            "rep_short": short_rep(row.get("rep")),
+            "amount_jpy": None,
+            "text": f"{row.get('from') or ''} → {row.get('to') or ''}",
+            "deal_key": match_deal(row.get("account") or "", deals),
+        })
+    for row in payload.get("pushed_since_monday") or []:
+        rows.append({
+            "kind": "pushed",
+            "account": row.get("account") or "",
+            "rep_short": short_rep(row.get("rep")),
+            "amount_jpy": yen(row.get("amount_jpy")),
+            "text": f"{row.get('from') or ''} → {row.get('to') or ''}",
+            "deal_key": match_deal(row.get("account") or "", deals),
+        })
+    return {"since": payload.get("since"), "rows": rows}
+
+
+def build_calendar() -> dict:
+    payload = load_optional(CALENDAR_PATH, {"events": []})
+    events = []
+    for row in payload.get("events") or []:
+        if not row.get("date") or not row.get("title"):
+            continue
+        events.append({
+            "date": row["date"],
+            "start": row.get("start") or "",
+            "end": row.get("end") or "",
+            "title": row["title"],
+            "rep": row.get("rep") or "",
+            "rep_short": short_rep(row.get("rep")),
+            "match": row.get("match") or "",
+        })
+    return {"source": payload.get("source") or "", "events": events}
+
+
 def build(summary: dict) -> dict:
     as_of = parse_iso(summary["as_of"])
     if as_of is None:
@@ -1262,6 +1526,7 @@ def build(summary: dict) -> dict:
     silence = build_silence(summary, q4)
     attach_slack(meetings, load_optional(SLACK_PATH, {"notes": []}))
     attach_cajp(meetings, as_of)
+    attach_prep(summary, meetings, by_name)
     findings = load_findings()
     feed = build_feed(summary, as_of, feed_deals, meetings)
     for finding in findings:
@@ -1274,7 +1539,7 @@ def build(summary: dict) -> dict:
             "kind": "finding",
             "source": finding["source"],
             "title": finding["account"] or finding["source"],
-            "detail": finding["text"],
+            "detail": _clip(finding["text"]),
             "deal_key": deal_key,
         })
     feed.sort(key=lambda row: row["date"], reverse=True)
@@ -1314,6 +1579,9 @@ def build(summary: dict) -> dict:
                 "meetings.month",
                 "director_calls",
                 "trials",
+                "trial_summary",
+                "changes",
+                "calendar",
                 "progression",
                 "alerts",
                 "findings",
@@ -1363,7 +1631,10 @@ def build(summary: dict) -> dict:
         "activity": activity,
         "meetings": meetings,
         "director_calls": calls,
-        "trials": build_trials(q4),
+        "changes": build_changes(summary, q4 + q1),
+        "calendar": build_calendar(),
+        "trials": (trials := build_trials(q4)),
+        "trial_summary": build_trial_summary(q4, trials),
         "progression": build_progression(summary, q4),
         "silence": silence,
         "hygiene": build_hygiene(alerts),
