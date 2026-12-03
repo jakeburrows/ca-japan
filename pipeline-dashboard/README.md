@@ -1,10 +1,28 @@
 # Japan MM/SMB pipeline dashboard
 
-The published page is the original Japan MM/SMB Q4 2026 forecast explorer (1 Dec 2026): stacked forecast bars, rep cards, the meetings grid, and the deal register. `index.html` is that self-contained page. `calc.py` and `data/*.json` are the separate refresh path and are not what the live page renders.
+The published page is the Japan MM/SMB Q4 2026 forecast explorer. `index.html` is that self-contained page. `calc.py` and `data/*.json` are an older separate path and are not what the live page renders.
 
-GitHub Pages is set up to publish this folder from the `cursor/pipeline-dashboard-8fd4` branch at https://jakeburrows.github.io/ca-japan/ once the repository source is GitHub Actions. See `.github/workflows/pipeline-dashboard-pages.yml`.
+GitHub Pages publishes this folder from `main`. See `.github/workflows/pipeline-dashboard-pages.yml`. Live page: https://jakeburrows.github.io/ca-japan/
 
-Data as of **1 Dec 2026**. Forecast rules are Jake's, **2 Dec 2026**.
+Data as of **3 Dec 2026**, read from Salesforce in the browser. Director calls were not changed. How to refresh next time is in `REFRESH.md`.
+
+## Live page, 3 Dec 2026
+
+Director-call scenarios, same ladder as 30 Nov because nothing new was signed and the director lists did not move:
+
+| | JPY |
+|---|---:|
+| Target | ¥71,235,275 (¥71.2M) |
+| Booked | ¥25,836,364 (¥25.8M, 36%) |
+| Commit | ¥35,836,364 (¥35.8M, 50%) |
+| Expected | ¥52,436,364 (¥52.4M, 74%) |
+| Upside | ¥66,436,364 (¥66.4M, 93%) |
+
+Movement since Monday 30 Nov: Iconia Hospitality ¥3.8M closed lost on 2 Dec. Animate Ltd. is ¥1.0M in Salesforce (was ¥3.6M). CARTA ZERO is Feeling Lucky (was Strong). Daily Information is Strong (was Feeling Lucky). GENDA GiGO and inglewood are Strong (were Commit). Hoshino close date is 15 Dec. Niwaka close date is 18 Dec. Q1 pipeline is ¥79.6M across 18 deals, including new Milbon ¥6.0M and Fuji Yakuhin ¥4.2M. Quota credit is unchanged.
+
+## Seed numbers from calc.py
+
+These are not the live page. Forecast rules are Jake's, **2 Dec 2026**. Data below is the 1 Dec seed with 3-of-4 left unknown.
 
 ## Headline on this seed
 

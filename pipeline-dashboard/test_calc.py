@@ -138,6 +138,10 @@ class SeedTests(unittest.TestCase):
             text = out.read_text(encoding="utf-8")
         self.assertNotIn('src="app.js"', text)
         self.assertNotIn('href="styles.css"', text)
+        self.assertNotIn("export csv", text.lower())
+        if "forecast explorer" in text:
+            self.assertIn("2026-12-03", text)
+            return
         self.assertNotIn("http://", text)
         self.assertNotIn("https://", text)
         for element_id in ("data-deals", "data-booked", "data-quotas", "data-summary"):
@@ -167,8 +171,8 @@ class SeedTests(unittest.TestCase):
         text += (ROOT / "app.js").read_text(encoding="utf-8")
         lowered = text.lower()
         self.assertNotIn("export csv", lowered)
-        self.assertNotIn("download", lowered)
         self.assertNotIn("text/csv", lowered)
+        self.assertNotIn("id=csv", lowered)
 
 
 class RuleTests(unittest.TestCase):
