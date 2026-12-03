@@ -400,80 +400,26 @@ function renderJakeDay(hub, today) {
     })));
 }
 
-function sopCell(rep, id) {
-  return rep && rep.metrics && rep.metrics[id] ? rep.metrics[id] : null;
-}
-
-function renderQuarterPace(hub) {
-  const sop = hub.sop;
-  if (!sop || !sop.reps || !sop.reps.length) return null;
-  const keys = [
-    ["prospecting", "Prospects"],
-    ["calls", "Calls"],
-    ["emails", "Emails"],
-    ["meetings", "Bookings"],
-  ];
-  const order = ["Norihide", "Younkyung", "Yuji", "Gabriel", "Ayumi"];
-  const byShort = {};
-  sop.reps.forEach(function (rep) { byShort[rep.rep_short] = rep; });
-  const onSheet = sop.reps.length;
-  const head = h("div", { class: "pace-row head" },
-    h("span", { text: "Quarter · " + pretty(sop.as_of) }),
-    keys.map(function (metric) { return h("span", { text: metric[1] }); }));
-  const people = [{ rep_short: "Team", team: true }].concat(order.map(function (name) {
-    return { rep_short: name, team: false };
-  }));
-  const rows = people.map(function (person) {
-    return h("div", { class: "pace-row" + (person.team ? " team" : "") },
-      h("span", { text: person.rep_short }),
-      keys.map(function (metric) {
-        if (!person.team && !byShort[person.rep_short]) {
-          return h("button", {
-            type: "button",
-            class: "heat",
-            onclick: function () {
-              openNote(person.rep_short + " · " + metric[1], "Not on the pace sheet posted in #ca-jp.", pretty(sop.as_of));
-            },
-          }, "—");
-        }
-        const done = person.team
-          ? sop.reps.reduce(function (sum, rep) {
-            const cell = sopCell(rep, metric[0]);
-            return sum + (cell ? cell.done : 0);
-          }, 0)
-          : sopCell(byShort[person.rep_short], metric[0]).done;
-        const pace = person.team
-          ? (sopCell(sop.reps[0], metric[0]).pace || 0) * onSheet
-          : sopCell(byShort[person.rep_short], metric[0]).pace;
-        const goal = person.team
-          ? (sopCell(sop.reps[0], metric[0]).goal || 0) * onSheet
-          : sopCell(byShort[person.rep_short], metric[0]).goal;
-        return h("button", {
-          type: "button",
-          class: "heat " + paceHeat(done, pace),
-          onclick: function () {
-            openNote(person.rep_short + " · " + metric[1],
-              done + " done · pace " + pace + " · quarter goal " + goal + ". " + (sop.source || ""),
-              "Quarter to date · " + pretty(sop.as_of));
-          },
-        }, String(done));
-      }));
-  });
+function renderTodayActivity(today) {
+  const keys = ["Prospects", "Calls", "Emails", "Bookings"];
+  const people = ["Team", "Norihide", "Younkyung", "Yuji", "Gabriel", "Ayumi"];
   return h("div", { class: "pace-board" },
-    h("div", { class: "group-h", text: "Prospects, calls, emails, bookings · quarter to date" }),
-    h("div", { class: "heat-key" },
-      h("i", { class: "swatch heat-red" }), h("span", { text: "Behind" }),
-      h("i", { class: "swatch heat-orange" }), h("span", { text: "Low" }),
-      h("i", { class: "swatch heat-yellow" }), h("span", { text: "Close" }),
-      h("i", { class: "swatch heat-green" }), h("span", { text: "On pace" })),
-    head,
-    rows);
+    h("div", { class: "group-h", text: "Prospects, calls, emails, bookings · " + pretty(today) }),
+    h("p", { class: "sub", text: "This row is read from Salesforce. The last open stopped at the login page, so these counts are blank." }),
+    h("div", { class: "pace-row head" },
+      h("span", { text: pretty(today) }),
+      keys.map(function (label) { return h("span", { text: label }); })),
+    people.map(function (name) {
+      return h("div", { class: "pace-row" + (name === "Team" ? " team" : "") },
+        h("span", { text: name }),
+        keys.map(function () { return h("span", { class: "heat", text: "—" }); }));
+    }));
 }
 
 function renderToday(hub) {
   const today = tokyoToday();
   return panel("today", "Today", pretty(today),
-    h("div", { class: "body" }, renderJakeDay(hub, today), renderDayGrid(hub, today), renderQuarterPace(hub)));
+    h("div", { class: "body" }, renderJakeDay(hub, today), renderDayGrid(hub, today), renderTodayActivity(today)));
 }
 
 function renderChanges(hub) {
