@@ -16,7 +16,7 @@ The page and any Grok bot read the same file: `data/hub.json`, schema `ca-japan.
 - **Pace.** Meetings booked, SQLs and pipeline created across the last four complete weeks. The open week is not in the average. Ayumi is named when she booked none of those meetings.
 - **Meeting click.** Forecast-change posts, content downloads and Gong posts from Slack, snapshotted in `data/slack.json`. A related hit is labeled as a different account. Rebuild after that file changes.
 - **Findings.** Bots append to `data/findings.json` and the hub is rebuilt. The board does not invent a finding. Empty means nothing has been written back yet.
-- **Feed.** A slow strip under the title. Each line is clipped. The click still opens the deal.
+- **Wire.** The strip under the title. Each line is a headline: a new booking (the day it was booked), a closed-won, new pipeline yen, or a Salesforce move in the last 14 days of the extract. Click a headline for the rep, the dates, the amount and the next step. Scheduled meeting dates and Gong notes are not on the wire. The page reloads `data/hub.json` every minute, and again when the tab becomes visible.
 
 Amounts are integer yen. `as_of` is the extract date. The clock is Tokyo wall time and is not a data timestamp.
 
@@ -69,6 +69,7 @@ Top-level keys a bot can rely on:
 | `pace` | Four complete weeks. Excludes the open week. |
 | `findings` | What a bot wrote back. Empty until something is appended. |
 | `alerts` | `high` or `watch`. The monitor shows `silence` and files the smaller items under Hygiene. |
-| `feed` | Dated items, newest first. `source` is `gong` or `salesforce`. |
+| `wire` | The window the strip covers. `through` is the extract date. |
+| `feed` | Wire items, newest first. `kind` is `book`, `won`, `pipe` or `move`. `ticker` is the headline. `facts` is what the click opens. |
 | `deals` | Full drawer payload, keyed by Salesforce opportunity name. |
 | `connectors` | `snapshot` or `not_connected`. |

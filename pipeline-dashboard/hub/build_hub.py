@@ -34,6 +34,9 @@ SHORT = {
 }
 
 CALL_ORDER = ("Commit", "Most likely", "Upside")
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+WIRE_DAYS = 14
+WIRE_KINDS = ("book", "won", "pipe", "move")
 TRIAL_RE = re.compile(r"trial|トライアル", re.IGNORECASE)
 TIER_RE = re.compile(r"^【[^】]*】\s*")
 BRACKET_RE = re.compile(r"^\[[^\]]*\]\s*")
@@ -742,89 +745,307 @@ def build_alerts(summary: dict, q4: list[dict]) -> list[dict]:
     return alerts
 
 
-def build_feed(summary: dict, as_of: date, deals: list[dict], meetings: dict) -> list[dict]:
-    items = []
-    month_end = month_bounds(as_of)[1]
-    window_start = as_of - timedelta(days=21)
+def wire_bounds(as_of: date) -> tuple[date, date]:
+    """The wire is the last 14 days of the extract, ending on as_of."""
+    return as_of - timedelta(days=WIRE_DAYS - 1), as_of
 
-    def push(when, kind, source, title, detail, deal_key=None):
-        if when is None:
+
+def _day_label(when: date) -> str:
+    return f"{when.day} {MONTHS[when.month - 1]}"
+
+
+def _wire_name(account: str | None) -> str:
+    plain = plain_account(account) or (account or "Account")
+    inner = re.search(r"\(([^)]+)\)", plain)
+    if inner and len(plain) > 22:
+        plain = inner.group(1).strip() or plain
+    if len(plain) > 22:
+        plain = plain[:21].rstrip() + "…"
+    return plain
+
+
+def _ticker(when: date, kind: str, account: str | None, tail: str | None) -> str:
+    label = {"book": "Book", "won": "Won", "pipe": "Pipe", "move": "Move"}[kind]
+    line = f"{_day_label(when)} · {label} · {_wire_name(account)}"
+    if tail:
+        line = f"{line} · {tail}"
+    return line
+
+
+def _facts(*pairs: tuple[str, str | None]) -> list[dict]:
+    return [{"label": label, "value": value} for label, value in pairs if value]
+
+
+def _deal_for(account: str | None, deals: list[dict]) -> tuple[str | None, dict | None]:
+    key = match_deal(account or "", deals)
+    if not key:
+        return None, None
+    deal = next((row for row in deals if row.get("opp_name") == key), None)
+    return key, deal
+
+
+def build_feed(summary: dict, as_of: date, deals: list[dict]) -> list[dict]:
+    """Breaking items only: a new booking, a win, new pipeline yen, or a Salesforce move.
+
+    A meeting date is not news. A Gong note is not news. Both stay off the wire.
+    """
+    start, end = wire_bounds(as_of)
+    items: list[dict] = []
+    flagged, firsts = follow_up_index(summary)
+    act = summary.get("activity") or {}
+    booking_ix = _index(act.get("booking_columns") or [])
+    opp_ix = _index(act.get("opp_columns") or [])
+
+    def push(when, kind, account, detail, facts, deal_key=None, amount=None, tail=None, rep=None):
+        if when is None or not (start <= when <= end):
             return
         items.append({
             "date": when.isoformat(),
             "kind": kind,
-            "source": source,
-            "title": title,
-            "detail": _clip(detail),
+            "source": "salesforce",
+            "title": account or "",
+            "ticker": _ticker(when, kind, account, tail),
+            "detail": _clip(detail, 220),
+            "facts": facts,
             "deal_key": deal_key,
+            "amount_jpy": None if amount is None else yen(amount),
+            "rep": rep or "",
         })
 
-    seen = set()
-    for bucket in ("week", "month"):
-        for meeting in meetings[bucket]["meetings"]:
-            when = parse_iso(meeting["meeting_date"])
-            if when is None or when < window_start or when > month_end:
-                continue
-            key = (meeting["id"], meeting["meeting_date"])
-            if key in seen:
-                continue
-            seen.add(key)
-            push(
-                when,
-                "meeting",
-                "salesforce",
-                meeting["account"],
-                meeting["rep_short"],
-                meeting.get("deal_key"),
-            )
+    seen_books = set()
+    for row in act.get("bookings") or []:
+        booked = parse_iso(row[booking_ix["booked_date"]])
+        account = row[booking_ix["account"]]
+        meeting = row[booking_ix["meeting_date"]]
+        key = (row[booking_ix["id"]], row[booking_ix["booked_date"]])
+        if key in seen_books:
+            continue
+        seen_books.add(key)
+        account_key = plain_account(account).lower()
+        follow = (account_key, meeting or "") in flagged
+        first = firsts.get(account_key)
+        deal_key, deal = _deal_for(account, deals)
+        source = row[booking_ix["source"]] or ""
+        who = short_rep(row[booking_ix["rep"]])
+        meeting_date = parse_iso(meeting)
+        meeting_day = _day_label(meeting_date) if meeting_date else None
+        first_date = parse_iso(first)
+        if follow and first_date:
+            sentence = f"{who} booked a follow-up. First meeting was {_day_label(first_date)}."
+            if meeting_day:
+                sentence += f" This one is {meeting_day}."
+        elif meeting_day:
+            sentence = f"{who} booked a first demo for {meeting_day}."
+        else:
+            sentence = f"{who} booked a first demo."
+        if source:
+            sentence += f" Source: {source}."
+        facts = _facts(
+            ("Rep", who),
+            ("Booked", _day_label(booked) if booked else None),
+            ("Meeting", meeting_day),
+            ("Source", source or None),
+            ("Kind", "Follow-up" if follow else "First demo"),
+        )
+        if deal and deal.get("next_step"):
+            facts.append({"label": "Next step", "value": _clip(deal["next_step"], 140)})
+        push(
+            booked,
+            "book",
+            account,
+            sentence,
+            facts,
+            deal_key=deal_key,
+            rep=row[booking_ix["rep"]],
+        )
 
-    for deal in deals:
-        for note in pairs(deal.get("gong")):
-            when = parse_iso(note.get("date"))
-            push(
-                when,
-                "gong",
-                "gong",
-                deal.get("account") or "",
-                "Gong",
-                deal.get("opp_name"),
-            )
-
-    for line in summary["booked"]:
+    for line in summary.get("booked") or []:
         when = parse_iso(line.get("close_date"))
-        if when is None or when < date(as_of.year, as_of.month, 1) - timedelta(days=31):
-            continue
-        if when < date(2026, 11, 1):
-            continue
+        account = line.get("account") or line.get("opp_name") or "Closed won"
+        amount = yen(line.get("amount_jpy"))
+        who = short_rep(line.get("rep"))
+        note = (line.get("note") or "").strip()
+        sentence = f"{who} closed won {yen_m_label(amount)}."
+        if note:
+            sentence += " " + note
         push(
             when,
-            "booked",
-            "salesforce",
-            line.get("account") or line.get("opp_name") or "Closed won",
-            f"{short_rep(line.get('rep'))} closed won",
+            "won",
+            account,
+            sentence,
+            _facts(
+                ("Rep", who),
+                ("Close", _day_label(when) if when else None),
+                ("Amount", yen_m_label(amount)),
+                ("Note", note or None),
+            ),
+            amount=amount,
+            tail=yen_m_label(amount),
+            rep=line.get("rep"),
+        )
+
+    seen_pipe = set()
+    for row in act.get("opps") or []:
+        amount = yen(row[opp_ix["jpy"]])
+        if amount <= 0:
+            continue
+        qualified = parse_iso(row[opp_ix["qualified"]])
+        created = parse_iso(row[opp_ix["created"]])
+        when = qualified if qualified and start <= qualified <= end else None
+        how = "qualified"
+        if when is None and created and start <= created <= end:
+            when = created
+            how = "created"
+        if when is None:
+            continue
+        name = row[opp_ix["name"]]
+        if name in seen_pipe:
+            continue
+        seen_pipe.add(name)
+        account = row[opp_ix["account"]]
+        deal_key, deal = _deal_for(account, deals)
+        who = short_rep(row[opp_ix["owner"]])
+        stage = row[opp_ix["stage"]] or ""
+        close = row[opp_ix["close"]] or ""
+        category = row[opp_ix["category"]] or ""
+        close_day = _day_label(date.fromisoformat(close)) if parse_iso(close) else ""
+        sentence = (
+            f"{who} {how} {plain_account(account)} at {yen_m_label(amount)}."
+        )
+        bits = [part for part in (stage, close_day and f"close {close_day}", category) if part]
+        if bits:
+            sentence += " " + ", ".join(bits) + "."
+        facts = _facts(
+            ("Rep", who),
+            ("Amount", yen_m_label(amount)),
+            ("When", _day_label(when)),
+            ("Stage", stage or None),
+            ("Close", close_day or None),
+            ("Salesforce", category or None),
+        )
+        if deal and deal.get("next_step"):
+            facts.append({"label": "Next step", "value": _clip(deal["next_step"], 140)})
+        push(
+            when,
+            "pipe",
+            account,
+            sentence,
+            facts,
+            deal_key=deal_key,
+            amount=amount,
+            tail=yen_m_label(amount),
+            rep=row[opp_ix["owner"]],
         )
 
     changes = summary.get("changes") or {}
-    stamp = parse_iso(summary.get("as_of"))
+    stamp = parse_iso(changes.get("since")) or as_of
     for row in changes.get("category_changes") or []:
+        account = row["account"]
+        deal_key, deal = _deal_for(account, deals)
+        left, right = row.get("from") or "—", row.get("to") or "—"
+        amount = yen(deal.get("amount_jpy")) if deal else None
         push(
             stamp,
-            "change",
-            "salesforce",
-            row["account"],
-            f"{row.get('from')} → {row.get('to')}",
+            "move",
+            account,
+            f"Salesforce strength moved from {left} to {right}.",
+            _facts(
+                ("Rep", short_rep(row.get("rep"))),
+                ("From", left),
+                ("To", right),
+                ("Amount", yen_m_label(amount) if amount else None),
+                ("Close", _day_label(date.fromisoformat(deal["close_date"])) if deal and parse_iso(deal.get("close_date")) else None),
+            ),
+            deal_key=deal_key,
+            amount=amount,
+            tail=f"{left} → {right}",
+            rep=row.get("rep"),
+        )
+    for row in changes.get("director_call_changes") or []:
+        account = row["account"]
+        deal_key, deal = _deal_for(account, deals)
+        left, right = row.get("from") or "—", row.get("to") or "—"
+        amount = yen(deal.get("amount_jpy")) if deal else None
+        push(
+            stamp,
+            "move",
+            account,
+            f"Director call moved from {left} to {right}.",
+            _facts(
+                ("Rep", short_rep(row.get("rep"))),
+                ("From", left),
+                ("To", right),
+                ("Amount", yen_m_label(amount) if amount else None),
+            ),
+            deal_key=deal_key,
+            amount=amount,
+            tail=f"{left} → {right}",
+            rep=row.get("rep"),
+        )
+    for row in changes.get("resized") or []:
+        account = row["account"]
+        deal_key, _deal = _deal_for(account, deals)
+        left, right = yen(row.get("from_jpy")), yen(row.get("to_jpy"))
+        push(
+            stamp,
+            "move",
+            account,
+            f"Amount moved from {yen_m_label(left)} to {yen_m_label(right)}.",
+            _facts(
+                ("Rep", short_rep(row.get("rep"))),
+                ("From", yen_m_label(left)),
+                ("To", yen_m_label(right)),
+            ),
+            deal_key=deal_key,
+            amount=right,
+            tail=f"{yen_m_label(left)} → {yen_m_label(right)}",
+            rep=row.get("rep"),
         )
     for row in changes.get("pushed_since_monday") or []:
+        account = row["account"]
+        deal_key, _deal = _deal_for(account, deals)
+        left, right = row.get("from") or "", row.get("to") or ""
+        amount = yen(row.get("amount_jpy"))
         push(
             stamp,
-            "change",
-            "salesforce",
-            row["account"],
-            f"Close {row.get('from')} → {row.get('to')}",
+            "move",
+            account,
+            (
+                f"Close date moved from {left} to {right}. "
+                f"{yen_m_label(amount)} left the quarter it was in."
+            ),
+            _facts(
+                ("Rep", short_rep(row.get("rep"))),
+                ("From", left or None),
+                ("To", right or None),
+                ("Amount", yen_m_label(amount)),
+            ),
+            deal_key=deal_key,
+            amount=amount,
+            tail="Pushed",
+            rep=row.get("rep"),
         )
 
-    items.sort(key=lambda row: (row["date"], row["kind"], row["title"]), reverse=True)
-    return items[:48]
+    rank = {"won": 0, "pipe": 1, "move": 2, "book": 3}
+    deduped = []
+    seen = set()
+    ordered = sorted(
+        items,
+        key=lambda row: (
+            row["date"],
+            -rank.get(row["kind"], 9),
+            row.get("amount_jpy") or 0,
+            row["title"],
+        ),
+        reverse=True,
+    )
+    for row in ordered:
+        key = (row["date"], row["kind"], bare_account(row["title"]), row["ticker"])
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(row)
+    return deduped[:36]
 
 
 def build_connectors(summary: dict, meetings: dict, gong_deals: int, silent_key_calls: int) -> list[dict]:
@@ -1684,7 +1905,6 @@ def build(summary: dict) -> dict:
     for group in calls["groups"]:
         silent += sum(1 for row in group["deals"] if not row.get("synthetic") and not row["has_gong"])
 
-    feed_deals = q4
     activity = build_activity(summary, as_of)
     alerts = build_alerts(summary, q4)
     silence = build_silence(summary, q4)
@@ -1692,21 +1912,8 @@ def build(summary: dict) -> dict:
     attach_cajp(meetings, as_of)
     attach_prep(summary, meetings, by_name)
     findings = load_findings()
-    feed = build_feed(summary, as_of, feed_deals, meetings)
-    for finding in findings:
-        when = parse_iso(finding["at"])
-        if when is None:
-            continue
-        deal_key = finding["deal_key"] if finding["deal_key"] in by_name else None
-        feed.append({
-            "date": when.isoformat(),
-            "kind": "finding",
-            "source": finding["source"],
-            "title": finding["account"] or finding["source"],
-            "detail": _clip(finding["text"]),
-            "deal_key": deal_key,
-        })
-    feed.sort(key=lambda row: row["date"], reverse=True)
+    wire_from, wire_to = wire_bounds(as_of)
+    feed = build_feed(summary, as_of, q4 + q1)
     connectors = build_connectors(summary, meetings, gong_deals, silent)
     ladder_accounts = []
     for group in calls["groups"]:
@@ -1753,6 +1960,7 @@ def build(summary: dict) -> dict:
                 "alerts",
                 "findings",
                 "feed",
+                "wire",
             ],
             "money": (
                 "Amounts are integer yen. director_calls and headline.director "
@@ -1810,6 +2018,17 @@ def build(summary: dict) -> dict:
         "hygiene": build_hygiene(alerts),
         "alerts": alerts,
         "findings": findings,
+        "wire": {
+            "from": wire_from.isoformat(),
+            "through": wire_to.isoformat(),
+            "refreshed": summary.get("calculated_at"),
+            "kinds": list(WIRE_KINDS),
+            "note": (
+                "New bookings by the day they were booked, closed won, new pipeline yen, "
+                "and Salesforce moves in this window. Scheduled meeting dates and Gong notes "
+                "are not on the wire. The monitor reloads this file every minute."
+            ),
+        },
         "feed": feed,
         "deals": by_name,
     }

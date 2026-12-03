@@ -1117,31 +1117,70 @@ function clipText(text, limit) {
   return clean.slice(0, limit - 1).trim() + "…";
 }
 
-function feedButton(item) {
-  const kind = item.kind === "gong" ? "Gong"
-    : item.kind === "meeting" ? "Demo"
-    : item.kind === "booked" ? "Won"
-    : item.kind === "finding" ? "Note"
-    : "Move";
-  const parts = (item.date || "").split("-");
-  const when = parts.length === 3 ? Number(parts[2]) + " " + MONTHS[Number(parts[1]) - 1] : pretty(item.date);
+function shortDay(iso) {
+  const parts = String(iso || "").split("-");
+  if (parts.length !== 3 || !MONTHS[Number(parts[1]) - 1]) return iso || "";
+  return Number(parts[2]) + " " + MONTHS[Number(parts[1]) - 1];
+}
+
+let feedOpenedAt = 0;
+
+function openFeed(item) {
+  const now = Date.now();
+  if (now - feedOpenedAt < 400) return;
+  feedOpenedAt = now;
+  const deal = item.deal_key && HUB.deals[item.deal_key];
+  const facts = item.facts || [];
+  openDrawer(drawerShell(accountLabel(item.title),
+    h("p", { class: "sub", text: item.ticker || shortDay(item.date) }),
+    facts.length
+      ? h("div", { class: "kv" }, facts.map(function (fact) {
+        return h("span", null, fact.label + " ", h("b", { text: fact.value }));
+      }))
+      : null,
+    field("What happened", item.detail),
+    deal ? field("Next step", deal.next_step) : null,
+    deal ? field("Recommended action", deal.action) : null,
+    deal && deal.stage
+      ? field("On the deal", [deal.stage, deal.director_call, yenExact(deal.amount_jpy)].filter(Boolean).join(" · "))
+      : null));
+}
+
+function feedButton(item, index) {
   return h("button", {
     type: "button",
-    onclick: function () {
-      if (item.deal_key) openDeal(item.deal_key, item.detail);
-      else openNote(item.title, when + " · " + kind, item.source);
-    },
-  }, when + " · " + kind + " · " + accountLabel(item.title));
+    "data-i": String(index),
+  }, item.ticker || accountLabel(item.title));
 }
 
 function renderFeed(hub) {
+  const buttons = function () {
+    return hub.feed.map(function (item, index) { return feedButton(item, index); });
+  };
   const track = h("div", { class: "ticker-track" },
-    h("div", { class: "ticker-set" }, hub.feed.map(feedButton)),
-    h("div", { class: "ticker-set", "aria-hidden": "true" }, hub.feed.map(feedButton)));
+    h("div", { class: "ticker-set" }, buttons()),
+    h("div", { class: "ticker-set", "aria-hidden": "true" }, buttons()));
+  const ticker = h("div", { class: "ticker" }, track);
+  let pressed = null;
+  ticker.addEventListener("pointerdown", function (event) {
+    track.style.animationPlayState = "paused";
+    pressed = event.target.closest("button");
+  });
+  function openPressed(event) {
+    const button = (event.target && event.target.closest && event.target.closest("button")) || pressed;
+    pressed = null;
+    if (!button || !ticker.contains(button)) return;
+    const item = hub.feed[Number(button.getAttribute("data-i"))];
+    if (item) openFeed(item);
+  }
+  ticker.addEventListener("pointerup", openPressed);
+  ticker.addEventListener("click", openPressed);
   requestAnimationFrame(function () { startTicker(track); });
-  return h("section", { class: "feed", "aria-label": "Rolling feed" },
-    h("div", { class: "feed-label", text: "Feed" }),
-    h("div", { class: "ticker" }, track));
+  const through = hub.wire && hub.wire.through ? hub.wire.through : hub.as_of;
+  return h("section", { class: "feed", "aria-label": "Wire" },
+    h("div", { class: "feed-label", text: "Wire", title: hub.wire && hub.wire.note }),
+    h("div", { class: "feed-asof", text: "through " + shortDay(through) }),
+    ticker);
 }
 
 let activeTicker = null;
@@ -1410,15 +1449,32 @@ document.addEventListener("keydown", function (event) {
   if (event.key === "Escape") closeDrawer();
 });
 
-fetch("data/hub.json")
-  .then(function (response) {
-    if (!response.ok) throw new Error("data/hub.json returned " + response.status);
-    return response.json();
-  })
-  .then(function (hub) {
-    render(hub);
+function wireKey(hub) {
+  return (hub.calculated_at || "") + "|" + (hub.feed || []).map(function (item) {
+    return item.date + item.kind + item.ticker;
+  }).join("~");
+}
+
+function loadHub(first) {
+  return fetch("data/hub.json", { cache: "no-store" })
+    .then(function (response) {
+      if (!response.ok) throw new Error("data/hub.json returned " + response.status);
+      return response.json();
+    })
+    .then(function (hub) {
+      if (!first && HUB && wireKey(hub) === wireKey(HUB)) return;
+      render(hub);
+    });
+}
+
+loadHub(true)
+  .then(function () {
     tickClock();
     setInterval(tickClock, 30000);
+    setInterval(function () { loadHub(false).catch(function () { /* keep the snapshot on screen */ }); }, 60000);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) loadHub(false).catch(function () { /* keep the snapshot on screen */ });
+    });
   })
   .catch(function (error) {
     showError(error.message + ". Serve the pipeline-dashboard folder and open /hub/ . Opening the file directly will not load the snapshot.");

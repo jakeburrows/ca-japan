@@ -95,13 +95,31 @@ class HubTests(unittest.TestCase):
         self.assertNotIn("3-of-4 unknown", " ".join(titles))
 
     def test_feed_is_dated_and_sourced(self):
+        wire = self.hub["wire"]
+        self.assertEqual(wire["from"], "2026-11-18")
+        self.assertEqual(wire["through"], "2026-12-01")
         dates = [row["date"] for row in self.hub["feed"]]
         self.assertEqual(dates, sorted(dates, reverse=True))
-        self.assertTrue(any(row["kind"] == "gong" and row["source"] == "gong" for row in self.hub["feed"]))
-        self.assertTrue(any(row["kind"] == "meeting" and "NOVARCA" in row["title"] for row in self.hub["feed"]))
-        self.assertTrue(any(row["kind"] == "booked" and "PlatinumGames" in row["title"] for row in self.hub["feed"]))
+        self.assertGreaterEqual(dates[-1], wire["from"])
+        self.assertLessEqual(dates[0], wire["through"])
+        kinds = {row["kind"] for row in self.hub["feed"]}
+        self.assertTrue(kinds <= {"book", "won", "pipe", "move"})
+        self.assertIn("book", kinds)
+        self.assertIn("won", kinds)
+        self.assertIn("pipe", kinds)
+        self.assertIn("move", kinds)
+        self.assertTrue(any(row["kind"] == "book" and "NOVARCA" in row["title"] for row in self.hub["feed"]))
+        self.assertTrue(any(row["kind"] == "won" and "PlatinumGames" in row["title"] for row in self.hub["feed"]))
+        inglewood = next(row for row in self.hub["feed"] if row["kind"] == "move" and "inglewood" in row["title"])
+        self.assertIn("Strong", inglewood["detail"])
+        self.assertTrue(inglewood["facts"])
+        self.assertTrue(any(row["kind"] == "book" and "Fujikyuko" in row["title"] and row["date"] == "2026-11-30" for row in self.hub["feed"]))
         for row in self.hub["feed"]:
             date.fromisoformat(row["date"])
+            self.assertEqual(row["source"], "salesforce")
+            self.assertTrue(row["ticker"])
+            self.assertTrue(row["detail"])
+            self.assertTrue(row["facts"])
             if row["deal_key"]:
                 self.assertIn(row["deal_key"], self.hub["deals"])
 
@@ -281,11 +299,15 @@ class HubTests(unittest.TestCase):
         self.assertGreaterEqual(len(summary["known"]), 2)
 
     def test_feed_lines_stay_short(self):
+        self.assertGreaterEqual(len(self.hub["feed"]), 8)
+        self.assertLessEqual(len(self.hub["feed"]), 36)
         for row in self.hub["feed"]:
-            self.assertLessEqual(len(row["detail"]), 48)
-        gong = [row for row in self.hub["feed"] if row["kind"] == "gong"]
-        self.assertTrue(gong)
-        self.assertTrue(all(row["detail"] == "Gong" for row in gong))
+            self.assertLessEqual(len(row["ticker"]), 64)
+            self.assertNotIn("Gong", row["ticker"])
+            self.assertLessEqual(len(row["detail"]), 220)
+        titles = " ".join(row["title"] for row in self.hub["feed"])
+        self.assertNotIn("meeting", {row["kind"] for row in self.hub["feed"]})
+        self.assertIn("PlatinumGames", titles)
 
     def test_calendar_is_the_thursday_snapshot(self):
         titles = [row["title"] for row in self.hub["calendar"]["events"]]
