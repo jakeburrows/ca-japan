@@ -23,6 +23,7 @@ FINDINGS_PATH = ROOT / "data" / "findings.json"
 CAJP_PATH = ROOT / "data" / "cajp.json"
 SOP_PATH = ROOT / "data" / "sop_pace.json"
 CALENDAR_PATH = ROOT / "data" / "calendar.json"
+LIVE_PATH = ROOT / "data" / "live.json"
 
 SHORT = {
     "Norihide Kaseda": "Norihide",
@@ -1048,6 +1049,100 @@ def build_feed(summary: dict, as_of: date, deals: list[dict]) -> list[dict]:
     return deduped[:36]
 
 
+def refreshed_label(stamp: str | None) -> str:
+    if not stamp or len(stamp) < 10:
+        return ""
+    when = parse_iso(stamp)
+    if when is None:
+        return ""
+    label = f"{when.day} {MONTHS[when.month - 1]}"
+    if len(stamp) >= 16 and stamp[10] == "T":
+        label += f" {stamp[11:16]} JST"
+    return label
+
+
+def apply_live(feed: list[dict], deals: list[dict]) -> tuple[list[dict], dict]:
+    """Booking alerts and forecast moves pulled on the hourly pass.
+
+    A row already on the Salesforce wire is left as it is. Nothing is invented:
+    an empty live file adds nothing.
+    """
+    live = load_optional(LIVE_PATH, {})
+    known_books = {bare_account(row["title"]) for row in feed if row["kind"] == "book"}
+    extra = []
+    for row in live.get("bookings") or []:
+        account = row.get("account") or ""
+        if not account or bare_account(account) in known_books:
+            continue
+        when = parse_iso(row.get("date"))
+        if when is None:
+            continue
+        meeting = parse_iso(row.get("meeting_date"))
+        meeting_day = _day_label(meeting) if meeting else None
+        who = short_rep(row.get("rep"))
+        deal_key, deal = _deal_for(account, deals)
+        source = row.get("source") or "#ca-jp"
+        sentence = f"{who} booked a first demo"
+        if meeting_day:
+            sentence += f" for {meeting_day}"
+        sentence += f". Posted in {source}."
+        facts = _facts(
+            ("Rep", who),
+            ("Booked", _day_label(when)),
+            ("Meeting", meeting_day),
+            ("Source", source),
+            ("Contact", row.get("contact")),
+        )
+        if deal and deal.get("next_step"):
+            facts.append({"label": "Next step", "value": _clip(deal["next_step"], 140)})
+        extra.append({
+            "date": when.isoformat(),
+            "kind": "book",
+            "source": "slack",
+            "title": account,
+            "ticker": _ticker(when, "book", account, None),
+            "detail": _clip(sentence, 220),
+            "facts": facts,
+            "deal_key": deal_key,
+            "amount_jpy": None,
+            "rep": row.get("rep") or "",
+        })
+        known_books.add(bare_account(account))
+    for row in live.get("moves") or []:
+        account = row.get("account") or ""
+        when = parse_iso(row.get("date"))
+        if not account or when is None:
+            continue
+        deal_key, _deal = _deal_for(account, deals)
+        shift = row.get("shift") or "Move"
+        extra.append({
+            "date": when.isoformat(),
+            "kind": "move",
+            "source": "slack",
+            "title": account,
+            "ticker": _ticker(when, "move", account, shift),
+            "detail": _clip(row.get("detail") or shift, 220),
+            "facts": row.get("facts") or _facts(("Rep", short_rep(row.get("rep"))), ("Change", shift)),
+            "deal_key": deal_key,
+            "amount_jpy": None if row.get("amount_jpy") is None else yen(row.get("amount_jpy")),
+            "rep": row.get("rep") or "",
+        })
+    if not extra:
+        return feed, live
+    rank = {"won": 0, "pipe": 1, "move": 2, "book": 3}
+    ordered = sorted(
+        extra + feed,
+        key=lambda row: (
+            row["date"],
+            -rank.get(row["kind"], 9),
+            row.get("amount_jpy") or 0,
+            row["title"],
+        ),
+        reverse=True,
+    )
+    return ordered[:36], live
+
+
 def build_connectors(summary: dict, meetings: dict, gong_deals: int, silent_key_calls: int) -> list[dict]:
     return [
         {
@@ -1913,7 +2008,8 @@ def build(summary: dict) -> dict:
     attach_prep(summary, meetings, by_name)
     findings = load_findings()
     wire_from, wire_to = wire_bounds(as_of)
-    feed = build_feed(summary, as_of, q4 + q1)
+    feed, live = apply_live(build_feed(summary, as_of, q4 + q1), q4 + q1)
+    pulled_at = live.get("pulled_at") or summary.get("calculated_at") or ""
     connectors = build_connectors(summary, meetings, gong_deals, silent)
     ladder_accounts = []
     for group in calls["groups"]:
@@ -2021,12 +2117,16 @@ def build(summary: dict) -> dict:
         "wire": {
             "from": wire_from.isoformat(),
             "through": wire_to.isoformat(),
-            "refreshed": summary.get("calculated_at"),
+            "refreshed": pulled_at,
+            "refreshed_label": refreshed_label(pulled_at),
+            "cadence": live.get("cadence") or "hourly",
+            "timezone": "Asia/Tokyo",
             "kinds": list(WIRE_KINDS),
             "note": (
-                "New bookings by the day they were booked, closed won, new pipeline yen, "
-                "and Salesforce moves in this window. Scheduled meeting dates and Gong notes "
-                "are not on the wire. The monitor reloads this file every minute."
+                "New bookings, closed won, new pipeline yen, and Salesforce moves. "
+                "#ca-jp booking alerts and forecast-channel moves are pulled every hour "
+                "and added when they are not already in the extract. "
+                "The page reloads this file every minute."
             ),
         },
         "feed": feed,

@@ -16,7 +16,7 @@ The page and any Grok bot read the same file: `data/hub.json`, schema `ca-japan.
 - **Pace.** Meetings booked, SQLs and pipeline created across the last four complete weeks. The open week is not in the average. Ayumi is named when she booked none of those meetings.
 - **Meeting click.** Forecast-change posts, content downloads and Gong posts from Slack, snapshotted in `data/slack.json`. A related hit is labeled as a different account. Rebuild after that file changes.
 - **Findings.** Bots append to `data/findings.json` and the hub is rebuilt. The board does not invent a finding. Empty means nothing has been written back yet.
-- **Wire.** The strip under the title. Each line is a headline: a new booking (the day it was booked), a closed-won, new pipeline yen, or a Salesforce move in the last 14 days of the extract. Click a headline for the rep, the dates, the amount and the next step. Scheduled meeting dates and Gong notes are not on the wire. The page reloads `data/hub.json` every minute, and again when the tab becomes visible.
+- **Wire.** The strip under the title. Each line is a headline: a new booking (the day it was booked), a closed-won, new pipeline yen, or a Salesforce move in the last 14 days of the extract. A #ca-jp booking alert or a forecast-channel move is added on the hourly pull when it is not already in the extract. Click a headline for the rep, the dates, the amount and the next step. Scheduled meeting dates and Gong notes are not on the wire. The page reloads `data/hub.json` every minute. The pull itself is hourly, Tokyo time, and the stamp on the strip is that hour.
 
 Amounts are integer yen. `as_of` is the extract date. The clock is Tokyo wall time and is not a data timestamp.
 

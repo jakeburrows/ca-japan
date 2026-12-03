@@ -79,7 +79,7 @@ function renderTop(hub) {
   bar.replaceChildren(
     h("div", { class: "brand" },
       h("h1", { text: "CA Japan sales intelligence" }),
-      h("p", { text: "Q4 2026 · Salesforce, Gong, first demos and the director review · data as of " + pretty(hub.as_of) + " 2026" })),
+      h("p", { text: "Q4 2026 · Salesforce, Gong, first demos and the director review · updated " + ((hub.wire && hub.wire.refreshed_label) || pretty(hub.as_of)) })),
     h("div", { class: "tools" },
       h("div", { class: "clock", id: "clock" }),
       h("a", { href: "forecast.html" }, "Forecast explorer"),
@@ -1176,10 +1176,11 @@ function renderFeed(hub) {
   ticker.addEventListener("pointerup", openPressed);
   ticker.addEventListener("click", openPressed);
   requestAnimationFrame(function () { startTicker(track); });
+  const stamp = hub.wire && hub.wire.refreshed_label;
   const through = hub.wire && hub.wire.through ? hub.wire.through : hub.as_of;
   return h("section", { class: "feed", "aria-label": "Wire" },
     h("div", { class: "feed-label", text: "Wire", title: hub.wire && hub.wire.note }),
-    h("div", { class: "feed-asof", text: "through " + shortDay(through) }),
+    h("div", { class: "feed-asof", text: stamp ? ("updated " + stamp) : ("through " + shortDay(through)) }),
     ticker);
 }
 

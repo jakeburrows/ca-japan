@@ -98,6 +98,10 @@ class HubTests(unittest.TestCase):
         wire = self.hub["wire"]
         self.assertEqual(wire["from"], "2026-11-18")
         self.assertEqual(wire["through"], "2026-12-01")
+        self.assertEqual(wire["cadence"], "hourly")
+        self.assertEqual(wire["refreshed_label"], "3 Dec 18:00 JST")
+        self.assertTrue(any(row["kind"] == "book" and row["source"] == "slack" and "TKP" in row["title"] for row in self.hub["feed"]))
+        self.assertTrue(any(row["kind"] == "book" and "Kitamura" in row["title"] for row in self.hub["feed"]))
         dates = [row["date"] for row in self.hub["feed"]]
         self.assertEqual(dates, sorted(dates, reverse=True))
         self.assertGreaterEqual(dates[-1], wire["from"])
@@ -116,7 +120,7 @@ class HubTests(unittest.TestCase):
         self.assertTrue(any(row["kind"] == "book" and "Fujikyuko" in row["title"] and row["date"] == "2026-11-30" for row in self.hub["feed"]))
         for row in self.hub["feed"]:
             date.fromisoformat(row["date"])
-            self.assertEqual(row["source"], "salesforce")
+            self.assertIn(row["source"], {"salesforce", "slack"})
             self.assertTrue(row["ticker"])
             self.assertTrue(row["detail"])
             self.assertTrue(row["facts"])
