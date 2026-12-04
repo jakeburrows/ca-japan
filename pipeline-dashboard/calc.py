@@ -152,6 +152,8 @@ def load_inputs(data_dir: Path) -> dict:
         close_date = raw.get("close_date") or ""
         deals.append({
             "opp_name": raw["opp_name"],
+            "opp_id": raw.get("opp_id") or "",
+            "opp_url": raw.get("opp_url") or "",
             "account": raw.get("account") or raw["opp_name"],
             "rep": raw.get("rep") or "",
             "amount_jpy": yen(raw.get("amount_jpy")),
@@ -546,7 +548,7 @@ def build_summary(inputs: dict) -> dict:
 
     def public_deal(deal: dict) -> dict:
         keep = (
-            "opp_name", "account", "rep", "amount_jpy", "director_amount_jpy",
+            "opp_name", "opp_id", "opp_url", "account", "rep", "amount_jpy", "director_amount_jpy",
             "amount_note", "stage", "close_date", "quarter", "sf_forecast_strength",
             "director_call", "champion", "economic_buyer", "process", "pricing",
             "next_step", "next_step_date", "gong_last_activity", "as_of",

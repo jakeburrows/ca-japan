@@ -1,0 +1,27 @@
+# Rebuilds the hub wire on weekdays 08:05–19:05 Asia/Tokyo.
+# 08:05 JST is 23:05 UTC the previous day. 09:05–19:05 JST is 00:05–10:05 UTC.
+# The script commits only when a booking or a move changed.
+name: Stamp the sales intelligence wire
+
+on:
+  schedule:
+    - cron: "5 23 * * 0-4"
+    - cron: "5 0-10 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Stamp when the feed changed
+        run: |
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          python3 pipeline-dashboard/hub/stamp_wire.py --commit
+          git push origin HEAD
