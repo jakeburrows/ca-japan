@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -74,6 +75,72 @@ OPP_ACTIVITY_COLUMNS = (
 )
 SQL_COLUMNS = ("rep", "week", "count", "usd", "jpy", "other")
 SQL_MONTH_COLUMNS = ("rep", "month", "count", "usd", "jpy", "other")
+# Canonical names after punctuation and case are stripped. Values are the
+# field the rest of the loader reads. Small label changes ("Successful Calls",
+# "Booking ID", "Account Name") land on the same field.
+HEADER_ALIASES = {
+    "account_name": "account",
+    "account": "account",
+    "owner_name": "owner",
+    "opportunity_owner": "owner",
+    "owner": "owner",
+    "rep_name": "rep",
+    "rep": "rep",
+    "user": "rep",
+    "booking_id": "id",
+    "activity_id": "id",
+    "id": "id",
+    "booked_on": "booked_date",
+    "date_booked": "booked_date",
+    "booked_date": "booked_date",
+    "created_date": "created",
+    "created": "created",
+    "meeting": "meeting_date",
+    "meeting_date": "meeting_date",
+    "demo_source": "source",
+    "lead_source": "source",
+    "source": "source",
+    "contact": "contact_title",
+    "contact_title": "contact_title",
+    "meeting_kind": "meeting_type",
+    "meeting_type": "meeting_type",
+    "readat": "read_at",
+    "pulled_at": "read_at",
+    "read_at": "read_at",
+    "period": "range",
+    "window": "range",
+    "range": "range",
+    "prospecting": "prospects",
+    "prospects": "prospects",
+    "calls": "calls",
+    "emails": "emails",
+    "successful_call": "successful_calls",
+    "connects": "successful_calls",
+    "successful_calls": "successful_calls",
+    "meetings_booked": "bookings",
+    "booking_count": "bookings",
+    "bookings": "bookings",
+    "acv": "acv_jpy",
+    "acv_c": "acv_jpy",
+    "forecast_category_name": "forecast_category",
+    "stage_name": "stage",
+    "close": "close_date",
+    "last_activity": "last_activity_date",
+    "nextstep": "next_step",
+    "opportunity_name": "opp_name",
+    "opportunity_id": "opp_id",
+    "qualified_date": "qualified",
+    "demo_stage_date": "qualified",
+}
+# Per-rep activity file written by SOPs. One of these measure columns is required
+# along with rep. Opportunity rows are the other accepted shape.
+KPI_MEASURES = ("prospects", "calls", "emails", "successful_calls", "bookings", "range")
+KPI_REQUIRED = ("rep",)
+OPP_ACTIVITY_REQUIRED = ("account",)
+BOOKING_REQUIRED_ONE_OF = (
+    ("rep", "owner"),
+    ("booked_date", "created", "meeting_date"),
+)
 
 
 def _die(message: str) -> None:
@@ -129,29 +196,57 @@ def load_manifest(snapshot_dir: Path, now: datetime | None = None) -> tuple[dict
     return manifest, pulled
 
 
-def _read_csv(path: Path) -> list[dict]:
+def canonical_header(name: str) -> str:
+    """Fold a CSV label onto the field name the loader reads."""
+    text = (name or "").strip().lower().replace("&", " and ")
+    text = re.sub(r"[^a-z0-9]+", "_", text).strip("_")
+    return HEADER_ALIASES.get(text, text)
+
+
+def _read_csv(path: Path) -> tuple[list[str], list[dict]]:
+    """Return the raw header and rows keyed by canonical field names."""
     with path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
-        if not reader.fieldnames:
+        raw_header = [name for name in (reader.fieldnames or []) if name is not None and name.strip()]
+        if not raw_header:
             _die(f"Salesforce snapshot is not usable: {path.name} has no header")
         rows = []
         for raw in reader:
-            rows.append({(key or "").strip().lower(): (value or "").strip() for key, value in raw.items()})
-        return rows
+            mapped: dict[str, str] = {}
+            for key, value in raw.items():
+                if key is None:
+                    continue
+                canon = canonical_header(key)
+                text = (value or "").strip()
+                if text or canon not in mapped:
+                    mapped[canon] = text
+            rows.append(mapped)
+        return raw_header, rows
 
 
-def _require_columns(rows_path: Path, rows: list[dict], required: tuple[str, ...]) -> None:
-    if not rows:
-        # Header-only is a complete pull with nothing in it. Re-read the header.
-        with rows_path.open(encoding="utf-8-sig", newline="") as handle:
-            reader = csv.DictReader(handle)
-            header = {(name or "").strip().lower() for name in (reader.fieldnames or [])}
-        missing = [name for name in required if name not in header]
-    else:
-        header = set(rows[0])
-        missing = [name for name in required if name not in header]
+def _column_error(filename: str, raw_header: list[str], missing: list[str]) -> None:
+    found = ", ".join(raw_header) if raw_header else "(none)"
+    _die(
+        f"Salesforce snapshot is not usable: {filename} is missing columns: {', '.join(missing)}. "
+        f"Headers found: {found}"
+    )
+
+
+def _require_columns(filename: str, raw_header: list[str], rows: list[dict], required: tuple[str, ...]) -> None:
+    present = set(rows[0]) if rows else {canonical_header(name) for name in raw_header}
+    missing = [name for name in required if name not in present]
     if missing:
-        _die(f"Salesforce snapshot is not usable: {rows_path.name} is missing columns: {', '.join(missing)}")
+        _column_error(filename, raw_header, missing)
+
+
+def _require_one_of(filename: str, raw_header: list[str], rows: list[dict], groups: tuple[tuple[str, ...], ...]) -> None:
+    present = set(rows[0]) if rows else {canonical_header(name) for name in raw_header}
+    missing_groups = []
+    for group in groups:
+        if not any(name in present for name in group):
+            missing_groups.append(" or ".join(group))
+    if missing_groups:
+        _column_error(filename, raw_header, missing_groups)
 
 
 def _pick(row: dict, *keys: str) -> str:
@@ -225,12 +320,12 @@ def load_opp_rows(snapshot_dir: Path) -> list[dict]:
     path = Path(snapshot_dir) / "sf_opps.csv"
     if not path.is_file():
         _die("Salesforce snapshot is not usable: sf_opps.csv is missing")
-    rows = _read_csv(path)
-    _require_columns(path, rows, OPP_COLUMNS)
+    raw_header, rows = _read_csv(path)
+    _require_columns(path.name, raw_header, rows, OPP_COLUMNS)
     return rows
 
 
-def _optional_csv(snapshot_dir: Path, name: str) -> list[dict] | None:
+def _optional_csv(snapshot_dir: Path, name: str) -> tuple[list[str], list[dict]] | None:
     path = Path(snapshot_dir) / name
     if not path.is_file():
         return None
@@ -403,9 +498,12 @@ def select_new_wins(rows: list[dict], as_of: str, booked_lines: list[dict]) -> l
 
 
 def booking_rows(snapshot_dir: Path) -> list[list] | None:
-    rows = _optional_csv(snapshot_dir, "sf_bookings.csv")
-    if rows is None:
+    loaded = _optional_csv(snapshot_dir, "sf_bookings.csv")
+    if loaded is None:
         return None
+    raw_header, rows = loaded
+    _require_columns("sf_bookings.csv", raw_header, rows, ("account",))
+    _require_one_of("sf_bookings.csv", raw_header, rows, BOOKING_REQUIRED_ONE_OF)
     out = []
     for row in rows:
         account = _pick(row, "account")
@@ -414,20 +512,31 @@ def booking_rows(snapshot_dir: Path) -> list[list] | None:
             continue
         out.append([
             owner,
-            _iso_day(_pick(row, "booked_date", "created", "created_date")),
-            _iso_day(_pick(row, "meeting_date", "meeting")),
+            _iso_day(_pick(row, "booked_date", "created")),
+            _iso_day(_pick(row, "meeting_date")),
             account,
-            _pick(row, "source", "demo_source"),
+            _pick(row, "source"),
             _pick(row, "id", "opp_id"),
         ])
     return out
+
+
+def _is_kpi_activity(rows: list[dict], raw_header: list[str]) -> bool:
+    present = set(rows[0]) if rows else {canonical_header(name) for name in raw_header}
+    return any(name in present for name in KPI_MEASURES)
 
 
 def activity_tables(snapshot_dir: Path) -> dict | None:
     path = Path(snapshot_dir) / "sf_activity.csv"
     if not path.is_file():
         return None
-    rows = _read_csv(path)
+    raw_header, rows = _read_csv(path)
+    if _is_kpi_activity(rows, raw_header):
+        _require_columns(path.name, raw_header, rows, KPI_REQUIRED)
+        _require_one_of(path.name, raw_header, rows, (KPI_MEASURES,))
+        return {"kind": "kpi", "header": raw_header, "rows": rows}
+    _require_columns(path.name, raw_header, rows, OPP_ACTIVITY_REQUIRED)
+    _require_one_of(path.name, raw_header, rows, (("owner", "rep"),))
     opps = []
     sql_buckets: dict[tuple[str, str], list] = {}
     month_buckets: dict[tuple[str, str], list] = {}
@@ -473,6 +582,8 @@ def activity_tables(snapshot_dir: Path) -> dict | None:
             sql_buckets.setdefault((credit_rep, week), []).append(amount)
             month_buckets.setdefault((credit_rep, month), []).append(amount)
     return {
+        "kind": "opps",
+        "header": raw_header,
         "opps": opps,
         "sql_week": _sql_rows(sql_buckets),
         "sql_month": _sql_rows(month_buckets),
@@ -511,6 +622,8 @@ def apply_snapshot(snapshot_dir: Path, data_dir: Path, now: datetime | None = No
     manifest, pulled = load_manifest(snapshot_dir, now)
     as_of = as_of_date(pulled)
     opp_rows = load_opp_rows(snapshot_dir)
+    bookings = booking_rows(snapshot_dir)
+    tables = activity_tables(snapshot_dir)
     data_dir.mkdir(parents=True, exist_ok=True)
 
     deals_doc = _load_json(data_dir / "deals.json", {"deals": []})
@@ -536,8 +649,6 @@ def apply_snapshot(snapshot_dir: Path, data_dir: Path, now: datetime | None = No
     _write_json(data_dir / "deals.json", deals_doc)
     _write_json(data_dir / "booked.json", booked_doc)
 
-    bookings = booking_rows(snapshot_dir)
-    tables = activity_tables(snapshot_dir)
     if bookings is not None or tables is not None:
         activity = _load_json(data_dir / "activity.json", {
             "definitions": {
@@ -551,7 +662,10 @@ def apply_snapshot(snapshot_dir: Path, data_dir: Path, now: datetime | None = No
         if bookings is not None:
             activity["booking_columns"] = list(BOOKING_COLUMNS)
             activity["bookings"] = bookings
-        if tables is not None:
+        if tables is not None and tables.get("kind") == "kpi":
+            activity["rep_activity_header"] = tables["header"]
+            activity["rep_activity"] = tables["rows"]
+        elif tables is not None:
             activity["opp_columns"] = list(OPP_ACTIVITY_COLUMNS)
             activity["opps"] = tables["opps"]
             activity["sql_week_columns"] = list(SQL_COLUMNS)
@@ -583,7 +697,10 @@ def overlay_summary(summary: dict, snapshot_dir: Path, now: datetime | None = No
     if bookings is not None:
         activity["booking_columns"] = list(BOOKING_COLUMNS)
         activity["bookings"] = bookings
-    if tables is not None:
+    if tables is not None and tables.get("kind") == "kpi":
+        activity["rep_activity_header"] = tables["header"]
+        activity["rep_activity"] = tables["rows"]
+    elif tables is not None:
         activity["opp_columns"] = list(OPP_ACTIVITY_COLUMNS)
         activity["opps"] = tables["opps"]
         activity["sql_week_columns"] = list(SQL_COLUMNS)

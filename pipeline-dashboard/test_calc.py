@@ -644,6 +644,53 @@ class SnapshotMapTests(unittest.TestCase):
         self.assertEqual(by_name["Example Kept"]["amount_jpy"], 2500000)
         self.assertEqual(by_name["Example Kept"]["opp_url"], "https://example.invalid/kept")
 
+    def test_display_headers_map_and_a_missing_column_fails(self):
+        """SOPs labels are not snake_case. A required column still fails with the headers found."""
+        import refresh_from_snapshot
+
+        self.manifest()
+        (self.snapshot / "sf_opps.csv").write_text(
+            "Opp Id,Account Name,Owner Name,Stage,ACV JPY,Close Date,Forecast Category,"
+            "Last Activity Date,Next Step,Opp URL,Type\n"
+            "006KEEP,Example Kept,Ayumi Mantoku,Evaluate,2500000,2026-12-15,Commit,"
+            "2026-12-02,new next step,https://example.invalid/kept,New Business\n",
+            encoding="utf-8",
+        )
+        (self.snapshot / "sf_bookings.csv").write_text(
+            "Booking ID,Rep,Booked Date,Account Name,Contact Title,Source,Meeting Type\n"
+            "006BOOK,Younkyung Jeon,2026-11-20,Example Booking,Director,Email,First demo\n",
+            encoding="utf-8",
+        )
+        (self.snapshot / "sf_activity.csv").write_text(
+            "Read At,Rep,Range,Prospects,Calls,Emails,Successful Calls,Bookings\n"
+            "2026-12-04T12:13:00+09:00,Ayumi Mantoku,daily,3,4,5,1,1\n",
+            encoding="utf-8",
+        )
+        deals, _booked = self.mapped()
+        self.assertEqual(deals["deals"][0]["amount_jpy"], 2500000)
+        self.assertEqual(deals["deals"][0]["rep"], "Ayumi Mantoku")
+        activity = json.loads((self.data / "activity.json").read_text(encoding="utf-8"))
+        self.assertEqual(activity["bookings"], [[
+            "Younkyung Jeon", "2026-11-20", "", "Example Booking", "Email", "006BOOK",
+        ]])
+        self.assertEqual(activity["rep_activity_header"][0], "Read At")
+        self.assertEqual(activity["rep_activity"][0]["rep"], "Ayumi Mantoku")
+        self.assertEqual(activity["rep_activity"][0]["successful_calls"], "1")
+        self.assertEqual(activity["rep_activity"][0]["bookings"], "1")
+        # Opportunity rows already on the file are not replaced by a per-rep activity pull.
+        self.assertEqual(activity["bookings"][0][3], "Example Booking")
+
+        (self.snapshot / "sf_activity.csv").write_text("Foo,Bar\n1,2\n", encoding="utf-8")
+        before = (self.data / "deals.json").read_text(encoding="utf-8")
+        with self.assertRaises(SystemExit) as missing:
+            refresh_from_snapshot.apply_snapshot(
+                self.snapshot, self.data, refresh_from_snapshot.parse_time(self.NOW)
+            )
+        message = str(missing.exception)
+        self.assertIn("sf_activity.csv is missing columns", message)
+        self.assertIn("Headers found: Foo, Bar", message)
+        self.assertEqual((self.data / "deals.json").read_text(encoding="utf-8"), before)
+
 
 if __name__ == "__main__":
     unittest.main()

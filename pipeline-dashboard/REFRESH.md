@@ -15,9 +15,11 @@ python3 pipeline-dashboard/refresh_from_snapshot.py /path/to/snapshot
 The directory contains:
 
 - `manifest.json` — `pulled_at` (ISO-8601 timestamp) and `sf_ok` (true or false).
-- `sf_opps.csv` — header `opp_id,account,owner,stage,acv_jpy,close_date,forecast_category,last_activity_date,next_step,opp_url`. Optional columns `opp_name` and `type`.
-- `sf_bookings.csv` — optional first-demo bookings. Header `rep,booked_date,meeting_date,account,source,id`.
-- `sf_activity.csv` — optional created and qualified opportunities. Same opportunity columns, plus optional `created` and `qualified`.
+- `sf_opps.csv` — `opp_id`, `account`, `owner`, `stage`, `acv_jpy`, `close_date`, `forecast_category`, `last_activity_date`, `next_step`, `opp_url`. Optional `opp_name` and `type`.
+- `sf_bookings.csv` — optional first-demo bookings. Needs `account`, a rep or owner, and a booked, created, or meeting date. `Booking ID` and `Account Name` are accepted.
+- `sf_activity.csv` — optional. Either created opportunities (same columns as `sf_opps.csv`) or the per-rep pull (`rep` plus prospects, calls, emails, successful calls, or bookings).
+
+Header labels are matched after case and punctuation are removed, so `Successful Calls` and `successful_calls` are the same column. If a required column is still missing, the script exits non-zero and prints the headers it found. It does not skip the file.
 
 The script maps those files onto `data/deals.json` and `data/booked.json` the way `sf_to_rows.py` and `refresh.py` do, then runs `calc.py` and `build_standalone.py`. It does not commit the snapshot. The site is public.
 
