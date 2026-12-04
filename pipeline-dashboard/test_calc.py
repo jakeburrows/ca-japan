@@ -327,5 +327,323 @@ class RuleTests(unittest.TestCase):
         self.assertNotEqual(headline["commit_case_jpy"], summary["not_forecast"]["upside_jpy"])
 
 
+class SnapshotMapTests(unittest.TestCase):
+    """Synthetic rows only. The mapping matches sf_to_rows.py / refresh.py."""
+
+    NOW = "2026-12-04T12:00:00+09:00"
+
+    def setUp(self):
+        import tempfile
+
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmp.name)
+        self.snapshot = self.tmp / "snapshot"
+        self.data = self.tmp / "data"
+        self.snapshot.mkdir()
+        self.data.mkdir()
+        quotas = json.loads((ROOT / "data" / "quotas.json").read_text(encoding="utf-8"))
+        (self.data / "quotas.json").write_text(json.dumps(quotas), encoding="utf-8")
+        (self.data / "deals.json").write_text(json.dumps({
+            "as_of": "2026-12-01",
+            "deals": [{
+                "opp_name": "Example Kept",
+                "account": "Example Kept",
+                "rep": "Ayumi Mantoku",
+                "amount_jpy": 1000000,
+                "stage": "Evaluate",
+                "close_date": "2026-12-01",
+                "sf_forecast_strength": "Commit",
+                "director_call": "Commit",
+                "director_amount_jpy": 900000,
+                "champion": True,
+                "economic_buyer": True,
+                "process": True,
+                "pricing": None,
+                "evidence": "Director note stays",
+                "next_step": "old next step",
+            }],
+        }), encoding="utf-8")
+        (self.data / "booked.json").write_text(json.dumps({
+            "as_of": "2026-12-01",
+            "lines": [{
+                "opp_name": "Example Already Booked",
+                "account": "Example Already Booked",
+                "rep": "Norihide Kaseda",
+                "amount_jpy": 500000,
+                "stage": "Closed Won",
+                "close_date": "2026-10-02",
+                "impact_date": "2026-10-02",
+                "quota_line": "rep",
+                "as_of": "2026-12-01",
+            }],
+        }), encoding="utf-8")
+        (self.data / "activity.json").write_text('{"as_of":"2026-12-01","bookings":[["keep"]]}\n', encoding="utf-8")
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def manifest(self, pulled_at=None, sf_ok=True):
+        payload = {"pulled_at": pulled_at or self.NOW, "sf_ok": sf_ok}
+        (self.snapshot / "manifest.json").write_text(json.dumps(payload), encoding="utf-8")
+
+    def write_opps(self, rows):
+        import csv
+
+        header = [
+            "opp_id", "opp_name", "account", "owner", "stage", "acv_jpy", "close_date",
+            "forecast_category", "last_activity_date", "next_step", "opp_url", "type",
+        ]
+        with (self.snapshot / "sf_opps.csv").open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=header)
+            writer.writeheader()
+            for row in rows:
+                writer.writerow(row)
+
+    def row(self, **overrides):
+        base = {
+            "opp_id": "006EXAMPLE",
+            "opp_name": "Example Kept",
+            "account": "Example Kept",
+            "owner": "Ayumi Mantoku",
+            "stage": "Evaluate",
+            "acv_jpy": "2500000",
+            "close_date": "2026-12-15",
+            "forecast_category": "Commit",
+            "last_activity_date": "2026-12-02",
+            "next_step": "new next step",
+            "opp_url": "https://example.invalid/kept",
+            "type": "New Business",
+        }
+        base.update(overrides)
+        return base
+
+    def mapped(self):
+        import refresh_from_snapshot
+
+        refresh_from_snapshot.apply_snapshot(self.snapshot, self.data, refresh_from_snapshot.parse_time(self.NOW))
+        deals = json.loads((self.data / "deals.json").read_text(encoding="utf-8"))
+        booked = json.loads((self.data / "booked.json").read_text(encoding="utf-8"))
+        return deals, booked
+
+    def test_q4_and_q1_windows(self):
+        self.manifest()
+        self.write_opps([
+            self.row(),
+            self.row(opp_id="006Q1NEW", opp_name="Example Q1", account="Example Q1", close_date="2027-02-01", stage="Commit"),
+            self.row(opp_id="006Q1PUSH", opp_name="Example Pushed", account="Example Pushed", close_date="2027-01-20", stage="Qualified", owner="Yuji Sasaki"),
+            self.row(opp_id="006EARLY", opp_name="Example September", account="Example September", close_date="2026-09-30"),
+            self.row(opp_id="006LATE", opp_name="Example April", account="Example April", close_date="2027-04-01"),
+            self.row(opp_id="006DISC", opp_name="Example Discovery", account="Example Discovery", stage="Discovery"),
+        ])
+        # The pushed deal was Q4 on the file before this pull.
+        deals_path = self.data / "deals.json"
+        existing = json.loads(deals_path.read_text(encoding="utf-8"))
+        existing["deals"].append({
+            "opp_name": "Example Pushed",
+            "account": "Example Pushed",
+            "rep": "Yuji Sasaki",
+            "amount_jpy": 1000,
+            "stage": "Qualified",
+            "close_date": "2026-11-01",
+            "director_call": "Upside",
+        })
+        deals_path.write_text(json.dumps(existing), encoding="utf-8")
+        deals, _booked = self.mapped()
+        by_account = {deal["account"]: deal for deal in deals["deals"]}
+        self.assertEqual(deals["as_of"], "2026-12-04")
+        self.assertIn("Example Kept", by_account)
+        self.assertEqual(by_account["Example Kept"]["close_date"], "2026-12-15")
+        self.assertIn("Example Q1", by_account)
+        self.assertEqual(by_account["Example Q1"]["close_date"], "2027-02-01")
+        self.assertFalse(by_account["Example Q1"]["pushed_from_q4"])
+        self.assertTrue(by_account["Example Pushed"]["pushed_from_q4"])
+        self.assertEqual(by_account["Example Pushed"]["director_call"], "Upside")
+        self.assertEqual(by_account["Example Pushed"]["prev_close_date"], "2026-11-01")
+        self.assertNotIn("Example September", by_account)
+        self.assertNotIn("Example April", by_account)
+        self.assertNotIn("Example Discovery", by_account)
+
+    def test_renewals_are_excluded_and_new_wins_append_once(self):
+        self.manifest()
+        self.write_opps([
+            self.row(),
+            self.row(
+                opp_id="006REN", opp_name="Example Renewal", account="Example Renewal",
+                type="Renewal", stage="Evaluate", close_date="2026-11-01",
+            ),
+            self.row(
+                opp_id="006WON", opp_name="Example New Win", account="Example New Win",
+                stage="Closed Won", close_date="2026-10-20", acv_jpy="800000", owner="Norihide Kaseda",
+            ),
+            self.row(
+                opp_id="006WONREN", opp_name="Example Won Renewal", account="Example Won Renewal",
+                stage="Closed Won", type="Renewal", close_date="2026-10-21",
+            ),
+            self.row(
+                opp_id="006DUP", opp_name="Example Already Booked", account="Example Already Booked",
+                stage="Closed Won", close_date="2026-10-02", acv_jpy="500000", owner="Norihide Kaseda",
+            ),
+        ])
+        _deals, booked = self.mapped()
+        names = [line["opp_name"] for line in booked["lines"]]
+        self.assertEqual(names.count("Example Already Booked"), 1)
+        self.assertIn("Example New Win", names)
+        self.assertNotIn("Example Won Renewal", names)
+        self.assertNotIn("Example Renewal", [deal["opp_name"] for deal in _deals["deals"]])
+        win = next(line for line in booked["lines"] if line["opp_name"] == "Example New Win")
+        self.assertEqual(win["quota_line"], "rep")
+        self.assertEqual(win["amount_jpy"], 800000)
+        again, booked_again = self.mapped()
+        self.assertEqual(
+            [line["opp_name"] for line in booked_again["lines"]],
+            [line["opp_name"] for line in booked["lines"]],
+        )
+        self.assertEqual(len(again["deals"]), len(_deals["deals"]))
+
+    def test_owners_match_refresh_md_and_jake_maps_to_yuji(self):
+        import re
+
+        import refresh_from_snapshot
+
+        text = (ROOT / "REFRESH.md").read_text(encoding="utf-8")
+        match = re.search(r"Team owners: ([^.]+)\.", text)
+        self.assertIsNotNone(match)
+        listed = tuple(part.strip() for part in match.group(1).split(","))
+        self.assertEqual(listed, refresh_from_snapshot.OWNERS)
+        self.manifest()
+        rows = [self.row()]
+        for index, owner in enumerate(refresh_from_snapshot.OWNERS):
+            rows.append(self.row(
+                opp_id=f"006OWN{index}",
+                opp_name=f"Example {owner}",
+                account=f"Example {owner}",
+                owner=owner,
+                stage="Qualified",
+                close_date="2026-12-20",
+            ))
+        rows.append(self.row(
+            opp_id="006OUT", opp_name="Example Outsider", account="Example Outsider",
+            owner="Pat Example", stage="Commit", close_date="2026-12-20",
+        ))
+        self.write_opps(rows)
+        deals, _booked = self.mapped()
+        by_account = {deal["account"]: deal for deal in deals["deals"]}
+        self.assertNotIn("Example Outsider", by_account)
+        for owner in refresh_from_snapshot.OWNERS:
+            self.assertIn(f"Example {owner}", by_account)
+        self.assertEqual(by_account["Example Jake Burrows"]["rep"], "Yuji Sasaki")
+        self.assertEqual(by_account["Example Ayumi Mantoku"]["rep"], "Ayumi Mantoku")
+
+    def test_director_call_stays_and_amount_updates(self):
+        self.manifest()
+        self.write_opps([self.row()])
+        deals, _booked = self.mapped()
+        kept = deals["deals"][0]
+        self.assertEqual(kept["director_call"], "Commit")
+        self.assertEqual(kept["director_amount_jpy"], 900000)
+        self.assertEqual(kept["evidence"], "Director note stays")
+        self.assertTrue(kept["champion"])
+        self.assertIsNone(kept["pricing"])
+        self.assertEqual(kept["amount_jpy"], 2500000)
+        self.assertEqual(kept["next_step"], "new next step")
+        self.assertEqual(kept["sf_last_activity"], "2026-12-02")
+        self.assertFalse(kept["unassessed"])
+
+    def test_stale_or_failed_pull_writes_nothing(self):
+        import refresh_from_snapshot
+
+        self.write_opps([self.row()])
+        self.manifest(pulled_at="2026-12-03T23:59:59+09:00", sf_ok=True)
+        with self.assertRaises(SystemExit) as stale:
+            refresh_from_snapshot.main([
+                str(self.snapshot), "--data-dir", str(self.data),
+                "--now", self.NOW, "--skip-build",
+            ])
+        self.assertIn("more than 12 hours old", str(stale.exception))
+        self.assertIn("Example Kept", (self.data / "deals.json").read_text(encoding="utf-8"))
+        self.assertNotIn("2500000", (self.data / "deals.json").read_text(encoding="utf-8"))
+
+        self.manifest(sf_ok=False)
+        with self.assertRaises(SystemExit) as failed:
+            refresh_from_snapshot.apply_snapshot(
+                self.snapshot, self.data, refresh_from_snapshot.parse_time(self.NOW)
+            )
+        self.assertIn("sf_ok is false", str(failed.exception))
+
+        # Exactly 12 hours old is still usable.
+        self.manifest(pulled_at="2026-12-04T00:00:00+09:00", sf_ok=True)
+        stats = refresh_from_snapshot.apply_snapshot(
+            self.snapshot, self.data, refresh_from_snapshot.parse_time(self.NOW)
+        )
+        self.assertEqual(stats["as_of"], "2026-12-04")
+
+    def test_optional_activity_files_and_calc(self):
+        import csv
+
+        import refresh_from_snapshot
+
+        self.manifest()
+        self.write_opps([self.row()])
+        with (self.snapshot / "sf_bookings.csv").open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=["rep", "booked_date", "meeting_date", "account", "source", "id"])
+            writer.writeheader()
+            writer.writerow({
+                "rep": "Younkyung Jeon",
+                "booked_date": "2026-11-20",
+                "meeting_date": "2026-11-25",
+                "account": "Example Booking",
+                "source": "Email",
+                "id": "006BOOK",
+            })
+        with (self.snapshot / "sf_activity.csv").open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=[
+                "opp_name", "account", "owner", "stage", "acv_jpy", "close_date",
+                "forecast_category", "created", "qualified", "type",
+            ])
+            writer.writeheader()
+            writer.writerow({
+                "opp_name": "Example Created",
+                "account": "Example Created",
+                "owner": "Jake Burrows",
+                "stage": "Qualified",
+                "acv_jpy": "1500000",
+                "close_date": "2026-12-18",
+                "forecast_category": "Feeling Lucky",
+                "created": "2026-09-15",
+                "qualified": "2026-09-16",
+                "type": "New Business",
+            })
+            writer.writerow({
+                "opp_name": "Example Activity Renewal",
+                "account": "Example Activity Renewal",
+                "owner": "Ayumi Mantoku",
+                "stage": "Evaluate",
+                "acv_jpy": "900000",
+                "close_date": "2026-12-18",
+                "forecast_category": "Commit",
+                "created": "2026-09-20",
+                "qualified": "2026-09-21",
+                "type": "Renewal",
+            })
+        refresh_from_snapshot.apply_snapshot(
+            self.snapshot, self.data, refresh_from_snapshot.parse_time(self.NOW)
+        )
+        activity = json.loads((self.data / "activity.json").read_text(encoding="utf-8"))
+        self.assertEqual(activity["bookings"], [[
+            "Younkyung Jeon", "2026-11-20", "2026-11-25", "Example Booking", "Email", "006BOOK",
+        ]])
+        self.assertEqual(activity["opps"][0][0], "Example Created")
+        self.assertEqual(activity["opps"][0][2], "Yuji Sasaki")
+        self.assertEqual(len(activity["opps"]), 1)
+        self.assertEqual(activity["sql_week"][0][0], "Yuji Sasaki")
+        self.assertEqual(activity["sql_week"][0][2], 1)
+
+        summary = calc.build_summary(calc.load_inputs(self.data))
+        by_name = {deal["opp_name"]: deal for deal in summary["q4_deals"]}
+        self.assertEqual(by_name["Example Kept"]["director_call"], "Commit")
+        self.assertEqual(by_name["Example Kept"]["amount_jpy"], 2500000)
+        self.assertEqual(by_name["Example Kept"]["opp_url"], "https://example.invalid/kept")
+
+
 if __name__ == "__main__":
     unittest.main()
