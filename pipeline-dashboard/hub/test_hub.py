@@ -24,7 +24,7 @@ class HubTests(unittest.TestCase):
     def test_schema_and_windows(self):
         hub = self.hub
         self.assertEqual(hub["schema"], "ca-japan.sales-intelligence.v1")
-        self.assertEqual(hub["as_of"], "2026-12-01")
+        self.assertEqual(hub["as_of"], "2026-12-03")
         self.assertEqual(hub["meetings"]["week"]["start"], "2026-11-30")
         self.assertEqual(hub["meetings"]["week"]["end"], "2026-12-06")
         self.assertEqual(hub["meetings"]["month"]["start"], "2026-12-01")
@@ -36,9 +36,9 @@ class HubTests(unittest.TestCase):
         self.assertIn("NOVARCA Inc.", week)
         self.assertIn("NOVARCA Inc.", month)
         self.assertTrue(any("Milbon" in name for name in week))
-        self.assertFalse(any("Milbon" in name for name in month))
+        self.assertTrue(any("Milbon" in name for name in month))
         self.assertTrue(any("Fujikyuko" in name for name in month))
-        self.assertFalse(any("Fujikyuko" in name for name in week))
+        self.assertTrue(any("Fujikyuko" in name for name in week))
         self.assertEqual(
             self.hub["meetings"]["week"]["count"],
             len(self.hub["meetings"]["week"]["meetings"]),
@@ -85,8 +85,7 @@ class HubTests(unittest.TestCase):
         titles = [row["title"] for row in self.hub["alerts"]]
         self.assertTrue(any("CARTA ZERO" in title for title in titles))
         self.assertTrue(any("Asahi Broadcasting" in title for title in titles))
-        self.assertTrue(any(title.startswith("inglewood") and "amount differs" in title for title in titles))
-        self.assertTrue(any(title.startswith("【Tier 2 - Manufacturing】BYD") or "BYD Auto" in title for title in titles))
+        self.assertFalse(any("amount differs" in title for title in titles))
         highs = [row for row in self.hub["alerts"] if row["severity"] == "high"]
         self.assertEqual(highs, sorted(highs, key=lambda row: -(row["amount_jpy"] or 0)))
         kinds = {row["kind"] for row in self.hub["alerts"]}
@@ -96,12 +95,12 @@ class HubTests(unittest.TestCase):
 
     def test_feed_is_dated_and_sourced(self):
         wire = self.hub["wire"]
-        self.assertEqual(wire["from"], "2026-11-18")
-        self.assertEqual(wire["through"], "2026-12-01")
+        self.assertEqual(wire["from"], "2026-11-20")
+        self.assertEqual(wire["through"], "2026-12-03")
         self.assertEqual(wire["cadence"], "hourly")
         live = json.loads((Path(__file__).resolve().parent / "data" / "live.json").read_text(encoding="utf-8"))
         self.assertEqual(wire["refreshed_label"], build_hub.refreshed_label(live["pulled_at"]))
-        self.assertTrue(any(row["kind"] == "book" and row["source"] == "slack" and "TKP" in row["title"] for row in self.hub["feed"]))
+        self.assertTrue(any(row["kind"] == "book" and row["source"] == "salesforce" and "TKP" in row["title"] for row in self.hub["feed"]))
         self.assertTrue(any(row["kind"] == "book" and "Kitamura" in row["title"] for row in self.hub["feed"]))
         dates = [row["date"] for row in self.hub["feed"]]
         self.assertEqual(dates, sorted(dates, reverse=True))
@@ -115,9 +114,10 @@ class HubTests(unittest.TestCase):
         self.assertIn("move", kinds)
         self.assertTrue(any(row["kind"] == "book" and "NOVARCA" in row["title"] for row in self.hub["feed"]))
         self.assertTrue(any(row["kind"] == "won" and "PlatinumGames" in row["title"] for row in self.hub["feed"]))
-        inglewood = next(row for row in self.hub["feed"] if row["kind"] == "move" and "inglewood" in row["title"])
-        self.assertIn("Strong", inglewood["detail"])
-        self.assertTrue(inglewood["facts"])
+        gigo = next(row for row in self.hub["feed"] if row["kind"] == "move" and "GiGO" in row["title"])
+        self.assertIn("Commit", gigo["detail"])
+        self.assertIn("Strong", gigo["detail"])
+        self.assertTrue(gigo["facts"])
         self.assertTrue(any(row["kind"] == "book" and "Fujikyuko" in row["title"] and row["date"] == "2026-11-30" for row in self.hub["feed"]))
         for row in self.hub["feed"]:
             date.fromisoformat(row["date"])
@@ -141,8 +141,8 @@ class HubTests(unittest.TestCase):
         activity = self.hub["activity"]
         current = next(row for row in activity["weeks"] if row["current"])
         self.assertEqual(current["start"], "2026-11-30")
-        self.assertEqual(current["meetings_booked"], 1)
-        self.assertEqual(current["sqls"], 0)
+        self.assertEqual(current["meetings_booked"], 9)
+        self.assertEqual(current["sqls"], 2)
         prior = next(row for row in activity["weeks"] if row["start"] == "2026-11-23")
         self.assertEqual(prior["meetings_booked"], 9)
         self.assertEqual(prior["sqls"], 7)
@@ -160,7 +160,7 @@ class HubTests(unittest.TestCase):
     def test_brief_names_the_gap_and_the_holds(self):
         brief = self.hub["brief"]
         director = self.hub["headline"]["director"]
-        self.assertEqual(brief["days_left"], 30)
+        self.assertEqual(brief["days_left"], 28)
         self.assertEqual(brief["quarter_end"], "2026-12-31")
         self.assertEqual(brief["gap_jpy"], director["gap_expected_jpy"])
         self.assertLess(brief["upside_incremental_jpy"], brief["gap_jpy"])
@@ -189,7 +189,7 @@ class HubTests(unittest.TestCase):
         self.assertTrue(any(row["kind"] == "no_gong" and "BYD" in row["title"] for row in silence))
         self.assertTrue(any(row["kind"] == "inactivity" and row["account"] == "MSD K.K." for row in silence))
         hygiene_kinds = {row["kind"] for row in self.hub["hygiene"]}
-        self.assertIn("amount_gap", hygiene_kinds)
+        self.assertNotIn("amount_gap", hygiene_kinds)
         self.assertNotIn("expired_close", hygiene_kinds)
 
     def test_pace_uses_complete_weeks_only(self):
@@ -240,7 +240,7 @@ class HubTests(unittest.TestCase):
     def test_cajp_brief_on_the_meeting(self):
         week = self.hub["meetings"]["week"]["meetings"]
         tkp = next(row for row in week if "TKP" in row["account"])
-        self.assertTrue(tkp["from_cajp"])
+        self.assertFalse(tkp.get("from_cajp"))
         self.assertIn("demo-tkp", tkp["cajp"]["demo_url"])
         self.assertIn("河内", tkp["cajp"]["contact"])
         self.assertTrue(any("ISHINOYA" in line for line in tkp["cajp"]["demo"]))
@@ -259,7 +259,8 @@ class HubTests(unittest.TestCase):
             row for row in self.hub["activity"]["meetings"]
             if "TKP" in row["account"]
         ]
-        self.assertEqual(counted, [])
+        self.assertEqual(len(counted), 1)
+        self.assertEqual(counted[0]["meeting_date"], "2026-12-03")
 
     def test_follow_ups_are_second_meetings(self):
         week = self.hub["meetings"]["week"]["meetings"]
@@ -281,7 +282,7 @@ class HubTests(unittest.TestCase):
         change = self.hub["changes"]
         self.assertEqual(change["since"], "2026-11-30")
         kinds = {(row["account"], row["kind"], row["text"]) for row in change["rows"]}
-        self.assertIn(("inglewood Co., Ltd.", "strength", "Strong → Commit"), kinds)
+        self.assertIn(("GENDA GiGO Entertainment Inc", "strength", "Commit → Strong"), kinds)
         self.assertIn(("Shiba Park Hotel", "strength", "Strong → Commit"), kinds)
         pushed = {row["account"]: row for row in change["rows"] if row["kind"] == "pushed"}
         self.assertEqual(pushed["Meiji Gakuin University"]["amount_jpy"], 2_400_000)
@@ -331,9 +332,9 @@ class HubTests(unittest.TestCase):
         self.assertNotIn("pwd", blob)
         self.assertNotIn("zoom.us", blob)
         self.assertEqual(self.hub["activity"]["window"]["from"], "2026-09-01")
-        self.assertEqual(sum(1 for row in self.hub["pace_log"]["bookings"] if row["date"] == "2026-12-03"), 0)
+        self.assertEqual(sum(1 for row in self.hub["pace_log"]["bookings"] if row["date"] == "2026-12-03"), 1)
         self.assertFalse(self.hub["pace_log"]["logged"]["prospects"])
-        self.assertFalse(self.hub["pace_log"]["logged"]["calls"])
+        self.assertTrue(self.hub["pace_log"]["logged"]["calls"])
         self.assertTrue(self.hub["pace_log"]["logged"]["emails"])
 
     def test_register_and_q1_match_the_extract(self):
@@ -341,8 +342,8 @@ class HubTests(unittest.TestCase):
         inglewood = next(row for row in self.hub["register"] if row["account"] == "inglewood Co., Ltd.")
         self.assertEqual(inglewood["director_call"], "Commit")
         outlook = self.hub["q1"]
-        self.assertEqual(outlook["pipeline_jpy"], 69_400_000)
-        self.assertEqual(outlook["deal_count"], 16)
+        self.assertEqual(outlook["pipeline_jpy"], 79_600_000)
+        self.assertEqual(outlook["deal_count"], 18)
         self.assertEqual(outlook["strong_jpy"], 7_800_000)
         self.assertEqual(outlook["strong_count"], 4)
         self.assertEqual(outlook["pushed_jpy"], 13_200_000)

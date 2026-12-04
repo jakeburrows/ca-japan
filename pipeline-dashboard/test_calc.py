@@ -41,7 +41,7 @@ class SeedTests(unittest.TestCase):
         self.assertEqual(headline["commit_case_jpy"], 25_836_364)
         self.assertEqual(headline["expected_jpy"], 25_836_364)
         self.assertEqual(headline["in_forecast_deal_count"], 0)
-        self.assertEqual(headline["unknown_3of4_count"], 35)
+        self.assertEqual(headline["unknown_3of4_count"], 34)
         self.assertEqual(headline["expired_count"], 2)
         self.assertEqual(headline["expired_jpy"], 19_600_000)
         self.assertEqual(self.summary["not_forecast"]["label"], "not forecast")
@@ -54,13 +54,13 @@ class SeedTests(unittest.TestCase):
         byd = by_name["【Tier 2 - Manufacturing】BYD Auto Japan - PR"]
         inglewood = by_name["inglewood Co., Ltd. -"]
         gigo = by_name["GENDA GiGO Entertainment Inc -"]
-        self.assertEqual(byd["amount_jpy"], 10_800_000)
+        self.assertEqual(byd["amount_jpy"], 10_000_000)
         self.assertEqual(byd["director_amount_jpy"], 10_000_000)
-        self.assertEqual(inglewood["amount_jpy"], 6_800_000)
+        self.assertEqual(inglewood["amount_jpy"], 6_000_000)
         self.assertEqual(inglewood["director_amount_jpy"], 6_000_000)
         self.assertEqual(gigo["amount_jpy"], 1_200_000)
-        self.assertEqual(self.summary["open_pipeline_jpy"], 146_840_000)
-        self.assertEqual(self.summary["open_pipeline_count"], 35)
+        self.assertEqual(self.summary["open_pipeline_jpy"], 138_800_000)
+        self.assertEqual(self.summary["open_pipeline_count"], 34)
 
     def test_unknown_booleans_are_not_guessed(self):
         for deal in self.inputs["deals"]:
@@ -107,11 +107,11 @@ class SeedTests(unittest.TestCase):
 
     def test_q1_pipeline(self):
         q1 = self.summary["q1"]
-        self.assertEqual(q1["pipeline_jpy"], 69_400_000)
-        self.assertEqual(q1["deal_count"], 16)
+        self.assertEqual(q1["pipeline_jpy"], 79_600_000)
+        self.assertEqual(q1["deal_count"], 18)
         self.assertEqual(q1["pushed_from_q4_jpy"], 13_200_000)
         self.assertEqual(q1["pushed_from_q4_count"], 6)
-        self.assertAlmostEqual(q1["coverage_vs_q4_target"], 69_400_000 / 71_235_275)
+        self.assertAlmostEqual(q1["coverage_vs_q4_target"], 79_600_000 / 71_235_275)
 
     def test_fx_is_150(self):
         self.assertEqual(self.summary["fx_jpy_per_usd"], 150)
@@ -121,8 +121,8 @@ class SeedTests(unittest.TestCase):
     def test_mismatch_examples(self):
         by_name = {deal["opp_name"]: deal for deal in self.summary["q4_deals"]}
         self.assertTrue(by_name["Shiga Bank -"]["mismatch"])
-        self.assertTrue(by_name["GENDA GiGO Entertainment Inc -"]["mismatch"])
-        self.assertFalse(by_name["inglewood Co., Ltd. -"]["mismatch"])
+        self.assertFalse(by_name["GENDA GiGO Entertainment Inc -"]["mismatch"])
+        self.assertTrue(by_name["inglewood Co., Ltd. -"]["mismatch"])
         self.assertFalse(by_name["Shiba Park Hotel -"]["mismatch"])
         self.assertTrue(by_name["MSD K.K. -"]["mismatch"])
         self.assertIn("not forecast", by_name["MSD K.K. -"]["flags"])
@@ -157,13 +157,15 @@ class SeedTests(unittest.TestCase):
     def test_weekly_changes_and_activity_are_present(self):
         changes = self.summary["changes"]
         moved = {(row["account"], row["from"], row["to"]) for row in changes["category_changes"]}
-        self.assertIn(("inglewood Co., Ltd.", "Strong", "Commit"), moved)
         self.assertIn(("Shiba Park Hotel", "Strong", "Commit"), moved)
+        self.assertIn(("GENDA GiGO Entertainment Inc", "Commit", "Strong"), moved)
+        self.assertIn(("CARTA ZERO INC.", "Strong", "Feeling Lucky"), moved)
+        self.assertIn(("Daily Information Co.Ltd.", "Feeling Lucky", "Strong"), moved)
         self.assertEqual(changes["director_call_changes"], [])
         self.assertEqual(len(changes["pushed_since_monday"]), 2)
         self.assertEqual(len(changes["new_unassessed"]), 9)
-        self.assertEqual(len(self.summary["activity"]["bookings"]), 112)
-        self.assertEqual(len(self.summary["activity"]["closed_lost"]), 34)
+        self.assertEqual(len(self.summary["activity"]["bookings"]), 122)
+        self.assertEqual(len(self.summary["activity"]["closed_lost"]), 35)
         self.assertTrue(self.summary["q4_deals"][0]["evidence"])
 
     def test_page_has_no_export(self):
