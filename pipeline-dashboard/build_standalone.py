@@ -31,6 +31,11 @@ def build(root: Path, out: Path) -> Path:
     root = Path(root)
     out = Path(out)
     html = (root / "index.html").read_text(encoding="utf-8")
+    # The published explorer is already one file. Copy it through.
+    if '<link rel="stylesheet" href="styles.css">' not in html and '<script src="app.js"></script>' not in html:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(html, encoding="utf-8")
+        return out
     css = (root / "styles.css").read_text(encoding="utf-8")
     js = (root / "app.js").read_text(encoding="utf-8")
     if "</style" in css.lower():
