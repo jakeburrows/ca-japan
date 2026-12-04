@@ -691,6 +691,49 @@ class SnapshotMapTests(unittest.TestCase):
         self.assertIn("Headers found: Foo, Bar", message)
         self.assertEqual((self.data / "deals.json").read_text(encoding="utf-8"), before)
 
+    def test_sops_wide_activity_and_booking_url(self):
+        """Headers copied from the 12:13 JST snapshot. No other columns are required."""
+        import shutil
+
+        fixture = ROOT / "testdata" / "sops-headers"
+        activity_header = (fixture / "sf_activity.csv").read_text(encoding="utf-8").splitlines()[0]
+        booking_header = (fixture / "sf_bookings.csv").read_text(encoding="utf-8").splitlines()[0]
+        self.assertEqual(
+            activity_header,
+            "rep,as_of,mtd_calls,mtd_emails,mtd_prospects,mtd_meetings_booked,"
+            "today_calls,today_emails,today_prospects,today_meetings_booked",
+        )
+        self.assertEqual(booking_header, "rep,booked_date,meeting_date,account,opp_url")
+        self.manifest()
+        self.write_opps([self.row()])
+        shutil.copy(fixture / "sf_activity.csv", self.snapshot / "sf_activity.csv")
+        shutil.copy(fixture / "sf_bookings.csv", self.snapshot / "sf_bookings.csv")
+        _deals, _booked = self.mapped()
+        activity = json.loads((self.data / "activity.json").read_text(encoding="utf-8"))
+        by_range = {row["range"]: row for row in activity["rep_activity"]}
+        self.assertEqual(set(by_range), {"mtd", "today"})
+        mtd = by_range["mtd"]
+        today = by_range["today"]
+        self.assertEqual(mtd["read_at"], "2026-12-04T12:13:00+09:00")
+        self.assertEqual(today["read_at"], "2026-12-04T12:13:00+09:00")
+        self.assertEqual(mtd["rep"], "Ayumi Mantoku")
+        self.assertEqual(mtd["calls"], "10")
+        self.assertEqual(mtd["emails"], "8")
+        self.assertEqual(mtd["prospects"], "4")
+        self.assertEqual(mtd["bookings"], "2")
+        self.assertEqual(today["calls"], "1")
+        self.assertEqual(today["emails"], "0")
+        self.assertEqual(today["prospects"], "1")
+        self.assertEqual(today["bookings"], "1")
+        self.assertNotIn("successful_calls", mtd)
+        self.assertNotIn("successful_calls", today)
+        by_account = {row[3]: row for row in activity["bookings"]}
+        self.assertEqual(by_account["Example Booking"][2], "2026-11-25")
+        self.assertEqual(by_account["Example Booking"][4], "")
+        self.assertEqual(by_account["Example Booking"][5], "006EXAMPLEBOOK1")
+        self.assertEqual(by_account["Example Blank"][2], "2026-11-26")
+        self.assertEqual(by_account["Example Blank"][5], "Yuji Sasaki|Example Blank|2026-11-21")
+
 
 if __name__ == "__main__":
     unittest.main()

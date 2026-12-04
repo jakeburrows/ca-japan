@@ -106,6 +106,7 @@ HEADER_ALIASES = {
     "meeting_type": "meeting_type",
     "readat": "read_at",
     "pulled_at": "read_at",
+    "as_of": "read_at",
     "read_at": "read_at",
     "period": "range",
     "window": "range",
@@ -133,9 +134,21 @@ HEADER_ALIASES = {
     "demo_stage_date": "qualified",
 }
 # Per-rep activity file written by SOPs. One of these measure columns is required
-# along with rep. Opportunity rows are the other accepted shape.
-KPI_MEASURES = ("prospects", "calls", "emails", "successful_calls", "bookings", "range")
+# along with rep. successful_calls is optional. Opportunity rows are the other shape.
+KPI_MEASURES = ("prospects", "calls", "emails", "bookings", "range")
 KPI_REQUIRED = ("rep",)
+# Wide SOPs activity: one row per rep, split into an mtd range and a today range.
+WIDE_ACTIVITY = (
+    "mtd_calls",
+    "mtd_emails",
+    "mtd_prospects",
+    "mtd_meetings_booked",
+    "today_calls",
+    "today_emails",
+    "today_prospects",
+    "today_meetings_booked",
+)
+_SF_OPP_ID = re.compile(r"(006[A-Za-z0-9]{12,15})")
 OPP_ACTIVITY_REQUIRED = ("account",)
 BOOKING_REQUIRED_ONE_OF = (
     ("rep", "owner"),
@@ -497,6 +510,24 @@ def select_new_wins(rows: list[dict], as_of: str, booked_lines: list[dict]) -> l
     return added
 
 
+def booking_id(row: dict) -> str:
+    """Id from opp_url. A blank URL falls back to rep, account, and booked date."""
+    explicit = _pick(row, "id", "opp_id")
+    if explicit:
+        return explicit
+    url = (row.get("opp_url") or "").strip()
+    if url:
+        found = _SF_OPP_ID.search(url)
+        if found:
+            return found.group(1)
+        return url
+    return "|".join([
+        (row.get("rep") or row.get("owner") or "").strip(),
+        (row.get("account") or "").strip(),
+        _iso_day(row.get("booked_date") or "") or (row.get("booked_date") or "").strip(),
+    ])
+
+
 def booking_rows(snapshot_dir: Path) -> list[list] | None:
     loaded = _optional_csv(snapshot_dir, "sf_bookings.csv")
     if loaded is None:
@@ -516,13 +547,46 @@ def booking_rows(snapshot_dir: Path) -> list[list] | None:
             _iso_day(_pick(row, "meeting_date")),
             account,
             _pick(row, "source"),
-            _pick(row, "id", "opp_id"),
+            booking_id(row),
         ])
     return out
 
 
+def _present_columns(rows: list[dict], raw_header: list[str]) -> set[str]:
+    if rows:
+        return set(rows[0])
+    return {canonical_header(name) for name in raw_header}
+
+
+def _is_wide_activity(rows: list[dict], raw_header: list[str]) -> bool:
+    present = _present_columns(rows, raw_header)
+    return any(name in present for name in WIDE_ACTIVITY)
+
+
+def _expand_wide_activity(rows: list[dict]) -> list[dict]:
+    """One SOPs row becomes an mtd range and a today range. meetings_booked is bookings."""
+    expanded = []
+    for row in rows:
+        read_at = row.get("read_at") or ""
+        rep = row.get("rep") or row.get("owner") or ""
+        for range_name, prefix in (("mtd", "mtd"), ("today", "today")):
+            item = {
+                "rep": rep,
+                "read_at": read_at,
+                "range": range_name,
+                "calls": row.get(f"{prefix}_calls") or "0",
+                "emails": row.get(f"{prefix}_emails") or "0",
+                "prospects": row.get(f"{prefix}_prospects") or "0",
+                "bookings": row.get(f"{prefix}_meetings_booked") or "0",
+            }
+            if row.get("successful_calls"):
+                item["successful_calls"] = row["successful_calls"]
+            expanded.append(item)
+    return expanded
+
+
 def _is_kpi_activity(rows: list[dict], raw_header: list[str]) -> bool:
-    present = set(rows[0]) if rows else {canonical_header(name) for name in raw_header}
+    present = _present_columns(rows, raw_header)
     return any(name in present for name in KPI_MEASURES)
 
 
@@ -531,6 +595,10 @@ def activity_tables(snapshot_dir: Path) -> dict | None:
     if not path.is_file():
         return None
     raw_header, rows = _read_csv(path)
+    if _is_wide_activity(rows, raw_header):
+        _require_columns(path.name, raw_header, rows, KPI_REQUIRED)
+        _require_one_of(path.name, raw_header, rows, (WIDE_ACTIVITY,))
+        return {"kind": "kpi", "header": raw_header, "rows": _expand_wide_activity(rows)}
     if _is_kpi_activity(rows, raw_header):
         _require_columns(path.name, raw_header, rows, KPI_REQUIRED)
         _require_one_of(path.name, raw_header, rows, (KPI_MEASURES,))

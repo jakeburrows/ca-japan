@@ -16,8 +16,8 @@ The directory contains:
 
 - `manifest.json` — `pulled_at` (ISO-8601 timestamp) and `sf_ok` (true or false).
 - `sf_opps.csv` — `opp_id`, `account`, `owner`, `stage`, `acv_jpy`, `close_date`, `forecast_category`, `last_activity_date`, `next_step`, `opp_url`. Optional `opp_name` and `type`.
-- `sf_bookings.csv` — optional first-demo bookings. Needs `account`, a rep or owner, and a booked, created, or meeting date. `Booking ID` and `Account Name` are accepted.
-- `sf_activity.csv` — optional. Either created opportunities (same columns as `sf_opps.csv`) or the per-rep pull (`rep` plus prospects, calls, emails, successful calls, or bookings).
+- `sf_bookings.csv` — optional first-demo bookings. The SOPs header is `rep,booked_date,meeting_date,account,opp_url`. The booking id is taken from `opp_url`, or from rep, account, and booked date when that URL is blank. `contact_title`, `source`, and `meeting_type` are optional.
+- `sf_activity.csv` — optional. The SOPs header is one row per rep: `rep,as_of,mtd_calls,mtd_emails,mtd_prospects,mtd_meetings_booked,today_calls,today_emails,today_prospects,today_meetings_booked`. `as_of` is the read time. Each row becomes an `mtd` range and a `today` range, and `meetings_booked` is bookings. `successful_calls` is optional. Created-opportunity rows are still accepted.
 
 Header labels are matched after case and punctuation are removed, so `Successful Calls` and `successful_calls` are the same column. If a required column is still missing, the script exits non-zero and prints the headers it found. It does not skip the file.
 
