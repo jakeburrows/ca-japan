@@ -2,15 +2,19 @@
 """Build the sales-intelligence snapshot bots and the monitor both read.
 
 Reads ../data/summary.json (the integrated Salesforce, Gong, activity and
-director-review extract) and writes data/hub.json. It does not call Gong,
-Snowflake or Meltwater. Those connectors are reported as snapshot or
-not_connected so a later refresh can fill them without changing the contract.
+director-review extract) and writes data/hub.json. Pass --snapshot to
+overlay the same CSV directory the pipeline refresh uses. It does not call
+Gong, Snowflake or Meltwater, and it does not open a browser. Those
+connectors are reported as snapshot or not_connected so a later refresh
+can fill them without changing the contract.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
+import sys
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -2126,9 +2130,9 @@ def build(summary: dict) -> dict:
             "kinds": list(WIRE_KINDS),
             "note": (
                 "New bookings, closed won, new pipeline yen, and Salesforce moves. "
-                "#ca-jp booking alerts and forecast-channel moves are pulled every hour "
-                "and added when they are not already in the extract. "
-                "The page reloads this file every minute."
+                "#ca-jp booking alerts and forecast-channel moves are pulled on weekdays "
+                "from 08:00 to 19:00 JST and added when they are not already in the extract. "
+                "A quiet hour does not commit. The page reloads this file every minute."
             ),
         },
         "feed": feed,
@@ -2146,10 +2150,34 @@ def publish_explorer() -> None:
     (ROOT / "forecast.html").write_text(text, encoding="utf-8")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Build hub.json from the forecast summary.")
+    parser.add_argument(
+        "--snapshot",
+        type=Path,
+        help="Box snapshot directory: manifest.json, sf_opps.csv, optional sf_bookings.csv and sf_activity.csv.",
+    )
+    parser.add_argument("--now", help="ISO time for the snapshot 12-hour check. Default: now.")
+    args = parser.parse_args(argv)
     publish_explorer()
     summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
+    if args.snapshot:
+        sys.path.insert(0, str(ROOT.parent))
+        import refresh_from_snapshot as snap
+
+        now = snap.parse_time(args.now) if args.now else None
+        if args.now and now is None:
+            raise SystemExit("Salesforce snapshot is not usable: --now is not an ISO timestamp")
+        summary = snap.overlay_summary(summary, args.snapshot, now)
     hub = build(summary)
+    pulled = summary.get("snapshot_pulled_at")
+    if pulled:
+        hub["salesforce_pulled_at"] = pulled
+        for connector in hub["connectors"]:
+            if connector.get("id") == "salesforce":
+                connector["detail"] = (
+                    f"{summary['headline']['open_pipeline_count']} open Q4 deals · snapshot {pulled}"
+                )
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(hub, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     director = hub["headline"]["director"]

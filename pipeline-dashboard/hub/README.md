@@ -16,7 +16,7 @@ The page and any Grok bot read the same file: `data/hub.json`, schema `ca-japan.
 - **Pace.** Meetings booked, SQLs and pipeline created across the last four complete weeks. The open week is not in the average. Ayumi is named when she booked none of those meetings.
 - **Meeting click.** Forecast-change posts, content downloads and Gong posts from Slack, snapshotted in `data/slack.json`. A related hit is labeled as a different account. Rebuild after that file changes.
 - **Findings.** Bots append to `data/findings.json` and the hub is rebuilt. The board does not invent a finding. Empty means nothing has been written back yet.
-- **Wire.** The strip under the title. Each line is a headline: a new booking (the day it was booked), a closed-won, new pipeline yen, or a Salesforce move in the last 14 days of the extract. A #ca-jp booking alert or a forecast-channel move is added on the hourly pull when it is not already in the extract. Click a headline for the rep, the dates, the amount and the next step. Scheduled meeting dates and Gong notes are not on the wire. The page reloads `data/hub.json` every minute. The pull itself is hourly, Tokyo time, and the stamp on the strip is that hour.
+- **Wire.** The strip under the title. Each line is a headline: a new booking (the day it was booked), a closed-won, new pipeline yen, or a Salesforce move in the last 14 days of the extract. A #ca-jp booking alert or a forecast-channel move is added when it is not already in the extract. Click a headline for the rep, the dates, the amount and the next step. Scheduled meeting dates and Gong notes are not on the wire. The page reloads `data/hub.json` every minute. The pull runs on weekdays from 08:00 to 19:00 JST. A quiet hour does not commit. The stamp on the strip is the hour of the last change.
 
 Amounts are integer yen. `as_of` is the extract date. The clock is Tokyo wall time and is not a data timestamp.
 
@@ -34,11 +34,19 @@ Live Gong and Snowflake sign-in were not available when this board was built. A 
 
 ## Refresh
 
-From `pipeline-dashboard`, after `data/deals.json`, `data/booked.json`, `data/activity.json` and `data/quotas.json` are updated and `calc.py` has rewritten `data/summary.json`:
+The box drops the CSV snapshot. Browser sign-in is not part of this refresh. From the repository root:
 
 ```bash
-python3 hub/build_hub.py
-python3 hub/test_hub.py
+python3 pipeline-dashboard/refresh_from_snapshot.py /path/to/snapshot
+python3 pipeline-dashboard/hub/build_hub.py --snapshot /path/to/snapshot
+```
+
+`build_hub.py` reads that same directory (`manifest.json`, `sf_opps.csv`, optional `sf_bookings.csv` and `sf_activity.csv`). It exits non-zero when `sf_ok` is false or `pulled_at` is more than 12 hours old. Director calls already in the extract stay as they are.
+
+The wire stamp runs on weekdays from 08:00 to 19:00 JST and skips the commit when nothing but the hour changed:
+
+```bash
+python3 pipeline-dashboard/hub/stamp_wire.py --commit
 ```
 
 Serve the folder and open the hub:

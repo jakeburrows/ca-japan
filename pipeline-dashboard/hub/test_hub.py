@@ -99,7 +99,8 @@ class HubTests(unittest.TestCase):
         self.assertEqual(wire["from"], "2026-11-18")
         self.assertEqual(wire["through"], "2026-12-01")
         self.assertEqual(wire["cadence"], "hourly")
-        self.assertEqual(wire["refreshed_label"], "4 Dec 11:00 JST")
+        live = json.loads((Path(__file__).resolve().parent / "data" / "live.json").read_text(encoding="utf-8"))
+        self.assertEqual(wire["refreshed_label"], build_hub.refreshed_label(live["pulled_at"]))
         self.assertTrue(any(row["kind"] == "book" and row["source"] == "slack" and "TKP" in row["title"] for row in self.hub["feed"]))
         self.assertTrue(any(row["kind"] == "book" and "Kitamura" in row["title"] for row in self.hub["feed"]))
         dates = [row["date"] for row in self.hub["feed"]]
@@ -356,6 +357,114 @@ class HubTests(unittest.TestCase):
 
     def test_week_bounds_helper(self):
         self.assertEqual(build_hub.week_bounds(date(2026, 12, 1)), (date(2026, 11, 30), date(2026, 12, 6)))
+
+
+class SnapshotAndStampTests(unittest.TestCase):
+    def test_snapshot_overlay_keeps_director_calls_and_rejects_a_bad_pull(self):
+        import csv
+        import tempfile
+
+        sys.path.insert(0, str(build_hub.ROOT.parent))
+        import refresh_from_snapshot as snap
+
+        now = snap.parse_time("2026-12-04T12:00:00+09:00")
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "manifest.json").write_text(json.dumps({
+                "pulled_at": "2026-12-04T11:00:00+09:00",
+                "sf_ok": True,
+            }), encoding="utf-8")
+            with (folder / "sf_bookings.csv").open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(
+                    handle, fieldnames=["rep", "booked_date", "meeting_date", "account", "source", "id"]
+                )
+                writer.writeheader()
+                writer.writerow({
+                    "rep": "Ayumi Mantoku",
+                    "booked_date": "2026-11-20",
+                    "meeting_date": "2026-11-25",
+                    "account": "Example Booking",
+                    "source": "Email",
+                    "id": "006BOOK",
+                })
+            summary = snap.overlay_summary(SUMMARY, folder, now)
+            hub = build_hub.build(summary)
+            self.assertEqual(
+                hub["headline"]["director"]["expected_jpy"],
+                SUMMARY["director_call_crosscheck"]["expected_jpy"],
+            )
+            self.assertTrue(any(
+                row["kind"] == "book" and row["title"] == "Example Booking" and row["source"] == "salesforce"
+                for row in hub["feed"]
+            ))
+            out = folder / "hub.json"
+            previous_out = build_hub.OUT_PATH
+            previous_publish = build_hub.publish_explorer
+            build_hub.OUT_PATH = out
+            build_hub.publish_explorer = lambda: None
+            try:
+                self.assertEqual(
+                    build_hub.main(["--snapshot", str(folder), "--now", "2026-12-04T12:00:00+09:00"]),
+                    0,
+                )
+            finally:
+                build_hub.OUT_PATH = previous_out
+                build_hub.publish_explorer = previous_publish
+            written = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual(written["salesforce_pulled_at"], "2026-12-04T11:00:00+09:00")
+            (folder / "manifest.json").write_text(json.dumps({
+                "pulled_at": "2026-12-03T00:00:00+09:00",
+                "sf_ok": False,
+            }), encoding="utf-8")
+            with self.assertRaises(SystemExit) as failed:
+                snap.overlay_summary(SUMMARY, folder, now)
+            self.assertIn("sf_ok is false", str(failed.exception))
+
+    def test_stamp_window_and_quiet_hour(self):
+        import copy
+
+        sys.path.insert(0, str(build_hub.ROOT))
+        import stamp_wire
+
+        tokyo_hours = {
+            "2026-12-04T08:00:00+09:00": True,   # Friday 08:00
+            "2026-12-04T19:00:00+09:00": True,   # Friday 19:00
+            "2026-12-04T07:59:00+09:00": False,
+            "2026-12-04T20:00:00+09:00": False,
+            "2026-12-05T12:00:00+09:00": False,  # Saturday
+            "2026-12-06T12:00:00+09:00": False,  # Sunday
+            "2026-12-07T08:00:00+09:00": True,   # Monday
+        }
+        for stamp, inside in tokyo_hours.items():
+            self.assertEqual(stamp_wire.in_stamp_window(stamp_wire_parse(stamp)), inside, stamp)
+
+        live = {"pulled_at": "2026-12-04T11:00:00+09:00", "bookings": [{"account": "Example"}], "moves": []}
+        later = copy.deepcopy(live)
+        later["pulled_at"] = "2026-12-04T12:00:00+09:00"
+        self.assertFalse(stamp_wire.material_live_change(live, later))
+        later["moves"] = [{"account": "Example Move"}]
+        self.assertTrue(stamp_wire.material_live_change(live, later))
+
+        hub = {"wire": {"refreshed": "a", "refreshed_label": "b", "from": "2026-11-18"}, "feed": []}
+        stamped = copy.deepcopy(hub)
+        stamped["wire"]["refreshed_label"] = "4 Dec 12:00 JST"
+        self.assertFalse(stamp_wire.material_hub_change(hub, stamped))
+        stamped["feed"] = [{"title": "Example Booking"}]
+        self.assertTrue(stamp_wire.material_hub_change(hub, stamped))
+
+        self.assertEqual(stamp_wire.main(["--now", "2026-12-05T12:00:00+09:00"]), 0)
+        job = (build_hub.ROOT.parents[1] / ".github" / "workflows" / "hub-wire-stamp.yml").read_text(encoding="utf-8")
+        self.assertIn('cron: "5 23 * * 0-4"', job)
+        self.assertIn('cron: "5 0-10 * * 1-5"', job)
+        lowered = job.lower() + Path(stamp_wire.__file__).read_text(encoding="utf-8").lower()
+        for banned in ("logout", "cookie", "my.salesforce.com", "login.microsoft", "meltwater sso"):
+            self.assertNotIn(banned, lowered)
+
+
+def stamp_wire_parse(value: str):
+    from datetime import datetime
+
+    return datetime.fromisoformat(value)
 
 
 if __name__ == "__main__":
