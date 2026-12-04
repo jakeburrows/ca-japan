@@ -4,7 +4,7 @@ The published page is the Japan MM/SMB Q4 2026 forecast explorer. `index.html` i
 
 GitHub Pages publishes this folder from `main`. See `.github/workflows/pipeline-dashboard-pages.yml`. Live page: https://jakeburrows.github.io/ca-japan/
 
-Data as of **3 Dec 2026**, read from Salesforce in the browser. Director calls were not changed. How to refresh next time is in `REFRESH.md`.
+Data as of **3 Dec 2026**. Director calls were not changed. The next refresh does not sign in anywhere: the box runs the snapshot script in `REFRESH.md`.
 
 ## Live page, 3 Dec 2026
 
@@ -45,17 +45,13 @@ Director-call mode, kept only as a cross-check, reproduces the 30 Nov ladder: Bo
 
 ## How to refresh the data
 
-1. Replace the three input files from the live read. Do not hand-edit `data/summary.json`.
-   - `data/deals.json` — open opportunities, including Q1 2027 deals (close date in that quarter).
-   - `data/booked.json` — Closed Won / quota credit for the quarter.
-   - `data/quotas.json` — rep quotas, the carried line, the team target, and the FX rate.
-2. Use Salesforce `amount_jpy`. Leave a 3-of-4 boolean `null` when the source did not say yes or no.
-3. Recalculate:
+The box supplies the snapshot. From the repository root:
 
 ```bash
-cd pipeline-dashboard
-python3 calc.py
+python3 pipeline-dashboard/refresh_from_snapshot.py /path/to/snapshot
 ```
+
+That writes `data/deals.json` and `data/booked.json`, leaves director calls already on each deal untouched, then runs `calc.py` and `build_standalone.py`. Do not hand-edit `data/summary.json`. Details, the owner list, and the Q4 and Q1 windows are in `REFRESH.md`.
 
 4. Serve the folder and reload. `index.html` reads `data/summary.json`, so opening that file directly will not load the data.
 
