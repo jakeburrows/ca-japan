@@ -2,7 +2,7 @@
 
 The published page is the Japan MM/SMB Q4 2026 forecast explorer. `index.html` is that self-contained page. `calc.py` and `data/*.json` are an older separate path and are not what the live page renders.
 
-GitHub Pages publishes this folder from `main`. See `.github/workflows/pipeline-dashboard-pages.yml`. Live page: https://jakeburrows.github.io/ca-japan/
+GitHub Pages publishes this folder from `main` at the site root. The dashboard hub is published beside it at https://jakeburrows.github.io/ca-japan/hub/. See `.github/workflows/pipeline-dashboard-pages.yml`. Live page: https://jakeburrows.github.io/ca-japan/
 
 Data as of **3 Dec 2026**, read from Salesforce in the browser. Director calls were not changed. How to refresh next time is in `REFRESH.md`.
 

@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CA Japan dashboard hub</title>
+  <meta name="description" content="One page for every live CA Japan dashboard, scoreboard, and playbook.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #28BBBB;
+      --tm: #00A7A5;
+      --td: #1C7070;
+      --t1: #A3DFDF;
+      --t2: #C0EBEB;
+      --t3: #E1EFF0;
+      --gray: #F0F4F4;
+      --ink: #1A1A1A;
+      --muted: #4d6161;
+      --white: #FFFFFF;
+      --live: #157A3C;
+      --livebg: #E6F4EA;
+      --queued: #1C7070;
+      --queuedbg: #E1EFF0;
+      --building: #8A5A00;
+      --buildingbg: #FFF6DE;
+      --shadow: 0 10px 30px rgba(28, 112, 112, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Poppins, Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--gray);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    a { color: var(--td); }
+    button, input { font: inherit; }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 8px;
+      background: var(--ink);
+      color: var(--white);
+      padding: 8px 12px;
+      z-index: 20;
+    }
+    .skip:focus { left: 8px; }
+
+    header {
+      background: var(--td);
+      color: var(--white);
+      padding: 28px 24px 24px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .lede {
+      margin: 10px 0 0;
+      max-width: 680px;
+      font-size: 15px;
+      opacity: 0.92;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 16px;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .stat {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat b {
+      display: block;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      opacity: 0.88;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 8;
+      background: rgba(240, 244, 244, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--t3);
+      padding: 14px 24px;
+    }
+    .toolbar-inner {
+      display: grid;
+      gap: 12px;
+    }
+    .search {
+      position: relative;
+    }
+    .search input {
+      width: 100%;
+      border: 1px solid var(--t1);
+      border-radius: 999px;
+      padding: 12px 16px 12px 42px;
+      background: var(--white);
+      color: var(--ink);
+      outline: none;
+    }
+    .search input:focus {
+      border-color: var(--td);
+      box-shadow: 0 0 0 3px rgba(40, 187, 187, 0.22);
+    }
+    .search svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: var(--td);
+      stroke-width: 2;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      border: 1px solid var(--t1);
+      background: var(--white);
+      color: var(--td);
+      border-radius: 999px;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .pill[aria-pressed="true"] {
+      background: var(--td);
+      border-color: var(--td);
+      color: var(--white);
+    }
+    .count {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    main { padding: 22px 24px 64px; }
+    .section { margin: 0 0 28px; }
+    .section h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .section .blurb {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-height: 220px;
+      background: var(--white);
+      border: 1px solid var(--t3);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card.unavailable { background: #fbfcfc; }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .badge.live { color: var(--live); background: var(--livebg); }
+    .badge.queued { color: var(--queued); background: var(--queuedbg); }
+    .badge.building { color: var(--building); background: var(--buildingbg); }
+    .card h3 {
+      margin: 12px 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      flex: 1;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn.primary {
+      background: var(--ink);
+      color: var(--white);
+    }
+    .btn.primary:hover { background: #000; }
+    .btn.secondary {
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: transparent;
+    }
+    .btn.disabled {
+      border: 1px dashed var(--t1);
+      color: var(--muted);
+      background: var(--gray);
+      cursor: default;
+    }
+
+    .empty, .error {
+      background: var(--white);
+      border: 1px solid var(--t3);
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .error { border-color: #f0c2be; color: #8a2a24; }
+
+    footer {
+      padding: 0 24px 36px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    footer code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      background: var(--white);
+      border: 1px solid var(--t3);
+      border-radius: 6px;
+      padding: 1px 6px;
+    }
+
+    @media (max-width: 760px) {
+      header, .toolbar, main, footer { padding-left: 16px; padding-right: 16px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#catalog">Skip to dashboards</a>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">Meltwater CA Japan</p>
+      <h1>CA Japan dashboard hub</h1>
+      <p class="lede">Every live dashboard, scoreboard, and playbook for the Japan book, on one page. Open a card in a new tab. Queued and building items stay listed so the catalog stays complete.</p>
+      <div class="meta">
+        <span id="owner">Jake Burrows · Managing Director</span>
+        <span id="updated">Catalog dated 22 Dec 2026</span>
+      </div>
+      <div class="stats" id="stats" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="wrap toolbar-inner">
+      <label class="search">
+        <span class="skip">Search dashboards</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="q" type="search" placeholder="Search dashboards, playbooks, or keywords" autocomplete="off">
+      </label>
+      <div class="pills" id="pills" role="toolbar" aria-label="Filter by category"></div>
+      <p class="count" id="count"></p>
+    </div>
+  </div>
+
+  <main class="wrap" id="catalog">
+    <div id="app" class="empty">Loading the catalog…</div>
+  </main>
+
+  <footer class="wrap">
+    Add or update a link in <code>hub/dashboards.json</code>. GitHub Pages republishes this hub at <code>/hub/</code> after merge. The Q4 forecast stays at the site root.
+  </footer>
+
+  <script>
+    (function () {
+      const app = document.getElementById("app");
+      const pillsEl = document.getElementById("pills");
+      const countEl = document.getElementById("count");
+      const statsEl = document.getElementById("stats");
+      const queryEl = document.getElementById("q");
+      const ownerEl = document.getElementById("owner");
+      const updatedEl = document.getElementById("updated");
+
+      const state = {
+        catalog: null,
+        category: "all",
+        query: ""
+      };
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function statusClass(status) {
+        if (status === "live") return "live";
+        if (status === "building") return "building";
+        return "queued";
+      }
+
+      function matches(item, categoriesById) {
+        if (state.category !== "all" && item.category !== state.category) return false;
+        const q = state.query.trim().toLowerCase();
+        if (!q) return true;
+        const category = categoriesById[item.category] || {};
+        const hay = [
+          item.title,
+          item.description,
+          item.status,
+          item.statusLabel,
+          category.label,
+          category.blurb
+        ].join(" ").toLowerCase();
+        return hay.indexOf(q) !== -1;
+      }
+
+      function renderStats(dashboards) {
+        const live = dashboards.filter(function (d) { return d.status === "live"; }).length;
+        const building = dashboards.filter(function (d) { return d.status === "building"; }).length;
+        const queued = dashboards.filter(function (d) { return d.status === "queued"; }).length;
+        statsEl.innerHTML = [
+          ["Dashboards", dashboards.length],
+          ["Live", live],
+          ["Building", building],
+          ["Queued", queued]
+        ].map(function (pair) {
+          return '<div class="stat"><b>' + pair[1] + "</b><span>" + pair[0] + "</span></div>";
+        }).join("");
+      }
+
+      function renderPills(categories) {
+        const items = [{ id: "all", label: "All" }].concat(categories);
+        pillsEl.innerHTML = items.map(function (cat) {
+          const pressed = state.category === cat.id ? "true" : "false";
+          return '<button type="button" class="pill" data-category="' + escapeHtml(cat.id) + '" aria-pressed="' + pressed + '">' + escapeHtml(cat.label) + "</button>";
+        }).join("");
+      }
+
+      function cardHtml(item) {
+        const links = Array.isArray(item.links) ? item.links : [];
+        const actions = links.length
+          ? links.map(function (link) {
+              const cls = link.primary ? "btn primary" : "btn secondary";
+              return '<a class="' + cls + '" href="' + escapeHtml(link.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(link.label) + "</a>";
+            }).join("")
+          : '<span class="btn disabled">Link not published yet</span>';
+        return (
+          '<article class="card' + (links.length ? "" : " unavailable") + '">' +
+            '<div class="card-top">' +
+              '<span class="badge ' + statusClass(item.status) + '"><i></i>' + escapeHtml(item.statusLabel || item.status) + "</span>" +
+            "</div>" +
+            "<h3>" + escapeHtml(item.title) + "</h3>" +
+            "<p>" + escapeHtml(item.description) + "</p>" +
+            '<div class="actions">' + actions + "</div>" +
+          "</article>"
+        );
+      }
+
+      function render() {
+        const catalog = state.catalog;
+        if (!catalog) return;
+        const categories = catalog.categories || [];
+        const dashboards = catalog.dashboards || [];
+        const categoriesById = {};
+        categories.forEach(function (cat) { categoriesById[cat.id] = cat; });
+
+        renderPills(categories);
+        const visible = dashboards.filter(function (item) { return matches(item, categoriesById); });
+        countEl.textContent = visible.length + " of " + dashboards.length + " shown";
+
+        if (!visible.length) {
+          app.className = "empty";
+          app.innerHTML = "No dashboards match that search.";
+          return;
+        }
+
+        const groups = (state.category === "all" ? categories : categories.filter(function (cat) { return cat.id === state.category; }))
+          .map(function (cat) {
+            return {
+              cat: cat,
+              items: visible.filter(function (item) { return item.category === cat.id; })
+            };
+          })
+          .filter(function (group) { return group.items.length; });
+
+        app.className = "";
+        app.innerHTML = groups.map(function (group) {
+          return (
+            '<section class="section">' +
+              "<h2>" + escapeHtml(group.cat.label) + "</h2>" +
+              '<p class="blurb">' + escapeHtml(group.cat.blurb || "") + "</p>" +
+              '<div class="grid">' + group.items.map(cardHtml).join("") + "</div>" +
+            "</section>"
+          );
+        }).join("");
+      }
+
+      function formatDate(iso) {
+        if (!iso) return "";
+        const parts = String(iso).split("-");
+        if (parts.length !== 3) return iso;
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        return Number(parts[2]) + " " + months[Number(parts[1]) - 1] + " " + parts[0];
+      }
+
+      pillsEl.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-category]");
+        if (!button) return;
+        state.category = button.getAttribute("data-category");
+        render();
+      });
+
+      queryEl.addEventListener("input", function () {
+        state.query = queryEl.value;
+        render();
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "/" && document.activeElement !== queryEl) {
+          event.preventDefault();
+          queryEl.focus();
+        }
+      });
+
+      fetch("dashboards.json", { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("Catalog request failed");
+          return response.json();
+        })
+        .then(function (catalog) {
+          state.catalog = catalog;
+          if (catalog.owner) {
+            ownerEl.textContent = catalog.owner + (catalog.role ? " · " + catalog.role : "");
+          }
+          if (catalog.updated) {
+            updatedEl.textContent = "Catalog dated " + formatDate(catalog.updated);
+          }
+          renderStats(catalog.dashboards || []);
+          render();
+        })
+        .catch(function () {
+          app.className = "error";
+          app.innerHTML = "The dashboard catalog could not be loaded. Serve this folder over HTTP so <code>dashboards.json</code> can be read.";
+        });
+    })();
+  </script>
+</body>
+</html>
