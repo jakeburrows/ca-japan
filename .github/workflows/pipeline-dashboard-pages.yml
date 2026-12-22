@@ -1,4 +1,6 @@
 # Publishes the Q4 forecast at / and the dashboard hub at /hub/.
+# Upload and deploy are separate jobs so deploy-pages does not look up the
+# github-pages artifact in the same instant it was finalized.
 name: Publish pipeline dashboard
 
 on:
@@ -21,11 +23,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -38,12 +37,22 @@ jobs:
           mkdir -p _site/hub
           cp -a pipeline-dashboard/. _site/
           cp -a hub/. _site/hub/
+          test -f _site/index.html
+          test -f _site/hub/index.html
+          test -f _site/hub/dashboards.json
 
       - name: Upload Pages site
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
