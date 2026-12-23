@@ -1,4 +1,4 @@
-# Publishes the Q4 forecast at / and the dashboard hub at /hub/.
+# Publishes the Q4 forecast at /, the dashboard hub at /hub/, and the MCP demo hub at /demos/.
 # Upload and deploy are separate jobs so deploy-pages does not look up the
 # github-pages artifact in the same instant it was finalized.
 name: Publish pipeline dashboard
@@ -10,6 +10,7 @@ on:
     paths:
       - "pipeline-dashboard/**"
       - "hub/**"
+      - "demos/**"
       - ".github/workflows/pipeline-dashboard-pages.yml"
   workflow_dispatch:
 
@@ -34,9 +35,10 @@ jobs:
 
       - name: Assemble Pages site
         run: |
-          mkdir -p _site/hub
+          mkdir -p _site/hub _site/demos
           cp -a pipeline-dashboard/. _site/
           cp -a hub/. _site/hub/
+          if [ -d demos ]; then cp -a demos/. _site/demos/; fi
           test -f _site/index.html
           test -f _site/hub/index.html
           test -f _site/hub/dashboards.json
