@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>株式会社ビデオリサーチ｜メディア・SNS動向サンプルレポート（Meltwater）</title>
+<style>
+:root {
+  --primary: #004B91;
+  --secondary: #0F172A;
+  --accent: #0D9488;
+  --tint: #F0F9FF;
+  --ink: #111827;
+  --muted: #525B6B;
+  --line: #E5E7EB;
+  --bg: #F9FAFB;
+  --card: #FFFFFF;
+  --pos: #15803D;
+  --neu: #94A3B8;
+  --neg: #DC2626;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink); background: var(--bg); line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.topbar {
+  background: var(--secondary); color: #fff;
+  border-bottom: 3px solid var(--primary);
+}
+.topbar-inner {
+  max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.brand-id { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.brand-ja { font-size: 17px; font-weight: 700; letter-spacing: .02em; }
+.brand-en { font-size: 12.5px; color: rgba(255,255,255,.72); }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.sample-badge {
+  font-size: 11px; font-weight: 700; letter-spacing: .08em;
+  padding: 3px 9px; border-radius: 999px;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.32); color: #fff;
+}
+.mw-mark {
+  font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #fff;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.mw-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 56px; }
+
+.hero {
+  background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--primary);
+  border-radius: 10px; padding: 24px 26px; margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(15,23,42,.04);
+}
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 12px; font-weight: 600; color: var(--primary);
+  background: var(--tint); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+.hero h1 { margin: 0 0 8px; font-size: clamp(20px, 2.6vw, 27px); line-height: 1.35; color: var(--secondary); }
+.hero-sub { margin: 0; font-size: 14px; color: var(--muted); }
+
+.section-label {
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--muted);
+  text-transform: uppercase; margin: 0 0 10px;
+}
+
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px;
+}
+@media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+.kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px 18px; position: relative; transition: border-color .15s, box-shadow .15s;
+}
+.kpi:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(15,23,42,.06); }
+.kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.kpi-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.info-btn {
+  width: 22px; height: 22px; border-radius: 50%; border: 1px solid #CBD5E1;
+  background: #fff; color: var(--primary); font-size: 12px; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  line-height: 1; padding: 0; transition: all .15s;
+}
+.info-btn:hover, .info-btn[aria-expanded="true"] {
+  background: var(--primary); color: #fff; border-color: var(--primary);
+}
+.kpi-val {
+  font-size: clamp(24px, 2.8vw, 31px); font-weight: 800; color: var(--secondary);
+  font-variant-numeric: tabular-nums; line-height: 1.2;
+}
+.kpi-unit { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+.kpi-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+/* Popover modal/panel */
+.popover {
+  position: fixed; z-index: 1000; max-width: 390px; width: calc(100vw - 32px);
+  background: #fff; border: 1px solid #CBD5E1; border-top: 3px solid var(--primary);
+  border-radius: 10px; padding: 16px 18px; box-shadow: 0 14px 36px rgba(15,23,42,.18);
+  display: none; font-size: 13px;
+}
+.popover.open { display: block; }
+.popover-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.popover-title { font-weight: 700; color: var(--secondary); font-size: 14px; }
+.popover-close {
+  border: none; background: #F1F5F9; color: #334155; width: 26px; height: 26px;
+  border-radius: 6px; cursor: pointer; font-size: 15px; line-height: 1;
+}
+.popover dl { margin: 0; display: grid; gap: 8px; }
+.popover dt { font-size: 11px; font-weight: 700; color: var(--primary); letter-spacing: .04em; }
+.popover dd { margin: 2px 0 0; color: var(--ink); word-break: break-word; font-size: 12.5px; }
+.popover code {
+  display: block; background: #F8FAFC; border: 1px solid var(--line); border-radius: 6px;
+  padding: 6px 8px; font-size: 11.5px; color: #334155; overflow-x: auto;
+}
+
+/* Tabs */
+.tabs {
+  display: flex; gap: 6px; border-bottom: 2px solid var(--line); margin-bottom: 20px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.tab {
+  appearance: none; background: transparent; border: none; border-bottom: 3px solid transparent;
+  margin-bottom: -2px; padding: 11px 18px; font-size: 14px; font-weight: 600;
+  color: var(--muted); cursor: pointer; white-space: nowrap; font-family: inherit;
+  transition: color .15s, border-color .15s;
+}
+.tab:hover { color: var(--primary); }
+.tab[aria-selected="true"] { color: var(--primary); border-bottom-color: var(--primary); font-weight: 700; }
+.panel[hidden] { display: none; }
+
+.grid2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; margin-bottom: 18px; }
+.grid2.eq { grid-template-columns: 1fr 1fr; }
+@media (max-width: 860px) { .grid2, .grid2.eq { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 20px 22px; box-shadow: 0 1px 2px rgba(15,23,42,.03);
+}
+.card h2 { margin: 0 0 6px; font-size: 16.5px; color: var(--secondary); }
+.card h3 { margin: 0 0 10px; font-size: 15px; color: var(--secondary); }
+.card-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
+
+/* SVG Chart */
+.chart-wrap { position: relative; width: 100%; }
+.chart-svg { width: 100%; height: auto; display: block; }
+.chart-tooltip {
+  position: absolute; pointer-events: none; background: var(--secondary); color: #fff;
+  padding: 6px 10px; border-radius: 6px; font-size: 12px; white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0,0,0,.22); opacity: 0; transition: opacity .12s;
+  transform: translate(-50%, -115%);
+}
+.chart-tooltip.show { opacity: 1; }
+
+/* Sentiment bar */
+.sentbar {
+  display: flex; height: 24px; width: 100%; border-radius: 6px; overflow: hidden;
+  border: 1px solid var(--line); background: #F1F5F9;
+}
+.sentbar span { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12.5px; color: var(--ink); }
+.leg-item { display: inline-flex; align-items: center; gap: 6px; }
+.leg-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+/* Horizontal bars */
+.hbars { display: flex; flex-direction: column; gap: 10px; }
+.hbar { display: grid; grid-template-columns: minmax(90px, 40%) 1fr auto; gap: 10px; align-items: center; font-size: 13px; }
+.hbar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.hbar-track { background: #F1F5F9; height: 11px; border-radius: 999px; overflow: hidden; }
+.hbar-fill { background: var(--primary); height: 100%; border-radius: 999px; }
+.hbar-fill.alt { background: var(--accent); }
+.hbar-val { font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+
+.takeaways { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.tag {
+  background: var(--tint); color: var(--primary); border: 1px solid rgba(15,23,42,.08);
+  padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+}
+
+/* Evidence toggle */
+.evidence-box { margin-top: 18px; }
+.evidence-toggle {
+  appearance: none; background: var(--card); border: 1.5px solid var(--primary);
+  color: var(--primary); border-radius: 8px; padding: 10px 16px; font-size: 13.5px;
+  font-weight: 700; cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 8px; transition: all .15s;
+}
+.evidence-toggle:hover, .evidence-toggle[aria-expanded="true"] {
+  background: var(--primary); color: #fff;
+}
+.evidence-list {
+  margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+.evidence-list[hidden] { display: none; }
+.doc-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 9px;
+  padding: 15px 16px; display: flex; flex-direction: column; gap: 8px;
+}
+.doc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.doc-meta { font-size: 11.5px; color: var(--muted); }
+.pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.doc-title { font-size: 14px; font-weight: 700; color: var(--secondary); line-height: 1.45; }
+.doc-excerpt { margin: 0; font-size: 12.5px; color: #374151; line-height: 1.6; }
+.doc-link {
+  margin-top: auto; align-self: flex-start; font-size: 12.5px; font-weight: 700;
+  color: var(--primary); text-decoration: none;
+}
+.doc-link:hover { text-decoration: underline; }
+
+/* MCP Prompts */
+.prompt-list { display: flex; flex-direction: column; gap: 12px; }
+.prompt-card {
+  background: var(--tint); border: 1px solid var(--line); border-left: 4px solid var(--primary);
+  border-radius: 8px; padding: 14px 16px;
+}
+.prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.prompt-num { font-size: 12px; font-weight: 700; color: var(--primary); }
+.copy-btn {
+  border: 1px solid var(--primary); background: #fff; color: var(--primary);
+  border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit;
+}
+.copy-btn:hover { background: var(--primary); color: #fff; }
+.prompt-text { margin: 0; font-size: 13.5px; color: var(--ink); font-weight: 500; }
+
+.method-box { font-size: 12.5px; color: var(--muted); }
+.method-box code {
+  display: block; margin: 8px 0; padding: 8px 10px; background: #F8FAFC;
+  border: 1px solid var(--line); border-radius: 6px; color: #334155; font-size: 11.5px;
+  overflow-x: auto;
+}
+.footer {
+  margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  font-size: 12px; color: var(--muted);
+}
+.muted { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-id">
+      <span class="brand-ja">株式会社ビデオリサーチ</span>
+      <span class="brand-en">Video Research Ltd.</span>
+    </div>
+    <div class="topbar-right">
+      <span class="sample-badge">サンプル</span>
+      <span class="mw-mark"><span class="mw-dot"></span>Meltwater</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-kicker">
+      <span>視聴率調査・メディアデータ・マーケティングリサーチ</span>
+      <span>・</span>
+      <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
+    </div>
+    <h1>株式会社ビデオリサーチ メディア・SNS動向インサイト</h1>
+    <p class="hero-sub">直近90日間の日本国内における言及はメディア 9,323 件・SNS 9,114 件（計 18,437 件）。SNSはX（旧Twitter）が 64.1% を占め、ポジティブ比率 12.9%・ネガティブ比率 3.9% となっています。</p>
+  </section>
+
+  <p class="section-label">要点（各指標の ⓘ から算出式・集計条件を確認できます）</p>
+  <section class="kpi-grid" aria-label="主要KPI">
+    <div class="kpi">
+      <div class="kpi-top">
+        <span class="kpi-label">メディア報道件数</span>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+      </div>
+      <div class="kpi-val">9,323<span class="kpi-unit">件</span></div>
+      <div class="kpi-note">ピーク週：2026-11-09（987 件）</div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-top">
+        <span class="kpi-label">SNS投稿件数</span>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+      </div>
+      <div class="kpi-val">9,114<span class="kpi-unit">件</span></div>
+      <div class="kpi-note">最多媒体：X（旧Twitter）（64.1%）</div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-top">
+        <span class="kpi-label">SNSポジティブ比率</span>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+      </div>
+      <div class="kpi-val">12.9<span class="kpi-unit">%</span></div>
+      <div class="kpi-note">ポジティブ 1,178 件 / ネガティブ 3.9%</div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-top">
+        <span class="kpi-label">90日間の総言及数</span>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+      </div>
+      <div class="kpi-val">18,437<span class="kpi-unit">件</span></div>
+      <div class="kpi-note">Media 50.6% ／ Social 49.4%</div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="分析セクション">
+    <button type="button" class="tab" role="tab" id="tab-media" aria-controls="panel-media" aria-selected="true">メディアモニタリング（Media）</button>
+    <button type="button" class="tab" role="tab" id="tab-social" aria-controls="panel-social" aria-selected="false">ソーシャルリスニング（Social）</button>
+    <button type="button" class="tab" role="tab" id="tab-mcp" aria-controls="panel-mcp" aria-selected="false">MCP活用＆年明けアクション</button>
+  </nav>
+
+  <!-- TAB 1: MEDIA -->
+  <section id="panel-media" class="panel" role="tabpanel" aria-labelledby="tab-media">
+    <div class="grid2">
+      <div class="card">
+        <h2>週別メディア報道推移（過去90日間）</h2>
+        <p class="card-sub">各棒グラフにカーソルを合わせる（またはタップする）と週別の実件数を表示します。ピーク週はアクセント色で強調表示しています。</p>
+        <div class="chart-wrap" id="media-chart-wrap">
+          <div class="chart-tooltip" id="media-tip"></div>
+          <svg class="chart-svg" id="media-svg" viewBox="0 0 640 240" role="img" aria-label="週別メディア報道推移グラフ"></svg>
+        </div>
+      </div>
+      <div class="card">
+        <h3>報道センチメント構成</h3>
+        <p class="card-sub">オンラインニュース 9,323 件の論調バランス</p>
+        <div class="sentbar" aria-label="報道センチメント比率">
+          <span style="width:5.0%;background:var(--pos)" title="ポジティブ 5.0%"></span>
+          <span style="width:94.3%;background:var(--neu)" title="ニュートラル 94.3%"></span>
+          <span style="width:0.7%;background:var(--neg)" title="ネガティブ 0.7%"></span>
+        </div>
+        <div class="legend">
+          <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 5.0%（465件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 94.3%（8,792件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 0.7%（67件）</span>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
+        <h3>報道の主なポイント</h3>
+        <ul class="takeaways">
+          <li>過去90日間で合計 9,323 件のオンライン報道を確認。最大ピークは 2026-11-09 週の 987 件（週平均 666 件の約 1.5 倍）でした。</li>
+<li>主要掲載媒体のトップは「Yahoo!ニュース Japan」（986 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
+<li>報道センチメントはポジティブ 5.0%（465 件）・ニュートラル 94.3%・ネガティブ 0.7%（67 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2 eq">
+      <div class="card">
+        <h3>主要掲載メディア（上位8媒体）</h3>
+        <p class="card-sub">該当90日間の記事掲載件数が多いオンラインメディア</p>
+        <div class="hbars">
+          <div class="hbar">
+          <div class="hbar-label" title="Yahoo!ニュース Japan">Yahoo!ニュース Japan</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:100.0%"></div></div>
+          <div class="hbar-val">986 件</div>
+        </div>
+<div class="hbar">
+          <div class="hbar-label" title="smt.docomo.ne.jp">smt.docomo.ne.jp</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:76.2%"></div></div>
+          <div class="hbar-val">751 件</div>
+        </div>
+<div class="hbar">
+          <div class="hbar-label" title="Infoseekニュース">Infoseekニュース</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:68.1%"></div></div>
+          <div class="hbar-val">671 件</div>
+        </div>
+<div class="hbar">
+          <div class="hbar-label" title="ライブドアニュース">ライブドアニュース</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:58.4%"></div></div>
+          <div class="hbar-val">576 件</div>
+        </div>
+<div class="hbar">
+          <div class="hbar-label" title="Mixi ニュース">Mixi ニュース</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:41.1%"></div></div>
+          <div class="hbar-val">405 件</div>
+        </div>
+<div class="hbar">
+          <div class="hbar-label" title="まんたんウェブ">まんたんウェブ</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:37.1%"></div></div>
+          <div class="hbar-val">366 件</div>
+        </div>
+<div class="hbar">
+          <div class="hbar-label" title="MSN Japan">MSN Japan</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:34.3%"></div></div>
+          <div class="hbar-val">338 件</div>
+        </div>
+<div class="hbar">
+          <div class="hbar-label" title="Excite エキサイト">Excite エキサイト</div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:30.5%"></div></div>
+          <div class="hbar-val">301 件</div>
+        </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>報道内の頻出キーワード</h3>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <div class="tags">
+          <span class="tag">ドラマ</span>
+<span class="tag">シーズン</span>
+<span class="tag">視聴者</span>
+<span class="tag">視聴率</span>
+<span class="tag">放送開始</span>
+<span class="tag">平均世帯視聴率</span>
+<span class="tag">ビデオリサーチ調べ</span>
+<span class="tag">nhk連続テレビ小説</span>
+<span class="tag">速報値</span>
+<span class="tag">シリーズ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="evidence-box">
+      <button type="button" class="evidence-toggle" data-target="media-evidence" aria-expanded="false">
+        <span>根拠と事例を見る（代表的な報道記事 5 件）</span>
+        <span class="arrow">▾</span>
+      </button>
+      <div id="media-evidence" class="evidence-list" hidden>
+        <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026-10-04 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">「VIVANT」衝撃シーン連発にX戦慄「注意文あったとしても」「全国ネットで…」「駄策」</div>
+              <p class="doc-excerpt">TBS系ドラマ「VIVANT」第19話は、放送冒頭に暴力描写への注意書きを表示し、中国の秘密諜報組織シンシーによる拷問シーンを放送した。Xでは「地上波ではきつい」「全国ネットで拷問に時間を割く必要があるのか」など、描写への批判や登場人物を案じる声が相次いだ。別班奪還作戦が始まり、乃木は「誰1人として死なせない」と全員の帰還を目指す。第2シーズンは世帯平均視聴率15％以上を維持しており、最終回は11月8日。</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/b4b3bcd4355a8f82def4024a882fea3a00a3b15c" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+<article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026-10-04 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">「そういうこと？」VIVANTでついに核心？「ほぼ確定」「まだ納得できない」Ｘ考察、再白熱</div>
+              <p class="doc-excerpt">TBS系「VIVANT」第19話では、情報ブローカーのタイランが核融合発明者エリシャの生存と、娘プルシャが幼少期に誘拐された経緯を明かした。Xでは、プルシャが「奇跡の子」ジャミーンではないかとの考察が再び過熱し、年齢や母親に関する疑問も投稿された。第2シーズンは7月26日に始まり、ビデオリサーチ調べ（関東地区）で第18話まで世帯平均視聴率15％以上を維持している。最終回は11月8日。</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/fffda65a72422b2243dac7058fadf861102602d8" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+<article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026-09-25 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">フジ社長 13年ぶり復活の「救命病棟24時」に期待「定番のシリーズ。凄く楽しみです」</div>
+              <p class="doc-excerpt">フジテレビは、江口洋介と松嶋菜々子がダブル主演する「救命病棟24時」を13年ぶりに復活させる。第6シリーズは現代の医療現場を舞台に、働き方や患者との向き合い方をめぐる世代間の価値観の違いを描き、シリーズ初の月9枠で放送する。1999年の第1シリーズは、ビデオリサーチ調べ（関東地区）の平均世帯視聴率20.3％を記録。フジテレビの清水賢治社長は、定番シリーズの復活に期待を示した。</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/80d53af253ac1023e7339cab8320bc879bd284cf" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+<article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026-09-30 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">「日本シリーズの日程、変えられないのか？」史上最大の決戦を前にダイエーの“大失態”で王貞治も激怒…「おたくが勝手にされたことでしょう」</div>
+              <p class="doc-excerpt">2000年、王貞治率いるダイエーと長嶋茂雄率いる巨人の「ON決戦」が実現し、日本シリーズ全6戦の平均視聴率は関東31.8％、北部九州43.45％に達した。シリーズを前に、ダイエーの中内正オーナー代行は球団代表の瀬戸山隆三に「日程を変えられないか」と相談した。球団・ドーム・ホテルの「福岡3点セット」は経営難で、福岡事業の有利子負債は約1200億円、ダイエー本体は約1兆2000億円を抱えていた。大型投資をしたドームでは、開業当初から将来の予</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/a5f02744938459bbe394e8a93d78019d96ebbf93" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+<article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026-09-28 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">朝ドラ「風、薫る」平均視聴率13・8％、歴代下から3番目 「ばけばけ」まで1・4P差</div>
+              <p class="doc-excerpt">NHK連続テレビ小説「風、薫る」（全130回）の関東地区期間平均世帯視聴率は13.8％で、ビデオリサーチの調査で分かった。前作「ばけばけ」を1.4ポイント下回り、朝ドラ歴代では「おむすび」「ウェルかめ」に次ぐ低さで、「つばさ」と並ぶ下から3番目だった。最終回は14.5％で、前作最終回より1.0ポイント低かった。番組最高は第48回の16.9％、最低は第94回の10.4％。</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/554622ce703aaa8abc48fe18344b61ab0ebe380b" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SOCIAL -->
+  <section id="panel-social" class="panel" role="tabpanel" aria-labelledby="tab-social" hidden>
+    <div class="grid2">
+      <div class="card">
+        <h2>週別SNS投稿推移（過去90日間）</h2>
+        <p class="card-sub">ピーク週は 2026-12-14 週（3,577 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <div class="chart-wrap" id="social-chart-wrap">
+          <div class="chart-tooltip" id="social-tip"></div>
+          <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
+        </div>
+      </div>
+      <div class="card">
+        <h3>SNSセンチメント構成</h3>
+        <p class="card-sub">SNS投稿 9,114 件の感情分布</p>
+        <div class="sentbar" aria-label="SNSセンチメント比率">
+          <span style="width:12.9%;background:var(--pos)" title="ポジティブ 12.9%"></span>
+          <span style="width:83.2%;background:var(--neu)" title="ニュートラル 83.2%"></span>
+          <span style="width:3.9%;background:var(--neg)" title="ネガティブ 3.9%"></span>
+        </div>
+        <div class="legend">
+          <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 12.9%（1,178件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 83.2%（7,580件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 3.9%（356件）</span>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
+        <h3>PR・マーケティングへの示唆</h3>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">90日間でメディア報道9,323件・SNS投稿9,114件と、テレビ視聴率・話題ドラマ（VIVANT等）・年末特番・メディア構造変化の文脈で日本のメディア業界の中核データソースとして広く引用されています。視聴率データとリアルタイムSNS・オンライン報道を掛け合わせた情報発信やサービス開発において、業界トレンドの定点観測が強力な基盤となります。</p>
+      </div>
+    </div>
+
+    <div class="grid2 eq">
+      <div class="card">
+        <h3>プラットフォーム別内訳</h3>
+        <p class="card-sub">言及が発生している主要SNS・コミュニティ</p>
+        <div class="hbars">
+          <div class="hbar">
+          <div class="hbar-label">X（旧Twitter）</div>
+          <div class="hbar-track"><div class="hbar-fill alt" style="width:100.0%"></div></div>
+          <div class="hbar-val">5,844 件 (64.1%)</div>
+        </div>
+<div class="hbar">
+          <div class="hbar-label">掲示板・フォーラム</div>
+          <div class="hbar-track"><div class="hbar-fill alt" style="width:48.8%"></div></div>
+          <div class="hbar-val">2,850 件 (31.3%)</div>
+        </div>
+<div class="hbar">
+          <div class="hbar-label">YouTube</div>
+          <div class="hbar-track"><div class="hbar-fill alt" style="width:3.7%"></div></div>
+          <div class="hbar-val">216 件 (2.4%)</div>
+        </div>
+<div class="hbar">
+          <div class="hbar-label">ソーシャルブログ</div>
+          <div class="hbar-track"><div class="hbar-fill alt" style="width:2.3%"></div></div>
+          <div class="hbar-val">137 件 (1.5%)</div>
+        </div>
+<div class="hbar">
+          <div class="hbar-label">bluesky</div>
+          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
+          <div class="hbar-val">31 件 (0.3%)</div>
+        </div>
+<div class="hbar">
+          <div class="hbar-label">Instagram</div>
+          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
+          <div class="hbar-val">21 件 (0.2%)</div>
+        </div>
+<div class="hbar">
+          <div class="hbar-label">WeChat</div>
+          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
+          <div class="hbar-val">7 件 (0.1%)</div>
+        </div>
+<div class="hbar">
+          <div class="hbar-label">ポッドキャスト</div>
+          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
+          <div class="hbar-val">6 件 (0.1%)</div>
+        </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>SNS頻出テーマ・キーワード</h3>
+        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <div class="tags">
+          <span class="tag">テレビ</span>
+<span class="tag">サッカー日本代表 w</span>
+<span class="tag">ランキング</span>
+<span class="tag">視聴率</span>
+<span class="tag">全国推計視聴人数</span>
+<span class="tag">ビデオリサーチ調べ</span>
+<span class="tag">テレビ視聴率</span>
+<span class="tag">世帯視聴率</span>
+<span class="tag">[muffin★]</span>
+<span class="tag">ラジオ聴取率</span>
+<span class="tag">なにわ男子</span>
+<span class="tag">連続首位</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="evidence-box">
+      <button type="button" class="evidence-toggle" data-target="social-evidence" aria-expanded="false">
+        <span>根拠と事例を見る（代表的なSNS投稿 5 件）</span>
+        <span class="arrow">▾</span>
+      </button>
+      <div id="social-evidence" class="evidence-list" hidden>
+        <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026-12-05 · YouTube · 一般ユーザー · ENG 5,905</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              
+              <p class="doc-excerpt">動画は、NHKが受信料収入の減少により2023年度から3年連続の赤字となった経緯を紹介する。1割の値下げや支払督促の約11倍増にもかかわらず、契約は半年で25万件減り、2026年度上半期は197億円の赤字だった。チューナーレステレビの普及やテレビ視聴者の減少、受信料制度への反発などを背景に、NHKの経営が厳しさを増していると伝える。参考資料として、株式会社ビデオリサーチの視聴率データが挙げられている。</p>
+              <a class="doc-link" href="https://www.youtube.com/watch?v=EjK9RekHy7U" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+<article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026-11-18 · X（旧Twitter） · ライブドアニュース · ENG 4,769</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              
+              <p class="doc-excerpt">ライブドアニュースによると、ビデオリサーチの首都圏ラジオ聴取率調査で、ニッポン放送の「オードリーANN」が62回、「乃木坂46ANN」が30回、「ナインティナインANN」が12回、「SixTONESのANNサタデースペシャル」が32回連続で全局首位を獲得した。</p>
+              <a class="doc-link" href="https://x.com/livedoornews/status/2122881913744765204" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+<article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026-11-18 · YouTube · 一般ユーザー · ENG 3,940</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              
+              <p class="doc-excerpt">豊登道春は、十両優勝後に角界を離れ、1954年に日本プロレスへ入門。力道山の後継者として活躍し、1965年のデストロイヤー戦中継は関東地区で平均世帯視聴率51.2％を記録した。ギャンブルで会社資金2,000万円を失い団体を追われたが、後に猪木の新日本プロレス旗揚げを支え、猪木から「最大の恩人」と呼ばれた。1998年、67歳で死去した。</p>
+              <a class="doc-link" href="https://www.youtube.com/watch?v=Z_3S1bogpHc" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+<article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026-12-15 · X（旧Twitter） · オリコンニュース · ENG 3,567</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              
+              <p class="doc-excerpt">オリコンニュースによると、ビデオリサーチ速報版の2026年テレビ年間視聴率ランキングで、首位はW杯日本×チュニジア戦（150分）の20.4％。2位は日本×スウェーデン戦の19.8％、3位は箱根駅伝復路の18.4％だった。ドラマでは『VIVANT』最終回が14.8％で最高位となった。</p>
+              <a class="doc-link" href="https://x.com/oricon/status/2132715972922622434" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+<article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026-12-15 · X（旧Twitter） · 一般ユーザー · ENG 3,111</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              
+              <p class="doc-excerpt">ビデオリサーチは、12月22日の「視聴率の日」に、視聴率・視聴人数の年間ランキングと見逃し配信ランキングを公開し、視聴データで一年を振り返るよう呼びかけた。 postには、しゃべくり007の7月13日放送がM!LK出演回だという話題も含まれている。</p>
+              <a class="doc-link" href="https://x.com/umeboshi_80/status/2132755966093615432" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: MCP & Q1 ACTIONS -->
+  <section id="panel-mcp" class="panel" role="tabpanel" aria-labelledby="tab-mcp" hidden>
+    <div class="card" style="margin-bottom:18px">
+      <h2>Meltwater MCP × Claude / ChatGPT で今すぐ試せる3つの質問</h2>
+      <p class="card-sub">Meltwater MCPを普段お使いのClaudeやChatGPTに接続すると、以下のような自然言語の質問からリアルタイムに報道・SNS分析や競合比較を引き出せます。</p>
+      <div class="prompt-list">
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <span class="prompt-num">質問 1</span>
+            <button type="button" class="copy-btn" data-copy="過去90日間でビデオリサーチの調査データや社名が引用されたメディア記事を「テレビ番組・ドラマ視聴率」「CM・広告効果」「生活者調査・メディア動向」に分類し、引用傾向を分析して。">質問をコピー</button>
+          </div>
+          <p class="prompt-text">過去90日間でビデオリサーチの調査データや社名が引用されたメディア記事を「テレビ番組・ドラマ視聴率」「CM・広告効果」「生活者調査・メディア動向」に分類し、引用傾向を分析して。</p>
+        </div>
+<div class="prompt-card">
+          <div class="prompt-head">
+            <span class="prompt-num">質問 2</span>
+            <button type="button" class="copy-btn" data-copy="話題ドラマや年末大型特番の放送前後で、視聴率報道とX上のリアルタイム考察・感想の盛り上がり方にどのような相関・タイムラグがあるか整理して。">質問をコピー</button>
+          </div>
+          <p class="prompt-text">話題ドラマや年末大型特番の放送前後で、視聴率報道とX上のリアルタイム考察・感想の盛り上がり方にどのような相関・タイムラグがあるか整理して。</p>
+        </div>
+<div class="prompt-card">
+          <div class="prompt-head">
+            <span class="prompt-num">質問 3</span>
+            <button type="button" class="copy-btn" data-copy="コネクテッドTV・動画配信・クロスプラットフォーム測定に関する国内メディアとSNSの関心トピックを抽出し、2027年Q1の発信機会を提案して。">質問をコピー</button>
+          </div>
+          <p class="prompt-text">コネクテッドTV・動画配信・クロスプラットフォーム測定に関する国内メディアとSNSの関心トピックを抽出し、2027年Q1の発信機会を提案して。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2 eq">
+      <div class="card">
+        <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
+        <ul class="takeaways">
+          <li>年末年始の大型特番（紅白・箱根駅伝等）の視聴率発表に伴う1月上旬のメディア引用ピーク</li>
+<li>テレビ視聴データとSNSバズ・配信視聴を組み合わせたクロスプラットフォーム評価への業界ニーズ</li>
+<li>ご契約手続き完了後の円滑な立ち上げおよび部門横断での活用定着</li>
+        </ul>
+      </div>
+      <div class="card method-box">
+        <h3>調査方法と出典</h3>
+        <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
+        <code>&quot;ビデオリサーチ&quot; OR &quot;Video Research&quot;</code>
+        <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>データ：Meltwater（集計日：2026年12月24日）</span>
+    <span>株式会社ビデオリサーチ 様向けサンプルレポート</span>
+  </footer>
+</main>
+
+<div class="popover" id="kpi-popover" role="dialog" aria-modal="false" aria-hidden="true">
+  <div class="popover-head">
+    <span class="popover-title" id="pop-title"></span>
+    <button type="button" class="popover-close" id="pop-close" aria-label="閉じる">×</button>
+  </div>
+  <dl>
+    <div><dt>算出式</dt><dd id="pop-formula"></dd></div>
+    <div><dt>集計期間</dt><dd id="pop-period"></dd></div>
+    <div><dt>データ範囲</dt><dd id="pop-scope"></dd></div>
+    <div><dt>検索クエリ</dt><dd><code id="pop-query"></code></dd></div>
+  </dl>
+</div>
+
+<script>
+(function() {
+  var DATA = {"company_ja": "株式会社ビデオリサーチ", "company_en": "Video Research Ltd.", "palette": {"primary": "#004B91", "secondary": "#0F172A", "accent": "#0D9488", "tint": "#F0F9FF"}, "media_series": [{"date": "2026-09-21", "count": 270}, {"date": "2026-09-28", "count": 977}, {"date": "2026-10-05", "count": 725}, {"date": "2026-10-12", "count": 656}, {"date": "2026-10-19", "count": 703}, {"date": "2026-10-26", "count": 814}, {"date": "2026-11-02", "count": 675}, {"date": "2026-11-09", "count": 987}, {"date": "2026-11-16", "count": 548}, {"date": "2026-11-23", "count": 543}, {"date": "2026-11-30", "count": 728}, {"date": "2026-12-07", "count": 467}, {"date": "2026-12-14", "count": 874}, {"date": "2026-12-21", "count": 356}], "social_series": [{"date": "2026-09-21", "count": 147}, {"date": "2026-09-28", "count": 373}, {"date": "2026-10-05", "count": 117}, {"date": "2026-10-12", "count": 172}, {"date": "2026-10-19", "count": 274}, {"date": "2026-10-26", "count": 249}, {"date": "2026-11-02", "count": 158}, {"date": "2026-11-09", "count": 317}, {"date": "2026-11-16", "count": 949}, {"date": "2026-11-23", "count": 1140}, {"date": "2026-11-30", "count": 389}, {"date": "2026-12-07", "count": 347}, {"date": "2026-12-14", "count": 3577}, {"date": "2026-12-21", "count": 905}], "media_peak": {"date": "2026-11-09", "count": 987}, "social_peak": {"date": "2026-12-14", "count": 3577}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 9,323 件（14週平均 666 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"ビデオリサーチ\" OR \"Video Research\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 9,114 件（X（旧Twitter）構成比 64.1%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"ビデオリサーチ\" OR \"Video Research\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（1,178 件） ÷ SNS総投稿数（9,114 件） × 100 = 12.9%（参考：ネガティブ 3.9% / 356 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"ビデオリサーチ\" OR \"Video Research\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（9,323 件・50.6%） + SNS投稿（9,114 件・49.4%） = 合計 18,437 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"ビデオリサーチ\" OR \"Video Research\""}}};
+
+  // Tabs
+  var tabs = document.querySelectorAll(".tab");
+  var panels = document.querySelectorAll(".panel");
+  function activateTab(tabEl) {
+    tabs.forEach(function(t) {
+      var selected = t === tabEl;
+      t.setAttribute("aria-selected", selected ? "true" : "false");
+    });
+    var targetId = tabEl.getAttribute("aria-controls");
+    panels.forEach(function(p) {
+      if (p.id === targetId) { p.removeAttribute("hidden"); }
+      else { p.setAttribute("hidden", ""); }
+    });
+  }
+  tabs.forEach(function(t) {
+    t.addEventListener("click", function() { activateTab(t); });
+  });
+
+  // Evidence toggles
+  document.querySelectorAll(".evidence-toggle").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var el = document.getElementById(btn.getAttribute("data-target"));
+      var expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", expanded ? "false" : "true");
+      if (expanded) { el.setAttribute("hidden", ""); }
+      else { el.removeAttribute("hidden"); }
+    });
+  });
+
+  // Copy MCP prompt buttons
+  document.querySelectorAll(".copy-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var txt = btn.getAttribute("data-copy") || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() {
+          var prev = btn.textContent;
+          btn.textContent = "コピー済み";
+          setTimeout(function() { btn.textContent = prev; }, 1600);
+        });
+      }
+    });
+  });
+
+  // KPI Info Popover
+  var pop = document.getElementById("kpi-popover");
+  var activeBtn = null;
+  function closePop() {
+    pop.classList.remove("open");
+    pop.setAttribute("aria-hidden", "true");
+    if (activeBtn) { activeBtn.setAttribute("aria-expanded", "false"); activeBtn = null; }
+  }
+  document.querySelectorAll(".info-btn").forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      var key = btn.getAttribute("data-pop");
+      if (activeBtn === btn) { closePop(); return; }
+      closePop();
+      var info = DATA.popovers[key];
+      if (!info) return;
+      document.getElementById("pop-title").textContent = info.title;
+      document.getElementById("pop-formula").textContent = info.formula;
+      document.getElementById("pop-period").textContent = info.period;
+      document.getElementById("pop-scope").textContent = info.scope;
+      document.getElementById("pop-query").textContent = info.query;
+      pop.classList.add("open");
+      pop.setAttribute("aria-hidden", "false");
+      btn.setAttribute("aria-expanded", "true");
+      activeBtn = btn;
+
+      var rect = btn.getBoundingClientRect();
+      var pw = pop.offsetWidth || 360;
+      var ph = pop.offsetHeight || 220;
+      var left = Math.min(Math.max(16, rect.left - pw / 2 + 11), window.innerWidth - pw - 16);
+      var top = rect.bottom + 10;
+      if (top + ph > window.innerHeight - 12) { top = Math.max(12, rect.top - ph - 10); }
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+    });
+  });
+  document.getElementById("pop-close").addEventListener("click", closePop);
+  document.addEventListener("click", function(e) {
+    if (pop.classList.contains("open") && !pop.contains(e.target)) closePop();
+  });
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") closePop();
+  });
+
+  // Interactive SVG Bar Chart Renderer
+  function renderBarChart(svgId, tipId, wrapId, series, peakDate, barColor, peakColor) {
+    var svg = document.getElementById(svgId);
+    var tip = document.getElementById(tipId);
+    var wrap = document.getElementById(wrapId);
+    if (!svg || !series || !series.length) return;
+
+    var W = 640, H = 240, padL = 48, padR = 16, padT = 22, padB = 36;
+    var cw = W - padL - padR, ch = H - padT - padB;
+    var maxV = Math.max.apply(null, series.map(function(d) { return d.count; }).concat([1]));
+    var avgV = series.reduce(function(a, b) { return a + b.count; }, 0) / series.length;
+    var ns = "http://www.w3.org/2000/svg";
+
+    function el(tag, attrs, parent) {
+      var node = document.createElementNS(ns, tag);
+      for (var k in attrs) node.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    // Grid lines (4 steps)
+    for (var g = 0; g <= 4; g++) {
+      var val = Math.round((maxV / 4) * g);
+      var y = padT + ch - (ch * g / 4);
+      el("line", { x1: padL, y1: y, x2: W - padR, y2: y, stroke: "#E5E7EB", "stroke-width": 1 }, svg);
+      var lbl = el("text", { x: padL - 6, y: y + 4, "text-anchor": "end", "font-size": 10.5, fill: "#64748B" }, svg);
+      lbl.textContent = val >= 10000 ? (val / 1000).toFixed(0) + "k" : val.toLocaleString();
+    }
+
+    // Average line
+    var avgY = padT + ch - (avgV / maxV) * ch;
+    el("line", { x1: padL, y1: avgY, x2: W - padR, y2: avgY, stroke: "#94A3B8", "stroke-width": 1.2, "stroke-dasharray": "4,4" }, svg);
+
+    // Bars
+    var step = cw / series.length;
+    var bw = Math.max(10, Math.min(32, step * 0.62));
+    series.forEach(function(d, idx) {
+      var bh = Math.max(2, (d.count / maxV) * ch);
+      var x = padL + idx * step + (step - bw) / 2;
+      var y = padT + ch - bh;
+      var isPeak = d.date === peakDate;
+      var rect = el("rect", {
+        x: x, y: y, width: bw, height: bh, rx: 3,
+        fill: isPeak ? peakColor : barColor,
+        opacity: isPeak ? "1" : "0.84",
+        style: "cursor:pointer;transition:opacity .12s"
+      }, svg);
+
+      function showTip(evt) {
+        rect.setAttribute("opacity", "1");
+        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        var wr = wrap.getBoundingClientRect();
+        var rr = rect.getBoundingClientRect();
+        tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
+        tip.style.top = (rr.top - wr.top) + "px";
+        tip.classList.add("show");
+      }
+      function hideTip() {
+        rect.setAttribute("opacity", isPeak ? "1" : "0.84");
+        tip.classList.remove("show");
+      }
+      rect.addEventListener("mouseenter", showTip);
+      rect.addEventListener("click", showTip);
+      rect.addEventListener("mouseleave", hideTip);
+
+      // X-axis labels (every 2nd week)
+      if (idx % 2 === 0 || idx === series.length - 1) {
+        var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
+        xl.textContent = d.date.slice(5);
+      }
+    });
+  }
+
+  renderBarChart("media-svg", "media-tip", "media-chart-wrap", DATA.media_series, DATA.media_peak.date, DATA.palette.primary, DATA.palette.accent);
+  renderBarChart("social-svg", "social-tip", "social-chart-wrap", DATA.social_series, DATA.social_peak.date, DATA.palette.secondary, DATA.palette.accent);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>ベースフード株式会社 | Meltwater MCP メディア＆ソーシャル分析サンプル</title>
+<style>
+:root { --primary:#F5C400; --secondary:#222222; --accent:#D99B00; --tint:#FFFDF0; --hero-ink:#1A1A1A; --ink:#1B1F24; --mid:#5A6572; --line:#E2E7ED; --bg:#F8FAFC; --white:#FFFFFF; --pos:#15803D; --neu:#64748B; --neg:#C81E1E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; -webkit-font-smoothing:antialiased; }
+.container { max-width:1080px; margin:0 auto; padding:0 20px; }
+.topbar { background:var(--white); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+.topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:62px; padding:10px 0; }
+.brand-block { display:flex; align-items:center; gap:12px; min-width:0; }
+.brand-dot { width:14px; height:34px; border-radius:3px; background:linear-gradient(180deg,var(--primary) 0%,var(--accent) 100%); flex:none; }
+.brand-ja { font-size:16px; font-weight:700; color:var(--ink); line-height:1.25; }
+.brand-en { font-size:11px; color:var(--mid); letter-spacing:.04em; }
+.topright { display:flex; align-items:center; gap:12px; flex:none; }
+.badge-sample { border:1px solid var(--ink); padding:2px 10px; font-size:11px; font-weight:600; letter-spacing:.12em; border-radius:2px; }
+.mw-mark { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#1B365D; }
+.mw-mark svg { width:16px; height:16px; }
+.hero { background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%); color:var(--hero-ink); padding:36px 0 32px; }
+.hero-eyebrow { font-size:12px; opacity:.88; letter-spacing:.06em; margin:0 0 8px; }
+.hero h1 { font-size:26px; line-height:1.4; margin:0 0 10px; font-weight:700; }
+.hero-sub { font-size:14px; opacity:.92; margin:0; }
+.hero-meta { display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.22); font-size:12px; opacity:.9; }
+section.summary-sec { padding:26px 0 12px; }
+.sec-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
+.sec-head h2 { font-size:18px; margin:0; font-weight:700; }
+.sec-head .muted { font-size:12px; color:var(--mid); }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.kpi { background:var(--white); border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:6px; padding:16px; position:relative; transition:box-shadow .15s; }
+.kpi:hover { box-shadow:0 4px 14px rgba(0,0,0,0.06); }
+.kpi-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.kpi-lbl { font-size:12px; font-weight:600; color:var(--mid); }
+.info-btn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; border:1px solid var(--mid); background:transparent; color:var(--mid); font-size:12px; line-height:1; cursor:pointer; padding:0; flex:none; transition:all .15s; }
+.info-btn:hover,.info-btn:focus-visible { background:var(--primary); border-color:var(--primary); color:var(--hero-ink); outline:none; }
+.kpi-val { font-size:28px; font-weight:700; margin:6px 0 4px; color:var(--ink); line-height:1.2; }
+.kpi-val small { font-size:13px; font-weight:500; margin-left:2px; color:var(--mid); }
+.kpi-note { font-size:12px; color:var(--mid); }
+.tabs-wrap { margin-top:18px; }
+.tab-bar { display:flex; gap:6px; border-bottom:2px solid var(--line); overflow-x:auto; }
+.tab-btn { appearance:none; border:none; background:transparent; padding:12px 18px; font-size:14px; font-weight:600; color:var(--mid); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; white-space:nowrap; font-family:inherit; }
+.tab-btn:hover { color:var(--ink); }
+.tab-btn.active { color:var(--primary); border-bottom-color:var(--primary); }
+.tab-panel { display:none; padding:24px 0 40px; }
+.tab-panel.active { display:block; }
+.grid-2 { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; margin-bottom:18px; }
+.card { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:20px; }
+.card h3 { font-size:15px; margin:0 0 12px; font-weight:700; }
+.chart-box { position:relative; width:100%; }
+.chart-svg { width:100%; height:220px; display:block; }
+.chart-tip { position:absolute; pointer-events:none; display:none; background:rgba(27,31,36,0.94); color:#fff; font-size:12px; padding:6px 10px; border-radius:4px; white-space:nowrap; z-index:10; }
+.sent-bar { display:flex; height:14px; border-radius:7px; overflow:hidden; background:#E2E8F0; margin:10px 0 12px; }
+.sent-seg-pos { background:var(--pos); } .sent-seg-neu { background:var(--neu); } .sent-seg-neg { background:var(--neg); }
+.sent-legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; }
+.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+.bar-row { display:grid; grid-template-columns:minmax(110px,1.3fr) 1.5fr auto; align-items:center; gap:10px; margin-bottom:9px; font-size:12.5px; }
+.bar-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bar-track { height:10px; background:#EDF2F7; border-radius:5px; overflow:hidden; }
+.bar-fill { height:100%; background:var(--primary); border-radius:5px; }
+.bar-fill-sec { background:var(--accent); }
+.bar-val { font-variant-numeric:tabular-nums; color:var(--mid); font-size:12px; text-align:right; }
+.takeaways { margin:0; padding-left:18px; } .takeaways li { margin-bottom:10px; font-size:13.5px; }
+.evidence-toggle { margin-top:14px; background:var(--tint); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.evidence-toggle summary { cursor:pointer; padding:14px 18px; font-weight:700; font-size:14px; list-style:none; display:flex; align-items:center; justify-content:space-between; }
+.evidence-toggle summary::-webkit-details-marker { display:none; }
+.evidence-toggle summary::after { content:"＋ 開く"; font-size:12px; color:var(--primary); font-weight:600; }
+.evidence-toggle[open] summary::after { content:"− 閉じる"; }
+.ev-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px; padding:0 18px 18px; }
+.ev-card { background:var(--white); border:1px solid var(--line); border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:6px; }
+.ev-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:11px; color:var(--mid); }
+.ev-title { margin:0; font-size:13.5px; line-height:1.45; font-weight:700; }
+.ev-excerpt { margin:0; font-size:12.5px; color:#374151; line-height:1.55; }
+.ev-link { margin-top:auto; font-size:12px; font-weight:600; color:var(--primary); text-decoration:none; }
+.ev-link:hover { text-decoration:underline; }
+.sent-pill { padding:1px 7px; border-radius:10px; font-size:10.5px; font-weight:600; }
+.sent-pos { background:#DCFCE7; color:#166534; } .sent-neu { background:#F1F5F9; color:#475569; } .sent-neg { background:#FEE2E2; color:#991B1B; }
+.mcp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
+.mcp-card { background:var(--white); border:1px solid var(--line); border-left:4px solid var(--primary); border-radius:6px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+.mcp-num { font-size:11px; font-weight:700; color:var(--primary); letter-spacing:.06em; }
+.mcp-text { margin:0; font-size:13.5px; line-height:1.55; flex:1; }
+.copy-btn { align-self:flex-start; border:1px solid var(--line); background:var(--tint); color:var(--ink); font-size:12px; font-weight:600; padding:5px 12px; border-radius:4px; cursor:pointer; font-family:inherit; }
+.copy-btn:hover { border-color:var(--primary); color:var(--primary); }
+.method-box { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:18px 20px; font-size:12.5px; color:var(--mid); margin-top:18px; }
+.method-box code { background:#F1F5F9; padding:2px 6px; border-radius:3px; color:var(--ink); font-family:ui-monospace,Menlo,monospace; font-size:11.5px; word-break:break-all; }
+.popover-backdrop { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.42); z-index:100; align-items:center; justify-content:center; padding:16px; }
+.popover-backdrop.open { display:flex; }
+.popover-card { background:var(--white); max-width:500px; width:100%; border-radius:10px; padding:20px 22px; box-shadow:0 18px 40px rgba(0,0,0,0.2); border-top:4px solid var(--primary); }
+.popover-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.popover-head h4 { margin:0; font-size:15px; }
+.popover-close { border:none; background:#F1F5F9; width:28px; height:28px; border-radius:50%; cursor:pointer; font-size:16px; color:var(--ink); }
+.popover-body { font-size:13px; color:#334155; white-space:pre-line; line-height:1.65; }
+footer { border-top:1px solid var(--line); background:var(--white); padding:18px 0; font-size:12px; color:var(--mid); }
+.foot-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+@media (max-width:860px) { .kpis { grid-template-columns:repeat(2,1fr); } .grid-2,.mcp-grid { grid-template-columns:1fr; } .hero h1 { font-size:21px; } }
+@media (max-width:520px) { .kpis { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="container topbar-inner">
+  <div class="brand-block"><div class="brand-dot" aria-hidden="true"></div><div><div class="brand-ja">ベースフード株式会社</div><div class="brand-en">BASE FOOD, Inc.</div></div></div>
+  <div class="topright"><span class="badge-sample">サンプル</span><span class="mw-mark" aria-label="Meltwater"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#28B6B4" stroke-width="2.5"/><path d="M6.5 14.5L10 9.5L13 13.5L17.5 8.5" stroke="#1B365D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Meltwater</span></div>
+</div></header>
+<div class="hero"><div class="container">
+  <p class="hero-eyebrow">MELTWATER MCP LIVE INTELLIGENCE REPORT</p>
+  <h1>ベースフード株式会社｜過去90日間のメディア＆ソーシャル分析</h1>
+  <p class="hero-sub">BASE BREAD・完全栄養食市場の90日間メディア＆SNSファンボイス分析</p>
+  <div class="hero-meta"><span>分析期間：2026年9月25日〜2026年12月24日（過去90日間）</span><span>対象市場：日本国内（JP）</span><span>総言及数：34,666件（報道 2,042件 ＋ SNS 32,624件）</span></div>
+</div></div>
+<main class="container">
+  <section class="summary-sec" aria-label="要点">
+    <div class="sec-head"><h2>要点（90日間ヘッドラインKPI）</h2><span class="muted">各カードの ⓘ をクリックすると算出式・検索条件を表示します</span></div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">メディア報道総数</span><button type="button" class="info-btn" data-info="media" aria-label="メディア報道総数の算出方法">ⓘ</button></div><div class="kpi-val">2,042<small>件</small></div><div class="kpi-note">週次ピーク：2026-11-09週（310件）</div></div>
+      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">ソーシャル投稿総数</span><button type="button" class="info-btn" data-info="social" aria-label="ソーシャル投稿総数の算出方法">ⓘ</button></div><div class="kpi-val">32,624<small>件</small></div><div class="kpi-note">週次ピーク：2026-09-28週（5,977件）</div></div>
+      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">報道センチメント</span><button type="button" class="info-btn" data-info="msent" aria-label="報道センチメントの算出方法">ⓘ</button></div><div class="kpi-val">11.5<small>% ポジティブ</small></div><div class="kpi-note">中立 88.4% ／ ネガティブ 0.1%</div></div>
+      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">SNSセンチメント</span><button type="button" class="info-btn" data-info="ssent" aria-label="SNSセンチメントの算出方法">ⓘ</button></div><div class="kpi-val">38.7<small>% ポジティブ</small></div><div class="kpi-note">中立 56.2% ／ ネガティブ 5.1%</div></div>
+    </div>
+  </section>
+  <div class="tabs-wrap">
+    <div class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="media">1. メディアモニタリング（Media）</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="social">2. ソーシャルリスニング（Social）</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcp">3. MCP活用＆年明けアクション</button>
+    </div>
+    <section id="tab-media" class="tab-panel active" role="tabpanel">
+      <div class="grid-2">
+        <div class="card"><h3>週次報道ボリューム推移（90日間）</h3><div class="chart-box"><svg id="media-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次報道ボリューム推移"></svg><div id="media-tip" class="chart-tip"></div></div></div>
+        <div class="card"><h3>報道センチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:11.5%"></div><div class="sent-seg-neu" style="width:88.4%"></div><div class="sent-seg-neg" style="width:0.1%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 11.5%（234件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 88.4%（1,806件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 0.1%（2件）</span></div><h3 style="margin-top:20px">主要掲載メディア（上位）</h3><div class="bar-row"><div class="bar-label" title="みんなの経済新聞ネットワーク">みんなの経済新聞ネットワーク</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">151件</div></div><div class="bar-row"><div class="bar-label" title="Note">Note</div><div class="bar-track"><div class="bar-fill" style="width:53.6%"></div></div><div class="bar-val">81件</div></div><div class="bar-row"><div class="bar-label" title="日本経済新聞">日本経済新聞</div><div class="bar-track"><div class="bar-fill" style="width:41.1%"></div></div><div class="bar-val">62件</div></div><div class="bar-row"><div class="bar-label" title="PR TIMES - Powered by Dow Jones">PR TIMES - Powered by Dow Jones</div><div class="bar-track"><div class="bar-fill" style="width:35.8%"></div></div><div class="bar-val">54件</div></div><div class="bar-row"><div class="bar-label" title="Infoseekニュース">Infoseekニュース</div><div class="bar-track"><div class="bar-fill" style="width:33.8%"></div></div><div class="bar-val">51件</div></div><div class="bar-row"><div class="bar-label" title="Excite エキサイト">Excite エキサイト</div><div class="bar-track"><div class="bar-fill" style="width:32.5%"></div></div><div class="bar-val">49件</div></div><div class="bar-row"><div class="bar-label" title="BtoBプラットフォーム 業界チャネル">BtoBプラットフォーム 業界チャネル</div><div class="bar-track"><div class="bar-fill" style="width:31.8%"></div></div><div class="bar-val">48件</div></div></div>
+      </div>
+      <div class="card"><h3>メディア報道の主要インサイト</h3><ul class="takeaways"><li>90日間で2,042件の報道を確認し、11月9日週に310件のピークを記録。ポジティブ11.5%に対しネガティブ0.1%と、食品・D2C領域でも際立って好意的な報道トーンです。</li><li>みんなの経済新聞ネットワーク（151件）やNote（81件）、日経・生活情報媒体まで幅広く掲載され、健康・タイパ文脈での定着が進んでいます。</li></ul></div>
+      <details class="evidence-toggle"><summary>根拠と事例を見る（実収録ニュース記事 5件）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">Ameba Blog</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">最近のドラマおすすめ</h4><p class="ev-excerpt">Netflixで最近観たドラマというご質問 いただいていたので！ やはり最近印象的だったのは 100日の嘘 日本人として複雑な想いにはなりますが だからこそ見るべき内容ですし 来年おそらく、様々な賞を獲るであろう 完成度と、役者さんそれぞれの 魂のこもった演技、2026年を代表する ドラマの一つと言…</p><a href="https://ameblo.jp/hanakocafe/entry-12988166232.html" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">日本経済新聞</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">22日の逆日歩</h4><p class="ev-excerpt">東京=サカタタネ25銭、タマホーム15銭、トライアル20銭、リブワーク5銭、ソラコム5銭、iF4百 5円、野村自動車5円、野村・不動産5円、コムシスHD15銭、東建コーポ25銭、銭高組5銭、戸田建5銭、アストロHD10銭、日基技5銭、日本電設25銭、エクシオG5銭、ヤマト15銭、大気社5銭、日清粉G…</p><a href="https://www.nikkei.com/article/DGXZQOUB2323S0T21C26A2000000/" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-11</span><span class="ev-src">Note</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">&quot;カップ麺なのに完全栄養食。ベースフード焼きそば＆ラーメン4種8個セット&quot;</h4><p class="ev-excerpt">{&quot;_origin&quot;:{&quot;locator&quot;:{&quot;function&quot;:&quot;string(.)&quot;,&quot;xpath&quot;:&quot;//div[contains(@class,&#x27;note-common-styles__textnote-body&#x27;)]/node()[self::p[last()-7]|self::p|se…</p><a href="https://note.com/maa9123973_/n/n29b92c8573b8" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-18</span><span class="ev-src">Yahoo!ファイナンス</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">【FISCO銘柄コメント】ベースフード---完全栄養食「BASE FOOD」シリーズの販売等を行う</h4><p class="ev-excerpt">ベースフード&lt; 2936 &gt; 完全栄養食「BASE FOOD」シリーズの販売等を行う。自社EC、他社EC、卸販売のチャネルで販売。定期購入サービスを展開し、コンビニやスーパーなどにも販路を広げる。27.2期の会社計画は増収見通し。 記：2026/12/16 ※FISCO銘柄コメントは、FISCOアプ…</p><a href="https://finance.yahoo.co.jp/news/detail/0b47d71c98695078298f795dacb3039fbbafd7d5" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">Infoseekニュース</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">オトナ更年期フェスでも大反響！編集者が「リピ買い」する偏愛アイテム【健康フード編】</h4><p class="ev-excerpt">大活況のうちに幕を閉じたオトナサローネ10周年記念イベント「オトナ更年期フェス」。来場者に配られたたくさんのおみやげは、実は編集者やライターが日頃から愛用する「偏愛アイテム」を集めたもの。ぜひみんなに知ってもらって使ってもらいたい！ と自信を持って推すラインナップをひとつずつ紹介していきます。 ※T…</p><a href="https://news.infoseek.co.jp/article/otonasalone_1288688/" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article></div></details>
+    </section>
+    <section id="tab-social" class="tab-panel" role="tabpanel">
+      <div class="grid-2">
+        <div class="card"><h3>週次ソーシャル投稿推移（90日間）</h3><div class="chart-box"><svg id="social-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次ソーシャル投稿推移"></svg><div id="social-tip" class="chart-tip"></div></div></div>
+        <div class="card"><h3>ソーシャルセンチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:38.7%"></div><div class="sent-seg-neu" style="width:56.2%"></div><div class="sent-seg-neg" style="width:5.1%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 38.7%（12,618件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 56.2%（18,337件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 5.1%（1,669件）</span></div><h3 style="margin-top:20px">プラットフォーム別内訳</h3><div class="bar-row"><div class="bar-label">X（旧Twitter）</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:100.0%"></div></div><div class="bar-val">31,339件（96.1%）</div></div><div class="bar-row"><div class="bar-label">掲示板・Q&amp;A</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:1.9%"></div></div><div class="bar-val">599件（1.8%）</div></div><div class="bar-row"><div class="bar-label">Bluesky</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:1.3%"></div></div><div class="bar-val">406件（1.2%）</div></div><div class="bar-row"><div class="bar-label">Instagram</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.5%"></div></div><div class="bar-val">151件（0.5%）</div></div><div class="bar-row"><div class="bar-label">YouTube</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.3%"></div></div><div class="bar-val">82件（0.3%）</div></div><div class="bar-row"><div class="bar-label">ブログ</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.1%"></div></div><div class="bar-val">41件（0.1%）</div></div><div class="bar-row"><div class="bar-label">口コミ・レビュー</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.0%"></div></div><div class="bar-val">5件（0.0%）</div></div></div>
+      </div>
+      <div class="card"><h3>ソーシャルリスニングの主要インサイト＆PR・マーケ示唆</h3><ul class="takeaways"><li>ソーシャルは32,624件（Xが96.1%）、ポジティブ38.7%／ネガティブ5.1%と高いファン支持を確認。9月28日週に5,977件のピークが発生しました。</li><li>日常の朝食・間食やギフト候補として自然発生的に言及される投稿が多く、フレーバー評価やリピート動機の粒度を追うことで商品開発・CRMに直結するインサイトが得られます。</li></ul></div>
+      <details class="evidence-toggle"><summary>根拠と事例を見る（実収録ソーシャル投稿 5件・個人名匿名化済）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-20</span><span class="ev-src">X（旧Twitter） / 一般ユーザー</span><span class="sent-pill sent-pos">ポジティブ</span></div><p class="ev-excerpt">過去ツイから判断すると喜びそうなのはこれ。 ・ネスプレッソのカプセルコーヒー（セールで箱買いしてる） ・コーラの箱（ブラックフライデーで買ってた） ・くら寿司のギフト券（味と品質を高く評価） ・良いチョコレートやベースフード系（よく購入） ・AIツールのクレジットやサブスク（$300喜んで出すと明言） 実用寄りで確実に…</p><a href="https://x.com/grok/status/2134444566786744517" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">YouTube / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">PROJECT vα-livの 上水流宇宙(かみずるこすも)です！ 高評価とチャンネル登録、何卒よろしくお願いいたします！ 私が一番好きなこしあん、とても美味しかったので皆さんにも食べていただきたいです✨ 今回のキャンペーン限定で超お得なクーポンが付いていて、 下のURLから定期もっとお得便で購入していただくと 総額3…</p><a href="https://www.youtube.com/watch?v=UlMqBmeaQi0" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">そういえば前カビだっけそれから下がってるの？</p><a href="https://finance.yahoo.co.jp/cm/message/1835631/6fc8960a4d30d471f73847496dc567f9#c950" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">X（旧Twitter） / 一般ユーザー</span><span class="sent-pill sent-pos">ポジティブ</span></div><p class="ev-excerpt">QT @Rakuten__Eagles: ＼締切迫る！ラストスパート！🦅／ ベースフードで応募！「楽天イーグルス応援ありがとうキャンペーン」✨ 対象商品2点以上含む1,000円以上のレシートで、選手直筆サイン入りグッズが当たるチャンス！🎁 応募忘れはありませんか？今すぐチェックして豪華賞品をゲットしよう！💨 詳しくは下…</p><a href="https://x.com/Rakuten__Eagles/status/2135548485349085522" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-15</span><span class="ev-src">YouTube / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">提供：ベースフード株式会社 ラミィが結局いちばん好きなチョコレートも入った「ラミィ限定セット」ができました！ 今回のキャンペーン限定で超お得なクーポンとグッズを付けてくれました！ さらに！ポイント15,000マイル・BASE BREADピザ味1袋プレゼント！ ※継続コースを解約するとマイルは失効します ※ギフトの内容は…</p><a href="https://www.youtube.com/watch?v=gympm_F_448" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article></div></details>
+    </section>
+    <section id="tab-mcp" class="tab-panel" role="tabpanel">
+      <div class="card" style="margin-bottom:18px"><h3>Claude / ChatGPT × Meltwater MCP でそのまま聞ける3つの質問</h3><p style="margin:0 0 16px;font-size:13px;color:var(--mid)">Meltwater MCP を連携すると、以下のような自然言語の質問に対して、最新の報道・SNS実データに基づいた根拠付きレポートを数秒で生成できます。</p><div class="mcp-grid"><div class="mcp-card"><div class="mcp-num">活用プロンプト 1</div><p class="mcp-text" id="mcp-q-1">過去90日のX投稿から、BASE BREAD各フレーバーの好意度ランキングと『飽き・味・価格』に関する改善要望を抽出して</p><button type="button" class="copy-btn" data-copy="mcp-q-1">コピー</button></div><div class="mcp-card"><div class="mcp-num">活用プロンプト 2</div><p class="mcp-text" id="mcp-q-2">単体のClaudeでは取得できない過去90日間の実データに基づき、BASE FOODと競合完全栄養食のSNSシェア推移を比較して</p><button type="button" class="copy-btn" data-copy="mcp-q-2">コピー</button></div><div class="mcp-card"><div class="mcp-num">活用プロンプト 3</div><p class="mcp-text" id="mcp-q-3">11月9日週の報道ピーク（310件）を生んだ主要トピックと、年明けの健康・ダイエット需要期に向けたPR切り口を整理して</p><button type="button" class="copy-btn" data-copy="mcp-q-3">コピー</button></div></div></div>
+      <div class="card"><h3>今後の注目点（2027年Q1に向けたモニタリング指針）</h3><ul class="takeaways"><li>年明けの健康・ダイエット需要期（1〜2月）におけるSNS言及量と新規購入者の初速反応</li><li>新フレーバー・コンビニ流通拡大に伴う店頭発見ツイートと味評価の推移</li><li>品質・原材料・価格改定に関するネガティブ兆候（現在5.1%）の継続モニタリング</li></ul></div>
+      <div class="method-box"><strong style="color:var(--ink)">調査方法と出典</strong><br>データ：Meltwater（Meltwater MCP 経由でリアルタイム取得・集計）<br>対象期間：2026年9月25日〜2026年12月24日（過去90日間） ／ 対象エリア：日本国内（JP）<br>検索クエリ：<code>(&quot;ベースフード&quot; OR &quot;BASE FOOD&quot; OR &quot;BASE BREAD&quot; OR &quot;ベースブレッド&quot;)</code><br>※本ページは公開メディア記事および公開ソーシャル投稿をもとに自動集計したサンプルレポートです。個人アカウント名は「一般ユーザー」として匿名化しています。</div>
+    </section>
+  </div>
+</main>
+<div id="popover-backdrop" class="popover-backdrop" role="dialog" aria-modal="true" aria-labelledby="popover-title"><div class="popover-card"><div class="popover-head"><h4 id="popover-title">指標の算出方法</h4><button type="button" class="popover-close" id="popover-close" aria-label="閉じる">×</button></div><div class="popover-body" id="popover-body"></div></div></div>
+<footer><div class="container foot-inner"><span>データ：Meltwater（2026年9月25日〜2026年12月24日（過去90日間））</span><span>ベースフード株式会社 向けサンプルレポート</span></div></footer>
+<script>var REPORT_DATA = {"mediaDates": [{"date": "2026-09-21", "count": 3}, {"date": "2026-09-28", "count": 106}, {"date": "2026-10-05", "count": 93}, {"date": "2026-10-12", "count": 53}, {"date": "2026-10-19", "count": 197}, {"date": "2026-10-26", "count": 85}, {"date": "2026-11-02", "count": 249}, {"date": "2026-11-09", "count": 310}, {"date": "2026-11-16", "count": 266}, {"date": "2026-11-23", "count": 167}, {"date": "2026-11-30", "count": 244}, {"date": "2026-12-07", "count": 164}, {"date": "2026-12-14", "count": 54}, {"date": "2026-12-21", "count": 51}], "socialDates": [{"date": "2026-09-21", "count": 1769}, {"date": "2026-09-28", "count": 5977}, {"date": "2026-10-05", "count": 2879}, {"date": "2026-10-12", "count": 2325}, {"date": "2026-10-19", "count": 2422}, {"date": "2026-10-26", "count": 2349}, {"date": "2026-11-02", "count": 1191}, {"date": "2026-11-09", "count": 1130}, {"date": "2026-11-16", "count": 3451}, {"date": "2026-11-23", "count": 2031}, {"date": "2026-11-30", "count": 1440}, {"date": "2026-12-07", "count": 1232}, {"date": "2026-12-14", "count": 3623}, {"date": "2026-12-21", "count": 805}], "primary": "#F5C400", "secondary": "#222222", "accent": "#D99B00", "infos": {"media": "算出方法：Meltwater ニュース・メディア収録記事のうち、対象クエリに一致する90日間の記事総数（doc count）。\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"ベースフード\" OR \"BASE FOOD\" OR \"BASE BREAD\" OR \"ベースブレッド\")", "social": "算出方法：X（旧Twitter）・Instagram・YouTube・掲示板・ブログ・口コミ等ソーシャル媒体における90日間の投稿総数（doc count）。\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"ベースフード\" OR \"BASE FOOD\" OR \"BASE BREAD\" OR \"ベースブレッド\")", "msent": "算出方法：ニュース記事 2,042件に対するMeltwater AI感情判定の構成比。\nポジティブ 234件（11.5%）／中立 1,806件（88.4%）／ネガティブ 2件（0.1%）。\n式：各感情件数 ÷ 報道総数 × 100", "ssent": "算出方法：ソーシャル投稿 32,624件に対するMeltwater AI感情判定の構成比。\nポジティブ 12,618件（38.7%）／中立 18,337件（56.2%）／ネガティブ 1,669件（5.1%）。\n式：各感情件数 ÷ SNS総数 × 100"}};
+function renderChart(svgId, tipId, series, color) {
+  var svg = document.getElementById(svgId);
+  var tip = document.getElementById(tipId);
+  if (!svg || !series || !series.length) return;
+  var W = 600, H = 220, padL = 48, padR = 16, padT = 20, padB = 36;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+  var maxVal = Math.max.apply(null, series.map(function(d){ return d.count; }).concat([1]));
+  var stepX = series.length > 1 ? plotW / (series.length - 1) : plotW;
+  var out = '';
+  for (var i = 0; i <= 4; i++) {
+    var y = padT + (plotH * i) / 4;
+    var v = Math.round(maxVal * (1 - i / 4));
+    out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-width="1"/>';
+    out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748B">' + v.toLocaleString() + '</text>';
+  }
+  var pts = series.map(function(d, idx) {
+    return { x: padL + idx * stepX, y: padT + plotH - (d.count / maxVal) * plotH, date: d.date, count: d.count };
+  });
+  var areaPath = 'M ' + pts[0].x + ' ' + (padT + plotH) + ' ' + pts.map(function(p){ return 'L ' + p.x + ' ' + p.y; }).join(' ') + ' L ' + pts[pts.length - 1].x + ' ' + (padT + plotH) + ' Z';
+  var linePath = pts.map(function(p, idx){ return (idx === 0 ? 'M ' : 'L ') + p.x + ' ' + p.y; }).join(' ');
+  out += '<path d="' + areaPath + '" fill="' + color + '" fill-opacity="0.12"/>';
+  out += '<path d="' + linePath + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round"/>';
+  pts.forEach(function(p, idx) {
+    if (idx % 2 === 0 || idx === pts.length - 1) {
+      out += '<text x="' + p.x + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="#64748B">' + p.date.slice(5) + '</text>';
+    }
+    out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="' + color + '" stroke="#fff" stroke-width="1.5" class="pt-dot" data-date="' + p.date + '" data-count="' + p.count + '"/>';
+  });
+  svg.innerHTML = out;
+  svg.querySelectorAll('.pt-dot').forEach(function(dot) {
+    dot.addEventListener('mouseenter', function(e) {
+      var d = dot.getAttribute('data-date');
+      var c = Number(dot.getAttribute('data-count')).toLocaleString();
+      tip.textContent = d + '週：' + c + '件';
+      tip.style.display = 'block';
+      var rect = svg.getBoundingClientRect();
+      tip.style.left = Math.min(rect.width - 130, Math.max(8, e.clientX - rect.left - 45)) + 'px';
+      tip.style.top = Math.max(4, e.clientY - rect.top - 36) + 'px';
+    });
+    dot.addEventListener('mouseleave', function() { tip.style.display = 'none'; });
+  });
+}
+document.querySelectorAll('.tab-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var target = btn.getAttribute('data-tab');
+    document.querySelectorAll('.tab-btn').forEach(function(b) {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(function(p) {
+      p.classList.toggle('active', p.id === 'tab-' + target);
+    });
+  });
+});
+var backdrop = document.getElementById('popover-backdrop');
+var popBody = document.getElementById('popover-body');
+var popTitle = document.getElementById('popover-title');
+var titleMap = {
+  media: 'メディア報道総数の算出方法',
+  social: 'ソーシャル投稿総数の算出方法',
+  msent: '報道センチメントの算出方法',
+  ssent: 'SNSセンチメントの算出方法'
+};
+document.querySelectorAll('.info-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var key = btn.getAttribute('data-info');
+    popTitle.textContent = titleMap[key] || '算出方法';
+    popBody.textContent = REPORT_DATA.infos[key] || '';
+    backdrop.classList.add('open');
+  });
+});
+document.getElementById('popover-close').addEventListener('click', function() { backdrop.classList.remove('open'); });
+backdrop.addEventListener('click', function(e) { if (e.target === backdrop) backdrop.classList.remove('open'); });
+document.querySelectorAll('.copy-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var id = btn.getAttribute('data-copy');
+    var el = document.getElementById(id);
+    if (!el || !navigator.clipboard) return;
+    navigator.clipboard.writeText(el.textContent || '').then(function() {
+      var old = btn.textContent;
+      btn.textContent = 'コピーしました';
+      setTimeout(function() { btn.textContent = old; }, 1500);
+    }).catch(function(){});
+  });
+});
+renderChart('media-chart', 'media-tip', REPORT_DATA.mediaDates, REPORT_DATA.primary);
+renderChart('social-chart', 'social-tip', REPORT_DATA.socialDates, REPORT_DATA.accent);
+</script>
+</body></html>

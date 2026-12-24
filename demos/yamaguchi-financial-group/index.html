@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>株式会社山口フィナンシャルグループ | Meltwater MCP メディア＆ソーシャル分析サンプル</title>
+<style>
+:root { --primary:#00479D; --secondary:#002B61; --accent:#00857C; --tint:#F0F5FA; --hero-ink:#FFFFFF; --ink:#1B1F24; --mid:#5A6572; --line:#E2E7ED; --bg:#F8FAFC; --white:#FFFFFF; --pos:#15803D; --neu:#64748B; --neg:#C81E1E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; -webkit-font-smoothing:antialiased; }
+.container { max-width:1080px; margin:0 auto; padding:0 20px; }
+.topbar { background:var(--white); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+.topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:62px; padding:10px 0; }
+.brand-block { display:flex; align-items:center; gap:12px; min-width:0; }
+.brand-dot { width:14px; height:34px; border-radius:3px; background:linear-gradient(180deg,var(--primary) 0%,var(--accent) 100%); flex:none; }
+.brand-ja { font-size:16px; font-weight:700; color:var(--ink); line-height:1.25; }
+.brand-en { font-size:11px; color:var(--mid); letter-spacing:.04em; }
+.topright { display:flex; align-items:center; gap:12px; flex:none; }
+.badge-sample { border:1px solid var(--ink); padding:2px 10px; font-size:11px; font-weight:600; letter-spacing:.12em; border-radius:2px; }
+.mw-mark { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#1B365D; }
+.mw-mark svg { width:16px; height:16px; }
+.hero { background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%); color:var(--hero-ink); padding:36px 0 32px; }
+.hero-eyebrow { font-size:12px; opacity:.88; letter-spacing:.06em; margin:0 0 8px; }
+.hero h1 { font-size:26px; line-height:1.4; margin:0 0 10px; font-weight:700; }
+.hero-sub { font-size:14px; opacity:.92; margin:0; }
+.hero-meta { display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.22); font-size:12px; opacity:.9; }
+section.summary-sec { padding:26px 0 12px; }
+.sec-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
+.sec-head h2 { font-size:18px; margin:0; font-weight:700; }
+.sec-head .muted { font-size:12px; color:var(--mid); }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.kpi { background:var(--white); border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:6px; padding:16px; position:relative; transition:box-shadow .15s; }
+.kpi:hover { box-shadow:0 4px 14px rgba(0,0,0,0.06); }
+.kpi-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.kpi-lbl { font-size:12px; font-weight:600; color:var(--mid); }
+.info-btn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; border:1px solid var(--mid); background:transparent; color:var(--mid); font-size:12px; line-height:1; cursor:pointer; padding:0; flex:none; transition:all .15s; }
+.info-btn:hover,.info-btn:focus-visible { background:var(--primary); border-color:var(--primary); color:var(--hero-ink); outline:none; }
+.kpi-val { font-size:28px; font-weight:700; margin:6px 0 4px; color:var(--ink); line-height:1.2; }
+.kpi-val small { font-size:13px; font-weight:500; margin-left:2px; color:var(--mid); }
+.kpi-note { font-size:12px; color:var(--mid); }
+.tabs-wrap { margin-top:18px; }
+.tab-bar { display:flex; gap:6px; border-bottom:2px solid var(--line); overflow-x:auto; }
+.tab-btn { appearance:none; border:none; background:transparent; padding:12px 18px; font-size:14px; font-weight:600; color:var(--mid); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; white-space:nowrap; font-family:inherit; }
+.tab-btn:hover { color:var(--ink); }
+.tab-btn.active { color:var(--primary); border-bottom-color:var(--primary); }
+.tab-panel { display:none; padding:24px 0 40px; }
+.tab-panel.active { display:block; }
+.grid-2 { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; margin-bottom:18px; }
+.card { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:20px; }
+.card h3 { font-size:15px; margin:0 0 12px; font-weight:700; }
+.chart-box { position:relative; width:100%; }
+.chart-svg { width:100%; height:220px; display:block; }
+.chart-tip { position:absolute; pointer-events:none; display:none; background:rgba(27,31,36,0.94); color:#fff; font-size:12px; padding:6px 10px; border-radius:4px; white-space:nowrap; z-index:10; }
+.sent-bar { display:flex; height:14px; border-radius:7px; overflow:hidden; background:#E2E8F0; margin:10px 0 12px; }
+.sent-seg-pos { background:var(--pos); } .sent-seg-neu { background:var(--neu); } .sent-seg-neg { background:var(--neg); }
+.sent-legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; }
+.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+.bar-row { display:grid; grid-template-columns:minmax(110px,1.3fr) 1.5fr auto; align-items:center; gap:10px; margin-bottom:9px; font-size:12.5px; }
+.bar-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bar-track { height:10px; background:#EDF2F7; border-radius:5px; overflow:hidden; }
+.bar-fill { height:100%; background:var(--primary); border-radius:5px; }
+.bar-fill-sec { background:var(--accent); }
+.bar-val { font-variant-numeric:tabular-nums; color:var(--mid); font-size:12px; text-align:right; }
+.takeaways { margin:0; padding-left:18px; } .takeaways li { margin-bottom:10px; font-size:13.5px; }
+.evidence-toggle { margin-top:14px; background:var(--tint); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.evidence-toggle summary { cursor:pointer; padding:14px 18px; font-weight:700; font-size:14px; list-style:none; display:flex; align-items:center; justify-content:space-between; }
+.evidence-toggle summary::-webkit-details-marker { display:none; }
+.evidence-toggle summary::after { content:"＋ 開く"; font-size:12px; color:var(--primary); font-weight:600; }
+.evidence-toggle[open] summary::after { content:"− 閉じる"; }
+.ev-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px; padding:0 18px 18px; }
+.ev-card { background:var(--white); border:1px solid var(--line); border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:6px; }
+.ev-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:11px; color:var(--mid); }
+.ev-title { margin:0; font-size:13.5px; line-height:1.45; font-weight:700; }
+.ev-excerpt { margin:0; font-size:12.5px; color:#374151; line-height:1.55; }
+.ev-link { margin-top:auto; font-size:12px; font-weight:600; color:var(--primary); text-decoration:none; }
+.ev-link:hover { text-decoration:underline; }
+.sent-pill { padding:1px 7px; border-radius:10px; font-size:10.5px; font-weight:600; }
+.sent-pos { background:#DCFCE7; color:#166534; } .sent-neu { background:#F1F5F9; color:#475569; } .sent-neg { background:#FEE2E2; color:#991B1B; }
+.mcp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
+.mcp-card { background:var(--white); border:1px solid var(--line); border-left:4px solid var(--primary); border-radius:6px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+.mcp-num { font-size:11px; font-weight:700; color:var(--primary); letter-spacing:.06em; }
+.mcp-text { margin:0; font-size:13.5px; line-height:1.55; flex:1; }
+.copy-btn { align-self:flex-start; border:1px solid var(--line); background:var(--tint); color:var(--ink); font-size:12px; font-weight:600; padding:5px 12px; border-radius:4px; cursor:pointer; font-family:inherit; }
+.copy-btn:hover { border-color:var(--primary); color:var(--primary); }
+.method-box { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:18px 20px; font-size:12.5px; color:var(--mid); margin-top:18px; }
+.method-box code { background:#F1F5F9; padding:2px 6px; border-radius:3px; color:var(--ink); font-family:ui-monospace,Menlo,monospace; font-size:11.5px; word-break:break-all; }
+.popover-backdrop { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.42); z-index:100; align-items:center; justify-content:center; padding:16px; }
+.popover-backdrop.open { display:flex; }
+.popover-card { background:var(--white); max-width:500px; width:100%; border-radius:10px; padding:20px 22px; box-shadow:0 18px 40px rgba(0,0,0,0.2); border-top:4px solid var(--primary); }
+.popover-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.popover-head h4 { margin:0; font-size:15px; }
+.popover-close { border:none; background:#F1F5F9; width:28px; height:28px; border-radius:50%; cursor:pointer; font-size:16px; color:var(--ink); }
+.popover-body { font-size:13px; color:#334155; white-space:pre-line; line-height:1.65; }
+footer { border-top:1px solid var(--line); background:var(--white); padding:18px 0; font-size:12px; color:var(--mid); }
+.foot-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+@media (max-width:860px) { .kpis { grid-template-columns:repeat(2,1fr); } .grid-2,.mcp-grid { grid-template-columns:1fr; } .hero h1 { font-size:21px; } }
+@media (max-width:520px) { .kpis { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="container topbar-inner">
+  <div class="brand-block"><div class="brand-dot" aria-hidden="true"></div><div><div class="brand-ja">株式会社山口フィナンシャルグループ</div><div class="brand-en">Yamaguchi Financial Group</div></div></div>
+  <div class="topright"><span class="badge-sample">サンプル</span><span class="mw-mark" aria-label="Meltwater"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#28B6B4" stroke-width="2.5"/><path d="M6.5 14.5L10 9.5L13 13.5L17.5 8.5" stroke="#1B365D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Meltwater</span></div>
+</div></header>
+<div class="hero"><div class="container">
+  <p class="hero-eyebrow">MELTWATER MCP LIVE INTELLIGENCE REPORT</p>
+  <h1>株式会社山口フィナンシャルグループ｜過去90日間のメディア＆ソーシャル分析</h1>
+  <p class="hero-sub">地銀グループ報道・預金者/投資家の声に関する90日間リスク＆レピュテーション分析</p>
+  <div class="hero-meta"><span>分析期間：2026年9月25日〜2026年12月24日（過去90日間）</span><span>対象市場：日本国内（JP）</span><span>総言及数：3,149件（報道 1,088件 ＋ SNS 2,061件）</span></div>
+</div></div>
+<main class="container">
+  <section class="summary-sec" aria-label="要点">
+    <div class="sec-head"><h2>要点（90日間ヘッドラインKPI）</h2><span class="muted">各カードの ⓘ をクリックすると算出式・検索条件を表示します</span></div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">メディア報道総数</span><button type="button" class="info-btn" data-info="media" aria-label="メディア報道総数の算出方法">ⓘ</button></div><div class="kpi-val">1,088<small>件</small></div><div class="kpi-note">週次ピーク：2026-09-28週（198件）</div></div>
+      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">ソーシャル投稿総数</span><button type="button" class="info-btn" data-info="social" aria-label="ソーシャル投稿総数の算出方法">ⓘ</button></div><div class="kpi-val">2,061<small>件</small></div><div class="kpi-note">週次ピーク：2026-11-09週（308件）</div></div>
+      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">報道センチメント</span><button type="button" class="info-btn" data-info="msent" aria-label="報道センチメントの算出方法">ⓘ</button></div><div class="kpi-val">4.4<small>% ポジティブ</small></div><div class="kpi-note">中立 93.9% ／ ネガティブ 1.7%</div></div>
+      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">SNSセンチメント</span><button type="button" class="info-btn" data-info="ssent" aria-label="SNSセンチメントの算出方法">ⓘ</button></div><div class="kpi-val">17.6<small>% ポジティブ</small></div><div class="kpi-note">中立 77.0% ／ ネガティブ 5.4%</div></div>
+    </div>
+  </section>
+  <div class="tabs-wrap">
+    <div class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="media">1. メディアモニタリング（Media）</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="social">2. ソーシャルリスニング（Social）</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcp">3. MCP活用＆年明けアクション</button>
+    </div>
+    <section id="tab-media" class="tab-panel active" role="tabpanel">
+      <div class="grid-2">
+        <div class="card"><h3>週次報道ボリューム推移（90日間）</h3><div class="chart-box"><svg id="media-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次報道ボリューム推移"></svg><div id="media-tip" class="chart-tip"></div></div></div>
+        <div class="card"><h3>報道センチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:4.4%"></div><div class="sent-seg-neu" style="width:93.9%"></div><div class="sent-seg-neg" style="width:1.7%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 4.4%（48件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 93.9%（1,021件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 1.7%（19件）</span></div><h3 style="margin-top:20px">主要掲載メディア（上位）</h3><div class="bar-row"><div class="bar-label" title="Note">Note</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">97件</div></div><div class="bar-row"><div class="bar-label" title="BtoBプラットフォーム 業界チャネル">BtoBプラットフォーム 業界チャネル</div><div class="bar-track"><div class="bar-fill" style="width:53.6%"></div></div><div class="bar-val">52件</div></div><div class="bar-row"><div class="bar-label" title="Yahoo!ファイナンス">Yahoo!ファイナンス</div><div class="bar-track"><div class="bar-fill" style="width:49.5%"></div></div><div class="bar-val">48件</div></div><div class="bar-row"><div class="bar-label" title="Yahoo!ニュース Japan">Yahoo!ニュース Japan</div><div class="bar-track"><div class="bar-fill" style="width:38.1%"></div></div><div class="bar-val">37件</div></div><div class="bar-row"><div class="bar-label" title="Kabutan.jp">Kabutan.jp</div><div class="bar-track"><div class="bar-fill" style="width:37.1%"></div></div><div class="bar-val">36件</div></div><div class="bar-row"><div class="bar-label" title="中国新聞 (日本語) - Powered by Dow Jones">中国新聞 (日本語) - Powered by Dow Jones</div><div class="bar-track"><div class="bar-fill" style="width:32.0%"></div></div><div class="bar-val">31件</div></div><div class="bar-row"><div class="bar-label" title="Excite エキサイト">Excite エキサイト</div><div class="bar-track"><div class="bar-fill" style="width:30.9%"></div></div><div class="bar-val">30件</div></div></div>
+      </div>
+      <div class="card"><h3>メディア報道の主要インサイト</h3><ul class="takeaways"><li>90日間で1,088件の報道を確認。地銀株・金利上昇局面の投資家注目に加え、12月18日のスマホ口座アプリ委託システム不正アクセス報道および12月24日の愛媛銀行との連携協定解消など重要ニュースが集中しました。</li><li>平時はNote・経済媒体を中心にポジティブ〜中立基調（ネガティブ1.7%）で推移する一方、セキュリティ事象や提携変更時はYahoo!ニュース等で瞬時に拡散する構造が明確です。</li></ul></div>
+      <details class="evidence-toggle"><summary>根拠と事例を見る（実収録ニュース記事 5件）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">《暴落・調整はチャンス！》資産2億円超のベテラン投資家が2027年に狙う“上昇期待大”の地銀銘柄とは【億り人オブ・ザ・イヤー2026 上位投資家の知恵】</h4><p class="ev-excerpt">本誌・週刊ポスト、マネーポストWEBでは、毎年初めの恒例企画として歴戦の億り人たちにその年の注目銘柄を挙げてもらう「億り人オールスターが選ぶ爆騰期待銘柄」特集を掲載している。 2025年12月22日に発売された新年1号（年越し合併号）では、20人の“億り人”に2026年の注目銘柄を2銘柄ずつ、計40…</p><a href="https://news.yahoo.co.jp/articles/23a18cd03f63e1a8a577768d7984de08a6979176" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-24</span><span class="ev-src">日刊工業新聞 News ウェーブ 21 - Powered by Dow Jones</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">山口ＦＧ、愛媛銀との連携協定解消</h4><p class="ev-excerpt">山口ＦＧと愛媛銀は２６年１１月にパートナーシップ協定の解消を決めており、これを踏まえて連携協定も解消する。業務提携では法人、リテールやシップファイナンスなどの分野での連携を掲げていた。 愛媛銀は、いよぎんホールディングス（ＨＤ）との経営統合計画を進めている。 日刊工業新聞社 【山口】山口フィナンシャ…</p><a href="https://app.meltwater.com/shareddocumentviewer/v2/NIKWAV0020261223emco0000l?payload=eyJraWQiOiJmNzI0NTQ2Yy1iYTlhLTQwZTktYjQ1ZS0yNzhjY2EzYzBhMWQiLCJhbGciOiJSUzI1NiJ9.eyJkb2N1bWVudElkIjoiTklLV0FWMDAyMDI2MTIyM2VtY28wMDAwbCIsInByb2R1Y3RUeXBlIjoic2hhcmVkX2RvY3VtZW50X3ZpZXdlciIsImNvbXBhbnlJZCI6IjYxZDUxYTk1NmRmYmE0MDAxMDk3NjU2NSIsInVzZXJJZCI6IjYxZDUxYTk4ZWEyYjdlMDAwOTQ1ZmE0OCIsImNsaWNrU291cmNlUHJvZHVjdFR5cGUiOiJjbGlwcHkiLCJhdXRoZW50aWNhdGlvblN0cmF0ZWd5IjoiQVBQX0xPR0lOX09SX0NPTVBBTllfUEFTU1dPUkQiLCJzaG91bGRSZWRpcmVjdFRvVXJsIjpmYWxzZSwiZXhwIjoxODI5NjExNjQzfQ.lF_NFdA6KedzFOo6dKLCnKfcUvZMU8XvD6qhzxovjBObwGWZl6rWchp06pgObnaS1Pik18Pc17UvoZBGiTC2eVQHSOYiZzIxFjDQnewu9i5hoYpv5x7Em8hOqtmt53jtUbb4bx-lL2Ky5s9yVhtwD8J2FqlQ3lKzW-GIwczBSQr3po3v_1Ht3BDeYz5RbqTGXQA-NWlYtbOr0sakENNQ1DtYEoQ8_EqrNLKolzrul_18L_EUcG7zqH9DUcj7FeAm2k1rd5yRN-4AruaqByuUEjdHSjJSZrvgEfJCvUxj6X-NSB33jXGhHCIHuD74g051QqkaFVgqLVE4ZOfIsuPxFg" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-18</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">山口ＦＧのスマホ向け口座アプリの委託システムに不正アクセス、サービス停止…氏名や口座番号など流出か</h4><p class="ev-excerpt">山口フィナンシャルグループ（ＦＧ）は１７日、傘下の山口、もみじ、北九州銀行のスマートフォン向け口座アプリのシステムで不正アクセスが確認され、サービスを停止したと発表した。アプリ登録は約６２万件で、氏名や生年月日、口座番号などが流出した可能性がある。 一部の業務を委託している「ＳＢＩネオバンキングシス…</p><a href="https://news.yahoo.co.jp/articles/31bab0cba18e60f6f57d7377b62e24deaf3cabd8" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">Note</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">2026年 高値更新回数ランキング 12/23</h4><p class="ev-excerpt">※ 5/26のバッチ処理が流れずデータが1日分抜けています ご了承ください 本日の高値更新数 84件 --- 57回 -------------- 8362 福井銀 --- 55回 -------------- 7384 プロクレＨＤ 8387 四国銀 8388 阿波銀 --- 52回 ------…</p><a href="https://note.com/f_white/n/n4b9087ac7d8b" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-18</span><span class="ev-src">日本経済新聞</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">山口FG、愛媛・今治市や愛媛銀との地方創生連携協定を解消</h4><p class="ev-excerpt">山口フィナンシャルグループ （FG）は18日、愛媛県今治市や 愛媛銀行 などと2023年に結んだ「地方創生に関する包括連携協定」を31日付で解消すると発表した。山口FGと愛媛銀が11月に業務提携を解消したことを受け、関係者間で協議して決めた。 協定は23年5月、山口FGと子会社のYMFG ZONEプ…</p><a href="https://www.nikkei.com/article/DGXZQOCC187GR0Y6A211C2000000/" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article></div></details>
+    </section>
+    <section id="tab-social" class="tab-panel" role="tabpanel">
+      <div class="grid-2">
+        <div class="card"><h3>週次ソーシャル投稿推移（90日間）</h3><div class="chart-box"><svg id="social-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次ソーシャル投稿推移"></svg><div id="social-tip" class="chart-tip"></div></div></div>
+        <div class="card"><h3>ソーシャルセンチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:17.6%"></div><div class="sent-seg-neu" style="width:77.0%"></div><div class="sent-seg-neg" style="width:5.4%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 17.6%（362件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 77.0%（1,587件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 5.4%（112件）</span></div><h3 style="margin-top:20px">プラットフォーム別内訳</h3><div class="bar-row"><div class="bar-label">X（旧Twitter）</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:100.0%"></div></div><div class="bar-val">1,665件（80.8%）</div></div><div class="bar-row"><div class="bar-label">掲示板・Q&amp;A</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:17.3%"></div></div><div class="bar-val">288件（14.0%）</div></div><div class="bar-row"><div class="bar-label">ブログ</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:2.8%"></div></div><div class="bar-val">46件（2.2%）</div></div><div class="bar-row"><div class="bar-label">YouTube</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:1.7%"></div></div><div class="bar-val">29件（1.4%）</div></div><div class="bar-row"><div class="bar-label">Instagram</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:1.1%"></div></div><div class="bar-val">18件（0.9%）</div></div><div class="bar-row"><div class="bar-label">Bluesky</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.9%"></div></div><div class="bar-val">15件（0.7%）</div></div></div>
+      </div>
+      <div class="card"><h3>ソーシャルリスニングの主要インサイト＆PR・マーケ示唆</h3><ul class="takeaways"><li>ソーシャル2,061件のうちXが約81%、掲示板が約14%を占め、個人投資家と口座利用者の双方が反応しています。</li><li>12月後半のアプリ停止報道直後には掲示板等で他行乗り換えを示唆する声も確認されており、障害・セキュリティ発生時の初動センチメント監視が極めて重要です。</li></ul></div>
+      <details class="evidence-toggle"><summary>根拠と事例を見る（実収録ソーシャル投稿 5件・個人名匿名化済）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">サイバー攻撃でアプリが使えなくなってます。 こんな 銀行 とはおさらば 西京銀行で定期しようっと。</p><a href="https://finance.yahoo.co.jp/cm/message/1008418/8418#c58" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-22</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">■途中経過9時55分 141個が104勝30敗7分け。95～100万円のプラス圏を飛翔しているが、やや不安 定な値動き。特徴としては不動産株とJリートがやたら強い。10年物は2,379%へ 金利上昇しているが。 銀行株は急速に弱くなった。AI株と同じ方向になっている。個別でドカン！と強い 株は 五洋建設 、 東亜建設…</p><a href="https://finance.yahoo.co.jp/cm/message/1160004548/ba01607bdded279ec11d8cf7fd413311#c92351" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-18</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">🟠【SBI系システムに不正アクセス：地銀5行が 銀行 アプリ停止】 CNET Japan：2026年12月18日 🟨【被害の概要】 ■ SBIホールディングス 傘下のSBIネオバンキングシステムが不正アクセスを受けた。 ■ 氏名・口座番号・生年月日・性別・メールアドレスなどが漏えい。 ■ 一部では電話番号・振込先情報・…</p><a href="https://finance.yahoo.co.jp/cm/message/1160004548/fdcf2fbc074828224ca893c4815aa7a3#c20891" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-18</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">山口銀行・もみじ銀行・北九州銀行で個人情報漏洩の恐れ SBIネオバンキングシステムへのサイバー攻撃で銀行アプリを全面停止、口座番号や認証トークンも対象 https:// rocket-boys.co.jp/security-mea sures-lab/ymfg-three-banks-sbi-neobanking-ap…</p><a href="https://mastodon.social/@securityLab_jp/117804153315523207" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-24</span><span class="ev-src">X（旧Twitter） / 一般ユーザー</span><span class="sent-pill sent-pos">ポジティブ</span></div><p class="ev-excerpt">QT @FundYmfg: 山口フィナンシャルグループのYMFGキャピタル（サーチファンド）から、2026年同社Noteで最も読まれた記事として私のインタビュー記事が紹介されています！サーチファンドや中小・中堅企業経営に興味がある方にぜひ読んでもらいたいです！メリークリスマス！🎄 https://t.co/vKalE3…</p><a href="https://x.com/suits_ceo/status/2135902520572780641" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article></div></details>
+    </section>
+    <section id="tab-mcp" class="tab-panel" role="tabpanel">
+      <div class="card" style="margin-bottom:18px"><h3>Claude / ChatGPT × Meltwater MCP でそのまま聞ける3つの質問</h3><p style="margin:0 0 16px;font-size:13px;color:var(--mid)">Meltwater MCP を連携すると、以下のような自然言語の質問に対して、最新の報道・SNS実データに基づいた根拠付きレポートを数秒で生成できます。</p><div class="mcp-grid"><div class="mcp-card"><div class="mcp-num">活用プロンプト 1</div><p class="mcp-text" id="mcp-q-1">12月18日の口座アプリ委託システム不正アクセス報道について、時系列の論調変化と顧客の主な懸念点を要約して</p><button type="button" class="copy-btn" data-copy="mcp-q-1">コピー</button></div><div class="mcp-card"><div class="mcp-num">活用プロンプト 2</div><p class="mcp-text" id="mcp-q-2">愛媛銀行との連携協定解消に対する経済メディアと個人投資家（X・掲示板）の受け止め方の違いを整理して</p><button type="button" class="copy-btn" data-copy="mcp-q-2">コピー</button></div><div class="mcp-card"><div class="mcp-num">活用プロンプト 3</div><p class="mcp-text" id="mcp-q-3">山口FGと九州・中国エリア主要地銀の直近90日間の報道量・ポジティブ比率を比較表にまとめて</p><button type="button" class="copy-btn" data-copy="mcp-q-3">コピー</button></div></div></div>
+      <div class="card"><h3>今後の注目点（2027年Q1に向けたモニタリング指針）</h3><ul class="takeaways"><li>口座アプリ委託システムの復旧・再発防止発信に対する利用者・報道センチメントの回復推移</li><li>金利上昇局面における地銀銘柄・預金金利改定に関する経済メディアの評価</li><li>地域DX・グループ再編テーマでの広報露出とネガティブ連鎖の早期遮断</li></ul></div>
+      <div class="method-box"><strong style="color:var(--ink)">調査方法と出典</strong><br>データ：Meltwater（Meltwater MCP 経由でリアルタイム取得・集計）<br>対象期間：2026年9月25日〜2026年12月24日（過去90日間） ／ 対象エリア：日本国内（JP）<br>検索クエリ：<code>(&quot;山口フィナンシャルグループ&quot; OR &quot;山口FG&quot; OR &quot;Yamaguchi Financial&quot; OR &quot;YMFG&quot;)</code><br>※本ページは公開メディア記事および公開ソーシャル投稿をもとに自動集計したサンプルレポートです。個人アカウント名は「一般ユーザー」として匿名化しています。</div>
+    </section>
+  </div>
+</main>
+<div id="popover-backdrop" class="popover-backdrop" role="dialog" aria-modal="true" aria-labelledby="popover-title"><div class="popover-card"><div class="popover-head"><h4 id="popover-title">指標の算出方法</h4><button type="button" class="popover-close" id="popover-close" aria-label="閉じる">×</button></div><div class="popover-body" id="popover-body"></div></div></div>
+<footer><div class="container foot-inner"><span>データ：Meltwater（2026年9月25日〜2026年12月24日（過去90日間））</span><span>株式会社山口フィナンシャルグループ 向けサンプルレポート</span></div></footer>
+<script>var REPORT_DATA = {"mediaDates": [{"date": "2026-09-21", "count": 14}, {"date": "2026-09-28", "count": 198}, {"date": "2026-10-05", "count": 81}, {"date": "2026-10-12", "count": 24}, {"date": "2026-10-19", "count": 76}, {"date": "2026-10-26", "count": 42}, {"date": "2026-11-02", "count": 94}, {"date": "2026-11-09", "count": 177}, {"date": "2026-11-16", "count": 60}, {"date": "2026-11-23", "count": 17}, {"date": "2026-11-30", "count": 69}, {"date": "2026-12-07", "count": 98}, {"date": "2026-12-14", "count": 117}, {"date": "2026-12-21", "count": 21}], "socialDates": [{"date": "2026-09-21", "count": 63}, {"date": "2026-09-28", "count": 197}, {"date": "2026-10-05", "count": 204}, {"date": "2026-10-12", "count": 113}, {"date": "2026-10-19", "count": 267}, {"date": "2026-10-26", "count": 186}, {"date": "2026-11-02", "count": 85}, {"date": "2026-11-09", "count": 308}, {"date": "2026-11-16", "count": 133}, {"date": "2026-11-23", "count": 59}, {"date": "2026-11-30", "count": 43}, {"date": "2026-12-07", "count": 139}, {"date": "2026-12-14", "count": 240}, {"date": "2026-12-21", "count": 24}], "primary": "#00479D", "secondary": "#002B61", "accent": "#00857C", "infos": {"media": "算出方法：Meltwater ニュース・メディア収録記事のうち、対象クエリに一致する90日間の記事総数（doc count）。\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"山口フィナンシャルグループ\" OR \"山口FG\" OR \"Yamaguchi Financial\" OR \"YMFG\")", "social": "算出方法：X（旧Twitter）・Instagram・YouTube・掲示板・ブログ・口コミ等ソーシャル媒体における90日間の投稿総数（doc count）。\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"山口フィナンシャルグループ\" OR \"山口FG\" OR \"Yamaguchi Financial\" OR \"YMFG\")", "msent": "算出方法：ニュース記事 1,088件に対するMeltwater AI感情判定の構成比。\nポジティブ 48件（4.4%）／中立 1,021件（93.9%）／ネガティブ 19件（1.7%）。\n式：各感情件数 ÷ 報道総数 × 100", "ssent": "算出方法：ソーシャル投稿 2,061件に対するMeltwater AI感情判定の構成比。\nポジティブ 362件（17.6%）／中立 1,587件（77.0%）／ネガティブ 112件（5.4%）。\n式：各感情件数 ÷ SNS総数 × 100"}};
+function renderChart(svgId, tipId, series, color) {
+  var svg = document.getElementById(svgId);
+  var tip = document.getElementById(tipId);
+  if (!svg || !series || !series.length) return;
+  var W = 600, H = 220, padL = 48, padR = 16, padT = 20, padB = 36;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+  var maxVal = Math.max.apply(null, series.map(function(d){ return d.count; }).concat([1]));
+  var stepX = series.length > 1 ? plotW / (series.length - 1) : plotW;
+  var out = '';
+  for (var i = 0; i <= 4; i++) {
+    var y = padT + (plotH * i) / 4;
+    var v = Math.round(maxVal * (1 - i / 4));
+    out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-width="1"/>';
+    out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748B">' + v.toLocaleString() + '</text>';
+  }
+  var pts = series.map(function(d, idx) {
+    return { x: padL + idx * stepX, y: padT + plotH - (d.count / maxVal) * plotH, date: d.date, count: d.count };
+  });
+  var areaPath = 'M ' + pts[0].x + ' ' + (padT + plotH) + ' ' + pts.map(function(p){ return 'L ' + p.x + ' ' + p.y; }).join(' ') + ' L ' + pts[pts.length - 1].x + ' ' + (padT + plotH) + ' Z';
+  var linePath = pts.map(function(p, idx){ return (idx === 0 ? 'M ' : 'L ') + p.x + ' ' + p.y; }).join(' ');
+  out += '<path d="' + areaPath + '" fill="' + color + '" fill-opacity="0.12"/>';
+  out += '<path d="' + linePath + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round"/>';
+  pts.forEach(function(p, idx) {
+    if (idx % 2 === 0 || idx === pts.length - 1) {
+      out += '<text x="' + p.x + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="#64748B">' + p.date.slice(5) + '</text>';
+    }
+    out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="' + color + '" stroke="#fff" stroke-width="1.5" class="pt-dot" data-date="' + p.date + '" data-count="' + p.count + '"/>';
+  });
+  svg.innerHTML = out;
+  svg.querySelectorAll('.pt-dot').forEach(function(dot) {
+    dot.addEventListener('mouseenter', function(e) {
+      var d = dot.getAttribute('data-date');
+      var c = Number(dot.getAttribute('data-count')).toLocaleString();
+      tip.textContent = d + '週：' + c + '件';
+      tip.style.display = 'block';
+      var rect = svg.getBoundingClientRect();
+      tip.style.left = Math.min(rect.width - 130, Math.max(8, e.clientX - rect.left - 45)) + 'px';
+      tip.style.top = Math.max(4, e.clientY - rect.top - 36) + 'px';
+    });
+    dot.addEventListener('mouseleave', function() { tip.style.display = 'none'; });
+  });
+}
+document.querySelectorAll('.tab-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var target = btn.getAttribute('data-tab');
+    document.querySelectorAll('.tab-btn').forEach(function(b) {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(function(p) {
+      p.classList.toggle('active', p.id === 'tab-' + target);
+    });
+  });
+});
+var backdrop = document.getElementById('popover-backdrop');
+var popBody = document.getElementById('popover-body');
+var popTitle = document.getElementById('popover-title');
+var titleMap = {
+  media: 'メディア報道総数の算出方法',
+  social: 'ソーシャル投稿総数の算出方法',
+  msent: '報道センチメントの算出方法',
+  ssent: 'SNSセンチメントの算出方法'
+};
+document.querySelectorAll('.info-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var key = btn.getAttribute('data-info');
+    popTitle.textContent = titleMap[key] || '算出方法';
+    popBody.textContent = REPORT_DATA.infos[key] || '';
+    backdrop.classList.add('open');
+  });
+});
+document.getElementById('popover-close').addEventListener('click', function() { backdrop.classList.remove('open'); });
+backdrop.addEventListener('click', function(e) { if (e.target === backdrop) backdrop.classList.remove('open'); });
+document.querySelectorAll('.copy-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var id = btn.getAttribute('data-copy');
+    var el = document.getElementById(id);
+    if (!el || !navigator.clipboard) return;
+    navigator.clipboard.writeText(el.textContent || '').then(function() {
+      var old = btn.textContent;
+      btn.textContent = 'コピーしました';
+      setTimeout(function() { btn.textContent = old; }, 1500);
+    }).catch(function(){});
+  });
+});
+renderChart('media-chart', 'media-tip', REPORT_DATA.mediaDates, REPORT_DATA.primary);
+renderChart('social-chart', 'social-tip', REPORT_DATA.socialDates, REPORT_DATA.accent);
+</script>
+</body></html>
