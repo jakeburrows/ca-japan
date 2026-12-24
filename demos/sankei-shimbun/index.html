@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>株式会社産経新聞社｜デジタル読者波及＆主催事業インテリジェンス・エディション</title>
+<style>
+  :root {
+    --sk-crimson: #B81924;
+    --sk-crimson-dark: #8C1119;
+    --sk-crimson-soft: #FCEEEF;
+    --sk-ink: #161514;
+    --sk-charcoal: #383431;
+    --sk-muted: #6E6760;
+    --sk-paper: #FAF8F4;
+    --sk-card: #FFFFFF;
+    --sk-rule: #DDD6CC;
+    --sk-gold: #8E6E3B;
+    --sk-pos: #1B6B4A;
+    --font-serif: "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;
+    --font-sans: "Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; background: var(--sk-paper); color: var(--sk-ink); font-family: var(--font-sans); line-height: 1.65; }
+  a { color: var(--sk-crimson-dark); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Broadsheet Masthead */
+  header.masthead {
+    background: #FFFFFF; border-top: 5px solid var(--sk-crimson); border-bottom: 3px double var(--sk-ink);
+  }
+  .masthead-inner {
+    max-width: 1180px; margin: 0 auto; padding: 16px 20px 14px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .mast-left { display: flex; flex-direction: column; gap: 3px; }
+  .mast-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: var(--sk-crimson); }
+  .mast-title { font-family: var(--font-serif); font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: var(--sk-ink); letter-spacing: 0.04em; line-height: 1.15; }
+  .mast-sub { font-size: 12px; color: var(--sk-muted); }
+  .mast-right { display: flex; align-items: center; gap: 10px; }
+  .sample-tag {
+    font-size: 11px; font-weight: 700; color: var(--sk-crimson-dark); background: var(--sk-crimson-soft);
+    border: 1px solid #EABAC0; padding: 2px 10px; border-radius: 2px;
+  }
+  .mw-mark { font-size: 11px; color: var(--sk-muted); font-weight: 600; }
+
+  /* Edition Dateline & Tabs */
+  .edition-nav {
+    background: #FFFFFF; border-bottom: 1px solid var(--sk-rule); position: sticky; top: 0; z-index: 40;
+  }
+  .edition-nav-inner {
+    max-width: 1180px; margin: 0 auto; padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .tab-bar { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    appearance: none; background: transparent; border: none; border-bottom: 3px solid transparent;
+    padding: 13px 16px; font-family: inherit; font-size: 13px; font-weight: 700;
+    color: var(--sk-charcoal); cursor: pointer; white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--sk-crimson); }
+  .tab-btn.active { color: var(--sk-crimson); border-bottom-color: var(--sk-crimson); }
+  .edition-date { font-size: 11.5px; color: var(--sk-muted); padding: 8px 0; }
+  @media (max-width: 820px) { .edition-date { display: none; } }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 56px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Broadsheet Lead Story */
+  .lead-box {
+    background: #FFFFFF; border: 1px solid var(--sk-rule); border-left: 5px solid var(--sk-crimson);
+    padding: 22px 24px; margin-bottom: 20px;
+  }
+  .lead-eyebrow { font-size: 11.5px; font-weight: 800; color: var(--sk-crimson); letter-spacing: 0.08em; margin-bottom: 6px; }
+  .lead-headline { font-family: var(--font-serif); font-size: clamp(20px, 2.7vw, 27px); font-weight: 800; color: var(--sk-ink); line-height: 1.38; margin-bottom: 10px; }
+  .lead-deck { font-size: 13.8px; color: var(--sk-charcoal); max-width: 920px; }
+
+  /* KPI Editorial Grid */
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px;
+  }
+  @media (max-width: 920px) { .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .kpi-row { grid-template-columns: 1fr; } }
+  .kpi-box {
+    background: #FFFFFF; border: 1px solid var(--sk-rule); border-top: 3px solid var(--sk-ink);
+    padding: 16px 18px;
+  }
+  .kpi-box.crimson { border-top-color: var(--sk-crimson); }
+  .kpi-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--sk-charcoal); margin-bottom: 8px; }
+  .kpi-val { font-family: var(--font-serif); font-size: 30px; font-weight: 800; color: var(--sk-ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi-val span { font-family: var(--font-sans); font-size: 13px; font-weight: 700; color: var(--sk-muted); margin-left: 3px; }
+  .kpi-note { font-size: 11.8px; color: var(--sk-muted); margin-top: 7px; }
+
+  .info-btn {
+    appearance: none; border: 1px solid var(--sk-rule); background: var(--sk-paper); color: var(--sk-ink);
+    width: 20px; height: 20px; border-radius: 50%; font-size: 11.5px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .info-btn:hover { background: var(--sk-crimson); color: #fff; border-color: var(--sk-crimson); }
+
+  /* Editorial Section Card */
+  .ed-card {
+    background: #FFFFFF; border: 1px solid var(--sk-rule); padding: 20px 22px; margin-bottom: 20px;
+  }
+  .ed-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    border-bottom: 1px solid var(--sk-rule); padding-bottom: 12px; margin-bottom: 16px;
+  }
+  .ed-title { font-family: var(--font-serif); font-size: 18px; font-weight: 800; color: var(--sk-ink); }
+  .ed-sub { font-size: 12.5px; color: var(--sk-muted); margin-top: 3px; }
+
+  /* Chart */
+  .chart-wrap { position: relative; width: 100%; }
+  .chart-svg { width: 100%; height: auto; display: block; }
+  .chart-tooltip {
+    position: absolute; pointer-events: none; background: var(--sk-ink); color: #FAF8F4;
+    border-left: 3px solid var(--sk-crimson); padding: 8px 12px; font-size: 12px; line-height: 1.45;
+    opacity: 0; transition: opacity .12s; z-index: 20; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+  }
+  .chart-tooltip.visible { opacity: 1; }
+  .caption { font-size: 12px; color: var(--sk-muted); margin-top: 10px; }
+
+  /* 3-Column Broadsheet Insights */
+  .col-3 {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: #FFFFFF; border: 1px solid var(--sk-rule); margin-bottom: 20px;
+  }
+  @media (max-width: 860px) { .col-3 { grid-template-columns: 1fr; } }
+  .col-item { padding: 18px 20px; border-right: 1px solid var(--sk-rule); display: flex; flex-direction: column; gap: 8px; }
+  .col-item:last-child { border-right: none; }
+  @media (max-width: 860px) { .col-item { border-right: none; border-bottom: 1px solid var(--sk-rule); } }
+  .col-kicker { font-size: 11px; font-weight: 800; color: var(--sk-crimson); letter-spacing: 0.06em; }
+  .col-item h3 { font-family: var(--font-serif); font-size: 15.5px; font-weight: 800; color: var(--sk-ink); line-height: 1.42; }
+  .col-item p { font-size: 13px; color: var(--sk-charcoal); }
+  .col-now { margin-top: auto; padding-top: 10px; border-top: 1px dotted var(--sk-rule); font-size: 12.5px; font-weight: 700; color: var(--sk-crimson-dark); }
+
+  /* Split */
+  .split-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .split-2 { grid-template-columns: 1fr; } }
+
+  /* Category SOV */
+  .cat-stack { display: flex; flex-direction: column; gap: 14px; }
+  .cat-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13.5px; margin-bottom: 5px; }
+  .cat-name { font-weight: 700; color: var(--sk-ink); }
+  .cat-stat { font-weight: 800; color: var(--sk-crimson-dark); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 6px; }
+  .bar-bg { height: 11px; background: #EFECE6; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--sk-ink) 0%, var(--sk-crimson) 100%); }
+
+  /* Sentiment */
+  .sent-bar { display: flex; height: 24px; overflow: hidden; margin: 10px 0 14px; }
+  .sent-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .sent-cell { background: var(--sk-paper); border: 1px solid var(--sk-rule); padding: 10px 12px; }
+  .sent-cell .l { font-size: 11.5px; font-weight: 700; color: var(--sk-charcoal); display: flex; justify-content: space-between; align-items: center; }
+  .sent-cell .p { font-family: var(--font-serif); font-size: 21px; font-weight: 800; margin-top: 3px; }
+  .sent-cell .n { font-size: 11.5px; color: var(--sk-muted); }
+
+  /* Outlets */
+  .outlet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; }
+  @media (max-width: 720px) { .outlet-grid { grid-template-columns: 1fr; } }
+  .outlet-card {
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+    border-bottom: 1px solid var(--sk-rule);
+  }
+  .outlet-rk { font-family: var(--font-serif); font-size: 15px; font-weight: 800; color: var(--sk-crimson); width: 26px; flex-shrink: 0; }
+  .outlet-link { font-size: 13.5px; font-weight: 700; color: var(--sk-ink); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .outlet-num { font-size: 13px; font-weight: 800; color: var(--sk-charcoal); font-variant-numeric: tabular-nums; }
+
+  /* Evidence */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .filter-btn {
+    appearance: none; border: 1px solid var(--sk-rule); background: var(--sk-paper); color: var(--sk-charcoal);
+    padding: 6px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .filter-btn.active { background: var(--sk-ink); color: #fff; border-color: var(--sk-ink); }
+
+  .ev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 960px) { .ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .ev-grid { grid-template-columns: 1fr; } }
+  .ev-card {
+    background: #FFFFFF; border: 1px solid var(--sk-rule); display: flex; flex-direction: column;
+  }
+  .ev-img { width: 100%; height: 154px; object-fit: cover; display: block; background: #EFECE6; }
+  .ev-body { padding: 14px 15px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .ev-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; color: var(--sk-muted); flex-wrap: wrap; }
+  .ev-tag { font-size: 10.5px; font-weight: 800; padding: 2px 7px; background: var(--sk-crimson-soft); color: var(--sk-crimson-dark); }
+  .ev-tag.soc { background: var(--sk-ink); color: #FAF8F4; }
+  .ev-title { font-family: var(--font-serif); font-size: 14.5px; font-weight: 800; color: var(--sk-ink); line-height: 1.45; }
+  .ev-snip { font-size: 12.5px; color: var(--sk-charcoal); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .ev-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid #EFECE6; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+
+  /* Prompts */
+  .prompt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 900px) { .prompt-grid { grid-template-columns: 1fr; } }
+  .prompt-card {
+    background: var(--sk-paper); border: 1px solid var(--sk-rule); border-top: 3px solid var(--sk-crimson);
+    padding: 18px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .prompt-card h3 { font-family: var(--font-serif); font-size: 15px; font-weight: 800; color: var(--sk-ink); }
+  .prompt-text { background: #FFFFFF; border: 1px solid var(--sk-rule); padding: 12px; font-size: 12.5px; color: var(--sk-charcoal); line-height: 1.6; }
+  .copy-btn {
+    align-self: flex-start; appearance: none; border: 1px solid var(--sk-ink);
+    background: var(--sk-ink); color: #fff; padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--sk-crimson); border-color: var(--sk-crimson); }
+
+  /* Popover */
+  .popover-backdrop {
+    position: fixed; inset: 0; background: rgba(22,21,20,0.45); display: none;
+    align-items: center; justify-content: center; padding: 20px; z-index: 100;
+  }
+  .popover-backdrop.open { display: flex; }
+  .popover-dialog {
+    background: #FFFFFF; max-width: 500px; width: 100%; padding: 20px 22px;
+    border-top: 4px solid var(--sk-crimson); box-shadow: 0 20px 44px rgba(0,0,0,0.28);
+  }
+  .popover-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .popover-title { font-family: var(--font-serif); font-size: 16px; font-weight: 800; color: var(--sk-ink); }
+  .popover-close { appearance: none; border: none; background: #EFECE6; color: var(--sk-ink); width: 28px; height: 28px; font-size: 16px; cursor: pointer; }
+  .popover-body { font-size: 13px; color: var(--sk-charcoal); line-height: 1.65; }
+  .popover-formula { margin-top: 10px; background: var(--sk-paper); border: 1px solid var(--sk-rule); padding: 10px 12px; font-size: 12.5px; color: var(--sk-ink); font-weight: 600; }
+
+  /* Footer */
+  footer.ed-footer {
+    max-width: 1180px; margin: 0 auto 44px; padding: 22px 24px;
+    background: #FFFFFF; border: 1px solid var(--sk-rule); border-top: 3px double var(--sk-ink);
+    display: grid; grid-template-columns: 1.2fr 1.2fr 0.6fr; gap: 20px; font-size: 12.5px; color: var(--sk-charcoal);
+  }
+  @media (max-width: 820px) { footer.ed-footer { grid-template-columns: 1fr; } }
+  footer h4 { font-family: var(--font-serif); font-size: 14px; font-weight: 800; color: var(--sk-ink); margin-bottom: 6px; }
+  .credit { font-weight: 800; color: var(--sk-crimson-dark); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="mast-left">
+      <span class="mast-kicker">THE SANKEI SHIMBUN｜DIGITAL CONSUMER INTELLIGENCE EDITION</span>
+      <div class="mast-title">株式会社産経新聞社</div>
+      <div class="mast-sub">デジタルビジネス本部 コンシューマービジネス部向け｜報道力＆主催事業 90日間話題構造レポート</div>
+    </div>
+    <div class="mast-right">
+      <span class="sample-tag">サンプル</span>
+      <span class="mw-mark">Powered by Meltwater</span>
+    </div>
+  </div>
+</header>
+
+<div class="edition-nav">
+  <div class="edition-nav-inner">
+    <nav class="tab-bar" role="tablist" aria-label="レポートセクション">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">1. デジタル話題概況</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="sov">2. カテゴリー別SOV &amp; 論調</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="evidence">3. 報道媒体 &amp; 注目コンテンツ</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="prompts">4. デジタルビジネス向けMCPプロンプト</button>
+    </nav>
+    <div class="edition-date">集計期間：2026/09/25〜12/24（90日間・JST）</div>
+  </div>
+</div>
+
+<main>
+  <!-- TAB 1 -->
+  <section id="tab-overview" class="tab-panel active">
+    <div class="lead-box">
+      <div class="lead-eyebrow">HEADLINE INSIGHT // 90-DAY AUDIENCE PULSE</div>
+      <h1 class="lead-headline">文化棋戦・大型展覧会・スポーツ主催事業が、報道と並ぶ「高拡散ファン接点」を形成</h1>
+      <p class="lead-deck">写真クレジット表記（約4.2千件）を除外した全33,097件の言及を分析。リポスト拡散率は62.6%（20,710件）と極めて高く、「文化・囲碁将棋・麻雀などの主催棋戦（22.2%）」が「世論調査・政治報道（20.6%）」を上回る最大の話題カテゴリーとなっています。</p>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-box crimson">
+        <div class="kpi-head">
+          <span>総言及数（90日間）</span>
+          <button type="button" class="info-btn" data-info="total" aria-label="総言及数の算出根拠">i</button>
+        </div>
+        <div class="kpi-val">33,097<span>件</span></div>
+        <div class="kpi-note">写真クレジット約4.2千件除外後・週次合計一致</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-head">
+          <span>週次ピーク言及数</span>
+          <button type="button" class="info-btn" data-info="peak" aria-label="週次ピークの算出根拠">i</button>
+        </div>
+        <div class="kpi-val">6,699<span>件</span></div>
+        <div class="kpi-note">2026/10/19週（全期間の20.2%が集中）</div>
+      </div>
+      <div class="kpi-box crimson">
+        <div class="kpi-head">
+          <span>リポスト・再拡散率</span>
+          <button type="button" class="info-btn" data-info="rt" aria-label="リポスト拡散率の算出根拠">i</button>
+        </div>
+        <div class="kpi-val">62.6<span>%</span></div>
+        <div class="kpi-note">20,710件がSNSで二次拡散（極めて高い伝播力）</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-head">
+          <span>ポジティブ比率</span>
+          <button type="button" class="info-btn" data-info="pos" aria-label="ポジティブ比率の算出根拠">i</button>
+        </div>
+        <div class="kpi-val" style="color:var(--sk-pos)">15.8<span>%</span></div>
+        <div class="kpi-note">5,221件（ネガティブ14.6%を上回る好意優位）</div>
+      </div>
+    </div>
+
+    <div class="ed-card">
+      <div class="ed-head">
+        <div>
+          <h2 class="ed-title">週次言及トレンド（2026/09/21週〜2026/12/21週）</h2>
+          <p class="ed-sub">10/19週（6,699件）、11/23週（4,146件）、12/7週（3,758件）の3度の大きなうねりを記録。報道トピックに加え、宝塚貸切公演や棋戦・展覧会発表が波及を押し上げています。</p>
+        </div>
+        <button type="button" class="info-btn" data-info="trend" aria-label="週次トレンドの算出根拠">i</button>
+      </div>
+      <div class="chart-wrap" id="sk-trend-wrap">
+        <svg id="sk-trend-svg" class="chart-svg" viewBox="0 0 960 300" role="img" aria-label="産経新聞社 週次言及トレンド"></svg>
+        <div id="sk-trend-tip" class="chart-tooltip"></div>
+      </div>
+      <div class="caption">※月曜起点（JST）。最初の「9/21」週（815件）は計測開始日9/25以降の部分週、最終「12/21」週（1,236件）は12/24までの部分週です。</div>
+    </div>
+
+    <div class="col-3">
+      <div class="col-item">
+        <span class="col-kicker">SO WHAT 01｜文化・ファン事業</span>
+        <h3>主催棋戦・宝塚・展覧会が「報道外の新規読者層」を強く惹きつける</h3>
+        <p>文化・囲碁将棋・麻雀（22.2%）とスポーツ・主催イベント（13.8%）の合計パワーは報道領域に匹敵。宝塚貸切公演のX投稿は3,547件の高エンゲージメントを獲得しています。</p>
+        <div class="col-now">Now What：イベント参加・応募ファンをデジタル会員・メルマガ読者へ転換する導線設計にSNS反響データを直結。</div>
+      </div>
+      <div class="col-item">
+        <span class="col-kicker">SO WHAT 02｜62.6%の拡散構造</span>
+        <h3>リポスト比率62.6%は「初動ハブアカウント」の設計次第で到達が跳ねる構造</h3>
+        <p>全言及の6割超が再共有。報道速報やキャンペーン告知において、どのコミュニティが最初に火を付けるかを把握することで、露出効率を大きく高められます。</p>
+        <div class="col-now">Now What：企画発表前の事前告知と当日の拡散ピーク（初動2時間）を定点監視し、記事・チケット施策を機動調整。</div>
+      </div>
+      <div class="col-item">
+        <span class="col-kicker">SO WHAT 03｜多角メディア網</span>
+        <h3>ベースボールチャンネル・サンスポ・iza等グループ＆専門媒体の相乗効果</h3>
+        <p>エディトリアル報道ではベースボールチャンネル（1,749件）を筆頭に、産経新聞ニュース（449件）・iza（323件）・TRILL（145件）まで幅広い読者層へ届いています。</p>
+        <div class="col-now">Now What：媒体別の読者関心差をカテゴリーSOVで可視化し、コンシューマー向け商品・サブスク訴求を最適化。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section id="tab-sov" class="tab-panel">
+    <div class="split-2">
+      <div class="ed-card">
+        <div class="ed-head">
+          <div>
+            <h2 class="ed-title">話題カテゴリー別 Share of Voice（全33,097件比）</h2>
+            <p class="ed-sub">出典タイプではなく6つの報道・事業カテゴリー別に分類。複数カテゴリー該当を含む重複集計です。</p>
+          </div>
+          <button type="button" class="info-btn" data-info="sov" aria-label="カテゴリーSOV算出根拠">i</button>
+        </div>
+        <div class="cat-stack" id="sk-cat-list"></div>
+      </div>
+
+      <div class="ed-card">
+        <div class="ed-head">
+          <div>
+            <h2 class="ed-title">センチメント構成比（評価済み33,096件）</h2>
+            <p class="ed-sub">報道機関として政治・社会議論を含む中でも、ポジティブ（15.8%）がネガティブ（14.6%）を上回る健全なバランスです。</p>
+          </div>
+          <button type="button" class="info-btn" data-info="sent" aria-label="センチメント算出根拠">i</button>
+        </div>
+        <div class="sent-bar">
+          <div style="width:15.8%;background:var(--sk-pos)" title="ポジティブ 15.8%"></div>
+          <div style="width:69.6%;background:#A8A29E" title="ニュートラル 69.6%"></div>
+          <div style="width:14.6%;background:var(--sk-crimson)" title="ネガティブ 14.6%"></div>
+        </div>
+        <div class="sent-grid">
+          <div class="sent-cell">
+            <div class="l"><span>ポジティブ</span><button type="button" class="info-btn" data-info="pos" aria-label="ポジティブ詳細">i</button></div>
+            <div class="p" style="color:var(--sk-pos)">15.8%</div>
+            <div class="n">5,221件</div>
+          </div>
+          <div class="sent-cell">
+            <div class="l"><span>ニュートラル</span><button type="button" class="info-btn" data-info="neu" aria-label="ニュートラル詳細">i</button></div>
+            <div class="p" style="color:#57534E">69.6%</div>
+            <div class="n">23,052件</div>
+          </div>
+          <div class="sent-cell">
+            <div class="l"><span>ネガティブ</span><button type="button" class="info-btn" data-info="neg" aria-label="ネガティブ詳細">i</button></div>
+            <div class="p" style="color:var(--sk-crimson)">14.6%</div>
+            <div class="n">4,823件</div>
+          </div>
+        </div>
+        <div class="caption">※未判定（Unrated）1件を分母から除外し、評価済み33,096件を100%として算出（合計100.0%）。</div>
+
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--sk-rule);font-size:12.8px;color:var(--sk-charcoal);">
+          <strong style="color:var(--sk-ink);">コンシューマービジネス部への示唆：</strong> 政治・世論調査は議論が割れやすい一方、大ゴッホ展・宝塚貸切・全国大学対校男女混合駅伝・高校生ecoアイデアコンテストなどの文化・スポーツ・教育企画は好意度と拡散力が両立するデジタル会員獲得の有力フックです。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section id="tab-evidence" class="tab-panel">
+    <div class="ed-card">
+      <div class="ed-head">
+        <div>
+          <h2 class="ed-title">上位エディトリアル報道媒体 Top 10</h2>
+          <p class="ed-sub">スポーツ専門媒体・自社ニュース網・主要ポータル・女性向けデジタル媒体（TRILL）まで多層的な到達が確認できます。</p>
+        </div>
+        <button type="button" class="info-btn" data-info="outlets" aria-label="報道媒体ランキング算出根拠">i</button>
+      </div>
+      <div class="outlet-grid" id="sk-outlet-grid"></div>
+    </div>
+
+    <div class="ed-card">
+      <div class="ed-head">
+        <div>
+          <h2 class="ed-title">注目コンテンツ・実投稿アーカイブ（全9件・実リンク付き）</h2>
+          <p class="ed-sub">大ゴッホ展、宝塚歌劇貸切公演、大学男女混合駅伝、麻雀女流リーグ、全国カレンダー展・カタログ展など主要トピックの実データ。個人アカウントは「一般ユーザー」として匿名化しています。</p>
+        </div>
+      </div>
+      <div class="filter-bar" id="sk-filter-bar">
+        <button type="button" class="filter-btn active" data-kind="all">すべて（9件）</button>
+        <button type="button" class="filter-btn" data-kind="news">ニュース・リリース（6件）</button>
+        <button type="button" class="filter-btn" data-kind="social">SNS・動画投稿（3件）</button>
+      </div>
+      <div class="ev-grid" id="sk-ev-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4 -->
+  <section id="tab-prompts" class="tab-panel">
+    <div class="ed-card">
+      <div class="ed-head">
+        <div>
+          <h2 class="ed-title">デジタルビジネス本部 コンシューマービジネス部向け Meltwater MCP 実演プロンプト例</h2>
+          <p class="ed-sub">報道力の強化とデジタル読者・イベントファンの拡大を同時に進めるための実践プロンプトです。</p>
+        </div>
+      </div>
+      <div class="prompt-grid">
+        <div class="prompt-card">
+          <h3>① 主催文化・イベント事業のファン拡散ドライバー分析</h3>
+          <div class="prompt-text" id="sk-p1">「大ゴッホ展」および「産経新聞社 宝塚 貸切公演」に関する直近60日間のSNS投稿から、高エンゲージメント投稿の共通要素（出演者・特典・ハッシュタグ・投稿時間帯）を抽出し、デジタル会員獲得キャンペーン向けの訴求案を3点提案してください。</div>
+          <button type="button" class="copy-btn" data-copy="sk-p1">プロンプトをコピー</button>
+        </div>
+        <div class="prompt-card">
+          <h3>② 報道記事の読者関心ギャップ＆続報テーマ発見</h3>
+          <div class="prompt-text" id="sk-p2">直近14日間の「産経新聞」または「FNN 世論調査」に関するSNS議論を分析し、読者が最も強い関心や疑問を示しているサブトピック上位5件と、デジタル版で深掘りすべき解説記事テーマを整理してください。</div>
+          <button type="button" class="copy-btn" data-copy="sk-p2">プロンプトをコピー</button>
+        </div>
+        <div class="prompt-card">
+          <h3>③ 主催スポーツ・棋戦コミュニティの競合SOV比較</h3>
+          <div class="prompt-text" id="sk-p3">直近90日間の「全国大学対校男女混合駅伝」「大阪国際女子マラソン」「麻雀女流リーグ」など主催イベントのSNS話題量とポジティブ比率を整理し、他紙主催イベントと比較した際のファン熱量の強み・改善余地を要約してください。</div>
+          <button type="button" class="copy-btn" data-copy="sk-p3">プロンプトをコピー</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ed-footer">
+  <div>
+    <h4>今後の注目点</h4>
+    <p>2027年1〜2月の大阪国際女子マラソン・全国大学対校男女混合駅伝および大ゴッホ展関連のプロモーション本格化に伴い、SNS拡散率（現在62.6%）と好意度の上昇、ならびにデジタル会員導線への波及に注目です。</p>
+  </div>
+  <div>
+    <h4>調査方法と出典</h4>
+    <p>Meltwater MCP（read-only）により2026年9月25日〜12月24日（JST・90日間）のオンラインニュース・SNS・動画等を集計。「写真：産経新聞社」「©産経新聞社」等の写真クレジット表記（約4.2千件）を除外し、実質的なブランド・事業言及を抽出しています。</p>
+  </div>
+  <div>
+    <h4>データ出典</h4>
+    <p class="credit">データ：Meltwater</p>
+    <p style="margin-top:4px;">サンプルレポート（社内検討用）</p>
+  </div>
+</footer>
+
+<div class="popover-backdrop" id="info-popover" role="dialog" aria-modal="true" aria-labelledby="popover-title">
+  <div class="popover-dialog">
+    <div class="popover-head">
+      <div class="popover-title" id="popover-title">算出根拠</div>
+      <button type="button" class="popover-close" id="popover-close" aria-label="閉じる">×</button>
+    </div>
+    <div class="popover-body" id="popover-body"></div>
+    <div class="popover-formula" id="popover-formula"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const DATA = {"weekly":[{"week_start":"2026-09-21","count":815},{"week_start":"2026-09-28","count":1983},{"week_start":"2026-10-05","count":1471},{"week_start":"2026-10-12","count":2519},{"week_start":"2026-10-19","count":6699},{"week_start":"2026-10-26","count":1757},{"week_start":"2026-11-02","count":892},{"week_start":"2026-11-09","count":1622},{"week_start":"2026-11-16","count":2091},{"week_start":"2026-11-23","count":4146},{"week_start":"2026-11-30","count":2193},{"week_start":"2026-12-07","count":3758},{"week_start":"2026-12-14","count":1915},{"week_start":"2026-12-21","count":1236}],"sentiment":{"counts":{"positive":5221,"neutral":23052,"negative":4823,"unrated":1},"rated_total":33096,"pct_excluding_unrated":{"positive":15.8,"neutral":69.6,"negative":14.6},"pct_sum":100,"method":"Percentages computed on rated mentions only (positive+neutral+negative); unrated/unknown excluded from denominator and stored as raw count."},"categories":[{"category":"文化・囲碁将棋・麻雀などの主催棋戦","count":7342,"share_of_total_pct":22.2,"query":"\"棋戦\" OR \"将棋\" OR \"囲碁\" OR \"麻雀\" OR \"産経新聞社杯\" OR \"十段戦\" OR \"棋聖戦\""},{"category":"世論調査・選挙/政治報道","count":6827,"share_of_total_pct":20.6,"query":"\"世論調査\" OR \"支持率\" OR \"選挙\" OR \"合同調査\""},{"category":"主催イベント・スポーツ大会（マラソン・駅伝）","count":4553,"share_of_total_pct":13.8,"query":"\"主催\" OR \"マラソン\" OR \"駅伝\" OR \"大会\" OR \"大阪国際\""},{"category":"出版・書籍・デジタルメディア","count":3082,"share_of_total_pct":9.3,"query":"\"出版\" OR \"書籍\" OR \"刊\" OR \"デジタル\" OR \"アプリ\" OR \"産経電子版\""},{"category":"社会貢献・支援・教育","count":2758,"share_of_total_pct":8.3,"query":"\"義援金\" OR \"寄付\" OR \"支援\" OR \"高校生\" OR \"教育\" OR \"eco\""},{"category":"賞・コンテスト・表彰","count":2496,"share_of_total_pct":7.5,"query":"\"賞\" OR \"コンテスト\" OR \"表彰\" OR \"コンクール\""}],"outlets":[{"rank":1,"name":"ベースボールチャンネル","url":"http://www.baseballchannel.jp","count":1749},{"rank":2,"name":"産経新聞ニュース","url":"https://www.sankei.com/","count":449},{"rank":3,"name":"iza：イザ！","url":"https://www.iza.ne.jp","count":323},{"rank":4,"name":"みんなの経済新聞ネットワーク","url":"https://keizai.biz","count":291},{"rank":5,"name":"Infoseekニュース","url":"https://news.infoseek.co.jp","count":263},{"rank":6,"name":"Yahoo!ニュース Japan","url":"https://www.yahoo.co.jp","count":234},{"rank":7,"name":"産経新聞 大阪本社版 - Powered by Dow Jones","url":"http://www.sankei.co.jp","count":212},{"rank":8,"name":"産経新聞 東京本社版 - Powered by Dow Jones","url":"http://www.sankei.co.jp","count":152},{"rank":9,"name":"Excite エキサイト","url":"https://www.excite.co.jp","count":147},{"rank":10,"name":"TRILL","url":"https://trilltrill.jp","count":145}],"items":[{"kind":"news","title":"大ゴッホ展 アルルの跳ね橋【東京展】音声ガイドナビゲーターに俳優・阿部寛さんが就任決定！","snippet":"年10月9日（土）～ 2028年1月30日（日） 会場：上野の森美術館（〒110-0007 東京都台東区上野公園1-2） 主催：産経新聞社、TBS、TBSグロウディア、博報堂、上野の森美術館 後援：オランダ王国大使館 協賛：大和証券グループ、大和ハウス工業、湖山医療福祉","url":"https://beauty.oricon.co.jp/pressrelease/3150507/","image_url":"https://prtimes.jp/img/194541/2/thumb/d194541-2-3aadb59e7a221a3f6aac-0.jpg","source_name":"beauty.oricon.co.jp","platform":"news","author":null,"date":"2026-12-24","sentiment":"neutral","reach":37566893,"engagement":null,"verified_on_topic":true},{"kind":"news","title":"「第5回 高校生ecoアイデアコンテスト」開催 ぼくたちの未来を変えるエコな動画作品を募集！","snippet":"フジサンケイグループ「地球環境大賞」×SDGsピースコミュニケーション 産経新聞社（東京都千代田区、社長・羽成哲郎）は、地球環境を守るアイデアを3分動画で表現する「第5回高校生ecoアイデアコンテスト」を開催。作品を募集します。 【公式HP】 https://www.","url":"https://www.oricon.co.jp/pressrelease/3143758/","image_url":"https://prtimes.jp/img/22608/2170/thumb/d22608-2170-dee94074b5006dde1594-0.png","source_name":"oricon.co.jp","platform":"news","author":null,"date":"2026-12-21","sentiment":"neutral","reach":37566893,"engagement":null,"verified_on_topic":true},{"kind":"news","title":"ミサワホーム2027年版「偉人の生涯と筆跡カレンダー」 第78回全国カレンダー展「経済産業大臣賞」受賞","snippet":"）が制作した2027年版カレンダー「偉人の生涯と筆跡カレンダー（アイザック・ニュートン）」が、第78回全国カレンダー展（主催：一般社団法人日本印刷産業連合会、産経新聞社）において、応募作品317点の中から部門賞※1である金賞を受賞しました。さらに、金賞受賞作品から選出される上位賞","url":"https://www.oricon.co.jp/pressrelease/3149661/","image_url":"https://prtimes.jp/img/71302/252/thumb/d71302-252-2cfe7a28728f43b4a0b6-0.jpg","source_name":"oricon.co.jp","platform":"news","author":null,"date":"2026-12-24","sentiment":"neutral","reach":37566893,"engagement":null,"verified_on_topic":true},{"kind":"news","title":"三井倉庫グループの「VALUE REPORT 2026」「SUSTAINABILITY DATABOOK 2026」が「第68回全国カタログ展」で銀賞を受賞","snippet":"コーポレートコミュニケーションツールである「VALUE REPORT 2026」と「SUSTAINABILITY DATABOOK 2026」の2冊が、一般社団法人日本印刷産業連合会と産経新聞社が主催する「第68回全国カタログ展」において「カタログ部門 銀賞」を受賞したことをお知","url":"https://newsdig.tbs.co.jp/articles/prtimes/3174687?display=1","image_url":"https://newsdig.ismcdn.jp/mwimgs/3/9/1200w/img_3960bff606cb91cc40c90d6d19005256104904.jpg","source_name":"newsdig.tbs.co.jp","platform":"news","author":null,"date":"2026-12-22","sentiment":"neutral","reach":31193490,"engagement":null,"verified_on_topic":true},{"kind":"news","title":"装飾めっき、ペットボトルで壁面緑化…「町工場見本市」開幕、独自技術ずらり 18日まで","snippet":"小企業が一堂に会し、独自技術や主力商品を紹介する「第13回町工場見本市」（主催・葛飾区、東京商工会議所葛飾支部、運営・産経新聞社）が16日、江東区の東京ビッグサイトで開幕し、会場は多くの来場者でにぎわった。18日まで。 「サステナブル」をテーマに42社が出展。今回は省エネルギーや","url":"https://news.yahoo.co.jp/articles/abbae5ae9412f0c947be546a86b27252d2b92f81","image_url":null,"source_name":"news.yahoo.co.jp","platform":"news","author":null,"date":"2026-12-16","sentiment":"neutral","reach":121048735,"engagement":null,"verified_on_topic":true,"image_url_unavailable":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261216-00000077-san-000-1-view.jpg?exp=10800","image_note":"Meltwater thumbnail URL returned 404 on verification (expired image); set to null for clean fallback."},{"kind":"news","title":"第7回全国大学対校男女混合駅伝競走大会が来年2月21日開催、大阪・ヤンマースタジアム長居および長居公園内特設コースで","snippet":"前回大会を制した城西大 「第7回全国大学対校男女混合駅伝競走大会」（関西学生陸上競技連盟、関西テレビ放送、産経新聞社主催、住友電工特別協賛）が来年2月21日に大阪・ヤンマースタジアム長居および長居公園内特設コースで開催されることが24日、発表された。22チームが参加し、6区間","url":"https://www.sanspo.com/article/20261224-V5SQMOFT3FP5HKMVCMP3YCHIM4/","image_url":"https://www.sanspo.com/resizer/v2/7CAUF3H7ZBNDLNYQGMXW3FMQS4.jpg?auth=4c8621e1691856931d7780217a93fa812ef853a5879dafef9fb48dd4b76ccd57&quality=50&focal=1647%2C545&width=1200&height=675","source_name":"sanspo.com","platform":"news","author":null,"date":"2026-12-24","sentiment":"neutral","reach":8104950,"engagement":null,"verified_on_topic":true},{"kind":"social","title":"📣受付開始‼️ 【ご招待企画】 産経新聞社の宝塚歌劇貸切公演・第12弾は、月組 東京宝塚劇場公演に決定いたしました。 貸切公演のチケット販売に先がけて「ご招待企画」の受付を開始いたします。 ✨S席(1階）🎫最前列✨ 抽選で2名様（1名様","snippet":"画】 産経新聞社の宝塚歌劇貸切公演・第12弾は、月組 東京宝塚劇場公演に決定いたしました。 貸切公演のチケット販売に先がけて「ご招待企画」の受付を開始いたします。 ✨S席(1階）🎫最前列✨ 抽選で2名様（1名様×2件） #宝塚歌劇 #月組 📍東京宝塚劇場 産経新聞社 #","url":"https://x.com/matisowa2/status/2125926954721526198","image_url":"https://pbs.twimg.com/media/HYDPEpXbgAAafgD.jpg","source_name":"x.com","platform":"twitter","author":"一般ユーザー","date":"2026-11-26","sentiment":"neutral","reach":31883,"engagement":3547,"verified_on_topic":true},{"kind":"social","title":"【愛知】 🎨✨いよいよ明日から開催✨🎨 「『木梨憲武展－TOUCH』SERENDIPITY－意味ある偶然」 🎨✨ 木梨憲武の自由な発想が生み出す、ワクワクいっぱいのアートの世界！ 色鮮やかで個性あふれる絵画をはじめ、今回の巡回展の新作","snippet":":30まで 会 場 ： 松坂屋美術館 名古屋市中区栄3-16-1 松坂屋名古屋店 南館7階 主 催 ： 松坂屋美術館、東海テレビ放送、ラン 特別協力 ： 一般財団法人 木梨財団 協 力 ： アートトランジット 企画制作 ： 産経新聞社 #松坂屋 #木梨憲武展 #木梨憲武 #展覧会","url":"https://www.instagram.com/reel/DejiY2wTkqN/","image_url":null,"source_name":"instagram.com","platform":"instagram","author":"一般ユーザー","date":"2026-10-16","sentiment":"positive","reach":649,"engagement":2929,"verified_on_topic":true},{"kind":"social","title":"【生中継】産経新聞社杯争奪 麻雀女流リーグ2027［セプター・リーグ予選第１１節］【無料放送】","snippet":"産経新聞社杯争奪 麻雀女流リーグ2026。「産経新聞社杯」争奪の、チーム戦と個人戦の2部門で行われる唯一の女流麻雀タイトル戦。 今期の参加はオーブ・リーグ24、セプター・リーグ68の計92チーム。今節はセプター・リーグ【グループ１１】【グループ４】を放送","url":"https://www.youtube.com/watch?v=_-l6GvdthYk","image_url":"https://i4.ytimg.com/vi/_-l6GvdthYk/hqdefault.jpg","source_name":"youtube.com","platform":"youtube","author":"一般ユーザー","date":"2026-12-17","sentiment":"neutral","reach":316000,"engagement":123,"verified_on_topic":true}],"total":33097,"peak":{"week_start":"2026-10-19","count":6699},"rtCount":20710,"rtPct":62.6};
+
+  const INFO_MAP = {
+    total: {
+      title: "総言及数（33,097件）の算出根拠",
+      body: "2026/09/25〜2026/12/24（JST・90日間）の「産経新聞社」言及から、写真クレジット表記（「写真：産経新聞社」等、約4.2千件）を除外した実質言及数です。",
+      formula: "週次14バケット合計：815+1983+1471+2519+6699+1757+892+1622+2091+4146+2193+3758+1915+1236 = 33,097件"
+    },
+    peak: {
+      title: "週次ピーク（6,699件）の算出根拠",
+      body: "月曜起点の週次バケット全14週のうち最大値を記録した週です。次点は11/23週（4,146件）、12/7週（3,758件）です。",
+      formula: "最大週 = 2026/10/19週：6,699件（総言及数33,097件の20.2%）"
+    },
+    rt: {
+      title: "リポスト・再拡散率（62.6%）の算出根拠",
+      body: "総言及数に占めるリポスト／再共有投稿の割合です。報道記事の共有と主催イベント告知の拡散が寄与しています。",
+      formula: "20,710件 ÷ 33,097件 = 62.57% → 62.6%"
+    },
+    pos: {
+      title: "ポジティブ比率（15.8%）の算出根拠",
+      body: "未判定（Unrated）1件を分母から除外し、評価済み33,096件を母数として算出しています。",
+      formula: "5,221件 ÷ 33,096件（評価済み合計：Pos 5,221 + Neu 23,052 + Neg 4,823）= 15.78% → 15.8%（未判定1件除外）"
+    },
+    neu: {
+      title: "ニュートラル比率（69.6%）の算出根拠",
+      body: "ニュース記事・イベント案内など事実ベースの発信が大半を占めています。",
+      formula: "23,052件 ÷ 33,096件（評価済み合計）= 69.65% → 69.6%（未判定1件除外）"
+    },
+    neg: {
+      title: "ネガティブ比率（14.6%）の算出根拠",
+      body: "評価済み33,096件に占めるネガティブ判定の割合です。",
+      formula: "4,823件 ÷ 33,096件（評価済み合計）= 14.57% → 14.6%（未判定1件除外）"
+    },
+    sent: {
+      title: "センチメント構成比の算出方法",
+      body: "全33,097件から未判定（Unrated）1件を除外した33,096件を分母とし、小数第1位で算出しています（合計100.0%）。",
+      formula: "Pos 15.8%（5,221件）+ Neu 69.6%（23,052件）+ Neg 14.6%（4,823件）= 100.0%（母数33,096件、除外：未判定1件）"
+    },
+    trend: {
+      title: "週次言及トレンドの集計ルール",
+      body: "日本標準時（JST）の月曜起点で14バケットに集計。最初の9/21週（9/25〜）と最終の12/21週（〜12/24）は部分週です。",
+      formula: "全14週合計 = 33,097件（ピーク：2026/10/19週 6,699件）"
+    },
+    sov: {
+      title: "カテゴリー別SOVの算出方法",
+      body: "出典タイプではなく6つの報道・事業カテゴリー別にBoolean集計し、総言及数33,097件に対する比率を算出しています（複数カテゴリー重複あり）。",
+      formula: "各カテゴリー比率（%）= 該当件数 ÷ 33,097件 × 100"
+    },
+    outlets: {
+      title: "上位エディトリアル報道媒体ランキングの算出根拠",
+      body: "ニュース・報道ドメイン別の記事掲載数Top 10です。純粋な編集報道力を評価するため、note.com / note.jpは本ランキングから除外しています（総言及数33,097件には含まれます）。",
+      formula: "エディトリアル報道媒体 Top 10（note.com / note.jp除外：本期間の上位除外該当0件）"
+    }
+  };
+
+  // Tabs
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const panels = document.querySelectorAll(".tab-panel");
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab");
+      tabBtns.forEach(b => { b.classList.toggle("active", b === btn); b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+      panels.forEach(p => p.classList.toggle("active", p.id === "tab-" + target));
+    });
+  });
+
+  // Popover
+  const backdrop = document.getElementById("info-popover");
+  const popTitle = document.getElementById("popover-title");
+  const popBody = document.getElementById("popover-body");
+  const popFormula = document.getElementById("popover-formula");
+  const popClose = document.getElementById("popover-close");
+
+  function openInfo(key, custom) {
+    const d = custom || INFO_MAP[key];
+    if (!d) return;
+    popTitle.textContent = d.title;
+    popBody.textContent = d.body;
+    popFormula.textContent = d.formula;
+    backdrop.classList.add("open");
+  }
+  function closeInfo() { backdrop.classList.remove("open"); }
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".info-btn");
+    if (!btn) return;
+    const key = btn.getAttribute("data-info");
+    if (key === "cat") {
+      const idx = Number(btn.getAttribute("data-cat-idx"));
+      const c = DATA.categories[idx];
+      openInfo(null, {
+        title: "カテゴリー「" + c.category + "」の算出根拠",
+        body: "全33,097件のうち、本カテゴリーのキーワード条件に合致した言及の割合です（他カテゴリーとの重複あり）。",
+        formula: c.count.toLocaleString() + "件 ÷ 33,097件 = " + c.share_of_total_pct.toFixed(1) + "%"
+      });
+    } else {
+      openInfo(key);
+    }
+  });
+  popClose.addEventListener("click", closeInfo);
+  backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeInfo(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeInfo(); });
+
+  // Broadsheet Area+Marker SVG Chart
+  function fmtAxis(iso) { const p = iso.split("-"); return Number(p[1]) + "/" + Number(p[2]); }
+  function fmtTip(iso, idx, len) {
+    const base = iso.replace(/-/g, "/") + "週";
+    if (idx === 0) return base + "（部分週：9/25〜）";
+    if (idx === len - 1) return base + "（部分週：〜12/24）";
+    return base;
+  }
+
+  const svg = document.getElementById("sk-trend-svg");
+  const tip = document.getElementById("sk-trend-tip");
+  const W = 960, H = 300, padL = 58, padR = 26, padT = 28, padB = 42;
+  const chartW = W - padL - padR, chartH = H - padT - padB;
+  const maxVal = 7200;
+  const pts = DATA.weekly.map((w, i) => ({
+    ...w,
+    x: padL + (i / (DATA.weekly.length - 1)) * chartW,
+    y: padT + chartH - (w.count / maxVal) * chartH,
+    idx: i
+  }));
+
+  let s = '<defs><linearGradient id="skGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B81924" stop-opacity="0.24"/><stop offset="100%" stop-color="#B81924" stop-opacity="0.02"/></linearGradient></defs>';
+  [0, 2000, 4000, 6000].forEach(v => {
+    const y = padT + chartH - (v / maxVal) * chartH;
+    s += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E7E1D8"/>';
+    s += '<text x="' + (padL - 10) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#6E6760">' + v.toLocaleString() + '</text>';
+  });
+  const line = pts.map((p, i) => (i === 0 ? "M" : "L") + p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ");
+  const area = line + " L" + pts[pts.length - 1].x.toFixed(1) + "," + (padT + chartH) + " L" + pts[0].x.toFixed(1) + "," + (padT + chartH) + " Z";
+  s += '<path d="' + area + '" fill="url(#skGrad)"/>';
+  s += '<path d="' + line + '" fill="none" stroke="#B81924" stroke-width="3" stroke-linejoin="round"/>';
+
+  pts.forEach((p, i) => {
+    const isPeak = p.week_start === DATA.peak.week_start;
+    const isPartial = i === 0 || i === pts.length - 1;
+    s += '<text x="' + p.x.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="11" fill="' + (isPeak ? "#8C1119" : "#57534E") + '" font-weight="' + (isPeak ? "800" : "600") + '">' + fmtAxis(p.week_start) + '</text>';
+    if (isPeak) {
+      s += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 12) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8C1119">最大 6,699件</text>';
+    }
+    s += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (isPeak ? 6.5 : 4.5) + '" fill="' + (isPartial ? "#FFFFFF" : (isPeak ? "#B81924" : "#161514")) + '" stroke="#B81924" stroke-width="2" class="sk-dot" data-idx="' + i + '" style="cursor:pointer"/>';
+  });
+  svg.innerHTML = s;
+
+  svg.querySelectorAll(".sk-dot").forEach(dot => {
+    dot.addEventListener("mouseenter", () => {
+      const i = Number(dot.getAttribute("data-idx"));
+      const p = pts[i];
+      tip.innerHTML = "<strong>" + fmtTip(p.week_start, i, pts.length) + "</strong><br>言及数：<strong>" + p.count.toLocaleString() + "件</strong>";
+      const rect = svg.getBoundingClientRect();
+      const lx = (p.x / W) * rect.width;
+      const ty = (p.y / H) * rect.height;
+      tip.style.left = Math.min(Math.max(lx - 70, 8), rect.width - 175) + "px";
+      tip.style.top = Math.max(ty - 58, 4) + "px";
+      tip.classList.add("visible");
+    });
+    dot.addEventListener("mouseleave", () => tip.classList.remove("visible"));
+  });
+
+  // Categories
+  document.getElementById("sk-cat-list").innerHTML = DATA.categories.map((c, idx) => {
+    const pctW = Math.min(100, (c.share_of_total_pct / 25) * 100);
+    return '<div>' +
+      '<div class="cat-line">' +
+        '<span class="cat-name">' + c.category + '</span>' +
+        '<span class="cat-stat">' + c.share_of_total_pct.toFixed(1) + '%（' + c.count.toLocaleString() + '件）' +
+          '<button type="button" class="info-btn" data-info="cat" data-cat-idx="' + idx + '" aria-label="算出根拠">i</button>' +
+        '</span>' +
+      '</div>' +
+      '<div class="bar-bg"><div class="bar-fill" style="width:' + pctW.toFixed(1) + '%"></div></div>' +
+    '</div>';
+  }).join("");
+
+  // Outlets
+  document.getElementById("sk-outlet-grid").innerHTML = DATA.outlets.map(o =>
+    '<div class="outlet-card">' +
+      '<span class="outlet-rk">' + o.rank + '</span>' +
+      (o.url ? '<a class="outlet-link" href="' + o.url.replace(/^http:\/\//, 'https://') + '" target="_blank" rel="noopener">' + o.name + '</a>' : '<span class="outlet-link">' + o.name + '</span>') +
+      '<span class="outlet-num">' + o.count.toLocaleString() + '件</span>' +
+    '</div>'
+  ).join("");
+
+  // Evidence
+  const evGrid = document.getElementById("sk-ev-grid");
+  function renderEvidence(kind) {
+    const list = kind === "all" ? DATA.items : DATA.items.filter(it => it.kind === kind);
+    evGrid.innerHTML = list.map(it => {
+      const isSoc = it.kind === "social";
+      const img = it.image_url ? '<img class="ev-img" src="' + it.image_url + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '';
+      const src = isSoc ? (it.author || "一般ユーザー") : it.source_name;
+      const stat = isSoc && it.engagement ? ("反応 " + it.engagement.toLocaleString()) : (it.reach ? ("推定リーチ " + Math.round(it.reach / 10000).toLocaleString() + "万") : "");
+      return '<article class="ev-card">' +
+        img +
+        '<div class="ev-body">' +
+          '<div class="ev-meta">' +
+            '<span class="ev-tag ' + (isSoc ? "soc" : "") + '">' + (isSoc ? it.platform.toUpperCase() : "NEWS") + '</span>' +
+            '<span>' + it.date + '｜' + src + '</span>' +
+          '</div>' +
+          '<h3 class="ev-title">' + it.title + '</h3>' +
+          '<p class="ev-snip">' + (it.snippet || "") + '</p>' +
+          '<div class="ev-foot">' +
+            '<span style="color:#6E6760">' + stat + '</span>' +
+            '<a href="' + it.url + '" target="_blank" rel="noopener" style="font-weight:700">記事・投稿を開く →</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+  renderEvidence("all");
+
+  document.getElementById("sk-filter-bar").addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    document.querySelectorAll("#sk-filter-bar .filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+    renderEvidence(btn.getAttribute("data-kind"));
+  });
+
+  // Copy
+  document.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-copy");
+      const text = document.getElementById(id).textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      const orig = btn.textContent;
+      btn.textContent = "コピーしました";
+      setTimeout(() => { btn.textContent = orig; }, 1500);
+    });
+  });
+})();
+</script>
+</body>
+</html>

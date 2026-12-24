@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>株式会社時事通信社｜編集局向け 報道波及＆SNSインテリジェンス・ターミナル</title>
+<style>
+  :root {
+    --jiji-navy: #0B1F3A;
+    --jiji-navy-mid: #16355E;
+    --jiji-blue: #1D63B8;
+    --jiji-cyan: #0EA5E9;
+    --jiji-silver: #EEF2F7;
+    --jiji-surface: #FFFFFF;
+    --jiji-border: #CBD5E1;
+    --jiji-ink: #0F172A;
+    --jiji-slate: #475569;
+    --jiji-muted: #64748B;
+    --jiji-pos: #0D7A5F;
+    --jiji-neg: #B91C1C;
+    --font-sans: "Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; background: var(--jiji-silver); color: var(--jiji-ink); font-family: var(--font-sans); line-height: 1.6; }
+  a { color: var(--jiji-blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Wire-service top dateline bar */
+  .wire-bar {
+    background: var(--jiji-navy); color: #CBD5E1; font-family: var(--font-mono);
+    font-size: 11px; padding: 6px 20px; border-bottom: 1px solid #1E3A5F;
+  }
+  .wire-bar-inner {
+    max-width: 1220px; margin: 0 auto; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .wire-live { color: #38BDF8; font-weight: 700; }
+
+  header.wire-header {
+    background: #FFFFFF; border-bottom: 2px solid var(--jiji-navy); position: sticky; top: 0; z-index: 40;
+  }
+  .header-inner {
+    max-width: 1220px; margin: 0 auto; padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand-left { display: flex; align-items: center; gap: 14px; }
+  .jiji-emblem {
+    display: flex; flex-direction: column; justify-content: center;
+    border-left: 4px solid var(--jiji-blue); padding-left: 11px;
+  }
+  .jiji-emblem .en { font-family: var(--font-mono); font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--jiji-blue); }
+  .jiji-emblem .ja { font-size: 17px; font-weight: 800; color: var(--jiji-navy); letter-spacing: 0.04em; line-height: 1.2; }
+  .header-sub { font-size: 12px; color: var(--jiji-slate); border-left: 1px solid var(--jiji-border); padding-left: 14px; }
+  @media (max-width: 720px) { .header-sub { border-left: none; padding-left: 0; } }
+  .brand-right { display: flex; align-items: center; gap: 10px; }
+  .sample-badge {
+    font-size: 11px; font-weight: 700; color: var(--jiji-navy); background: #E2E8F0;
+    border: 1px solid #94A3B8; padding: 2px 9px; border-radius: 3px;
+  }
+  .mw-mark { font-size: 11px; color: var(--jiji-muted); font-weight: 600; }
+
+  /* Shell layout */
+  .shell { max-width: 1220px; margin: 22px auto 48px; padding: 0 20px; }
+
+  /* Executive Terminal Banner */
+  .desk-banner {
+    background: var(--jiji-navy); color: #F8FAFC; border-radius: 6px; padding: 24px 26px;
+    border-left: 6px solid var(--jiji-cyan); margin-bottom: 18px;
+    display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; align-items: center;
+  }
+  @media (max-width: 860px) { .desk-banner { grid-template-columns: 1fr; } }
+  .desk-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: #7DD3FC; margin-bottom: 8px; }
+  .desk-banner h1 { font-size: clamp(20px, 2.6vw, 26px); font-weight: 800; line-height: 1.35; margin-bottom: 10px; }
+  .desk-banner p { font-size: 13.5px; color: #CBD5E1; }
+  .desk-specs {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(148,163,184,0.28);
+    border-radius: 4px; padding: 14px 16px; font-size: 12px; color: #E2E8F0;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .spec-row { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(148,163,184,0.16); padding-bottom: 5px; }
+  .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .spec-k { color: #94A3B8; font-family: var(--font-mono); font-size: 11px; }
+  .spec-v { font-weight: 700; text-align: right; }
+
+  /* Tabs */
+  .tab-bar {
+    display: flex; gap: 4px; border-bottom: 2px solid var(--jiji-border); margin-bottom: 20px; overflow-x: auto; scrollbar-width: none;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    appearance: none; background: #E2E8F0; color: var(--jiji-slate); border: 1px solid var(--jiji-border);
+    border-bottom: none; border-radius: 5px 5px 0 0; padding: 10px 18px;
+    font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .tab-btn:hover { background: #F1F5F9; color: var(--jiji-navy); }
+  .tab-btn.active { background: var(--jiji-navy); color: #FFFFFF; border-color: var(--jiji-navy); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Telemetry KPI Strip */
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: #FFFFFF; border: 1px solid var(--jiji-border); border-radius: 6px;
+    margin-bottom: 18px; overflow: hidden;
+  }
+  @media (max-width: 900px) { .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .kpi-strip { grid-template-columns: 1fr; } }
+  .kpi-cell { padding: 18px 20px; border-right: 1px solid var(--jiji-border); }
+  .kpi-cell:last-child { border-right: none; }
+  @media (max-width: 900px) { .kpi-cell { border-bottom: 1px solid var(--jiji-border); } }
+  .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; color: var(--jiji-slate); margin-bottom: 6px; }
+  .kpi-num { font-family: var(--font-mono); font-size: 28px; font-weight: 800; color: var(--jiji-navy); line-height: 1.15; }
+  .kpi-num span { font-family: var(--font-sans); font-size: 13px; font-weight: 700; color: var(--jiji-slate); margin-left: 3px; }
+  .kpi-desc { font-size: 11.5px; color: var(--jiji-muted); margin-top: 6px; }
+
+  .info-btn {
+    appearance: none; border: 1px solid #94A3B8; background: #F1F5F9; color: var(--jiji-navy);
+    width: 19px; height: 19px; border-radius: 3px; font-size: 11px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .info-btn:hover { background: var(--jiji-navy); color: #fff; border-color: var(--jiji-navy); }
+
+  /* Terminal Panel */
+  .panel {
+    background: var(--jiji-surface); border: 1px solid var(--jiji-border); border-radius: 6px;
+    padding: 20px 22px; margin-bottom: 18px;
+  }
+  .panel-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid #E2E8F0;
+  }
+  .panel-title { font-size: 15.5px; font-weight: 800; color: var(--jiji-navy); }
+  .panel-sub { font-size: 12.5px; color: var(--jiji-muted); margin-top: 3px; }
+
+  /* Chart */
+  .chart-wrap { position: relative; width: 100%; }
+  .chart-svg { width: 100%; height: auto; display: block; }
+  .chart-tooltip {
+    position: absolute; pointer-events: none; background: var(--jiji-navy); color: #F8FAFC;
+    border: 1px solid var(--jiji-cyan); padding: 8px 12px; border-radius: 4px;
+    font-size: 12px; line-height: 1.45; opacity: 0; transition: opacity .12s; z-index: 20; white-space: nowrap;
+  }
+  .chart-tooltip.visible { opacity: 1; }
+  .footnote { font-size: 12px; color: var(--jiji-muted); margin-top: 10px; }
+
+  /* Wire Dispatch Insights */
+  .dispatch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 860px) { .dispatch-grid { grid-template-columns: 1fr; } }
+  .dispatch-card {
+    background: #FFFFFF; border: 1px solid var(--jiji-border); border-top: 3px solid var(--jiji-navy);
+    border-radius: 5px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .dispatch-code { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--jiji-blue); }
+  .dispatch-card h3 { font-size: 14.5px; font-weight: 800; color: var(--jiji-navy); line-height: 1.4; }
+  .dispatch-card p { font-size: 13px; color: var(--jiji-slate); }
+  .dispatch-next { margin-top: auto; padding-top: 9px; border-top: 1px solid #E2E8F0; font-size: 12.5px; font-weight: 700; color: var(--jiji-navy-mid); }
+
+  /* Split grid */
+  .split-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .split-2 { grid-template-columns: 1fr; } }
+
+  /* Category SOV table-bars */
+  .cat-table { display: flex; flex-direction: column; gap: 14px; }
+  .cat-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 5px; }
+  .cat-label { font-weight: 700; color: var(--jiji-ink); }
+  .cat-metric { font-family: var(--font-mono); font-weight: 700; color: var(--jiji-navy); display: inline-flex; align-items: center; gap: 6px; }
+  .bar-bg { height: 10px; background: #E2E8F0; border-radius: 2px; overflow: hidden; }
+  .bar-fg { height: 100%; background: linear-gradient(90deg, var(--jiji-navy) 0%, var(--jiji-blue) 100%); }
+
+  /* Sentiment */
+  .sent-track { display: flex; height: 22px; border-radius: 3px; overflow: hidden; margin: 10px 0 14px; }
+  .sent-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .sent-item { background: #F8FAFC; border: 1px solid var(--jiji-border); border-radius: 4px; padding: 10px 12px; }
+  .sent-item .t { font-size: 11.5px; font-weight: 700; color: var(--jiji-slate); display: flex; justify-content: space-between; align-items: center; }
+  .sent-item .v { font-family: var(--font-mono); font-size: 20px; font-weight: 800; margin-top: 3px; }
+  .sent-item .c { font-size: 11.5px; color: var(--jiji-muted); }
+
+  /* Outlets table */
+  .outlet-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .outlet-table th, .outlet-table td { padding: 9px 10px; border-bottom: 1px solid #E2E8F0; text-align: left; }
+  .outlet-table th { font-size: 11.5px; color: var(--jiji-muted); font-weight: 700; background: #F8FAFC; }
+  .outlet-table td.num { font-family: var(--font-mono); font-weight: 700; text-align: right; color: var(--jiji-navy); }
+  .outlet-table td.rk { font-family: var(--font-mono); font-weight: 800; color: var(--jiji-blue); width: 40px; }
+
+  /* Featured articles */
+  .wire-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 780px) { .wire-grid { grid-template-columns: 1fr; } }
+  .wire-item {
+    background: #FFFFFF; border: 1px solid var(--jiji-border); border-radius: 5px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .wire-thumb { width: 100%; height: 150px; object-fit: cover; display: block; background: #E2E8F0; }
+  .wire-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .wire-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: var(--jiji-muted); font-family: var(--font-mono); flex-wrap: wrap; }
+  .wire-tag { background: #E0F2FE; color: #0369A1; font-weight: 700; padding: 2px 7px; border-radius: 3px; font-size: 10.5px; }
+  .wire-tag.video { background: #0B1F3A; color: #7DD3FC; }
+  .wire-title { font-size: 14.5px; font-weight: 800; color: var(--jiji-navy); line-height: 1.45; }
+  .wire-snip { font-size: 12.5px; color: var(--jiji-slate); }
+  .wire-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+
+  /* Prompts */
+  .prompt-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 900px) { .prompt-list { grid-template-columns: 1fr; } }
+  .prompt-item {
+    background: #F8FAFC; border: 1px solid var(--jiji-border); border-top: 3px solid var(--jiji-blue);
+    border-radius: 5px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .prompt-item h3 { font-size: 14px; font-weight: 800; color: var(--jiji-navy); }
+  .prompt-code { background: #FFFFFF; border: 1px solid var(--jiji-border); padding: 11px; border-radius: 4px; font-size: 12.5px; color: var(--jiji-ink); line-height: 1.6; }
+  .copy-btn {
+    align-self: flex-start; appearance: none; border: 1px solid var(--jiji-navy);
+    background: var(--jiji-navy); color: #fff; padding: 6px 12px; border-radius: 4px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--jiji-blue); border-color: var(--jiji-blue); }
+
+  /* Popover */
+  .popover-backdrop {
+    position: fixed; inset: 0; background: rgba(11,31,58,0.45); display: none;
+    align-items: center; justify-content: center; padding: 20px; z-index: 100;
+  }
+  .popover-backdrop.open { display: flex; }
+  .popover-box {
+    background: #FFFFFF; border-radius: 6px; max-width: 500px; width: 100%;
+    padding: 20px 22px; border-top: 4px solid var(--jiji-navy); box-shadow: 0 20px 44px rgba(0,0,0,0.28);
+  }
+  .popover-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .popover-title { font-size: 15px; font-weight: 800; color: var(--jiji-navy); }
+  .popover-close { appearance: none; border: none; background: #E2E8F0; color: var(--jiji-navy); width: 28px; height: 28px; border-radius: 4px; font-size: 16px; cursor: pointer; }
+  .popover-body { font-size: 13px; color: var(--jiji-slate); line-height: 1.65; }
+  .popover-formula { margin-top: 10px; background: #F1F5F9; border: 1px solid var(--jiji-border); padding: 10px 12px; border-radius: 4px; font-family: var(--font-mono); font-size: 12px; color: var(--jiji-navy); }
+
+  /* Footer */
+  footer.wire-footer {
+    max-width: 1220px; margin: 0 auto 40px; padding: 20px 24px;
+    background: #FFFFFF; border: 1px solid var(--jiji-border); border-top: 3px solid var(--jiji-navy);
+    border-radius: 6px; display: grid; grid-template-columns: 1.2fr 1.2fr 0.6fr; gap: 20px; font-size: 12.5px; color: var(--jiji-slate);
+  }
+  @media (max-width: 820px) { footer.wire-footer { grid-template-columns: 1fr; } }
+  footer h4 { font-size: 13px; font-weight: 800; color: var(--jiji-navy); margin-bottom: 6px; }
+  .credit { font-weight: 800; color: var(--jiji-navy); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wire-bar">
+  <div class="wire-bar-inner">
+    <span><span class="wire-live">● WIRE MONITOR</span>｜JIJI PRESS EDITORIAL &amp; SYNDICATION INTELLIGENCE</span>
+    <span>WINDOW: 2026-09-25 TO 2026-12-24 (90D / JST)</span>
+  </div>
+</div>
+
+<header class="wire-header">
+  <div class="header-inner">
+    <div class="brand-left">
+      <div class="jiji-emblem">
+        <span class="en">JIJI PRESS</span>
+        <span class="ja">株式会社時事通信社</span>
+      </div>
+      <div class="header-sub">編集局総務・解説委員向け｜報道波及・配信網SNSインテリジェンス</div>
+    </div>
+    <div class="brand-right">
+      <span class="sample-badge">サンプル</span>
+      <span class="mw-mark">Powered by Meltwater</span>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <section class="desk-banner">
+    <div>
+      <div class="desk-kicker">EDITORIAL DESK BRIEFING // 90-DAY HEADLINE-SCOPE ANALYSIS</div>
+      <h1>「報道を広げる」ための波及構造可視化：年末企画と国際配信網が牽引するブランド到達力</h1>
+      <p>配信クレジットを含む全文（約40.9万件）から、時事通信社そのものを主題とする見出し言及3,093件を精密抽出。12月中旬の「2026年十大ニュース」およびPR Newswire×Yahoo! JAPAN News配信網拡大による大きな報道波及（456件）と、平常時の受賞・教育・事業提携テーマの広がりを整理しました。</p>
+    </div>
+    <div class="desk-specs">
+      <div class="spec-row"><span class="spec-k">TARGET SCOPE</span><span class="spec-v">見出し主題抽出（3,093件）</span></div>
+      <div class="spec-row"><span class="spec-k">RAW FULL-TEXT</span><span class="spec-v">約40.9万件（配信クレジット含む）</span></div>
+      <div class="spec-row"><span class="spec-k">EDITORIAL PEAK</span><span class="spec-v">2026/12/14週（456件）</span></div>
+      <div class="spec-row"><span class="spec-k">RATED RATIO</span><span class="spec-v">100.0%（未判定0件）</span></div>
+    </div>
+  </section>
+
+  <nav class="tab-bar" role="tablist" aria-label="レポートセクション">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="pulse">1. 報道波及サマリー</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="themes">2. テーマ別SOV &amp; 論調</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="outlets">3. 配信到達媒体 &amp; 注目記事</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="prompts">4. 編集局向けMCPプロンプト</button>
+  </nav>
+
+  <!-- TAB 1 -->
+  <section id="tab-pulse" class="tab-panel active">
+    <div class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="kpi-top">
+          <span>見出し主題言及数</span>
+          <button type="button" class="info-btn" data-info="total" aria-label="見出し主題言及数の算出根拠">i</button>
+        </div>
+        <div class="kpi-num">3,093<span>件</span></div>
+        <div class="kpi-desc">週次14バケット合計と完全一致</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-top">
+          <span>週次最大／報道企画ピーク</span>
+          <button type="button" class="info-btn" data-info="peak" aria-label="週次ピークの算出根拠">i</button>
+        </div>
+        <div class="kpi-num">456<span>件</span></div>
+        <div class="kpi-desc">12/14週（十大ニュース・配信提携）／全体最大11/2週 1,936件</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-top">
+          <span>ポジティブ比率</span>
+          <button type="button" class="info-btn" data-info="pos" aria-label="ポジティブ比率の算出根拠">i</button>
+        </div>
+        <div class="kpi-num" style="color:var(--jiji-pos)">16.1<span>%</span></div>
+        <div class="kpi-desc">498件（受賞・教育奨励賞・国際提携）</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-top">
+          <span>ネガティブ比率</span>
+          <button type="button" class="info-btn" data-info="neg" aria-label="ネガティブ比率の算出根拠">i</button>
+        </div>
+        <div class="kpi-num" style="color:var(--jiji-neg)">13.0<span>%</span></div>
+        <div class="kpi-desc">402件（一時的対応ピークを含む全期間）</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">週次言及トレンド（2026/09/21週〜2026/12/21週）</div>
+          <div class="panel-sub">11/2週の一時的な報道・対応関連ピーク（1,936件）を除くと、12/14週の「2026年十大ニュース」およびPR Newswire提携発表（456件）が最大の編集・事業波及を形成。</div>
+        </div>
+        <button type="button" class="info-btn" data-info="trend" aria-label="週次トレンドの算出根拠">i</button>
+      </div>
+      <div class="chart-wrap" id="jiji-trend-wrap">
+        <svg id="jiji-trend-svg" class="chart-svg" viewBox="0 0 960 300" role="img" aria-label="時事通信社 週次言及トレンド"></svg>
+        <div id="jiji-trend-tip" class="chart-tooltip"></div>
+      </div>
+      <div class="footnote">※月曜起点（JST）。「9/21」週（9件）は計測開始日9/25以降の部分週、「12/21」週（64件）は12/24までの部分週。11/2週（1,936件）は一時的な報道・危機対応関連の急増ピークを示します。</div>
+    </div>
+
+    <div class="dispatch-grid">
+      <div class="dispatch-card">
+        <span class="dispatch-code">WIRE INSIGHT 01 // SYNDICATION</span>
+        <h3>PR Newswire×Yahoo! JAPAN News提携が海外・国内双方のブランド到達を拡大</h3>
+        <p>配信提携・事業サービス関連が14.1%（437件）を占め、英語圏Yahoo Financeを含む国際メディアでも時事通信社の日本配信網としての価値がポジティブに報道されています。</p>
+        <div class="dispatch-next">Now What：配信先ポータル別の転載・引用スピードとSNS二次拡散を定常計測し、編集・配信設計へ還元。</div>
+      </div>
+      <div class="dispatch-card">
+        <span class="dispatch-code">WIRE INSIGHT 02 // EDITORIAL FLAGSHIP</span>
+        <h3>「十大ニュース」や「教育奨励賞」など独自企画が安定した信頼資産を形成</h3>
+        <p>写真・報道受賞（21.2%）と出版・教育イベント（14.4%）が上位2カテゴリーを形成。12/14週の十大ニュースはYahoo!ニュース等の主要ポータルで高いリーチを獲得しました。</p>
+        <div class="dispatch-next">Now What：若手記者が担当する特集・解説記事でも、公開後24時間のSNS関心ワードを抽出し続報テーマを素早く選定。</div>
+      </div>
+      <div class="dispatch-card">
+        <span class="dispatch-code">WIRE INSIGHT 03 // SIGNAL SEPARATION</span>
+        <h3>「約40.9万件の配信クレジット」と「社名主題報道」の分離が分析の鍵</h3>
+        <p>通信社特有の大量シンジケーション環境では、単純検索だとクレジット表記に埋もれます。見出し・主題フィルタとテーマ別SOVを併用することで、真の世論反応を即座に把握できます。</p>
+        <div class="dispatch-next">Now What：編集局内の少数精鋭チームから、テーマ別のSNS初動監視と危機対応時の論調モニタリングを標準化。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section id="tab-themes" class="tab-panel">
+    <div class="split-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">話題カテゴリー別 Share of Voice（全3,093件比）</div>
+            <div class="panel-sub">出典タイプではなく編集・事業テーマ別に分類。複数テーマに該当する投稿を含む重複集計です。</div>
+          </div>
+          <button type="button" class="info-btn" data-info="sov" aria-label="話題カテゴリーSOVの算出根拠">i</button>
+        </div>
+        <div class="cat-table" id="jiji-cat-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">センチメント構成比（全3,093件・未判定0件）</div>
+            <div class="panel-sub">通信社報道の中立性（70.9%）を軸に、受賞・提携由来のポジティブ（16.1%）がネガティブ（13.0%）を上回っています。</div>
+          </div>
+          <button type="button" class="info-btn" data-info="sent" aria-label="センチメント構成比の算出根拠">i</button>
+        </div>
+        <div class="sent-track">
+          <div style="width:16.1%;background:var(--jiji-pos)" title="ポジティブ 16.1%"></div>
+          <div style="width:70.9%;background:#94A3B8" title="ニュートラル 70.9%"></div>
+          <div style="width:13.0%;background:var(--jiji-neg)" title="ネガティブ 13.0%"></div>
+        </div>
+        <div class="sent-cards">
+          <div class="sent-item">
+            <div class="t"><span>ポジティブ</span><button type="button" class="info-btn" data-info="pos" aria-label="ポジティブ詳細">i</button></div>
+            <div class="v" style="color:var(--jiji-pos)">16.1%</div>
+            <div class="c">498件</div>
+          </div>
+          <div class="sent-item">
+            <div class="t"><span>ニュートラル</span><button type="button" class="info-btn" data-info="neu" aria-label="ニュートラル詳細">i</button></div>
+            <div class="v" style="color:#475569">70.9%</div>
+            <div class="c">2,193件</div>
+          </div>
+          <div class="sent-item">
+            <div class="t"><span>ネガティブ</span><button type="button" class="info-btn" data-info="neg" aria-label="ネガティブ詳細">i</button></div>
+            <div class="v" style="color:var(--jiji-neg)">13.0%</div>
+            <div class="c">402件</div>
+          </div>
+        </div>
+        <div class="footnote">※未判定（Unrated）は0件のため、評価済み全3,093件を分母として算出（合計100.0%）。</div>
+
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid #E2E8F0;font-size:12.8px;color:var(--jiji-slate);">
+          <strong style="color:var(--jiji-navy);">編集局での活用ポイント：</strong> 世論調査（2.3%）や十大ニュース（0.3%）は社名が見出しに入る件数こそ限定的ですが、記事本文・ポータル転載を通じた読者リーチは最大級です。今後は「記事テーマ単位のSNS反応追跡」を組み合わせることで報道波及の全体像を捉えられます。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section id="tab-outlets" class="tab-panel">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">上位エディトリアル報道媒体 Top 10</div>
+          <div class="panel-sub">Yahoo!ニュース・docomo・Infoseek等の大手ポータルに加え、TVウォッチ系・47NEWS・時事ドットコム自社配信が上位に入っています。</div>
+        </div>
+        <button type="button" class="info-btn" data-info="outlets" aria-label="報道媒体ランキングの算出根拠">i</button>
+      </div>
+      <table class="outlet-table">
+        <thead>
+          <tr><th>順位</th><th>媒体名</th><th style="text-align:right">掲載件数</th></tr>
+        </thead>
+        <tbody id="jiji-outlet-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">注目記事・公式配信アーカイブ（全7件・実リンク付き）</div>
+          <div class="panel-sub">2026年十大ニュース、PR Newswire配信網拡大、資本業務提携、教育奨励賞、国際メディア交流など編集・事業価値を象徴する実データ。</div>
+        </div>
+      </div>
+      <div class="wire-grid" id="jiji-wire-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4 -->
+  <section id="tab-prompts" class="tab-panel">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">編集局総務・解説委員・若手記者向け Meltwater MCP 実演プロンプト例</div>
+          <div class="panel-sub">取材テーマの初動検知から配信記事のSNS波及検証まで、少人数体制で即運用できる実践プロンプトです。</div>
+        </div>
+      </div>
+      <div class="prompt-list">
+        <div class="prompt-item">
+          <h3>① 独自企画・世論調査のSNS波及リアルタイム検証</h3>
+          <div class="prompt-code" id="jiji-p1">「時事通信 世論調査」または「時事通信社が選ぶ十大ニュース」に関する直近7日間のXおよびニュース記事の反応を分析し、特に議論が集中した論点トップ3と読者の疑問・追加関心ポイントを解説記事向けに要約してください。</div>
+          <button type="button" class="copy-btn" data-copy="jiji-p1">プロンプトをコピー</button>
+        </div>
+        <div class="prompt-item">
+          <h3>② 若手記者向け：社会・経済テーマの初動トレンド検知</h3>
+          <div class="prompt-code" id="jiji-p2">直近48時間で日本のX上で急上昇している［物価・賃上げ／防災／地方交通など担当テーマ］に関する生活者の具体的な声から、既存全国紙がまだ十分に報じていない現場の論点候補を5つ抽出してください。</div>
+          <button type="button" class="copy-btn" data-copy="jiji-p2">プロンプトをコピー</button>
+        </div>
+        <div class="prompt-item">
+          <h3>③ 国際配信網（PR Newswire等）の海外引用・到達分析</h3>
+          <div class="prompt-code" id="jiji-p3">直近90日間の英語メディアにおける「Jiji Press」の言及・引用を国別・分野別（金融／テクノロジー／外交）に整理し、海外ニュースサイトで最も引用されたトピックの特徴を報告してください。</div>
+          <button type="button" class="copy-btn" data-copy="jiji-p3">プロンプトをコピー</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="wire-footer">
+  <div>
+    <h4>今後の注目点</h4>
+    <p>2027年年始の政治・経済速報および世論調査配信におけるSNS二次拡散の初動スピード、ならびにPR Newswire提携を通じた海外・国内ポータル到達数の伸びが注目指標となります。</p>
+  </div>
+  <div>
+    <h4>調査方法と出典</h4>
+    <p>Meltwater MCP（read-only）により2026年9月25日〜12月24日（JST・90日間）を集計。全文検索では配信クレジット表記（約40.9万件）が大多数を占めるため、見出し条件 <code>title:("時事通信社" OR "Jiji Press" OR "時事ドットコム")</code> で社名主題報道を精密抽出しています。</p>
+  </div>
+  <div>
+    <h4>データ出典</h4>
+    <p class="credit">データ：Meltwater</p>
+    <p style="margin-top:4px;">サンプルレポート（編集局検討用）</p>
+  </div>
+</footer>
+
+<div class="popover-backdrop" id="info-popover" role="dialog" aria-modal="true" aria-labelledby="popover-title">
+  <div class="popover-box">
+    <div class="popover-head">
+      <div class="popover-title" id="popover-title">算出根拠</div>
+      <button type="button" class="popover-close" id="popover-close" aria-label="閉じる">×</button>
+    </div>
+    <div class="popover-body" id="popover-body"></div>
+    <div class="popover-formula" id="popover-formula"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const DATA = {"weekly":[{"week_start":"2026-09-21","count":9},{"week_start":"2026-09-28","count":55},{"week_start":"2026-10-05","count":90},{"week_start":"2026-10-12","count":27},{"week_start":"2026-10-19","count":40},{"week_start":"2026-10-26","count":50},{"week_start":"2026-11-02","count":1936},{"week_start":"2026-11-09","count":71},{"week_start":"2026-11-16","count":70},{"week_start":"2026-11-23","count":178},{"week_start":"2026-11-30","count":21},{"week_start":"2026-12-07","count":26},{"week_start":"2026-12-14","count":456},{"week_start":"2026-12-21","count":64}],"sentiment":{"counts":{"positive":498,"neutral":2193,"negative":402,"unrated":0},"rated_total":3093,"pct_excluding_unrated":{"positive":16.1,"neutral":70.9,"negative":13},"pct_sum":100,"method":"Percentages computed on rated mentions only (positive+neutral+negative); unrated/unknown excluded from denominator and stored as raw count."},"categories":[{"category":"写真・報道の受賞／コンテスト","count":655,"share_of_total_pct":21.2,"query":"\"写真\" OR \"受賞\" OR \"コンテスト\" OR \"報道\""},{"category":"出版・書籍・教育イベント","count":446,"share_of_total_pct":14.4,"query":"\"出版\" OR \"刊\" OR \"書籍\" OR \"講演\" OR \"本\""},{"category":"配信提携・事業・サービス","count":437,"share_of_total_pct":14.1,"query":"\"提携\" OR \"配信\" OR \"PR Newswire\" OR \"サービス\" OR \"事業\" OR \"Newswire\" OR \"美通社\""},{"category":"人事・経営・組織","count":169,"share_of_total_pct":5.5,"query":"\"社長\" OR \"人事\" OR \"役員\" OR \"会長\" OR \"就任\""},{"category":"世論調査・調査結果","count":71,"share_of_total_pct":2.3,"query":"\"世論調査\" OR \"調査\""},{"category":"時事通信社が選ぶ十大ニュース・年末回顧","count":10,"share_of_total_pct":0.3,"query":"\"十大ニュース\" OR \"10大ニュース\" OR \"重大ニュース\""}],"outlets":[{"rank":1,"name":"Sports55","url":"https://sports55.net","count":17},{"rank":2,"name":"Yahoo!ニュース Japan","url":"https://www.yahoo.co.jp","count":17},{"rank":3,"name":"smt.docomo.ne.jp","url":"https://smt.docomo.ne.jp","count":12},{"rank":4,"name":"Infoseekニュース","url":"https://news.infoseek.co.jp","count":11},{"rank":5,"name":"ＴＶエキスプレスサーチ-東京版 - Powered by Dow Jones","url":"http://www.jcc.co.jp","count":8},{"rank":6,"name":"Excite エキサイト","url":"https://www.excite.co.jp","count":7},{"rank":7,"name":"47NEWS","url":"https://www.47news.jp","count":6},{"rank":8,"name":"時事ドットコム","url":"https://www.jiji.com/","count":6},{"rank":9,"name":"エムデータ TV ウォッチ東京版 - Powered by Dow Jones","url":"http://www.mdata.tv","count":6},{"rank":10,"name":"ＴＶエキスプレスサーチ-大阪版 - Powered by Dow Jones","url":null,"count":6}],"items":[{"kind":"news","title":"自民歴史的大勝が国内1位 時事通信社が選ぶ26年十大ニュース【国内】","snippet":"自民歴史的大勝が国内1位 時事通信社が選ぶ26年十大ニュース【国内】","url":"https://news.yahoo.co.jp/articles/cc67c33f961a711ca00e79f23ecd8266a4b96d23","image_url":null,"source_name":"news.yahoo.co.jp","platform":"news","author":null,"date":"2026-12-15","sentiment":"negative","reach":121048735,"engagement":null,"verified_on_topic":true,"image_url_unavailable":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261215-00000174-jij-000-2-view.jpg?exp=10800","image_note":"Meltwater thumbnail URL returned 404 on verification (expired image); set to null for clean fallback."},{"kind":"news","title":"米イスラエルがイラン攻撃、ハメネイ師殺害が海外1位 時事通信社が選ぶ26年十大ニュース【海外】","snippet":"米イスラエルがイラン攻撃、ハメネイ師殺害が海外1位 時事通信社が選ぶ26年十大ニュース【海外】","url":"https://news.yahoo.co.jp/articles/4626f5fc9223053f160cba97e277a6918ec763b7","image_url":null,"source_name":"news.yahoo.co.jp","platform":"news","author":null,"date":"2026-12-15","sentiment":"neutral","reach":121048735,"engagement":null,"verified_on_topic":true,"image_url_unavailable":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261215-00000175-jij-000-2-view.jpg?exp=10800","image_note":"Meltwater thumbnail URL returned 404 on verification (expired image); set to null for clean fallback."},{"kind":"news","title":"PR Newswire Expands Japan Distribution Network with Jiji Press and Yahoo! JAPAN News","snippet":"PR Newswire Expands Japan Distribution Network with Jiji Press and Yahoo! JAPAN News","url":"https://finance.yahoo.com/media-advertising/articles/pr-newswire-expands-japan-distribution-020000079.html","image_url":"https://s.yimg.com/lo/mysterio/api/fff09abeb8edc28d52df9abec20ba60e7bb272bc393123740c9041c51dc86dfc/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fprnewswire.com%2F44033a5468af041d0a132051d2fe551f.jpg","source_name":"finance.yahoo.com","platform":"news","author":null,"date":"2026-12-17","sentiment":"positive","reach":43278728,"engagement":null,"verified_on_topic":true},{"kind":"news","title":"時事通信社と物語運輸が資本業務提携","snippet":"時事通信社と物語運輸が資本業務提携","url":"https://prtimes.jp/main/html/rd/p/000000041.000115747.html","image_url":"https://prcdn.freetls.fastly.net/release_image/115747/41/115747-41-3163196927f450d413d2a0e9eb657d9f-605x294.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260","source_name":"prtimes.jp","platform":"news","author":null,"date":"2026-10-20","sentiment":"neutral","reach":29866613,"engagement":9,"verified_on_topic":true,"replaced_dead_link":"https://news.yahoo.co.jp/articles/3038052e3c8e5db5bc5abb3483b0f8640456c3a3"},{"kind":"news","title":"教育実践たたえ表彰 岩手・高田第一中など―時事通信社奨励賞","snippet":"創造性に富んだ特色ある教育実践で成果を挙げた学校をたたえる時事通信社の第４１回教育奨励賞（文部科学省後援、公益財団法人新聞通信調査会協賛）の表彰式が２６日、東京・銀座の時事通信ホールで開かれた。同社の境克彦社長が優秀賞の岩手県陸前高田市立高田第一中学校と富山県滑川市立南部小学校に表彰状と副賞（１００万円）を贈った。 高田第一中学校は東日本大震災を直接経験していない生徒が、地域活動への参画と総合的な学習の時間を通じ、震災の記憶や教訓を継承する取り組みが評価され、文部科学大臣奨励賞も受賞した。佐藤学校長は「学校は生徒の","url":"https://www.jiji.com/jc/article?k=2026102600945&g=soc","image_url":"https://www.jiji.com/img/jijicom_og_image.png","source_name":"jiji.com","platform":"news","author":null,"date":"2026-10-26","sentiment":"positive","reach":null,"engagement":null,"verified_on_topic":true,"replaced_dead_link":"https://news.yahoo.co.jp/articles/1980968517aee879a7e1d59dfc34a11834ce206d"},{"kind":"news","title":"新華社の傅華社長、時事通信社の岸田常務取締役と会談","snippet":"新華社の傅華社長、時事通信社の岸田常務取締役と会談","url":"https://topics.smt.docomo.ne.jp/article/newscn/world/newscn-J000039_20261106_CBMFN0","image_url":null,"source_name":"topics.smt.docomo.ne.jp","platform":"news","author":null,"date":"2026-11-06","sentiment":"neutral","reach":24665664,"engagement":null,"verified_on_topic":true},{"kind":"social","title":"【The mix talk】株式会社ホリプロ マネージャー 南田裕介 × 株式会社時事通信社 札幌支社業務部長 青山正幸 (2026年10月31日放送）【チバテレ公式】","snippet":"【The mix talk】株式会社ホリプロ マネージャー 南田裕介 × 株式会社時事通信社 札幌支社業務部長 青山正幸 (2026年10月31日放送）【チバテレ公式】","url":"https://www.youtube.com/watch?v=jas95m9yuNA","image_url":"https://i.ytimg.com/vi/jas95m9yuNA/default.jpg","source_name":"youtube.com","platform":"youtube","author":"一般ユーザー","date":"2026-10-31","sentiment":"neutral","reach":null,"engagement":1,"verified_on_topic":true}],"total":3093,"peak":{"week_start":"2026-11-02","count":1936}};
+
+  const INFO_MAP = {
+    total: {
+      title: "見出し主題言及数（3,093件）の算出根拠",
+      body: "通信社特有のクレジット表記（【時事通信社】等、全文約40.9万件）を分離し、タイトルに社名・サービス名を含む主題言及を90日間で集計した件数です。",
+      formula: "週次14バケット合計：9+55+90+27+40+50+1936+71+70+178+21+26+456+64 = 3,093件"
+    },
+    peak: {
+      title: "週次ピークの算出根拠",
+      body: "報道・事業企画による最大波は2026/12/14週（456件：2026年十大ニュース、PR Newswire配信網拡大等）。全期間最大値は2026/11/02週（1,936件：一時的な報道・危機対応関連ピーク）です。",
+      formula: "全体最大：2026/11/02週 = 1,936件（62.6%）｜報道企画最大：2026/12/14週 = 456件（14.7%）"
+    },
+    pos: {
+      title: "ポジティブ比率（16.1%）の算出根拠",
+      body: "評価済み全3,093件（未判定0件）に占めるポジティブ判定件数の割合です。",
+      formula: "498件 ÷ 3,093件（評価済み合計、未判定0件）= 16.10% → 16.1%"
+    },
+    neu: {
+      title: "ニュートラル比率（70.9%）の算出根拠",
+      body: "事実報道・ニュース見出し中心のためニュートラルが約7割を占めます。",
+      formula: "2,193件 ÷ 3,093件（評価済み合計、未判定0件）= 70.90% → 70.9%"
+    },
+    neg: {
+      title: "ネガティブ比率（13.0%）の算出根拠",
+      body: "評価済み全3,093件（未判定0件）に占めるネガティブ判定件数の割合です。",
+      formula: "402件 ÷ 3,093件（評価済み合計、未判定0件）= 12.997% → 13.0%"
+    },
+    sent: {
+      title: "センチメント構成比の算出方法",
+      body: "未判定（Unrated）は0件のため、全3,093件を分母として構成比を算出しています（合計100.0%）。",
+      formula: "Pos 16.1%（498件）+ Neu 70.9%（2,193件）+ Neg 13.0%（402件）= 100.0%（母数3,093件、除外0件）"
+    },
+    trend: {
+      title: "週次言及トレンドの集計ルール",
+      body: "JST月曜起点の14バケットで集計。期間端の9/21週（9/25〜）と12/21週（〜12/24）は部分週です。",
+      formula: "全14週合計 = 3,093件（11/2週 1,936件は一時的な報道・対応ピーク、12/14週 456件は年末企画・配信提携ピーク）"
+    },
+    sov: {
+      title: "テーマ別SOVの算出方法",
+      body: "出典タイプではなく6つの編集・事業カテゴリー別にBoolean集計し、総言及数3,093件に対する比率を算出しています（カテゴリー間重複あり）。",
+      formula: "カテゴリー比率（%）= カテゴリー該当件数 ÷ 3,093件 × 100"
+    },
+    outlets: {
+      title: "上位エディトリアル報道媒体ランキングの算出根拠",
+      body: "ニュース・報道ドメイン別の記事掲載数Top 10です。純粋な編集報道力を評価するため、note.com / note.jpは本ランキングから除外しています（総言及数3,093件には含まれます）。",
+      formula: "エディトリアル報道媒体 Top 10（note.com / note.jp除外：本期間の上位除外該当0件）"
+    }
+  };
+
+  // Tabs
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const panels = document.querySelectorAll(".tab-panel");
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab");
+      tabBtns.forEach(b => { b.classList.toggle("active", b === btn); b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+      panels.forEach(p => p.classList.toggle("active", p.id === "tab-" + target));
+    });
+  });
+
+  // Popover
+  const backdrop = document.getElementById("info-popover");
+  const popTitle = document.getElementById("popover-title");
+  const popBody = document.getElementById("popover-body");
+  const popFormula = document.getElementById("popover-formula");
+  const popClose = document.getElementById("popover-close");
+
+  function openInfo(key, custom) {
+    const d = custom || INFO_MAP[key];
+    if (!d) return;
+    popTitle.textContent = d.title;
+    popBody.textContent = d.body;
+    popFormula.textContent = d.formula;
+    backdrop.classList.add("open");
+  }
+  function closeInfo() { backdrop.classList.remove("open"); }
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".info-btn");
+    if (!btn) return;
+    const key = btn.getAttribute("data-info");
+    if (key === "cat") {
+      const idx = Number(btn.getAttribute("data-cat-idx"));
+      const c = DATA.categories[idx];
+      openInfo(null, {
+        title: "カテゴリー「" + c.category + "」の算出根拠",
+        body: "全3,093件の見出し主題言及のうち、本カテゴリー条件に該当した件数の割合です（重複あり）。",
+        formula: c.count.toLocaleString() + "件 ÷ 3,093件 = " + c.share_of_total_pct.toFixed(1) + "%"
+      });
+    } else {
+      openInfo(key);
+    }
+  });
+  popClose.addEventListener("click", closeInfo);
+  backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeInfo(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeInfo(); });
+
+  // Render Wire-Terminal Bar+Line SVG Chart
+  function fmtAxis(iso) { const p = iso.split("-"); return Number(p[1]) + "/" + Number(p[2]); }
+  function fmtTip(iso, idx, len) {
+    const base = iso.replace(/-/g, "/") + "週";
+    if (idx === 0) return base + "（部分週：9/25〜）";
+    if (idx === len - 1) return base + "（部分週：〜12/24）";
+    if (iso === "2026-11-02") return base + "（一時的な報道・対応ピーク）";
+    if (iso === "2026-12-14") return base + "（十大ニュース・配信提携）";
+    return base;
+  }
+
+  const svg = document.getElementById("jiji-trend-svg");
+  const tip = document.getElementById("jiji-trend-tip");
+  const W = 960, H = 300, padL = 56, padR = 24, padT = 28, padB = 42;
+  const chartW = W - padL - padR, chartH = H - padT - padB;
+  const maxVal = 2100;
+  const stepX = chartW / DATA.weekly.length;
+  const barW = Math.min(34, stepX * 0.56);
+
+  let html = "";
+  [0, 500, 1000, 1500, 2000].forEach(v => {
+    const y = padT + chartH - (v / maxVal) * chartH;
+    html += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0"/>';
+    html += '<text x="' + (padL - 10) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" font-family="monospace" fill="#64748B">' + v.toLocaleString() + '</text>';
+  });
+
+  const pts = DATA.weekly.map((w, i) => {
+    const cx = padL + stepX * i + stepX / 2;
+    const h = (w.count / maxVal) * chartH;
+    const y = padT + chartH - h;
+    return { ...w, cx, y, h, idx: i };
+  });
+
+  pts.forEach((p, i) => {
+    const isEditorialPeak = p.week_start === "2026-12-14";
+    const isMax = p.week_start === "2026-11-02";
+    const fill = isEditorialPeak ? "#1D63B8" : (isMax ? "#64748B" : "#0B1F3A");
+    html += '<rect x="' + (p.cx - barW / 2).toFixed(1) + '" y="' + p.y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(p.h, 2).toFixed(1) + '" rx="2" fill="' + fill + '" opacity="' + (isMax ? "0.68" : "0.9") + '" class="wire-bar-el" data-idx="' + i + '" style="cursor:pointer"/>';
+    html += '<text x="' + p.cx.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="11" font-family="monospace" fill="' + (isEditorialPeak ? "#1D63B8" : "#475569") + '" font-weight="' + (isEditorialPeak ? "800" : "600") + '">' + fmtAxis(p.week_start) + '</text>';
+    if (isMax) {
+      html += '<text x="' + p.cx.toFixed(1) + '" y="' + (p.y - 8) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">一時ピーク 1,936</text>';
+    }
+    if (isEditorialPeak) {
+      html += '<text x="' + p.cx.toFixed(1) + '" y="' + (p.y - 8) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#1D63B8">企画ピーク 456</text>';
+    }
+  });
+  svg.innerHTML = html;
+
+  svg.querySelectorAll(".wire-bar-el").forEach(el => {
+    el.addEventListener("mouseenter", () => {
+      const i = Number(el.getAttribute("data-idx"));
+      const p = pts[i];
+      tip.innerHTML = "<strong>" + fmtTip(p.week_start, i, pts.length) + "</strong><br>見出し言及数：<strong>" + p.count.toLocaleString() + "件</strong>";
+      const rect = svg.getBoundingClientRect();
+      const lx = (p.cx / W) * rect.width;
+      const ty = (p.y / H) * rect.height;
+      tip.style.left = Math.min(Math.max(lx - 80, 8), rect.width - 210) + "px";
+      tip.style.top = Math.max(ty - 56, 4) + "px";
+      tip.classList.add("visible");
+    });
+    el.addEventListener("mouseleave", () => tip.classList.remove("visible"));
+  });
+
+  // Categories
+  const catList = document.getElementById("jiji-cat-list");
+  catList.innerHTML = DATA.categories.map((c, idx) => {
+    const pctW = Math.min(100, (c.share_of_total_pct / 24) * 100);
+    return '<div>' +
+      '<div class="cat-top">' +
+        '<span class="cat-label">' + c.category + '</span>' +
+        '<span class="cat-metric">' + c.share_of_total_pct.toFixed(1) + '% (' + c.count.toLocaleString() + '件)' +
+          '<button type="button" class="info-btn" data-info="cat" data-cat-idx="' + idx + '" aria-label="算出根拠">i</button>' +
+        '</span>' +
+      '</div>' +
+      '<div class="bar-bg"><div class="bar-fg" style="width:' + Math.max(pctW, 1.5).toFixed(1) + '%"></div></div>' +
+    '</div>';
+  }).join("");
+
+  // Outlets
+  document.getElementById("jiji-outlet-tbody").innerHTML = DATA.outlets.map(o =>
+    '<tr><td class="rk">#' + o.rank + '</td><td>' + (o.url ? '<a href="' + o.url.replace(/^http:\/\//, 'https://') + '" target="_blank" rel="noopener">' + o.name + '</a>' : '<span>' + o.name + '</span>') + '</td><td class="num">' + o.count + '件</td></tr>'
+  ).join("");
+
+  // Featured items
+  document.getElementById("jiji-wire-grid").innerHTML = DATA.items.map(it => {
+    const isSocial = it.kind === "social";
+    const img = it.image_url ? '<img class="wire-thumb" src="' + it.image_url + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '';
+    const srcLabel = isSocial ? (it.author || "一般ユーザー") : it.source_name;
+    const reachStr = it.reach ? ("推定リーチ " + Math.round(it.reach / 10000).toLocaleString() + "万") : (it.engagement ? ("反応 " + it.engagement) : "公式記事・動画");
+    return '<article class="wire-item">' +
+      img +
+      '<div class="wire-body">' +
+        '<div class="wire-meta">' +
+          '<span class="wire-tag ' + (isSocial ? "video" : "") + '">' + (isSocial ? it.platform.toUpperCase() : "WIRE / NEWS") + '</span>' +
+          '<span>' + it.date + '｜' + srcLabel + '</span>' +
+        '</div>' +
+        '<h3 class="wire-title">' + it.title + '</h3>' +
+        '<p class="wire-snip">' + (it.snippet || "") + '</p>' +
+        '<div class="wire-foot">' +
+          '<span style="color:#64748B">' + reachStr + '</span>' +
+          '<a href="' + it.url + '" target="_blank" rel="noopener" style="font-weight:700">記事・動画を開く →</a>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+
+  // Copy
+  document.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-copy");
+      const text = document.getElementById(id).textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      const orig = btn.textContent;
+      btn.textContent = "コピーしました";
+      setTimeout(() => { btn.textContent = orig; }, 1500);
+    });
+  });
+})();
+</script>
+</body>
+</html>

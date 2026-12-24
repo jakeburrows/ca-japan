@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>大王製紙株式会社｜エリエール ブランド＆UGCインサイト・サンプルレポート</title>
+  <style>
+    :root {
+      --bg: #F5F8FC;
+      --surface: #FFFFFF;
+      --surface-soft: #EDF4FB;
+      --ink: #0B2540;
+      --ink-muted: #4C647D;
+      --ink-light: #7188A0;
+      --elleair: #0075C9;
+      --elleair-deep: #004E8C;
+      --elleair-tint: #E6F2FC;
+      --mint: #129487;
+      --mint-tint: #E6F6F4;
+      --amber: #C97A16;
+      --rose: #C84056;
+      --line: #DAE5F0;
+      --radius: 14px;
+      --shadow: 0 2px 12px rgba(11, 37, 64, 0.05);
+      --font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    /* Subtle paper-fold top accent bar */
+    .top-ribbon {
+      height: 5px;
+      background: linear-gradient(90deg, var(--elleair-deep) 0%, var(--elleair) 55%, #4DB4F0 80%, var(--mint) 100%);
+    }
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--elleair) 0%, var(--elleair-deep) 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 117, 201, 0.22);
+    }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ticker-pill {
+      display: inline-block;
+      background: var(--elleair-tint);
+      color: var(--elleair-deep);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .cobrand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .sample-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--elleair-deep);
+      background: var(--elleair-tint);
+      border: 1px solid #C2DFF8;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .mw-mark {
+      font-size: 11px;
+      color: var(--ink-light);
+      letter-spacing: 0.02em;
+    }
+    .mw-mark strong { color: var(--ink-muted); font-weight: 700; }
+
+    /* Hero Banner */
+    .hero {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,117,201,0.08) 0%, rgba(0,117,201,0) 70%);
+      pointer-events: none;
+    }
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--elleair);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .hero-lead {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      max-width: 820px;
+    }
+    .hero-meta-bar {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .hero-meta-bar strong { color: var(--ink); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .kpi-card.accent {
+      border-top: 3px solid var(--elleair);
+    }
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+    .kpi-val .unit {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-left: 3px;
+    }
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+    .kpi-sub strong { color: var(--elleair-deep); }
+
+    /* Info Popover Button */
+    .info-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid #BCD4EC;
+      background: var(--surface-soft);
+      color: var(--elleair-deep);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+      padding: 0;
+    }
+    .info-btn:hover, .info-btn[aria-expanded="true"] {
+      background: var(--elleair);
+      color: #fff;
+      border-color: var(--elleair);
+    }
+    .popover-layer {
+      position: fixed;
+      z-index: 200;
+      max-width: min(340px, calc(100vw - 24px));
+      background: #0B2540;
+      color: #F2F7FC;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 12px;
+      line-height: 1.55;
+      box-shadow: 0 12px 32px rgba(11, 37, 64, 0.28);
+      display: none;
+    }
+    .popover-layer.open { display: block; }
+    .popover-title {
+      font-weight: 700;
+      color: #7CC7FF;
+      margin-bottom: 5px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .popover-close {
+      background: transparent;
+      border: none;
+      color: #B4CBE0;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+      padding: 0 2px;
+    }
+    .popover-close:hover { color: #fff; }
+    .popover-formula {
+      margin-top: 6px;
+      padding: 6px 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #DDF0FF;
+      word-break: break-word;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      margin-top: 24px;
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover {
+      border-color: var(--elleair);
+      color: var(--elleair-deep);
+    }
+    .tab-btn.active {
+      background: var(--elleair);
+      border-color: var(--elleair);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(0, 117, 201, 0.22);
+    }
+    .tab-panel { display: none; margin-top: 20px; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .panel-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Takeaway Strip */
+    .takeaway-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--elleair);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .takeaway-card.mint { border-left-color: var(--mint); }
+    .takeaway-card.navy { border-left-color: var(--elleair-deep); }
+    .tk-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--elleair);
+      letter-spacing: 0.05em;
+      margin-bottom: 5px;
+    }
+    .takeaway-card.mint .tk-label { color: var(--mint); }
+    .takeaway-card.navy .tk-label { color: var(--elleair-deep); }
+    .tk-head {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .tk-body {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Chart Wrappers */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .chart-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(11, 37, 64, 0.94);
+      color: #fff;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+      box-shadow: 0 8px 20px rgba(11, 37, 64, 0.25);
+      opacity: 0;
+      transition: opacity 0.12s;
+      z-index: 20;
+      white-space: nowrap;
+    }
+    .chart-footnote {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--ink-light);
+    }
+
+    /* Sentiment Bar */
+    .sent-bar-track {
+      height: 22px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: #E8EFF7;
+      margin: 14px 0 12px;
+    }
+    .sent-seg-pos { background: var(--mint); }
+    .sent-seg-neu { background: #8CB6DB; }
+    .sent-seg-neg { background: var(--rose); }
+    .sent-legend {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .sent-item {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .sent-item-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .sent-item-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sent-item-cnt {
+      font-size: 11.5px;
+      color: var(--ink-light);
+    }
+
+    /* Horizontal Bars (Category SOV & Outlets) */
+    .bar-list { display: flex; flex-direction: column; gap: 12px; }
+    .bar-row { display: flex; flex-direction: column; gap: 5px; }
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .bar-name { font-weight: 700; color: var(--ink); }
+    .bar-metric {
+      font-weight: 800;
+      color: var(--elleair-deep);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-metric span { font-weight: 500; color: var(--ink-light); font-size: 11.5px; margin-left: 5px; }
+    .bar-track {
+      height: 11px;
+      background: #E8F1FA;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--elleair) 0%, #39A2EC 100%);
+    }
+    .bar-fill.cep { background: linear-gradient(90deg, var(--mint) 0%, #2EC4B6 100%); }
+    .bar-fill.outlet { background: linear-gradient(90deg, var(--elleair-deep) 0%, var(--elleair) 100%); }
+
+    /* Stock/IR Split Visual */
+    .split-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .split-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .split-title { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+    .split-total { font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    .split-bar {
+      height: 26px;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .split-ir {
+      background: #0B2540;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 0 6px;
+    }
+    .split-non {
+      background: var(--elleair);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 0 6px;
+    }
+    .split-caption {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Evidence Cards */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .evidence-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .evidence-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--elleair);
+    }
+    .ev-thumb-wrap {
+      position: relative;
+      height: 142px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .ev-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ev-fallback {
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #E6F2FC 0%, #D4E8FA 100%);
+      color: var(--elleair-deep);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+    }
+    .ev-kind-pill {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #fff;
+    }
+    .pill-news { background: rgba(11, 37, 64, 0.85); }
+    .pill-social { background: rgba(0, 117, 201, 0.9); }
+    .ev-body {
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .ev-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-light);
+      margin-bottom: 5px;
+    }
+    .ev-source { font-weight: 700; color: var(--elleair-deep); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ev-title {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ev-snippet {
+      margin: 0 0 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+    .ev-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid #EEF3F8;
+      font-size: 11px;
+    }
+    .sent-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .sent-pos { background: var(--mint-tint); color: #0B6B61; }
+    .sent-neu { background: #EDF3F9; color: var(--ink-muted); }
+    .sent-neg { background: #FCEBED; color: #9F263B; }
+    .ev-eng, .ev-ext { font-weight: 700; color: var(--elleair); }
+
+    /* Prompts */
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .prompt-card {
+      background: var(--surface-soft);
+      border: 1px solid #CFE3F7;
+      border-radius: 13px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .prompt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .prompt-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--elleair-deep);
+      background: #fff;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #C8DFF6;
+    }
+    .copy-btn {
+      border: 1px solid var(--elleair);
+      background: #fff;
+      color: var(--elleair-deep);
+      font-family: var(--font);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--elleair); color: #fff; }
+    .prompt-title { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; color: var(--ink); }
+    .prompt-text { margin: 0; font-size: 12px; color: var(--ink-muted); line-height: 1.55; }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .site-footer h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .site-footer ul { margin: 0; padding-left: 18px; }
+    .site-footer li { margin-bottom: 5px; }
+    .footer-credit {
+      grid-column: 1 / -1;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-light);
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3, .evidence-grid, .prompt-grid, .site-footer { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .hero { padding: 20px 18px; }
+      .hero-title { font-size: 20px; }
+      .header-inner { padding: 12px 16px; }
+      .shell { padding: 0 14px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-ribbon"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="brand-emblem">DP</div>
+        <div class="brand-text">
+          <h1>大王製紙株式会社｜エリエール ブランド・UGCインサイト</h1>
+          <div class="brand-sub">
+            <span class="ticker-pill">東証プライム 3880</span>
+            <span>グローバルマーケティング本部 デジタル推進部向け</span>
+          </div>
+        </div>
+      </div>
+      <div class="cobrand">
+        <span class="sample-badge">サンプル</span>
+        <span class="mw-mark">Powered by <strong>Meltwater</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-kicker">90-Day Consumer &amp; Media Intelligence</div>
+      <h2 class="hero-title">「名もなき家事」裏技UGCが全言及の23.0%を牽引。エリエール生活者インサイトと上場報道構造の可視化</h2>
+      <p class="hero-lead">エリエール・グーン・アテントを含む過去90日間（2026年9月25日〜12月24日）の国内言及136,612件を分析。暮らしのアイデア系CEPの自発的拡散と、報道全体の29.1%を占める株価・IR文脈の分離構造を整理しました。</p>
+      <div class="hero-meta-bar">
+        <span><strong>分析期間：</strong>2026年9月25日〜12月24日（90日間・JST）</span>
+        <span><strong>対象ブランド：</strong>大王製紙 / エリエール / グーン / アテント</span>
+        <span><strong>総分析件数：</strong>136,612件</span>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid" aria-label="主要KPI">
+      <div class="kpi-card accent">
+        <div class="kpi-head">
+          <span class="kpi-label">90日間 総言及数</span>
+          <button type="button" class="info-btn" aria-expanded="false" data-pop-title="総言及数の算出定義" data-pop-body="対象期間（2026/09/25〜2026/12/24 JST）における全対象ソースの合計件数です。週次バケット合計（136,612件）と完全一致します。" data-pop-formula="総言及数 = 136,612件（週次合計 = 136,612件）">i</button>
+        </div>
+        <div class="kpi-val">136,612<span class="unit">件</span></div>
+        <div class="kpi-sub">最大ピーク：<strong>2026/12/14週（17,536件）</strong></div>
+      </div>
+
+      <div class="kpi-card accent">
+        <div class="kpi-head">
+          <span class="kpi-label">ポジティブ比率</span>
+          <button type="button" class="info-btn" aria-expanded="false" data-pop-title="感情比率の算出式（未判定除外）" data-pop-body="感情判定が付与された136,598件を分母とし、未判定14件を分母から除外して算出しています（ポジティブ22.7%＋ニュートラル72.2%＋ネガティブ5.1%＝100.0%）。" data-pop-formula="30,970 ÷ (30,970 + 98,712 + 6,916) = 22.7%（未判定14件除外）">i</button>
+        </div>
+        <div class="kpi-val">22.7<span class="unit">%</span></div>
+        <div class="kpi-sub">ネガティブ比率は <strong>5.1%</strong> と低水準</div>
+      </div>
+
+      <div class="kpi-card accent">
+        <div class="kpi-head">
+          <span class="kpi-label">暮らしの裏技・家事CEP比率</span>
+          <button type="button" class="info-btn" aria-expanded="false" data-pop-title="暮らしのアイデア・ライフハックCEP" data-pop-body="総言及136,612件のうち、家事・掃除・ライフハック・アイデア・裏技・活用の文脈を含む言及の占有率です（カテゴリ間は重複許容）。" data-pop-formula="31,353 ÷ 136,612 = 23.0%">i</button>
+        </div>
+        <div class="kpi-val">23.0<span class="unit">%</span></div>
+        <div class="kpi-sub"><strong>31,353件</strong> が生活者の実用アイデア文脈</div>
+      </div>
+
+      <div class="kpi-card accent">
+        <div class="kpi-head">
+          <span class="kpi-label">報道内 株価・IR比率</span>
+          <button type="button" class="info-btn" aria-expanded="false" data-pop-title="上場企業 報道におけるStock/IR分離" data-pop-body="ニュース・放送報道6,992件のうち、株価・決算・配当・株主優待・業績予想・証券・投資家・IR・目標株価・レーティング・株式・上場を含む記事の比率です。残る70.9%（4,956件）が純粋なブランド・商品・PR報道です。" data-pop-formula="報道Stock/IR: 2,036 ÷ 6,992 = 29.1%（全ソースでは 3,030 ÷ 136,612 = 2.2%）">i</button>
+        </div>
+        <div class="kpi-val">29.1<span class="unit">%</span></div>
+        <div class="kpi-sub">純粋ブランド報道は <strong>70.9%（4,956件）</strong></div>
+      </div>
+    </section>
+
+    <!-- Tab Bar -->
+    <nav class="tab-bar" role="tablist" aria-label="レポートセクション">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">エグゼクティブ総括</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cep">CEP・UGCインサイト</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ir">上場IR・報道構造</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="evidence">注目の記事・投稿 &amp; MCP活用</button>
+    </nav>
+
+    <!-- TAB 1: Overview -->
+    <section class="tab-panel active" id="tab-overview" role="tabpanel">
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">
+              週次言及推移（90日間）
+              <button type="button" class="info-btn" aria-expanded="false" data-pop-title="週次バケットの集計ルール" data-pop-body="月曜始まりのカレンダー週（JST）で集計しています。最初の9/21週は9/25開始の部分週、最終の12/21週は12/24迄の部分週です。全14週の合計は総言及数136,612件と一致します。" data-pop-formula="ピーク週: 2026/12/14週 = 17,536件（全体比 12.8%）">i</button>
+            </h3>
+            <p class="panel-sub">11月中旬（13,861件）と12月中旬（17,536件・ピーク）に2段の上昇。年末家事・新商品・共同開発報道が重なりました。</p>
+          </div>
+        </div>
+        <div class="chart-wrap" id="daio-trend-chart"></div>
+        <p class="chart-footnote">* 9/21週は9/25開始の部分週、12/21週は12/24迄の部分週です。バーまたは点にカーソルを合わせると週次件数を表示します。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">
+                感情構成（未判定除外）
+                <button type="button" class="info-btn" aria-expanded="false" data-pop-title="感情分析の内訳" data-pop-body="判定済み136,598件を100%として算出（未判定14件除外）。日用品カテゴリとしてネガティブ5.1%は極めて安定しており、裏技・新商品文脈がポジティブ22.7%を押し上げています。" data-pop-formula="Pos 30,970 (22.7%) / Neu 98,712 (72.2%) / Neg 6,916 (5.1%) / 未判定 14">i</button>
+              </h3>
+              <p class="panel-sub">ポジティブ22.7%に対しネガティブは5.1%と健全なブランド評価を維持。</p>
+            </div>
+          </div>
+          <div class="sent-bar-track" aria-label="感情比率バー">
+            <div class="sent-seg-pos" style="width:22.7%"></div>
+            <div class="sent-seg-neu" style="width:72.2%"></div>
+            <div class="sent-seg-neg" style="width:5.1%"></div>
+          </div>
+          <div class="sent-legend">
+            <div class="sent-item">
+              <div class="sent-item-head"><span class="dot" style="background:var(--mint)"></span>ポジティブ</div>
+              <div class="sent-item-val">22.7%</div>
+              <div class="sent-item-cnt">30,970件</div>
+            </div>
+            <div class="sent-item">
+              <div class="sent-item-head"><span class="dot" style="background:#8CB6DB"></span>ニュートラル</div>
+              <div class="sent-item-val">72.2%</div>
+              <div class="sent-item-cnt">98,712件</div>
+            </div>
+            <div class="sent-item">
+              <div class="sent-item-head"><span class="dot" style="background:var(--rose)"></span>ネガティブ</div>
+              <div class="sent-item-val">5.1%</div>
+              <div class="sent-item-cnt">6,916件</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">
+                オリジナル発信 vs リポスト構造
+                <button type="button" class="info-btn" aria-expanded="false" data-pop-title="リポスト比率の定義" data-pop-body="総言及136,612件のうちリポスト・拡散が107,182件（78.5%）、それを除くオリジナル投稿・記事が29,430件（21.5%）です。UGC発掘ではこの約2.9万件のオリジナル発信を抽出することが鍵となります。" data-pop-formula="リポスト: 107,182 ÷ 136,612 = 78.5% / 非リポスト: 29,430 ÷ 136,612 = 21.5%">i</button>
+              </h3>
+              <p class="panel-sub">キャンペーン拡散（78.5%）の裏側にある29,430件の生活者オリジナル発信がインサイトの宝庫。</p>
+            </div>
+          </div>
+          <div class="split-box" style="margin-bottom:0;">
+            <div class="split-head">
+              <span class="split-title">全言及の拡散・自発内訳</span>
+              <span class="split-total">計 136,612件</span>
+            </div>
+            <div class="split-bar">
+              <div class="split-non" style="width:78.5%;background:#8CB6DB;">リポスト 78.5%</div>
+              <div class="split-ir" style="width:21.5%;background:var(--elleair);">自発 21.5%</div>
+            </div>
+            <div class="split-caption">
+              <span>リポスト：<strong>107,182件</strong></span>
+              <span>オリジナル発信・記事：<strong>29,430件</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="takeaway-card">
+          <div class="tk-label">SO WHAT 01｜CEP発見</div>
+          <h4 class="tk-head">「家事をラクにする裏技」が23.0%の巨大CEP</h4>
+          <p class="tk-body">片手で切れるキッチンタオルや芯の活用法、フタ付きウエットティシューなど「名もなき家事軽減」が自然なUGCとYahoo!ニュース露出を同時に生んでいます。</p>
+        </div>
+        <div class="takeaway-card mint">
+          <div class="tk-label">SO WHAT 02｜ブランド拡張</div>
+          <h4 class="tk-head">アテント×ワコール共同開発が大人ケアの文脈を刷新</h4>
+          <p class="tk-body">開発6年のストーリーと著名人起用CMが「介護」から「大人の毎日に寄り添う吸水ケア」へ語られ方をシフトさせています。</p>
+        </div>
+        <div class="takeaway-card navy">
+          <div class="tk-label">NOW WHAT｜デジタル推進部の次手</div>
+          <h4 class="tk-head">29,430件の非リポストUGCを月次で自動クラスタ化</h4>
+          <p class="tk-body">キャンペーン拡散と株価・IR報道（報道内29.1%）を切り分けることで、生活者の未充足ニーズを商品企画・EC訴求へ直結できます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Category / CEP SOV -->
+    <section class="tab-panel" id="tab-cep" role="tabpanel">
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">
+              会話カテゴリ・CEP別 シェアオブボイス（SOV）
+              <button type="button" class="info-btn" aria-expanded="false" data-pop-title="カテゴリ・CEP別SOVの定義" data-pop-body="媒体種別ではなく、ブランド・生活者CEP（Category Entry Points）軸のBooleanサブクエリで集計しています。1件の投稿が複数カテゴリに該当し得るため、各カテゴリ比率は総言及136,612件に対する占有率であり合計は100%になりません。" data-pop-formula="各カテゴリ比率 = カテゴリ言及数 ÷ 136,612 × 100">i</button>
+            </h3>
+            <p class="panel-sub">エリエール本体（82.1%）に続き、「暮らしのアイデア・ライフハック」が23.0%で第2位。生活シーン直結の言及が厚い構造です。</p>
+          </div>
+        </div>
+        <div class="bar-list" id="daio-cep-bars"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="takeaway-card mint">
+          <div class="tk-label">CEP活用チャンス｜家事ハック×新商品</div>
+          <h4 class="tk-head">「公式が紹介する裏技」がYahoo!ニュースへ二次波及</h4>
+          <p class="tk-body">大王製紙発信のトイレットペーパー芯活用やキッチンタオル裏技がWebニュース化され、生活者から「感動」「やってみます」の好意的反応を獲得。SNS運用とPRの連動効果が高い領域です。</p>
+        </div>
+        <div class="takeaway-card">
+          <div class="tk-label">ポートフォリオ課題｜ベビー＆ケア領域</div>
+          <h4 class="tk-head">グーン（1.9%・2,567件）はInstagram育児UGCが核</h4>
+          <p class="tk-body">全体ボリュームではエリエールが82.1%を占める一方、グーンはInstagram上の装着ガイド紹介など実体験UGCの密度が高く、媒体別ではなくペルソナ別の定量追跡が有効です。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Stock/IR Split & Editorial Outlets -->
+    <section class="tab-panel" id="tab-ir" role="tabpanel">
+      <div class="grid-2">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">
+                上場企業 報道におけるStock/IR vs 非Stock構成
+                <button type="button" class="info-btn" aria-expanded="false" data-pop-title="Stock/IR判定クエリと算出式" data-pop-body="以下の投資家・証券文脈キーワードに該当する言及をStock/IRとして分離しています。全ソースでは2.2%ですが、ニュース・放送報道に限ると29.1%（約3割）が株式・決算文脈です。" data-pop-formula="(株価 OR 決算 OR 配当 OR 株主優待 OR 業績予想 OR 証券 OR 投資家 OR IR OR 目標株価 OR レーティング OR 株式 OR 上場)">i</button>
+              </h3>
+              <p class="panel-sub">報道の約3割が株価・決算関連。ブランドPR効果の正確な測定にはIR分離が不可欠です。</p>
+            </div>
+          </div>
+
+          <div class="split-box">
+            <div class="split-head">
+              <span class="split-title">ニュース・放送報道のみ（Editorial + Broadcast）</span>
+              <span class="split-total">計 6,992件</span>
+            </div>
+            <div class="split-bar">
+              <div class="split-ir" style="width:29.1%">IR 29.1%</div>
+              <div class="split-non" style="width:70.9%">ブランド・商品・PR 70.9%</div>
+            </div>
+            <div class="split-caption">
+              <span>Stock/IR報道：<strong>2,036件</strong></span>
+              <span>非Stockブランド報道：<strong>4,956件</strong></span>
+            </div>
+          </div>
+
+          <div class="split-box" style="margin-bottom:0;">
+            <div class="split-head">
+              <span class="split-title">全ソース合計（SNS＋報道）</span>
+              <span class="split-total">計 136,612件</span>
+            </div>
+            <div class="split-bar">
+              <div class="split-ir" style="width:5%">2.2%</div>
+              <div class="split-non" style="width:95%">非Stock 97.8%</div>
+            </div>
+            <div class="split-caption">
+              <span>Stock/IR：<strong>3,030件</strong></span>
+              <span>非Stock：<strong>133,582件</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">
+                主要報道媒体トップ10（note除外）
+                <button type="button" class="info-btn" aria-expanded="false" data-pop-title="報道媒体ランキングの除外ルール" data-pop-body="編集報道の実態を正確に測るため、ユーザー投稿型プラットフォームである note.com / note.jp（241件）を本ランキングから除外しています（総言及数136,612件には保持）。" data-pop-formula="対象: ニュース・放送報道 / 除外: Note (241件)">i</button>
+              </h3>
+              <p class="panel-sub">地域経済メディア（1位）とスポーツ専門媒体（9・10位：エリエールレディス）の露出が特徴的です。</p>
+            </div>
+          </div>
+          <div class="bar-list" id="daio-outlet-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Evidence & MCP Prompts -->
+    <section class="tab-panel" id="tab-evidence" role="tabpanel">
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">注目の報道記事・SNS投稿（クリックで原文へ）</h3>
+            <p class="panel-sub">名もなき家事軽減、アテント×ワコール共同開発、古紙リサイクル、学生PR動画、グーン育児UGCなど象徴的な9件を厳選。</p>
+          </div>
+        </div>
+        <div class="evidence-grid">
+          
+      <a class="evidence-card" href="https://news.yahoo.co.jp/articles/c7fb130ab617c094a84d54e0e927cb8cb4570619" target="_blank" rel="noopener">
+        <div class="ev-thumb-wrap">
+          <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261224-01468033-tkwalk-000-1-view.jpg?exp=10800" alt="地味に面倒な“名もなき家事”を軽減！「エリエール」から初のフタ付きウエットティシューが登場" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="ev-fallback" style="display:none">
+            <span>NEWS</span>
+          </div>
+          <span class="ev-kind-pill pill-news">報道・記事</span>
+        </div>
+        <div class="ev-body">
+          <div class="ev-meta">
+            <span class="ev-source">news.yahoo.co.jp</span>
+            <span class="ev-date">2026-12-24</span>
+          </div>
+          <h4 class="ev-title">地味に面倒な“名もなき家事”を軽減！「エリエール」から初のフタ付きウエットティシューが登場</h4>
+          <p class="ev-snippet">家事”の負担を少しでも減らしたいと考える人が増えている。 そんな日々の小さなストレスを解消する新アイテムとして、大王製紙株式会社から「エリエール フタつきウエットティシュー」が発売中。今回は、シリーズ初となるフタ付きパッケージの魅力と、草彅…</p>
+          <div class="ev-foot">
+            <span class="sent-badge sent-neu">ニュートラル</span>
+            <span class="ev-ext">記事を開く ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="evidence-card" href="https://news.yahoo.co.jp/articles/0942f1eca7812b5f9907c95f8eb57e549c7d216d" target="_blank" rel="noopener">
+        <div class="ev-thumb-wrap">
+          <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261215-00007661-crssntv-000-8-view.jpg?exp=10800" alt="【下着のプロ×吸水ケア】開発に足掛け6年。大王製紙とワコールが生んだ「アテント 極うす吸水パンツ」が大人の毎日に寄り添う理由" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="ev-fallback" style="display:none">
+            <span>NEWS</span>
+          </div>
+          <span class="ev-kind-pill pill-news">報道・記事</span>
+        </div>
+        <div class="ev-body">
+          <div class="ev-meta">
+            <span class="ev-source">news.yahoo.co.jp</span>
+            <span class="ev-date">2026-12-15</span>
+          </div>
+          <h4 class="ev-title">【下着のプロ×吸水ケア】開発に足掛け6年。大王製紙とワコールが生んだ「アテント 極うす吸水パンツ」が大人の毎日に寄り添う理由</h4>
+          <p class="ev-snippet">ため、ワコールと大王製紙がタッグを組んで生み出した「アテント 極うす吸水パンツ エレガントピンクベージュ」。下着のように自然にはける1枚の誕生秘話に迫ります。 「まだ、おむつに見える」からの出発……異業種2社で試行錯誤の6年 年齢を重ねるに…</p>
+          <div class="ev-foot">
+            <span class="sent-badge sent-neu">ニュートラル</span>
+            <span class="ev-ext">記事を開く ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="evidence-card" href="https://news.yahoo.co.jp/articles/e32472303238ca7d07e83b7c2c23776d4d3e50fc" target="_blank" rel="noopener">
+        <div class="ev-thumb-wrap">
+          <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261204-00000022-cdj-000-1-view.jpg?exp=10800" alt="草彅剛が“尿モレの実態”に驚き！ 「アテント エイジレスパンツ」でみんなの問題「尿モレ」を解決 新CMオンエア" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="ev-fallback" style="display:none">
+            <span>NEWS</span>
+          </div>
+          <span class="ev-kind-pill pill-news">報道・記事</span>
+        </div>
+        <div class="ev-body">
+          <div class="ev-meta">
+            <span class="ev-source">news.yahoo.co.jp</span>
+            <span class="ev-date">2026-12-04</span>
+          </div>
+          <h4 class="ev-title">草彅剛が“尿モレの実態”に驚き！ 「アテント エイジレスパンツ」でみんなの問題「尿モレ」を解決 新CMオンエア</h4>
+          <p class="ev-snippet">紙製品No.1ブランドの「エリエール」を展開する大王製紙株式会社は、「アテント」の新商品「極うす吸水パンツ」と「スマートボクサーパンツ」の新TV-CM、アテント「みんなの問題」新発売篇を12月6日（日）から全国で放映開始します。草彅剛を起用…</p>
+          <div class="ev-foot">
+            <span class="sent-badge sent-neu">ニュートラル</span>
+            <span class="ev-ext">記事を開く ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="evidence-card" href="https://newsdig.tbs.co.jp/articles/prtimes/3180448?display=1" target="_blank" rel="noopener">
+        <div class="ev-thumb-wrap">
+          <img class="ev-thumb" src="https://newsdig.ismcdn.jp/mwimgs/5/a/1200w/img_5a758e219981829426ba5a8a12d1d05395755.jpg" alt="年間約500トンの古紙がごみに。岐阜・山県市で「捨てる紙」を「学校の備品」に変える取り組みが始動" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="ev-fallback" style="display:none">
+            <span>NEWS</span>
+          </div>
+          <span class="ev-kind-pill pill-news">報道・記事</span>
+        </div>
+        <div class="ev-body">
+          <div class="ev-meta">
+            <span class="ev-source">newsdig.tbs.co.jp</span>
+            <span class="ev-date">2026-12-24</span>
+          </div>
+          <h4 class="ev-title">年間約500トンの古紙がごみに。岐阜・山県市で「捨てる紙」を「学校の備品」に変える取り組みが始動</h4>
+          <p class="ev-snippet">担います。 １. 紙類のリサイクルに関する協定（3者協定） 締結者：山県市・大王製紙株式会社・株式会社サンウエスパ 山県市とサンウエスパが古紙の分別収集に係る業務を担い、サンウエスパが大王製紙への搬入を調整します。大王製紙は、回収した古紙の…</p>
+          <div class="ev-foot">
+            <span class="sent-badge sent-neu">ニュートラル</span>
+            <span class="ev-ext">記事を開く ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="evidence-card" href="https://prtimes.jp/main/html/rd/p/000000236.000003782.html" target="_blank" rel="noopener">
+        <div class="ev-thumb-wrap">
+          <img class="ev-thumb" src="https://prcdn.freetls.fastly.net/release_image/3782/236/3782-236-398219d5c1bea6f4be23ec32eb0320e1-1920x1080.png?format=jpeg&amp;auto=webp&amp;fit=bounds&amp;width=2400&amp;height=1260" alt="学生が制作した広告を「CHINTAI六本木ビジョン」で放映！ CHINTAI『ガクサポ』が大王製紙『エリエール』と連携 学生41人がエリエール商品のPR動画制作に挑戦" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="ev-fallback" style="display:none">
+            <span>NEWS</span>
+          </div>
+          <span class="ev-kind-pill pill-news">報道・記事</span>
+        </div>
+        <div class="ev-body">
+          <div class="ev-meta">
+            <span class="ev-source">prtimes.jp</span>
+            <span class="ev-date">2026-12-10</span>
+          </div>
+          <h4 class="ev-title">学生が制作した広告を「CHINTAI六本木ビジョン」で放映！ CHINTAI『ガクサポ』が大王製紙『エリエール』と連携 学生41人がエリエール商品のPR動画制作に挑戦</h4>
+          <p class="ev-snippet">1979年に誕生した「エリエール」は、“やさしさを『カタチ』にする”という想いのもと、ティシューやトイレットペーパー、キッチンペーパーのほか、生理用品「エリス」、ベビー用紙おむつ「グーン」、大人用紙おむつ「アテント」、除菌用品「除菌できるシ…</p>
+          <div class="ev-foot">
+            <span class="sent-badge sent-pos">ポジティブ</span>
+            <span class="ev-eng">ENG 5</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="evidence-card" href="https://news.yahoo.co.jp/articles/36a3f37eebcda1048f11f8d0c5000efb38419804" target="_blank" rel="noopener">
+        <div class="ev-thumb-wrap">
+          
+          <div class="ev-fallback" style="display:flex">
+            <span>NEWS</span>
+          </div>
+          <span class="ev-kind-pill pill-news">報道・記事</span>
+        </div>
+        <div class="ev-body">
+          <div class="ev-meta">
+            <span class="ev-source">news.yahoo.co.jp</span>
+            <span class="ev-date">2026-12-11</span>
+          </div>
+          <h4 class="ev-title">捨てないで…トイレットペーパーの芯が「即席スピーカー」に！ 大王製紙が紹介する活用アイデア</h4>
+          <p class="ev-snippet">「エリエール」ブランドのティッシュペーパーやキッチンタオルなどを製造する大王製紙が公式インスタグラムアカウントを更新。トイレットペーパーの芯を使って即席スピーカーを作る方法について、紹介しています。 同社は「捨てないで！！！」と投稿。トイレ…</p>
+          <div class="ev-foot">
+            <span class="sent-badge sent-neu">ニュートラル</span>
+            <span class="ev-ext">記事を開く ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="evidence-card" href="https://news.yahoo.co.jp/articles/90f78afc2e2d35b2e62c9f5015d33b2b586cbc3d" target="_blank" rel="noopener">
+        <div class="ev-thumb-wrap">
+          
+          <div class="ev-fallback" style="display:flex">
+            <span>NEWS</span>
+          </div>
+          <span class="ev-kind-pill pill-news">報道・記事</span>
+        </div>
+        <div class="ev-body">
+          <div class="ev-meta">
+            <span class="ev-source">news.yahoo.co.jp</span>
+            <span class="ev-date">2026-12-06</span>
+          </div>
+          <h4 class="ev-title">キッチンタオルが片手で簡単に切れる！ 大王製紙の裏技に「感動！」「やってみます」</h4>
+          <p class="ev-snippet">「エリエール」ブランドのティッシュペーパーやキッチンタオルなどを製造する大王製紙が12月6日までに公式インスタグラムアカウントを更新。片手でキッチンタオルを切る方法について、紹介しています。 同社は「うまく切れなくてイライラ」「ロールタイプ…</p>
+          <div class="ev-foot">
+            <span class="sent-badge sent-neu">ニュートラル</span>
+            <span class="ev-ext">記事を開く ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="evidence-card" href="https://x.com/elleairofficial/status/2135873085844914260" target="_blank" rel="noopener">
+        <div class="ev-thumb-wrap">
+          <img class="ev-thumb" src="https://pbs.twimg.com/media/HaQdJbja8AAIWrg.jpg" alt="QT @elleairofficial: ／ 🎅 みんなありがとう！プレゼント満タン！ ＼ 皆さんのいいね❤️のおかげで、 #クリスマスイブ に間に合いました...！✨️ サンタさんがお礼をしたいみたい👀 🎁をタップして、プレゼントを" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="ev-fallback" style="display:none">
+            <span>SOCIAL</span>
+          </div>
+          <span class="ev-kind-pill pill-social">SNS投稿</span>
+        </div>
+        <div class="ev-body">
+          <div class="ev-meta">
+            <span class="ev-source">エリエール【公式】</span>
+            <span class="ev-date">2026-12-24</span>
+          </div>
+          <h4 class="ev-title">QT @elleairofficial: ／ 🎅 みんなありがとう！プレゼント満タン！ ＼ 皆さんのいいね❤️のおかげで、 #クリスマスイブ に間に合いました...！✨️ サンタさんがお礼をしたいみたい👀 🎁をタップして、プレゼントを</h4>
+          <p class="ev-snippet">🎅💦 ／ 大変です！プレゼントを届ける直前なのに、サンタさんの袋がからっぽ……！？😱 皆さんの【いいね❤️】のパワーで、 袋の中にエリエール商品をいっぱい詰めてあげてください！ 明日の #クリスマスイブ までに間に合うようにご協力お願…</p>
+          <div class="ev-foot">
+            <span class="sent-badge sent-pos">ポジティブ</span>
+            <span class="ev-eng">ENG 1,244</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="evidence-card" href="https://www.instagram.com/p/DgWY7OHNVt-/" target="_blank" rel="noopener">
+        <div class="ev-thumb-wrap">
+          
+          <div class="ev-fallback" style="display:flex">
+            <span>SOCIAL</span>
+          </div>
+          <span class="ev-kind-pill pill-social">SNS投稿</span>
+        </div>
+        <div class="ev-body">
+          <div class="ev-meta">
+            <span class="ev-source">tomonite_official</span>
+            <span class="ev-date">2026-11-30</span>
+          </div>
+          <h4 class="ev-title">📣新米パパ・ママ注目📣 赤ちゃんのおむつ替え、スムーズにできてる？ エリエールのグーンは 「らくらく装着ガイド」※1がついているから 初めてでも正しい位置でつけやすく、 ズレやモレしにくい設計✨ さらに「ぽこぽこでうんちキャッチ」で ゆ</h4>
+          <p class="ev-snippet">Presented by エリエール GOO.N ※1「おむつ替えらくらく装着ガイド」は新生児用・Sサイズに搭載しています。 #PR #グーン #エリエール #新米パパママ ▼応募要項はこちら ＝＝＝＝＝＝＝＝＝ 応募いただいた方に以下の賞…</p>
+          <div class="ev-foot">
+            <span class="sent-badge sent-neu">ニュートラル</span>
+            <span class="ev-eng">ENG 211</span>
+          </div>
+        </div>
+      </a>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">デジタル推進部向け Meltwater MCP ライブデモ・プロンプト例</h3>
+            <p class="panel-sub">次回の打ち合わせで、そのままAIチャットからMeltwaterデータへ問いかけられる実務プロンプトです。</p>
+          </div>
+        </div>
+        <div class="prompt-grid">
+          
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <span class="prompt-tag">CEP・UGCインサイト発掘</span>
+          <button type="button" class="copy-btn" data-copy-idx="0">コピー</button>
+        </div>
+        <h4 class="prompt-title">「名もなき家事」裏技UGCの製品別クラスタ抽出</h4>
+        <p class="prompt-text" id="prompt-text-0">過去90日間のエリエール関連SNS投稿からリポストを除外し、『掃除・家事・裏技・時短』文脈の生活者UGCを商品カテゴリ別（ウエットティシュー／キッチンタオル／トイレットペーパー）に分類して、新商品企画・LP訴求に転用できる上位5つの生活者インサイトを実投稿URL付きでまとめてください。</p>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <span class="prompt-tag">ブランド拡張・共同開発検証</span>
+          <button type="button" class="copy-btn" data-copy-idx="1">コピー</button>
+        </div>
+        <h4 class="prompt-title">アテント×ワコール等コラボ施策の受容性と感情変化</h4>
+        <p class="prompt-text" id="prompt-text-1">アテント（極うす吸水パンツ・エイジレスパンツ）およびグーンに関する過去90日間の報道とSNS反応を比較し、ポジティブ評価を生んだ表現キーワードと、購入前の不安・懸念として挙がる論点を抽出してください。</p>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <span class="prompt-tag">広報・IRノイズ分離</span>
+          <button type="button" class="copy-btn" data-copy-idx="2">コピー</button>
+        </div>
+        <h4 class="prompt-title">報道における株価・決算文脈を除いた純粋ブランド露出評価</h4>
+        <p class="prompt-text" id="prompt-text-2">大王製紙・エリエールのニュース報道（note.com除く）から株価・決算・配当などIR関連の29.1%を除外し、純粋なブランド・商品・サステナビリティ・スポーツ協賛の報道量と主要媒体トレンドを月次で比較してください。</p>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div>
+        <h3>今後の注目点</h3>
+        <ul>
+          <li>年末・花粉シーズンに向けた「名もなき家事・裏技」CEPの継続的なUGC発掘と公式コンテンツ化</li>
+          <li>アテント×ワコール共同開発モデルの認知拡大と、シニア・ミドル層の購入検討ハードル分析</li>
+          <li>報道KPIにおけるStock/IR（29.1%）の自動除外と、純粋ブランド露出の競合ベンチマーク化</li>
+        </ul>
+      </div>
+      <div>
+        <h3>調査方法と出典</h3>
+        <ul>
+          <li>分析期間：2026年9月25日〜2026年12月24日（90日間・Asia/Tokyo）</li>
+          <li>対象クエリ：大王製紙・エリエール・グーン（紙おむつ文脈限定）・アテント（吸水ケア文脈限定）</li>
+          <li>感情比率は未判定（14件）を除外して算出。報道媒体ランキングからはnote.com（241件）を除外（総量には保持）。</li>
+        </ul>
+      </div>
+      <div class="footer-credit">
+        <span>データ：Meltwater</span>
+        <span>本ページはサンプルレポートです（検索エンジン非公開）</span>
+      </div>
+    </footer>
+  </main>
+
+  <div class="popover-layer" id="popover" role="dialog" aria-live="polite">
+    <div class="popover-title">
+      <span id="pop-title"></span>
+      <button type="button" class="popover-close" id="pop-close" aria-label="閉じる">×</button>
+    </div>
+    <div id="pop-body"></div>
+    <div class="popover-formula" id="pop-formula"></div>
+  </div>
+
+  <script>
+    const DATA = {"weekly":[{"iso":"2026-09-21","axis":"9/21*","tip":"2026/09/21週","count":3788,"partial":"部分週（9/25開始）","isPeak":false},{"iso":"2026-09-28","axis":"9/28","tip":"2026/09/28週","count":6904,"partial":"","isPeak":false},{"iso":"2026-10-05","axis":"10/5","tip":"2026/10/05週","count":12097,"partial":"","isPeak":false},{"iso":"2026-10-12","axis":"10/12","tip":"2026/10/12週","count":9328,"partial":"","isPeak":false},{"iso":"2026-10-19","axis":"10/19","tip":"2026/10/19週","count":12133,"partial":"","isPeak":false},{"iso":"2026-10-26","axis":"10/26","tip":"2026/10/26週","count":7301,"partial":"","isPeak":false},{"iso":"2026-11-02","axis":"11/2","tip":"2026/11/02週","count":7538,"partial":"","isPeak":false},{"iso":"2026-11-09","axis":"11/9","tip":"2026/11/09週","count":6345,"partial":"","isPeak":false},{"iso":"2026-11-16","axis":"11/16","tip":"2026/11/16週","count":13861,"partial":"","isPeak":false},{"iso":"2026-11-23","axis":"11/23","tip":"2026/11/23週","count":8042,"partial":"","isPeak":false},{"iso":"2026-11-30","axis":"11/30","tip":"2026/11/30週","count":11054,"partial":"","isPeak":false},{"iso":"2026-12-07","axis":"12/7","tip":"2026/12/07週","count":12690,"partial":"","isPeak":false},{"iso":"2026-12-14","axis":"12/14","tip":"2026/12/14週","count":17536,"partial":"","isPeak":true},{"iso":"2026-12-21","axis":"12/21*","tip":"2026/12/21週","count":7995,"partial":"部分週（12/24迄）","isPeak":false}],"categories":[{"label":"エリエール（ティッシュ・トイレット・キッチン）","count":112171,"pct":82.1,"query":"\"エリエール\""},{"label":"暮らしのアイデア・ライフハック（CEP: 家事をラクに）","count":31353,"pct":23,"query":"\"ライフハック\" OR \"アイデア\" OR \"裏技\" OR \"掃除\" OR \"家事\" OR \"活用\""},{"label":"大王製紙（企業・製紙事業）","count":27472,"pct":20.1,"query":"\"大王製紙\""},{"label":"新商品・限定品（CEP: 新しく試す）","count":8727,"pct":6.4,"query":"\"新商品\" OR \"新発売\" OR \"発売\" OR \"限定\""},{"label":"スポーツ協賛（エリエールレディス等）","count":4400,"pct":3.2,"query":"\"レディス\" OR \"ゴルフ\" OR \"協賛\" OR \"ロードレース\" OR \"スポンサー\""},{"label":"グーン（ベビー用紙おむつ）","count":2567,"pct":1.9,"query":"(\"グーン\" AND (おむつ OR オムツ OR 紙おむつ OR 大王製紙 OR おしりふき OR \"グーンプラス\" OR グーンマーク))"}],"outlets":[{"rank":1,"name":"みんなの経済新聞ネットワーク","url":"https://keizai.biz","count":613},{"rank":2,"name":"Yahoo!ニュース Japan","url":"https://www.yahoo.co.jp","count":528},{"rank":3,"name":"smt.docomo.ne.jp","url":"https://smt.docomo.ne.jp","count":509},{"rank":4,"name":"ライブドアニュース","url":"https://news.livedoor.com/","count":249},{"rank":5,"name":"Infoseekニュース","url":"https://news.infoseek.co.jp","count":242},{"rank":6,"name":"Excite エキサイト","url":"https://www.excite.co.jp","count":226},{"rank":7,"name":"MSN Japan","url":"https://www.msn.com/ja-jp","count":220},{"rank":8,"name":"Au one ニュース","url":"https://portal.auone.jp","count":116},{"rank":9,"name":"スポーツブル","url":"https://sportsbull.jp","count":88},{"rank":10,"name":"Alba Net","url":"https://www.alba.co.jp","count":86}],"stockNews":{"total":6992,"stock_ir":2036,"non_stock":4956,"stock_ir_pct":29.1,"non_stock_pct":70.9,"partition_check":true},"stockAll":{"total":136612,"stock_ir":3030,"non_stock":133582,"stock_ir_pct":2.2,"non_stock_pct":97.8,"partition_check":true},"sentiment":{"counts":{"positive":30970,"neutral":98712,"negative":6916,"unrated":14},"rated_total":136598,"pct_excluding_unrated":{"positive":22.7,"neutral":72.2,"negative":5.1},"pct_sum":100,"method":"Percentages computed on rated mentions only (positive+neutral+negative); unrated/unknown excluded from denominator and stored as raw count."},"total":136612,"reposts":107182,"organic":29430};
+
+    // --- Tab switching ---
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('active', p.id === 'tab-' + target);
+        });
+      });
+    });
+
+    // --- Clickable (i) Popovers ---
+    const pop = document.getElementById('popover');
+    const popTitle = document.getElementById('pop-title');
+    const popBody = document.getElementById('pop-body');
+    const popFormula = document.getElementById('pop-formula');
+    let activeBtn = null;
+
+    function closePop() {
+      pop.classList.remove('open');
+      if (activeBtn) activeBtn.setAttribute('aria-expanded', 'false');
+      activeBtn = null;
+    }
+
+    document.querySelectorAll('.info-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (activeBtn === btn) { closePop(); return; }
+        if (activeBtn) activeBtn.setAttribute('aria-expanded', 'false');
+        activeBtn = btn;
+        btn.setAttribute('aria-expanded', 'true');
+        popTitle.textContent = btn.getAttribute('data-pop-title') || '';
+        popBody.textContent = btn.getAttribute('data-pop-body') || '';
+        const f = btn.getAttribute('data-pop-formula') || '';
+        popFormula.textContent = f;
+        popFormula.style.display = f ? 'block' : 'none';
+        pop.classList.add('open');
+
+        const rect = btn.getBoundingClientRect();
+        const pw = pop.offsetWidth;
+        const ph = pop.offsetHeight;
+        let left = rect.left + rect.width / 2 - pw / 2;
+        left = Math.max(12, Math.min(left, window.innerWidth - pw - 12));
+        let top = rect.bottom + 8;
+        if (top + ph > window.innerHeight - 12) {
+          top = Math.max(12, rect.top - ph - 8);
+        }
+        pop.style.left = left + 'px';
+        pop.style.top = top + 'px';
+      });
+    });
+    document.getElementById('pop-close').addEventListener('click', closePop);
+    document.addEventListener('click', (e) => {
+      if (pop.classList.contains('open') && !pop.contains(e.target)) closePop();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePop(); });
+
+    // --- Weekly Trend Interactive SVG ---
+    (function renderTrend() {
+      const wrap = document.getElementById('daio-trend-chart');
+      const W = 920, H = 260, padL = 56, padR = 24, padT = 26, padB = 42;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxVal = Math.max(...DATA.weekly.map(d => d.count));
+      const yMax = Math.ceil(maxVal / 5000) * 5000;
+      const stepX = plotW / DATA.weekly.length;
+      const barW = Math.min(34, stepX * 0.56);
+
+      let grid = '';
+      for (let i = 0; i <= 4; i++) {
+        const val = (yMax / 4) * i;
+        const y = padT + plotH - (val / yMax) * plotH;
+        grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E4EEF7" stroke-width="1"/>';
+        grid += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#7188A0">' + val.toLocaleString('ja-JP') + '</text>';
+      }
+
+      let bars = '';
+      let linePts = [];
+      DATA.weekly.forEach((d, i) => {
+        const cx = padL + stepX * i + stepX / 2;
+        const h = (d.count / yMax) * plotH;
+        const y = padT + plotH - h;
+        linePts.push(cx + ',' + y);
+        const fill = d.isPeak ? '#0075C9' : '#B7D9F6';
+        bars += '<rect class="trend-bar" data-idx="' + i + '" x="' + (cx - barW / 2) + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="5" fill="' + fill + '" style="cursor:pointer"/>';
+        if (d.isPeak) {
+          bars += '<text x="' + cx + '" y="' + (y - 8) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#004E8C">PEAK ' + d.count.toLocaleString('ja-JP') + '</text>';
+        }
+        bars += '<text x="' + cx + '" y="' + (H - 16) + '" text-anchor="middle" font-size="11" fill="#4C647D">' + d.axis + '</text>';
+      });
+
+      const line = '<polyline fill="none" stroke="#004E8C" stroke-width="2.2" points="' + linePts.join(' ') + '" pointer-events="none"/>';
+      const dots = DATA.weekly.map((d, i) => {
+        const cx = padL + stepX * i + stepX / 2;
+        const y = padT + plotH - (d.count / yMax) * plotH;
+        return '<circle class="trend-bar" data-idx="' + i + '" cx="' + cx + '" cy="' + y + '" r="' + (d.isPeak ? 5 : 3.5) + '" fill="' + (d.isPeak ? '#0075C9' : '#fff') + '" stroke="#004E8C" stroke-width="2" style="cursor:pointer"/>';
+      }).join('');
+
+      wrap.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="大王製紙 週次言及推移">' + grid + bars + line + dots + '</svg><div class="chart-tooltip" id="daio-tip"></div>';
+
+      const tip = document.getElementById('daio-tip');
+      wrap.querySelectorAll('.trend-bar').forEach(el => {
+        el.addEventListener('mouseenter', (e) => {
+          const item = DATA.weekly[Number(el.getAttribute('data-idx'))];
+          tip.innerHTML = '<strong>' + item.tip + '</strong><br>' + item.count.toLocaleString('ja-JP') + '件' + (item.partial ? '<br><span style="color:#9FD3FF">' + item.partial + '</span>' : '');
+          tip.style.opacity = '1';
+        });
+        el.addEventListener('mousemove', (e) => {
+          const r = wrap.getBoundingClientRect();
+          const x = Math.min(r.width - 165, Math.max(8, e.clientX - r.left + 12));
+          const y = Math.max(4, e.clientY - r.top - 52);
+          tip.style.left = x + 'px';
+          tip.style.top = y + 'px';
+        });
+        el.addEventListener('mouseleave', () => { tip.style.opacity = '0'; });
+      });
+    })();
+
+    // --- Category / CEP SOV Bars ---
+    (function renderCep() {
+      const el = document.getElementById('daio-cep-bars');
+      const maxPct = Math.max(...DATA.categories.map(c => c.pct));
+      el.innerHTML = DATA.categories.map((c, idx) => {
+        const w = Math.max(3, (c.pct / maxPct) * 100);
+        const isCep = idx === 1 || idx === 3;
+        return '<div class="bar-row">' +
+          '<div class="bar-row-top">' +
+            '<span class="bar-name">' + c.label + '</span>' +
+            '<span class="bar-metric">' + c.pct.toFixed(1) + '%<span>(' + c.count.toLocaleString('ja-JP') + '件)</span></span>' +
+          '</div>' +
+          '<div class="bar-track"><div class="bar-fill ' + (isCep ? 'cep' : '') + '" style="width:' + w.toFixed(1) + '%"></div></div>' +
+        '</div>';
+      }).join('');
+    })();
+
+    // --- Top Editorial Outlets ---
+    (function renderOutlets() {
+      const el = document.getElementById('daio-outlet-bars');
+      const maxC = Math.max(...DATA.outlets.map(o => o.count));
+      el.innerHTML = DATA.outlets.map(o => {
+        const w = Math.max(4, (o.count / maxC) * 100);
+        return '<div class="bar-row">' +
+          '<div class="bar-row-top">' +
+            '<span class="bar-name">' + o.rank + '. ' + o.name + '</span>' +
+            '<span class="bar-metric">' + o.count.toLocaleString('ja-JP') + '件</span>' +
+          '</div>' +
+          '<div class="bar-track"><div class="bar-fill outlet" style="width:' + w.toFixed(1) + '%"></div></div>' +
+        '</div>';
+      }).join('');
+    })();
+
+    // --- Copy Prompts ---
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = btn.getAttribute('data-copy-idx');
+        const txt = document.getElementById('prompt-text-' + idx).textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        const orig = btn.textContent;
+        btn.textContent = 'コピー済み';
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      });
+    });
+  </script>
+</body>
+</html>

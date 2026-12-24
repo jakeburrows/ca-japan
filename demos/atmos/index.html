@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>atmos スニーカーカルチャー会話分析 DROP REPORT（90日）｜FLAJ / atmos サンプル</title>
+<style>
+:root{--blk:#0A0A0A;--blk2:#161616;--wht:#FFFFFF;--off:#F2F2F0;--pink:#FF4FA3;--pink2:#FFD6EA;--grey:#8A8A8A;--line:#E2E2DE;--pos:#FF4FA3;--neu:#BDBDBD;--neg:#3A3A3A;
+--disp:"Helvetica Neue",Helvetica,Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--off);color:var(--blk);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+.top{background:var(--blk);color:#fff}
+.top-in{max-width:1240px;margin:0 auto;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:baseline;gap:14px;min-width:0}
+.brand .wm{font-family:var(--disp);font-weight:900;font-size:34px;letter-spacing:-.04em;line-height:1}
+.brand .wm i{font-style:normal;color:var(--pink)}
+.brand .co{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#BDBDBD;border-left:2px solid #444;padding-left:14px}
+.marks{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.sample{background:#fff;color:#000;font-size:11px;font-weight:800;letter-spacing:.16em;padding:2px 8px}
+.pw{font-size:10.5px;color:#9A9A9A}.pw b{color:#fff}
+.ticker{background:var(--pink);color:#000;overflow:hidden;white-space:nowrap;font-family:var(--disp);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:6px 0}
+.ticker span{display:inline-block;padding-right:40px}
+.hero{background:var(--blk);color:#fff;position:relative;overflow:hidden}
+.hero-in{max-width:1240px;margin:0 auto;padding:48px 28px 44px;display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:end;position:relative;z-index:1}
+.hero .bg{position:absolute;right:-20px;top:10px;font-family:var(--disp);font-weight:900;font-size:220px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px #2A2A2A;letter-spacing:-.06em;pointer-events:none}
+.eyebrow{font-family:var(--disp);font-size:12px;font-weight:800;letter-spacing:.3em;color:var(--pink);margin:0 0 14px}
+.hero h1{font-family:var(--disp);font-weight:900;font-size:52px;line-height:1.08;margin:0 0 18px;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;background:var(--pink);color:#000;padding:0 8px}
+.hero p.lead{margin:0;color:#CFCFCF;font-size:15px;max-width:640px}
+.hero .period{margin-top:18px;font-size:12px;color:#8F8F8F;letter-spacing:.06em}
+.drop{border:2px solid #fff;padding:20px 22px;background:#0F0F0F}
+.drop .dh{display:flex;justify-content:space-between;font-family:var(--disp);font-weight:800;font-size:11px;letter-spacing:.22em;color:var(--pink);border-bottom:1px solid #333;padding-bottom:8px;margin-bottom:12px}
+.drop .dl{font-size:12px;color:#aaa}
+.drop .big{font-family:var(--disp);font-weight:900;font-size:64px;line-height:1;letter-spacing:-.04em}
+.drop .big small{font-size:18px;margin-left:4px;color:#aaa;font-weight:700}
+.drop .drow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;border-top:1px solid #333;padding-top:12px}
+.drop .drow b{display:block;font-family:var(--disp);font-weight:900;font-size:26px}
+.drop .drow span{font-size:11.5px;color:#aaa}
+.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:3px solid var(--blk)}
+.tabs-in{max-width:1240px;margin:0 auto;padding:0 28px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.tabs-in::-webkit-scrollbar{display:none}
+[role=tab]{background:none;border:0;padding:15px 18px;font-family:var(--disp);font-size:13.5px;font-weight:800;color:#777;cursor:pointer;white-space:nowrap;letter-spacing:.04em;border-right:1px solid var(--line)}
+[role=tab]:first-child{border-left:1px solid var(--line)}
+[role=tab][aria-selected=true]{background:var(--blk);color:#fff}
+main{max-width:1240px;margin:0 auto;padding:38px 28px 20px}
+section.panel[hidden]{display:none}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin:0 0 4px;border-bottom:3px solid var(--blk);padding-bottom:8px}
+.sec-h h2{font-family:var(--disp);font-weight:900;font-size:30px;margin:0;letter-spacing:-.02em}
+.sec-h .no{font-family:var(--disp);font-weight:900;color:var(--pink);font-size:18px}
+.sec-sub{color:#555;font-size:13.5px;margin:10px 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-bottom:28px;border:3px solid var(--blk);background:#fff}
+.kpi{padding:20px 20px 18px;border-right:1px solid var(--line);min-width:0}
+.kpi:last-child{border-right:0}
+.kpi.dark{background:var(--blk);color:#fff}
+.kpi .kl{font-size:12.5px;color:#666;display:flex;align-items:center;gap:6px;font-weight:700}
+.kpi.dark .kl{color:#bbb}
+.kpi .kv{font-family:var(--disp);font-weight:900;font-size:44px;line-height:1.1;letter-spacing:-.03em;margin-top:6px}
+.kpi .kv small{font-size:15px;color:#777;margin-left:3px;font-weight:700}
+.kpi.dark .kv{color:var(--pink)}
+.kpi .kn{font-size:12px;color:#777;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}
+.box{background:#fff;border:1px solid var(--line);padding:22px 22px 18px;min-width:0}
+.box.heavy{border:3px solid var(--blk)}
+.box h3{margin:0 0 4px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.box .bs{font-size:12px;color:#777;margin:0 0 12px}
+.chart{width:100%}.chart svg{display:block;max-width:100%}
+.grid line{stroke:#EEE}.axis{stroke:#CCC}.ax{font-size:11px;fill:#777;font-family:var(--disp)}.axpeak{fill:#000;font-weight:800}
+.bar{fill:#1A1A1A}.bar.peak{fill:var(--pink)}.bar.partial{fill:#777}
+.peaklab{font-size:12px;font-weight:900;fill:#000;font-family:var(--disp)}
+.note{font-size:11.5px;color:#777;margin-top:8px}
+.sbar{display:flex;height:22px;width:100%;overflow:hidden;margin:14px 0 12px;border:2px solid #000}
+.sbar .pos,.sw.pos{background:var(--pos)}.sbar .neu,.sw.neu{background:var(--neu)}.sbar .neg,.sw.neg{background:var(--neg)}
+.slegend{display:flex;flex-direction:column;gap:8px}
+.sleg{display:flex;align-items:center;gap:8px;font-size:13.5px}.sleg b{margin-left:auto;font-family:var(--disp);font-weight:900;font-size:20px}
+.sw{width:10px;height:10px;display:inline-block}
+.sowhat{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:3px solid var(--blk)}
+.sw-card{padding:18px 20px;background:#fff}
+.sw-card.now{background:var(--pink);border-left:3px solid var(--blk)}
+.sw-card .lbl{font-family:var(--disp);font-weight:900;font-size:12px;letter-spacing:.24em;margin-bottom:6px}
+.sw-card p{margin:0;font-size:14.5px;font-weight:500}
+.takeaway{margin:22px 0 0;padding:14px 18px;background:var(--blk);color:#fff;font-size:14.5px;border-left:8px solid var(--pink)}
+.cat{margin-bottom:14px}
+.cat-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:600}
+.cat-n i{font-style:normal;font-family:var(--disp);font-weight:900;color:var(--pink);margin-right:8px}
+.cat-v{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.cat-v b{font-family:var(--disp);font-weight:900;font-size:22px}.cat-v small{color:#777;font-size:12px;font-weight:400}
+.cat-t{height:14px;background:#ECECEA;margin-top:5px}.cat-t span{display:block;height:100%;background:#111}
+.cat.hl .cat-t span{background:var(--pink)}
+.cep-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.cep{background:#fff;border:3px solid var(--blk);padding:16px;position:relative}
+.cep.pink{background:var(--pink)}
+.cep .tag{font-family:var(--disp);font-weight:900;font-size:11px;letter-spacing:.2em}
+.cep h4{margin:6px 0;font-weight:800;font-size:16px;line-height:1.4}
+.cep p{margin:0;font-size:12.5px;color:#444}
+.cep.pink p{color:#222}
+.cep .cv{font-family:var(--disp);font-weight:900;font-size:34px;letter-spacing:-.03em;margin-top:6px}
+.look{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lookc{background:#fff;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.lookc .lh{background:var(--blk);color:#fff;padding:10px 14px;font-family:var(--disp);font-weight:900;letter-spacing:.08em;display:flex;justify-content:space-between}
+.lookc .lh b{color:var(--pink)}
+.lookc .lb{padding:14px 16px;font-size:13.5px}
+.lookc .lv{font-family:var(--disp);font-weight:900;font-size:36px;letter-spacing:-.03em}
+.lookc .bar2{height:10px;background:#ECECEA;margin:8px 0}.lookc .bar2 i{display:block;height:100%;background:var(--pink)}
+.out{display:grid;grid-template-columns:26px minmax(0,1.3fr) minmax(0,1.4fr) 44px;align-items:center;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px solid #EEE}
+.out-r{font-family:var(--disp);font-weight:900;color:var(--pink)}
+.out-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.out-b{height:10px;background:#ECECEA}.out-b i{display:block;height:100%;background:#111}
+.out-c{text-align:right;color:#666}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{display:flex;flex-direction:column;background:#fff;border:2px solid var(--blk);text-decoration:none;color:inherit;min-width:0;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--pink)}
+.thumb{position:relative;aspect-ratio:4/3;background:#111;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center;color:#fff;font-family:var(--disp);font-weight:900;letter-spacing:.1em;font-size:22px;background:repeating-linear-gradient(45deg,#111 0 12px,#1c1c1c 12px 24px)}
+.thumb.noimg .thumb-fb{display:flex}
+.card-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-k{display:flex;gap:8px;align-items:center;font-size:11.5px;color:#666;flex-wrap:wrap}
+.kind{background:var(--blk);color:#fff;padding:0 6px;font-size:10.5px;font-weight:800;letter-spacing:.1em}
+.card.social .kind{background:var(--pink);color:#000}
+.sent{margin-left:auto}.sent.positive{color:#D6247F;font-weight:700}
+.card-t{font-size:14px;line-height:1.55;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-m{font-size:11.5px;color:#777;margin-top:auto}
+.card-l{font-size:12px;font-weight:800}
+.sub-h{font-family:var(--disp);font-weight:900;font-size:20px;margin:30px 0 14px;letter-spacing:.02em}
+.prompts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prompt{background:#fff;border:3px solid var(--blk);padding:20px;box-shadow:8px 8px 0 var(--pink)}
+.prompt .pn{font-family:var(--disp);font-weight:900;color:var(--pink);font-size:13px;letter-spacing:.22em}
+.prompt p{margin:10px 0 0;font-size:14px;line-height:1.7;font-weight:500}
+.prompt .pu{margin-top:12px;font-size:11.5px;color:#666;border-top:1px dashed #ccc;padding-top:8px}
+footer{background:var(--blk);color:#CFCFCF;margin-top:56px}
+.foot-in{max-width:1240px;margin:0 auto;padding:36px 28px;display:grid;grid-template-columns:1fr 1.4fr;gap:36px}
+footer h3{font-family:var(--disp);font-weight:900;color:var(--pink);font-size:18px;margin:0 0 10px;letter-spacing:.04em}
+footer ul{margin:0;padding-left:18px;font-size:13.5px}footer li{margin-bottom:6px}
+footer p{font-size:13px;margin:0 0 8px}
+.foot-b{border-top:1px solid #333;max-width:1240px;margin:0 auto;padding:14px 28px 22px;display:flex;justify-content:space-between;font-size:12px;color:#888;gap:10px;flex-wrap:wrap}
+.info{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:var(--pink);font-size:11px;line-height:1;cursor:pointer;padding:0;vertical-align:middle;font-family:var(--sans);font-weight:700}
+.infopop{position:absolute;z-index:100;background:#fff;color:#000;border:3px solid #000;box-shadow:6px 6px 0 var(--pink);padding:14px 34px 14px 16px;font-size:12.5px;line-height:1.7}
+.infopop-t{font-weight:800;margin-bottom:4px}
+.infopop code{font-size:11.5px;background:#F2F2F0;padding:1px 4px;word-break:break-all}
+.infopop-x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:18px;cursor:pointer;color:#555}
+.ctip{position:absolute;z-index:90;background:#fff;color:#000;border:2px solid #000;font-size:12px;padding:6px 10px;pointer-events:none;white-space:nowrap}
+@media (max-width:960px){.hero-in,.grid2,.foot-in{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.kpi{border-bottom:1px solid var(--line)}.cards,.prompts,.look{grid-template-columns:repeat(2,1fr)}.cep-grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:40px}.hero .bg{font-size:150px}}
+@media (max-width:560px){.top-in{padding:14px 16px}.brand .wm{font-size:28px}.brand .co{display:none}.hero-in,main,.foot-in,.foot-b{padding-left:16px;padding-right:16px}.tabs-in{padding:0 8px}[role=tab]{padding:12px 11px;font-size:12.5px}.kpis,.sowhat{grid-template-columns:1fr 1fr}.sowhat{grid-template-columns:1fr}.sw-card.now{border-left:0;border-top:3px solid var(--blk)}.kpi{padding:14px}.kpi .kv{font-size:32px}.cards,.prompts,.look,.cep-grid{grid-template-columns:1fr}.hero h1{font-size:30px}.box{padding:16px}.drop .big{font-size:50px}.out{grid-template-columns:22px minmax(0,1.6fr) minmax(0,1fr) 38px}.hero .bg{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <div class="brand"><div class="wm">atmos<i>.</i></div><div class="co">FLAJ Inc. ・ SNS / Marketing &amp; PR</div></div>
+  <div class="marks"><span class="sample">サンプル</span><span class="pw">Powered by <b>Meltwater</b></span></div>
+</div></header>
+<div class="ticker"><span>DROP REPORT ／／ 90 DAYS ／／ SNEAKER CULTURE CONVERSATION ／／ atmos ・ atmos pink ／／ DROP REPORT ／／ 90 DAYS ／／ SNEAKER CULTURE CONVERSATION ／／ atmos ・ atmos pink ／／ DROP REPORT ／／ 90 DAYS ／／ SNEAKER CULTURE CONVERSATION ／／</span></div>
+<div class="hero"><div class="bg">atmos</div><div class="hero-in">
+  <div>
+    <p class="eyebrow">SNS CULTURE INTELLIGENCE ・ 2026 AUTUMN / WINTER</p>
+    <h1>ドロップの熱量は、<br><em>どこから</em>広がるのか。</h1>
+    <p class="lead">atmos・atmos pinkに関する会話を、スニーカーを手に入れる・体験する場面（カテゴリー・エントリー・ポイント）と、コラボレーションの切り口で整理しました。SNSアカウント運用のクリエイティブ・キャプションのPDCAと、次の企画づくりの材料としてご覧いただけます。</p>
+    <div class="period">対象期間：2026/09/25 – 2026/12/24（JST・90日間）｜データ：Meltwater</div>
+  </div>
+  <div class="drop">
+    <div class="dh"><span>PEAK DROP WEEK</span><span>10/26 – 11/01</span></div>
+    <div class="dl">最多週の言及数 <button type="button" class="info" aria-expanded="false" aria-label="最多週の言及数の計算方法" data-title="最多週の言及数" data-info="計算式：週次バケットの最大値<br>値：2026/10/26週 17,510件<br>総言及数に占める割合：17,510 ÷ 44,283 ＝ 39.5%">ⓘ</button></div>
+    <div class="big">17,510<small>件</small></div>
+    <div class="drow"><div><b>44,283</b><span>90日間の総言及数 <button type="button" class="info" aria-expanded="false" aria-label="総言及数の計算方法" data-title="総言及数" data-info="計算式：検索条件に一致した公開オンライン上の言及件数（Meltwater metrics.count）<br>値：44,283件<br>週次バケットの合計：44,283件（一致）">ⓘ</button></span></div><div><b>60.0%</b><span>リポスト・リツイート比率 <button type="button" class="info" aria-expanded="false" aria-label="リポスト・リツイート比率の計算方法" data-title="リポスト・リツイート比率" data-info="計算式：リポスト・リツイート件数 ÷ 総言及数<br>分子：26,564件<br>分母：44,283件<br>結果：60.0%">ⓘ</button></span></div></div>
+  </div>
+</div></div>
+<nav class="tabs" aria-label="レポート内ナビゲーション"><div class="tabs-in" role="tablist">
+  <button role="tab" data-key="overview" aria-controls="p-overview">OVERVIEW</button>
+  <button role="tab" data-key="cep" aria-controls="p-cep">CEP / 会話シェア</button>
+  <button role="tab" data-key="collab" aria-controls="p-collab">COLLAB &amp; CULTURE</button>
+  <button role="tab" data-key="evidence" aria-controls="p-evidence">LOOKBOOK / 注目投稿</button>
+  <button role="tab" data-key="mcp" aria-controls="p-mcp">MCP LIVE DEMO</button>
+</div></nav>
+<main>
+<section class="panel" id="p-overview" role="tabpanel">
+  <div class="sec-h"><span class="no">01</span><h2>90日間の概況</h2></div>
+  <p class="sec-sub">言及量の推移と評価の傾向</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="box heavy"><h3>週次の言及数推移</h3><p class="bs">月曜始まりの暦週（JST）。* は部分週、ピンクは最多週</p><div class="chart" id="trend"></div><div class="note">* 9/21週は9/25から、12/21週は12/24までの部分週です。</div></div>
+    <div class="box heavy"><h3>センチメント構成 <button type="button" class="info" aria-expanded="false" aria-label="センチメント構成の計算方法" data-title="センチメント構成" data-info="計算式：各感情の件数 ÷（ポジティブ＋ニュートラル＋ネガティブ）<br>ポジティブ 14,320件／ニュートラル 29,291件／ネガティブ 669件<br>分母（判定あり）：44,280件<br>判定なし（除外）：3件">ⓘ</button></h3><p class="bs">判定なしを除いた比率</p><div id="sent"></div>
+      <div class="note" style="margin-top:14px">ポジティブ 32.3%。発売・コラボ・イベントへの好意的な反応が中心です。</div></div>
+  </div>
+  <div class="sowhat">
+    <div class="sw-card"><div class="lbl">SO WHAT</div><p>最多は10/26週（17,510件）。10/31開催の「atmos presents SNEAKER BEST DRESSER AWARD 2026」と「atmoscon 2026」の投稿が大きなエンゲージメントを集め、リポスト・リツイートが総言及数の60.0%を占めました。</p></div>
+    <div class="sw-card now"><div class="lbl">NOW WHAT</div><p>自社主催イベントは拡散の起点になっています。受賞者・出演者の投稿を軸に、イベント前後の投稿設計とハッシュタグ導線を振り返る価値があります。</p></div>
+  </div>
+</section>
+<section class="panel" id="p-cep" role="tabpanel" hidden>
+  <div class="sec-h"><span class="no">02</span><h2>カテゴリー・エントリー・ポイント別シェア</h2></div>
+  <p class="sec-sub">媒体種別ではなく、スニーカーファンがatmosを思い浮かべる場面・話題ごとに集計 <button type="button" class="info" aria-expanded="false" aria-label="カテゴリー別シェアの計算方法" data-title="カテゴリー別シェア" data-info="計算式：カテゴリー条件に一致する言及数 ÷ 総言及数<br>分母：44,283件（総言及数）<br>1件の言及が複数カテゴリーに該当する場合があるため、合計は100%になりません。媒体種別（X・ニュース等）による区分ではありません。">ⓘ</button></p>
+  <div class="grid2">
+    <div class="box heavy"><h3>話題カテゴリー別シェア（総言及数に占める割合）</h3><p class="bs">カテゴリーは重複するため合計は100%になりません</p><div id="cats"></div></div>
+    <div class="box heavy"><h3>読み解き</h3>
+      <p style="font-size:14px;margin:8px 0">最も大きいのは<strong>抽選・発売情報（20.2%）</strong>。次いで<strong>別注・コラボレーション（18.4%）</strong>、<strong>atmos pink（18.0%）</strong>が続きます。</p>
+      <p style="font-size:14px;margin:8px 0">ブランド別では<strong>Nike / Jordan（16.6%）</strong>がadidas（13.9%）を上回り、会話の軸になっています。</p>
+      <div class="takeaway">So What：「欲しい一足を手に入れる」場面と「コラボ」が、atmosの会話を動かす2大ドライバーです。</div>
+    </div>
+  </div>
+  <div class="cep-grid">
+    <div class="cep"><div class="tag">CEP 01</div><h4>欲しい一足を手に入れる</h4><div class="cv">20.2%</div><p>抽選・発売・オンラインストアに関する会話。抽選開始日を告知する投稿が話題の中心です。</p></div>
+    <div class="cep pink"><div class="tag">CEP 02</div><h4>限定コラボを探す</h4><div class="cv">18.4%</div><p>別注・コラボ・限定に関する会話。ASICS「GEL-TOKYO」、adidas、MERRELL、電気グルーヴ×Crocsなど。</p></div>
+    <div class="cep"><div class="tag">CEP 03</div><h4>店舗・イベントを体験する</h4><div class="cv">15.3%</div><p>店舗・ポップアップ・イベントに関する会話。atmoscon 2026やアワードが該当します。</p></div>
+    <div class="cep pink"><div class="tag">LINE</div><h4>atmos pink（ウィメンズ）</h4><div class="cv">18.0%</div><p>Hondaとのコラボ第3弾、atmoscon 2026のSPECIAL RUNWAYなど、ウィメンズラインの発信が存在感を示しています。</p></div>
+  </div>
+</section>
+<section class="panel" id="p-collab" role="tabpanel" hidden>
+  <div class="sec-h"><span class="no">03</span><h2>コラボレーションとカルチャーの広がり</h2></div>
+  <p class="sec-sub">ブランド別の会話量と、編集メディアでの掲載状況</p>
+  <div class="look" id="looks"></div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="box heavy"><h3>編集メディア掲載ランキング <button type="button" class="info" aria-expanded="false" aria-label="編集メディア掲載ランキングの計算方法" data-title="編集メディア掲載ランキング" data-info="編集系ニュース媒体の掲載件数順です。note.com / note.jp はユーザー投稿型プラットフォームのため、このランキングからは除外し、総言及数には含めています。<br>除外件数：上位10媒体内での該当なし">ⓘ</button></h3><p class="bs">編集系ニュース媒体のみ（上位10媒体）</p><div id="outs"></div></div>
+    <div class="box heavy"><h3>拡散の構造 <button type="button" class="info" aria-expanded="false" aria-label="リポスト・リツイート比率の計算方法" data-title="リポスト・リツイート比率" data-info="計算式：リポスト・リツイート件数 ÷ 総言及数<br>分子：26,564件<br>分母：44,283件<br>結果：60.0%">ⓘ</button></h3>
+      <p style="font-size:14px;margin:8px 0">リポスト・リツイートは<strong>26,564件</strong>で、総言及数の<strong>60.0%</strong>を占めます。</p>
+      <p style="font-size:14px;margin:8px 0">SNS運用の観点では、投稿そのものの反応に加えて「誰が、どの投稿を拡散したか」を追うことで、ファンコミュニティの広がりを把握できます。</p>
+      <div class="takeaway">Now What：コラボごとにエンゲージメント上位の投稿を比較し、キャプションとビジュアルの勝ちパターンを抽出できます。</div>
+    </div>
+  </div>
+</section>
+<section class="panel" id="p-evidence" role="tabpanel" hidden>
+  <div class="sec-h"><span class="no">04</span><h2>LOOKBOOK：注目コンテンツ</h2></div>
+  <p class="sec-sub">カードをクリックすると元の記事・投稿が開きます。個人の投稿者は「一般ユーザー」と表記しています。</p>
+  <div class="sub-h">NEWS ／／ ニュース記事</div><div class="cards" id="newsCards"></div>
+  <div class="sub-h">SOCIAL ／／ SNS投稿</div><div class="cards" id="socialCards"></div>
+</section>
+<section class="panel" id="p-mcp" role="tabpanel" hidden>
+  <div class="sec-h"><span class="no">05</span><h2>Meltwater MCP ライブデモ用プロンプト</h2></div>
+  <p class="sec-sub">SNS運用チームの検討テーマに合わせた質問例です。自然文で質問するだけで、最新データから回答を得られます。</p>
+  <div class="prompts">
+    <div class="prompt"><div class="pn">PROMPT 01</div><p>過去90日間のatmos・atmos pinkに関する投稿を、「抽選・発売情報」「別注・コラボ」「店舗・イベント」のカテゴリー別に分け、エンゲージメントが高かった投稿の共通点を教えてください。</p><div class="pu">用途：クリエイティブ・キャプションのPDCA</div></div>
+    <div class="prompt"><div class="pn">PROMPT 02</div><p>10月31日の「SNEAKER BEST DRESSER AWARD 2026」と「atmoscon 2026」の週に拡散された投稿を分析し、どのアカウントやハッシュタグが拡散を牽引したかを教えてください。</p><div class="pu">用途：イベント施策の効果検証とフォロワー拡大</div></div>
+    <div class="prompt"><div class="pn">PROMPT 03</div><p>atmos pinkとatmos本体の会話を比較し、話題になっているコラボレーションや反応の違いから、次の投稿企画のアクションプランを3つ提案してください。</p><div class="pu">用途：AIによるアクションプラン作成</div></div>
+  </div>
+</section>
+</main>
+<footer><div class="foot-in">
+  <div><h3>今後の注目点</h3><ul>
+    <li>atmos × ASICS「GEL-TOKYO」発売後の会話の広がり</li>
+    <li>年末年始のコラボレーション・抽選情報への反応</li>
+    <li>atmos pinkのコラボ企画が生むエンゲージメント</li>
+  </ul></div>
+  <div><h3>調査方法と出典</h3>
+    <p>Meltwater MCP（読み取り専用）で、2026/09/25〜2026/12/24（JST）の公開オンライン会話を集計しました。</p>
+    <p>検索条件：<code style="font-size:11.5px;word-break:break-all">(&quot;アトモス&quot; OR caseSensitive:(atmos)) AND (スニーカー OR シューズ OR SNKRS OR ナイキ OR NIKE OR アディダス OR adidas OR ジョーダン OR JORDAN OR コラボ OR 別注 OR 店舗 OR 原宿 OR 発売 OR アトモスピンク OR &quot;atmos pink&quot; OR FLAJ OR 抽選 OR ストリート OR ASICS OR アシックス OR ニューバランス) NOT (ドルビー OR Dolby OR イタリアンダイニング OR &quot;アトモス音声&quot; OR &quot;ドルビーアトモス&quot;)</code></p>
+    <p>Dolby Atmos（音響）、飲食店名、演出名などの同名の無関係な言及を除外しています。カテゴリーは条件に該当する言及の総言及数に対する割合で、重複を含みます。</p>
+  </div>
+</div><div class="foot-b"><span>FLAJ株式会社 / atmos SNS・マーケティングチーム向けサンプル</span><span>データ：Meltwater</span></div></footer>
+
+<script>
+
+/* ---------- shared behaviour ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => (n === null || n === undefined) ? "—" : Number(n).toLocaleString("ja-JP");
+const md = d => { const [y,m,dd] = d.split("-"); return (+m) + "/" + (+dd); };
+const ymd = d => d.replace(/-/g, "/");
+const pct1 = (n, d) => (Math.round(n / d * 1000) / 10).toFixed(1);
+
+/* info popovers */
+const pop = document.createElement("div");
+pop.className = "infopop"; pop.setAttribute("role", "dialog"); pop.hidden = true;
+document.body.appendChild(pop);
+let popBtn = null;
+function closePop(){ if(!pop.hidden){ pop.hidden = true; if(popBtn){ popBtn.setAttribute("aria-expanded","false"); } popBtn = null; } }
+function openPop(btn){
+  if (popBtn === btn) { closePop(); return; }
+  closePop();
+  popBtn = btn; btn.setAttribute("aria-expanded","true");
+  pop.innerHTML = '<button class="infopop-x" type="button" aria-label="閉じる">×</button><div class="infopop-t">' + esc(btn.dataset.title || "計算方法") + '</div><div class="infopop-b">' + btn.dataset.info + '</div>';
+  pop.hidden = false;
+  const r = btn.getBoundingClientRect();
+  const pw = Math.min(340, window.innerWidth - 24);
+  pop.style.width = pw + "px";
+  let left = r.left + window.scrollX - 8;
+  left = Math.max(12 + window.scrollX, Math.min(left, window.scrollX + window.innerWidth - pw - 12));
+  pop.style.left = left + "px";
+  pop.style.top = (r.bottom + window.scrollY + 8) + "px";
+  const pr = pop.getBoundingClientRect();
+  if (pr.bottom > window.innerHeight - 8 && r.top > pr.height + 16) pop.style.top = (r.top + window.scrollY - pr.height - 8) + "px";
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".info");
+  if (b) { e.preventDefault(); e.stopPropagation(); openPop(b); return; }
+  if (e.target.closest(".infopop-x")) { closePop(); return; }
+  if (!e.target.closest(".infopop")) closePop();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePop(); });
+window.addEventListener("resize", closePop);
+function info(title, html){ return '<button type="button" class="info" aria-expanded="false" aria-label="' + esc(title) + 'の計算方法" data-title="' + esc(title) + '" data-info="' + esc(html) + '">ⓘ</button>'; }
+
+/* chart tooltip */
+const tip = document.createElement("div"); tip.className = "ctip"; tip.hidden = true; document.body.appendChild(tip);
+function bindTips(root){
+  root.querySelectorAll("[data-tip]").forEach(el => {
+    const show = ev => { tip.innerHTML = el.dataset.tip; tip.hidden = false;
+      const x = (ev.clientX ?? el.getBoundingClientRect().left) + window.scrollX, y = (ev.clientY ?? el.getBoundingClientRect().top) + window.scrollY;
+      tip.style.left = Math.min(x + 12, window.scrollX + window.innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (y - tip.offsetHeight - 10) + "px"; };
+    el.addEventListener("mouseenter", show); el.addEventListener("mousemove", show);
+    el.addEventListener("mouseleave", () => tip.hidden = true);
+    el.addEventListener("click", ev => { ev.stopPropagation(); show(ev.touches ? ev.touches[0] : ev); });
+  });
+}
+document.addEventListener("click", () => tip.hidden = true);
+
+/* tabs */
+function initTabs(){
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  const activate = t => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on ? "true" : "false"); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+    closePop(); redrawAll();
+    if (history.replaceState) history.replaceState(null, "", "#" + t.dataset.key);
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => activate(t));
+    t.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); activate(n); } });
+  });
+  const h = location.hash.slice(1);
+  const start = tabs.find(t => t.dataset.key === h) || tabs[0];
+  activate(start);
+}
+
+/* weekly trend chart (SVG) */
+const charts = [];
+function weeklyChart(el, D, opt){
+  charts.push(() => {
+    const W = Math.max(300, el.clientWidth || 600), H = opt.height || (W < 480 ? 240 : 300);
+    const ml = W < 480 ? 40 : 52, mr = 12, mt = 26, mb = 40;
+    const iw = W - ml - mr, ih = H - mt - mb;
+    const ws = D.weekly_trend, n = ws.length;
+    const max = Math.max(...ws.map(w => w.count));
+    const step = Math.pow(10, Math.floor(Math.log10(max)));
+    const nice = Math.ceil(max / step * 1.08) * step;
+    const y = v => mt + ih - v / nice * ih;
+    const bw = iw / n;
+    const x = i => ml + bw * i + bw / 2;
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="週次言及数の推移">';
+    const ticks = 4;
+    for (let i = 0; i <= ticks; i++) { const v = nice / ticks * i; s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(v) + '" y2="' + y(v) + '" class="grid"/><text x="' + (ml - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" class="ax">' + fmt(Math.round(v)) + '</text>'; }
+    const avg = D.total_mentions / n;
+    if (opt.style !== "bars") {
+      let pts = ws.map((w, i) => x(i) + "," + y(w.count)).join(" ");
+      if (opt.style === "area") s += '<polygon points="' + ml + ',' + y(0) + ' ' + pts + ' ' + x(n-1) + ',' + y(0) + '" class="area"/>';
+      s += '<polyline points="' + pts + '" class="line"/>';
+    }
+    ws.forEach((w, i) => {
+      const partial = i === 0 || i === n - 1;
+      const peak = w.week_start === D.peak_week.week_start;
+      const tipHtml = '<b>' + ymd(w.week_start) + '週</b><br>' + fmt(w.count) + '件' + (i === 0 ? '<br>※部分週（' + ymd(D.window.from) + 'から）' : '') + (i === n - 1 ? '<br>※部分週（' + ymd(D.window.to) + 'まで）' : '') + (peak ? '<br>期間中の最多週' : '');
+      if (opt.style === "bars") {
+        const bwid = bw * 0.62;
+        s += '<rect x="' + (x(i) - bwid/2) + '" y="' + y(w.count) + '" width="' + bwid + '" height="' + (y(0) - y(w.count)) + '" class="bar' + (peak ? ' peak' : '') + (partial ? ' partial' : '') + '" data-tip="' + esc(tipHtml) + '"/>';
+      } else {
+        s += '<circle cx="' + x(i) + '" cy="' + y(w.count) + '" r="' + (peak ? 6 : 4) + '" class="dot' + (peak ? ' peak' : '') + (partial ? ' partial' : '') + '" data-tip="' + esc(tipHtml) + '"/>';
+        s += '<rect x="' + (ml + bw * i) + '" y="' + mt + '" width="' + bw + '" height="' + ih + '" fill="transparent" data-tip="' + esc(tipHtml) + '"/>';
+      }
+      const showLab = W >= 560 || i % 2 === 0;
+      if (showLab) s += '<text x="' + x(i) + '" y="' + (H - mb + 18) + '" text-anchor="middle" class="ax' + (peak ? ' axpeak' : '') + '">' + md(w.week_start) + (partial ? '*' : '') + '</text>';
+      if (peak) s += '<text x="' + x(i) + '" y="' + (y(w.count) - 12) + '" text-anchor="middle" class="peaklab">' + fmt(w.count) + '</text>';
+    });
+    s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(0) + '" y2="' + y(0) + '" class="axis"/>';
+    s += '</svg>';
+    el.innerHTML = s;
+    bindTips(el);
+  });
+}
+function redrawAll(){ charts.forEach(f => f()); }
+window.addEventListener("resize", () => { clearTimeout(window.__rt); window.__rt = setTimeout(redrawAll, 120); });
+
+/* sentiment bar */
+function sentimentBar(el, D){
+  const c = D.sentiment.counts, rated = c.positive + c.neutral + c.negative;
+  const rows = [["positive","ポジティブ","pos"],["neutral","ニュートラル","neu"],["negative","ネガティブ","neg"]];
+  el.innerHTML = '<div class="sbar">' + rows.map(([k,,cl]) => '<span class="' + cl + '" style="width:' + (c[k] / rated * 100) + '%"></span>').join("") + '</div>' +
+    '<div class="slegend">' + rows.map(([k,lab,cl]) => '<div class="sleg"><span class="sw ' + cl + '"></span>' + lab + '<b>' + pct1(c[k], rated) + '%</b>' +
+      info(lab + "比率", '計算式：' + lab + '件数 ÷（ポジティブ＋ニュートラル＋ネガティブ）<br>分子：' + fmt(c[k]) + '件<br>分母：' + fmt(rated) + '件<br>判定なし（除外）：' + fmt(c.unrated) + '件') + '</div>').join("") + '</div>';
+}
+
+/* category bars */
+function catBars(el, cats, total, opt){
+  opt = opt || {};
+  const max = Math.max(...cats.map(c => c.share_of_total_pct));
+  el.innerHTML = cats.map((c, i) => {
+    const p = pct1(c.count, total);
+    return '<div class="cat' + (opt.highlight && opt.highlight(c) ? ' hl' : '') + '"><div class="cat-h"><span class="cat-n">' + (opt.rank ? '<i>' + String(i+1).padStart(2,"0") + '</i>' : '') + esc(c.category) + '</span><span class="cat-v"><b>' + p + '%</b><small>' + fmt(c.count) + '件</small>' +
+      info(c.category, '計算式：このカテゴリに該当する言及数 ÷ 総言及数<br>分子：' + fmt(c.count) + '件<br>分母：' + fmt(total) + '件（総言及数）<br>カテゴリは重複するため合計は100%になりません。' + (c.query ? '<br>抽出条件：<code>' + esc(c.query) + '</code>' : '')) + '</span></div>' +
+      '<div class="cat-t"><span style="width:' + (c.share_of_total_pct / max * 100) + '%"></span></div></div>';
+  }).join("");
+}
+
+/* outlets */
+function outletList(el, D){
+  const o = D.top_editorial_outlets.outlets.filter(x => !/note\.(com|jp)/i.test(x.name + " " + x.url));
+  const max = Math.max(...o.map(x => x.count));
+  el.innerHTML = o.map(x => '<div class="out"><span class="out-r">' + x.rank + '</span><span class="out-n">' + esc(x.name) + '</span><span class="out-b"><i style="width:' + (x.count / max * 100) + '%"></i></span><span class="out-c">' + fmt(x.count) + '</span></div>').join("");
+}
+
+/* evidence cards */
+function cards(el, items, opt){
+  opt = opt || {};
+  el.innerHTML = items.map(f => {
+    const who = f.kind === "news" ? esc(f.source_name) : esc(f.author || "一般ユーザー");
+    const plat = {instagram:"Instagram", youtube:"YouTube", twitter:"X", social_blogs:"ブログ", news:"ニュース"}[f.platform] || f.platform;
+    const img = f.image_url ? '<div class="thumb"><img src="' + esc(f.image_url) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'noimg\');this.style.display=\'none\'"><span class="thumb-fb">' + esc(plat) + '</span></div>'
+      : '<div class="thumb noimg"><span class="thumb-fb">' + esc(plat) + '</span></div>';
+    const meta = [f.date.replace(/-/g,"/"), f.reach ? 'リーチ ' + fmt(f.reach) : null, (f.engagement !== null && f.engagement !== undefined) ? 'エンゲージメント ' + fmt(f.engagement) : null].filter(Boolean).join(" ・ ");
+    return '<a class="card ' + f.kind + '" href="' + esc(f.url) + '" target="_blank" rel="noopener">' + img +
+      '<div class="card-b"><div class="card-k"><span class="kind">' + (f.kind === "news" ? "記事" : "投稿") + '</span><span>' + who + '</span><span class="sent ' + f.sentiment + '">' + ({positive:"ポジティブ",neutral:"ニュートラル",negative:"ネガティブ"}[f.sentiment] || "") + '</span></div>' +
+      '<div class="card-t">' + esc(f.title) + '</div><div class="card-m">' + meta + '</div><div class="card-l">元の' + (f.kind === "news" ? "記事" : "投稿") + 'を開く ↗</div></div></a>';
+  }).join("");
+}
+
+function fillInfos(){
+  document.querySelectorAll("[data-autoinfo]").forEach(b => {});
+}
+
+
+const D = {"slug":"atmos","account":"FLAJ株式会社 / atmos","listed":false,"ticker":null,"target_department":"unknown (sneaker retail/streetwear)","window":{"from":"2026-09-25","to":"2026-12-24","timezone":"Asia/Tokyo","days":90},"query":"(\"アトモス\" OR caseSensitive:(atmos)) AND (スニーカー OR シューズ OR SNKRS OR ナイキ OR NIKE OR アディダス OR adidas OR ジョーダン OR JORDAN OR コラボ OR 別注 OR 店舗 OR 原宿 OR 発売 OR アトモスピンク OR \"atmos pink\" OR FLAJ OR 抽選 OR ストリート OR ASICS OR アシックス OR ニューバランス) NOT (ドルビー OR Dolby OR イタリアンダイニング OR \"アトモス音声\" OR \"ドルビーアトモス\")","total_mentions":44283,"weekly_trend":[{"week_start":"2026-09-21","count":2082},{"week_start":"2026-09-28","count":1589},{"week_start":"2026-10-05","count":1897},{"week_start":"2026-10-12","count":2208},{"week_start":"2026-10-19","count":1951},{"week_start":"2026-10-26","count":17510},{"week_start":"2026-11-02","count":5856},{"week_start":"2026-11-09","count":2603},{"week_start":"2026-11-16","count":1616},{"week_start":"2026-11-23","count":1587},{"week_start":"2026-11-30","count":1381},{"week_start":"2026-12-07","count":2193},{"week_start":"2026-12-14","count":1296},{"week_start":"2026-12-21","count":514}],"weekly_trend_notes":"Calendar weeks starting Monday (JST). First bucket 2026-09-21 is a partial week (window starts 2026-09-25); last bucket 2026-12-21 covers 12-21 to 12-24.","weekly_sum":44283,"weekly_sum_matches_total":true,"peak_week":{"week_start":"2026-10-26","count":17510},"sentiment":{"counts":{"positive":14320,"neutral":29291,"negative":669,"unrated":3},"rated_total":44280,"pct_excluding_unrated":{"positive":32.3,"neutral":66.2,"negative":1.5},"pct_sum":100,"method":"Percentages computed on rated mentions only (positive+neutral+negative); unrated/unknown excluded from denominator and stored as raw count."},"category_sov":{"basis":"Conversation categories / topics / CEPs via Boolean sub-queries (not source type). Categories overlap, so shares are each category's share of total mentions and do not sum to 100%.","categories":[{"category":"抽選・発売情報（CEP: 欲しい一足を手に入れる）","count":8933,"share_of_total_pct":20.2,"query":"\"抽選\" OR \"発売\" OR \"リリース\" OR \"オンラインストア\""},{"category":"別注・コラボレーション","count":8155,"share_of_total_pct":18.4,"query":"\"別注\" OR \"コラボ\" OR \"コラボレーション\" OR \"限定\""},{"category":"atmos pink（ウィメンズ）","count":7963,"share_of_total_pct":18,"query":"\"atmos pink\" OR \"アトモス ピンク\" OR \"アトモスピンク\""},{"category":"Nike / Jordan","count":7354,"share_of_total_pct":16.6,"query":"\"ナイキ\" OR NIKE OR ジョーダン OR JORDAN OR SNKRS OR エアマックス"},{"category":"店舗・ポップアップ・イベント（CEP: 店舗体験）","count":6767,"share_of_total_pct":15.3,"query":"\"店舗\" OR \"ポップアップ\" OR \"POP-UP\" OR \"イベント\" OR \"原宿\" OR \"渋谷\" OR \"オープン\" OR \"アトモスコン\""},{"category":"adidas","count":6148,"share_of_total_pct":13.9,"query":"\"アディダス\" OR adidas OR \"スーパースター\" OR \"ZX\""}],"additional_categories":[{"category":"ASICS / New Balance / その他スポーツブランド","count":3774,"share_of_total_pct":8.5,"query":"ASICS OR アシックス OR \"ニューバランス\" OR \"New Balance\" OR サロモン OR Salomon OR ホカ OR HOKA OR メレル"}]},"retweets_or_reposts":26564,"media_social_split":[{"platform":"twitter","count":36809},{"platform":"news-online","count":3706},{"platform":"instagram","count":1976},{"platform":"youtube","count":494},{"platform":"broadcast-tv","count":194},{"platform":"little_red_book","count":186},{"platform":"pinterest","count":174},{"platform":"wechat","count":145},{"platform":"social_message_boards","count":120},{"platform":"sina_weibo","count":115},{"platform":"bluesky","count":109},{"platform":"social_blogs","count":83},{"platform":"reddit","count":80},{"platform":"broadcast-audio","count":37},{"platform":"douyin","count":21},{"platform":"news-print","count":12},{"platform":"news-app","count":8},{"platform":"podcasts","count":5},{"platform":"bilibili","count":4},{"platform":"tiktok","count":3},{"platform":"linkedin","count":2}],"top_editorial_outlets":{"scope":"editorial news sources","note_exclusion":"note.com / note.jp excluded from this ranking but retained in total volume.","note_counts_excluded":[],"outlets":[{"rank":1,"name":"Yahoo!ニュース Japan","url":"https://www.yahoo.co.jp","count":117},{"rank":2,"name":"Infoseekニュース","url":"https://news.infoseek.co.jp","count":97},{"rank":3,"name":"smt.docomo.ne.jp","url":"https://smt.docomo.ne.jp","count":97},{"rank":4,"name":"Excite エキサイト","url":"https://www.excite.co.jp","count":95},{"rank":5,"name":"Selecta Bisso","url":"https://selectabisso.com","count":91},{"rank":6,"name":"ライブドアニュース","url":"https://news.livedoor.com/","count":69},{"rank":7,"name":"産経新聞ニュース","url":"https://www.sankei.com/","count":62},{"rank":8,"name":"みんなの経済新聞ネットワーク","url":"https://keizai.biz","count":58},{"rank":9,"name":"BtoBプラットフォーム 業界チャネル","url":"https://b2b-ch.infomart.co.jp","count":55},{"rank":10,"name":"LINE NEWS","url":"http://news.line.me/","count":53}]},"featured_items":[{"kind":"news","title":"アトモスとアシックスがふたつの名作をベースに新モデルを共同開発！ “東京”の名を冠した「GEL-TOKYO」が誕生","url":"https://news.yahoo.co.jp/articles/8fd2691067fef378e4c47bc40e5c7f7a393a25b1","image_url":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261209-00010002-gqjapan-000-1-view.jpg?exp=10800","source_name":"news.yahoo.co.jp","platform":"news","author":null,"date":"2026-12-09","sentiment":"neutral","reach":121048735,"engagement":null},{"kind":"news","title":"一足のスニーカーのために、一つのゲームを作る。AIR JORDAN 12 RETRO 'JADE' を巡る新たな試み","url":"https://www.oricon.co.jp/pressrelease/3140450/","image_url":"https://prtimes.jp/img/137361/13/thumb/d137361-13-6a187ba39b712b601a26-2.png","source_name":"oricon.co.jp","platform":"news","author":null,"date":"2026-12-18","sentiment":"neutral","reach":37566893,"engagement":null},{"kind":"news","title":"アトモスがアディダス オリジナルスとコラボ スクエアトゥのスーパースターを発売","url":"https://news.yahoo.co.jp/articles/89f9570eac7cc53c07b7b8bd069d02994c8ebdb8","image_url":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261126-00548509-fashions-000-1-view.jpg?exp=10800","source_name":"news.yahoo.co.jp","platform":"news","author":null,"date":"2026-11-26","sentiment":"neutral","reach":125448306,"engagement":null},{"kind":"news","title":"atmos pink×Hondaのコラボ第3弾が11月28日発売！ ペプラムのレーシングジャケットやロゴ入りビーニーなど5型、1万1000円から","url":"https://news.yahoo.co.jp/articles/07a29c646c58cf194fcf05d409ca5224adca09fd","image_url":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261203-00010003-wbikeplus-000-1-view.jpg?exp=10800","source_name":"news.yahoo.co.jp","platform":"news","author":null,"date":"2026-12-03","sentiment":"neutral","reach":125448306,"engagement":null},{"kind":"news","title":"「アトモス」と「メレル」が初コラボ ネコジャラシ柄を落とし込んだモデルを500足限定で用意","url":"https://news.yahoo.co.jp/articles/1a255ae9043554055b9a9269cc81e0bb24970c53","image_url":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261130-02563740-wwdjapan-000-1-view.jpg?exp=10800","source_name":"news.yahoo.co.jp","platform":"news","author":null,"date":"2026-11-30","sentiment":"neutral","reach":125448306,"engagement":null},{"kind":"social","title":"「atmos presents SNEAKER BEST DRESSER AWARD 2026」授賞式が開催✨ スニーカーカルチャーの発展に貢献した著名人を表彰する本アワード。 【特別賞 アイコン・オブ・ザ・イヤー】を受賞した吉田仁人さんに","url":"https://www.instagram.com/reel/DfKJCSvzYn5/","image_url":null,"source_name":"instagram.com","platform":"instagram","author":"一般ユーザー","date":"2026-10-31","sentiment":"positive","reach":191155,"engagement":38199},{"kind":"social","title":"──────────────────── atmoscon 2026🩷atmos pink SPECIAL RUNWAY👟 ありがとうございました˖ ࣪⊹ 素敵な衣装とスニーカーでランウェイを歩けて嬉しかったです♩ ⁡ ⁡ ⁡ ⁡ ⁡ ","url":"https://www.instagram.com/p/DfMZhFdIDp1/","image_url":null,"source_name":"instagram.com","platform":"instagram","author":"一般ユーザー","date":"2026-11-01","sentiment":"positive","reach":468958,"engagement":18681},{"kind":"social","title":". atmos x Denki Groove x Crocs EchoII 「atmos」、電気グルーヴ、「Crocs」による、スペシャルなトリプルコラボレーションモデルが登場いたします。 本作は、ボリューム感のある近未来的なシルエットと快","url":"https://www.instagram.com/p/Dfgn7IdR4ws/","image_url":null,"source_name":"instagram.com","platform":"instagram","author":"一般ユーザー","date":"2026-11-09","sentiment":"neutral","reach":451406,"engagement":20993},{"kind":"social","title":". TOKYO ON FEET atmosとASICS SportStyleが共同開発した新モデル「GEL-TOKYO」の発売に際し、東京で働く人々にフォーカスしたスナップ企画「TOKYO ON FEET」を展開。 多様な職業やバックグラウ","url":"https://www.instagram.com/p/DhP5V7amIq6/","image_url":"https://scontent-lhr6-2.cdninstagram.com/v/t51.82787-15/968480226_18582019927075791_3773259510944815808_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=La96DWti9eYQ7kNvwEWlAHV&_nc_oc=AdoDW98DW0dgejAduyTg-rPJyJH6e2_4EGdhq_57i45P3Pc-_oQ6YArH3g9GTSZ8OCs&_nc_zt=23&_nc_ht=scontent-lhr6-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=MHWcOyv3Dim0cKspK2VJ1w&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQXic2Iu4w6zZVLv4IFsBtfhNVjmZaLPK9B_49FjaatzOA&oe=6B3113E0","source_name":"instagram.com","platform":"instagram","author":"一般ユーザー","date":"2026-12-22","sentiment":"neutral","reach":458968,"engagement":220}],"featured_count":9,"featured_with_url":9,"retweet_share_pct":60};
+const T = D.total_mentions, S = D.sentiment.counts, rated = S.positive+S.neutral+S.negative;
+const cats = [...D.category_sov.categories, ...D.category_sov.additional_categories];
+const C = p => cats.find(c => c.category.startsWith(p));
+const pink = C("atmos pink"), raffle = C("抽選");
+document.getElementById("kpis").innerHTML = [
+ ["総言及数", fmt(T), "件", "90日間", info("総言及数","計算式：検索条件に一致した言及件数（Meltwater metrics.count）<br>値："+fmt(T)+"件<br>週次バケット合計："+fmt(D.weekly_sum)+"件（一致）"), "dark"],
+ ["最多週の言及数", fmt(D.peak_week.count), "件", ymd(D.peak_week.week_start)+"週", info("最多週の言及数","計算式：週次バケットの最大値<br>値："+ymd(D.peak_week.week_start)+"週 "+fmt(D.peak_week.count)+"件<br>総言及数に占める割合："+fmt(D.peak_week.count)+" ÷ "+fmt(T)+" ＝ "+pct1(D.peak_week.count,T)+"%"), ""],
+ ["ポジティブ比率", pct1(S.positive,rated), "%", "ポジティブ "+fmt(S.positive)+"件 ÷ 判定あり "+fmt(rated)+"件", info("ポジティブ比率","計算式：ポジティブ件数 ÷（ポジティブ＋ニュートラル＋ネガティブ）<br>分子："+fmt(S.positive)+"件<br>分母："+fmt(rated)+"件<br>判定なし（除外）："+S.unrated+"件"), ""],
+ ["atmos pinkの会話", pct1(pink.count,T), "%", fmt(pink.count)+"件 ÷ 総言及数 "+fmt(T)+"件", info("atmos pinkの会話","計算式：カテゴリー該当件数 ÷ 総言及数<br>分子："+fmt(pink.count)+"件<br>分母："+fmt(T)+"件<br>抽出条件：<code>"+esc(pink.query)+"</code>"), ""],
+].map(([l,v,u,n,i,cl])=>'<div class="kpi '+cl+'"><div class="kl">'+l+i+'</div><div class="kv">'+v+'<small>'+u+'</small></div><div class="kn">'+n+'</div></div>').join("");
+weeklyChart(document.getElementById("trend"), D, {style:"bars"});
+sentimentBar(document.getElementById("sent"), D);
+catBars(document.getElementById("cats"), cats, T, {rank:true, highlight: c => /pink|別注/.test(c.category)});
+const looks = [["Nike / Jordan", C("Nike"), "限定AIR JORDAN 12、ナイキ×『鉄拳』コラボ、AIR JORDAN 12 RETRO 'JADE' を巡るゲーム企画など。"], ["adidas", C("adidas"), "adidas Originalsとのスクエアトゥのスーパースター コラボ（12/5発売）など。"], ["ASICS / New Balance ほか", C("ASICS"), "ASICS SportStyleとの共同開発「GEL-TOKYO」、MERRELLとの初コラボ（500足限定）など。"]];
+const lmax = Math.max(...looks.map(l => l[1].share_of_total_pct));
+document.getElementById("looks").innerHTML = looks.map(([nm,c,txt],i) => '<div class="lookc"><div class="lh"><span>BRAND 0'+(i+1)+'</span><b>'+esc(nm)+'</b></div><div class="lb"><div class="lv">'+pct1(c.count,T)+'% '+info(nm,"計算式：該当ブランドに言及する件数 ÷ 総言及数<br>分子："+fmt(c.count)+"件<br>分母："+fmt(T)+"件<br>抽出条件：<code>"+esc(c.query)+"</code>")+'</div><div class="bar2"><i style="width:'+(c.share_of_total_pct/lmax*100)+'%"></i></div>'+fmt(c.count)+'件<br>'+txt+'</div></div>').join("");
+outletList(document.getElementById("outs"), D);
+cards(document.getElementById("newsCards"), D.featured_items.filter(x=>x.kind==="news" && !x.exclude));
+cards(document.getElementById("socialCards"), D.featured_items.filter(x=>x.kind!=="news" && !x.exclude));
+initTabs();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>EY Japan｜ソートリーダーシップ・ブランドインテリジェンス 90日ビュー</title>
+<style>
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.info{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;opacity:.6;font-size:10px;font-style:italic;font-family:Georgia,serif;line-height:1;padding:0;margin-left:6px;vertical-align:middle;flex:none}
+.info:hover,.info[aria-expanded=true]{opacity:1}
+.infopop{position:absolute;z-index:50;width:min(360px,calc(100vw - 16px));padding:14px 34px 14px 16px;font-size:12.5px;line-height:1.65;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.infopop .ip-h{font-weight:700;margin-bottom:6px;font-size:13px}
+.infopop .ip-x{position:absolute;top:6px;right:8px;border:0;background:transparent;font-size:18px;line-height:1;color:inherit;opacity:.6}
+.infopop table{border-collapse:collapse;width:100%;margin-top:6px}
+.infopop td{padding:2px 0;vertical-align:top}
+.infopop td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:10px}
+.infopop .f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;padding:4px 6px;border-radius:3px;display:block;margin:4px 0}
+.tip{position:fixed;z-index:60;padding:8px 10px;font-size:12px;line-height:1.5;border-radius:4px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.2);max-width:260px}
+.tip .muted{opacity:.75;font-size:11px}
+[hidden]{display:none!important}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi .kl{font-size:12px;letter-spacing:.04em;display:flex;align-items:center}
+.kpi .kv{font-variant-numeric:tabular-nums;line-height:1.05;margin:10px 0 6px}
+.kpi .ks{font-size:12px;line-height:1.5}
+.panel{padding:24px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ph h2,.ph h3{margin:0}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+.chart.trend{width:100%}
+.chart svg{display:block;max-width:100%}
+.hb{display:grid;grid-template-columns:minmax(0,42%) 1fr 92px;align-items:center;gap:12px;padding:7px 0}
+.hb-l{display:flex;align-items:center;min-width:0;font-size:13px;line-height:1.35}
+.hb-name{overflow-wrap:anywhere}
+.hb-rank{width:18px;flex:none;font-size:11px;opacity:.55;font-variant-numeric:tabular-nums}
+.hb-track{height:10px;position:relative}
+.hb-fill{height:100%}
+.hb-v{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.hb-v b{display:block}
+.hb-v span{font-size:11px;opacity:.6}
+.sent{display:flex;height:14px;overflow:hidden}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+a.card{display:flex;flex-direction:column;text-decoration:none;overflow:hidden;transition:transform .15s, box-shadow .15s}
+a.card:hover{transform:translateY(-2px)}
+.thumb{aspect-ratio:16/9;overflow:hidden;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cm{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:11px;align-items:center}
+.kind{font-size:10px;letter-spacing:.08em;padding:2px 6px;text-transform:uppercase}
+.ct{font-size:14px;line-height:1.5;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cf{margin-top:auto;display:flex;justify-content:space-between;font-size:11px;opacity:.8;gap:8px}
+.open::after{content:" ↗"}
+.take{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.take .tk{padding:16px 18px}
+.take .tl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;font-weight:700}
+.take p{margin:0;font-size:14px;line-height:1.65}
+.prompts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prompt{padding:18px}
+.prompt .pn{font-size:11px;letter-spacing:.12em;font-weight:700}
+.prompt p{margin:8px 0 0;font-size:13.5px;line-height:1.7}
+footer{padding:40px 0 48px;margin-top:40px}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+footer h4{margin:0 0 10px;font-size:13px;letter-spacing:.06em}
+footer ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.75}
+footer p{margin:0;font-size:12.5px;line-height:1.75}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;border:0;background:transparent}
+@media (max-width:900px){
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .two{grid-template-columns:1fr}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .prompts{grid-template-columns:1fr}
+ .fg{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:600px){
+ .wrap{padding:0 16px}
+ .cards{grid-template-columns:1fr}
+ .take{grid-template-columns:1fr}
+ .panel{padding:18px 16px}
+ .hb{grid-template-columns:minmax(0,46%) 1fr 70px;gap:8px}
+ .kpis{gap:10px}
+}
+
+:root{--char:#2E2E38;--char2:#23232B;--yellow:#FFE600;--ink:#2E2E38;--slate:#F4F4F6;--line:#E1E1E6;--muted:#6B6B76;--teal:#188CE5;--green:#1E9E6A;--red:#D64545}
+body{background:#FFFFFF;color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,"Helvetica Neue",Arial,sans-serif}
+.top{background:var(--char);color:#fff}
+.topin{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:14px}
+.eymark{font-weight:800;font-size:34px;letter-spacing:-.04em;line-height:1;color:#fff;position:relative;padding-bottom:6px}
+.eymark:after{content:"";position:absolute;left:0;right:2px;bottom:0;height:4px;background:var(--yellow);transform:skewX(-20deg)}
+.wm{border-left:1px solid rgba(255,255,255,.25);padding-left:14px}
+.wm .w1{font-size:14px;font-weight:700;letter-spacing:.02em}
+.wm .w2{font-size:11px;color:rgba(255,255,255,.65);margin-top:3px;letter-spacing:.04em}
+.topr{display:flex;align-items:center;gap:14px}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.35)}
+.lang button{background:transparent;border:0;color:#fff;padding:4px 10px;font-size:12px}
+.lang button[aria-pressed=true]{background:var(--yellow);color:var(--char);font-weight:700}
+.badge{font-size:10px;letter-spacing:.14em;border:1px solid rgba(255,230,0,.8);color:var(--yellow);padding:3px 7px}
+.pwm{font-size:11px;color:rgba(255,255,255,.65)}.pwm b{color:#fff;font-weight:600}
+.hero{background:var(--char);color:#fff;padding:40px 0 0}
+.hero .grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:end;padding-bottom:36px}
+.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--yellow);text-transform:uppercase;font-weight:700}
+.hero h1{word-break:auto-phrase;line-break:strict;font-weight:700;font-size:38px;line-height:1.3;margin:14px 0 12px;letter-spacing:-.01em}
+.hero .sub{font-size:14px;color:rgba(255,255,255,.75);margin:0;line-height:1.75}
+.hero .meta{display:grid;gap:0;border-top:3px solid var(--yellow);background:rgba(255,255,255,.04)}
+.hero .meta div{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.1);font-size:12.5px}
+.hero .meta span{color:rgba(255,255,255,.6)}
+.hero .meta b{font-weight:600;text-align:right}
+.tabbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.tabs button{padding:15px 18px;color:var(--muted);font-size:13.5px;border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:600}
+.tabs button[aria-selected=true]{color:var(--char);border-bottom-color:var(--yellow)}
+main{padding:30px 0 8px;background:#fff}
+.sec-h{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.sec-h:before{content:"";width:22px;height:4px;background:var(--yellow);transform:skewX(-20deg);flex:none}
+.sec-h h2{font-weight:700;font-size:22px;margin:0}
+.sec-h .note{margin-left:auto;font-size:12px;color:var(--muted)}
+.block{margin-bottom:38px}
+.kpis{gap:14px}
+.kpi{padding:20px 20px 18px;background:var(--slate);border-top:4px solid var(--char);position:relative}
+.kpi.accent{background:var(--char);color:#fff;border-top-color:var(--yellow)}
+.kpi .kl{color:var(--muted);font-size:12px;font-weight:600}
+.kpi.accent .kl,.kpi.accent .ks{color:rgba(255,255,255,.7)}
+.kpi .kv{font-size:44px;font-weight:800;letter-spacing:-.02em;color:var(--char)}
+.kpi.accent .kv{color:var(--yellow)}
+.kpi .kv small{font-size:20px;margin-left:2px}
+.kpi .ks{color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);box-shadow:0 1px 0 rgba(46,46,56,.03)}
+.panel.slate{background:var(--slate)}
+.ph h3{font-weight:700;font-size:17px}
+.ph .sub{font-size:12px;color:var(--muted)}
+.chart .grid{stroke:#ECECF0;stroke-width:1}
+.chart .axis{stroke:#C9C9D1;stroke-width:1}
+.chart .ax{font-size:11px;fill:#6B6B76;font-family:inherit}
+.chart .ax.part{fill:#9A8A00}
+.chart .bar{fill:#4A4A57}
+.chart .bar.peak{fill:var(--yellow);stroke:var(--char);stroke-width:1}
+.chart .bar.partial{fill-opacity:.5}
+.chart .val{font-size:10.5px;fill:#4A4A57}
+.chart .val.peakv{fill:var(--char);font-weight:800;font-size:12px}
+.chart .bar:hover{opacity:.8}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.hb-track{background:#ECECF0}
+.hb-fill{background:var(--char)}
+.hb:first-child .hb-fill{background:var(--char);box-shadow:inset 0 -3px 0 var(--yellow)}
+.hb.hl .hb-fill{background:var(--yellow)}
+.hb{border-bottom:1px solid #EFEFF2}
+.sent{background:#ECECF0}
+.seg.positive{background:var(--green)}.seg.neutral{background:#BDBDC6}.seg.negative{background:var(--red)}
+.sentleg{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:12.5px}
+.sentleg i{display:inline-block;width:10px;height:10px;margin-right:6px}
+.sentleg b{font-variant-numeric:tabular-nums}
+.take .tk{background:var(--slate);border-top:3px solid var(--char)}
+.take .tk:last-child{border-top-color:var(--yellow);background:var(--char);color:#fff}
+.take .tl{color:var(--muted)}
+.take .tk:last-child .tl{color:var(--yellow)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.svc .sv{padding:24px;border:1px solid var(--line);position:relative;overflow:hidden}
+.svc .sv.dark{background:var(--char);color:#fff;border-color:var(--char)}
+.svc .sv .lbl{font-size:11px;letter-spacing:.18em;font-weight:700;color:var(--muted)}
+.svc .sv.dark .lbl{color:var(--yellow)}
+.svc h3{margin:8px 0 14px;font-size:20px}
+.svc ul{margin:0;padding:0;list-style:none}
+.svc li{display:grid;grid-template-columns:1fr auto;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px;align-items:center}
+.svc .sv.dark li{border-top-color:rgba(255,255,255,.14)}
+.svc li b{font-variant-numeric:tabular-nums;font-size:16px}
+.svc .sv.dark li b{color:var(--yellow)}
+.svc .big{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1;margin:4px 0 10px}
+.svc .sv.dark .big{color:var(--yellow)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.2);padding:6px 10px;font-size:12px;color:rgba(255,255,255,.85)}
+.chip b{color:var(--yellow);font-variant-numeric:tabular-nums}
+.svc p{font-size:13px;line-height:1.7;margin:10px 0 0;color:var(--muted)}
+.svc .sv.dark p{color:rgba(255,255,255,.72)}
+.spot{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.spot .sp{padding:20px;background:var(--slate);border-left:4px solid var(--yellow)}
+.spot .d{font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.spot .n{font-size:34px;font-weight:800;margin:6px 0;letter-spacing:-.02em}
+.spot .n small{font-size:13px;color:var(--muted);font-weight:500}
+.spot p{margin:0;font-size:13px;line-height:1.65}
+a.card{background:#fff;border:1px solid var(--line)}
+a.card:hover{box-shadow:0 10px 24px rgba(46,46,56,.12)}
+.thumb{background:var(--char)}
+.thumb.noimg{background:var(--char)}
+.thumb img[src*='newsatcl-pctr']{object-fit:contain;background:#fff}
+.thumb.noimg:after{content:"EY";position:absolute;left:18px;bottom:14px;color:#fff;font-weight:800;font-size:30px;letter-spacing:-.04em;border-bottom:4px solid var(--yellow);padding-bottom:3px;line-height:1}
+.kind{background:var(--char);color:#fff}
+.kind.k-social{background:var(--yellow);color:var(--char)}
+.cm{color:var(--muted)}
+.prompt{background:#fff;border:1px solid var(--line);border-top:4px solid var(--yellow)}
+.prompt .pn{color:var(--char)}
+footer{background:var(--char);color:rgba(255,255,255,.78);margin-top:48px;border-top:4px solid var(--yellow)}
+footer h4{color:var(--yellow)}
+footer .fine{border-top:1px solid rgba(255,255,255,.15);margin-top:26px;padding-top:14px;font-size:11.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.infopop{background:#fff;color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--yellow)}
+.infopop .f{background:var(--slate)}
+.tip{background:var(--char);color:#fff;border-top:3px solid var(--yellow)}
+@media (max-width:900px){.hero .grid2{grid-template-columns:1fr}.svc,.spot{grid-template-columns:1fr}.kpi{border-bottom:0}}
+@media (max-width:600px){.hero h1{font-size:27px}.topin{flex-wrap:wrap}.kpi .kv{font-size:34px}.kpi{padding:14px 12px}.sec-h h2{font-size:19px}.eymark{font-size:30px}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin"><div class="brand"><div class="eymark">EY</div><div class="wm"><div class="w1">EY Japan</div><div class="w2">EYストラテジー・アンド・コンサルティング</div></div></div>
+<div class="topr"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ja" aria-pressed="true">日本語</button></div>
+<span class="badge" data-ui="sample">サンプル</span><span class="pwm">Powered by <b>Meltwater</b></span></div></div></header>
+<section class="hero"><div class="wrap grid2">
+<div><div class="eyebrow" data-t="heroEye"></div>
+<h1 data-t="heroH1"></h1>
+<p class="sub" data-t="heroSub"></p></div>
+<div class="meta"><div><span data-t="mPeriod"></span><b>2026/09/25 – 2026/12/24</b></div><div><span data-t="mDept"></span><b data-t="mDeptV"></b></div><div><span data-t="mScope"></span><b data-t="mScopeV"></b></div><div><span data-t="mUse"></span><b data-t="mUseV"></b></div></div>
+</div></section>
+<nav class="tabbar"><div class="wrap"><div class="tabs" role="tablist"><button type="button" role="tab" id="tab-overview" data-key="overview" aria-controls="panel-overview" aria-selected="true" tabindex="0" data-t="tab_overview"></button><button type="button" role="tab" id="tab-themes" data-key="themes" aria-controls="panel-themes" aria-selected="false" tabindex="-1" data-t="tab_themes"></button><button type="button" role="tab" id="tab-services" data-key="services" aria-controls="panel-services" aria-selected="false" tabindex="-1" data-t="tab_services"></button><button type="button" role="tab" id="tab-evidence" data-key="evidence" aria-controls="panel-evidence" aria-selected="false" tabindex="-1" data-t="tab_evidence"></button></div></div></nav>
+<main>
+<div class="wrap">
+
+<section class="tabpanel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+ <div class="block kpis">
+  <div class="kpi accent"><div class="kl"><span data-t="k1"></span><button type="button" class="info" data-info="total" aria-label="info" aria-expanded="false">i</button></div><div class="kv">7,984</div><div class="ks" data-t="k1s"></div></div>
+  <div class="kpi"><div class="kl"><span data-t="k2"></span><button type="button" class="info" data-info="peak" aria-label="info" aria-expanded="false">i</button></div><div class="kv">1,372</div><div class="ks" data-t="k2s"></div></div>
+  <div class="kpi"><div class="kl"><span data-t="k3"></span><button type="button" class="info" data-info="cat1" aria-label="info" aria-expanded="false">i</button></div><div class="kv">46.2<small>%</small></div><div class="ks" data-t="k3s"></div></div>
+  <div class="kpi"><div class="kl"><span data-t="k4"></span><button type="button" class="info" data-info="neg" aria-label="info" aria-expanded="false">i</button></div><div class="kv">0.5<small>%</small></div><div class="ks" data-t="k4s"></div></div>
+ </div>
+ <div class="block" style="margin-top:32px">
+  <div class="sec-h"><h2 data-t="h_over"></h2></div>
+  <div class="two">
+   <div class="panel"><div class="ph"><h3><span data-t="t_trend"></span><button type="button" class="info" data-info="trend" aria-label="info" aria-expanded="false">i</button></h3><span class="sub" data-t="t_trendS"></span></div><div class="chart trend"></div><div class="legend"><span><i style="background:#4A4A57"></i><span data-t="lg1"></span></span><span><i style="background:#FFE600;border:1px solid #2E2E38"></i><span data-t="lg2"></span></span><span><i style="background:#4A4A57;opacity:.5"></i><span data-t="lg3"></span></span></div></div>
+   <div class="panel slate"><div class="ph"><h3><span data-t="t_sent"></span><button type="button" class="info" data-info="sent" aria-label="info" aria-expanded="false">i</button></h3><span class="sub" data-t="t_sentS"></span></div><div class="sent" data-sent></div><div class="sentleg"><span><i class="seg positive" style="background:#3E7A5A"></i><span data-ui="positive"></span> <b>6.6%</b></span><span><i class="seg neutral" style="background:#B9B3A3"></i><span data-ui="neutral"></span> <b>92.9%</b></span><span><i class="seg negative" style="background:#9A4A3C"></i><span data-ui="negative"></span> <b>0.5%</b></span></div>
+     <p style="font-size:12.5px;color:var(--muted);line-height:1.6" data-t="sentNote"></p>
+     <div style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:12px;color:var(--muted);font-weight:600"><span data-t="rtL"></span><button type="button" class="info" data-info="rt" aria-label="info" aria-expanded="false">i</button></span><span style="font-size:30px;font-weight:800">27.7%</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="block"><div class="take"><div class="tk"><div class="tl">So What</div><p data-t="so1"></p></div><div class="tk"><div class="tl">Now What</div><p data-t="nw1"></p></div></div></div>
+</section>
+
+<section class="tabpanel" role="tabpanel" id="panel-themes" aria-labelledby="tab-themes" hidden>
+ <div class="block">
+  <div class="sec-h"><h2 data-t="h_themes"></h2></div>
+  <div class="panel"><div class="ph"><h3><span data-t="t_cat"></span><button type="button" class="info" data-info="catbasis" aria-label="info" aria-expanded="false">i</button></h3><span class="sub" data-t="t_catS"></span></div><div data-hbars="cat"></div></div>
+ </div>
+ <div class="block">
+  <div class="sec-h"><h2 data-t="t_spot"></h2></div>
+  <div class="spot">
+   <div class="sp"><div class="d" data-t="sp1d"></div><div class="n">868<small> <span data-ui="mentionsUnit"></span></small><button type="button" class="info" data-info="dec" aria-label="info" aria-expanded="false">i</button></div><p data-t="sp1"></p></div>
+   <div class="sp"><div class="d" data-t="sp2d"></div><div class="n">397<small> <span data-ui="mentionsUnit"></span></small></div><p data-t="sp2"></p></div>
+   <div class="sp"><div class="d" data-t="sp3d"></div><div class="n">46.2<small>%</small><button type="button" class="info" data-info="cat1" aria-label="info" aria-expanded="false">i</button></div><p data-t="sp3"></p></div>
+  </div>
+ </div>
+ <div class="block"><div class="take"><div class="tk"><div class="tl">So What</div><p data-t="so2"></p></div><div class="tk"><div class="tl">Now What</div><p data-t="nw2"></p></div></div></div>
+</section>
+
+<section class="tabpanel" role="tabpanel" id="panel-services" aria-labelledby="tab-services" hidden>
+ <div class="block">
+  <div class="sec-h"><h2 data-t="h_svc"></h2></div>
+  <div class="svc">
+   <div class="sv"><div class="lbl" data-t="sv1l"></div><h3 data-t="sv1h"></h3>
+     <ul>
+      <li><span><span data-t="sv1a"></span><button type="button" class="info" data-info="cat3" aria-label="info" aria-expanded="false">i</button></span><b>34.6%</b></li>
+      <li><span><span data-t="sv1b"></span><button type="button" class="info" data-info="cat6" aria-label="info" aria-expanded="false">i</button></span><b>22.2%</b></li>
+      <li><span><span data-t="sv1c"></span><button type="button" class="info" data-info="cat5" aria-label="info" aria-expanded="false">i</button></span><b>23.8%</b></li>
+     </ul><p data-t="sv1p"></p></div>
+   <div class="sv dark"><div class="lbl" data-t="sv2l"></div><h3 data-t="sv2h"></h3>
+     <div class="big"><span data-t="sv2n"></span> <small style="font-size:16px;font-weight:600" data-t="sv2u"></small><button type="button" class="info" data-info="catbasis" aria-label="info" aria-expanded="false">i</button></div>
+     <div class="chips"><span class="chip"><span data-t="chip0"></span><b>57.9%</b></span><span class="chip"><span data-t="chip1"></span><b>46.2%</b></span><span class="chip"><span data-t="chip2"></span><b>36.6%</b></span><span class="chip"><span data-t="chip3"></span><b>34.6%</b></span><span class="chip"><span data-t="chip4"></span><b>31.7%</b></span><span class="chip"><span data-t="chip5"></span><b>23.8%</b></span><span class="chip"><span data-t="chip6"></span><b>22.2%</b></span></div>
+     <p data-t="sv2p"></p></div>
+  </div>
+ </div>
+ <div class="block"><div class="take"><div class="tk"><div class="tl">So What</div><p data-t="so3"></p></div><div class="tk"><div class="tl">Now What</div><p data-t="nw3"></p></div></div></div>
+</section>
+
+<section class="tabpanel" role="tabpanel" id="panel-evidence" aria-labelledby="tab-evidence" hidden>
+ <div class="block">
+  <div class="sec-h"><h2 data-t="h_ev"></h2><span class="note" data-t="cardsNote"></span></div>
+  <div class="cards"><a class="card" href="https://www.asahi.com/and/pressrelease/17159682" target="_blank" rel="noopener"><div class="thumb noimg"></div>
+<div class="cb"><div class="cm"><span class="kind k-news" data-ui="kindNews"></span><span>asahi.com</span><span>2026/12/24</span></div>
+<div class="ct">EY Japan、2026年度版統合報告書を発行</div><div class="cf"><span class="reach"><span data-ui="reach"></span> 21,886,604</span><span class="open" data-ui="openLink"></span></div></div></a><a class="card" href="https://www.nikkei.com/article/DGXZQOUB143830U6A211C2000000/" target="_blank" rel="noopener"><div class="thumb"><img src="https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO4040326016122026000000-1.jpg?auto=compress&amp;bg=FFFF&amp;crop=focalpoint&amp;fit=crop&amp;fm=jpg&amp;fp-x=0.89&amp;fp-y=0.52&amp;h=630&amp;upscale=false&amp;w=1200&amp;s=f2a5783861d18d857d4d2203a3c46658" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
+<div class="cb"><div class="cm"><span class="kind k-news" data-ui="kindNews"></span><span>nikkei.com</span><span>2026/12/23</span></div>
+<div class="ct">EY新日本監査法人、会計士のAI活用を人事評価に反映</div><div class="cf"><span class="reach"><span data-ui="reach"></span> 20,616,230</span><span class="open" data-ui="openLink"></span></div></div></a><a class="card" href="https://www.asahi.com/and/pressrelease/17140255" target="_blank" rel="noopener"><div class="thumb noimg"></div>
+<div class="cb"><div class="cm"><span class="kind k-news" data-ui="kindNews"></span><span>asahi.com</span><span>2026/12/17</span></div>
+<div class="ct">EYストラテジー・アンド・コンサルティング、「第4回 学生ルール形成アイデアコンテスト」最終結果を発表 優勝は滋賀大学ゼミナール協議会に決定</div><div class="cf"><span class="reach"><span data-ui="reach"></span> 21,886,604</span><span class="open" data-ui="openLink"></span></div></div></a><a class="card" href="https://www.asahi.com/and/pressrelease/17140556" target="_blank" rel="noopener"><div class="thumb noimg"></div>
+<div class="cb"><div class="cm"><span class="kind k-news" data-ui="kindNews"></span><span>asahi.com</span><span>2026/12/17</span></div>
+<div class="ct">EYストラテジー・アンド・コンサルティング、グローバルの商用車・トラック市場を分析</div><div class="cf"><span class="reach"><span data-ui="reach"></span> 21,886,604</span><span class="open" data-ui="openLink"></span></div></div></a><a class="card" href="https://www.asahi.com/and/pressrelease/17137366" target="_blank" rel="noopener"><div class="thumb noimg"></div>
+<div class="cb"><div class="cm"><span class="kind k-news" data-ui="kindNews"></span><span>asahi.com</span><span>2026/12/16</span></div>
+<div class="ct">EYストラテジー・アンド・コンサルティング、英国の観光地経営から日本のDMOが進むべき方向性を考察</div><div class="cf"><span class="reach"><span data-ui="reach"></span> 21,886,604</span><span class="open" data-ui="openLink"></span></div></div></a><a class="card" href="https://news.yahoo.co.jp/articles/231ca04edd9ad55006c7f860607b116711eaaacb" target="_blank" rel="noopener"><div class="thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261221-00015003-netshop-000-1-view.jpg?exp=10800" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
+<div class="cb"><div class="cm"><span class="kind k-news" data-ui="kindNews"></span><span>news.yahoo.co.jp</span><span>2026/12/21</span></div>
+<div class="ct">ジャパネットHD髙田旭人社長が「EOY 2026 ジャパン」日本代表に選出――通販事業を土台とした多角化と地域創生モデルを高く評価</div><div class="cf"><span class="reach"><span data-ui="reach"></span> 121,048,735</span><span class="open" data-ui="openLink"></span></div></div></a><a class="card" href="https://www.asahi.com/and/pressrelease/17118146" target="_blank" rel="noopener"><div class="thumb noimg"></div>
+<div class="cb"><div class="cm"><span class="kind k-news" data-ui="kindNews"></span><span>asahi.com</span><span>2026/12/09</span></div>
+<div class="ct">EYストラテジー・アンド・コンサルティング、TOPPANグループの  人事システム統合を支援</div><div class="cf"><span class="reach"><span data-ui="reach"></span> 21,886,604</span><span class="open" data-ui="openLink"></span></div></div></a><a class="card" href="https://www.asahi.com/and/pressrelease/17114860" target="_blank" rel="noopener"><div class="thumb noimg"></div>
+<div class="cb"><div class="cm"><span class="kind k-news" data-ui="kindNews"></span><span>asahi.com</span><span>2026/12/08</span></div>
+<div class="ct">EYストラテジー・アンド・コンサルティング、千葉県警察によるサイバー犯罪に関与した若者の立ち直り支援プログラムに参画</div><div class="cf"><span class="reach"><span data-ui="reach"></span> 21,886,604</span><span class="open" data-ui="openLink"></span></div></div></a><a class="card" href="https://x.com/EY_CareersJapan/status/2135933534229459158" target="_blank" rel="noopener"><div class="thumb"><img src="https://pbs.twimg.com/media/HaRcOxqXQAA8oC1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
+<div class="cb"><div class="cm"><span class="kind k-social" data-ui="kindSocial"></span><span>x.com</span><span>2026/12/24</span> · <span data-ui="generalUser"></span></div>
+<div class="ct">世界中に広がるEYアラムナイネットワーク🌍✨ EYを離れても続くつながりは、私たちの大きな財産です💛 現在、EY Japanでは、アラムナイの皆さんに向けて、オフィシャルイベントをご案内中です！ 詳細はEYアラムナイネットワークにご登録</div><div class="cf"><span class="reach"><span data-ui="reach"></span> 9,378</span><span class="open" data-ui="openLink"></span></div></div></a></div>
+ </div>
+ <div class="block">
+  <div class="panel"><div class="ph"><h3><span data-t="t_out"></span><button type="button" class="info" data-info="outlets" aria-label="info" aria-expanded="false">i</button></h3><span class="sub" data-t="t_outS"></span></div><div data-hbars="out"></div></div>
+ </div>
+ <div class="block">
+  <div class="sec-h"><h2 data-t="h_mcp"></h2></div>
+  <div class="prompts"><div class="prompt"><div class="pn">PROMPT 01</div><p data-t="p1"></p></div><div class="prompt"><div class="pn">PROMPT 02</div><p data-t="p2"></p></div><div class="prompt"><div class="pn">PROMPT 03</div><p data-t="p3"></p></div></div>
+ </div>
+</section>
+
+</div>
+</main>
+<footer><div class="wrap"><div class="fg">
+<div><h4 data-t="f1"></h4><ul data-t="f1b"></ul></div>
+<div><h4 data-t="f2"></h4><p data-t="f2b"></p></div>
+<div><h4 data-t="f3"></h4><p data-t="f3b"></p></div>
+</div><div class="fine"><span data-t="fine"></span><span>データ：Meltwater · Powered by Meltwater</span></div></div></footer>
+<script>window.SPEC = {"t": {"docTitle": {"ja": "EY Japan｜ソートリーダーシップ・ブランドインテリジェンス 90日ビュー", "en": "EY Japan | Thought Leadership & Brand Intelligence 90-Day View"}, "heroEye": {"ja": "Business Consulting ｜ Thought Leadership & Brand Intelligence", "en": "Business Consulting | Thought Leadership & Brand Intelligence"}, "heroH1": {"ja": "監査・税務の存在感に加え、<wbr>AI・インサイト発信が<wbr>EY Japanの会話を広げている。", "en": "Beyond audit and tax, AI and insight publications are broadening the EY Japan conversation."}, "heroSub": {"ja": "過去90日間のEY Japan関連メンション7,984件を、テーマ別の会話シェアと発信テーマの届き方から整理しました。社内でのブランドモニタリングと、クライアント向けサービス提供の両方に使えるサンプルです。", "en": "7,984 EY Japan mentions over the past 90 days, organised by category share of conversation and how published themes travel. A sample usable both for internal brand monitoring and for client-facing services."}, "mPeriod": {"ja": "対象期間", "en": "Window"}, "mDept": {"ja": "想定部門", "en": "Prepared for"}, "mDeptV": {"ja": "ビジネスコンサルティング", "en": "Business Consulting"}, "mScope": {"ja": "対象", "en": "Scope"}, "mScopeV": {"ja": "EY Japan メンバーファーム各社", "en": "EY Japan member firms"}, "mUse": {"ja": "活用", "en": "Use"}, "mUseV": {"ja": "社内活用＋クライアント向け", "en": "Internal + client delivery"}, "tab_overview": {"ja": "エグゼクティブ概況", "en": "Executive Overview"}, "tab_themes": {"ja": "テーマ別会話シェア", "en": "Category Share"}, "tab_services": {"ja": "活用シナリオ", "en": "Use Scenarios"}, "tab_evidence": {"ja": "掲載事例とMCP活用", "en": "Evidence & MCP"}, "k1": {"ja": "総メンション数", "en": "Total mentions"}, "k1s": {"ja": "2026/09/25〜12/24・週次合計と一致", "en": "2026/09/25–12/24 · matches weekly sum"}, "k2": {"ja": "ピーク週", "en": "Peak week"}, "k2s": {"ja": "2026/11/02週", "en": "Week of 2026/11/02"}, "k3": {"ja": "AI・テクノロジー・サイバー比率", "en": "AI, technology & cyber share"}, "k3s": {"ja": "3,689件 ÷ 7,984件", "en": "3,689 ÷ 7,984 mentions"}, "k4": {"ja": "ネガティブ比率", "en": "Negative share"}, "k4s": {"ja": "42件 ÷ 判定済み7,978件", "en": "42 ÷ 7,978 rated mentions"}, "h_over": {"ja": "週次の会話量と論調", "en": "Weekly volume and tone"}, "t_trend": {"ja": "週次メンション推移", "en": "Weekly mention trend"}, "t_trendS": {"ja": "月曜始まり・JST　＊は部分週", "en": "Weeks start Monday, JST · * partial week"}, "lg1": {"ja": "週次メンション", "en": "Weekly mentions"}, "lg2": {"ja": "ピーク週", "en": "Peak week"}, "lg3": {"ja": "部分週", "en": "Partial week"}, "t_sent": {"ja": "センチメント構成", "en": "Sentiment mix"}, "t_sentS": {"ja": "判定なし6件を除く", "en": "Excluding 6 unrated"}, "sentNote": {"ja": "大半は中立的な言及で、ポジティブは6.6%です。", "en": "Most mentions are neutral; positive accounts for 6.6%."}, "rtL": {"ja": "リポスト比率", "en": "Repost share"}, "so1": {"ja": "会話量は週400〜650件前後で安定し、11/2週に1,372件と最大の山を記録しました。12/14週も868件と前週（470件）の約1.8倍に伸びています。", "en": "Volume is steady at roughly 400–650 per week, with the largest spike of 1,372 in the week of 11/2. The week of 12/14 also rose to 868, about 1.8× the prior week (470)."}, "nw1": {"ja": "山が生まれた週をテーマ別に分解して定点観測すると、どの発信（リリース・調査・受賞）が会話を押し上げたかを社内報告やクライアント提案の根拠にできます。", "en": "Breaking spike weeks down by category on a regular basis shows which publications (releases, surveys, awards) lifted the conversation, giving evidence for internal reporting and client proposals."}, "h_themes": {"ja": "テーマ（カテゴリ）別の会話シェア", "en": "Share of conversation by category"}, "t_cat": {"ja": "カテゴリ別シェア（総メンションに占める割合）", "en": "Category share (of total mentions)"}, "t_catS": {"ja": "テーマ別・重複あり｜情報源別ではありません", "en": "By theme, overlapping · not by source type"}, "t_spot": {"ja": "12月の発信と会話の動き", "en": "December publications and conversation"}, "sp1d": {"ja": "2026/12/14週", "en": "Week of 2026/12/14"}, "sp1": {"ja": "DMO・観光地経営、商用車・トラック市場などの調査レポートや、学生コンテスト結果の発表が続きました。", "en": "A run of insight releases: DMO / destination management, the commercial vehicle and truck market, and student contest results."}, "sp2d": {"ja": "2026/12/21週（12/21〜12/24・部分週）", "en": "Week of 2026/12/21 (12/21–12/24, partial)"}, "sp2": {"ja": "EYアントレプレナー・オブ・ザ・イヤー 2026 ジャパンの日本代表選出や、2026年度版統合報告書の発行が報じられました。", "en": "Coverage included the EY Entrepreneur Of The Year 2026 Japan national winner and the release of the FY2026 integrated report."}, "sp3d": {"ja": "AIテーマ", "en": "AI theme"}, "sp3": {"ja": "EY新日本監査法人による会計士のAI活用の人事評価への反映が、日本経済新聞で報じられました。", "en": "Nikkei reported that EY ShinNihon will reflect accountants' AI skills in performance evaluations."}, "so2": {"ja": "監査・会計・税務（57.9%）が最大ですが、AI・テクノロジー・サイバー（46.2%）と調査・レポート（36.6%）が続き、コンサルティングらしい知見発信のテーマが会話の大きな部分を占めています。", "en": "Audit, accounting & tax (57.9%) is largest, followed by AI, technology & cyber (46.2%) and surveys & reports (36.6%): consulting-style insight themes make up a large part of the conversation."}, "nw2": {"ja": "AI・インサイト系の発信ごとに掲載媒体と波及を追えば、ソートリーダーシップの効果測定として社内外に示しやすくなります。", "en": "Tracking outlets and spread for each AI or insight publication makes thought-leadership impact easy to demonstrate internally and to clients."}, "h_svc": {"ja": "ビジネスコンサルティングでの活用シナリオ", "en": "Use scenarios for Business Consulting"}, "sv1l": {"ja": "INTERNAL ｜ 社内活用", "en": "INTERNAL"}, "sv1h": {"ja": "ブランド・レピュテーションの定点観測", "en": "Brand & reputation tracking"}, "sv1a": {"ja": "採用・就活・人材の会話", "en": "Recruiting, careers & talent conversation"}, "sv1b": {"ja": "受賞・ランキング・評価", "en": "Awards, rankings & recognition"}, "sv1c": {"ja": "セミナー・講演・イベント登壇", "en": "Seminars, talks & events"}, "sv1p": {"ja": "メンバーファーム横断でブランドの語られ方を把握し、採用広報やリスク兆候の早期把握に活用できます。", "en": "See how the brand is discussed across member firms, supporting recruitment communications and early detection of risk signals."}, "sv2l": {"ja": "CLIENT ｜ クライアント向け", "en": "CLIENT DELIVERY"}, "sv2h": {"ja": "クライアントの業界・テーマ分析", "en": "Client industry & theme analysis"}, "sv2p": {"ja": "同じカテゴリ設計を、クライアントの業界・ブランド・経営テーマに当てはめれば、市場の関心や評判を定量的に示すアウトプットとして提供できます。", "en": "Applying the same category design to a client's industry, brand or management themes turns market interest and reputation into a quantified deliverable."}, "sv2n": {"ja": "7", "en": "7"}, "sv2u": {"ja": "カテゴリ", "en": "categories"}, "so3": {"ja": "採用・就活の会話が34.6%を占め、就活情報アカウントの締切一覧などへの掲載も含まれます。雇用ブランドの観点でも無視できない規模です。", "en": "Recruiting and careers account for 34.6%, including job-hunting accounts' deadline lists, a scale that matters for employer branding."}, "nw3": {"ja": "社内向けには採用広報・ブランドのモニタリング、クライアント向けには業界テーマ分析という2つの型を用意すると、導入後の活用イメージを具体化できます。", "en": "Preparing two playbooks, internal recruiting/brand monitoring and client industry-theme analysis, makes post-adoption use concrete."}, "h_ev": {"ja": "掲載事例", "en": "Featured coverage"}, "t_out": {"ja": "編集メディア掲載ランキング", "en": "Top editorial outlets"}, "t_outS": {"ja": "note.com / note.jp を除外", "en": "Excluding note.com / note.jp"}, "cardsNote": {"ja": "各カードは原文へリンクします。", "en": "Each card links to the original."}, "h_mcp": {"ja": "Meltwater MCP ライブデモ用プロンプト", "en": "Meltwater MCP live-demo prompts"}, "p1": {"ja": "「過去90日で、EYストラテジー・アンド・コンサルティングの調査レポート・インサイト発表が掲載された媒体と、それぞれのテーマを一覧にして」", "en": "“Over the past 90 days, list the outlets that covered EY Strategy and Consulting survey reports and insight releases, with the theme of each.”"}, "p2": {"ja": "「EY Japan の AI・サイバー関連の言及について、週次推移とポジティブ・ネガティブの内訳、主な論点を教えて」", "en": "“For EY Japan mentions related to AI and cyber, show the weekly trend, positive/negative split and main talking points.”"}, "p3": {"ja": "「クライアント向けに、ある業界の直近90日の会話をテーマ別に分類し、注目トピックの変化を要約して」", "en": "“For a client, classify the last 90 days of conversation in a given industry by theme and summarise how the leading topics changed.”"}, "f1": {"ja": "今後の注目点", "en": "What to watch"}, "f1b": {"ja": "<li>年明けの調査レポート・インサイト発表の掲載媒体と波及<\/li><li>AI・サイバー領域での専門家コメント・登壇の露出<\/li><li>採用シーズンに向けた雇用ブランドの会話<\/li>", "en": "<li>Outlets and spread of insight reports published in the new year<\/li><li>Visibility of expert commentary and speaking on AI and cyber<\/li><li>Employer-brand conversation heading into recruiting season<\/li>"}, "f2": {"ja": "調査方法と出典", "en": "Methodology & sources"}, "f2b": {"ja": "Meltwater にて EY Japan のメンバーファーム名（EYストラテジー・アンド・コンサルティング、EY新日本、EY税理士法人 等）を含む記事・投稿を抽出。グローバルの「EY」単独では範囲が広すぎるため、日本のメンバーファーム名を用いています。カテゴリはテーマ別の条件で集計し、情報源の種類別のシェアは用いていません。", "en": "Meltwater query covering EY Japan member-firm names (EY Strategy and Consulting, EY ShinNihon, EY Tax, etc.). Global “EY” alone is too broad, so Japan member-firm names are used. Categories use theme-based conditions; source-type shares are not used."}, "f3": {"ja": "データ：Meltwater", "en": "Data: Meltwater"}, "f3b": {"ja": "対象期間：2026/09/25〜2026/12/24（JST）<br>取得：Meltwater（読み取りのみ）<br>本レポートはサンプルです。", "en": "Window: 2026/09/25–2026/12/24 (JST)<br>Source: Meltwater (read-only)<br>This report is a sample."}, "fine": {"ja": "EY Japan 向けサンプルレポート", "en": "Sample report prepared for EY Japan"}, "chip0": {"ja": "監査・会計・税務", "en": "Audit, accounting & tax"}, "chip1": {"ja": "AI・テクノロジー・サイバー", "en": "AI, technology & cyber"}, "chip2": {"ja": "調査・レポート・インサイト発表", "en": "Surveys, reports & insights"}, "chip3": {"ja": "採用・就活・人材", "en": "Recruiting, careers & talent"}, "chip4": {"ja": "サステナビリティ・ESG・地域/観光", "en": "Sustainability, ESG & regional / tourism"}, "chip5": {"ja": "セミナー・講演・イベント登壇", "en": "Seminars, talks & events"}, "chip6": {"ja": "受賞・ランキング・評価", "en": "Awards, rankings & recognition"}}, "ui": {"weekSuffix": {"ja": "週", "en": " week"}, "mentionsUnit": {"ja": "件", "en": "mentions"}, "partialFirst": {"ja": "※期間初日 9/25 からの部分週", "en": "*Partial week from 9/25 (window start)"}, "partialLast": {"ja": "※12/21〜12/24 の部分週", "en": "*Partial week 12/21–12/24"}, "trendAria": {"ja": "週次メンション推移", "en": "Weekly mentions trend"}, "generalUser": {"ja": "一般ユーザー", "en": "General user"}, "reach": {"ja": "リーチ", "en": "Reach"}, "openLink": {"ja": "原文を開く", "en": "Open original"}, "kindNews": {"ja": "ニュース", "en": "News"}, "kindSocial": {"ja": "ソーシャル", "en": "Social"}, "positive": {"ja": "ポジティブ", "en": "Positive"}, "neutral": {"ja": "ニュートラル", "en": "Neutral"}, "negative": {"ja": "ネガティブ", "en": "Negative"}, "itemsUnit": {"ja": "件", "en": "articles"}, "sample": {"ja": "サンプル", "en": "Sample"}}, "info": {"total": {"title": {"ja": "総メンション数", "en": "Total mentions"}, "body": {"ja": "<span class=\"f\">総メンション数 = metrics.count<\/span><table><tr><td>metrics.count<\/td><td>7,984件<\/td><\/tr><tr><td>週次バケット合計<\/td><td>117 + 517 + 522 + 587 + 516 + 425 + 1372 + 540 + 646 + 554 + 453 + 470 + 868 + 397 = 7,984件<\/td><\/tr><\/table>対象期間 2026/09/25〜2026/12/24（JST）。", "en": "<span class=\"f\">Total mentions = metrics.count<\/span><table><tr><td>metrics.count<\/td><td>7,984<\/td><\/tr><tr><td>Sum of weekly buckets<\/td><td>117 + 517 + 522 + 587 + 516 + 425 + 1372 + 540 + 646 + 554 + 453 + 470 + 868 + 397 = 7,984<\/td><\/tr><\/table>Window 2026/09/25–2026/12/24 (JST)."}}, "peak": {"title": {"ja": "ピーク週", "en": "Peak week"}, "body": {"ja": "<span class=\"f\">ピーク週 = 週次バケットの最大値<\/span><table><tr><td>2026/11/02週<\/td><td>1,372件<\/td><\/tr><tr><td>総メンションに占める割合<\/td><td>1,372 ÷ 7,984 = 17.2%<\/td><\/tr><\/table>", "en": "<span class=\"f\">Peak week = maximum weekly bucket<\/span><table><tr><td>Week of 2026/11/02<\/td><td>1,372<\/td><\/tr><tr><td>Share of total<\/td><td>1,372 ÷ 7,984 = 17.2%<\/td><\/tr><\/table>"}}, "sent": {"title": {"ja": "センチメント比率の算出", "en": "How sentiment share is calculated"}, "body": {"ja": "<span class=\"f\">比率 = 各区分 ÷（ポジティブ + ニュートラル + ネガティブ）<\/span><table><tr><td>ポジティブ<\/td><td>527 ÷ 7,978 = 6.6%<\/td><\/tr><tr><td>ニュートラル<\/td><td>7,409 ÷ 7,978 = 92.9%<\/td><\/tr><tr><td>ネガティブ<\/td><td>42 ÷ 7,978 = 0.5%<\/td><\/tr><tr><td>判定なし（分母から除外）<\/td><td>6件<\/td><\/tr><\/table>", "en": "<span class=\"f\">Share = category ÷ (positive + neutral + negative)<\/span><table><tr><td>Positive<\/td><td>527 ÷ 7,978 = 6.6%<\/td><\/tr><tr><td>Neutral<\/td><td>7,409 ÷ 7,978 = 92.9%<\/td><\/tr><tr><td>Negative<\/td><td>42 ÷ 7,978 = 0.5%<\/td><\/tr><tr><td>Unrated (excluded from denominator)<\/td><td>6<\/td><\/tr><\/table>"}}, "cat0": {"title": {"ja": "監査・会計・税務", "en": "Audit, accounting & tax"}, "body": {"ja": "<span class=\"f\">カテゴリ比率 = カテゴリ該当件数 ÷ 総メンション数<\/span><table><tr><td>該当件数<\/td><td>4,626件<\/td><\/tr><tr><td>総メンション数<\/td><td>7,984件<\/td><\/tr><tr><td>比率<\/td><td>4,626 ÷ 7,984 = 57.9%<\/td><\/tr><\/table>カテゴリは重複するため、合計は100%になりません。<br>抽出条件：&quot;監査&quot; OR &quot;会計&quot; OR &quot;税務&quot; OR &quot;会計士&quot; OR &quot;EY新日本&quot;", "en": "<span class=\"f\">Category share = mentions matching the category ÷ total mentions<\/span><table><tr><td>Category mentions<\/td><td>4,626<\/td><\/tr><tr><td>Total mentions<\/td><td>7,984<\/td><\/tr><tr><td>Share<\/td><td>4,626 ÷ 7,984 = 57.9%<\/td><\/tr><\/table>Categories overlap, so shares do not add up to 100%.<br>Boolean: &quot;監査&quot; OR &quot;会計&quot; OR &quot;税務&quot; OR &quot;会計士&quot; OR &quot;EY新日本&quot;"}}, "cat1": {"title": {"ja": "AI・テクノロジー・サイバー", "en": "AI, technology & cyber"}, "body": {"ja": "<span class=\"f\">カテゴリ比率 = カテゴリ該当件数 ÷ 総メンション数<\/span><table><tr><td>該当件数<\/td><td>3,689件<\/td><\/tr><tr><td>総メンション数<\/td><td>7,984件<\/td><\/tr><tr><td>比率<\/td><td>3,689 ÷ 7,984 = 46.2%<\/td><\/tr><\/table>カテゴリは重複するため、合計は100%になりません。<br>抽出条件：AI OR &quot;人工知能&quot; OR &quot;サイバー&quot; OR &quot;デジタル&quot; OR &quot;テクノロジー&quot;", "en": "<span class=\"f\">Category share = mentions matching the category ÷ total mentions<\/span><table><tr><td>Category mentions<\/td><td>3,689<\/td><\/tr><tr><td>Total mentions<\/td><td>7,984<\/td><\/tr><tr><td>Share<\/td><td>3,689 ÷ 7,984 = 46.2%<\/td><\/tr><\/table>Categories overlap, so shares do not add up to 100%.<br>Boolean: AI OR &quot;人工知能&quot; OR &quot;サイバー&quot; OR &quot;デジタル&quot; OR &quot;テクノロジー&quot;"}}, "cat2": {"title": {"ja": "調査・レポート・インサイト発表", "en": "Surveys, reports & insights"}, "body": {"ja": "<span class=\"f\">カテゴリ比率 = カテゴリ該当件数 ÷ 総メンション数<\/span><table><tr><td>該当件数<\/td><td>2,919件<\/td><\/tr><tr><td>総メンション数<\/td><td>7,984件<\/td><\/tr><tr><td>比率<\/td><td>2,919 ÷ 7,984 = 36.6%<\/td><\/tr><\/table>カテゴリは重複するため、合計は100%になりません。<br>抽出条件：&quot;調査&quot; OR &quot;レポート&quot; OR &quot;報告書&quot; OR &quot;発表&quot; OR &quot;分析&quot;", "en": "<span class=\"f\">Category share = mentions matching the category ÷ total mentions<\/span><table><tr><td>Category mentions<\/td><td>2,919<\/td><\/tr><tr><td>Total mentions<\/td><td>7,984<\/td><\/tr><tr><td>Share<\/td><td>2,919 ÷ 7,984 = 36.6%<\/td><\/tr><\/table>Categories overlap, so shares do not add up to 100%.<br>Boolean: &quot;調査&quot; OR &quot;レポート&quot; OR &quot;報告書&quot; OR &quot;発表&quot; OR &quot;分析&quot;"}}, "cat3": {"title": {"ja": "採用・就活・人材", "en": "Recruiting, careers & talent"}, "body": {"ja": "<span class=\"f\">カテゴリ比率 = カテゴリ該当件数 ÷ 総メンション数<\/span><table><tr><td>該当件数<\/td><td>2,763件<\/td><\/tr><tr><td>総メンション数<\/td><td>7,984件<\/td><\/tr><tr><td>比率<\/td><td>2,763 ÷ 7,984 = 34.6%<\/td><\/tr><\/table>カテゴリは重複するため、合計は100%になりません。<br>抽出条件：&quot;採用&quot; OR &quot;就活&quot; OR &quot;本選考&quot; OR &quot;インターン&quot; OR &quot;内定&quot; OR &quot;人事&quot;", "en": "<span class=\"f\">Category share = mentions matching the category ÷ total mentions<\/span><table><tr><td>Category mentions<\/td><td>2,763<\/td><\/tr><tr><td>Total mentions<\/td><td>7,984<\/td><\/tr><tr><td>Share<\/td><td>2,763 ÷ 7,984 = 34.6%<\/td><\/tr><\/table>Categories overlap, so shares do not add up to 100%.<br>Boolean: &quot;採用&quot; OR &quot;就活&quot; OR &quot;本選考&quot; OR &quot;インターン&quot; OR &quot;内定&quot; OR &quot;人事&quot;"}}, "cat4": {"title": {"ja": "サステナビリティ・ESG・地域/観光", "en": "Sustainability, ESG & regional / tourism"}, "body": {"ja": "<span class=\"f\">カテゴリ比率 = カテゴリ該当件数 ÷ 総メンション数<\/span><table><tr><td>該当件数<\/td><td>2,529件<\/td><\/tr><tr><td>総メンション数<\/td><td>7,984件<\/td><\/tr><tr><td>比率<\/td><td>2,529 ÷ 7,984 = 31.7%<\/td><\/tr><\/table>カテゴリは重複するため、合計は100%になりません。<br>抽出条件：&quot;サステナビリティ&quot; OR &quot;ESG&quot; OR &quot;脱炭素&quot; OR &quot;観光&quot; OR &quot;DMO&quot; OR &quot;地域&quot;", "en": "<span class=\"f\">Category share = mentions matching the category ÷ total mentions<\/span><table><tr><td>Category mentions<\/td><td>2,529<\/td><\/tr><tr><td>Total mentions<\/td><td>7,984<\/td><\/tr><tr><td>Share<\/td><td>2,529 ÷ 7,984 = 31.7%<\/td><\/tr><\/table>Categories overlap, so shares do not add up to 100%.<br>Boolean: &quot;サステナビリティ&quot; OR &quot;ESG&quot; OR &quot;脱炭素&quot; OR &quot;観光&quot; OR &quot;DMO&quot; OR &quot;地域&quot;"}}, "cat5": {"title": {"ja": "セミナー・講演・イベント登壇", "en": "Seminars, talks & events"}, "body": {"ja": "<span class=\"f\">カテゴリ比率 = カテゴリ該当件数 ÷ 総メンション数<\/span><table><tr><td>該当件数<\/td><td>1,903件<\/td><\/tr><tr><td>総メンション数<\/td><td>7,984件<\/td><\/tr><tr><td>比率<\/td><td>1,903 ÷ 7,984 = 23.8%<\/td><\/tr><\/table>カテゴリは重複するため、合計は100%になりません。<br>抽出条件：&quot;セミナー&quot; OR &quot;講演&quot; OR &quot;登壇&quot; OR &quot;ウェビナー&quot; OR &quot;イベント&quot; OR &quot;フォーラム&quot;", "en": "<span class=\"f\">Category share = mentions matching the category ÷ total mentions<\/span><table><tr><td>Category mentions<\/td><td>1,903<\/td><\/tr><tr><td>Total mentions<\/td><td>7,984<\/td><\/tr><tr><td>Share<\/td><td>1,903 ÷ 7,984 = 23.8%<\/td><\/tr><\/table>Categories overlap, so shares do not add up to 100%.<br>Boolean: &quot;セミナー&quot; OR &quot;講演&quot; OR &quot;登壇&quot; OR &quot;ウェビナー&quot; OR &quot;イベント&quot; OR &quot;フォーラム&quot;"}}, "cat6": {"title": {"ja": "受賞・ランキング・評価", "en": "Awards, rankings & recognition"}, "body": {"ja": "<span class=\"f\">カテゴリ比率 = カテゴリ該当件数 ÷ 総メンション数<\/span><table><tr><td>該当件数<\/td><td>1,776件<\/td><\/tr><tr><td>総メンション数<\/td><td>7,984件<\/td><\/tr><tr><td>比率<\/td><td>1,776 ÷ 7,984 = 22.2%<\/td><\/tr><\/table>カテゴリは重複するため、合計は100%になりません。<br>抽出条件：&quot;受賞&quot; OR &quot;ランキング&quot; OR &quot;選出&quot; OR &quot;認定&quot;", "en": "<span class=\"f\">Category share = mentions matching the category ÷ total mentions<\/span><table><tr><td>Category mentions<\/td><td>1,776<\/td><\/tr><tr><td>Total mentions<\/td><td>7,984<\/td><\/tr><tr><td>Share<\/td><td>1,776 ÷ 7,984 = 22.2%<\/td><\/tr><\/table>Categories overlap, so shares do not add up to 100%.<br>Boolean: &quot;受賞&quot; OR &quot;ランキング&quot; OR &quot;選出&quot; OR &quot;認定&quot;"}}, "catbasis": {"title": {"ja": "カテゴリ別シェアの見方", "en": "How to read category share"}, "body": {"ja": "会話のテーマ（カテゴリ）ごとの該当件数を、総メンション7,984件で割った比率です。情報源の種類（X・ニュース等）による分類ではありません。1件の記事が複数カテゴリに該当する場合があるため、合計は100%になりません。", "en": "Each category (conversation theme) count divided by the 7,984 total mentions. This is not a split by source type (X, news, etc.). One item can match several categories, so shares do not add up to 100%."}}, "rt": {"title": {"ja": "リポスト比率", "en": "Repost share"}, "body": {"ja": "<span class=\"f\">リポスト比率 = リポスト・リツイート件数 ÷ 総メンション数<\/span><table><tr><td>リポスト<\/td><td>2,208件<\/td><\/tr><tr><td>総メンション数<\/td><td>7,984件<\/td><\/tr><tr><td>比率<\/td><td>2,208 ÷ 7,984 = 27.7%<\/td><\/tr><\/table>", "en": "<span class=\"f\">Repost share = reposts / retweets ÷ total mentions<\/span><table><tr><td>Reposts<\/td><td>2,208<\/td><\/tr><tr><td>Total mentions<\/td><td>7,984<\/td><\/tr><tr><td>Share<\/td><td>2,208 ÷ 7,984 = 27.7%<\/td><\/tr><\/table>"}}, "dec": {"title": {"ja": "12/14週の伸び", "en": "Rise in the week of 12/14"}, "body": {"ja": "<span class=\"f\">前週比 = 12/14週 ÷ 12/7週<\/span><table><tr><td>2026/12/14週<\/td><td>868件<\/td><\/tr><tr><td>2026/12/07週<\/td><td>470件<\/td><\/tr><tr><td>前週比<\/td><td>868 ÷ 470 = 1.85倍<\/td><\/tr><\/table>", "en": "<span class=\"f\">Week-on-week = week of 12/14 ÷ week of 12/7<\/span><table><tr><td>Week of 2026/12/14<\/td><td>868<\/td><\/tr><tr><td>Week of 2026/12/07<\/td><td>470<\/td><\/tr><tr><td>Week-on-week<\/td><td>868 ÷ 470 = 1.85×<\/td><\/tr><\/table>"}}, "outlets": {"title": {"ja": "編集メディアランキングについて", "en": "About the editorial outlet ranking"}, "body": {"ja": "編集系ニュース媒体の掲載件数ランキングです。ユーザー投稿型ブログの note.com / note.jp はランキングから除外し、総メンション数には含めています（除外件数：58件）。", "en": "Ranking of editorial news outlets by article count. The user-generated blog platform note.com / note.jp is excluded from this ranking but retained in total volume (58 items excluded)."}}, "trend": {"title": {"ja": "週次推移の定義", "en": "Weekly trend definition"}, "body": {"ja": "月曜始まりの暦週（JST）ごとのメンション数です。最初の 9/21 週は期間初日 9/25 からの部分週、最後の 12/21 週は 12/21〜12/24 の部分週です。", "en": "Mentions per calendar week starting Monday (JST). The first bucket (week of 9/21) is partial, starting 9/25; the last bucket (week of 12/21) covers 12/21–12/24."}}, "neg": {"title": {"ja": "ネガティブ比率", "en": "Negative share"}, "body": {"ja": "<span class=\"f\">ネガティブ比率 = ネガティブ ÷（ポジティブ + ニュートラル + ネガティブ）<\/span><table><tr><td>ネガティブ<\/td><td>42件<\/td><\/tr><tr><td>判定済み<\/td><td>7,978件<\/td><\/tr><tr><td>比率<\/td><td>42 ÷ 7,978 = 0.5%<\/td><\/tr><tr><td>判定なし（分母から除外）<\/td><td>6件<\/td><\/tr><\/table>", "en": "<span class=\"f\">Negative share = negative ÷ (positive + neutral + negative)<\/span><table><tr><td>Negative<\/td><td>42<\/td><\/tr><tr><td>Rated<\/td><td>7,978<\/td><\/tr><tr><td>Share<\/td><td>42 ÷ 7,978 = 0.5%<\/td><\/tr><tr><td>Unrated (excluded)<\/td><td>6<\/td><\/tr><\/table>"}}}, "hbars": {"cat": {"rows": [{"label": {"ja": "監査・会計・税務", "en": "Audit, accounting & tax"}, "count": 4626, "share": 57.9, "info": "cat0"}, {"label": {"ja": "AI・テクノロジー・サイバー", "en": "AI, technology & cyber"}, "count": 3689, "share": 46.2, "info": "cat1"}, {"label": {"ja": "調査・レポート・インサイト発表", "en": "Surveys, reports & insights"}, "count": 2919, "share": 36.6, "info": "cat2"}, {"label": {"ja": "採用・就活・人材", "en": "Recruiting, careers & talent"}, "count": 2763, "share": 34.6, "info": "cat3"}, {"label": {"ja": "サステナビリティ・ESG・地域/観光", "en": "Sustainability, ESG & regional / tourism"}, "count": 2529, "share": 31.7, "info": "cat4"}, {"label": {"ja": "セミナー・講演・イベント登壇", "en": "Seminars, talks & events"}, "count": 1903, "share": 23.8, "info": "cat5"}, {"label": {"ja": "受賞・ランキング・評価", "en": "Awards, rankings & recognition"}, "count": 1776, "share": 22.2, "info": "cat6"}], "opts": {"rank": true}}, "out": {"rows": [{"label": {"ja": "みんなの経済新聞ネットワーク", "en": "Minna no Keizai Shimbun Network"}, "count": 185, "share": 0}, {"label": {"ja": "Infoseekニュース", "en": "Infoseekニュース"}, "count": 126, "share": 0}, {"label": {"ja": "Excite エキサイト", "en": "Excite"}, "count": 124, "share": 0}, {"label": {"ja": "NEWSRELEA.SE", "en": "NEWSRELEA.SE"}, "count": 114, "share": 0}, {"label": {"ja": "朝日新聞", "en": "The Asahi Shimbun"}, "count": 103, "share": 0}, {"label": {"ja": "BtoBプラットフォーム 業界チャネル", "en": "BtoB Platform Industry Channel"}, "count": 100, "share": 0}, {"label": {"ja": "とれまがニュース", "en": "Toremaga News"}, "count": 90, "share": 0}, {"label": {"ja": "Mapion", "en": "Mapion"}, "count": 85, "share": 0}, {"label": {"ja": "ジョルダンニュース!", "en": "Jorudan News!"}, "count": 85, "share": 0}, {"label": {"ja": "SEOTOOLSニュース", "en": "SEOTOOLSニュース"}, "count": 82, "share": 0}], "opts": {"rank": true, "mode": "count"}}}, "weekly": [{"week_start": "2026-09-21", "count": 117}, {"week_start": "2026-09-28", "count": 517}, {"week_start": "2026-10-05", "count": 522}, {"week_start": "2026-10-12", "count": 587}, {"week_start": "2026-10-19", "count": 516}, {"week_start": "2026-10-26", "count": 425}, {"week_start": "2026-11-02", "count": 1372}, {"week_start": "2026-11-09", "count": 540}, {"week_start": "2026-11-16", "count": 646}, {"week_start": "2026-11-23", "count": 554}, {"week_start": "2026-11-30", "count": 453}, {"week_start": "2026-12-07", "count": 470}, {"week_start": "2026-12-14", "count": 868}, {"week_start": "2026-12-21", "count": 397}], "peak": {"week_start": "2026-11-02", "count": 1372}, "sentiment": {"pct": {"positive": 6.6, "neutral": 92.9, "negative": 0.5}}};</script>
+<script>
+
+window.MW = (function(){
+  const S = window.SPEC;
+  const fmt = n => Number(n).toLocaleString('en-US');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let lang = 'ja';
+  const T = (o) => (o && typeof o === 'object') ? (o[lang] ?? o.ja ?? '') : (o ?? '');
+  const ui = (k) => T(S.ui[k]);
+  const md = iso => { const [y,m,d] = iso.split('-').map(Number); return m + '/' + d; };
+  const ymd = iso => iso.replace(/-/g,'/');
+
+  function info(key){ return '<button type="button" class="info" data-info="'+key+'" aria-label="info" aria-expanded="false">i</button>'; }
+
+  // ---------- charts ----------
+  function trendSVG(el){
+    const W = el.clientWidth || 600, H = W < 480 ? 240 : 300;
+    const pad = {l: W < 480 ? 38 : 50, r: 12, t: 26, b: 40};
+    const data = S.weekly, max = Math.max(...data.map(d=>d.count));
+    const niceMax = (()=>{ const p = Math.pow(10, Math.floor(Math.log10(max||1))); const n = Math.ceil(max/(p/2))*(p/2); return n || 1; })();
+    const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+    const bw = iw / data.length;
+    let s = '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+esc(ui('trendAria'))+'">';
+    const ticks = 4;
+    for(let i=0;i<=ticks;i++){
+      const v = niceMax*i/ticks, y = pad.t + ih - ih*i/ticks;
+      s += '<line class="grid" x1="'+pad.l+'" x2="'+(W-pad.r)+'" y1="'+y+'" y2="'+y+'"/>';
+      s += '<text class="ax" x="'+(pad.l-6)+'" y="'+(y+4)+'" text-anchor="end">'+fmt(Math.round(v))+'</text>';
+    }
+    data.forEach((d,i)=>{
+      const h = ih * d.count / niceMax, x = pad.l + i*bw + bw*0.18, y = pad.t + ih - h, w = bw*0.64;
+      const peak = d.week_start === S.peak.week_start;
+      const partial = i===0 || i===data.length-1;
+      s += '<rect class="bar'+(peak?' peak':'')+(partial?' partial':'')+'" data-i="'+i+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+Math.max(h,0)+'" rx="2"/>';
+      if(d.count===0) s += '<rect class="hit" data-i="'+i+'" x="'+(pad.l+i*bw)+'" y="'+pad.t+'" width="'+bw+'" height="'+ih+'" fill="transparent"/>';
+      if(peak || d.count===max) s += '<text class="val peakv" x="'+(x+w/2)+'" y="'+(y-7)+'" text-anchor="middle">'+fmt(d.count)+'</text>';
+      else if(W >= 560 && d.count>0) s += '<text class="val" x="'+(x+w/2)+'" y="'+(y-6)+'" text-anchor="middle">'+fmt(d.count)+'</text>';
+      const showLab = W >= 560 || i%2===0 || i===data.length-1;
+      if(showLab) s += '<text class="ax'+(partial?' part':'')+'" x="'+(pad.l+i*bw+bw/2)+'" y="'+(H-pad.b+18)+'" text-anchor="middle">'+md(d.week_start)+(partial?'*':'')+'</text>';
+    });
+    s += '<line class="axis" x1="'+pad.l+'" x2="'+(W-pad.r)+'" y1="'+(pad.t+ih)+'" y2="'+(pad.t+ih)+'"/>';
+    s += '</svg>';
+    el.innerHTML = s;
+    el.querySelectorAll('[data-i]').forEach(b=>{
+      b.addEventListener('mouseenter', e => showTip(e, tipText(+b.dataset.i)));
+      b.addEventListener('mousemove', moveTip);
+      b.addEventListener('mouseleave', hideTip);
+      b.addEventListener('click', e => { showTip(e, tipText(+b.dataset.i)); });
+    });
+  }
+  function tipText(i){
+    const d = S.weekly[i];
+    let t = '<b>'+ymd(d.week_start)+ui('weekSuffix')+'</b><br>'+fmt(d.count)+' '+ui('mentionsUnit');
+    if(i===0) t += '<br><span class="muted">'+ui('partialFirst')+'</span>';
+    if(i===S.weekly.length-1) t += '<br><span class="muted">'+ui('partialLast')+'</span>';
+    return t;
+  }
+  let tip;
+  function showTip(e, html){ tip.innerHTML = html; tip.hidden = false; moveTip(e); }
+  function moveTip(e){
+    const x = e.clientX ?? 0, y = e.clientY ?? 0;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let L = x + 14, Tp = y - h - 10;
+    if(L + w > window.innerWidth - 6) L = window.innerWidth - w - 6;
+    if(L < 6) L = 6;
+    if(Tp < 6) Tp = y + 16;
+    tip.style.left = L+'px'; tip.style.top = Tp+'px';
+  }
+  function hideTip(){ tip.hidden = true; }
+
+  function hbars(el, rows, opts){
+    opts = opts || {};
+    const max = Math.max(...rows.map(r=> opts.mode==='count' ? r.count : r.share));
+    el.innerHTML = rows.map((r,i)=>{
+      const w = Math.max(1.5, (opts.mode==='count' ? r.count : r.share) / (opts.maxScale || max) * 100);
+      return '<div class="hb'+(r.highlight?' hl':'')+'">'
+        + '<div class="hb-l"><span class="hb-rank">'+(opts.rank? (i+1):'')+'</span><span class="hb-name">'+esc(T(r.label))+'</span>'+(r.info?info(r.info):'')+'</div>'
+        + '<div class="hb-track"><div class="hb-fill" style="width:'+w+'%"></div></div>'
+        + '<div class="hb-v">'+(opts.mode==='count' ? '<b>'+fmt(r.count)+'</b><span>'+esc(ui('itemsUnit'))+'</span>' : '<b>'+r.share.toFixed(opts.dec ?? 1)+'%</b><span>'+fmt(r.count)+'</span>')+'</div>'
+        + '</div>';
+    }).join('');
+  }
+
+  function renderDynamic(){
+    document.querySelectorAll('.chart.trend').forEach(trendSVG);
+    document.querySelectorAll('[data-hbars]').forEach(el=>{
+      const k = el.dataset.hbars;
+      hbars(el, S.hbars[k].rows, S.hbars[k].opts || {});
+    });
+    document.querySelectorAll('[data-sent]').forEach(el=>{
+      const se = S.sentiment;
+      el.innerHTML = ['positive','neutral','negative'].map(k => se.pct[k] > 0 ? '<div class="seg '+k+'" style="width:'+se.pct[k]+'%" title="'+esc(ui(k))+' '+se.pct[k].toFixed(1)+'%"></div>' : '').join('');
+    });
+  }
+
+  // ---------- i18n ----------
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(el=>{ const o = S.t[el.dataset.t]; if(o) el.innerHTML = T(o); });
+    document.querySelectorAll('[data-ui]').forEach(el=>{ el.textContent = ui(el.dataset.ui); });
+    document.querySelectorAll('.lang button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    document.title = T(S.t.docTitle);
+    renderDynamic();
+    bindInfos();
+    closePop();
+  }
+
+  // ---------- popovers ----------
+  let pop, curBtn = null;
+  function closePop(){ if(pop){ pop.hidden = true; } if(curBtn){ curBtn.setAttribute('aria-expanded','false'); curBtn = null; } }
+  function openPop(btn){
+    const key = btn.dataset.info;
+    const o = S.info[key];
+    pop.innerHTML = '<div class="ip-h">'+esc(T(o.title))+'</div>' + T(o.body) + '<button type="button" class="ip-x" aria-label="close">×</button>';
+    pop.hidden = false;
+    curBtn = btn; btn.setAttribute('aria-expanded','true');
+    pop.querySelector('.ip-x').addEventListener('click', closePop);
+    const r = btn.getBoundingClientRect();
+    const pw = pop.offsetWidth, ph = pop.offsetHeight;
+    let L = r.left + window.scrollX - 8;
+    if(L + pw > window.scrollX + window.innerWidth - 8) L = window.scrollX + window.innerWidth - pw - 8;
+    if(L < window.scrollX + 8) L = window.scrollX + 8;
+    let Tp = r.bottom + window.scrollY + 8;
+    if(r.bottom + ph + 8 > window.innerHeight && r.top - ph - 8 > 0) Tp = r.top + window.scrollY - ph - 8;
+    pop.style.left = L+'px'; pop.style.top = Tp+'px';
+  }
+  function bindInfos(){ /* delegated on document */ }
+
+  // ---------- tabs ----------
+  function activate(tab){
+    document.querySelectorAll('[role=tab]').forEach(t=>{
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    renderDynamic();
+    closePop();
+  }
+
+  function init(){
+    tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; document.body.appendChild(tip);
+    pop = document.createElement('div'); pop.className = 'infopop'; pop.hidden = true; pop.setAttribute('role','dialog'); document.body.appendChild(pop);
+    document.addEventListener('click', (e)=>{
+      const ib = e.target.closest && e.target.closest('.info');
+      if(ib){ e.stopPropagation(); if(curBtn === ib && !pop.hidden){ closePop(); } else { closePop(); openPop(ib); } hideTip(); return; }
+      if(curBtn && !pop.contains(e.target)) closePop(); hideTip();
+    });
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ closePop(); hideTip(); } });
+    window.addEventListener('scroll', ()=>{ hideTip(); }, {passive:true});
+    const tabs = [...document.querySelectorAll('[role=tab]')];
+    tabs.forEach((t,i)=>{
+      t.addEventListener('click', ()=>activate(t));
+      t.addEventListener('keydown', (e)=>{
+        if(e.key==='ArrowRight' || e.key==='ArrowLeft'){ const n = tabs[(i + (e.key==='ArrowRight'?1:tabs.length-1)) % tabs.length]; n.focus(); activate(n); }
+      });
+    });
+    document.querySelectorAll('.lang button').forEach(b=> b.addEventListener('click', ()=>{ lang = b.dataset.lang; applyLang(); }));
+    let rt; window.addEventListener('resize', ()=>{ clearTimeout(rt); rt = setTimeout(()=>{ renderDynamic(); bindInfos(); closePop(); }, 120); });
+    applyLang();
+    if(tabs.length) activate(tabs.find(t=>t.getAttribute('aria-selected')==='true') || tabs[0]);
+  }
+  document.addEventListener('DOMContentLoaded', init);
+  return { setLang: l => { lang = l; applyLang(); } };
+})();
+
+</script>
+</body>
+</html>

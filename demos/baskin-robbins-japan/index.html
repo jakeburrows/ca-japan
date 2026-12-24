@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>B-R サーティワン アイスクリーム株式会社｜ブランド＆キャンペーン構造分析 サンプルレポート</title>
+  <style>
+    :root {
+      --bg: #FFF8FB;
+      --card: #FFFFFF;
+      --blush: #FFEAF4;
+      --navy: #0F265C;
+      --navy-mid: #28427D;
+      --pink: #EC137E;
+      --pink-deep: #C40E68;
+      --cyan: #009FD6;
+      --cyan-tint: #E6F7FD;
+      --gold: #E69500;
+      --ink: #161E36;
+      --ink-muted: #515C78;
+      --ink-soft: #7D87A0;
+      --line: #F0DCE7;
+      --radius: 18px;
+      --shadow: 0 4px 18px rgba(15, 38, 92, 0.06);
+      --font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .br-header {
+      background: var(--card);
+      border-bottom: 2px solid var(--blush);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .br-header-in {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .br-brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .br-31 {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(236, 19, 126, 0.22);
+    }
+    .br-31 .n3 { color: #FFFFFF; }
+    .br-31 .n1 { color: var(--pink); }
+    .br-brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .br-brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .br-ticker {
+      background: var(--blush);
+      color: var(--pink-deep);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    .br-co { display: flex; align-items: center; gap: 10px; }
+    .br-sample {
+      font-size: 11px; font-weight: 800;
+      background: var(--navy); color: #fff;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .br-mw { font-size: 11px; color: var(--ink-soft); }
+    .br-mw strong { color: var(--navy); }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 20px 64px;
+    }
+
+    /* Dual-Lens Hero */
+    .dual-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #19377B 62%, #2B2466 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: 0 10px 30px rgba(15, 38, 92, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+    .dual-hero::before {
+      content: "";
+      position: absolute;
+      right: -60px; bottom: -60px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(236,19,126,0.38) 0%, rgba(236,19,126,0) 70%);
+      pointer-events: none;
+    }
+    .dh-kicker {
+      display: inline-block;
+      background: rgba(236, 19, 126, 0.25);
+      border: 1px solid rgba(255, 130, 196, 0.45);
+      color: #FFB8DC;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .dh-title {
+      margin: 0 0 10px;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.35;
+      max-width: 900px;
+    }
+    .dh-lead {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.88);
+      max-width: 860px;
+    }
+    .lens-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .lens-box {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .lens-box.pink {
+      background: rgba(236, 19, 126, 0.22);
+      border-color: rgba(255, 138, 198, 0.45);
+    }
+    .lens-box.cyan {
+      background: rgba(0, 159, 214, 0.22);
+      border-color: rgba(112, 222, 255, 0.45);
+    }
+    .lens-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,0.88); font-weight: 700; }
+    .lens-num { font-size: 26px; font-weight: 900; margin-top: 4px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .lens-num small { font-size: 13px; font-weight: 700; opacity: 0.85; margin-left: 3px; }
+    .lens-sub { font-size: 11.5px; color: rgba(255,255,255,0.82); margin-top: 4px; }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 17px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 7px; }
+    .kpi-lbl { font-size: 12px; font-weight: 800; color: var(--ink-muted); }
+    .kpi-val { font-size: 27px; font-weight: 900; color: var(--navy); line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .kpi-val.pink { color: var(--pink); }
+    .kpi-val .u { font-size: 13.5px; font-weight: 700; color: var(--ink-muted); margin-left: 2px; }
+    .kpi-sub { font-size: 12px; color: var(--ink-muted); margin-top: 5px; }
+
+    /* Info button + Popover */
+    .info-btn {
+      width: 21px; height: 21px; border-radius: 50%;
+      border: 1px solid #E5B9D1;
+      background: var(--blush);
+      color: var(--pink-deep);
+      font-size: 12px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0; flex-shrink: 0;
+    }
+    .info-btn.on-dark {
+      background: rgba(255,255,255,0.18);
+      border-color: rgba(255,255,255,0.4);
+      color: #fff;
+    }
+    .info-btn:hover, .info-btn[aria-expanded="true"] {
+      background: var(--pink); color: #fff; border-color: var(--pink);
+    }
+    .br-pop {
+      position: fixed; z-index: 200;
+      max-width: min(350px, calc(100vw - 24px));
+      background: var(--navy);
+      color: #F5F7FC;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 12px; line-height: 1.55;
+      box-shadow: 0 16px 36px rgba(15, 38, 92, 0.36);
+      display: none;
+    }
+    .br-pop.open { display: block; }
+    .br-pop-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 800; color: #FF9ACE; margin-bottom: 5px; }
+    .br-pop-x { background: none; border: none; color: #BFC9E3; font-size: 16px; cursor: pointer; padding: 0 2px; line-height: 1; }
+    .br-pop-x:hover { color: #fff; }
+    .br-pop-eq {
+      margin-top: 7px; padding: 6px 8px; border-radius: 8px;
+      background: rgba(255,255,255,0.09);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; color: #A6EAFF; word-break: break-word;
+    }
+
+    /* Tabs */
+    .tab-nav {
+      margin-top: 22px;
+      display: flex; gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--blush);
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--navy-mid);
+      font-family: var(--font);
+      font-size: 13px; font-weight: 800;
+      padding: 9px 17px;
+      border-radius: 999px;
+      cursor: pointer; white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--pink); color: var(--pink-deep); }
+    .tab-btn.active {
+      background: linear-gradient(90deg, var(--pink) 0%, #F53D96 100%);
+      border-color: var(--pink);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(236, 19, 126, 0.25);
+    }
+    .tab-panel { display: none; margin-top: 18px; }
+    .tab-panel.active { display: block; }
+
+    /* Cards */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .panel-h {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .panel-t { margin: 0; font-size: 16px; font-weight: 900; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+    .panel-s { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+    /* Chart */
+    .chart-area { position: relative; width: 100%; }
+    .chart-area svg { width: 100%; height: auto; display: block; }
+    .br-tip {
+      position: absolute; pointer-events: none;
+      background: rgba(15, 38, 92, 0.96); color: #fff;
+      padding: 8px 11px; border-radius: 10px; font-size: 12px; line-height: 1.45;
+      box-shadow: 0 8px 22px rgba(15,38,92,0.28);
+      opacity: 0; transition: opacity 0.12s; z-index: 20; white-space: nowrap;
+    }
+    .note-sm { margin-top: 8px; font-size: 11.5px; color: var(--ink-soft); }
+
+    /* Toggle pills for CEP Zoom */
+    .seg-toggle {
+      display: inline-flex;
+      background: var(--blush);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 3px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    /* Bars */
+    .bars { display: flex; flex-direction: column; gap: 13px; }
+    .bar-row { display: flex; flex-direction: column; gap: 5px; }
+    .bar-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+    .bar-lbl { font-weight: 800; color: var(--ink); }
+    .bar-num { font-weight: 900; color: var(--navy); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .bar-num small { font-weight: 500; color: var(--ink-soft); font-size: 11.5px; margin-left: 5px; }
+    .bar-bg { height: 13px; background: #F5EBF1; border-radius: 999px; overflow: hidden; }
+    .bar-fg { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--pink) 0%, #FF5CA8 100%); }
+    .bar-fg.cyan { background: linear-gradient(90deg, var(--cyan) 0%, #44C8F5 100%); }
+    .bar-fg.navy { background: linear-gradient(90deg, var(--navy) 0%, #3757A3 100%); }
+
+    /* Sentiment */
+    .sent-bar { height: 22px; border-radius: 999px; overflow: hidden; display: flex; margin: 12px 0; background: #EEF1F8; }
+    .sent-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .sent-tile { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .sent-tile .k { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+    .sent-tile .v { font-size: 20px; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .sent-tile .c { font-size: 11px; color: var(--ink-soft); }
+
+    /* Stock Contrast Cards */
+    .contrast-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+    .cb-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 8px; gap: 8px; }
+    .cb-track { height: 26px; border-radius: 9px; overflow: hidden; display: flex; font-size: 11.5px; font-weight: 800; color: #fff; }
+    .cb-ir { background: var(--navy); display: flex; align-items: center; justify-content: center; padding: 0 6px; white-space: nowrap; }
+    .cb-non { background: var(--pink); display: flex; align-items: center; justify-content: center; padding: 0 6px; white-space: nowrap; }
+    .cb-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 7px; font-size: 12px; color: var(--ink-muted); }
+
+    /* Evidence Cards */
+    .br-ev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .br-ev-card {
+      display: flex; flex-direction: column;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit;
+      box-shadow: var(--shadow); transition: transform 0.15s, border-color 0.15s;
+    }
+    .br-ev-card:hover { transform: translateY(-2px); border-color: var(--pink); }
+    .br-thumb-wrap { position: relative; height: 146px; background: var(--blush); overflow: hidden; }
+    .br-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .br-thumb-fb {
+      width: 100%; height: 100%; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #FFEAF4 0%, #E6F7FD 100%);
+      color: var(--navy); font-weight: 900; font-size: 12px; letter-spacing: 0.1em;
+    }
+    .br-kind { position: absolute; top: 9px; left: 9px; font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; color: #fff; }
+    .bk-news { background: rgba(15, 38, 92, 0.9); }
+    .bk-sns { background: rgba(236, 19, 126, 0.92); }
+    .br-ev-body { padding: 13px 15px 15px; display: flex; flex-direction: column; flex: 1; }
+    .br-ev-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-soft); margin-bottom: 5px; gap: 6px; }
+    .br-ev-src { font-weight: 800; color: var(--pink-deep); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .br-ev-title {
+      margin: 0 0 6px; font-size: 13.5px; font-weight: 800; line-height: 1.4; color: var(--navy);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .br-ev-snip { margin: 0 0 10px; font-size: 12px; color: var(--ink-muted); flex: 1; }
+    .br-ev-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid #F7E8F0; font-size: 11px; }
+    .br-sent { padding: 2px 8px; border-radius: 999px; font-weight: 800; }
+    .br-pos { background: var(--cyan-tint); color: #006B94; }
+    .br-neu { background: #F1F3F9; color: var(--ink-muted); }
+    .br-neg { background: #FCE8EE; color: #AE1E48; }
+    .br-eng, .br-open { font-weight: 800; color: var(--pink); }
+
+    /* Prompts */
+    .br-prompt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .br-prompt {
+      background: var(--bg); border: 1.5px solid var(--line);
+      border-radius: 15px; padding: 15px 16px;
+    }
+    .br-prompt-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .br-prompt-tag { font-size: 11px; font-weight: 800; color: var(--pink-deep); background: var(--blush); padding: 3px 9px; border-radius: 999px; }
+    .br-copy {
+      border: 1.5px solid var(--navy); background: #fff; color: var(--navy);
+      font-family: var(--font); font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .br-copy:hover { background: var(--navy); color: #fff; }
+    .br-prompt h4 { margin: 0 0 6px; font-size: 13.5px; font-weight: 900; color: var(--navy); }
+    .br-prompt p { margin: 0; font-size: 12px; color: var(--ink-muted); line-height: 1.55; }
+
+    /* Footer */
+    .br-footer {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .br-footer h3 { margin: 0 0 8px; font-size: 14px; font-weight: 900; color: var(--navy); }
+    .br-footer ul { margin: 0; padding-left: 18px; }
+    .br-footer li { margin-bottom: 5px; }
+    .br-foot-bot {
+      grid-column: 1 / -1;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 12px; color: var(--ink-soft);
+    }
+
+    @media (max-width: 960px) {
+      .lens-strip, .grid-2, .grid-3, .br-ev-grid, .br-prompt-grid, .br-footer { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .dual-hero { padding: 20px 18px; }
+      .dh-title { font-size: 20px; }
+      .wrap { padding: 16px 14px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="br-header">
+    <div class="br-header-in">
+      <div class="br-brand">
+        <div class="br-31"><span class="n3">3</span><span class="n1">1</span></div>
+        <div>
+          <h1>B-R サーティワン アイスクリーム株式会社｜ブランド・キャンペーン分析</h1>
+          <div class="br-brand-sub">
+            <span class="br-ticker">東証スタンダード 2268</span>
+            <span>マーケティング本部向け</span>
+          </div>
+        </div>
+      </div>
+      <div class="br-co">
+        <span class="br-sample">サンプル</span>
+        <span class="br-mw">Powered by <strong>Meltwater</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Dual-Lens Hero -->
+    <section class="dual-hero">
+      <span class="dh-kicker">ORGANIC vs CAMPAIGN REPOST DUAL-LENS</span>
+      <h2 class="dh-title">総言及140.6万件のうち89.6%はキャンペーン拡散。残る「14.6万件の本音」を切り分けて初めてブランドの実像が見える</h2>
+      <p class="dh-lead">過去90日間（2026年9月25日〜12月24日）の国内言及1,405,809件を分析。SNSプレゼント企画の圧倒的な拡散力（126.0万件）と、新作フレーバー・ゴディバコラボ・駅自販機など145,889件のオーガニック会話、さらに報道の32.1%を占める株価・IR文脈を明快に分離しました。</p>
+      <div class="lens-strip">
+        <div class="lens-box">
+          <div class="lens-top">
+            <span>① 総言及数（90日間）</span>
+            <button type="button" class="info-btn on-dark" aria-expanded="false" data-pop-title="総言及数の算出定義" data-pop-body="2026/09/25〜2026/12/24（JST）の全対象ソース合計です。全14週の合計（1,405,809件）と完全一致します。" data-pop-formula="総言及数 = 1,405,809件（週次合計 = 1,405,809件）">i</button>
+          </div>
+          <div class="lens-num">1,405,809<small>件</small></div>
+          <div class="lens-sub">ピーク：2026/12/14週（338,229件）</div>
+        </div>
+        <div class="lens-box pink">
+          <div class="lens-top">
+            <span>② キャンペーン・リポスト</span>
+            <button type="button" class="info-btn on-dark" aria-expanded="false" data-pop-title="リポスト占有率の算出式" data-pop-body="フォロー＆リポスト企画等による拡散が総言及の89.6%（1,259,920件）を占めます。これにより感情判定全体がニュートラル91.4%へ寄る構造が生じています。" data-pop-formula="1,259,920 ÷ 1,405,809 = 89.6%">i</button>
+          </div>
+          <div class="lens-num">1,259,920<small>件 (89.6%)</small></div>
+          <div class="lens-sub">リーチ獲得の強力なエンジン</div>
+        </div>
+        <div class="lens-box cyan">
+          <div class="lens-top">
+            <span>③ オーガニック発信・記事</span>
+            <button type="button" class="info-btn on-dark" aria-expanded="false" data-pop-title="オーガニック（非リポスト）の算出式" data-pop-body="総言及1,405,809件からリポスト1,259,920件を除いた145,889件（10.4%）が、生活者自身の声・記事・コラボ反応の母集団です。" data-pop-formula="1,405,809 − 1,259,920 = 145,889件 (10.4%)">i</button>
+          </div>
+          <div class="lens-num">145,889<small>件 (10.4%)</small></div>
+          <div class="lens-sub">経営層報告・商品評価の本質母集団</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Row -->
+    <section class="kpi-grid" aria-label="主要指標">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-lbl">ネガティブ比率（極小）</span>
+          <button type="button" class="info-btn" aria-expanded="false" data-pop-title="感情比率の算出式（未判定除外）" data-pop-body="感情判定済み1,405,774件を分母とし、未判定35件を除外して算出しています（ポジティブ8.1%＋ニュートラル91.4%＋ネガティブ0.5%＝100.0%）。ニュートラル高比率はキャンペーンRTが中立判定されるためです。" data-pop-formula="Neg: 6,468 ÷ 1,405,774 = 0.5% / Pos: 113,303 (8.1%) / Neu: 1,286,003 (91.4%)">i</button>
+        </div>
+        <div class="kpi-val">0.5<span class="u">%</span></div>
+        <div class="kpi-sub">ポジティブ <strong>113,303件（8.1%）</strong></div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-lbl">新作フレーバー・限定CEP</span>
+          <button type="button" class="info-btn" aria-expanded="false" data-pop-title="新作フレーバー・期間限定商品CEP" data-pop-body="総言及1,405,809件のうち『新しい味』CEP（新作フレーバー・期間限定商品）に該当する件数と比率です。" data-pop-formula="113,559 ÷ 1,405,809 = 8.1%">i</button>
+        </div>
+        <div class="kpi-val pink">113,559<span class="u">件</span></div>
+        <div class="kpi-sub">キャンペーン以外で最大の商品CEP（<strong>8.1%</strong>）</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-lbl">クリスマス・季節イベントCEP</span>
+          <button type="button" class="info-btn" aria-expanded="false" data-pop-title="クリスマス・季節イベントCEP" data-pop-body="アイスクリームケーキ・ホリデー・福袋など季節のごちそうCEPに関する言及数と総量比です。" data-pop-formula="76,699 ÷ 1,405,809 = 5.5%">i</button>
+        </div>
+        <div class="kpi-val">76,699<span class="u">件</span></div>
+        <div class="kpi-sub">ホリデー＆福袋が12月ピークを牽引（<strong>5.5%</strong>）</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-lbl">報道内 株価・IR比率</span>
+          <button type="button" class="info-btn" aria-expanded="false" data-pop-title="上場企業 報道におけるStock/IR分離" data-pop-body="ニュース・放送報道3,582件のうち、株価・決算・配当・株主優待・業績予想・証券・投資家・IR・目標株価・レーティング・株式・上場を含む記事の比率です。全ソースでは0.1%（1,997件）ですが、報道に限ると約3分の1（32.1%）を占めます。" data-pop-formula="報道Stock/IR: 1,151 ÷ 3,582 = 32.1%（全ソースでは 1,997 ÷ 1,405,809 = 0.1%）">i</button>
+        </div>
+        <div class="kpi-val pink">32.1<span class="u">%</span></div>
+        <div class="kpi-sub">純粋ブランド報道は <strong>67.9%（2,431件）</strong></div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="tab-nav" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="structure">総量とオーガニック構造</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cep">CEP・コラボ・新業態SOV</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ir">上場IR・報道シェア（32.1%）</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="evidence">注目の記事・投稿 &amp; MCP活用</button>
+    </nav>
+
+    <!-- TAB 1: Structure & Trend -->
+    <section class="tab-panel active" id="tab-structure" role="tabpanel">
+      <div class="panel">
+        <div class="panel-h">
+          <div>
+            <h3 class="panel-t">
+              週次言及推移（90日間・2大キャンペーン山）
+              <button type="button" class="info-btn" aria-expanded="false" data-pop-title="週次集計の定義" data-pop-body="月曜始まりのカレンダー週（JST）で集計。9/21週は9/25開始の部分週、12/21週は12/24迄の部分週です。全14週合計は1,405,809件と完全一致します。" data-pop-formula="最大ピーク: 2026/12/14週 = 338,229件 / 第2ピーク: 2026/11/23週 = 336,727件">i</button>
+            </h3>
+            <p class="panel-s">11/23週（33.7万件）と12/14週（33.8万件・ピーク）に30万件超の双峰スパイクが発生。クリスマス企画・コラボが牽引しました。</p>
+          </div>
+        </div>
+        <div class="chart-area" id="br-trend-chart"></div>
+        <p class="note-sm">* 9/21週は9/25開始の部分週、12/21週は12/24迄の部分週です。各バーにカーソルを合わせると週次件数を表示します。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-h">
+            <div>
+              <h3 class="panel-t">
+                感情構造と「RT中立化効果」の読み解き
+                <button type="button" class="info-btn" aria-expanded="false" data-pop-title="感情比率と未判定除外の計算" data-pop-body="判定済み1,405,774件を分母とし未判定35件を除外（合計100.0%）。キャンペーンRTは定型文が多くニュートラル判定されるため91.4%となりますが、実数では113,303件ものポジティブ評価が存在します。" data-pop-formula="Pos 113,303 (8.1%) / Neu 1,286,003 (91.4%) / Neg 6,468 (0.5%) / 未判定 35">i</button>
+              </h3>
+              <p class="panel-s">全体の89.6%がRTのため見かけ上は中立91.4%ですが、ポジティブ実数は11.3万件、ネガティブはわずか0.5%です。</p>
+            </div>
+          </div>
+          <div class="sent-bar">
+            <div style="width:8.1%;background:var(--cyan);"></div>
+            <div style="width:91.4%;background:#D8DFEE;"></div>
+            <div style="width:1.2%;background:var(--pink);"></div>
+          </div>
+          <div class="sent-grid">
+            <div class="sent-tile">
+              <div class="k">ポジティブ</div>
+              <div class="v" style="color:var(--cyan)">8.1%</div>
+              <div class="c">113,303件</div>
+            </div>
+            <div class="sent-tile">
+              <div class="k">ニュートラル</div>
+              <div class="v">91.4%</div>
+              <div class="c">1,286,003件</div>
+            </div>
+            <div class="sent-tile">
+              <div class="k">ネガティブ</div>
+              <div class="v" style="color:var(--pink)">0.5%</div>
+              <div class="c">6,468件</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h">
+            <div>
+              <h3 class="panel-t">マーケティング本部への3つの示唆</h3>
+              <p class="panel-s">経営層レポートと施策評価を一段引き上げるデータ活用ポイント。</p>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:var(--ink-muted);">
+            <div style="background:var(--bg);border-left:4px solid var(--pink);padding:10px 12px;border-radius:8px;">
+              <strong style="color:var(--navy);display:block;margin-bottom:2px;">1. 経営報告は「総量」と「非RT本音14.6万件」の二層KPIへ</strong>
+              総量だけではキャンペーン有無で数字が10倍上下します。非RTのオーガニック指標を併記するとブランド基礎体力が明確になります。
+            </div>
+            <div style="background:var(--bg);border-left:4px solid var(--cyan);padding:10px 12px;border-radius:8px;">
+              <strong style="color:var(--navy);display:block;margin-bottom:2px;">2. 異業種コラボ＋駅自販機が「店舗外」の新たな想起を創出</strong>
+              ゴディバ・天使のはねランドセル・キャラパキ・新宿三丁目駅自販機が、冬場のアイスクリーム需要を生活導線へ広げています。
+            </div>
+            <div style="background:var(--bg);border-left:4px solid var(--navy);padding:10px 12px;border-radius:8px;">
+              <strong style="color:var(--navy);display:block;margin-bottom:2px;">3. 報道の32.1%を占めるIR文脈を分離してPR成果を可視化</strong>
+              全ソースでは0.1%のIR記事が、ニュース報道では約3分の1を占めます。IR分離で純粋な商品・コラボ報道を正確に追えます。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CEP SOV with Zoom Toggle -->
+    <section class="tab-panel" id="tab-cep" role="tabpanel">
+      <div class="panel">
+        <div class="panel-h">
+          <div>
+            <h3 class="panel-t">
+              会話カテゴリ・CEP別 シェアオブボイス（SOV）
+              <button type="button" class="info-btn" aria-expanded="false" data-pop-title="カテゴリ・CEP別SOVの算出方法" data-pop-body="媒体種別ではなく、キャンペーン・商品CEP・コラボ・業態のBooleanサブクエリで集計しています。複数カテゴリに重複該当し得るため占有率の合計は100%になりません。右の切替でキャンペーンを除外した本質CEPの詳細比率へズームできます。" data-pop-formula="各カテゴリ比率 = カテゴリ言及数 ÷ 1,405,809 × 100">i</button>
+            </h3>
+            <p class="panel-s">キャンペーン（85.0%）を除くと、新作フレーバー（11.4万件）・季節イベント（7.7万件）・コラボ（3.2万件）が中核CEPです。</p>
+          </div>
+          <div class="seg-toggle" role="group" aria-label="表示切替">
+            <button type="button" class="seg-btn active" data-cep-mode="all">全カテゴリ</button>
+            <button type="button" class="seg-btn" data-cep-mode="noncamp">キャンペーン除外ズーム</button>
+          </div>
+        </div>
+        <div class="bars" id="br-cep-bars"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Stock/IR Split & Editorial Outlets -->
+    <section class="tab-panel" id="tab-ir" role="tabpanel">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-h">
+            <div>
+              <h3 class="panel-t">
+                上場企業 報道Stock/IR（32.1%）vs 全ソース（0.1%）
+                <button type="button" class="info-btn" aria-expanded="false" data-pop-title="Stock/IR分離の定義と算出式" data-pop-body="株価・決算・配当・株主優待・業績予想・証券・投資家・IR・目標株価・レーティング・株式・上場を含む言及をStock/IRとして分離しています。SNSを含む全体では0.1%ですが、ニュース・放送報道3,582件に限ると32.1%（1,151件）を占めます。" data-pop-formula="報道Stock/IR: 1,151 ÷ 3,582 = 32.1% / 全ソースStock/IR: 1,997 ÷ 1,405,809 = 0.1%">i</button>
+              </h3>
+              <p class="panel-s">SNS総量では見えない32.1%の投資家・証券報道比率。広報・マーケの報道評価では分離が不可欠です。</p>
+            </div>
+          </div>
+
+          <div class="contrast-box">
+            <div class="cb-top">
+              <span>ニュース・放送報道のみ（Editorial + Broadcast）</span>
+              <span>計 3,582件</span>
+            </div>
+            <div class="cb-track">
+              <div class="cb-ir" style="width:32.1%">IR 32.1%</div>
+              <div class="cb-non" style="width:67.9%">ブランド・商品・コラボ 67.9%</div>
+            </div>
+            <div class="cb-foot">
+              <span>Stock/IR報道：<strong>1,151件</strong></span>
+              <span>非Stock報道：<strong>2,431件</strong></span>
+            </div>
+          </div>
+
+          <div class="contrast-box" style="margin-bottom:0;">
+            <div class="cb-top">
+              <span>全ソース合計（SNS＋報道）</span>
+              <span>計 1,405,809件</span>
+            </div>
+            <div class="cb-track">
+              <div class="cb-ir" style="width:4%">0.1%</div>
+              <div class="cb-non" style="width:96%">非Stock（SNSキャンペーン＋ブランド会話）99.9%</div>
+            </div>
+            <div class="cb-foot">
+              <span>Stock/IR：<strong>1,997件</strong></span>
+              <span>非Stock：<strong>1,403,812件</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h">
+            <div>
+              <h3 class="panel-t">
+                主要報道媒体トップ10（note除外）
+                <button type="button" class="info-btn" aria-expanded="false" data-pop-title="note.com除外ルール" data-pop-body="編集報道の実態を正確に把握するため、ユーザー投稿プラットフォームである note.com / note.jp（269件）を本ランキングから除外しています（総言及数1,405,809件には保持）。" data-pop-formula="対象: ニュース・放送報道 / 除外: Note (269件)">i</button>
+              </h3>
+              <p class="panel-s">Yahoo!ニュース・ライブドア等のポータルに加え、若年・女性層接点の強いLINE NEWSやコミュニティ系媒体まで広く波及。</p>
+            </div>
+          </div>
+          <div class="bars" id="br-outlet-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Evidence & Prompts -->
+    <section class="tab-panel" id="tab-evidence" role="tabpanel">
+      <div class="panel">
+        <div class="panel-h">
+          <div>
+            <h3 class="panel-t">注目の報道記事・SNS投稿（クリックで原文へ）</h3>
+            <p class="panel-s">ゴディバ100周年、コキンちゃん、キャラパキ、天使のはねランドセル、2027福袋、マイメロ×クロミ（13.8万ENG）、新宿三丁目駅自販機など9件。</p>
+          </div>
+        </div>
+        <div class="br-ev-grid">
+          
+      <a class="br-ev-card" href="https://news.yahoo.co.jp/expert/articles/a33dfbd7dcac68ecd8e72fcd6bede1c14f7b4028" target="_blank" rel="noopener">
+        <div class="br-thumb-wrap">
+          <img class="br-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/iwiz-yn/creators/hitomikita/02792120/title-1797829970080.jpeg?exp=10800" alt="【サーティワン限定】第3弾はアーモンド？！ゴディバ100周年の贅沢コラボ！「ショコラ オ ザマンド」" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="br-thumb-fb" style="display:none">
+            <span>NEWS</span>
+          </div>
+          <span class="br-kind bk-news">報道・記事</span>
+        </div>
+        <div class="br-ev-body">
+          <div class="br-ev-meta">
+            <span class="br-ev-src">news.yahoo.co.jp</span>
+            <span>2026-12-22</span>
+          </div>
+          <h4 class="br-ev-title">【サーティワン限定】第3弾はアーモンド？！ゴディバ100周年の贅沢コラボ！「ショコラ オ ザマンド」</h4>
+          <p class="br-ev-snip">が主食のアイスクリーム役者ひとみです。 今回は2026年12月1日よりサーティワンにて発売された「 ゴディバ監修 ショコラ オ ザマンド 」をご紹介します。 サーティワンとゴディバのコラボレーションは、2024年9月の第1弾「 3…</p>
+          <div class="br-ev-foot">
+            <span class="br-sent br-neu">ニュートラル</span>
+            <span class="br-open">記事を開く ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="br-ev-card" href="https://news.yahoo.co.jp/articles/552d7703510a56caaab4f68c3f0e639b2f1d49ec" target="_blank" rel="noopener">
+        <div class="br-thumb-wrap">
+          <img class="br-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261222-00196631-crankinn-000-1-view.jpg?exp=10800" alt="サーティワン「ハッピーフレンズ」に“コキンちゃん”登場！ アンパンマンの表情もリニューアル" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="br-thumb-fb" style="display:none">
+            <span>NEWS</span>
+          </div>
+          <span class="br-kind bk-news">報道・記事</span>
+        </div>
+        <div class="br-ev-body">
+          <div class="br-ev-meta">
+            <span class="br-ev-src">news.yahoo.co.jp</span>
+            <span>2026-12-22</span>
+          </div>
+          <h4 class="br-ev-title">サーティワン「ハッピーフレンズ」に“コキンちゃん”登場！ アンパンマンの表情もリニューアル</h4>
+          <p class="br-ev-snip">「サーティワン アイスクリーム」は、12月28日（月）から、「ハッピーフレンズ コキンちゃん」を、全国の店舗で発売する。 ■スリーブにクリームパンダも仲間入り コキンちゃんが仲間入りする「ハッピーフレンズ」は、キッズサイズのアイス…</p>
+          <div class="br-ev-foot">
+            <span class="br-sent br-neu">ニュートラル</span>
+            <span class="br-open">記事を開く ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="br-ev-card" href="https://news.yahoo.co.jp/articles/4240dac11ba864915e181a00710fd052b50fecd7" target="_blank" rel="noopener">
+        <div class="br-thumb-wrap">
+          <img class="br-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261220-00000304-oric-000-1-view.jpg?exp=10800" alt="【あすから】「キャラパキ発掘恐竜チョコ」×サーティワンがコラボ 人気フレーバー「ラブポーションサーティワン」風味が登場" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="br-thumb-fb" style="display:none">
+            <span>NEWS</span>
+          </div>
+          <span class="br-kind bk-news">報道・記事</span>
+        </div>
+        <div class="br-ev-body">
+          <div class="br-ev-meta">
+            <span class="br-ev-src">news.yahoo.co.jp</span>
+            <span>2026-12-20</span>
+          </div>
+          <h4 class="br-ev-title">【あすから】「キャラパキ発掘恐竜チョコ」×サーティワンがコラボ 人気フレーバー「ラブポーションサーティワン」風味が登場</h4>
+          <p class="br-ev-snip">竜チョコ」から、サーティワン アイスクリームとの期間限定コラボレーション商品が、あす21日に発売される。 同商品は、板型のチョコレートをパキパキと割りながら、デザインされた化石を型抜いて楽しむお菓子「キャラパキ発掘恐竜チョコ」と、…</p>
+          <div class="br-ev-foot">
+            <span class="br-sent br-neu">ニュートラル</span>
+            <span class="br-open">記事を開く ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="br-ev-card" href="https://news.yahoo.co.jp/articles/9d33fe25692a050f18aacb46e82060c617fa940f" target="_blank" rel="noopener">
+        <div class="br-thumb-wrap">
+          <img class="br-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261219-00010000-phpfamily-000-1-view.jpg?exp=10800" alt="サーティワンの人気フレーバーがランドセルに！「天使のはね」とのコラボで全8色が登場" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="br-thumb-fb" style="display:none">
+            <span>NEWS</span>
+          </div>
+          <span class="br-kind bk-news">報道・記事</span>
+        </div>
+        <div class="br-ev-body">
+          <div class="br-ev-meta">
+            <span class="br-ev-src">news.yahoo.co.jp</span>
+            <span>2026-12-19</span>
+          </div>
+          <h4 class="br-ev-title">サーティワンの人気フレーバーがランドセルに！「天使のはね」とのコラボで全8色が登場</h4>
+          <p class="br-ev-snip">きなサーティワン アイスクリーム。どのフレーバーにしようかな？ と迷う時間も、なんだかワクワクしますよね。 そんなサーティワン アイスクリームが、なんとセイバンの「天使のはねランドセル」とコラボ！ 人気フレーバーをイメージした、か…</p>
+          <div class="br-ev-foot">
+            <span class="br-sent br-pos">ポジティブ</span>
+            <span class="br-open">記事を開く ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="br-ev-card" href="https://article.yahoo.co.jp/detail/704a6bf74feedaf3e7dd47edc41e09d6c8bf8013" target="_blank" rel="noopener">
+        <div class="br-thumb-wrap">
+          
+          <div class="br-thumb-fb" style="display:flex">
+            <span>NEWS</span>
+          </div>
+          <span class="br-kind bk-news">報道・記事</span>
+        </div>
+        <div class="br-ev-body">
+          <div class="br-ev-meta">
+            <span class="br-ev-src">article.yahoo.co.jp</span>
+            <span>2026-12-18</span>
+          </div>
+          <h4 class="br-ev-title">【サーティワン2027年福袋】人気フレーバーがスマホストラップに!? 大学生ライターがときめいた中身を徹底レポ</h4>
+          <p class="br-ev-snip">にちは！ガクラボ学生ライターの會田です！ 今年もさまざまなコラボが話題を呼び、大学生の間でも不動の人気を誇る「サーティワン」。 そんなサーティワンから、2027年福袋情報が届きました！ 今回の福袋は、 「4,000円セット」 と …</p>
+          <div class="br-ev-foot">
+            <span class="br-sent br-neu">ニュートラル</span>
+            <span class="br-open">記事を開く ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="br-ev-card" href="https://news.yahoo.co.jp/articles/275520e25ed78cd09c2d6852d05ca42def0c910a" target="_blank" rel="noopener">
+        <div class="br-thumb-wrap">
+          <img class="br-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261215-01461353-tkwalk-000-1-view.jpg?exp=10800" alt="ホリデーシーズンにもおすすめ！サーティワン新作「31 ティラミスケーキ」など本格アイスクリームケーキを実食レポ" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="br-thumb-fb" style="display:none">
+            <span>NEWS</span>
+          </div>
+          <span class="br-kind bk-news">報道・記事</span>
+        </div>
+        <div class="br-ev-body">
+          <div class="br-ev-meta">
+            <span class="br-ev-src">news.yahoo.co.jp</span>
+            <span>2026-12-15</span>
+          </div>
+          <h4 class="br-ev-title">ホリデーシーズンにもおすすめ！サーティワン新作「31 ティラミスケーキ」など本格アイスクリームケーキを実食レポ</h4>
+          <p class="br-ev-snip">クリスマスをはじめ、ホームパーティーの機会が増えるこれからの季節。人気アイスクリームチェーン「サーティワン アイスクリーム」の本格ケーキシリーズ「31 PÂTISSERIE(サーティワン パティスリー)」から、新作「31 ティラミ…</p>
+          <div class="br-ev-foot">
+            <span class="br-sent br-pos">ポジティブ</span>
+            <span class="br-open">記事を開く ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="br-ev-card" href="https://x.com/BR31_Icecream/status/2115262348080628086" target="_blank" rel="noopener">
+        <div class="br-thumb-wrap">
+          <img class="br-thumb" src="https://pbs.twimg.com/media/HVrr40yacAA1s4i.jpg" alt="MY MELODY ♡ KUROMI ICE CREAM MODE❣️🍨 サーティワンで #マイメロディ と #クロミ の コラボキャンペーンが11/1(日)からスタート✨ 特別デザインのかわいいアイテム付きの商品も🎵 詳細👉http" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="br-thumb-fb" style="display:none">
+            <span>SOCIAL</span>
+          </div>
+          <span class="br-kind bk-sns">SNS投稿</span>
+        </div>
+        <div class="br-ev-body">
+          <div class="br-ev-meta">
+            <span class="br-ev-src">サーティワン アイスクリーム</span>
+            <span>2026-10-28</span>
+          </div>
+          <h4 class="br-ev-title">MY MELODY ♡ KUROMI ICE CREAM MODE❣️🍨 サーティワンで #マイメロディ と #クロミ の コラボキャンペーンが11/1(日)からスタート✨ 特別デザインのかわいいアイテム付きの商品も🎵 詳細👉http</h4>
+          <p class="br-ev-snip">MY MELODY ♡ KUROMI ICE CREAM MODE❣️🍨 サーティワンで #マイメロディ と #クロミ の コラボキャンペーンが11/1(日)からスタート✨ 特別デザインのかわいいアイテム付きの商品も🎵 詳細�…</p>
+          <div class="br-ev-foot">
+            <span class="br-sent br-neu">ニュートラル</span>
+            <span class="br-eng">ENG 137,922</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="br-ev-card" href="https://x.com/BR31_Icecream/status/2135752357564866774" target="_blank" rel="noopener">
+        <div class="br-thumb-wrap">
+          <img class="br-thumb" src="https://pbs.twimg.com/media/HaO3cY7aoAAiIUY.jpg" alt="／ サーティワンからの クリスマスプレゼント🎅✨ ＼ 100名様にバラエティボックス（レギュラー）8コ入りをプレゼント🎁 クリスマスに当選者にDMでご連絡✉ ■応募方法 @BR31_Icecream をフォローして本投稿をリポスト 応募" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="br-thumb-fb" style="display:none">
+            <span>SOCIAL</span>
+          </div>
+          <span class="br-kind bk-sns">SNS投稿</span>
+        </div>
+        <div class="br-ev-body">
+          <div class="br-ev-meta">
+            <span class="br-ev-src">サーティワン アイスクリーム</span>
+            <span>2026-12-24</span>
+          </div>
+          <h4 class="br-ev-title">／ サーティワンからの クリスマスプレゼント🎅✨ ＼ 100名様にバラエティボックス（レギュラー）8コ入りをプレゼント🎁 クリスマスに当選者にDMでご連絡✉ ■応募方法 @BR31_Icecream をフォローして本投稿をリポスト 応募</h4>
+          <p class="br-ev-snip">／ サーティワンからの クリスマスプレゼント🎅✨ ＼ 100名様にバラエティボックス（レギュラー）8コ入りをプレゼント🎁 クリスマスに当選者にDMでご連絡✉ ■応募方法 @BR31_Icecream をフォローして本投稿をリポ…</p>
+          <div class="br-ev-foot">
+            <span class="br-sent br-neu">ニュートラル</span>
+            <span class="br-eng">ENG 57,539</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="br-ev-card" href="https://x.com/toeikotsu/status/2135238911366676634" target="_blank" rel="noopener">
+        <div class="br-thumb-wrap">
+          <img class="br-thumb" src="https://pbs.twimg.com/media/HaHVP7ubUAAXUu6.jpg" alt="／ 新宿三丁目駅改札外にサーティワンの自販機が登場🍨🩵 ＼ 新宿線新宿三丁目駅にサーティワン アイスクリームの自販機が仲間入りしました♪電車を待つ間やお出かけ前後のちょっと一息に、お気に入りの味を気軽にお楽しみいただけます！お近くにお越" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="br-thumb-fb" style="display:none">
+            <span>SOCIAL</span>
+          </div>
+          <span class="br-kind bk-sns">SNS投稿</span>
+        </div>
+        <div class="br-ev-body">
+          <div class="br-ev-meta">
+            <span class="br-ev-src">一般ユーザー</span>
+            <span>2026-12-22</span>
+          </div>
+          <h4 class="br-ev-title">／ 新宿三丁目駅改札外にサーティワンの自販機が登場🍨🩵 ＼ 新宿線新宿三丁目駅にサーティワン アイスクリームの自販機が仲間入りしました♪電車を待つ間やお出かけ前後のちょっと一息に、お気に入りの味を気軽にお楽しみいただけます！お近くにお越</h4>
+          <p class="br-ev-snip">／ 新宿三丁目駅改札外にサーティワンの自販機が登場🍨🩵 ＼ 新宿線新宿三丁目駅にサーティワン アイスクリームの自販機が仲間入りしました♪電車を待つ間やお出かけ前後のちょっと一息に、お気に入りの味を気軽にお楽しみいただけます！お…</p>
+          <div class="br-ev-foot">
+            <span class="br-sent br-pos">ポジティブ</span>
+            <span class="br-eng">ENG 433</span>
+          </div>
+        </div>
+      </a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h">
+          <div>
+            <h3 class="panel-t">マーケティング本部向け Meltwater MCP ライブデモ・プロンプト例</h3>
+            <p class="panel-s">経営層向けの即時ブランド状況サマリーやインフルエンサー選定にそのまま使える実務プロンプトです。</p>
+          </div>
+        </div>
+        <div class="br-prompt-grid">
+          
+      <div class="br-prompt">
+        <div class="br-prompt-top">
+          <span class="br-prompt-tag">経営層報告・オーガニック抽出</span>
+          <button type="button" class="br-copy" data-copy-idx="0">コピー</button>
+        </div>
+        <h4>126万件のRTを除外した「14.6万件の本音」感情・トピック要約</h4>
+        <p id="br-prompt-0">過去90日間のサーティワン関連言及1,405,809件からキャンペーンのリポスト（89.6%）を完全に除外し、残り145,889件のオーガニック投稿・記事のみを対象に、ブランド好意度・ロゴ刷新後の印象・新作フレーバー（ゴディバコラボ等）への本音評価を経営報告用1ページ構成で要約してください。</p>
+      </div>
+
+      <div class="br-prompt">
+        <div class="br-prompt-top">
+          <span class="br-prompt-tag">コラボ・新業態・インフルエンサー</span>
+          <button type="button" class="br-copy" data-copy-idx="1">コピー</button>
+        </div>
+        <h4>コラボ別オーガニック波及とインフルエンサー選定候補の抽出</h4>
+        <p id="br-prompt-1">『マイメロディ×クロミ』『ゴディバ100周年』『天使のはねランドセル』『キャラパキ』『駅自販機』の5テーマについて、リポストを除いた自発UGCのエンゲージメントと語られ方の違いを比較し、2027年春施策で起用すべき親和性の高いクリエイター傾向を提示してください。</p>
+      </div>
+
+      <div class="br-prompt">
+        <div class="br-prompt-top">
+          <span class="br-prompt-tag">上場IR分離・競合ベンチマーク</span>
+          <button type="button" class="br-copy" data-copy-idx="2">コピー</button>
+        </div>
+        <h4>報道内32.1%の株価・IR記事を除いた純粋ブランドPR露出比較</h4>
+        <p id="br-prompt-2">B-R サーティワン アイスクリームの報道3,582件（note.com除く）からStock/IR文脈の32.1%（1,151件）を除外し、残る67.9%の純粋ブランド・商品・コラボ報道について主要媒体別の露出傾向と季節イベント（クリスマス・福袋）の報道ピークを分析してください。</p>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="br-footer">
+      <div>
+        <h3>今後の注目点</h3>
+        <ul>
+          <li>キャンペーンRT（89.6%）とオーガニック本音（10.4%）を常時分離した経営層向けダッシュボード運用</li>
+          <li>ゴディバ・ランドセル・菓子コラボおよび駅自販機など「店舗外接点」からの新規来店・想起波及の追跡</li>
+          <li>報道内Stock/IR（32.1%）の分離と、ロゴ刷新後・春商戦に向けた感情推移および競合スイーツブランド比較</li>
+        </ul>
+      </div>
+      <div>
+        <h3>調査方法と出典</h3>
+        <ul>
+          <li>分析期間：2026年9月25日〜2026年12月24日（90日間・Asia/Tokyo）</li>
+          <li>対象：サーティワン・31アイスクリーム・B-R サーティワン（英語表記は日本文脈限定）の全1,405,809件</li>
+          <li>感情比率は未判定（35件）を除外して算出。報道媒体トップ10からnote.com（269件）を除外（総量には保持）。</li>
+        </ul>
+      </div>
+      <div class="br-foot-bot">
+        <span>データ：Meltwater</span>
+        <span>本ページはサンプルレポートです（検索エンジン非公開）</span>
+      </div>
+    </footer>
+  </main>
+
+  <div class="br-pop" id="br-pop" role="dialog" aria-live="polite">
+    <div class="br-pop-h">
+      <span id="bp-title"></span>
+      <button type="button" class="br-pop-x" id="bp-close" aria-label="閉じる">×</button>
+    </div>
+    <div id="bp-body"></div>
+    <div class="br-pop-eq" id="bp-eq"></div>
+  </div>
+
+  <script>
+    const BR = {"weekly":[{"iso":"2026-09-21","axis":"9/21*","tip":"2026/09/21週","count":21595,"partial":"部分週（9/25開始）","isPeak":false,"isSecondPeak":false},{"iso":"2026-09-28","axis":"9/28","tip":"2026/09/28週","count":56905,"partial":"","isPeak":false,"isSecondPeak":false},{"iso":"2026-10-05","axis":"10/5","tip":"2026/10/05週","count":41259,"partial":"","isPeak":false,"isSecondPeak":false},{"iso":"2026-10-12","axis":"10/12","tip":"2026/10/12週","count":11186,"partial":"","isPeak":false,"isSecondPeak":false},{"iso":"2026-10-19","axis":"10/19","tip":"2026/10/19週","count":22987,"partial":"","isPeak":false,"isSecondPeak":false},{"iso":"2026-10-26","axis":"10/26","tip":"2026/10/26週","count":50510,"partial":"","isPeak":false,"isSecondPeak":false},{"iso":"2026-11-02","axis":"11/2","tip":"2026/11/02週","count":16553,"partial":"","isPeak":false,"isSecondPeak":false},{"iso":"2026-11-09","axis":"11/9","tip":"2026/11/09週","count":36633,"partial":"","isPeak":false,"isSecondPeak":false},{"iso":"2026-11-16","axis":"11/16","tip":"2026/11/16週","count":98142,"partial":"","isPeak":false,"isSecondPeak":false},{"iso":"2026-11-23","axis":"11/23","tip":"2026/11/23週","count":336727,"partial":"","isPeak":false,"isSecondPeak":true},{"iso":"2026-11-30","axis":"11/30","tip":"2026/11/30週","count":183530,"partial":"","isPeak":false,"isSecondPeak":false},{"iso":"2026-12-07","axis":"12/7","tip":"2026/12/07週","count":137239,"partial":"","isPeak":false,"isSecondPeak":false},{"iso":"2026-12-14","axis":"12/14","tip":"2026/12/14週","count":338229,"partial":"","isPeak":true,"isSecondPeak":false},{"iso":"2026-12-21","axis":"12/21*","tip":"2026/12/21週","count":54314,"partial":"部分週（12/24迄）","isPeak":false,"isSecondPeak":false}],"categories":[{"label":"キャンペーン・プレゼント企画","count":1195622,"pct":85,"isCampaign":true},{"label":"新作フレーバー・期間限定商品（CEP: 新しい味）","count":113559,"pct":8.1,"isCampaign":false},{"label":"クリスマス・季節イベント（CEP: 季節のごちそう）","count":76699,"pct":5.5,"isCampaign":false},{"label":"コラボレーション（ゴディバ・キャラクター等）","count":32432,"pct":2.3,"isCampaign":false},{"label":"店舗・新業態・自販機","count":7350,"pct":0.5,"isCampaign":false},{"label":"キッズ・ファミリー（ハッピーフレンズ等）（CEP: 子どもと）","count":3368,"pct":0.2,"isCampaign":false}],"outlets":[{"rank":1,"name":"Yahoo!ニュース Japan","url":"https://www.yahoo.co.jp","count":132},{"rank":2,"name":"ライブドアニュース","url":"https://news.livedoor.com/","count":123},{"rank":3,"name":"smt.docomo.ne.jp","url":"https://smt.docomo.ne.jp","count":104},{"rank":4,"name":"Excite エキサイト","url":"https://www.excite.co.jp","count":99},{"rank":5,"name":"Ameba Blog","url":"https://ameblo.jp","count":89},{"rank":6,"name":"Infoseekニュース","url":"https://news.infoseek.co.jp","count":78},{"rank":7,"name":"Mixi ニュース","url":"https://news.mixi.jp","count":66},{"rank":8,"name":"Rakuten Blog","url":"https://plaza.rakuten.co.jp","count":59},{"rank":9,"name":"Girls Channel","url":"https://girlschannel.net","count":51},{"rank":10,"name":"LINE NEWS","url":"http://news.line.me/","count":49}],"stockNews":{"total":3582,"stock_ir":1151,"non_stock":2431,"stock_ir_pct":32.1,"non_stock_pct":67.9,"partition_check":true},"stockAll":{"total":1405809,"stock_ir":1997,"non_stock":1403812,"stock_ir_pct":0.1,"non_stock_pct":99.9,"partition_check":true},"sentiment":{"counts":{"positive":113303,"neutral":1286003,"negative":6468,"unrated":35},"rated_total":1405774,"pct_excluding_unrated":{"positive":8.1,"neutral":91.4,"negative":0.5},"pct_sum":100,"method":"Percentages computed on rated mentions only (positive+neutral+negative); unrated/unknown excluded from denominator and stored as raw count."},"total":1405809,"reposts":1259920,"organic":145889};
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('active', p.id === 'tab-' + t);
+        });
+      });
+    });
+
+    // Popovers
+    const pop = document.getElementById('br-pop');
+    const bpTitle = document.getElementById('bp-title');
+    const bpBody = document.getElementById('bp-body');
+    const bpEq = document.getElementById('bp-eq');
+    let curBtn = null;
+    function closePop() {
+      pop.classList.remove('open');
+      if (curBtn) curBtn.setAttribute('aria-expanded', 'false');
+      curBtn = null;
+    }
+    document.querySelectorAll('.info-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (curBtn === btn) { closePop(); return; }
+        if (curBtn) curBtn.setAttribute('aria-expanded', 'false');
+        curBtn = btn;
+        btn.setAttribute('aria-expanded', 'true');
+        bpTitle.textContent = btn.getAttribute('data-pop-title') || '';
+        bpBody.textContent = btn.getAttribute('data-pop-body') || '';
+        const eq = btn.getAttribute('data-pop-formula') || '';
+        bpEq.textContent = eq;
+        bpEq.style.display = eq ? 'block' : 'none';
+        pop.classList.add('open');
+        const r = btn.getBoundingClientRect();
+        const pw = pop.offsetWidth, ph = pop.offsetHeight;
+        let left = Math.max(12, Math.min(r.left + r.width/2 - pw/2, window.innerWidth - pw - 12));
+        let top = r.bottom + 8;
+        if (top + ph > window.innerHeight - 12) top = Math.max(12, r.top - ph - 8);
+        pop.style.left = left + 'px';
+        pop.style.top = top + 'px';
+      });
+    });
+    document.getElementById('bp-close').addEventListener('click', closePop);
+    document.addEventListener('click', e => { if (pop.classList.contains('open') && !pop.contains(e.target)) closePop(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
+
+    // Weekly Trend SVG
+    (function renderBrTrend() {
+      const wrap = document.getElementById('br-trend-chart');
+      const W = 920, H = 265, padL = 66, padR = 22, padT = 28, padB = 42;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxVal = Math.max(...BR.weekly.map(d => d.count));
+      const yMax = Math.ceil(maxVal / 100000) * 100000;
+      const stepX = plotW / BR.weekly.length;
+      const barW = Math.min(36, stepX * 0.58);
+
+      let grid = '';
+      for (let i = 0; i <= 4; i++) {
+        const val = (yMax / 4) * i;
+        const y = padT + plotH - (val / yMax) * plotH;
+        grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#F3E2EC" stroke-width="1"/>';
+        grid += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#7D87A0">' + (val === 0 ? '0' : (val / 10000).toFixed(0) + '万') + '</text>';
+      }
+
+      let bars = '';
+      BR.weekly.forEach((d, i) => {
+        const cx = padL + stepX * i + stepX / 2;
+        const h = Math.max(3, (d.count / yMax) * plotH);
+        const y = padT + plotH - h;
+        const fill = d.isPeak ? '#EC137E' : d.isSecondPeak ? '#0F265C' : '#F4A6CD';
+        bars += '<rect class="br-bar" data-idx="' + i + '" x="' + (cx - barW / 2) + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="7" fill="' + fill + '" style="cursor:pointer"/>';
+        if (d.isPeak) {
+          bars += '<text x="' + cx + '" y="' + (y - 8) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="#EC137E">PEAK 33.8万</text>';
+        } else if (d.isSecondPeak) {
+          bars += '<text x="' + cx + '" y="' + (y - 8) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0F265C">33.7万</text>';
+        }
+        bars += '<text x="' + cx + '" y="' + (H - 16) + '" text-anchor="middle" font-size="11" fill="#515C78">' + d.axis + '</text>';
+      });
+
+      wrap.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="サーティワン 週次言及推移">' + grid + bars + '</svg><div class="br-tip" id="br-tip"></div>';
+      const tip = document.getElementById('br-tip');
+      wrap.querySelectorAll('.br-bar').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          const item = BR.weekly[Number(el.getAttribute('data-idx'))];
+          tip.innerHTML = '<strong>' + item.tip + '</strong><br>' + item.count.toLocaleString('ja-JP') + '件' + (item.partial ? '<br><span style="color:#FF9ACE">' + item.partial + '</span>' : '');
+          tip.style.opacity = '1';
+        });
+        el.addEventListener('mousemove', e => {
+          const r = wrap.getBoundingClientRect();
+          tip.style.left = Math.min(r.width - 170, Math.max(8, e.clientX - r.left + 12)) + 'px';
+          tip.style.top = Math.max(4, e.clientY - r.top - 52) + 'px';
+        });
+        el.addEventListener('mouseleave', () => { tip.style.opacity = '0'; });
+      });
+    })();
+
+    // Category / CEP Bars with Interactive Zoom Toggle
+    function renderBrCep(mode) {
+      const el = document.getElementById('br-cep-bars');
+      const list = mode === 'noncamp' ? BR.categories.filter(c => !c.isCampaign) : BR.categories;
+      const maxP = Math.max(...list.map(c => c.pct));
+      el.innerHTML = list.map((c, idx) => {
+        const w = Math.max(3, (c.pct / maxP) * 100);
+        const cls = c.isCampaign ? '' : (idx % 2 === 0 ? 'cyan' : 'navy');
+        return '<div class="bar-row">' +
+          '<div class="bar-top"><span class="bar-lbl">' + c.label + '</span><span class="bar-num">' + c.pct.toFixed(1) + '%<small>(' + c.count.toLocaleString('ja-JP') + '件)</small></span></div>' +
+          '<div class="bar-bg"><div class="bar-fg ' + cls + '" style="width:' + w.toFixed(1) + '%"></div></div>' +
+        '</div>';
+      }).join('');
+    }
+    renderBrCep('all');
+    document.querySelectorAll('.seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderBrCep(btn.getAttribute('data-cep-mode'));
+      });
+    });
+
+    // Outlets
+    (function renderBrOutlets() {
+      const el = document.getElementById('br-outlet-bars');
+      const maxC = Math.max(...BR.outlets.map(o => o.count));
+      el.innerHTML = BR.outlets.map(o => {
+        const w = Math.max(5, (o.count / maxC) * 100);
+        return '<div class="bar-row">' +
+          '<div class="bar-top"><span class="bar-lbl">' + o.rank + '. ' + o.name + '</span><span class="bar-num">' + o.count.toLocaleString('ja-JP') + '件</span></div>' +
+          '<div class="bar-bg"><div class="bar-fg navy" style="width:' + w.toFixed(1) + '%"></div></div>' +
+        '</div>';
+      }).join('');
+    })();
+
+    // Copy prompts
+    document.querySelectorAll('.br-copy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = btn.getAttribute('data-copy-idx');
+        const txt = document.getElementById('br-prompt-' + idx).textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        const orig = btn.textContent;
+        btn.textContent = 'コピー済み';
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      });
+    });
+  </script>
+</body>
+</html>
