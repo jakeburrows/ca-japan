@@ -1,618 +1,709 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>KPMGコンサルティング｜Big4 ソートリーダーシップ競争力レポート（直近90日）</title>
+<meta name="claude:search" content="KPMGコンサルティング向けに、デロイト・PwC・EYとの日本国内ニュース報道を直近90日で比較するエグゼクティブ向けレポート。生成AI、サイバー、サステナビリティ、経済安全保障のテーマ別シェア、ホワイトスペース、報道の内訳、調査リリースの波及、Q1の施策案を表示します。コンサルティング会社の年次調査報告書のような紺色基調のデザインです。">
 <meta name="robots" content="noindex">
-<title>KPMGコンサルティング株式会社 | メディア＆ソーシャル動向レポート（Meltwater MCP）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root {
-  --brand: #00338D;
-  --brand-deep: #001D4F;
-  --accent: #0091DA;
-  --soft: #EEF4FB;
-  --tint: #D8E7F8;
-  --ink: #0F172A;
-  --muted: #475569;
-  --line: #E2E8F0;
-  --bg: #F8FAFC;
-  --card: #FFFFFF;
-  --pos: #15803D;
-  --pos-bg: #DCFCE7;
-  --neu: #475569;
-  --neu-bg: #F1F5F9;
-  --neg: #B91C1C;
-  --neg-bg: #FEE2E2;
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+  --navy:#0A1A3F; --royal:#00338D; --cobalt:#1E49E2; --pacific:#00B8F5;
+  --paper:#F4F6FB; --surface:#FFFFFF; --ink:#0E1A33; --muted:#566280; --line:#D5DCEA;
+  --pos:#0E7C5A; --neg:#B8322B; --warn:#9A6A00;
+  --k:#00338D; --d:#7C889E; --p:#D9722E; --e:#B8941A;
+  --posbg:rgba(14,124,90,.16); --negbg:rgba(184,50,43,.16);
+  --serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Source Han Serif JP",serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP","Meiryo",system-ui,sans-serif;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#081226; --surface:#0F1D3A; --ink:#E7ECF8; --muted:#9DABCB; --line:#233459;
+    --k:#5B8CFF; --d:#8F9BB2; --p:#EB8A4A; --e:#D3AE2E; --pos:#3CC59A; --neg:#F0736C; --warn:#E0B24A;
+    --posbg:rgba(60,197,154,.2); --negbg:rgba(240,115,108,.2);
+  }
 }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-.topbar {
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  backdrop-filter: blur(8px);
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#081226; --surface:#0F1D3A; --ink:#E7ECF8; --muted:#9DABCB; --line:#233459;
+  --k:#5B8CFF; --d:#8F9BB2; --p:#EB8A4A; --e:#D3AE2E; --pos:#3CC59A; --neg:#F0736C; --warn:#E0B24A;
+  --posbg:rgba(60,197,154,.2); --negbg:rgba(240,115,108,.2);
 }
-.topbar-in {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 64px;
-  gap: 12px;
-  padding: 10px 0;
-}
-.co-brand { display: flex; align-items: center; gap: 12px; }
-.co-dot {
-  width: 12px; height: 34px; border-radius: 6px;
-  background: linear-gradient(180deg, var(--brand), var(--accent));
-  flex-shrink: 0;
-}
-.co-ja { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
-.co-en { font-size: 11.5px; color: var(--muted); font-weight: 500; }
-.top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.sample-badge {
-  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-  background: var(--soft); color: var(--brand); border: 1px solid var(--tint);
-}
-.mw-mark {
-  font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: #111827;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.mw-mark::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%; background: #28BBBB; display: inline-block;
-}
-.hero {
-  background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand) 68%, var(--accent) 140%);
-  color: #FFFFFF;
-  padding: 34px 0 38px;
-}
-.hero-meta {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px;
-}
-.hero-pill {
-  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
-  padding: 3px 10px; border-radius: 999px; color: #FFFFFF; font-weight: 600;
-}
-.hero h1 {
-  font-size: clamp(22px, 3.2vw, 31px); font-weight: 800; line-height: 1.3; margin-bottom: 10px; letter-spacing: -0.02em;
-}
-.hero-sub {
-  font-size: 14.5px; color: rgba(255,255,255,0.9); max-width: 780px;
-}
-.kpi-section { margin-top: -22px; position: relative; z-index: 10; }
-.section-eyebrow {
-  font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--brand);
-  text-transform: uppercase; margin-bottom: 10px;
-}
-.kpi-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-}
-.kpi-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 18px 18px 16px; box-shadow: 0 6px 20px rgba(15,23,42,0.05);
-  position: relative;
-}
-.kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
-.kpi-label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-.info-btn {
-  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line);
-  background: var(--soft); color: var(--brand); font-size: 12px; font-weight: 800;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  transition: all 0.15s ease; flex-shrink: 0;
-}
-.info-btn:hover, .info-btn[aria-expanded="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
-.kpi-val { font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; }
-.kpi-val small { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 3px; }
-.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
-.popover {
-  display: none; position: absolute; left: 12px; right: 12px; top: 44px; z-index: 40;
-  background: #0F172A; color: #F8FAFC; border-radius: 10px; padding: 12px 13px;
-  font-size: 11.8px; line-height: 1.55; box-shadow: 0 12px 28px rgba(15,23,42,0.28);
-}
-.popover.open { display: block; }
-.popover strong { color: #7DD3FC; display: block; margin-bottom: 3px; }
-.pop-close {
-  position: absolute; top: 6px; right: 8px; background: none; border: none;
-  color: #94A3B8; font-size: 14px; cursor: pointer;
-}
-.tabs-wrap { margin-top: 26px; }
-.tab-bar {
-  display: flex; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 0; overflow-x: auto;
-}
-.tab-btn {
-  appearance: none; border: none; background: transparent; cursor: pointer;
-  padding: 12px 18px; font-size: 14px; font-weight: 700; color: var(--muted);
-  border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
-  transition: color 0.15s, border-color 0.15s;
-}
-.tab-btn:hover { color: var(--ink); }
-.tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); }
-.tab-panel { display: none; padding: 24px 0 40px; }
-.tab-panel.active { display: block; }
-.grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
-.card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 20px 22px; box-shadow: 0 2px 10px rgba(15,23,42,0.03);
-}
-.card + .card { margin-top: 18px; }
-.card-title {
-  font-size: 15.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-}
-.card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
-.chart-box { position: relative; }
-.trend-svg { width: 100%; height: auto; display: block; }
-.chart-tip {
-  position: absolute; pointer-events: none; background: #0F172A; color: #fff;
-  font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 6px;
-  opacity: 0; transition: opacity 0.12s; transform: translate(-50%, -120%); white-space: nowrap;
-}
-.sent-bar {
-  display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 10px 0 10px;
-}
-.sent-pos { background: #16A34A; }
-.sent-neu { background: #94A3B8; }
-.sent-neg { background: #DC2626; }
-.sent-legend {
-  display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted);
-}
-.sent-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.bar-row { margin-bottom: 11px; }
-.bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; gap: 8px; }
-.bar-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bar-val { font-weight: 700; color: var(--muted); flex-shrink: 0; }
-.bar-track { height: 8px; background: #F1F5F9; border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; background: var(--brand); border-radius: 999px; }
-.bar-fill.accent { background: var(--accent); }
-.takeaways { list-style: none; display: grid; gap: 10px; margin-top: 8px; }
-.takeaways li {
-  background: var(--soft); border-left: 4px solid var(--brand);
-  padding: 11px 14px; border-radius: 0 10px 10px 0; font-size: 13.5px; color: var(--ink);
-}
-.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-.chip {
-  background: var(--soft); color: var(--brand-deep); border: 1px solid var(--tint);
-  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-}
-.chip small { opacity: 0.72; margin-left: 3px; }
-.ev-toggle {
-  margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
-  background: var(--brand); color: #FFFFFF; border: none; border-radius: 10px;
-  padding: 10px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-  transition: opacity 0.15s;
-}
-.ev-toggle:hover { opacity: 0.92; }
-.ev-drawer { display: none; margin-top: 16px; }
-.ev-drawer.open { display: block; }
-.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-.ev-card {
-  border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; background: #FFFFFF;
-  display: flex; flex-direction: column; gap: 7px;
-}
-.ev-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
-.ev-src { font-weight: 700; color: var(--brand); }
-.ev-date { color: var(--muted); }
-.pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: auto; }
-.pill.pos { background: var(--pos-bg); color: var(--pos); }
-.pill.neu { background: var(--neu-bg); color: var(--neu); }
-.pill.neg { background: var(--neg-bg); color: var(--neg); }
-.ev-title { font-size: 13.5px; font-weight: 700; line-height: 1.45; color: var(--ink); }
-.ev-excerpt { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
-.ev-link { font-size: 12px; font-weight: 700; color: var(--brand); text-decoration: none; margin-top: auto; }
-.ev-link:hover { text-decoration: underline; }
-.mcp-grid { display: grid; gap: 12px; margin-top: 10px; }
-.mcp-card {
-  display: flex; gap: 14px; align-items: flex-start;
-  background: var(--soft); border: 1px solid var(--tint); border-radius: 12px; padding: 15px 16px;
-}
-.mcp-num {
-  width: 34px; height: 34px; border-radius: 10px; background: var(--brand); color: #fff;
-  font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.mcp-body { flex: 1; }
-.mcp-q { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
-.copy-btn {
-  background: #FFFFFF; color: var(--brand); border: 1px solid var(--brand);
-  border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
-}
-.copy-btn:hover { background: var(--brand); color: #FFFFFF; }
-.watch-list { padding-left: 20px; display: grid; gap: 8px; font-size: 13.8px; color: var(--ink); margin-top: 8px; }
-.method-box {
-  background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
-  font-size: 12.5px; color: var(--muted); margin-top: 14px;
-}
-.method-box code {
-  display: block; margin-top: 6px; padding: 8px 10px; background: #FFFFFF;
-  border: 1px solid var(--line); border-radius: 8px; color: var(--ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; word-break: break-all;
-}
-footer {
-  border-top: 1px solid var(--line); background: #FFFFFF; padding: 20px 0;
-  font-size: 12px; color: var(--muted);
-}
-.foot-in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 860px) {
-  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  .grid-2 { grid-template-columns: 1fr; }
-}
-@media (max-width: 520px) {
-  .kpi-grid { grid-template-columns: 1fr; }
-  .topbar-in { flex-direction: column; align-items: flex-start; }
-}
-</style>
-<style>
-  .hero-pill-dept { background: rgba(255,255,255,0.24); font-weight: 800; }
-  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
-  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
-  .dept-name { font-size: 0.9rem; font-weight: 800; color: var(--brand-deep); margin-bottom: 6px; }
-  .dept-text { margin: 0; font-size: 13px; color: #334155; line-height: 1.65; }
-  .dept-tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--brand-deep); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 8px; }
-  .note-small { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
-  .chip-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-  @media (max-width: 860px) { .dept-grid { grid-template-columns: 1fr; } }
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:30}
+a{color:var(--cobalt);text-underline-offset:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) a{color:#8FB0FF}}
+:root[data-theme="dark"] a{color:#8FB0FF}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* masthead */
+.mast{background:var(--navy);color:#fff;padding:34px 0 30px;border-bottom:4px solid var(--pacific)}
+.mast .org{font-size:13px;letter-spacing:.06em;color:#B9C7EA;margin:0 0 14px}
+.mast h1{font-family:var(--serif);font-weight:700;font-size:clamp(25px,4.4vw,40px);line-height:1.35;margin:0 0 14px;max-width:820px}
+.mast .lede{color:#D3DDF5;max-width:760px;margin:0 0 18px}
+.mast .meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:#B9C7EA}
+.mast .meta b{color:#fff;font-weight:600}
+
+/* tabs */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+.tab{appearance:none;border:0;background:transparent;color:var(--muted);font:600 13.5px/1 var(--sans);padding:15px 14px 13px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--k);border-bottom-color:var(--k)}
+.tab:focus-visible,.i:focus-visible,.cp:focus-visible,.close:focus-visible{outline:3px solid var(--pacific);outline-offset:2px}
+.panel{display:none;padding:34px 0 56px}
+.panel.on{display:block}
+
+/* typography */
+h2{font-family:var(--serif);font-size:clamp(21px,3vw,27px);line-height:1.45;margin:0 0 6px;color:var(--ink)}
+h3{font-size:16px;margin:30px 0 8px;color:var(--ink)}
+.sub{color:var(--muted);margin:0 0 22px;max-width:780px}
+.rule{border:0;border-top:1px solid var(--line);margin:30px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px 22px}
+.card + .card{margin-top:14px}
+.small{font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:3px;background:var(--paper);border:1px solid var(--line);color:var(--muted);margin-right:6px}
+.tag.m{background:var(--k);border-color:var(--k);color:#fff}
+.tag.x{border-style:dashed}
+
+/* hero verdict */
+.verdict{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--k);border-radius:4px;padding:22px 26px;margin-bottom:22px}
+.verdict p{font-family:var(--serif);font-size:clamp(18px,2.6vw,23px);line-height:1.6;margin:0}
+.verdict .small{margin-top:10px}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 8px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:14px 16px 13px;position:relative}
+.kpi .l{font-size:12.5px;color:var(--muted);line-height:1.5;padding-right:26px}
+.kpi .v{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--k);line-height:1.2;margin:4px 0 2px}
+.kpi .n{font-size:12px;color:var(--muted);line-height:1.5}
+.i{appearance:none;border:1px solid var(--line);background:var(--paper);color:var(--k);width:21px;height:21px;border-radius:50%;font:700 12px/1 var(--sans);cursor:pointer;padding:0;display:inline-grid;place-items:center;vertical-align:middle}
+.i:hover{background:var(--k);color:#fff;border-color:var(--k)}
+.kpi .i{position:absolute;right:10px;top:12px}
+
+.insights{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.ins{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+.ins h3{margin:0 0 6px;font-size:15px;line-height:1.5}
+.ins p{margin:0 0 8px;font-size:14px}
+.ins .do{font-size:13.5px;border-top:1px dashed var(--line);padding-top:8px;margin:8px 0 0}
+.ins .do b{color:var(--k)}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:0 0 14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+/* ladder */
+.ladder{display:grid;gap:0}
+.lrow{display:grid;grid-template-columns:minmax(150px,230px) 1fr minmax(120px,170px);gap:6px 18px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.lrow:first-child{border-top:0}
+.lname b{display:block;font-size:14px;line-height:1.45}
+.lname span{font-size:12px;color:var(--muted);line-height:1.5;display:block}
+.stack{display:flex;height:30px;border-radius:3px;overflow:hidden;background:var(--line)}
+.seg{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden}
+.seg.d,.seg.e{color:#101828}
+.seg.k{box-shadow:inset 0 0 0 2px rgba(255,255,255,.0)}
+.lres{font-size:12.5px;line-height:1.5}
+.lres b{font-size:14px}
+.rank1{color:var(--pos);font-weight:700}
+.rank2{color:var(--warn);font-weight:700}
+.rank3{color:var(--neg);font-weight:700}
+@media (max-width:720px){.lrow{grid-template-columns:1fr}.lres{order:3}}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:600;background:var(--paper);white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.hm{text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+tr.kr td{background:rgba(0,51,141,.06)}
+
+/* gap bars */
+.gap{display:grid;grid-template-columns:minmax(130px,200px) 1fr minmax(110px,150px);gap:6px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.gap:first-of-type{border-top:0}
+.gbar{height:14px;background:var(--line);border-radius:2px;position:relative}
+.gbar i{position:absolute;left:0;top:0;bottom:0;background:var(--k);border-radius:2px}
+.gnote{font-size:12.5px;line-height:1.5}
+@media (max-width:720px){.gap{grid-template-columns:1fr}}
+
+/* split bars */
+.split{display:grid;gap:14px}
+.srow{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.srow .nm{font-weight:700;font-size:14px}
+.sbar{display:flex;height:34px;border-radius:3px;overflow:hidden;background:var(--line)}
+.sbar div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden}
+.sbar .c1{background:#6C7893}.sbar .c2{background:#C58B2E}.sbar .c3{background:var(--k)}
+.srow.kk .nm{color:var(--k)}
+
+/* evidence */
+.ev{list-style:none;margin:0;padding:0}
+.ev li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
+.ev li:first-child{border-top:0}
+.ev .dt{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
+.ev .src{display:block;font-size:12px;color:var(--muted)}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.olist{list-style:none;margin:0;padding:0;font-size:13px}
+.olist li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.olist li:first-child{border-top:0}
+.olist li.hl{font-weight:700;color:var(--k)}
+.olist li span:last-child{font-variant-numeric:tabular-nums;color:var(--muted)}
+.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:14px 14px 8px;overflow-x:auto}
+.chartbox svg{display:block;min-width:640px;width:100%;height:auto}
+
+/* prompts */
+.pr{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:12px}
+.pr h3{margin:0 0 6px;font-size:15px}
+.pr pre{white-space:pre-wrap;word-break:break-word;font:13px/1.7 var(--sans);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin:8px 0 10px}
+.cp{appearance:none;border:0;background:var(--k);color:#fff;font:600 13px/1 var(--sans);padding:10px 16px;border-radius:3px;cursor:pointer}
+.cp:hover{background:var(--cobalt)}
+.cp.done{background:var(--pos)}
+
+/* dialog for formulas */
+#calc{position:fixed;inset:0;display:none;z-index:50;background:rgba(5,12,30,.55);align-items:center;justify-content:center;padding:20px}
+#calc.on{display:flex}
+#calc .box{background:var(--surface);color:var(--ink);border-radius:6px;border-top:5px solid var(--k);max-width:560px;width:100%;max-height:80vh;overflow:auto;padding:20px 22px}
+#calc h4{margin:0 0 8px;font-size:15px}
+#calc p{margin:0 0 8px;font-size:14px}
+#calc .f{font-family:var(--sans);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:13.5px;line-height:1.7}
+.close{appearance:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 14px;border-radius:3px;font:600 13px/1 var(--sans);cursor:pointer;margin-top:10px}
+
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 6px}
+
+@media print{.tabs{display:none}.panel{display:block!important;page-break-inside:avoid}.i,.cp{display:none}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <div class="co-brand">
-      <div class="co-dot"></div>
-      <div>
-        <div class="co-ja">KPMGコンサルティング株式会社</div>
-        <div class="co-en">KPMG Consulting Co., Ltd.</div>
-      </div>
-    </div>
-    <div class="top-right">
-      <span class="sample-badge">サンプル</span>
-      <span class="mw-mark">Meltwater</span>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="org">KPMGコンサルティング　コーポレート広報・ソートリーダーシップ部門向け　報道競争力レポート</p>
+    <h1>Big4ソートリーダーシップ競争力と、生成AI・サイバー・サステナビリティ・経済安全保障の報道ポジション</h1>
+    <p class="lede">デロイト、PwC、EYとの日本国内ニュース報道を、テーマ別・会話の入り口（CEP）別に実測しました。どのテーマで第一想起を取れているか、どこに空白地帯があるか、Q1に何を発信すべきかをご確認いただけます。</p>
+    <div class="meta">
+      <span>対象期間：<b>2026/09/25〜2026/12/24</b>（JST・直近90日）</span>
+      <span>対象：<b>日本国内ニュース</b>（オンライン・紙面・アプリ）</span>
+      <span>データ：<b>Meltwater</b> 実測</span>
     </div>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-meta">
-      <span class="hero-pill hero-pill-dept">経営・デジタルコンサルティング｜コーポレート広報／ソートリーダーシップ・マーケティング／採用ブランディング部門向け</span>
-      <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（90日間）</span>
-      <span class="hero-pill">対象市場：日本市場（JP）</span>
+<nav class="tabs" aria-label="レポートのセクション">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" data-t="summary">結論と示唆</button>
+    <button class="tab" role="tab" data-t="themes">テーマ別ポジション</button>
+    <button class="tab" role="tab" data-t="whitespace">空白地帯とQ1戦略</button>
+    <button class="tab" role="tab" data-t="content">報道の中身</button>
+    <button class="tab" role="tab" data-t="evidence">波及とエビデンス</button>
+    <button class="tab" role="tab" data-t="method">定義とプロンプト</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ========== 1. SUMMARY ========== -->
+<section class="panel" id="p-summary" role="tabpanel">
+  <div class="verdict">
+    <p>KPMGは「経済安全保障・地政学」で4社中首位です。サステナビリティと広義の経済安保は首位まで0.5ポイント以内、AIガバナンスは首位PwCとの差が32件で、Q1の調査リリース次第で逆転できる位置にあります。</p>
+    <p class="small">一方、サイバーはKPMGの報道量が多い反面、ネットセンチメントが−8.0と最も低く、脅威を伝える記事が多いことが背景にあります（記事見出しからの解釈を含みます）。</p>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+  <p class="small">各数値の右上の ⓘ を押すと、分子・分母を含む算出式をご確認いただけます。</p>
+
+  <h3>明日から動ける5つの示唆</h3>
+  <div class="insights">
+    <div class="ins">
+      <h3>① 地政学・経済安保は「守る」テーマです</h3>
+      <p>狭義（経済安全保障・地政学・輸出管理・重要物資）でKPMGは359件、4社内シェア38.5%で首位です。2位PwCは251件、デロイトは204件、EYは118件でした。</p>
+      <p class="do"><b>アクション：</b>首位を固定資産化するため、四半期ごとの地政学サーベイを定例化し、広報では「経済安保といえばKPMG」の一文を全リリースの定型補足に入れてください。</p>
     </div>
-    <h1>KPMGコンサルティング株式会社様<br>直近90日間 メディア・SNS動向インサイト</h1>
-    <p class="hero-sub">Meltwaterのリアルタイムデータ（MCP連携）をもとに、KPMGコンサルティング株式会社様に関する国内ニュース報道・SNS発話トレンド、論調構成、およびコーポレート広報／ソートリーダーシップ・マーケティング／採用ブランディングに向けた2027年Q1の活用テーマをまとめました。</p>
+    <div class="ins">
+      <h3>② 広義の経済安保は2件差で拮抗しています</h3>
+      <p>関税・米中・サプライチェーン・半導体まで広げると、PwC 891件に対してKPMG 889件で、2件差です。実務寄りの語彙ではPwCが並走しています。</p>
+      <p class="do"><b>アクション：</b>「関税×サプライチェーン再設計」の実務事例を1本出し、広義でも単独首位を取りにいきます（目標は広義1,000件、提案値）。</p>
+    </div>
+    <div class="ins">
+      <h3>③ AIは「量」でなく「角度」で勝つ局面です</h3>
+      <p>生成AI全般はデロイト5,886件に対してKPMG 2,730件、AIエージェントも1,675件対889件と差があります。一方、AIガバナンスはPwC 233件、KPMG 201件で、デロイトは96件にとどまります。</p>
+      <p class="do"><b>アクション：</b>正面の「AI活用」ではなく、「AIガバナンス×AI FinOps」（11月10日発表の新サービスが起点）で首位を狙います。</p>
+    </div>
+    <div class="ins">
+      <h3>④ サイバーは「脅威」から「解決策」へ見せ方を変えます</h3>
+      <p>サイバーはKPMG 950件でPwC 912件を上回り2位ですが、ネットセンチメントは−8.0でした。上位の否定的な記事は、脅威・被害を主題にした調査系報道でした。</p>
+      <p class="do"><b>アクション：</b>12月21日の「KPMG Cyber」新設を軸に、1月に“対処・防御”を主題にした発信を重ね、トーンを中立以上に引き上げます。</p>
+    </div>
+    <div class="ins">
+      <h3>⑤ 調査リリースが報道ピークを作っています</h3>
+      <p>報道が最も多かったのは11月9日の週（488件、完全週平均333件の約1.5倍）で、「KPMGグローバルCEO調査2026」の発表と重なります。9月28日の週（450件）は不正実態調査（Fraud Survey 2026）の発表週でした。</p>
+      <p class="do"><b>アクション：</b>調査は「発表日」だけでなく、地方紙・業界紙への配信を含む14日間の波及計画を設計してください。</p>
+    </div>
   </div>
 </section>
 
-<main class="wrap">
-  <section class="kpi-section" aria-label="要点KPI">
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点① ニュース報道件数</span>
-          <button type="button" class="info-btn" data-pop="pop1" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="media">3,763<small>件</small></div>
-        <div class="kpi-sub">全体の58.0% ・ 最大 2026/11/09週（437件）</div>
-        <div class="popover" id="pop1">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ニュース報道件数）</strong>
-          2026/09/25〜2026/12/24（JST）の90日間に、Meltwaterの日本国内ニュース・放送・RSS・ブログ等（メディア区分）で検索条件に一致した記事件数（doc count）＝3,763件。週次バケット14週の合計（3,763件）と一致。全体比＝3,763 ÷ 6,487 × 100 ＝ 58.0%。
-        </div>
-      </div>
+<!-- ========== 2. THEMES ========== -->
+<section class="panel" id="p-themes" role="tabpanel">
+  <h2>テーマ別・会話の入り口（CEP）別のシェア・オブ・ボイス</h2>
+  <p class="sub">各テーマで4社のうちどのファームが語られているかを、報道件数のシェアで比較しています。媒体の種別ではなく、「どんな場面でファーム名が思い出されるか」で切り分けています。</p>
 
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点② ソーシャル言及件数</span>
-          <button type="button" class="info-btn" data-pop="pop2" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="social">2,724<small>件</small></div>
-        <div class="kpi-sub">全体の42.0% ・ 主力 X (旧Twitter)（91.4%）</div>
-        <div class="popover" id="pop2">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ソーシャル言及件数）</strong>
-          同90日間に、日本国内の主要SNS（X・Instagram・YouTube・TikTok・ブログ・掲示板/Q&amp;A等）で検索条件に一致した公開投稿件数＝2,724件。週次バケット14週の合計（2,724件）と一致。主力プラットフォーム比率＝2,489 ÷ 2,724 × 100 ＝ 91.4%。
-        </div>
-      </div>
+  <div class="legend" id="legend"></div>
 
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点③ 総合センチメント</span>
-          <button type="button" class="info-btn" data-pop="pop3" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="pos">3.2<small>% ポジティブ</small></div>
-        <div class="kpi-sub">中立 94.8% ／ ネガティブ 2.0%</div>
-        <div class="popover" id="pop3">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（総合センチメント比率）</strong>
-          ニュース＋SNSのセンチメント判定済み件数（ポジティブ209＋ニュートラル6,144＋ネガティブ129＝6,482件）を分母とします。<br>
-          ポジティブ＝209 ÷ 6,482 × 100 ＝ 3.2%<br>
-          ニュートラル＝6,144 ÷ 6,482 × 100 ＝ 94.8%<br>
-          ネガティブ＝129 ÷ 6,482 × 100 ＝ 2.0%<br>判定なし（unknown）5件は分母から除外。
-        </div>
-      </div>
+  <div class="card">
+    <h3 style="margin-top:0">主要4テーマ <button class="i" data-k="sov" aria-label="算出式を表示">ⓘ</button></h3>
+    <div class="ladder" id="ladder-main"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">深掘りCEP（より具体的な場面） <button class="i" data-k="sov" aria-label="算出式を表示">ⓘ</button></h3>
+    <div class="ladder" id="ladder-sub"></div>
+    <p class="small" style="margin:12px 0 0">AIガバナンス、AIエージェント、サステナビリティ開示、量子は市場全体の報道量が小さいため、数件の違いでシェアが大きく動きます。</p>
+  </div>
 
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点④ 最大話題ピーク週</span>
-          <button type="button" class="info-btn" data-pop="pop4" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="peak">11/23<small>週</small></div>
-        <div class="kpi-sub">合計 694件（90日総計 6,487件）</div>
-        <div class="popover" id="pop4">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（最大話題ピーク週）</strong>
-          週次バケット（月曜始まり・JST）ごとにニュース件数＋SNS件数を合算し、最大の週を抽出。最大は2026/11/23週（694件、90日総計6,487件の10.7%）。ニュース単独の最大は2026/11/09週（437件）、SNS単独の最大は2026/11/23週（340件）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。
-        </div>
-      </div>
+  <h3>KPMGの「得意度」：全体シェアとの差（ポイント） <button class="i" data-k="over" aria-label="算出式を表示">ⓘ</button></h3>
+  <p class="sub" style="margin-bottom:12px">KPMGの全体シェアは17.7%です。各テーマでこれを上回るほど、そのテーマに強いと言えます。</p>
+  <div class="card" id="over"></div>
+
+  <h3>テーマ別ネットセンチメント <button class="i" data-k="net" aria-label="算出式を表示">ⓘ</button></h3>
+  <div class="tw"><table id="heat"></table></div>
+  <p class="small" style="margin-top:10px">ネットセンチメントは記事全体のトーンで、ファームへの評価そのものではありません。サイバーのように脅威を扱うテーマは、構造的にマイナスへ寄ります。</p>
+</section>
+
+<!-- ========== 3. WHITESPACE ========== -->
+<section class="panel" id="p-whitespace" role="tabpanel">
+  <h2>空白地帯とQ1の具体的なテーマ戦略</h2>
+  <p class="sub">首位との差（件数）と市場全体の報道量から、Q1に狙うテーマの優先順位を整理しました。目標値は実測値をもとにした提案です。</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">首位との距離（KPMG件数 ÷ 首位件数） <button class="i" data-k="gap" aria-label="算出式を表示">ⓘ</button></h3>
+    <div id="gaps"></div>
+  </div>
+
+  <h3>Q1 推奨テーマ戦略</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>優先</th><th>テーマ（想起させたい場面）</th><th>現在地（実測）</th><th>Q1目標（提案）</th><th>施策</th></tr></thead>
+    <tbody>
+      <tr class="kr"><td><b>A</b></td><td><b>AIガバナンス × AI FinOps</b><br><span class="small">AI投資の統制を問われたとき</span></td><td>KPMG 201件、首位PwC 233件（差32件）。デロイトは96件</td><td>四半期でPwCを上回る（235件以上）</td><td>AIガバナンス実態調査を1本発表し、経済・IT系媒体への寄稿を2本、Yahoo!ニュース配信を組み合わせます。11月10日のAI FinOps新サービスを事例として再利用します。</td></tr>
+      <tr class="kr"><td><b>B</b></td><td><b>経済安保 × 関税・サプライチェーン実務</b><br><span class="small">調達網を見直すとき</span></td><td>狭義は首位（359件）。広義はPwCと2件差（889対891）</td><td>広義で単独首位（1,000件）</td><td>地政学サーベイを定例化し、関税対応の実務事例と専門家コメントを週次で提供します。</td></tr>
+      <tr class="kr"><td><b>C</b></td><td><b>サステナ開示（SSBJ）× 人的資本</b><br><span class="small">開示対応の実務を考えるとき</span></td><td>サステナ全体は首位と17件差。開示語彙ではデロイト110件、KPMG 60件</td><td>開示語彙でKPMGを100件規模に</td><td>開示実務のQ&A型コンテンツと、上場企業向けの比較調査を発表します。</td></tr>
+      <tr><td><b>D</b></td><td><b>サイバー：脅威から対処へ</b><br><span class="small">被害を受けたときの次の一手</span></td><td>950件（2位）、ネットセンチメント−8.0</td><td>ネットセンチメントを0以上へ</td><td>「KPMG Cyber」の体制、対処事例、被害後の90日プランを軸にします。</td></tr>
+      <tr><td><b>E</b></td><td><b>量子・耐量子暗号</b><br><span class="small">将来技術のリスクを見たとき</span></td><td>全体328件と小さい市場。首位デロイト147件、KPMG 51件</td><td>実験的に1本（先行者の座を試す）</td><td>サイバーの文脈に載せ、量子耐性の観点を1本の寄稿で提示します。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>重点媒体の示唆</h3>
+  <div class="card">
+    <p style="margin-top:0">掲載媒体の上位12件では、<b>東洋経済オンライン（104件）に入ったのは4社中KPMGのみ</b>でした。一方、<b>朝日新聞</b>はデロイト286件、PwC 154件、EY 98件でそれぞれ上位に入り、KPMGは上位12媒体に入っていません（104件以下）。</p>
+    <p style="margin-bottom:0" class="do"><b>アクション：</b>東洋経済オンラインでは寄稿の連載化で優位を固め、朝日新聞には経済安保の専門家コメントを提供して差を詰めてください。</p>
+  </div>
+</section>
+
+<!-- ========== 4. CONTENT ========== -->
+<section class="panel" id="p-content" role="tabpanel">
+  <h2>報道の中身：株式・IR関連、採用関連、事業・ブランド報道</h2>
+  <p class="sub">KPMGコンサルティングを含む4ファームはいずれも非上場の専門家集団です。そのため、株式・IR関連語を含む報道は、投資家向け広報ではなく、顧客企業の決算・上場や監査をめぐる文脈でファーム名が言及された記事を示します（解釈）。</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">各ファームの報道を3つの視点で分解 <button class="i" data-k="split" aria-label="算出式を表示">ⓘ</button></h3>
+    <div class="split" id="split"></div>
+    <div class="legend" style="margin-top:14px">
+      <span style="--c:#6C7893">株式・IR関連語を含む</span>
+      <span style="--c:#C58B2E">採用・キャリア関連語を含む</span>
+      <span style="--c:var(--k)">上記いずれにも該当しない（事業・ブランド・PR）</span>
     </div>
-  </section>
+    <p class="small" style="margin:0">最初の2本は重複を含むため、3本の合計は100%を超えます。3本目は、株式・IR語も採用語も含まない記事の割合で、他の2つとは独立して算出しています。</p>
+  </div>
 
-  <section class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" data-tab="media" aria-selected="true">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="social" aria-selected="false">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="mcp" aria-selected="false">3. MCP活用＆年明けアクション</button>
+  <div class="insights" style="margin-top:14px">
+    <div class="ins">
+      <h3>事業・ブランド報道の比率は4社中最高です</h3>
+      <p>KPMGは61.9%で、デロイト55.2%、EY 55.1%、PwC 52.3%を上回りました。報道がソートリーダーシップ寄りで、就活・転職記事や株式文脈に埋もれにくい構造です。</p>
     </div>
-
-    <div class="tab-panel active" id="tab-media">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">ニュース露出 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/11/09週 437件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-media" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00338D" stop-opacity="0.24"/><stop offset="100%" stop-color="#00338D" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">125</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">250</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">375</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">500</text><path d="M44.0,163.7 L91.5,53.4 L139.1,63.9 L186.6,137.2 L234.2,92.8 L281.7,73.1 L329.2,130.7 L376.8,41.4 L424.3,79.0 L471.8,67.0 L519.4,116.6 L566.9,94.4 L614.5,78.1 L662.0,113.8 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-media)"/><path d="M44.0,163.7 L91.5,53.4 L139.1,63.9 L186.6,137.2 L234.2,92.8 L281.7,73.1 L329.2,130.7 L376.8,41.4 L424.3,79.0 L471.8,67.0 L519.4,116.6 L566.9,94.4 L614.5,78.1 L662.0,113.8" fill="none" stroke="#00338D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="163.7" r="4.5" fill="#fff" stroke="#00338D" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="40件"/><circle class="pt" cx="91.5" cy="53.4" r="4.5" fill="#fff" stroke="#00338D" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="398件"/><circle class="pt" cx="139.1" cy="63.9" r="4.5" fill="#fff" stroke="#00338D" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="364件"/><circle class="pt" cx="186.6" cy="137.2" r="4.5" fill="#fff" stroke="#00338D" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="126件"/><circle class="pt" cx="234.2" cy="92.8" r="4.5" fill="#fff" stroke="#00338D" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="270件"/><circle class="pt" cx="281.7" cy="73.1" r="4.5" fill="#fff" stroke="#00338D" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="334件"/><circle class="pt" cx="329.2" cy="130.7" r="4.5" fill="#fff" stroke="#00338D" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="147件"/><circle class="pt" cx="376.8" cy="41.4" r="4.5" fill="#fff" stroke="#00338D" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="437件"/><circle class="pt" cx="424.3" cy="79.0" r="4.5" fill="#fff" stroke="#00338D" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="315件"/><circle class="pt" cx="471.8" cy="67.0" r="4.5" fill="#fff" stroke="#00338D" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="354件"/><circle class="pt" cx="519.4" cy="116.6" r="4.5" fill="#fff" stroke="#00338D" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="193件"/><circle class="pt" cx="566.9" cy="94.4" r="4.5" fill="#fff" stroke="#00338D" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="265件"/><circle class="pt" cx="614.5" cy="78.1" r="4.5" fill="#fff" stroke="#00338D" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="318件"/><circle class="pt" cx="662.0" cy="113.8" r="4.5" fill="#fff" stroke="#00338D" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="202件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道センチメント構成（判定済み 3,758件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:2.4%"></div>
-              <div class="sent-neu" style="width:95.2%"></div>
-              <div class="sent-neg" style="width:2.3%"></div>
-            </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 2.4%（92件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 95.2%（3,579件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 2.3%（87件）</span>
-            </div><div class="chip-note">センチメント判定なし（unknown）5件は分母から除外</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">主要掲載メディア Top 6</div>
-          <div class="card-sub">直近90日間で露出の多かった掲載元（配信元表記の違いを統一して合算）</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">PR TIMES</span><span class="bar-val">223件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">みんなの経済新聞ネットワーク</span><span class="bar-val">203件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:91%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Note</span><span class="bar-val">129件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:58%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Excite エキサイト</span><span class="bar-val">119件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:53%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">BtoBプラットフォーム 業界チャネル</span><span class="bar-val">118件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:53%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Infoseekニュース</span><span class="bar-val">116件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:52%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道の主なキーワード</div>
-            <div class="chips"><span class="chip">テクノロジーコンサルティング <small>555</small></span><span class="chip">総合コンサルティングファーム <small>546</small></span><span class="chip">リスクコンサルティング <small>469</small></span><span class="chip">ビジネス変革 <small>165</small></span><span class="chip">kpmgコンサルティング <small>143</small></span><span class="chip">データ関連アドバイザリー <small>106</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">メディア分析の主要インサイト（コーポレート広報／ソートリーダーシップ・マーケティング／採用ブランディング向け）</div>
-        <ul class="takeaways"><li>ニュース報道は90日間で<strong>3,763件</strong>、最大週は<strong>2026/11/09週（437件）</strong>。報道センチメントはポジティブ 2.4%（92件）／ニュートラル 95.2%（3,579件）／ネガティブ 2.3%（87件）（判定済み3,758件が分母）。</li><li>ニュース露出のピークは<strong>11/9週（437件）</strong>。「KPMGグローバルCEO調査2026」の発表（11/9）、AIコスト適正化（AI FinOps）支援サービスの開始（11/10）、各種セミナー告知などが重なりました。</li><li>主要掲載元の最多は<strong>PR TIMES（223件）</strong>。12月下旬には、中城湾港・沖縄県の物流調査や松江市の交通空白解消事業への参画、「KPMG Cyber」新設（500人規模、AI活用のサイバー防御支援）が報じられています。</li><li>コーポレート広報部門にとっては、調査レポート・公共分野の案件・サイバー領域の組織強化という3系統の発信が報道の柱です。系統ごとに媒体の違いを見て、Q1の発信計画に反映できます。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-media" aria-expanded="false">根拠と事例を見る（実記事 5件）</button>
-        <div class="ev-drawer" id="ev-media"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">TBS NEWS DIG</span><span class="ev-date">2026/12/23</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">KPMGコンサルティング、「中城湾港の物流生産性向上に向けた調査・検討事業」に参画</div>
-          <p class="ev-excerpt">KPMGコンサルティング株式会社 KPMGコンサルティング株式会社 -那覇港との機能分担および中城湾港の港湾物流機能強化に向けた検討を支援- KPMGコンサルティング株式会社（本社：東京都千代田区、代表取締役：佐渡 誠、関 穣、田口 篤、以下、KPMGコンサル…</p>
-          <a class="ev-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3178062?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">TBS NEWS DIG</span><span class="ev-date">2026/12/23</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">KPMGコンサルティング、「沖縄県内の次世代物流拠点整備及び先進物流倉庫導入可能性調査」に参画</div>
-          <p class="ev-excerpt">KPMGコンサルティング株式会社 KPMGコンサルティング株式会社 -冷凍・冷蔵倉庫を中心とする保管機能の現状・課題と次世代物流倉庫整備のあり方を検討- KPMGコンサルティング株式会社（本社：東京都千代田区、代表取締役：佐渡 誠、関 穣、田口 篤、以下、KP…</p>
-          <a class="ev-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3178061?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">Yahoo!ニュース Japan</span><span class="ev-date">2026/12/21</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">KPMGジャパン、横断組織「KPMG Cyber」を新設--AI活用でサイバーセキュリティの変革を支援</div>
-          <p class="ev-excerpt">KPMGジャパンは12月21日、企業のサイバーセキュリティ変革を包括的に支援する横断組織「KPMG Cyber」を新設すると発表した。 KPMGアドバイザリーホールディングスを中心として、KPMGコンサルティング、あずさ監査法人、KPMG Forensic＆R…</p>
-          <a class="ev-link" href="https://news.yahoo.co.jp/articles/cdbc04841a4f63f7beef2ea4beb4349e3ac7870f" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">TBS NEWS DIG</span><span class="ev-date">2026/12/22</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">KPMGコンサルティング、「松江交通空白解消・地域経営育成事業」に参画</div>
-          <p class="ev-excerpt">KPMGコンサルティング株式会社 KPMGコンサルティング株式会社 -データ活用と関係者連携を通じ、持続可能な地域交通を担う人材・組織の育成を支援- KPMGコンサルティング株式会社（本社：東京都千代田区、代表取締役：佐渡 誠、関 穣、田口 篤、以下、KPMG…</p>
-          <a class="ev-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3174691?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">TBS NEWS DIG</span><span class="ev-date">2026/12/17</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">KPMGコンサルティング、AI活用を基点としたエンタープライズアーキテクチャ変革支援サービスの提供を開始</div>
-          <p class="ev-excerpt">KPMGコンサルティング株式会社 KPMGコンサルティング株式会社 -AI活用を前提として、企業全体のビジネス・IT構造を再設計- KPMGコンサルティング株式会社（本社：東京都千代田区、代表取締役：佐渡 誠、関 穣、田口 篤、以下、KPMGコンサルティング）…</p>
-          <a class="ev-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3164024?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div></div></div>
-      </div>
+    <div class="ins">
+      <h3>採用関連の比率は最も低い一方で、媒体としては目立ちます</h3>
+      <p>KPMGの採用関連は20.9%で4社最低でした。ただし、KPMGの上位媒体の2位は個人投稿サービスの「note」（144件）で、確認できた高リーチ投稿には企業研究や面接対策の記事が目立ちました。</p>
+      <p class="do" style="font-size:13.5px"><b>アクション：</b>採用広報と専門発信の動線を分け、noteなどの一般投稿が検索で専門発信を押し下げていないかを月次で確認してください。</p>
     </div>
-
-    <div class="tab-panel" id="tab-social">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">SNS言及 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/11/23週 340件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-social" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0091DA" stop-opacity="0.24"/><stop offset="100%" stop-color="#0091DA" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">97</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">194</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">291</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">388</text><path d="M44.0,158.5 L91.5,114.9 L139.1,89.5 L186.6,100.6 L234.2,99.8 L281.7,97.8 L329.2,122.4 L376.8,79.9 L424.3,83.1 L471.8,41.1 L519.4,114.9 L566.9,83.9 L614.5,85.9 L662.0,110.5 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-social)"/><path d="M44.0,158.5 L91.5,114.9 L139.1,89.5 L186.6,100.6 L234.2,99.8 L281.7,97.8 L329.2,122.4 L376.8,79.9 L424.3,83.1 L471.8,41.1 L519.4,114.9 L566.9,83.9 L614.5,85.9 L662.0,110.5" fill="none" stroke="#0091DA" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="158.5" r="4.5" fill="#fff" stroke="#0091DA" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="44件"/><circle class="pt" cx="91.5" cy="114.9" r="4.5" fill="#fff" stroke="#0091DA" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="154件"/><circle class="pt" cx="139.1" cy="89.5" r="4.5" fill="#fff" stroke="#0091DA" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="218件"/><circle class="pt" cx="186.6" cy="100.6" r="4.5" fill="#fff" stroke="#0091DA" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="190件"/><circle class="pt" cx="234.2" cy="99.8" r="4.5" fill="#fff" stroke="#0091DA" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="192件"/><circle class="pt" cx="281.7" cy="97.8" r="4.5" fill="#fff" stroke="#0091DA" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="197件"/><circle class="pt" cx="329.2" cy="122.4" r="4.5" fill="#fff" stroke="#0091DA" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="135件"/><circle class="pt" cx="376.8" cy="79.9" r="4.5" fill="#fff" stroke="#0091DA" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="242件"/><circle class="pt" cx="424.3" cy="83.1" r="4.5" fill="#fff" stroke="#0091DA" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="234件"/><circle class="pt" cx="471.8" cy="41.1" r="4.5" fill="#fff" stroke="#0091DA" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="340件"/><circle class="pt" cx="519.4" cy="114.9" r="4.5" fill="#fff" stroke="#0091DA" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="154件"/><circle class="pt" cx="566.9" cy="83.9" r="4.5" fill="#fff" stroke="#0091DA" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="232件"/><circle class="pt" cx="614.5" cy="85.9" r="4.5" fill="#fff" stroke="#0091DA" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="227件"/><circle class="pt" cx="662.0" cy="110.5" r="4.5" fill="#fff" stroke="#0091DA" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="165件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNSセンチメント構成（判定済み 2,724件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:4.3%"></div>
-              <div class="sent-neu" style="width:94.2%"></div>
-              <div class="sent-neg" style="width:1.5%"></div>
-            </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 4.3%（117件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 94.2%（2,565件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 1.5%（42件）</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">プラットフォーム別シェア</div>
-          <div class="card-sub">直近90日間のSNS言及のプラットフォーム内訳</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">X (旧Twitter)</span><span class="bar-val">2,489件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">YouTube</span><span class="bar-val">118件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:5%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">掲示板・Q&amp;A</span><span class="bar-val">63件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Bluesky</span><span class="bar-val">28件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Instagram</span><span class="bar-val">15件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">ブログ</span><span class="bar-val">11件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNS上の主な話題キーワード</div>
-            <div class="chips"><span class="chip">kpmgコンサルティング <small>304</small></span><span class="chip">pwcコンサルティング <small>138</small></span><span class="chip">アビームコンサルティング <small>131</small></span><span class="chip">平均年収ランキング <small>110</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">ソーシャル分析の主要インサイト（コーポレート広報／ソートリーダーシップ・マーケティング／採用ブランディング向け）</div>
-        <ul class="takeaways"><li>SNS言及は90日間で<strong>2,724件</strong>、最大週は<strong>2026/11/23週（340件）</strong>。X (旧Twitter)が2,489件（91.4%）で最多。SNSセンチメントはポジティブ 4.3%（117件）／ニュートラル 94.2%（2,565件）／ネガティブ 1.5%（42件）。</li><li>SNS言及のピークは<strong>11/23週（340件）</strong>。就活の選考締切一覧や就職偏差値・Tier系の投稿にKPMGが名を連ねるケースが多く、企業そのものの話題というより就職市場での比較文脈が中心でした。</li><li>プラットフォームは<strong>X (旧Twitter)が91.4%</strong>。頻出語には「PwCコンサルティング」「アビームコンサルティング」など競合名や「平均年収ランキング」が含まれ、比較・待遇の文脈が目立ちます。</li><li>採用ブランディング部門にとっては、候補者が競合と比較しながら情報収集している実態が見える点が重要です。ソートリーダーシップ担当は、調査レポートやサイバー領域の発信が就活文脈の外でどれだけ語られているかを分けて見る必要があります。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-social" aria-expanded="false">根拠と事例を見る（実投稿 5件・個人名は匿名化済）</button>
-        <div class="ev-drawer" id="ev-social"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/11/08</span><span>Eng 5</span><span class="pill pos">ポジティブ</span></div>
-          <p class="ev-excerpt">【KPMGコンサルティングとKPMG FASを比較】 年収は平均・中央値ともにKPMG FASが上回り、総合評価・待遇満足度・仕事のやりがいも高い。一方、WLBや人間関係・風通しの良さはKPMGコンサルティングが上回る。 （KPMGコンサルティング｜KPMG FAS） ■年収 ・平均：1,006万円…</p>
-          <a class="ev-link" href="https://x.com/OpenMoney_JP/status/2119263953402392606" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/18</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">KPMGジャパン、「第26回KPMGグローバル自動車業界調査2026（日本版）および第5回日本における消費者調査」を発表</p>
-          <a class="ev-link" href="https://x.com/PRTIMES_BIZ/status/2133794896725282982" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/17</span><span>Eng 4</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">【内定者Tips｜KPMGコンサルティング】 27卒向けKPMGコンサルティングの対策資料から、ESの志望動機の書き方。 「志望動機は「なぜコンサルか」「なぜKPMGか」を明確に分けて記述し、他社では得られない機会に触れる。」 インターン・本選考の流れと各選考の対策は、体験記全文で配布しています。…</p>
-          <a class="ev-link" href="https://x.com/career_tabi1/status/2133540216887779829" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/22</span><span>Eng 14</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">KPMGがサイバーセキュリティの変革を包括的に支援する横断組織「KPMG Cyber」を新設。 KPMGグループから500名規模のサイバーセキュリティの専門人材を結集させた、アドバイザリー領域における横断組織とのこと。 ■特徴 ・AIで「守り方」を変革 ・グローバル×高度なセキュリティが求められる領…</p>
-          <a class="ev-link" href="https://x.com/mr_grayhair/status/2135183245260267522" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">Bluesky</span><span>一般ユーザー</span><span class="ev-date">2026/12/22</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">KPMGコンサルティングが松江市の交通課題解決に向けた取り組みを開始 #島根県 #松江市 #KPMGコンサルティング #交通空白解消 KPMGコンサルティングが松江市の交通空白解消に参画し、地域経営を育成する事業を推進。データ活用で持続可能な交通確保を目指す。</p>
-          <a class="ev-link" href="https://bsky.app/profile/new3rd.bsky.social/post/3n5a32ihd572v" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div></div></div>
-      </div>
+    <div class="ins">
+      <h3>株式・IR語を含む記事は27.0%で、トーンは−5.1です</h3>
+      <p>KPMGのIR関連語を含む1,153件のネットセンチメントは−5.1でした。同期間には、豪ANZグループがKPMGとの57年続く契約を打ち切ったとの報道（10月2日）もあり、監査・ガバナンス領域の報道が全体の印象に影響し得ます（一例であり、全体の要因を断定するものではありません）。</p>
     </div>
+  </div>
+</section>
 
-    <div class="tab-panel" id="tab-mcp">
-      <div class="card">
-        <div class="card-title">想定活用部門別・Q1活用ポイント</div>
-        <div class="card-sub">経営・デジタルコンサルティング｜コーポレート広報／ソートリーダーシップ・マーケティング／採用ブランディング部門向け　｜　直近90日間の実データ（ニュース最大 2026/11/09週・SNS最大 2026/11/23週）に基づく部門別の活用ポイント</div>
-        <div class="dept-grid"><div class="dept-card"><div class="dept-name">コーポレート広報部門</div><p class="dept-text">自治体・港湾の調査事業への参画（中城湾港、沖縄県、松江市）や「KPMG Cyber」新設など、案件・組織ニュースの掲載媒体と広がりを把握する。</p></div><div class="dept-card"><div class="dept-name">ソートリーダーシップ・マーケティング部門</div><p class="dept-text">「KPMGグローバルCEO調査2026」や自動車業界調査など調査レポートの引用状況を追い、経営層向け発信テーマの優先順位づけに使う。</p></div><div class="dept-card"><div class="dept-name">採用ブランディング部門</div><p class="dept-text">SNSでは就活の締切一覧・就職偏差値Tier・年収比較など、求職者目線の言及が多い。候補者がKPMGコンサルティングをどう位置づけているかを把握する。</p></div></div>
-      </div>
+<!-- ========== 5. EVIDENCE ========== -->
+<section class="panel" id="p-evidence" role="tabpanel">
+  <h2>報道の波及とエビデンス</h2>
+  <p class="sub">週次推移から報道のピークを特定し、同じ週の上位記事で背景を確認しました。</p>
 
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">Meltwater MCP × 生成AI 部門別プロンプト例</div>
-        <div class="card-sub">部門ごとに、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです（KPMGコンサルティング株式会社の直近90日間の話題に基づく）</div>
-        <div class="mcp-grid"><div class="mcp-card">
-          <div class="mcp-num">Q1</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【コーポレート広報部門向け】</span>
-            <p class="mcp-q">直近90日のKPMGコンサルティングのニュース報道を、調査レポート・公共/自治体案件・サイバー/AIサービス・その他に分類し、分類ごとの件数と主要掲載媒体を出して</p>
-            <button type="button" class="copy-btn" data-copy="直近90日のKPMGコンサルティングのニュース報道を、調査レポート・公共/自治体案件・サイバー/AIサービス・その他に分類し、分類ごとの件数と主要掲載媒体を出して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q2</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【ソートリーダーシップ・マーケティング部門向け】</span>
-            <p class="mcp-q">「KPMGグローバルCEO調査2026」や自動車業界調査などKPMGの調査レポートが、どの媒体・投稿で引用されているかを整理し、引用時の論点を要約して</p>
-            <button type="button" class="copy-btn" data-copy="「KPMGグローバルCEO調査2026」や自動車業界調査などKPMGの調査レポートが、どの媒体・投稿で引用されているかを整理し、引用時の論点を要約して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q3</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【採用ブランディング部門向け】</span>
-            <p class="mcp-q">KPMGコンサルティングに関するSNS投稿のうち就活・転職・年収に関するものを抽出し、競合コンサルとの比較で言及される強み・懸念を要約して</p>
-            <button type="button" class="copy-btn" data-copy="KPMGコンサルティングに関するSNS投稿のうち就活・転職・年収に関するものを抽出し、競合コンサルとの比較で言及される強み・懸念を要約して">プロンプトをコピー</button>
-          </div>
-        </div></div>
-      </div>
+  <h3 style="margin-top:0">週次の報道件数（日本国内ニュース）<button class="i" data-k="trend" aria-label="算出式を表示">ⓘ</button></h3>
+  <div class="legend" id="legend2"></div>
+  <div class="chartbox"><svg id="trend" viewBox="0 0 900 320" role="img" aria-label="4社の週次報道件数の折れ線グラフ"></svg></div>
+  <p class="small" style="margin-top:8px">週は月曜起点で表示しています。<b>2026/09/21週</b>は9/25〜9/27のみ、<b>2026/12/21週</b>は12/21〜12/24（実行日・一部時間帯）のみの部分週で、実際より低く見えます。</p>
 
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">今後の注目点（2027年Q1に向けた部門別ウォッチ項目）</div>
-        <ul class="watch-list"><li>コーポレート広報部門：自治体・港湾の調査事業への参画（中城湾港、沖縄県、松江市）や「KPMG Cyber」新設など、案件・組織ニュースの掲載媒体と広がりを把握する。</li><li>ソートリーダーシップ・マーケティング部門：「KPMGグローバルCEO調査2026」や自動車業界調査など調査レポートの引用状況を追い、経営層向け発信テーマの優先順位づけに使う。</li><li>採用ブランディング部門：SNSでは就活の締切一覧・就職偏差値Tier・年収比較など、求職者目線の言及が多い。</li></ul>
-        <div class="method-box">
-          <strong>調査方法と出典</strong><br>
-          Meltwaterのリアルタイムデータ（MCP経由）を用いて集計しています。対象期間：2026年9月25日〜2026年12月24日（JST）／対象市場：日本市場（JP）。週次バケットは月曜始まり（JST）で、グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」です。根拠欄は対象企業との関連が確認できる実記事・実投稿から選定しています。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。
-          <code>検索クエリ：(&quot;KPMGコンサルティング&quot; OR &quot;KPMG Consulting&quot; OR (&quot;KPMG&quot; AND (&quot;ジャパン&quot; OR &quot;DX&quot; OR &quot;AI&quot; OR &quot;コンサルティング&quot;)))</code>
-        </div>
-      </div>
+  <div class="insights" style="margin-top:18px">
+    <div class="ins">
+      <h3>ピーク：2026/11/09週（488件）</h3>
+      <p>同週の上位記事は、KPMGグローバルCEO調査2026の発表、AIコスト適正化（AI FinOps）支援サービスの提供開始、KPMG中国会長のAI発言、九州電力との実証事業などでした。調査リリースとサービス発表が同じ週に重なっています。</p>
     </div>
-  </section>
+    <div class="ins">
+      <h3>第2のピーク：2026/09/28週（450件）</h3>
+      <p>不正実態調査（Fraud Survey 2026）の発表、IDC 2026 Services CSAT Awardの受賞、Coupaとのアライアンス契約が重なりました。同じ週には、ANZグループの契約打ち切りという否定的な報道もありました。</p>
+    </div>
+  </div>
+
+  <h3>掲載された主な記事（KPMG・直近90日）</h3>
+  <div class="card"><ul class="ev" id="ev"></ul></div>
+
+  <h3>掲載媒体の上位12（媒体名別・件数） <button class="i" data-k="outlet" aria-label="算出式を表示">ⓘ</button></h3>
+  <div class="cols" id="outlets"></div>
+  <p class="small" style="margin-top:8px">上位は、プレスリリース配信や転載ポータルが多くを占めます。一次媒体（日経、東洋経済など）への直接露出は、今回の上位12媒体では東洋経済オンラインのKPMGのみ確認できました。日経電子版は上位12に現れておらず、収録範囲の影響の可能性があるため、別途の確認をおすすめします。</p>
+</section>
+
+<!-- ========== 6. METHOD ========== -->
+<section class="panel" id="p-method" role="tabpanel">
+  <h2>定義と、明日から試せるプロンプト</h2>
+
+  <h3 style="margin-top:0">明日そのまま試せるプロンプト3選</h3>
+
+  <div class="pr">
+    <h3>① テーマ別SOVの週次ウォッチ</h3>
+    <pre id="pr1">直近28日間の日本国内ニュースで、KPMG・デロイト・PwC・EYの4社について、次のテーマ別に報道件数とネットセンチメントを比較してください。テーマは「AIガバナンス」「AIエージェント」「経済安全保障・地政学」「サステナビリティ開示」「サイバー対処」です。媒体の種別によるシェアは使わず、テーマ（会話の入り口）別のシェア・オブ・ボイスと、前の28日間との差を表にして、KPMGが首位との差を詰められそうなテーマを3つ挙げてください。ファーム名の定義は4社で同じ検索条件にそろえてください。</pre>
+    <button class="cp" data-c="pr1">コピーする</button>
+  </div>
+
+  <div class="pr">
+    <h3>② 調査リリースの波及トレース</h3>
+    <pre id="pr2">KPMGが先月発表した調査リリースについて、発表後14日間の二次報道を追跡してください。日別の報道件数、Yahoo!ニュース・地方紙・業界紙への転載の広がり、見出しの切り口（脅威、実態、提言など）、ネガティブ・ポジティブの比率を整理し、波及が弱かった日と次に打つべき追加施策を提案してください。引用する記事には、媒体名と掲載日を付けてください。</pre>
+    <button class="cp" data-c="pr2">コピーする</button>
+  </div>
+
+  <div class="pr">
+    <h3>③ 次の四半期のホワイトスペース探索</h3>
+    <pre id="pr3">来四半期の寄稿・登壇・調査テーマ候補として「生成AI」「サイバー」「サステナビリティ開示」「経済安全保障」「量子」から、各テーマについて直近90日のBig4の報道件数、先行ファーム、KPMGとの差、報道で多用されている特徴的なキーフレーズを抽出してください。そのうえで、報道量がまだ小さく、かつ当社の専門性で先行できそうなテーマを3つ、狙うべき媒体と発信形式（調査、寄稿、事例）とともに提案してください。</pre>
+    <button class="cp" data-c="pr3">コピーする</button>
+  </div>
+
+  <hr class="rule">
+  <h3>集計の定義と限界</h3>
+  <div class="card">
+    <p style="margin-top:0"><b>期間・対象：</b>2026/09/25〜2026/12/24（JST）、日本国内のニュース（オンライン・紙面・アプリ）。SNSの投稿は集計に含めていません。</p>
+    <p><b>ファーム名の定義：</b>KPMG＝「KPMG」を含む記事（KPMGコンサルティング、KPMGジャパン、グローバル、監査法人を含むグループ全体）。デロイト＝「デロイト」または「Deloitte」。PwC＝「PwC」。EY＝「EYストラテジー」「EY Japan」「EYジャパン」「EY新日本」「EY Strategy」「EYパルテノン」のいずれか（「EY」単独は誤検出が多いため除外）。EYは定義が狭いため、件数は他社より小さく出ます。</p>
+    <p><b>テーマの定義：</b>各テーマは語彙の一致で判定しています（例：生成AIは「生成AI／AI／人工知能／LLM／AIエージェント」、サイバーは「サイバー／セキュリティ／ランサムウェア／サイバー攻撃／情報漏洩」など）。語彙が広いテーマでは、関連性の薄い記事が含まれる可能性があります。</p>
+    <p><b>シェアの分母：</b>テーマ内の4社の件数合計です。1記事が複数社に言及すると重複して数えるため、分母は延べ件数です。</p>
+    <p><b>コンサルティング名義の件数（参考）：</b>KPMGコンサルティング 2,023件、PwCコンサルティング 1,893件、EYストラテジー・アンド・コンサルティング 1,660件、デロイト トーマツ コンサルティング 525件。デロイトは「デロイト トーマツ」など略称で報じられることが多く、名義検索では過小になるため参考値です。</p>
+    <p style="margin-bottom:0"><b>限界：</b>センチメントは記事単位の自動判定で、ファームへの評価とは限りません。リーチは媒体の潜在到達数で、実際の閲読数ではありません。本レポートは社内検討用のドラフトであり、外部共有の前に担当者による確認が必要です。</p>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  <div class="wrap foot-in">
-    <span>データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</span>
-    <span>KPMGコンサルティング株式会社</span>
+  <div class="wrap">
+    <p>出典：Meltwater｜日本国内ニュース（オンライン・紙面・アプリ）｜2026/09/25〜2026/12/24（JST）｜対象4社の合計延べ件数 24,133件</p>
+    <p>実測値は件数・ネットセンチメント・リーチ・媒体名別件数です。「解釈」「提案」と記した記述は、実測値をもとにした推論・提案であり、実測値ではありません。</p>
   </div>
 </footer>
 
+<div id="calc" role="dialog" aria-modal="true" aria-labelledby="calcT">
+  <div class="box">
+    <h4 id="calcT"></h4>
+    <div id="calcB"></div>
+    <button class="close" id="calcX">閉じる</button>
+  </div>
+</div>
+
 <script>
-(function() {
-  var tabBtns = document.querySelectorAll('.tab-btn');
-  var tabPanels = document.querySelectorAll('.tab-panel');
-  tabBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var target = btn.getAttribute('data-tab');
-      tabBtns.forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-      tabPanels.forEach(function(p) { p.classList.remove('active'); });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      var panel = document.getElementById('tab-' + target);
-      if (panel) panel.classList.add('active');
-    });
+(function(){
+/* ---------- DATA (Meltwater実測) ---------- */
+var FIRMS=[
+ {id:'K',name:'KPMG',cls:'k',color:'var(--k)'},
+ {id:'D',name:'デロイト',cls:'d',color:'var(--d)'},
+ {id:'P',name:'PwC',cls:'p',color:'var(--p)'},
+ {id:'E',name:'EY',cls:'e',color:'var(--e)'}
+];
+var TOT={K:4277,D:10106,P:6384,E:3366};
+var REACH={K:35309957317,D:77417955639,P:61042446679,E:20525013518};
+var NET={K:1.08,D:3.07,P:1.30,E:5.53};
+var MAIN=[
+ {n:'経済安全保障・地政学（広義）',cep:'関税・米中・調達網・半導体を考えるとき',v:{K:889,D:634,P:891,E:368},s:{K:0.11,D:0.63,P:-0.67,E:1.63}},
+ {n:'サステナビリティ／ESG',cep:'脱炭素・人的資本・開示に対応するとき',v:{K:1013,D:1030,P:869,E:651},s:{K:0.59,D:1.75,P:9.55,E:14.90}},
+ {n:'サイバーセキュリティ',cep:'攻撃や情報漏洩に備える・対処するとき',v:{K:950,D:2096,P:912,E:435},s:{K:-8.00,D:0.24,P:0.77,E:2.07}},
+ {n:'生成AI・DX',cep:'AI導入・活用を検討するとき',v:{K:2730,D:5886,P:3661,E:2189},s:{K:1.83,D:2.89,P:2.79,E:4.29}}
+];
+var SUB=[
+ {n:'経済安全保障・地政学（狭義）',cep:'経済安保・地政学・輸出管理・重要物資を問われるとき',v:{K:359,D:204,P:251,E:118}},
+ {n:'AIガバナンス',cep:'AIの規制・倫理・統制を問われるとき',v:{K:201,D:96,P:233,E:127}},
+ {n:'サステナ開示（SSBJ・ISSB）',cep:'開示基準への対応実務を考えるとき',v:{K:60,D:110,P:58,E:39}},
+ {n:'AIエージェント',cep:'エージェント型AIの導入を考えるとき',v:{K:889,D:1675,P:1157,E:285}},
+ {n:'量子・耐量子暗号',cep:'将来技術のリスクを見るとき',v:{K:51,D:147,P:61,E:69}}
+];
+var GRAND=TOT.K+TOT.D+TOT.P+TOT.E; /* 24133 */
+var KSOV=TOT.K/GRAND*100;
+var WEEKS=['9/21','9/28','10/5','10/12','10/19','10/26','11/2','11/9','11/16','11/23','11/30','12/7','12/14','12/21'];
+var WK={
+ K:[46,450,406,154,287,354,169,488,356,398,230,353,351,235],
+ D:[167,810,776,704,582,617,613,915,951,801,977,757,933,503],
+ P:[122,962,486,339,435,530,324,560,351,358,334,626,722,235],
+ E:[27,218,229,315,275,242,249,256,347,211,199,258,412,128]
+};
+var SPLIT={ /* 株式・IR / 採用 / それ以外(排他) */
+ K:{ir:1153,car:892,cln:2649},D:{ir:2670,car:2516,cln:5575},P:{ir:1940,car:1605,cln:3339},E:{ir:846,car:923,cln:1855}
+};
+var OUT={
+ K:[['みんなの経済新聞ネットワーク',220],['note',144],['Infoseekニュース',129],['PR TIMES（Dow Jones配信）',129],['Excite',128],['BtoBプラットフォーム 業界チャネル',127],['iza',115],['産経新聞',114],['@DIME',108],['PR TIMES',107],['とれまがニュース',104],['東洋経済オンライン',104]],
+ D:[['みんなの経済新聞ネットワーク',628],['BtoBプラットフォーム 業界チャネル',364],['Infoseekニュース',360],['PR TIMES（Dow Jones配信）',357],['Excite',350],['PR TIMES',324],['iza',318],['産経新聞',317],['とれまがニュース',302],['@DIME',301],['朝日新聞',286],['Straight Press',274]],
+ P:[['note',299],['みんなの経済新聞ネットワーク',219],['Infoseekニュース',215],['PR TIMES（Dow Jones配信）',182],['BtoBプラットフォーム 業界チャネル',172],['Excite',167],['朝日新聞（Dow Jones配信）',154],['iza',146],['PR TIMES',144],['産経新聞',142],['とれまがニュース',139],['Mapion',137]],
+ E:[['みんなの経済新聞ネットワーク',151],['Infoseekニュース',122],['Excite',117],['朝日新聞',98],['BtoBプラットフォーム 業界チャネル',96],['とれまがニュース',87],['PR TIMES（Dow Jones配信）',82],['Mapion',80],['ジョルダンニュース',78],['PR TIMES',78],['SEOTOOLSニュース',78],['@DIME',77]]
+};
+var EVID=[
+ ['12/21','KPMGジャパン、横断組織「KPMG Cyber」を新設--AI活用でサイバーセキュリティの変革を支援','https://news.yahoo.co.jp/articles/cdbc04841a4f63f7beef2ea4beb4349e3ac7870f','Yahoo!ニュース'],
+ ['12/18','KPMGコンサルティング、AI基点のエンタープライズアーキテクチャー再構築を支援','https://news.yahoo.co.jp/articles/1c3586b4f6ce5a5bc2dba12d7b4dd2138aa36e86','Yahoo!ニュース'],
+ ['12/7','KPMGコンサルティング、データ保有・利用・アクセス管理のリスクを早期に可視化する新サービス','https://news.yahoo.co.jp/articles/1299666b00ee94e2a7ee15036ff3f36b957c4514','Yahoo!ニュース'],
+ ['12/5','取引先経由に最大リスク 大手14％でサイバー被害（KPMG関連記事として収録）','https://news.yahoo.co.jp/articles/fdfe0a701500c142f6012d22f1a43aa663e214e7','Yahoo!ニュース'],
+ ['11/13','日本企業の9割弱がセキュリティ人材不足--海外子会社管理にも遅れ、KPMG調査','https://news.yahoo.co.jp/articles/57100ee4148defad23f227b3c6e0f50a8ff46a2f','Yahoo!ニュース'],
+ ['11/10','KPMGジャパン、AIの投資対効果を高めるAIコスト適正化（AI FinOps）支援サービスの提供開始',null,'Meltwater収録記事（プレスリリース配信）'],
+ ['11/9','「KPMGグローバルCEO調査2026」を発表',null,'Meltwater収録記事（プレスリリース配信）'],
+ ['10/21','サイバー攻撃が急拡大、言葉で判別難しく／KPMG調査',null,'Meltwater収録記事（業界紙）'],
+ ['10/16','深刻化するサイバー攻撃…背景にAIの進化？ 「無防備な部屋を24時間探し続ける」専門家に聞く現状と対策','https://news.yahoo.co.jp/articles/abb2504e09171613e7694623f7bcf36ae4bd6aca','Yahoo!ニュース'],
+ ['10/2','ANZグループ、KPMGとの57年続いた契約打ち切り－豪議会が疑惑調査','https://www.bloomberg.com/jp/news/articles/2026-10-02/TM9HJKKGIFPR00','Bloomberg'],
+ ['9/30','KPMGコンサルティング、Coupa と運用保守に係るアライアンス契約を締結','https://www.zaikei.co.jp/releases/3638618/','財経新聞（Coupaのリリース）'],
+ ['9/28','KPMG Forensic & Risk Advisory、日本企業の不正に関する実態調査（Fraud Survey 2026）を発表',null,'Meltwater収録記事（プレスリリース配信）']
+];
+var INFO={
+ sov:['シェア・オブ・ボイス（SOV）の算出式','<div class="f">KPMGのSOV（%）＝ KPMGの該当テーマ件数 ÷（KPMG＋デロイト＋PwC＋EYの該当テーマ件数の合計）× 100</div><p style="margin-top:8px">例：経済安保・地政学（狭義）＝ 359 ÷（359＋204＋251＋118）＝ 359 ÷ 932 ＝ 38.5%。1記事が複数社に言及する場合は重複して数えるため、分母は延べ件数です。媒体種別ではなく、テーマ（会話の入り口）の語彙で切り分けています。</p>'],
+ over:['得意度（全体シェアとの差）','<div class="f">得意度（pt）＝ KPMGの該当テーマSOV（%）− KPMGの全体シェア（%）<br>KPMGの全体シェア ＝ 4,277 ÷ 24,133 ＝ 17.7%</div><p style="margin-top:8px">24,133は4社（KPMG 4,277、デロイト 10,106、PwC 6,384、EY 3,366）の延べ件数の合計です。プラスが大きいほど、KPMGがそのテーマで全体より強く語られていることを示します。</p>'],
+ net:['ネットセンチメントの算出式','<div class="f">ネットセンチメント ＝（ポジティブ件数 − ネガティブ件数）÷ 該当する全件数 × 100</div><p style="margin-top:8px">分母にはニュートラルと未判定の記事を含みます（除外していません）。範囲は−100〜+100です。記事全体のトーンであり、ファームへの評価そのものではありません。</p>'],
+ gap:['首位との距離の算出式','<div class="f">距離（%）＝ KPMGの該当テーマ件数 ÷ 首位ファームの該当テーマ件数 × 100<br>差（件）＝ 首位件数 − KPMG件数</div><p style="margin-top:8px">例：AIガバナンス＝ 201 ÷ 233 ＝ 86.3%、差は32件。KPMGが首位のテーマは、2位との比で表示しています。</p>'],
+ split:['報道の分解の算出式','<div class="f">株式・IR関連率 ＝ 「株価・決算・株主・上場・銘柄・配当・業績予想・投資家」のいずれかを含む記事数 ÷ ファームの全記事数<br>採用関連率 ＝ 「就活・選考・面接・転職・採用・ケース面接・年収・新卒・インターン・企業研究」のいずれかを含む記事数 ÷ 全記事数<br>事業・ブランド・PR率 ＝ 上記2つの語彙をいずれも含まない記事数 ÷ 全記事数</div><p style="margin-top:8px">例（KPMG）：1,153 ÷ 4,277 ＝ 27.0%、892 ÷ 4,277 ＝ 20.9%、2,649 ÷ 4,277 ＝ 61.9%。最初の2つは互いに重複する記事があります。</p>'],
+ trend:['週次件数の算出式','<div class="f">週次件数 ＝ 各ファーム名を含む日本国内ニュース記事の、週（月曜起点・JST）ごとの件数</div><p style="margin-top:8px">14週の合計はKPMG 4,277件、デロイト 10,106件、PwC 6,384件、EY 3,366件で、全体件数と一致しています。完全週（9/28〜12/14の12週）のKPMG平均は 3,996 ÷ 12 ＝ 333件です。最初の週（9/25〜）と最後の週（〜12/24）は部分週です。</p>'],
+ outlet:['媒体名別件数の算出式','<div class="f">媒体別件数 ＝ 各ファーム名を含む記事のうち、その媒体が掲載した記事数（上位12媒体）</div><p style="margin-top:8px">上位12媒体の合計がファーム全体に占める割合は、KPMG 1,529 ÷ 4,277 ＝ 35.7%、デロイト 4,181 ÷ 10,106 ＝ 41.4%、PwC 2,116 ÷ 6,384 ＝ 33.1%、EY 1,144 ÷ 3,366 ＝ 34.0%です。</p>'],
+ k_total:['KPMG 掲載件数','<div class="f">件数 ＝「KPMG」を含む日本国内ニュースの記事数（2026/09/25〜12/24）＝ 4,277件<br>4社内シェア ＝ 4,277 ÷ 24,133 ＝ 17.7%</div>'],
+ k_geo:['狭義の経済安保・地政学のSOV','<div class="f">KPMG 359 ÷（359＋204＋251＋118）＝ 359 ÷ 932 ＝ 38.5%</div><p style="margin-top:8px">語彙：経済安全保障、地政学、輸出管理、重要物資のいずれかとファーム名を同時に含む記事。</p>'],
+ k_cons:['KPMGコンサルティング名義の件数','<div class="f">「KPMGコンサルティング」「KPMG Consulting」「KPMGコンサル」のいずれかを含む記事数 ＝ 2,023件</div><p style="margin-top:8px">比較（参考）：PwCコンサルティング 1,893件、EYストラテジー・アンド・コンサルティング 1,660件、デロイト トーマツ コンサルティング 525件（略称報道が多く過小）。</p>'],
+ k_net:['KPMG ネットセンチメント','<div class="f">（ポジティブ − ネガティブ）÷ 全件数 × 100 ＝ +1.1<br>比較：EY +5.5、デロイト +3.1、PwC +1.3</div><p style="margin-top:8px">分母は4,277件（ニュートラル・未判定を含む）。</p>'],
+ k_cln:['事業・ブランド・PR報道の比率','<div class="f">株式・IR語も採用語も含まない記事数 2,649 ÷ KPMG全記事数 4,277 ＝ 61.9%</div><p style="margin-top:8px">比較：デロイト 55.2%（5,575÷10,106）、EY 55.1%（1,855÷3,366）、PwC 52.3%（3,339÷6,384）。</p>'],
+ k_peak:['ピーク週の件数','<div class="f">2026/11/09週（11/9〜11/15）のKPMG記事数 ＝ 488件<br>完全週12週の平均 ＝ 3,996 ÷ 12 ＝ 333件<br>倍率 ＝ 488 ÷ 333 ＝ 1.47倍</div>']
+};
+
+/* ---------- helpers ---------- */
+function pct(x){return x.toFixed(1)+'%'}
+function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function sum(o){return o.K+o.D+o.P+o.E}
+function rankOf(o,id){var a=FIRMS.map(function(f){return [f.id,o[f.id]]}).sort(function(x,y){return y[1]-x[1]});for(var i=0;i<a.length;i++){if(a[i][0]===id)return i+1}}
+function leader(o){var a=FIRMS.map(function(f){return [f.id,o[f.id]]}).sort(function(x,y){return y[1]-x[1]});return a[0]}
+function second(o){var a=FIRMS.map(function(f){return [f.id,o[f.id]]}).sort(function(x,y){return y[1]-x[1]});return a[1]}
+function nameOf(id){for(var i=0;i<FIRMS.length;i++){if(FIRMS[i].id===id)return FIRMS[i].name}}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function ibtn(k){return '<button class="i" data-k="'+k+'" aria-label="算出式を表示">ⓘ</button>'}
+
+/* ---------- KPIs ---------- */
+(function(){
+ var k=document.getElementById('kpis');
+ var geo=SUB[0].v, geoSov=geo.K/sum(geo)*100;
+ var items=[
+  ['KPMG 掲載件数',fmt(TOT.K)+'件','4社内シェア '+pct(KSOV),'k_total'],
+  ['経済安保・地政学（狭義）のSOV',pct(geoSov),'4社中 1位（2位 PwC 251件）','k_geo'],
+  ['KPMGコンサルティング名義',fmt(2023)+'件','参考：PwC 1,893件／EY 1,660件','k_cons'],
+  ['KPMG ネットセンチメント','+'+NET.K.toFixed(1),'EY +5.5／デロイト +3.1／PwC +1.3','k_net'],
+  ['事業・ブランド・PR報道の比率',pct(SPLIT.K.cln/TOT.K*100),'4社中 最高（PwC 52.3%）','k_cln'],
+  ['報道ピーク週','11/9週 488件','完全週平均333件の1.5倍','k_peak']
+ ];
+ items.forEach(function(it){
+  var d=el('div','kpi','<div class="l">'+it[0]+'</div><div class="v">'+it[1]+'</div><div class="n">'+it[2]+'</div>'+ibtn(it[3]));
+  k.appendChild(d);
+ });
+})();
+
+/* ---------- legends ---------- */
+function legend(id){
+ var l=document.getElementById(id);
+ FIRMS.forEach(function(f){l.appendChild(el('span','','<span style="display:none"></span>'+f.name)).style.setProperty('--c',f.color)});
+}
+legend('legend');legend('legend2');
+
+/* ---------- ladders ---------- */
+function ladder(rootId,rows){
+ var root=document.getElementById(rootId);
+ var sorted=rows.slice().sort(function(a,b){return (b.v.K/sum(b.v))-(a.v.K/sum(a.v))});
+ sorted.forEach(function(r){
+  var tot=sum(r.v), rk=rankOf(r.v,'K'), ld=leader(r.v);
+  var segs=FIRMS.map(function(f){
+   var p=r.v[f.id]/tot*100;
+   return '<div class="seg '+f.cls+'" style="width:'+p+'%;background:'+f.color+'" title="'+f.name+' '+fmt(r.v[f.id])+'件（'+pct(p)+'）">'+(p>=7?pct(p):'')+'</div>';
+  }).join('');
+  var cls=rk===1?'rank1':(rk===2?'rank2':'rank3');
+  var note=rk===1?('2位 '+nameOf(second(r.v)[0])+'との差 '+fmt(r.v.K-second(r.v)[1])+'件')
+                :('首位 '+nameOf(ld[0])+'との差 '+fmt(ld[1]-r.v.K)+'件');
+  var row=el('div','lrow',
+   '<div class="lname"><b>'+r.n+'</b><span>'+r.cep+'</span></div>'+
+   '<div class="stack">'+segs+'</div>'+
+   '<div class="lres"><b class="'+cls+'">KPMG '+rk+'位</b>（'+pct(r.v.K/tot*100)+'）<br>'+note+'<br><span class="small">4社計 '+fmt(tot)+'件</span></div>');
+  root.appendChild(row);
+ });
+}
+ladder('ladder-main',MAIN);
+ladder('ladder-sub',SUB);
+
+/* ---------- over-index ---------- */
+(function(){
+ var root=document.getElementById('over');
+ var all=MAIN.concat(SUB).map(function(r){return {n:r.n,d:r.v.K/sum(r.v)*100-KSOV}}).sort(function(a,b){return b.d-a.d});
+ var max=Math.max.apply(null,all.map(function(a){return Math.abs(a.d)}));
+ all.forEach(function(a){
+  var w=Math.abs(a.d)/max*100, pos=a.d>=0;
+  root.appendChild(el('div','gap',
+   '<div><b style="font-size:14px">'+a.n+'</b></div>'+
+   '<div class="gbar"><i style="width:'+w+'%;background:'+(pos?'var(--k)':'var(--neg)')+'"></i></div>'+
+   '<div class="gnote"><b>'+(pos?'+':'')+a.d.toFixed(1)+'pt</b></div>'));
+ });
+})();
+
+/* ---------- heatmap ---------- */
+(function(){
+ var t=document.getElementById('heat');
+ var h='<thead><tr><th>テーマ</th>'+FIRMS.map(function(f){return '<th class="num">'+f.name+'</th>'}).join('')+'</tr></thead><tbody>';
+ function cell(v){
+  var a=Math.min(Math.abs(v)/15,1);
+  var bg=v>=0?'rgba(14,124,90,'+(0.08+a*0.42)+')':'rgba(184,50,43,'+(0.08+a*0.5)+')';
+  return '<td class="hm" style="background:'+bg+'">'+(v>=0?'+':'')+v.toFixed(1)+'</td>';
+ }
+ var allRows=[{n:'全体（4社それぞれの全記事）',s:NET}].concat(MAIN);
+ allRows.forEach(function(r,i){
+  h+='<tr'+(i===0?' class="kr"':'')+'><td>'+r.n+'</td>'+FIRMS.map(function(f){return cell(r.s[f.id])}).join('')+'</tr>';
+ });
+ t.innerHTML=h+'</tbody>';
+})();
+
+/* ---------- gaps ---------- */
+(function(){
+ var root=document.getElementById('gaps');
+ var rows=[
+  ['経済安保・地政学（狭義）',SUB[0].v],['経済安保（広義）',MAIN[0].v],['サステナビリティ／ESG',MAIN[1].v],
+  ['AIガバナンス',SUB[1].v],['サステナ開示（SSBJ・ISSB）',SUB[2].v],['AIエージェント',SUB[3].v],
+  ['サイバーセキュリティ',MAIN[2].v],['生成AI・DX',MAIN[3].v],['量子・耐量子暗号',SUB[4].v]
+ ].map(function(r){var ld=leader(r[1]);var ratio=ld[0]==='K'?r[1].K/second(r[1])[1]*100:r[1].K/ld[1]*100;return {n:r[0],v:r[1],ld:ld,ratio:ratio}}).sort(function(a,b){return b.ratio-a.ratio});
+ rows.forEach(function(r){
+  var isK=r.ld[0]==='K', tot=sum(r.v);
+  var txt=isK?('首位（2位比 '+r.ratio.toFixed(0)+'%）'):('首位 '+nameOf(r.ld[0])+' '+fmt(r.ld[1])+'件／差 '+fmt(r.ld[1]-r.v.K)+'件');
+  var w=Math.min(r.ratio,100);
+  root.appendChild(el('div','gap',
+   '<div><b style="font-size:14px">'+r.n+'</b><div class="small">市場 '+fmt(tot)+'件</div></div>'+
+   '<div class="gbar"><i style="width:'+w+'%"></i></div>'+
+   '<div class="gnote"><b>'+r.ratio.toFixed(1)+'%</b><br>'+txt+'</div>'));
+ });
+})();
+
+/* ---------- split ---------- */
+(function(){
+ var root=document.getElementById('split');
+ FIRMS.forEach(function(f){
+  var s=SPLIT[f.id], t=TOT[f.id];
+  var a=s.ir/t*100,b=s.car/t*100,c=s.cln/t*100;
+  var sc=a+b+c;
+  root.appendChild(el('div','srow'+(f.id==='K'?' kk':''),
+   '<div class="nm">'+f.name+'<div class="small" style="font-weight:400">'+fmt(t)+'件</div></div>'+
+   '<div><div class="sbar">'+
+    '<div class="c1" style="width:'+(a/sc*100)+'%">'+pct(a)+'</div>'+
+    '<div class="c2" style="width:'+(b/sc*100)+'%">'+pct(b)+'</div>'+
+    '<div class="c3" style="width:'+(c/sc*100)+'%">'+pct(c)+'</div></div>'+
+    '<div class="small" style="margin-top:3px">バーの長さは3つの割合の比率で表示（実数値は各ラベル）</div></div>'));
+ });
+})();
+
+/* ---------- trend ---------- */
+(function(){
+ var svg=document.getElementById('trend');
+ var W=900,H=320,L=48,R=18,T=16,B=44, ymax=1000;
+ var n=WEEKS.length, dx=(W-L-R)/(n-1);
+ function X(i){return L+i*dx}
+ function Y(v){return T+(H-T-B)*(1-v/ymax)}
+ var s='';
+ for(var g=0;g<=5;g++){var v=g*200;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+v+'</text>'}
+ WEEKS.forEach(function(w,i){
+  if(i%1===0){s+='<text x="'+X(i)+'" y="'+(H-22)+'" text-anchor="middle" font-size="10.5" fill="var(--muted)">'+w+'</text><text x="'+X(i)+'" y="'+(H-9)+'" text-anchor="middle" font-size="9.5" fill="var(--muted)">週</text>'}
+ });
+ /* partial week markers */
+ s+='<rect x="'+(X(0)-dx*0.45)+'" y="'+T+'" width="'+(dx*0.9)+'" height="'+(H-T-B)+'" fill="var(--line)" opacity="0.35"/>';
+ s+='<rect x="'+(X(n-1)-dx*0.45)+'" y="'+T+'" width="'+(dx*0.9)+'" height="'+(H-T-B)+'" fill="var(--line)" opacity="0.35"/>';
+ var order=['D','P','E','K'];
+ order.forEach(function(id){
+  var f=FIRMS.filter(function(x){return x.id===id})[0];
+  var pts=WK[id].map(function(v,i){return X(i)+','+Y(v)}).join(' ');
+  s+='<polyline points="'+pts+'" fill="none" stroke="'+f.color+'" stroke-width="'+(id==='K'?3.6:1.8)+'" stroke-linejoin="round" '+(id==='K'?'':'opacity="0.85"')+'/>';
+  WK[id].forEach(function(v,i){
+   var full=['2026/09/21','2026/09/28','2026/10/05','2026/10/12','2026/10/19','2026/10/26','2026/11/02','2026/11/09','2026/11/16','2026/11/23','2026/11/30','2026/12/07','2026/12/14','2026/12/21'][i];
+   s+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(id==='K'?4:2.6)+'" fill="'+f.color+'"><title>'+f.name+'｜'+full+'週｜'+fmt(v)+'件</title></circle>';
   });
-  function closeAllPops() {
-    document.querySelectorAll('.popover.open').forEach(function(el) { el.classList.remove('open'); });
-    document.querySelectorAll('.info-btn').forEach(function(b) { b.setAttribute('aria-expanded', 'false'); });
-  }
-  document.querySelectorAll('.info-btn').forEach(function(btn) {
-    btn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      var pop = document.getElementById(btn.getAttribute('data-pop'));
-      var wasOpen = pop && pop.classList.contains('open');
-      closeAllPops();
-      if (pop && !wasOpen) { pop.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
-    });
-  });
-  document.querySelectorAll('.pop-close').forEach(function(btn) {
-    btn.addEventListener('click', function(e) { e.stopPropagation(); closeAllPops(); });
-  });
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('.popover') && !e.target.closest('.info-btn')) closeAllPops();
-  });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAllPops(); });
-  document.querySelectorAll('.ev-toggle').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var el = document.getElementById(btn.getAttribute('data-drawer'));
-      if (!el) return;
-      var open = el.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
-  document.querySelectorAll('.chart-box').forEach(function(box) {
-    var tip = box.querySelector('.chart-tip');
-    var svg = box.querySelector('svg');
-    if (!tip || !svg) return;
-    svg.querySelectorAll('.pt').forEach(function(pt) {
-      function show() {
-        var rect = pt.getBoundingClientRect();
-        var brect = box.getBoundingClientRect();
-        tip.textContent = pt.getAttribute('data-label') + '：' + pt.getAttribute('data-val');
-        tip.style.left = (rect.left - brect.left + rect.width / 2) + 'px';
-        tip.style.top = (rect.top - brect.top) + 'px';
-        tip.style.opacity = '1';
-      }
-      pt.addEventListener('mouseenter', show);
-      pt.addEventListener('click', show);
-      pt.addEventListener('mouseleave', function() { tip.style.opacity = '0'; });
-    });
-  });
-  document.querySelectorAll('.copy-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var txt = btn.getAttribute('data-copy') || '';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          var orig = btn.textContent;
-          btn.textContent = 'コピーしました ✓';
-          setTimeout(function() { btn.textContent = orig; }, 1500);
-        });
-      }
-    });
-  });
+ });
+ /* KPMG labels */
+ [1,7].forEach(function(i){s+='<text x="'+X(i)+'" y="'+(Y(WK.K[i])-10)+'" text-anchor="middle" font-size="12" font-weight="700" fill="var(--k)">'+WK.K[i]+'</text>'});
+ s+='<text x="'+(X(0))+'" y="'+(T+12)+'" text-anchor="middle" font-size="9.5" fill="var(--muted)">部分週</text>';
+ s+='<text x="'+(X(n-1))+'" y="'+(T+12)+'" text-anchor="middle" font-size="9.5" fill="var(--muted)">部分週</text>';
+ svg.innerHTML=s;
+})();
+
+/* ---------- evidence ---------- */
+(function(){
+ var ul=document.getElementById('ev');
+ EVID.forEach(function(e){
+  var t=e[2]?'<a href="'+e[2]+'" target="_blank" rel="noopener noreferrer">'+e[1]+'</a>':e[1];
+  ul.appendChild(el('li','','<span class="dt">'+e[0]+'</span><span>'+t+'<span class="src">'+e[3]+'</span></span>'));
+ });
+})();
+
+/* ---------- outlets ---------- */
+(function(){
+ var root=document.getElementById('outlets');
+ FIRMS.forEach(function(f){
+  var tot=OUT[f.id].reduce(function(a,b){return a+b[1]},0);
+  var items=OUT[f.id].map(function(o){
+   var hl=(f.id==='K'&&o[0]==='東洋経済オンライン')||(o[0].indexOf('朝日新聞')===0);
+   return '<li'+(hl?' class="hl"':'')+'><span>'+o[0]+'</span><span>'+fmt(o[1])+'</span></li>';
+  }).join('');
+  root.appendChild(el('div','card','<b style="color:'+f.color+'">'+f.name+'</b> <span class="small">上位12計 '+fmt(tot)+'件（'+pct(tot/TOT[f.id]*100)+'）</span><ul class="olist" style="margin-top:8px">'+items+'</ul>'));
+ });
+})();
+
+/* ---------- tabs & hash ---------- */
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+function show(name){
+ var ok=tabs.some(function(t){return t.dataset.t===name});
+ if(!ok)name='summary';
+ tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.t===name?'true':'false')});
+ [].forEach.call(document.querySelectorAll('.panel'),function(p){p.classList.toggle('on',p.id==='p-'+name)});
+ try{if(location.hash!=='#'+name)history.replaceState(null,'','#'+name)}catch(e){}
+ window.scrollTo(0,0);
+}
+tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.t)})});
+window.addEventListener('hashchange',function(){show(location.hash.replace('#',''))});
+show(location.hash.replace('#','')||'summary');
+
+/* ---------- formula dialog ---------- */
+var calc=document.getElementById('calc');
+document.addEventListener('click',function(ev){
+ var b=ev.target.closest('.i');
+ if(b){var d=INFO[b.dataset.k];if(d){document.getElementById('calcT').textContent=d[0];document.getElementById('calcB').innerHTML=d[1];calc.classList.add('on');document.getElementById('calcX').focus()}return}
+ if(ev.target===calc||ev.target.id==='calcX'){calc.classList.remove('on')}
+});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')calc.classList.remove('on')});
+
+/* ---------- copy buttons ---------- */
+[].forEach.call(document.querySelectorAll('.cp'),function(btn){
+ btn.addEventListener('click',function(){
+  var txt=document.getElementById(btn.dataset.c).textContent;
+  function ok(){btn.textContent='コピーしました';btn.classList.add('done');setTimeout(function(){btn.textContent='コピーする';btn.classList.remove('done')},1800)}
+  function fb(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){btn.textContent='選択してコピーしてください'}document.body.removeChild(ta)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else{fb()}
+ });
+});
 })();
 </script>
 </body>
