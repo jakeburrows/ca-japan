@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>株式会社キタムラ | メディア＆ソーシャル分析サンプル（Meltwater MCP）</title>
+<style>
+  :root {
+    --brand: #C8102E;
+    --brand-dark: #1E1E24;
+    --brand-accent: #E84A5F;
+    --brand-soft: #FDF0F2;
+    --ink: #1E1E24;
+    --muted: #556070;
+    --line: #E2E8F0;
+    --bg: #F7F9FC;
+    --card: #FFFFFF;
+    --pos: #15803D;
+    --neu: #64748B;
+    --neg: #B91C1C;
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top bar */
+  .topbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 10px 0; }
+  .brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-dot { width: 12px; height: 34px; border-radius: 6px; background: linear-gradient(180deg, var(--brand), var(--brand-accent)); flex-shrink: 0; }
+  .brand-ja { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-en { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
+  .top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .badge-sample { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: var(--brand-soft); color: var(--brand-dark); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent); }
+  .mw-mark { font-size: 0.88rem; font-weight: 800; letter-spacing: 0.02em; color: #0B192C; display: inline-flex; align-items: center; gap: 6px; }
+  .mw-mark::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #00B5B8; display: inline-block; }
+
+  /* Hero */
+  .hero { background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%); color: #FFFFFF; padding: 36px 0 32px; position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%); pointer-events: none; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 0.8rem; opacity: 0.92; margin-bottom: 10px; }
+  .hero-pill { background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+  .hero h1 { margin: 0 0 10px; font-size: clamp(1.4rem, 2.8vw, 1.95rem); font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
+  .hero-lead { margin: 0; max-width: 820px; font-size: 0.96rem; opacity: 0.95; }
+
+  .scope-banner { margin: 18px 0 0; padding: 12px 16px; border-radius: 10px; background: #FFFBEB; border: 1px solid #F59E0B; color: #78350F; font-size: 0.86rem; }
+
+  /* Section & KPIs */
+  .section-title { font-size: 0.84rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); margin: 26px 0 12px; display: flex; align-items: center; gap: 8px; }
+  .section-title::before { content: ""; width: 18px; height: 3px; border-radius: 2px; background: var(--brand-accent); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .kpi-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px; box-shadow: var(--shadow); transition: transform .15s ease, border-color .15s ease; }
+  .kpi-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); }
+  .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .kpi-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+  .info-btn { appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--brand); width: 24px; height: 24px; border-radius: 50%; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1; transition: all .15s ease; }
+  .info-btn:hover, .info-btn[aria-expanded="true"] { background: var(--brand); color: #FFF; border-color: var(--brand); }
+  .kpi-value { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.2; }
+  .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+  .info-popover { position: absolute; left: 12px; right: 12px; top: 52px; z-index: 30; background: #0F172A; color: #F8FAFC; border-radius: 12px; padding: 14px 15px; font-size: 0.79rem; line-height: 1.55; box-shadow: 0 14px 32px rgba(15,23,42,0.28); }
+  .pop-title { font-weight: 800; color: #7DD3FC; margin-bottom: 6px; font-size: 0.82rem; }
+  .pop-body strong { color: #FFFFFF; }
+
+  /* Tabs */
+  .tabs-nav { margin: 28px 0 18px; border-bottom: 2px solid var(--line); display: flex; gap: 6px; overflow-x: auto; }
+  .tab-btn { appearance: none; border: none; background: transparent; padding: 12px 18px; font-size: 0.92rem; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: color .15s ease, border-color .15s ease; }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); }
+  .tab-panel[hidden] { display: none; }
+
+  /* Grid & Cards */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
+  .grid-2 .card { margin-bottom: 0; }
+  .card h2 { margin: 0 0 4px; font-size: 1.04rem; font-weight: 800; color: var(--ink); }
+  .card-sub { margin: 0 0 14px; font-size: 0.82rem; color: var(--muted); }
+
+  /* Charts */
+  .chart-wrap { position: relative; width: 100%; overflow: hidden; }
+  .chart-svg { width: 100%; height: 220px; display: block; }
+  .chart-tooltip { position: absolute; pointer-events: none; background: #0F172A; color: #FFF; padding: 7px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; box-shadow: 0 8px 20px rgba(15,23,42,0.22); opacity: 0; transition: opacity .12s ease; white-space: nowrap; z-index: 10; }
+
+  /* Sentiment bar */
+  .sent-bar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 12px 0; }
+  .sent-seg-pos { background: var(--pos); }
+  .sent-seg-neu { background: var(--neu); }
+  .sent-seg-neg { background: var(--neg); }
+  .sent-legend { display: flex; flex-wrap: wrap; gap: 12px 20px; font-size: 0.82rem; }
+  .sent-item { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot-pos { background: var(--pos); }
+  .dot-neu { background: var(--neu); }
+  .dot-neg { background: var(--neg); }
+
+  /* Ranking bars */
+  .rank-list { display: flex; flex-direction: column; gap: 10px; }
+  .rank-row { display: grid; grid-template-columns: minmax(110px, 1.3fr) 2fr auto; align-items: center; gap: 10px; font-size: 0.83rem; }
+  .rank-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rank-track { height: 10px; border-radius: 999px; background: var(--brand-soft); overflow: hidden; }
+  .rank-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), var(--brand-accent)); }
+  .rank-val { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-dark); font-size: 0.8rem; font-weight: 600; }
+  .chip small { opacity: 0.72; font-weight: 700; }
+
+  /* Takeaways */
+  .takeaways { margin: 0; padding-left: 20px; }
+  .takeaways li { margin-bottom: 10px; font-size: 0.9rem; }
+  .takeaways li:last-child { margin-bottom: 0; }
+
+  /* Evidence toggle & list */
+  .ev-toggle { appearance: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--brand); background: var(--brand-soft); color: var(--brand-dark); font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all .15s ease; }
+  .ev-toggle:hover { background: var(--brand); color: #FFF; }
+  .ev-panel { margin-top: 16px; display: grid; gap: 12px; }
+  .ev-panel[hidden] { display: none; }
+  .ev-item { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #FAFBFD; }
+  .ev-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.77rem; color: var(--muted); margin-bottom: 6px; }
+  .ev-src { font-weight: 700; color: var(--brand-dark); }
+  .ev-sent { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; }
+  .ev-sent-positive { background: #DCFCE7; color: #166534; }
+  .ev-sent-neutral { background: #E2E8F0; color: #334155; }
+  .ev-sent-negative { background: #FEE2E2; color: #991B1B; }
+  .ev-title { font-size: 0.93rem; font-weight: 700; margin: 0 0 6px; color: var(--ink); }
+  .ev-excerpt { font-size: 0.84rem; color: #334155; margin: 0 0 8px; }
+  .ev-link { font-size: 0.8rem; font-weight: 700; }
+
+  /* MCP Prompts */
+  .prompt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .prompt-card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--brand-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .prompt-num { font-size: 0.75rem; font-weight: 800; color: var(--brand); letter-spacing: 0.05em; }
+  .prompt-text { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+  .copy-btn { align-self: flex-start; appearance: none; border: 1px solid var(--brand); background: #FFF; color: var(--brand-dark); border-radius: 8px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all .15s ease; }
+  .copy-btn:hover { background: var(--brand); color: #FFF; }
+
+  /* Method & Footer */
+  .method-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  .method-table th, .method-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .method-table th { width: 160px; color: var(--muted); font-weight: 700; }
+  .code-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; background: #F1F5F9; padding: 3px 7px; border-radius: 6px; word-break: break-all; display: inline-block; }
+  footer { margin: 36px 0 42px; text-align: center; font-size: 0.8rem; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .prompt-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+    .topbar-inner { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand-lockup">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div style="min-width:0">
+        <div class="brand-ja">株式会社キタムラ</div>
+        <div class="brand-en">Kitamura Co., Ltd.</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="badge-sample">サンプル</span>
+      <span class="mw-mark">Meltwater</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-meta">
+      <span class="hero-pill">業界：カメラ小売・フォトサービス</span>
+      <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（直近90日間）</span>
+      <span class="hero-pill">データ：Meltwater MCP</span>
+    </div>
+    <h1>株式会社キタムラ メディア＆ソーシャル動向レポート</h1>
+    <p class="hero-lead">SNSポジティブ比率34.6%（ネガティブわずか0.7%）と極めて高評価。年賀状・アクスタ制作・トイカメラ企画が11月2日週8,595件のピークを創出。</p>
+  </div>
+</section>
+
+<main class="wrap">
+  
+  <div class="section-title">要点（直近90日間の主要KPI・各カードの ⓘ で算出式を表示）</div>
+  <section class="kpi-grid" aria-label="主要KPI">
+    
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">メディア報道件数</span>
+            <button type="button" class="info-btn" aria-label="メディア報道件数の算出方法" aria-expanded="false" data-info-target="pop-0">ⓘ</button>
+          </div>
+          <div class="kpi-value">1,586件</div>
+          <div class="kpi-sub">推定リーチ 132.2億</div>
+          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出詳細" hidden>
+            <div class="pop-title">メディア報道件数の算出根拠</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のオンラインニュース・印刷・放送（news / broadcast）で検索条件に一致した記事・番組の総件数（doc count）。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（13,215,396,971）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+          </div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">ソーシャル言及数</span>
+            <button type="button" class="info-btn" aria-label="ソーシャル言及数の算出方法" aria-expanded="false" data-info-target="pop-1">ⓘ</button>
+          </div>
+          <div class="kpi-value">28,392件</div>
+          <div class="kpi-sub">総エンゲージメント 231,982</div>
+          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出詳細" hidden>
+            <div class="pop-title">ソーシャル言及数の算出根拠</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（231,982件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+          </div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">ソーシャル好意度</span>
+            <button type="button" class="info-btn" aria-label="ソーシャル好意度の算出方法" aria-expanded="false" data-info-target="pop-2">ⓘ</button>
+          </div>
+          <div class="kpi-value">34.6%</div>
+          <div class="kpi-sub">ポジ 9,815 / ネガ 0.7%</div>
+          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出詳細" hidden>
+            <div class="pop-title">ソーシャル好意度の算出根拠</div>
+            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ投稿数（9,815件）÷ センチメント判定総数（28,392件）× 100 ＝ 34.6%。<br><strong>内訳：</strong>ポジティブ 34.6%（9,815件）／ニュートラル 64.7%（18,372件）／ネガティブ 0.7%（205件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
+          </div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">最大話題ピーク週</span>
+            <button type="button" class="info-btn" aria-label="最大話題ピーク週の算出方法" aria-expanded="false" data-info-target="pop-3">ⓘ</button>
+          </div>
+          <div class="kpi-value">09:00週</div>
+          <div class="kpi-sub">SNS 8,595件（メディア最大：09:00週 264件）</div>
+          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出詳細" hidden>
+            <div class="pop-title">最大話題ピーク週の算出根拠</div>
+            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）からソーシャル言及数が最大となった週を抽出。最大週は 0:00+09:00週（8,595件、SNS全体の30.3%）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。</div>
+          </div>
+        </article>
+  </section>
+
+  <nav class="tabs-nav" role="tablist" aria-label="分析タブ">
+    <button type="button" class="tab-btn active" role="tab" id="tab-media" aria-selected="true" aria-controls="panel-media">1. メディアモニタリング（Media）</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-social" aria-selected="false" aria-controls="panel-social">2. ソーシャルリスニング（Social）</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">3. MCP活用＆年明けアクション</button>
+  </nav>
+
+  <!-- TAB 1: MEDIA -->
+  <section class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media">
+    <div class="card">
+      <h2>週次メディア報道推移（ニュース・放送）</h2>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <div class="chart-wrap">
+        <svg class="chart-svg" id="svg-media-trend" role="img" aria-label="週次メディア報道推移チャート"></svg>
+        <div class="chart-tooltip" id="tip-media"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>メディア論調（センチメント構成）</h2>
+        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳</p>
+        <div class="sent-bar" aria-label="メディアセンチメント比率">
+          <div class="sent-seg-pos" style="width:10.0%"></div>
+          <div class="sent-seg-neu" style="width:87.8%"></div>
+          <div class="sent-seg-neg" style="width:2.1%"></div>
+        </div>
+        <div class="sent-legend">
+          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>10.0%</strong>（159件）</span>
+          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>87.8%</strong>（1,393件）</span>
+          <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>2.1%</strong>（34件）</span>
+        </div>
+        <div style="margin-top:16px">
+          <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:6px">報道の頻出キーワード</div>
+          <div class="chips" id="media-kps"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>主要掲載媒体ランキング</h2>
+        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体</p>
+        <div class="rank-list" id="media-sources"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>メディア分析の主要インサイト</h2>
+      <ul class="takeaways"><li>10月19日週にメディア264件のピーク。ECサイト内検索・レコメンド刷新（Supership連携）のDXニュースや、なんばCITY店でのトイカメラ企画など、デジタルとリアル店舗双方の話題が報じられた。</li><li>メディアポジティブ159件に対しネガティブ34件と好意的基調。BtoB業界紙から地域ニュースまで幅広い媒体層で取り上げられている。</li><li>写真プリント・中古カメラ・スマホ修理・スタジオマリオなど多角的なサービス群のうち、若年層向け企画が新たな露出ドライバーになりつつある。</li></ul>
+      <div style="margin-top:18px">
+        <button type="button" class="ev-toggle" id="btn-media-ev" aria-expanded="false" aria-controls="media-ev-panel">
+          <span>根拠と事例を見る（実記事 5件）</span>
+          <span class="ev-arrow">▼</span>
+        </button>
+        <div class="ev-panel" id="media-ev-panel" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SOCIAL -->
+  <section class="tab-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
+    <div class="card">
+      <h2>週次ソーシャル言及推移</h2>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <div class="chart-wrap">
+        <svg class="chart-svg" id="svg-social-trend" role="img" aria-label="週次ソーシャル言及推移チャート"></svg>
+        <div class="chart-tooltip" id="tip-social"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>ソーシャルセンチメント構成</h2>
+        <p class="card-sub">生活者・ユーザー投稿の感情トーン内訳（総エンゲージメント 231,982）</p>
+        <div class="sent-bar" aria-label="ソーシャルセンチメント比率">
+          <div class="sent-seg-pos" style="width:34.6%"></div>
+          <div class="sent-seg-neu" style="width:64.7%"></div>
+          <div class="sent-seg-neg" style="width:0.7%"></div>
+        </div>
+        <div class="sent-legend">
+          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>34.6%</strong>（9,815件）</span>
+          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>64.7%</strong>（18,372件）</span>
+          <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>0.7%</strong>（205件）</span>
+        </div>
+        <div style="margin-top:16px">
+          <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:6px">SNS上の主な話題キーワード</div>
+          <div class="chips" id="social-kps"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>プラットフォーム別シェア</h2>
+        <p class="card-sub">言及数・エンゲージメントの多い主要SNSプラットフォーム</p>
+        <div class="rank-list" id="social-platforms"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>広報・マーケティングへの示唆</h2>
+      <ul class="takeaways"><li>SNSは28,392件・23.2万エンゲージメント。2027年版「あなたに届く年賀状」企画や「店頭でアクスタが600円〜作れる」といった推し活・フォトグッズ投稿がXで高拡散。</li><li>ポジティブ34.6%・ネガティブ0.7%という高い顧客満足度。年賀状シーズン終了後の1〜3月（卒業・入学・推し活・中古カメラ需要）へ熱量を繋ぐSNS企画のヒントが豊富。</li></ul>
+      <div style="margin-top:18px">
+        <button type="button" class="ev-toggle" id="btn-social-ev" aria-expanded="false" aria-controls="social-ev-panel">
+          <span>根拠と事例を見る（実投稿 5件・個人名は匿名化済）</span>
+          <span class="ev-arrow">▼</span>
+        </button>
+        <div class="ev-panel" id="social-ev-panel" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: MCP & ACTION -->
+  <section class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
+    <div class="card">
+      <h2>Meltwater MCP × 生成AI（Claude / ChatGPT）実践プロンプト例</h2>
+      <p class="card-sub">Meltwater MCPを接続したAIにそのまま聞くだけで、最新データに基づく分析・レポート化を数分で実行できます</p>
+      <div class="prompt-grid">
+        
+      <div class="prompt-card">
+        <div class="prompt-num">MCP活用例 1</div>
+        <p class="prompt-text" id="mcp-p-0">直近90日間のカメラのキタムラに関するSNS投稿を「年賀状」「推し活・アクスタ／プリント」「中古カメラ」「スマホ修理」に分類し、エンゲージメントと好意度を比較して。</p>
+        <button type="button" class="copy-btn" data-copy-target="mcp-p-0">プロンプトをコピー</button>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-num">MCP活用例 2</div>
+        <p class="prompt-text" id="mcp-p-1">若年層・推し活層による「アクスタ」「チェキ・トイカメラ」関連のSNS投稿から、キタムラ店舗への来店きっかけと改善要望を抽出して。</p>
+        <button type="button" class="copy-btn" data-copy-target="mcp-p-1">プロンプトをコピー</button>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-num">MCP活用例 3</div>
+        <p class="prompt-text" id="mcp-p-2">年賀状商戦明けの2027年Q1（卒業・入学・新生活）に向けて、スタジオマリオおよびキタムラ店舗で狙うべきSNSキャンペーンテーマを3案作って。</p>
+        <button type="button" class="copy-btn" data-copy-target="mcp-p-2">プロンプトをコピー</button>
+      </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>今後の注目点（2027年Q1に向けた優先ウォッチ項目）</h2>
+      <ul class="takeaways"><li>年末年始の年賀状・フォトブック利用者のSNS満足度レビューと来季改善点抽出</li><li>推し活グッズ（アクスタ・トレカ等）およびトイカメラ領域の若年層UGC拡大トレンド</li><li>ECサイト検索・レコメンド刷新後のオンライン購買体験に関する口コミ変化</li></ul>
+    </div>
+
+    <div class="card">
+      <h2>調査方法と出典</h2>
+      <table class="method-table">
+        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由でライブ集計）</td></tr>
+        <tr><th>集計期間</th><td>2026年9月25日 00:00 〜 2026年12月24日 23:59（JST・直近90日間）</td></tr>
+        <tr><th>対象スコープ</th><td>日本市場・ブランド言及（直近90日間）</td></tr>
+        <tr><th>検索条件（Boolean）</th><td><span class="code-pill">(&quot;カメラのキタムラ&quot; OR &quot;株式会社キタムラ&quot; OR &quot;スタジオマリオ&quot;)</span></td></tr>
+        <tr><th>プライバシー配慮</th><td>ソーシャル投稿事例における個人アカウント名はすべて「一般ユーザー」として匿名化しています。</td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</div>
+</footer>
+
+<script id="report-data" type="application/json">{"slug": "kitamura", "company_ja": "株式会社キタムラ", "company_en": "Kitamura Co., Ltd.", "palette": {"primary": "#C8102E", "dark": "#1E1E24", "accent": "#E84A5F", "soft": "#FDF0F2", "ink": "#1E1E24"}, "media": {"count": 1586, "reach": 13215396971, "sentiment": {"positive": 159, "neutral": 1393, "negative": 34, "unknown": 0}, "sentPct": {"pos": 10.0, "neu": 87.8, "neg": 2.1}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 50}, {"week": "0:00+09:00", "label": "09:00", "count": 156}, {"week": "0:00+09:00", "label": "09:00", "count": 58}, {"week": "0:00+09:00", "label": "09:00", "count": 177}, {"week": "0:00+09:00", "label": "09:00", "count": 264}, {"week": "0:00+09:00", "label": "09:00", "count": 237}, {"week": "0:00+09:00", "label": "09:00", "count": 108}, {"week": "0:00+09:00", "label": "09:00", "count": 119}, {"week": "0:00+09:00", "label": "09:00", "count": 117}, {"week": "0:00+09:00", "label": "09:00", "count": 91}, {"week": "0:00+09:00", "label": "09:00", "count": 90}, {"week": "0:00+09:00", "label": "09:00", "count": 11}, {"week": "0:00+09:00", "label": "09:00", "count": 48}, {"week": "0:00+09:00", "label": "09:00", "count": 60}], "sources": [{"name": "BtoBプラットフォーム 業界チャネル", "count": 62, "reach": 6974120}, {"name": "みんなの経済新聞ネットワーク", "count": 57, "reach": 159109704}, {"name": "Excite エキサイト", "count": 51, "reach": 172391639}, {"name": "Infoseekニュース", "count": 49, "reach": 119593502}, {"name": "Note", "count": 46, "reach": 2740701732}, {"name": "PR TIMES - Powered by Dow Jones", "count": 45, "reach": 74261756}, {"name": "産経新聞ニュース", "count": 42, "reach": 457223670}, {"name": "iza：イザ！", "count": 41, "reach": 135637746}], "keyphrases": [{"phrase": "カメラ", "count": 778}, {"phrase": "中古カメラ販売", "count": 293}, {"phrase": "新宿区", "count": 271}, {"phrase": "写真プリント", "count": 265}, {"phrase": "証明写真撮影", "count": 248}, {"phrase": "ご家族", "count": 228}, {"phrase": "ご注文", "count": 195}, {"phrase": "新宿 北村写真機", "count": 188}], "evidence": [{"title": "ガラスコーティングしてきたレポ", "source": "Note", "date": "2026/12/24", "sentiment": "neutral", "excerpt": "Photo by milk1234567891\n\n毎日楽に暮らしたい らくらしです。\n\nこの日から1か月弱\n\nまたしてもスマホを落としてひびが入り← もういい加減 フィルムを買いに行って貼る手間が 面倒なので、（年間何枚買いよるんや)今回初めて カメラのキタムラでガラスコーティングしてきました。 （…", "reach": 58429815, "url": "https://note.com/rakurashi123/n/nff0648e6b78b"}, {"title": "Super hip、「カメラのキタムラ」のサイト内検索・レコメンドを「S4」「S4Recommend」で支援―新品・中古品の販売と買取で検索候補を出し分ける機能を拡充", "source": "TBS NEWS DIG", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "Super hip\n\nSuper hip 中古時計専門店への導入と中古品ランキングの表示で、オムニチャネル時代の検索・購買体験を強化\n\nSuper hip株式会社（本社：東京都港区、代表取締役社長CEO：稲葉 真吾、以下、Super hip）は、株式会社キタムラ（本社：東京都新宿区、代表取締役社長：…", "reach": 31193490, "url": "https://newsdig.tbs.co.jp/articles/prtimes/3174851?display=1"}, {"title": "【ハズレなし！】カメラのキタムラ 大阪・なんばCITY店にて、人気トイカメラやクーポンが当たる「クリスマスくじ」を開催", "source": "オリコン  -  ORICON NEWS", "date": "2026/12/18", "sentiment": "neutral", "excerpt": "～2026年12月21日(月)から12月25日(金)までの5日間限定～\n\n株式会社キタムラ（本社：東京都新宿区、代表取締役社長：福本 和宏）が運営するカメラのキタムラ 大阪・なんばCITY店にて、2026年12月21日(月)から12月25日(金)までの5日間限定で、対象商品をご購入いただいたお客さま…", "reach": 37566893, "url": "https://beauty.oricon.co.jp/pressrelease/3142397/"}, {"title": "ＳＮＳ普及や値上げで減少の年賀状、ピークの８分の１に…投函時期繰り延べ・店頭で「まだまだ続けます」", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "電子メールやＳＮＳの普及に、はがき代の値上げが加わって「年賀状離れ」が進んでいる。発行枚数はピークの約８分の１にまで落ち込んでおり、日本郵便は今年、元日に届く年賀状の投函時期を初めて繰り延べる。年賀状を出す人が減る中、売り場は工夫を凝らしている。（舘野夏季）\n\n年賀状の当初発行枚数は２００３年度の４…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/032bb482a658871e1485ae47aac372d0c891de5b"}, {"title": "年賀状受付スタート 発行枚数減少の中でも続々と新サービス・広島", "source": "Yahoo!ニュース Japan", "date": "2026/12/21", "sentiment": "neutral", "excerpt": "年の瀬が迫る中、12月20日から年賀状の受け付けが始まりました。発行枚数が年々減る一方で、様々なニーズに応える動きも出てきています。 ■園児合唱 「もういくつ寝るとお正月～」 21日朝、広島中央郵便局で開かれた年賀状受け付け開始のセレモニー。園児らが元気な歌声を披露し、準備してきた年賀状を投函しまし…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/00b376bd039a7e10bd5239df3f9fb170c12b48cb"}]}, "social": {"count": 28392, "engagement": 231982, "reach": 247109927, "sentiment": {"positive": 9815, "neutral": 18372, "negative": 205, "unknown": 0}, "sentPct": {"pos": 34.6, "neu": 64.7, "neg": 0.7}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 454}, {"week": "0:00+09:00", "label": "09:00", "count": 1614}, {"week": "0:00+09:00", "label": "09:00", "count": 1159}, {"week": "0:00+09:00", "label": "09:00", "count": 936}, {"week": "0:00+09:00", "label": "09:00", "count": 740}, {"week": "0:00+09:00", "label": "09:00", "count": 3408}, {"week": "0:00+09:00", "label": "09:00", "count": 8595}, {"week": "0:00+09:00", "label": "09:00", "count": 1288}, {"week": "0:00+09:00", "label": "09:00", "count": 567}, {"week": "0:00+09:00", "label": "09:00", "count": 569}, {"week": "0:00+09:00", "label": "09:00", "count": 1887}, {"week": "0:00+09:00", "label": "09:00", "count": 1901}, {"week": "0:00+09:00", "label": "09:00", "count": 3745}, {"week": "0:00+09:00", "label": "09:00", "count": 1529}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 27315, "engagement": 175963}, {"key": "social_blogs", "name": "ブログ", "count": 543, "engagement": 0}, {"key": "instagram", "name": "Instagram", "count": 283, "engagement": 54280}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 120, "engagement": 0}, {"key": "youtube", "name": "YouTube", "count": 71, "engagement": 1616}, {"key": "bluesky", "name": "Bluesky", "count": 56, "engagement": 123}, {"key": "social_reviews", "name": "レビュー", "count": 3, "engagement": 0}], "keyphrases": [{"phrase": "カメラ", "count": 18660}, {"phrase": "年賀状", "count": 13867}, {"phrase": "キタムラ", "count": 10510}, {"phrase": "一言メッセージ", "count": 5129}, {"phrase": "アイドル", "count": 3884}, {"phrase": "イラスト", "count": 3645}, {"phrase": "キャラクター", "count": 3611}, {"phrase": "予約受付開始", "count": 3487}], "evidence": [{"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/28", "sentiment": "positive", "engagement": 11550, "excerpt": "＼カメラのキタムラ特別企画🎍／ 「あなたに届く年賀状」2027年版✨ 昨年ご好評いただいた人気企画が今年も始動いたします！ 人気のキャラクター・アイドル・声優・VTuber達から、あなたのもとへ年賀状が届きます💌 今年は全12作品で実施！詳しくはLINEUPをチェック！ 作品によってはメッセージ入りの年賀状も…？ 受付…", "url": "https://x.com/camera_kitamura/status/2115284981740380291"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/09", "sentiment": "neutral", "engagement": 7632, "excerpt": "この間カメラのキタムラの前通ったらアクスタが600円〜作れるって書いてあってほんとに⁉️てなったんだけどネットでオーダー直前までやってみたらほんとにSサイズ600円で作れてびっくり‼️‼️‼️安すぎんか‼️‼️‼️旦那帰ってきたら写真決めて注文する‼️‼️‼️ http ://t.co/gvY7K0GuYH", "url": "https://x.com/Hibiki_2024/status/2108367212138623385"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/05", "sentiment": "positive", "engagement": 5831, "excerpt": "QT @camera_kitamura: ✨🎍「あなたに届く年賀状」 🎍✨ なんと愛美から年賀状が届きます❣️ 2027年は年女🐏❣️ ぜひゲットしてくださいね〜❣️ #カメラのキタムラ http ://t.co/bbgnwQhbFy http ://t.co/m3ROJcTG2E ; ／ 【声優事務所 響×カメラのキ…", "url": "https://x.com/aimi_sound/status/2118251632186327064"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/04", "sentiment": "positive", "engagement": 5830, "excerpt": "／ 【学園アイドルマスター×カメラのキタムラ】 「あなたに届く年賀状」 本日より予約受付開始‼️🎍 ＼ プロデューサーの皆様に年賀状のお知らせです🌸 初星学園のアイドルから年賀状をお届けいたします✨ 年賀状には各アイドルからの一言メッセージ入り💌 ＜お申込みはこちら＞ http ://t.co/4ULr8MBidx #…", "url": "https://x.com/camera_kitamura/status/2117799136460517685"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/04", "sentiment": "neutral", "engagement": 5691, "excerpt": "QT @Nijigaku_movie: 🎍お正月イラスト公開🎍 2027年羊年モチーフの振袖を着たニジガクメンバーたちの新規描き下ろしイラスト🐑 こちらを使用した購買部グッズを制作予定です🎉 さらに、カメラのキタムラからコラボ年賀状も販売予定✨ 年賀状デザインは後日公開されます！お楽しみに💓 #lovelive #虹ヶ…", "url": "https://x.com/Nijigaku_movie/status/2117829192599703789"}]}}</script>
+<script>
+(function() {
+  const DATA = JSON.parse(document.getElementById("report-data").textContent);
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function fmt(n) { return Number(n || 0).toLocaleString("ja-JP"); }
+
+  // 1. KPI Info Popovers
+  const infoBtns = Array.from(document.querySelectorAll(".info-btn"));
+  function closeAllPopovers() {
+    infoBtns.forEach(function(b) {
+      b.setAttribute("aria-expanded", "false");
+      const pop = document.getElementById(b.getAttribute("data-info-target"));
+      if (pop) pop.hidden = true;
+    });
+  }
+  infoBtns.forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      const target = document.getElementById(btn.getAttribute("data-info-target"));
+      const willOpen = target ? target.hidden : false;
+      closeAllPopovers();
+      if (target && willOpen) {
+        target.hidden = false;
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+  document.addEventListener("click", function(e) {
+    if (!e.target.closest(".info-popover") && !e.target.closest(".info-btn")) closeAllPopovers();
+  });
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") closeAllPopovers();
+  });
+
+  // 2. Tabs
+  const tabs = Array.from(document.querySelectorAll(".tab-btn"));
+  const panels = Array.from(document.querySelectorAll(".tab-panel"));
+  tabs.forEach(function(t) {
+    t.addEventListener("click", function() {
+      tabs.forEach(function(x) { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
+      panels.forEach(function(p) { p.hidden = true; });
+      t.classList.add("active");
+      t.setAttribute("aria-selected", "true");
+      const panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) panel.hidden = false;
+    });
+  });
+
+  // 3. Interactive SVG Trend Chart
+  function renderTrend(svgId, tipId, series, total, color) {
+    const svg = document.getElementById(svgId);
+    const tip = document.getElementById(tipId);
+    if (!svg || !series || !series.length) return;
+    const W = 960, H = 220, padL = 52, padR = 24, padT = 22, padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxV = Math.max(1, ...series.map(function(d) { return d.count; }));
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+
+    let out = "";
+    // Horizontal grid lines
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + (plotH * i / 4);
+      const v = Math.round(maxV * (4 - i) / 4);
+      out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-dasharray="3 3"/>';
+      out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#64748B">' + fmt(v) + '</text>';
+    }
+
+    const pts = series.map(function(d, i) {
+      const x = padL + (series.length === 1 ? plotW / 2 : (plotW * i / (series.length - 1)));
+      const y = padT + plotH - (d.count / maxV) * plotH;
+      return { x: x, y: y, d: d };
+    });
+
+    // Area fill
+    const areaD = "M " + pts[0].x + " " + (padT + plotH) + " " +
+      pts.map(function(p) { return "L " + p.x.toFixed(1) + " " + p.y.toFixed(1); }).join(" ") +
+      " L " + pts[pts.length - 1].x.toFixed(1) + " " + (padT + plotH) + " Z";
+    out += '<path d="' + areaD + '" fill="' + color + '" fill-opacity="0.12"/>';
+
+    // Line
+    const lineD = pts.map(function(p, i) { return (i === 0 ? "M " : "L ") + p.x.toFixed(1) + " " + p.y.toFixed(1); }).join(" ");
+    out += '<path d="' + lineD + '" fill="none" stroke="' + color + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';
+
+    // Points & X labels
+    pts.forEach(function(p, i) {
+      if (i % 2 === 0 || i === pts.length - 1) {
+        out += '<text x="' + p.x.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="#64748B">' + esc(p.d.label) + '</text>';
+      }
+      out += '<circle class="pt" data-idx="' + i + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="5" fill="#FFFFFF" stroke="' + color + '" stroke-width="2.5" style="cursor:pointer"/>';
+    });
+    svg.innerHTML = out;
+
+    svg.querySelectorAll(".pt").forEach(function(c) {
+      function showTip() {
+        const idx = Number(c.getAttribute("data-idx"));
+        const p = pts[idx];
+        const share = total > 0 ? ((p.d.count / total) * 100).toFixed(1) : "0.0";
+        tip.innerHTML = esc(p.d.week) + "週：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
+        const rect = svg.getBoundingClientRect();
+        const leftPct = p.x / W;
+        const leftPx = Math.min(Math.max(leftPct * rect.width - 70, 8), Math.max(8, rect.width - 210));
+        const topPx = Math.max(6, (p.y / H) * rect.height - 42);
+        tip.style.left = leftPx + "px";
+        tip.style.top = topPx + "px";
+        tip.style.opacity = "1";
+        c.setAttribute("r", "7");
+      }
+      function hideTip() {
+        tip.style.opacity = "0";
+        c.setAttribute("r", "5");
+      }
+      c.addEventListener("mouseenter", showTip);
+      c.addEventListener("click", showTip);
+      c.addEventListener("mouseleave", hideTip);
+    });
+  }
+
+  renderTrend("svg-media-trend", "tip-media", DATA.media.weekly, DATA.media.count, DATA.palette.primary);
+  renderTrend("svg-social-trend", "tip-social", DATA.social.weekly, DATA.social.count, DATA.palette.accent);
+
+  // 4. Rankings & Chips
+  function renderRank(elId, rows, suffix) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    if (!rows || !rows.length) {
+      el.innerHTML = '<div style="font-size:0.84rem;color:var(--muted)">対象期間内の集計データなし</div>';
+      return;
+    }
+    const maxV = Math.max(1, ...rows.map(function(r) { return r.count; }));
+    el.innerHTML = rows.map(function(r) {
+      const pct = Math.max(4, Math.round((r.count / maxV) * 100));
+      const extra = r.engagement ? " / Eng " + fmt(r.engagement) : "";
+      return '<div class="rank-row">' +
+        '<div class="rank-name" title="' + esc(r.name) + '">' + esc(r.name) + '</div>' +
+        '<div class="rank-track"><div class="rank-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="rank-val">' + fmt(r.count) + suffix + extra + '</div>' +
+      '</div>';
+    }).join("");
+  }
+  renderRank("media-sources", DATA.media.sources, "件");
+  renderRank("social-platforms", DATA.social.platforms, "件");
+
+  function renderChips(elId, rows) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    if (!rows || !rows.length) {
+      el.innerHTML = '<span class="chip">関連キーワード集計中</span>';
+      return;
+    }
+    el.innerHTML = rows.map(function(r) {
+      return '<span class="chip">' + esc(r.phrase) + ' <small>' + fmt(r.count) + '</small></span>';
+    }).join("");
+  }
+  renderChips("media-kps", DATA.media.keyphrases);
+  renderChips("social-kps", DATA.social.keyphrases);
+
+  // 5. Evidence panels
+  const sentLabel = { positive: "ポジティブ", neutral: "ニュートラル", negative: "ネガティブ" };
+  function renderMediaEv() {
+    const el = document.getElementById("media-ev-panel");
+    if (!el) return;
+    el.innerHTML = DATA.media.evidence.map(function(item) {
+      const s = item.sentiment in sentLabel ? item.sentiment : "neutral";
+      return '<article class="ev-item">' +
+        '<div class="ev-meta"><span class="ev-src">' + esc(item.source) + '</span><span>' + esc(item.date) + '</span>' +
+        '<span class="ev-sent ev-sent-' + s + '">' + sentLabel[s] + '</span></div>' +
+        '<h3 class="ev-title">' + esc(item.title) + '</h3>' +
+        '<p class="ev-excerpt">' + esc(item.excerpt) + '</p>' +
+        '<a class="ev-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">記事リンクを開く ↗</a>' +
+      '</article>';
+    }).join("");
+  }
+  function renderSocialEv() {
+    const el = document.getElementById("social-ev-panel");
+    if (!el) return;
+    el.innerHTML = DATA.social.evidence.map(function(item) {
+      const s = item.sentiment in sentLabel ? item.sentiment : "neutral";
+      return '<article class="ev-item">' +
+        '<div class="ev-meta"><span class="ev-src">' + esc(item.platform) + '</span><span>' + esc(item.author) + '</span><span>' + esc(item.date) + '</span>' +
+        '<span>Eng ' + fmt(item.engagement) + '</span>' +
+        '<span class="ev-sent ev-sent-' + s + '">' + sentLabel[s] + '</span></div>' +
+        '<p class="ev-excerpt">' + esc(item.excerpt) + '</p>' +
+        '<a class="ev-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">投稿リンクを開く ↗</a>' +
+      '</article>';
+    }).join("");
+  }
+  renderMediaEv();
+  renderSocialEv();
+
+  [["btn-media-ev", "media-ev-panel"], ["btn-social-ev", "social-ev-panel"]].forEach(function(pair) {
+    const btn = document.getElementById(pair[0]);
+    const panel = document.getElementById(pair[1]);
+    if (!btn || !panel) return;
+    btn.addEventListener("click", function() {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      const arrow = btn.querySelector(".ev-arrow");
+      if (arrow) arrow.textContent = open ? "▲" : "▼";
+    });
+  });
+
+  // 6. Copy MCP prompt
+  document.querySelectorAll(".copy-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      const el = document.getElementById(btn.getAttribute("data-copy-target"));
+      if (!el) return;
+      const text = el.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          const orig = btn.textContent;
+          btn.textContent = "コピーしました ✓";
+          setTimeout(function() { btn.textContent = orig; }, 1600);
+        });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

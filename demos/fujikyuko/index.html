@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>富士急行株式会社 | Meltwater MCP メディア＆ソーシャル分析サンプル</title>
+<style>
+:root { --primary:#003E7E; --secondary:#D71920; --accent:#0072CE; --tint:#F2F6FB; --hero-ink:#FFFFFF; --ink:#1B1F24; --mid:#5A6572; --line:#E2E7ED; --bg:#F8FAFC; --white:#FFFFFF; --pos:#15803D; --neu:#64748B; --neg:#C81E1E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; -webkit-font-smoothing:antialiased; }
+.container { max-width:1080px; margin:0 auto; padding:0 20px; }
+.topbar { background:var(--white); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+.topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:62px; padding:10px 0; }
+.brand-block { display:flex; align-items:center; gap:12px; min-width:0; }
+.brand-dot { width:14px; height:34px; border-radius:3px; background:linear-gradient(180deg,var(--primary) 0%,var(--accent) 100%); flex:none; }
+.brand-ja { font-size:16px; font-weight:700; color:var(--ink); line-height:1.25; }
+.brand-en { font-size:11px; color:var(--mid); letter-spacing:.04em; }
+.topright { display:flex; align-items:center; gap:12px; flex:none; }
+.badge-sample { border:1px solid var(--ink); padding:2px 10px; font-size:11px; font-weight:600; letter-spacing:.12em; border-radius:2px; }
+.mw-mark { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#1B365D; }
+.mw-mark svg { width:16px; height:16px; }
+.hero { background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%); color:var(--hero-ink); padding:36px 0 32px; }
+.hero-eyebrow { font-size:12px; opacity:.88; letter-spacing:.06em; margin:0 0 8px; }
+.hero h1 { font-size:26px; line-height:1.4; margin:0 0 10px; font-weight:700; }
+.hero-sub { font-size:14px; opacity:.92; margin:0; }
+.hero-meta { display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.22); font-size:12px; opacity:.9; }
+section.summary-sec { padding:26px 0 12px; }
+.sec-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
+.sec-head h2 { font-size:18px; margin:0; font-weight:700; }
+.sec-head .muted { font-size:12px; color:var(--mid); }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.kpi { background:var(--white); border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:6px; padding:16px; position:relative; transition:box-shadow .15s; }
+.kpi:hover { box-shadow:0 4px 14px rgba(0,0,0,0.06); }
+.kpi-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.kpi-lbl { font-size:12px; font-weight:600; color:var(--mid); }
+.info-btn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; border:1px solid var(--mid); background:transparent; color:var(--mid); font-size:12px; line-height:1; cursor:pointer; padding:0; flex:none; transition:all .15s; }
+.info-btn:hover,.info-btn:focus-visible { background:var(--primary); border-color:var(--primary); color:var(--hero-ink); outline:none; }
+.kpi-val { font-size:28px; font-weight:700; margin:6px 0 4px; color:var(--ink); line-height:1.2; }
+.kpi-val small { font-size:13px; font-weight:500; margin-left:2px; color:var(--mid); }
+.kpi-note { font-size:12px; color:var(--mid); }
+.tabs-wrap { margin-top:18px; }
+.tab-bar { display:flex; gap:6px; border-bottom:2px solid var(--line); overflow-x:auto; }
+.tab-btn { appearance:none; border:none; background:transparent; padding:12px 18px; font-size:14px; font-weight:600; color:var(--mid); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; white-space:nowrap; font-family:inherit; }
+.tab-btn:hover { color:var(--ink); }
+.tab-btn.active { color:var(--primary); border-bottom-color:var(--primary); }
+.tab-panel { display:none; padding:24px 0 40px; }
+.tab-panel.active { display:block; }
+.grid-2 { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; margin-bottom:18px; }
+.card { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:20px; }
+.card h3 { font-size:15px; margin:0 0 12px; font-weight:700; }
+.chart-box { position:relative; width:100%; }
+.chart-svg { width:100%; height:220px; display:block; }
+.chart-tip { position:absolute; pointer-events:none; display:none; background:rgba(27,31,36,0.94); color:#fff; font-size:12px; padding:6px 10px; border-radius:4px; white-space:nowrap; z-index:10; }
+.sent-bar { display:flex; height:14px; border-radius:7px; overflow:hidden; background:#E2E8F0; margin:10px 0 12px; }
+.sent-seg-pos { background:var(--pos); } .sent-seg-neu { background:var(--neu); } .sent-seg-neg { background:var(--neg); }
+.sent-legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; }
+.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+.bar-row { display:grid; grid-template-columns:minmax(110px,1.3fr) 1.5fr auto; align-items:center; gap:10px; margin-bottom:9px; font-size:12.5px; }
+.bar-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bar-track { height:10px; background:#EDF2F7; border-radius:5px; overflow:hidden; }
+.bar-fill { height:100%; background:var(--primary); border-radius:5px; }
+.bar-fill-sec { background:var(--accent); }
+.bar-val { font-variant-numeric:tabular-nums; color:var(--mid); font-size:12px; text-align:right; }
+.takeaways { margin:0; padding-left:18px; } .takeaways li { margin-bottom:10px; font-size:13.5px; }
+.evidence-toggle { margin-top:14px; background:var(--tint); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.evidence-toggle summary { cursor:pointer; padding:14px 18px; font-weight:700; font-size:14px; list-style:none; display:flex; align-items:center; justify-content:space-between; }
+.evidence-toggle summary::-webkit-details-marker { display:none; }
+.evidence-toggle summary::after { content:"＋ 開く"; font-size:12px; color:var(--primary); font-weight:600; }
+.evidence-toggle[open] summary::after { content:"− 閉じる"; }
+.ev-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px; padding:0 18px 18px; }
+.ev-card { background:var(--white); border:1px solid var(--line); border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:6px; }
+.ev-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:11px; color:var(--mid); }
+.ev-title { margin:0; font-size:13.5px; line-height:1.45; font-weight:700; }
+.ev-excerpt { margin:0; font-size:12.5px; color:#374151; line-height:1.55; }
+.ev-link { margin-top:auto; font-size:12px; font-weight:600; color:var(--primary); text-decoration:none; }
+.ev-link:hover { text-decoration:underline; }
+.sent-pill { padding:1px 7px; border-radius:10px; font-size:10.5px; font-weight:600; }
+.sent-pos { background:#DCFCE7; color:#166534; } .sent-neu { background:#F1F5F9; color:#475569; } .sent-neg { background:#FEE2E2; color:#991B1B; }
+.mcp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
+.mcp-card { background:var(--white); border:1px solid var(--line); border-left:4px solid var(--primary); border-radius:6px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+.mcp-num { font-size:11px; font-weight:700; color:var(--primary); letter-spacing:.06em; }
+.mcp-text { margin:0; font-size:13.5px; line-height:1.55; flex:1; }
+.copy-btn { align-self:flex-start; border:1px solid var(--line); background:var(--tint); color:var(--ink); font-size:12px; font-weight:600; padding:5px 12px; border-radius:4px; cursor:pointer; font-family:inherit; }
+.copy-btn:hover { border-color:var(--primary); color:var(--primary); }
+.method-box { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:18px 20px; font-size:12.5px; color:var(--mid); margin-top:18px; }
+.method-box code { background:#F1F5F9; padding:2px 6px; border-radius:3px; color:var(--ink); font-family:ui-monospace,Menlo,monospace; font-size:11.5px; word-break:break-all; }
+.popover-backdrop { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.42); z-index:100; align-items:center; justify-content:center; padding:16px; }
+.popover-backdrop.open { display:flex; }
+.popover-card { background:var(--white); max-width:500px; width:100%; border-radius:10px; padding:20px 22px; box-shadow:0 18px 40px rgba(0,0,0,0.2); border-top:4px solid var(--primary); }
+.popover-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.popover-head h4 { margin:0; font-size:15px; }
+.popover-close { border:none; background:#F1F5F9; width:28px; height:28px; border-radius:50%; cursor:pointer; font-size:16px; color:var(--ink); }
+.popover-body { font-size:13px; color:#334155; white-space:pre-line; line-height:1.65; }
+footer { border-top:1px solid var(--line); background:var(--white); padding:18px 0; font-size:12px; color:var(--mid); }
+.foot-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+@media (max-width:860px) { .kpis { grid-template-columns:repeat(2,1fr); } .grid-2,.mcp-grid { grid-template-columns:1fr; } .hero h1 { font-size:21px; } }
+@media (max-width:520px) { .kpis { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="container topbar-inner">
+  <div class="brand-block"><div class="brand-dot" aria-hidden="true"></div><div><div class="brand-ja">富士急行株式会社</div><div class="brand-en">Fujikyuko Co., Ltd.</div></div></div>
+  <div class="topright"><span class="badge-sample">サンプル</span><span class="mw-mark" aria-label="Meltwater"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#28B6B4" stroke-width="2.5"/><path d="M6.5 14.5L10 9.5L13 13.5L17.5 8.5" stroke="#1B365D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Meltwater</span></div>
+</div></header>
+<div class="hero"><div class="container">
+  <p class="hero-eyebrow">MELTWATER MCP LIVE INTELLIGENCE REPORT</p>
+  <h1>富士急行株式会社｜過去90日間のメディア＆ソーシャル分析</h1>
+  <p class="hero-sub">富士急ハイランド・観光レジャー領域の90日間メディア＆来場者ボイス分析</p>
+  <div class="hero-meta"><span>分析期間：2026年9月25日〜2026年12月24日（過去90日間）</span><span>対象市場：日本国内（JP）</span><span>総言及数：128,165件（報道 5,176件 ＋ SNS 122,989件）</span></div>
+</div></div>
+<main class="container">
+  <section class="summary-sec" aria-label="要点">
+    <div class="sec-head"><h2>要点（90日間ヘッドラインKPI）</h2><span class="muted">各カードの ⓘ をクリックすると算出式・検索条件を表示します</span></div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">メディア報道総数</span><button type="button" class="info-btn" data-info="media" aria-label="メディア報道総数の算出方法">ⓘ</button></div><div class="kpi-val">5,176<small>件</small></div><div class="kpi-note">週次ピーク：2026-09-28週（615件）</div></div>
+      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">ソーシャル投稿総数</span><button type="button" class="info-btn" data-info="social" aria-label="ソーシャル投稿総数の算出方法">ⓘ</button></div><div class="kpi-val">122,989<small>件</small></div><div class="kpi-note">週次ピーク：2026-10-05週（22,499件）</div></div>
+      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">報道センチメント</span><button type="button" class="info-btn" data-info="msent" aria-label="報道センチメントの算出方法">ⓘ</button></div><div class="kpi-val">5.9<small>% ポジティブ</small></div><div class="kpi-note">中立 92.9% ／ ネガティブ 1.2%</div></div>
+      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">SNSセンチメント</span><button type="button" class="info-btn" data-info="ssent" aria-label="SNSセンチメントの算出方法">ⓘ</button></div><div class="kpi-val">39.9<small>% ポジティブ</small></div><div class="kpi-note">中立 55.5% ／ ネガティブ 4.6%</div></div>
+    </div>
+  </section>
+  <div class="tabs-wrap">
+    <div class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="media">1. メディアモニタリング（Media）</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="social">2. ソーシャルリスニング（Social）</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcp">3. MCP活用＆年明けアクション</button>
+    </div>
+    <section id="tab-media" class="tab-panel active" role="tabpanel">
+      <div class="grid-2">
+        <div class="card"><h3>週次報道ボリューム推移（90日間）</h3><div class="chart-box"><svg id="media-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次報道ボリューム推移"></svg><div id="media-tip" class="chart-tip"></div></div></div>
+        <div class="card"><h3>報道センチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:5.9%"></div><div class="sent-seg-neu" style="width:92.9%"></div><div class="sent-seg-neg" style="width:1.2%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 5.9%（304件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 92.9%（4,808件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 1.2%（64件）</span></div><h3 style="margin-top:20px">主要掲載メディア（上位）</h3><div class="bar-row"><div class="bar-label" title="Excite エキサイト">Excite エキサイト</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">176件</div></div><div class="bar-row"><div class="bar-label" title="Yahoo!ニュース Japan">Yahoo!ニュース Japan</div><div class="bar-track"><div class="bar-fill" style="width:96.6%"></div></div><div class="bar-val">170件</div></div><div class="bar-row"><div class="bar-label" title="みんなの経済新聞ネットワーク">みんなの経済新聞ネットワーク</div><div class="bar-track"><div class="bar-fill" style="width:90.9%"></div></div><div class="bar-val">160件</div></div><div class="bar-row"><div class="bar-label" title="Note">Note</div><div class="bar-track"><div class="bar-fill" style="width:90.3%"></div></div><div class="bar-val">159件</div></div><div class="bar-row"><div class="bar-label" title="smt.docomo.ne.jp">smt.docomo.ne.jp</div><div class="bar-track"><div class="bar-fill" style="width:79.0%"></div></div><div class="bar-val">139件</div></div><div class="bar-row"><div class="bar-label" title="Infoseekニュース">Infoseekニュース</div><div class="bar-track"><div class="bar-fill" style="width:77.3%"></div></div><div class="bar-val">136件</div></div><div class="bar-row"><div class="bar-label" title="産経新聞ニュース">産経新聞ニュース</div><div class="bar-track"><div class="bar-fill" style="width:69.3%"></div></div><div class="bar-val">122件</div></div></div>
+      </div>
+      <div class="card"><h3>メディア報道の主要インサイト</h3><ul class="takeaways"><li>90日間で5,176件の報道を確認し、9月28日週に615件のピークを記録。Excite（176件）・Yahoo!ニュース（170件）を中心に、ポジティブ5.9%・ネガティブ1.2%と好調です。</li><li>富士急ハイランド内『富士 木ノ葉隠れの里』我愛羅生誕祭（12/24〜2/7）など、IPコラボイベントが年末年始の観光露出を安定的に支えています。</li></ul></div>
+      <details class="evidence-toggle"><summary>根拠と事例を見る（実収録ニュース記事 5件）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">富士急ハイランド内の「富士 木ノ葉隠れの里」で我愛羅生誕祭 観光しながら誕生日祝おう【12／24～2／7】</h4><p class="ev-excerpt">画像はプレスリリースより 山梨県富士吉田市の遊園地 「富士急ハイランド」内のアニメ『NARUTO－ナルト－ 疾風伝』『BORUTO－ボルト－ NARUTO NEXT GENERATIONS』テーマエリア「NARUTO×BORUTO 富士 木ノ葉隠れの里」で、冬季限定イベント「我愛羅生誕祭」が2026…</p><a href="https://article.yahoo.co.jp/detail/bd58499a9dbd50e0485cdc72e52c74441c1a1308" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">smt.docomo.ne.jp</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">富士急ハイランド内の「富士 木ノ葉隠れの里」で我愛羅生誕祭 観光しながら誕生日祝おう【12／24〜2／7】</h4><p class="ev-excerpt">富士急ハイランド内の「富士 木ノ葉隠れの里」で我愛羅生誕祭 観光しながら誕生日祝おう【12／24〜2／7】 山梨県富士吉田市の遊園地 「富士急ハイランド」内のアニメ『NARUTO−ナルト− 疾風伝』『BORUTO−ボルト− NARUTO NEXT GENERATIONS』テーマエリア「NARUTO×…</p><a href="https://topics.smt.docomo.ne.jp/article/jtown/region/jtown-367732" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-21</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">富士急ハイランドでお笑い年越しカウントダウンイベント 花火の演出も</h4><p class="ev-excerpt">「富士急ハイランドカウントダウンライブ2026-2027」が12月31日、富士急ハイランド（山梨県富士吉田市）で開催される。（富士山経済新聞） 大みそかの夜にお笑いライブを中心としたカウントダウンイベントを行い、新年の幕開けを祝う同園の年末恒例企画。 今年のMCはお笑いコンビ「FUJIWARA」が担…</p><a href="https://news.yahoo.co.jp/articles/ef576812bc806f9a7d9d7230d36303116efc6f3a" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">中日新聞Web</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">富士急ハイランドの観覧車ゴンドラに箔押し 岐阜・高山の仏壇店の伝統技術輝く</h4><p class="ev-excerpt">観覧車のゴンドラの箔押しを完成させた平野さん（右）と野畑さん＝作業場となった高山市冬頭町の千原建築冬頭作業所で 高山市三福寺町の老舗仏壇店「仏壇工芸ほりお」が、絶叫アトラクションで知られる人気遊園地「富士急ハイランド」（山梨県富士吉田市）の観覧車「シャイニング・フラワー」のゴンドラを金色に箔（はく）…</p><a href="https://www.chunichi.co.jp/article/1357447" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-21</span><span class="ev-src">Note</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">【Vket2026 Winter】絶望要塞学園の全容！ バーチャル富士急スーパーサポーターが振り返る富士急ハイランドの出展</h4><p class="ev-excerpt">こんにちは！ バーチャル富士急スーパーサポーターのねころがりです！ 今回のバーチャルマーケット2026 Winter（以下、Vket）にも、富士急ハイランドが出展していました！ 今回の出展の目玉となったのは、リアルの富士急ハイランドにある攻略型アトラクション「絶望要塞」を題材とした、バーチャルならで…</p><a href="https://note.com/nekorogari/n/nca0e58855695" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article></div></details>
+    </section>
+    <section id="tab-social" class="tab-panel" role="tabpanel">
+      <div class="grid-2">
+        <div class="card"><h3>週次ソーシャル投稿推移（90日間）</h3><div class="chart-box"><svg id="social-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次ソーシャル投稿推移"></svg><div id="social-tip" class="chart-tip"></div></div></div>
+        <div class="card"><h3>ソーシャルセンチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:39.9%"></div><div class="sent-seg-neu" style="width:55.5%"></div><div class="sent-seg-neg" style="width:4.6%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 39.9%（49,053件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 55.5%（68,255件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 4.6%（5,681件）</span></div><h3 style="margin-top:20px">プラットフォーム別内訳</h3><div class="bar-row"><div class="bar-label">X（旧Twitter）</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:100.0%"></div></div><div class="bar-val">120,801件（98.2%）</div></div><div class="bar-row"><div class="bar-label">Instagram</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.6%"></div></div><div class="bar-val">749件（0.6%）</div></div><div class="bar-row"><div class="bar-label">掲示板・Q&amp;A</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.5%"></div></div><div class="bar-val">588件（0.5%）</div></div><div class="bar-row"><div class="bar-label">Bluesky</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.4%"></div></div><div class="bar-val">488件（0.4%）</div></div><div class="bar-row"><div class="bar-label">YouTube</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.2%"></div></div><div class="bar-val">229件（0.2%）</div></div><div class="bar-row"><div class="bar-label">ブログ</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.1%"></div></div><div class="bar-val">126件（0.1%）</div></div><div class="bar-row"><div class="bar-label">Reddit</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.0%"></div></div><div class="bar-val">5件（0.0%）</div></div></div>
+      </div>
+      <div class="card"><h3>ソーシャルリスニングの主要インサイト＆PR・マーケ示唆</h3><ul class="takeaways"><li>ソーシャルは122,989件（X 98.2%）、ポジティブ39.9%／ネガティブ4.6%と極めて高い熱量。10月5日週に22,499件のピークを記録しました。</li><li>コラボイベントへの期待投稿に加え、冬季の道路凍結やアクセス・待ち時間に関する切実な来場前質問も多く、宣伝と現地CSの双方に活かせる声が集まっています。</li></ul></div>
+      <details class="evidence-toggle"><summary>根拠と事例を見る（実収録ソーシャル投稿 5件・個人名匿名化済）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-14</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neg">ネガティブ</span></div><p class="ev-excerpt">至急回答お願いします。\r\n明日富士急ハイランドに行くのですが、道路の凍結の心配はありますか？\n</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q14333467909" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-14</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">至急\n明日昼から富士急ハイランドに行く予定なのですが、今日の21時から明日の朝4時程まで0.1〜0.8mm程度の雨が降るそうです。\n明日の早朝晴れても、こういうときは絶叫系は止まったままなんでしょうか。\n予想で構いませんのでご回答お願いしますm(_ _)m</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13333460218" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-11-04</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">11/26に富士急ハイランドへ行く予定なのですが、混雑状況予想を見ると平日なのに大混雑になっています。何かイベントでもあるのでしょうか？\nあくまで予想というのは分かっているのですが、かなり混雑する場合プレミアムチケットを購入しておくべきか、11/27は空きとなっているためその日に変更するかで悩んでいます。\r\nアド…</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11332591066" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-21</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">富士急行線【ダイヤ乱れ】 一部列車に遅れが出ています。</p><a href="https://mastodon.social/@delainfo/117824553556309610" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-24</span><span class="ev-src">X（旧Twitter） / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">プリキュアオールスターズ Q posket（キューポスケット）ミニチュアコレクション２ ガチャ設置店 検索レーダー📡 在庫⭕️はどこ？！！ ━━ 新規入荷（39店舗）━━ 【北海道】 ・ガチャガチャの森BiVI新さっぽろ店 ・ガチャガチャの森moyuk SAPPORO店 【宮城県】 ・ガチャガチャの森イオンモール名取店…</p><a href="https://x.com/gacha_radar/status/2135908110028149239" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article></div></details>
+    </section>
+    <section id="tab-mcp" class="tab-panel" role="tabpanel">
+      <div class="card" style="margin-bottom:18px"><h3>Claude / ChatGPT × Meltwater MCP でそのまま聞ける3つの質問</h3><p style="margin:0 0 16px;font-size:13px;color:var(--mid)">Meltwater MCP を連携すると、以下のような自然言語の質問に対して、最新の報道・SNS実データに基づいた根拠付きレポートを数秒で生成できます。</p><div class="mcp-grid"><div class="mcp-card"><div class="mcp-num">活用プロンプト 1</div><p class="mcp-text" id="mcp-q-1">富士急ハイランドのIPコラボ（NARUTO等）ごとのSNS反響量とポジティブ比率を比較し、次回企画の勝ち筋を整理して</p><button type="button" class="copy-btn" data-copy="mcp-q-1">コピー</button></div><div class="mcp-card"><div class="mcp-num">活用プロンプト 2</div><p class="mcp-text" id="mcp-q-2">過去90日のSNS投稿から、来場者が不安に感じている『冬道・アクセス・待ち時間・チケット』の疑問トップ5を抽出して</p><button type="button" class="copy-btn" data-copy="mcp-q-2">コピー</button></div><div class="mcp-card"><div class="mcp-num">活用プロンプト 3</div><p class="mcp-text" id="mcp-q-3">インバウンド観光客と国内若年層で評価ポイントがどう異なるか、富士山エリア観光報道とSNSから比較して</p><button type="button" class="copy-btn" data-copy="mcp-q-3">コピー</button></div></div></div>
+      <div class="card"><h3>今後の注目点（2027年Q1に向けたモニタリング指針）</h3><ul class="takeaways"><li>年末年始〜2月の『我愛羅生誕祭』等コラボイベントの来場体験とSNS二次拡散</li><li>冬季の道路凍結・積雪・運行情報に関する来場者不安へのタイムリーな情報発信</li><li>宣伝部・リサーチ担当双方で使える施策別KPIレポートの定型化</li></ul></div>
+      <div class="method-box"><strong style="color:var(--ink)">調査方法と出典</strong><br>データ：Meltwater（Meltwater MCP 経由でリアルタイム取得・集計）<br>対象期間：2026年9月25日〜2026年12月24日（過去90日間） ／ 対象エリア：日本国内（JP）<br>検索クエリ：<code>(&quot;富士急行&quot; OR &quot;富士急ハイランド&quot; OR &quot;Fujikyuko&quot; OR &quot;Fuji-Q&quot;)</code><br>※本ページは公開メディア記事および公開ソーシャル投稿をもとに自動集計したサンプルレポートです。個人アカウント名は「一般ユーザー」として匿名化しています。</div>
+    </section>
+  </div>
+</main>
+<div id="popover-backdrop" class="popover-backdrop" role="dialog" aria-modal="true" aria-labelledby="popover-title"><div class="popover-card"><div class="popover-head"><h4 id="popover-title">指標の算出方法</h4><button type="button" class="popover-close" id="popover-close" aria-label="閉じる">×</button></div><div class="popover-body" id="popover-body"></div></div></div>
+<footer><div class="container foot-inner"><span>データ：Meltwater（2026年9月25日〜2026年12月24日（過去90日間））</span><span>富士急行株式会社 向けサンプルレポート</span></div></footer>
+<script>var REPORT_DATA = {"mediaDates": [{"date": "2026-09-21", "count": 142}, {"date": "2026-09-28", "count": 615}, {"date": "2026-10-05", "count": 525}, {"date": "2026-10-12", "count": 383}, {"date": "2026-10-19", "count": 537}, {"date": "2026-10-26", "count": 509}, {"date": "2026-11-02", "count": 331}, {"date": "2026-11-09", "count": 350}, {"date": "2026-11-16", "count": 385}, {"date": "2026-11-23", "count": 238}, {"date": "2026-11-30", "count": 315}, {"date": "2026-12-07", "count": 334}, {"date": "2026-12-14", "count": 325}, {"date": "2026-12-21", "count": 187}], "socialDates": [{"date": "2026-09-21", "count": 7302}, {"date": "2026-09-28", "count": 13533}, {"date": "2026-10-05", "count": 22499}, {"date": "2026-10-12", "count": 13937}, {"date": "2026-10-19", "count": 11022}, {"date": "2026-10-26", "count": 7700}, {"date": "2026-11-02", "count": 5134}, {"date": "2026-11-09", "count": 4897}, {"date": "2026-11-16", "count": 7407}, {"date": "2026-11-23", "count": 9472}, {"date": "2026-11-30", "count": 8817}, {"date": "2026-12-07", "count": 4613}, {"date": "2026-12-14", "count": 4605}, {"date": "2026-12-21", "count": 2051}], "primary": "#003E7E", "secondary": "#D71920", "accent": "#0072CE", "infos": {"media": "算出方法：Meltwater ニュース・メディア収録記事のうち、対象クエリに一致する90日間の記事総数（doc count）。\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"富士急行\" OR \"富士急ハイランド\" OR \"Fujikyuko\" OR \"Fuji-Q\")", "social": "算出方法：X（旧Twitter）・Instagram・YouTube・掲示板・ブログ・口コミ等ソーシャル媒体における90日間の投稿総数（doc count）。\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"富士急行\" OR \"富士急ハイランド\" OR \"Fujikyuko\" OR \"Fuji-Q\")", "msent": "算出方法：ニュース記事 5,176件に対するMeltwater AI感情判定の構成比。\nポジティブ 304件（5.9%）／中立 4,808件（92.9%）／ネガティブ 64件（1.2%）。\n式：各感情件数 ÷ 報道総数 × 100", "ssent": "算出方法：ソーシャル投稿 122,989件に対するMeltwater AI感情判定の構成比。\nポジティブ 49,053件（39.9%）／中立 68,255件（55.5%）／ネガティブ 5,681件（4.6%）。\n式：各感情件数 ÷ SNS総数 × 100"}};
+function renderChart(svgId, tipId, series, color) {
+  var svg = document.getElementById(svgId);
+  var tip = document.getElementById(tipId);
+  if (!svg || !series || !series.length) return;
+  var W = 600, H = 220, padL = 48, padR = 16, padT = 20, padB = 36;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+  var maxVal = Math.max.apply(null, series.map(function(d){ return d.count; }).concat([1]));
+  var stepX = series.length > 1 ? plotW / (series.length - 1) : plotW;
+  var out = '';
+  for (var i = 0; i <= 4; i++) {
+    var y = padT + (plotH * i) / 4;
+    var v = Math.round(maxVal * (1 - i / 4));
+    out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-width="1"/>';
+    out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748B">' + v.toLocaleString() + '</text>';
+  }
+  var pts = series.map(function(d, idx) {
+    return { x: padL + idx * stepX, y: padT + plotH - (d.count / maxVal) * plotH, date: d.date, count: d.count };
+  });
+  var areaPath = 'M ' + pts[0].x + ' ' + (padT + plotH) + ' ' + pts.map(function(p){ return 'L ' + p.x + ' ' + p.y; }).join(' ') + ' L ' + pts[pts.length - 1].x + ' ' + (padT + plotH) + ' Z';
+  var linePath = pts.map(function(p, idx){ return (idx === 0 ? 'M ' : 'L ') + p.x + ' ' + p.y; }).join(' ');
+  out += '<path d="' + areaPath + '" fill="' + color + '" fill-opacity="0.12"/>';
+  out += '<path d="' + linePath + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round"/>';
+  pts.forEach(function(p, idx) {
+    if (idx % 2 === 0 || idx === pts.length - 1) {
+      out += '<text x="' + p.x + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="#64748B">' + p.date.slice(5) + '</text>';
+    }
+    out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="' + color + '" stroke="#fff" stroke-width="1.5" class="pt-dot" data-date="' + p.date + '" data-count="' + p.count + '"/>';
+  });
+  svg.innerHTML = out;
+  svg.querySelectorAll('.pt-dot').forEach(function(dot) {
+    dot.addEventListener('mouseenter', function(e) {
+      var d = dot.getAttribute('data-date');
+      var c = Number(dot.getAttribute('data-count')).toLocaleString();
+      tip.textContent = d + '週：' + c + '件';
+      tip.style.display = 'block';
+      var rect = svg.getBoundingClientRect();
+      tip.style.left = Math.min(rect.width - 130, Math.max(8, e.clientX - rect.left - 45)) + 'px';
+      tip.style.top = Math.max(4, e.clientY - rect.top - 36) + 'px';
+    });
+    dot.addEventListener('mouseleave', function() { tip.style.display = 'none'; });
+  });
+}
+document.querySelectorAll('.tab-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var target = btn.getAttribute('data-tab');
+    document.querySelectorAll('.tab-btn').forEach(function(b) {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(function(p) {
+      p.classList.toggle('active', p.id === 'tab-' + target);
+    });
+  });
+});
+var backdrop = document.getElementById('popover-backdrop');
+var popBody = document.getElementById('popover-body');
+var popTitle = document.getElementById('popover-title');
+var titleMap = {
+  media: 'メディア報道総数の算出方法',
+  social: 'ソーシャル投稿総数の算出方法',
+  msent: '報道センチメントの算出方法',
+  ssent: 'SNSセンチメントの算出方法'
+};
+document.querySelectorAll('.info-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var key = btn.getAttribute('data-info');
+    popTitle.textContent = titleMap[key] || '算出方法';
+    popBody.textContent = REPORT_DATA.infos[key] || '';
+    backdrop.classList.add('open');
+  });
+});
+document.getElementById('popover-close').addEventListener('click', function() { backdrop.classList.remove('open'); });
+backdrop.addEventListener('click', function(e) { if (e.target === backdrop) backdrop.classList.remove('open'); });
+document.querySelectorAll('.copy-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var id = btn.getAttribute('data-copy');
+    var el = document.getElementById(id);
+    if (!el || !navigator.clipboard) return;
+    navigator.clipboard.writeText(el.textContent || '').then(function() {
+      var old = btn.textContent;
+      btn.textContent = 'コピーしました';
+      setTimeout(function() { btn.textContent = old; }, 1500);
+    }).catch(function(){});
+  });
+});
+renderChart('media-chart', 'media-tip', REPORT_DATA.mediaDates, REPORT_DATA.primary);
+renderChart('social-chart', 'social-tip', REPORT_DATA.socialDates, REPORT_DATA.accent);
+</script>
+</body></html>
