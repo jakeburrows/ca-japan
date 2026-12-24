@@ -2,638 +2,692 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>中部国際空港株式会社（セントレア） | メディア＆ソーシャル分析サンプル（Meltwater MCP）</title>
+<title>セントレア CXインサイト｜旅行者の声×ニュース露出 90日分析</title>
+<meta name="claude:search" content="中部国際空港（セントレア）の直近90日間の日本語SNS投稿とニュースを分析したレポート。旅行者の称賛要因と摩擦要因を会話カテゴリ別に分解し、競合3空港との比較、新規就航ニュースの波及、IR関連報道の比率、2027年Q1に向けた発信アクションを示す。空港の運航情報ボードを模した青基調のインフォグラフィック調。別名：Centrair、旅行者CX分析、空港メディアモニタリング。">
 <style>
-  :root {
-    --brand: #0072CE;
-    --brand-dark: #003B73;
-    --brand-accent: #00A9E0;
-    --brand-soft: #EBF5FC;
-    --ink: #0F1E2E;
-    --muted: #556070;
-    --line: #E2E8F0;
-    --bg: #F7F9FC;
-    --card: #FFFFFF;
-    --pos: #15803D;
-    --neu: #64748B;
-    --neg: #B91C1C;
-    --radius: 14px;
-    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+:root{
+  --blue:#005BAC; --sky:#00A3E0; --navy:#0A2A52; --bg:#F2F7FC; --card:#FFFFFF; --ink:#12263F; --muted:#5A6B80; --line:#D5E3F1;
+  --pos:#0E9F8E; --neg:#D6336C; --neu:#9AA9BA; --amber:#E8A200; --warn:#E8590C; --chip:#E6F1FB; --link:#005BAC;
+  --boardbg:#07203F; --boardink:#FFD84D;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --blue:#4DA3E8; --sky:#38BDF8; --navy:#061629; --bg:#0A1625; --card:#10233B; --ink:#E5EEF8; --muted:#9FB2C8; --line:#22405F;
+    --pos:#34D1BF; --neg:#FF7AA8; --neu:#7F90A6; --amber:#F5C542; --warn:#FF9A5C; --chip:#16304D; --link:#7CC4FF;
+    --boardbg:#040F1E; color-scheme:dark;
   }
-
-    * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  a { color: var(--brand); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-
-  /* Top bar */
-  .topbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 10px 0; }
-  .brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .brand-dot { width: 12px; height: 34px; border-radius: 6px; background: linear-gradient(180deg, var(--brand), var(--brand-accent)); flex-shrink: 0; }
-  .brand-ja { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .brand-en { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
-  .top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-  .badge-sample { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: var(--brand-soft); color: var(--brand-dark); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent); }
-  .mw-mark { font-size: 0.88rem; font-weight: 800; letter-spacing: 0.02em; color: #0B192C; display: inline-flex; align-items: center; gap: 6px; }
-  .mw-mark::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #00B5B8; display: inline-block; }
-
-  /* Hero */
-  .hero { background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%); color: #FFFFFF; padding: 36px 0 32px; position: relative; overflow: hidden; }
-  .hero::after { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%); pointer-events: none; }
-  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 0.8rem; opacity: 0.92; margin-bottom: 10px; }
-  .hero-pill { background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
-  .hero h1 { margin: 0 0 10px; font-size: clamp(1.4rem, 2.8vw, 1.95rem); font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
-  .hero-lead { margin: 0; max-width: 820px; font-size: 0.96rem; opacity: 0.95; }
-
-  .scope-banner { margin: 18px 0 0; padding: 12px 16px; border-radius: 10px; background: #FFFBEB; border: 1px solid #F59E0B; color: #78350F; font-size: 0.86rem; }
-
-  /* Section & KPIs */
-  .section-title { font-size: 0.84rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); margin: 26px 0 12px; display: flex; align-items: center; gap: 8px; }
-  .section-title::before { content: ""; width: 18px; height: 3px; border-radius: 2px; background: var(--brand-accent); }
-  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .kpi-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px; box-shadow: var(--shadow); transition: transform .15s ease, border-color .15s ease; }
-  .kpi-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); }
-  .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  .kpi-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
-  .info-btn { appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--brand); width: 24px; height: 24px; border-radius: 50%; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1; transition: all .15s ease; }
-  .info-btn:hover, .info-btn[aria-expanded="true"] { background: var(--brand); color: #FFF; border-color: var(--brand); }
-  .kpi-value { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.2; }
-  .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
-  .info-popover { position: absolute; left: 12px; right: 12px; top: 52px; z-index: 30; background: #0F172A; color: #F8FAFC; border-radius: 12px; padding: 14px 15px; font-size: 0.79rem; line-height: 1.55; box-shadow: 0 14px 32px rgba(15,23,42,0.28); }
-  .pop-title { font-weight: 800; color: #7DD3FC; margin-bottom: 6px; font-size: 0.82rem; }
-  .pop-body strong { color: #FFFFFF; }
-
-  /* Tabs */
-  .tabs-nav { margin: 28px 0 18px; border-bottom: 2px solid var(--line); display: flex; gap: 6px; overflow-x: auto; }
-  .tab-btn { appearance: none; border: none; background: transparent; padding: 12px 18px; font-size: 0.92rem; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: color .15s ease, border-color .15s ease; }
-  .tab-btn:hover { color: var(--ink); }
-  .tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); }
-  .tab-panel[hidden] { display: none; }
-
-  /* Grid & Cards */
-  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
-  .grid-2 .card { margin-bottom: 0; }
-  .card h2 { margin: 0 0 4px; font-size: 1.04rem; font-weight: 800; color: var(--ink); }
-  .card-sub { margin: 0 0 14px; font-size: 0.82rem; color: var(--muted); }
-
-  /* Charts */
-  .chart-wrap { position: relative; width: 100%; overflow: hidden; }
-  .chart-svg { width: 100%; height: 220px; display: block; }
-  .chart-tooltip { position: absolute; pointer-events: none; background: #0F172A; color: #FFF; padding: 7px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; box-shadow: 0 8px 20px rgba(15,23,42,0.22); opacity: 0; transition: opacity .12s ease; white-space: nowrap; z-index: 10; }
-
-  /* Sentiment bar */
-  .sent-bar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 12px 0; }
-  .sent-seg-pos { background: var(--pos); }
-  .sent-seg-neu { background: var(--neu); }
-  .sent-seg-neg { background: var(--neg); }
-  .sent-legend { display: flex; flex-wrap: wrap; gap: 12px 20px; font-size: 0.82rem; }
-  .sent-item { display: inline-flex; align-items: center; gap: 6px; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .dot-pos { background: var(--pos); }
-  .dot-neu { background: var(--neu); }
-  .dot-neg { background: var(--neg); }
-
-  /* Ranking bars */
-  .rank-list { display: flex; flex-direction: column; gap: 10px; }
-  .rank-row { display: grid; grid-template-columns: minmax(110px, 1.3fr) 2fr auto; align-items: center; gap: 10px; font-size: 0.83rem; }
-  .rank-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rank-track { height: 10px; border-radius: 999px; background: var(--brand-soft); overflow: hidden; }
-  .rank-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), var(--brand-accent)); }
-  .rank-val { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-  /* Chips */
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-dark); font-size: 0.8rem; font-weight: 600; }
-  .chip small { opacity: 0.72; font-weight: 700; }
-
-  /* Takeaways */
-  .takeaways { margin: 0; padding-left: 20px; }
-  .takeaways li { margin-bottom: 10px; font-size: 0.9rem; }
-  .takeaways li:last-child { margin-bottom: 0; }
-
-  /* Evidence toggle & list */
-  .ev-toggle { appearance: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--brand); background: var(--brand-soft); color: var(--brand-dark); font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all .15s ease; }
-  .ev-toggle:hover { background: var(--brand); color: #FFF; }
-  .ev-panel { margin-top: 16px; display: grid; gap: 12px; }
-  .ev-panel[hidden] { display: none; }
-  .ev-item { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #FAFBFD; }
-  .ev-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.77rem; color: var(--muted); margin-bottom: 6px; }
-  .ev-src { font-weight: 700; color: var(--brand-dark); }
-  .ev-sent { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; }
-  .ev-sent-positive { background: #DCFCE7; color: #166534; }
-  .ev-sent-neutral { background: #E2E8F0; color: #334155; }
-  .ev-sent-negative { background: #FEE2E2; color: #991B1B; }
-  .ev-title { font-size: 0.93rem; font-weight: 700; margin: 0 0 6px; color: var(--ink); }
-  .ev-excerpt { font-size: 0.84rem; color: #334155; margin: 0 0 8px; }
-  .ev-link { font-size: 0.8rem; font-weight: 700; }
-
-  /* MCP Prompts */
-  .prompt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .prompt-card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--brand-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-  .prompt-num { font-size: 0.75rem; font-weight: 800; color: var(--brand); letter-spacing: 0.05em; }
-  .prompt-text { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
-  .copy-btn { align-self: flex-start; appearance: none; border: 1px solid var(--brand); background: #FFF; color: var(--brand-dark); border-radius: 8px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all .15s ease; }
-  .copy-btn:hover { background: var(--brand); color: #FFF; }
-
-  /* Method & Footer */
-  .method-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-  .method-table th, .method-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  .method-table th { width: 160px; color: var(--muted); font-weight: 700; }
-  .code-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; background: #F1F5F9; padding: 3px 7px; border-radius: 6px; word-break: break-all; display: inline-block; }
-  footer { margin: 36px 0 42px; text-align: center; font-size: 0.8rem; color: var(--muted); }
-
-  @media (max-width: 900px) {
-    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-2 { grid-template-columns: 1fr; }
-    .prompt-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 520px) {
-    .kpi-grid { grid-template-columns: 1fr; }
-    .topbar-inner { flex-wrap: wrap; }
-  }
-
-
-  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
-  .dept-name { font-size: 0.86rem; font-weight: 800; color: var(--brand-dark); margin-bottom: 6px; }
-  .dept-text { margin: 0; font-size: 0.86rem; color: #334155; }
-  .dept-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--brand-dark); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
-  .hero-pill-dept { background: rgba(255,255,255,0.26); }
-  .note-small { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
-  @media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
-
+}
+:root[data-theme="dark"]{
+  --blue:#4DA3E8; --sky:#38BDF8; --navy:#061629; --bg:#0A1625; --card:#10233B; --ink:#E5EEF8; --muted:#9FB2C8; --line:#22405F;
+  --pos:#34D1BF; --neg:#FF7AA8; --neu:#7F90A6; --amber:#F5C542; --warn:#FF9A5C; --chip:#16304D; --link:#7CC4FF;
+  --boardbg:#040F1E; color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px);}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP","Meiryo",system-ui,sans-serif;-webkit-text-size-adjust:100%;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:30;}
+a{color:var(--link)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 48px}
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .in{max-width:1080px;margin:0 auto;padding:26px 16px 22px;position:relative}
+.rwy{height:10px;background:repeating-linear-gradient(90deg,#fff 0 28px,transparent 28px 52px);opacity:.55}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:#8FC8F5;font-weight:700}
+.hero h1{margin:6px 0 4px;font-size:clamp(22px,4.6vw,34px);line-height:1.3;font-weight:800}
+.hero p.sub{margin:0;color:#CFE3F6;font-size:13px}
+.plane{position:absolute;right:14px;top:14px;width:84px;opacity:.9}
+.board{margin-top:16px;background:var(--boardbg);border:1px solid #1d4373;border-radius:10px;padding:10px 12px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--boardink);font-size:12.5px}
+.board .r{display:flex;gap:10px;justify-content:space-between;padding:3px 0;border-bottom:1px dashed #1d4373}
+.board .r:last-child{border-bottom:0}
+.board .r span:first-child{color:#8FC8F5}
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);border-bottom:3px solid var(--sky)}
+nav.tabs .in{max-width:1080px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:6px 10px}
+nav.tabs a{flex:0 0 auto;color:#CFE3F6;text-decoration:none;font-weight:700;font-size:12.5px;padding:8px 12px;border-radius:8px;white-space:nowrap}
+nav.tabs a small{display:block;font-size:9.5px;letter-spacing:.14em;color:#8FC8F5;font-weight:700}
+nav.tabs a.on{background:#fff;color:var(--navy)}
+nav.tabs a.on small{color:var(--blue)}
+/* sections */
+.view{display:none;padding-top:20px}
+.view.on{display:block}
+h2{font-size:20px;margin:26px 0 6px;font-weight:800;color:var(--blue)}
+h2 .tag{font-size:10px;letter-spacing:.16em;background:var(--blue);color:#fff;padding:2px 8px;border-radius:99px;vertical-align:middle;margin-right:8px}
+h3{font-size:15px;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g6{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+/* boarding pass kpi */
+.bp{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:10px;padding:10px 12px;position:relative}
+.bp .l{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.bp .v{font-size:26px;font-weight:800;line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums}
+.bp .v small{font-size:12px;font-weight:700;color:var(--muted);margin-left:3px}
+.bp .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+.bp.pos{border-left-color:var(--pos)} .bp.neg{border-left-color:var(--neg)} .bp.amb{border-left-color:var(--amber)} .bp.sky{border-left-color:var(--sky)}
+button.i{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--chip);color:var(--blue);font-size:11px;font-weight:800;margin-left:4px;vertical-align:middle;line-height:1}
+button.i:hover,button.i:focus-visible{background:var(--blue);color:#fff;outline:none}
+.wow{border:2px solid var(--amber);background:var(--card);border-radius:12px;padding:12px 14px;margin:12px 0;position:relative}
+.wow .k{display:inline-block;background:var(--amber);color:#1a1200;font-weight:800;font-size:11px;letter-spacing:.12em;padding:2px 9px;border-radius:99px;margin-bottom:4px}
+.wow b.h{display:block;font-size:15.5px;margin:2px 0 4px}
+.risk{border-color:var(--neg)} .risk .k{background:var(--neg);color:#fff}
+.opp{border-color:var(--pos)} .opp .k{background:var(--pos);color:#04211d}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-size:11px;font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto}
+.chip{display:inline-block;background:var(--chip);color:var(--blue);font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:4px}
+.bad{color:var(--neg);font-weight:700}.good{color:var(--pos);font-weight:700}
+svg text{font-family:inherit}
+svg .t{fill:var(--muted);font-size:10.5px}
+svg .tb{fill:var(--ink);font-size:11px;font-weight:700}
+svg .ax{stroke:var(--line);stroke-width:1}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--muted);margin:4px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.note{font-size:11.5px;color:var(--muted)}
+.ev{border-left:4px solid var(--sky);padding:6px 10px;margin:8px 0;background:var(--card);border-radius:0 8px 8px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ev .m{font-size:11px;color:var(--muted)}
+.ev.n{border-left-color:var(--neg)} .ev.p{border-left-color:var(--pos)}
+.act{display:grid;grid-template-columns:44px 1fr;gap:10px}
+.act .no{background:var(--blue);color:#fff;border-radius:10px;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;min-height:44px}
+.act dl{margin:4px 0 0;display:grid;grid-template-columns:64px 1fr;gap:2px 8px;font-size:12.5px}
+.act dt{color:var(--muted);font-weight:700}.act dd{margin:0}
+.tl{position:relative;margin:10px 0 4px;padding-left:20px;border-left:3px dashed var(--sky)}
+.tl .d{margin:0 0 12px;position:relative}
+.tl .d::before{content:"";position:absolute;left:-28px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--blue)}
+.tl .d b{color:var(--blue)}
+.prompt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.prompt pre{white-space:pre-wrap;word-break:break-word;font-size:12.5px;line-height:1.7;font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bg);padding:10px;border-radius:8px;border:1px solid var(--line);margin:8px 0}
+.btn{all:unset;cursor:pointer;background:var(--blue);color:#fff;padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:700}
+.btn:hover{filter:brightness(1.12)}
+.btn.ok{background:var(--pos);color:#04211d}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;background:var(--bg);padding:1px 5px;border-radius:4px;word-break:break-all}
+#fp{position:fixed;inset:0;background:rgba(5,15,30,.55);z-index:60;display:none;align-items:flex-end;justify-content:center}
+#fp.on{display:flex}
+#fp .in{background:var(--card);color:var(--ink);width:min(680px,100%);max-height:78vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));border-top:4px solid var(--sky)}
+#fp b.tt{display:block;font-size:15px;margin-bottom:6px;color:var(--blue)}
+#fp .bd{font-size:13px;line-height:1.8}
+footer{margin-top:28px;font-size:11.5px;color:var(--muted)}
+@media(max-width:560px){.plane{width:54px}.bp .v{font-size:22px}}
+@media print{nav.tabs{display:none}.view{display:block!important}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <div class="brand-lockup">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <div style="min-width:0">
-        <div class="brand-ja">中部国際空港株式会社（セントレア）</div>
-        <div class="brand-en">Central Japan International Airport (Centrair)</div>
-      </div>
-    </div>
-    <div class="top-right">
-      <span class="badge-sample">サンプル</span>
-      <span class="mw-mark">Meltwater</span>
-    </div>
+
+<header class="hero">
+  <div class="rwy"></div>
+  <div class="in">
+    <svg class="plane" viewBox="0 0 64 64" aria-hidden="true"><path fill="#8FC8F5" d="M58 8c-2-2-6-1-9 2L36 23 12 15l-4 4 20 11-9 10-9-2-3 3 10 5 5 10 3-3-2-9 10-9 11 20 4-4-8-24 13-13c3-3 4-7 2-9z"/></svg>
+    <div class="eyebrow">CENTRAIR  ·  TRAVELER CX  ×  MEDIA INTELLIGENCE</div>
+    <h1>セントレア CXインサイト<br>旅行者の声 × ニュース露出 90日分析</h1>
+    <p class="sub">中部国際空港株式会社　広報・CX（顧客体験）・インバウンド推進部門 向け　｜　対象期間 2026/09/25〜2026/12/24（JST・日本語）</p>
+    <div class="board" id="board" aria-label="サマリーボード"></div>
   </div>
+  <div class="rwy"></div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-meta">
-      <span class="hero-pill hero-pill-dept">空港・観光インフラ｜広報・PR／路線誘致・インバウンドマーケ／商業施設運営部門向け</span>
-      <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（直近90日間）</span>
-      <span class="hero-pill">データ：Meltwater MCP</span>
+<nav class="tabs" id="tabs">
+  <div class="in">
+    <a href="#overview" data-v="overview"><small>GATE 01</small>全体像と「仕掛け」の正体</a>
+    <a href="#drivers" data-v="drivers"><small>GATE 02</small>称賛 vs 摩擦ドライバー</a>
+    <a href="#news" data-v="news"><small>GATE 03</small>ニュース×UGC・IR比率</a>
+    <a href="#rivals" data-v="rivals"><small>GATE 04</small>競合3空港比較</a>
+    <a href="#q1" data-v="q1"><small>GATE 05</small>Q1アクション＆プロンプト</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ OVERVIEW ============ -->
+<section class="view" id="v-overview">
+  <h2><span class="tag">GATE 01</span>全体像：声の10.7%は「仕掛け」と「偶発バイラル」でした</h2>
+  <p class="lead">総言及 <b id="o-total"></b> 件のうち、懸賞型リポスト・偶発的に拡散した話題を切り分けると、実際の旅行者・生活者の声（オーガニック）は <b id="o-org"></b> 件です。以降の分析は、特記なき限りオーガニックを母数としています。</p>
+
+  <div class="grid g6" id="kpis"></div>
+
+  <div class="wow">
+    <span class="k">WOW 01</span>
+    <b class="h">ピーク日の多くは「施策」と「偶然の話題」で説明できます</b>
+    総言及の日次ピーク（10/4：2,938件／11/13：2,395件／12/23：2,461件）は、実はオーガニックでは 955件／1,027件／1,496件 に収まります。差分は、<b>懸賞型リポスト企画（7,048件）</b>、<b>消火設備デザインのバイラル（2,577件）</b>、<b>ヒトデ忌避剤の記事拡散（1,157件）</b>、<b>四日市直通バス再開（526件）</b>です。「何件話題になったか」ではなく「誰が・何で話したか」を分けて見ることで、次の打ち手の精度が上がります。
+  </div>
+
+  <h3>週次推移：オーガニック × 仕掛け・バイラル（件数）</h3>
+  <div class="card">
+    <div class="legend"><span><i style="background:var(--blue)"></i>オーガニック</span><span><i style="background:var(--amber)"></i>仕掛け・偶発バイラル（総言及−オーガニック）</span></div>
+    <div id="c-week"></div>
+    <div class="note">週は月曜起点（YYYY/MM/DD週）。*印は期間の端にあたる部分週（2026/09/21週＝9/25〜9/27の3日間、2026/12/21週＝12/21〜12/24の4日間）。12/24は部分日です。</div>
+  </div>
+
+  <h3>「仕掛け・バイラル」4クラスターの正体と学び</h3>
+  <div class="grid g2" id="clusters"></div>
+
+  <h3>日次推移（オーガニック）とピークの読み解き</h3>
+  <div class="card">
+    <div id="c-day"></div>
+    <div class="note">注記は、ピーク日の上位キーフレーズと投稿内容から読み取った「同日性」であり、因果関係の断定ではありません。</div>
+    <div class="ev n"><div class="m">11/8（2,779件）</div>愛知県で震度5強の地震が発生した日と重なり、名鉄空港線を含む7路線で運転見合わせ、空港駅へ列車が乗り入れできない旨が報じられました（<a href="https://x.com/i/status/2119206191264092576" target="_blank" rel="noopener">報道アカウントの投稿</a>、エンゲージメント240）。同日のキーフレーズ上位にも「運転見合わせ」「徐行運転」が並びます。</div>
+    <div class="ev"><div class="m">10/22〜10/23（1,244件／1,846件）</div>両日のキーフレーズに「アントノフ機」「大型貨物」「貨物機」が上位に現れており、大型貨物機の飛来が航空ファンの投稿を押し上げた可能性があります（キーフレーズからの推定）。</div>
+  </div>
+
+  <h3>曜日リズム：ニュースは平日、UGCは週末が強い</h3>
+  <div class="grid g2">
+    <div class="card"><div id="c-wk"></div></div>
+    <div class="card">
+      <b>読み取り</b>
+      <p style="margin:6px 0">ニュースは平日（月〜金）の1日平均 <b>96.8件</b> に対し週末 <b>27.8件</b>。一方、オーガニックの声は週末が <b>1,110件／日</b> と平日（1,002件／日）を <b class="good">+10.9%</b> 上回ります<button class="i" data-f="wk">ⓘ</button>。</p>
+      <p style="margin:6px 0">旅行者が語りたくなる瞬間（出発前後・休日）に、公式側の発信を合わせるほうが「語られやすさ」を取りこぼしません。</p>
     </div>
-    <h1>中部国際空港株式会社（セントレア） メディア＆ソーシャル動向レポート</h1>
-    <p class="hero-lead">メディア報道 7,024件（最大 11/30週 730件）・SNS言及 92,683件（最大 11/2週 9,913件）。SNS好意度 23.6%、SNS言及の中心はX（旧Twitter）（89,127件）。</p>
   </div>
 </section>
 
-<main class="wrap">
-  <div class="section-title">要点（直近90日間の主要KPI・各カードの ⓘ で算出式を表示）</div>
-  <section class="kpi-grid" aria-label="主要KPI">
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">メディア報道件数</span>
-            <button type="button" class="info-btn" aria-label="メディア報道件数の算出方法" aria-expanded="false" data-info-target="pop-0">ⓘ</button>
-          </div>
-          <div class="kpi-value">7,024件</div>
-          <div class="kpi-sub">推定リーチ 690.2億</div>
-          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出根拠" hidden>
-            <div class="pop-title">メディア報道件数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のニュース・放送で検索条件に一致した記事・番組の総件数（doc count）＝7,024件。週次バケット14週の合計（7,024件）と一致。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（69,020,118,348）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
-          </div>
-        </article>
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">ソーシャル言及数</span>
-            <button type="button" class="info-btn" aria-label="ソーシャル言及数の算出方法" aria-expanded="false" data-info-target="pop-1">ⓘ</button>
-          </div>
-          <div class="kpi-value">92,683件</div>
-          <div class="kpi-sub">総エンゲージメント 1,210,183</div>
-          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出根拠" hidden>
-            <div class="pop-title">ソーシャル言及数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数＝92,683件。週次バケット14週の合計（92,683件）と一致。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（1,210,183件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
-          </div>
-        </article>
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">ソーシャル好意度</span>
-            <button type="button" class="info-btn" aria-label="ソーシャル好意度の算出方法" aria-expanded="false" data-info-target="pop-2">ⓘ</button>
-          </div>
-          <div class="kpi-value">23.6%</div>
-          <div class="kpi-sub">ポジ 21,904件 / ネガ 4.1%</div>
-          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出根拠" hidden>
-            <div class="pop-title">ソーシャル好意度の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ21,904件 ÷ センチメント判定済み件数（ポジ21,904＋ニュートラル66,967＋ネガ3,812＝92,683件）× 100 ＝ 23.6%。<br><strong>内訳：</strong>ポジティブ 23.6%（21,904件）／ニュートラル 72.3%（66,967件）／ネガティブ 4.1%（3,812件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
-          </div>
-        </article>
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">最大話題ピーク週</span>
-            <button type="button" class="info-btn" aria-label="最大話題ピーク週の算出方法" aria-expanded="false" data-info-target="pop-3">ⓘ</button>
-          </div>
-          <div class="kpi-value">11/2週</div>
-          <div class="kpi-sub">SNS 9,913件（メディア最大：11/30週 730件）</div>
-          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出根拠" hidden>
-            <div class="pop-title">最大話題ピーク週の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）のうち、ソーシャル言及数が最大の週を抽出。最大は 2026/11/02週（9,913件、SNS全体 92,683件の10.7%）。メディア報道の最大週は 2026/11/30週（730件）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。</div>
-          </div>
-        </article>
-  </section>
+<!-- ============ DRIVERS ============ -->
+<section class="view" id="v-drivers">
+  <h2><span class="tag">GATE 02</span>旅行者CX：称賛ドライバー vs 摩擦ドライバー</h2>
+  <p class="lead">オーガニック <b>93,968</b> 件を、旅行者の「入口（CEP：Category Entry Points）」で会話カテゴリに分解しました。1件が複数のCEPに該当し得るため、カテゴリ間の合計は100%になりません。</p>
 
-  <nav class="tabs-nav" role="tablist" aria-label="分析タブ">
-    <button type="button" class="tab-btn active" role="tab" id="tab-media" aria-selected="true" aria-controls="panel-media">1. メディアモニタリング（Media）</button>
-    <button type="button" class="tab-btn" role="tab" id="tab-social" aria-selected="false" aria-controls="panel-social">2. ソーシャルリスニング（Social）</button>
-    <button type="button" class="tab-btn" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">3. MCP活用＆年明けアクション</button>
-  </nav>
+  <div class="wow opp">
+    <span class="k">ANSWER</span>
+    <b class="h">最大の称賛は「グルメ・お土産」と「施設体験」、最大の摩擦は「アクセス（鉄道一本依存）」です</b>
+    <ul style="margin:6px 0 0;padding-left:18px">
+      <li><b>称賛</b>：ポジ率が最も高いのは<b>グルメ・ショッピング（30.8%／ネットセンチメント+28.7）</b>。声量が最大なのは<b>展望・FLIGHT OF DREAMS・風の湯（19,095件・オーガニックの20.3%）</b>です。</li>
+      <li><b>摩擦</b>：ネガ投稿4,196件のうち<b>アクセス・移動が1,134件（27.0%）</b>。次いで<b>新規就航・路線（運休・減便の話題を含む）548件</b>、<b>混雑・手続き・遅延 271件</b>です<button class="i" data-f="negshare">ⓘ</button>。空港内の混雑は、声量・ネガ件数ともに主戦場ではありません。</li>
+      <li><b>全体の勢力差</b>：ポジ 23,241件 対 ネガ 4,196件＝約 <b>5.5 : 1</b> で、称賛が摩擦を大きく上回っています。</li>
+    </ul>
+  </div>
 
-  <section class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media">
-    <div class="card">
-      <h2>週次メディア報道推移（ニュース・放送）</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/11/30週 730件。点にカーソルを合わせると件数と構成比を表示</p>
-      <div class="chart-wrap">
-        <svg class="chart-svg" id="svg-media-trend" role="img" aria-label="週次メディア報道推移チャート"></svg>
-        <div class="chart-tooltip" id="tip-media"></div>
-      </div>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <h2>メディア論調（センチメント構成）</h2>
-        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳（判定済み 7,019件）</p>
-        <div class="sent-bar" aria-label="メディアセンチメント比率">
-          <div class="sent-seg-pos" style="width:6.7%"></div>
-          <div class="sent-seg-neu" style="width:89.8%"></div>
-          <div class="sent-seg-neg" style="width:3.5%"></div>
-        </div>
-        <div class="sent-legend">
-          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>6.7%</strong>（467件）</span>
-          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>89.8%</strong>（6,306件）</span>
-          <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>3.5%</strong>（246件）</span>
-        </div>
-        <div style="margin-top:16px">
-          <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:6px">報道の頻出キーワード</div>
-          <div class="chips" id="media-kps"></div>
-        </div>
-      </div>
-      <div class="card">
-        <h2>主要掲載媒体ランキング</h2>
-        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体（配信元表記を統一して合算）</p>
-        <div class="rank-list" id="media-sources"></div>
-      </div>
-    </div>
-    <div class="card">
-      <h2>メディア分析の主要インサイト（広報・PR／路線誘致・インバウンドマーケ／商業施設運営部門向け）</h2>
-      <ul class="takeaways"><li>メディア報道は90日間で7,024件、最大ピークは2026/11/30週の730件（報道全体の10.4%）。SNS言及の最大ピークは2026/11/02週の9,913件。</li><li>直近の報道事例（根拠欄）では、直通バス再開、合同企業説明会、女性活躍推進の企業横断メンタリングへの参画、「セントレア道民割」キャンペーンが確認できる。一方、本文中で一度触れられるだけの記事も混ざるため、主要媒体ランキングは転載媒体を含めて読む。</li><li>報道センチメントはポジティブ 6.7%（467件）／ニュートラル 89.8%（6,306件）／ネガティブ 3.5%（246件）。最も掲載が多かった媒体は「中部経済新聞」（225件）。</li></ul>
-      <div style="margin-top:18px">
-        <button type="button" class="ev-toggle" id="btn-media-ev" aria-expanded="false" aria-controls="media-ev-panel">
-          <span>根拠と事例を見る（実記事 5件）</span>
-          <span class="ev-arrow">▼</span>
-        </button>
-        <div class="ev-panel" id="media-ev-panel" hidden></div>
-      </div>
-    </div>
-  </section>
+  <h3>ドライバーマップ（横軸＝ネガ率、縦軸＝ポジ率、円の大きさ＝声量）</h3>
+  <div class="card"><div id="c-map"></div>
+    <div class="note">左上ほど「称賛エンジン」、右下ほど「要改善」。FLIGHT OF DREAMS系のカテゴリは「飛行機」「ホテル」など広い語を含むため、摩擦の順位付けからは除外し、参考表示としています（要精査）。</div>
+  </div>
 
-  <section class="tab-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
-    <div class="card">
-      <h2>週次ソーシャル言及推移</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/11/02週 9,913件。点にカーソルを合わせると件数と構成比を表示</p>
-      <div class="chart-wrap">
-        <svg class="chart-svg" id="svg-social-trend" role="img" aria-label="週次ソーシャル言及推移チャート"></svg>
-        <div class="chart-tooltip" id="tip-social"></div>
-      </div>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <h2>ソーシャルセンチメント構成</h2>
-        <p class="card-sub">生活者・ユーザー投稿の感情トーン内訳（総エンゲージメント 1,210,183）</p>
-        <div class="sent-bar" aria-label="ソーシャルセンチメント比率">
-          <div class="sent-seg-pos" style="width:23.6%"></div>
-          <div class="sent-seg-neu" style="width:72.3%"></div>
-          <div class="sent-seg-neg" style="width:4.1%"></div>
-        </div>
-        <div class="sent-legend">
-          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>23.6%</strong>（21,904件）</span>
-          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>72.3%</strong>（66,967件）</span>
-          <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>4.1%</strong>（3,812件）</span>
-        </div>
-        <div style="margin-top:16px">
-          <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:6px">SNS上の主な話題キーワード</div>
-          <div class="chips" id="social-kps"></div>
-        </div>
-      </div>
-      <div class="card">
-        <h2>プラットフォーム別シェア</h2>
-        <p class="card-sub">言及数・エンゲージメントの多い主要SNSプラットフォーム</p>
-        <div class="rank-list" id="social-platforms"></div>
-      </div>
-    </div>
-    <div class="card">
-      <h2>想定活用部門への示唆（広報・PR／路線誘致・インバウンドマーケ／商業施設運営部門向け）</h2>
-      <ul class="takeaways"><li>SNS言及は90日間で92,683件、最大ピークは2026/11/02週の9,913件（SNS全体の10.7%）。X（旧Twitter）が89,127件（96.2%）で最多。</li><li>エンゲージメント上位の投稿には、公式アカウントによる約20年前のボーイング747LCFドリームリフター写真の紹介、国内線ペア往復航空券のプレゼントキャンペーン、JALによる「フライト・オブ・ドリームズ」紹介などがある。</li><li>SNSセンチメントはポジティブ 23.6%（21,904件）／ニュートラル 72.3%（66,967件）／ネガティブ 4.1%（3,812件）。想定活用部門：広報・PR／路線誘致・インバウンドマーケ／商業施設運営部門。</li></ul>
-      <div style="margin-top:18px">
-        <button type="button" class="ev-toggle" id="btn-social-ev" aria-expanded="false" aria-controls="social-ev-panel">
-          <span>根拠と事例を見る（実投稿 5件・個人名は匿名化済）</span>
-          <span class="ev-arrow">▼</span>
-        </button>
-        <div class="ev-panel" id="social-ev-panel" hidden></div>
-      </div>
-    </div>
-  </section>
+  <h3>会話カテゴリ（CEP）別の内訳</h3>
+  <div class="card scroll"><table id="t-cep"></table></div>
 
-  <section class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
-    <div class="card">
-      <h2>想定活用部門別・Q1活用ポイント</h2>
-      <p class="card-sub">空港・観光インフラ｜広報・PR／路線誘致・インバウンドマーケ／商業施設運営部門向け　｜　直近90日間の実データ（メディア最大 2026/11/30週・SNS最大 2026/11/02週）に基づく部門別の活用ポイント</p>
-      <div class="dept-grid">
-        <div class="dept-card"><div class="dept-name">広報・PR部門</div><p class="dept-text">メディア報道は11/30週に最大730件。12月後半は四日市〜中部国際空港の直通バス再開（2027年4月運行開始予定）や空港島内18社の合同企業説明会など、アクセス改善・地域連携の話題が中心。発表内容がどの媒体にどう転載されたかを追い、地域経済紙と全国ニュースでの露出差を把握する。</p></div>
-        <div class="dept-card"><div class="dept-name">路線誘致・インバウンドマーケティング部門</div><p class="dept-text">SNS言及は11/2週に最大9,913件。SNS好意度は23.6%。「セントレア道民割2026-2027」など誘客キャンペーンや「フライト・オブ・ドリームズ」紹介投稿への反応を見て、春節（2027年1〜2月）前の訴求軸を決める。</p></div>
-        <div class="dept-card"><div class="dept-name">商業施設・旅客サービス部門</div><p class="dept-text">SNS上位投稿には空港内ショップ・飲食店の商品紹介や、空港名物「NINJA」への批評も含まれる。好意的な体験投稿と批判的な声を分けて拾い、館内体験・接遇の改善テーマを抽出する。</p></div>
-      </div>
-    </div>
+  <h3>ネガ上位投稿の監査：本当に「空港への不満」でしょうか</h3>
+  <p class="lead">エンゲージメント上位のネガ判定投稿8件（セントレア関連の摩擦キーワードに一致）を目視で分類しました。<b>空港運営起因のCX不満は0件</b>、アクセスの脆弱性を指摘する投稿が2件、残りは外部要因・無関係・センチメントの誤判定でした（上位8件の標本に基づく判断であり、全体の分布を示すものではありません）。</p>
+  <div class="card scroll"><table id="t-audit"></table></div>
 
-    <div class="card">
-      <h2>Meltwater MCP × 生成AI（Claude / ChatGPT）実践プロンプト例</h2>
-      <p class="card-sub">部門別に、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです</p>
-      <div class="prompt-grid">
-      <div class="prompt-card">
-        <div><span class="dept-tag">【広報・PR部向け】</span><div class="prompt-num">MCP活用例 1</div></div>
-        <p class="prompt-text" id="mcp-p-0">直近90日間の「セントレア」「中部国際空港」に関する日本国内の報道を週次で整理し、11/30週の報道ピーク時に多かったテーマと主要掲載媒体を、広報発表ごとにまとめて。</p>
-        <button type="button" class="copy-btn" data-copy-target="mcp-p-0">プロンプトをコピー</button>
-      </div>
-      <div class="prompt-card">
-        <div><span class="dept-tag">【路線誘致・インバウンドマーケティング担当向け】</span><div class="prompt-num">MCP活用例 2</div></div>
-        <p class="prompt-text" id="mcp-p-1">「セントレア道民割」や国際線・訪日旅行に関するSNS投稿を抽出し、好意的な反応と不満の声を分けて、春節シーズンに向けた訴求ポイントを提案して。</p>
-        <button type="button" class="copy-btn" data-copy-target="mcp-p-1">プロンプトをコピー</button>
-      </div>
-      <div class="prompt-card">
-        <div><span class="dept-tag">【商業施設・旅客サービス向け】</span><div class="prompt-num">MCP活用例 3</div></div>
-        <p class="prompt-text" id="mcp-p-2">セントレアの空港内ショップ・飲食・名物展示に関するSNS投稿から、よく褒められている点と不満点をTOP5ずつ挙げ、改善優先度を付けて。</p>
-        <button type="button" class="copy-btn" data-copy-target="mcp-p-2">プロンプトをコピー</button>
-      </div>
-      </div>
-    </div>
+  <h3>称賛の実例（エンゲージメント上位のポジ判定）</h3>
+  <div id="praise"></div>
+  <div class="note">アカウント名は掲載せず、公式・企業アカウントは種別のみ、一般個人は「一般ユーザー」に匿名化しています。</div>
+</section>
 
-    <div class="card">
-      <h2>今後の注目点（2027年Q1に向けた優先ウォッチ項目）</h2>
-      <ul class="takeaways"><li>春節（2027年1〜2月）の国際線利用・訪日旅客に関する報道とSNS反応</li><li>四日市〜中部国際空港の直通バス再開（2027年4月予定）に関する報道の広がり</li><li>空港島内イベント・商業施設の施策に対するInstagram/X上のUGC反応</li></ul>
-    </div>
+<!-- ============ NEWS ============ -->
+<section class="view" id="v-news">
+  <h2><span class="tag">GATE 03</span>ニュース露出とUGC：IR比率・新規就航の波及</h2>
+  <p class="lead">ニュース（オンライン・紙・アプリ）のみを対象に集計しました。</p>
+  <div class="grid g6" id="nkpis"></div>
 
-    <div class="card">
-      <h2>調査方法と出典</h2>
-      <table class="method-table">
-        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由で集計）</td></tr>
-        <tr><th>集計期間</th><td>2026年9月25日 00:00 〜 2026年12月24日 23:59（JST・直近90日間）</td></tr>
-        <tr><th>対象スコープ</th><td>日本市場・ブランド言及（直近90日間）</td></tr>
-        <tr><th>検索条件（Boolean）</th><td><span class="code-pill">(&quot;中部国際空港&quot; OR &quot;セントレア&quot; OR &quot;Centrair&quot;)</span></td></tr>
-        <tr><th>週次の定義</th><td>週次バケットは月曜始まり（JST）。グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」。</td></tr>
-        <tr><th>根拠事例</th><td>根拠欄はブランドとの関連が確認できる実記事・実投稿から選定しています（期間内の話題量上位とは限りません）。</td></tr>
-        <tr><th>プライバシー配慮</th><td>ソーシャル投稿事例における個人アカウント名はすべて「一般ユーザー」として匿名化しています。</td></tr>
-      </table>
+  <div class="wow">
+    <span class="k">WOW 02</span>
+    <b class="h">報道の95%は「財務・IR以外」。ただし否定的トーンは“供給とアクセス”に集中しています</b>
+    株式・決算・財務に関する報道は <b>346件（4.9%）</b>、ブランド・事業・PRなど非IR報道は <b>6,667件（95.1%）</b>です<button class="i" data-f="ir">ⓘ</button>。非IR報道のうち、施設・イベント系はネガ率0.2%とほぼ無傷である一方、アクセス・混雑・遅延系は4.4%、就航・路線系は3.3%と、否定的トーンはサプライサイド（路線・アクセス）に偏っています。
+  </div>
+
+  <div class="note" style="margin:6px 0 10px">※ 中部国際空港は一般に株式を公開していない（非上場）と認識しており、株価・株主向けのIR報道は想定していません。そのため「株式・IR関連」は、決算・業績・財務・資金調達などの財務系語を含む報道の比率で代替しています（非上場である点は一般的な知識に基づくもので、Meltwaterで計測したものではありません。念のため貴社側でご確認ください）。</div>
+
+  <div class="grid g2">
+    <div class="card"><b>IR（財務）系 vs 非IR報道</b><div id="c-ir"></div></div>
+    <div class="card"><b>非IR報道の話題別（重複あり）</b><div class="scroll"><table id="t-ncep"></table></div></div>
+  </div>
+
+  <h3>新規就航の波及：セブ線は「当日に爆発し、3日で収束」</h3>
+  <div class="card">
+    <div class="legend"><span><i style="background:var(--blue)"></i>ニュース</span><span><i style="background:var(--sky)"></i>SNS・動画等（一般ユーザー含む）</span></div>
+    <div id="c-cebu"></div>
+    <div class="note">対象：「セントレア／中部国際空港」×（セブパシフィック／セブ線／セブ就航）。2026/11/9〜12/24の日次件数（比率ではなく件数）。全期間の合計は378件（ニュース161＋SNS等217）。</div>
+    <ul style="margin:8px 0 0;padding-left:18px">
+      <li>就航日の <b>12/1</b> にSNS等が53件、<b>12/2</b> にニュース40件＋SNS等17件、<b>12/3</b> にSNS等11件と、<b>12/1〜12/3の3日間でSNS等の37.3%（81／217件）</b>が発生し、12/4以降は1日あたり0〜4件へ急減しています<button class="i" data-f="cebu">ⓘ</button>。</li>
+      <li>12/10にSNS等25件の再燃がありますが、要因は今回のデータからは特定できていません。</li>
+      <li>セブ線の全期間は378件（ユニーク投稿者130）で、オーガニック全体のわずか0.4%。<b>「就航のニュースは出るが、旅行者が自分の言葉で語る材料は少ない」</b>状態です。</li>
+    </ul>
+  </div>
+
+  <div class="wow risk">
+    <span class="k">RISK</span>
+    <b class="h">ニュース露出はUGCをほとんど動かしていません</b>
+    日次のニュース件数とオーガニックの声の相関は <b>r=0.20（同日）</b>、ニュースが2日先行しても <b>r=0.14</b> と弱い水準です<button class="i" data-f="corr">ⓘ</button>。「報道が出れば来港意欲が高まる」とは言い切れず、UGCを動かしたのは<b>施設・設備の意外性（消火設備デザイン）、懸賞企画、災害・運休</b>でした。なお「来港意欲」そのものはMeltwaterでは直接計測できないため、UGC量とポジ率を代理指標としています。
+  </div>
+
+  <h3>主要ニュース（この期間に目立った報道）</h3>
+  <div id="newslist"></div>
+</section>
+
+<!-- ============ RIVALS ============ -->
+<section class="view" id="v-rivals">
+  <h2><span class="tag">GATE 04</span>競合3空港比較：会話カテゴリ別SOVと満足／不満ドライバー</h2>
+  <p class="lead">セントレア・羽田・成田・関西の4空港について、同一期間の日本語投稿・記事を「摩擦会話（混雑・遅延・手続き・アクセス）」と「称賛会話（グルメ・展望・イベント・ラウンジ・快適さ）」に分けて比較しました。数値は単純合算（重複を含む）です。</p>
+
+  <h3>会話カテゴリ別SOV（4空港内でのシェア）</h3>
+  <div class="card">
+    <div class="legend" id="rv-legend"></div>
+    <div id="c-sov"></div>
+    <div class="note">摩擦・称賛の判定は両者ともキーワードベースです。セントレアの全体件数は競合比較用のクエリ（「セントレア」「中部国際空港」「Centrair」）で105,137件と、GATE 01の105,274件とは検索語の違いにより137件の差があります。</div>
+  </div>
+
+  <h3>摩擦・称賛の質を比べる</h3>
+  <div class="card scroll"><table id="t-rv"></table></div>
+
+  <div class="wow opp">
+    <span class="k">WOW 03</span>
+    <b class="h">セントレアは「怒られにくい空港」。伸びしろは“称賛の広げ方”です</b>
+    摩擦キーワードを含む会話のうち、ネガ判定の割合（怒り率）はセントレア <b>5.3%</b> に対し、羽田 <b>20.2%</b>・成田 <b>13.0%</b>・関西 <b>11.4%</b>。他空港の摩擦会話はネガ判定の割合が高い一方、セントレアの摩擦会話は約88%（5,722／6,514件）が中立の情報共有です。一方、称賛キーワードを含む会話のポジ化率は成田が <b>53.4%</b>、セントレアは <b>31.1%</b> と、<b>称賛が“好意的な言葉”に変わりきっていません</b>。ここが最大の機会です。
+  </div>
+  <div class="note">羽田・成田・関西の全体ネガ率が高いのは、運航障害や入管関連ニュースの引用投稿を多く含むためで、純粋なCX比較ではありません。摩擦・称賛に絞った指標（怒り率・ポジ化率）でご覧ください。</div>
+</section>
+
+<!-- ============ Q1 ============ -->
+<section class="view" id="v-q1">
+  <h2><span class="tag">GATE 05</span>Q1（春休み・卒業旅行・インバウンド）に向けた先回りアクション</h2>
+  <p class="lead">今回の実測から、広報・CXチームが年明けから動かせる6つのアクションと、確定している予定をまとめました。</p>
+
+  <h3>確定している予定（出典付き）</h3>
+  <div class="card">
+    <div class="tl">
+      <div class="d"><b>2026/12/25</b>　セントレアクリスマス2026「推しツリー投稿」企画の募集終了（<a href="https://www.instagram.com/p/DgNAvwGiZ5t/" target="_blank" rel="noopener">公式Instagram投稿</a>）</div>
+      <div class="d"><b>2027/1/3</b>　セブ線 新規就航記念キャンペーンの終了予定（<a href="https://genicpress.com/2382621/" target="_blank" rel="noopener">報道</a>）</div>
+      <div class="d"><b>2027/1/5</b>　モロゾフ×ポムポムプリン「プリンクッキー」がセントレア銘品館などで販売開始予定（<a href="https://www.instagram.com/p/DgzCcXzAY9B/" target="_blank" rel="noopener">ブランド公式Instagram</a>）</div>
+      <div class="d"><b>2027/1/31</b>　四日市〜中部国際空港 直通バスの愛称募集の応募締切（<a href="https://article.yahoo.co.jp/detail/4cf0e5e46a5233f9ae22ef7fb6e580998b91e8b5" target="_blank" rel="noopener">報道</a>）</div>
+      <div class="d"><b>2027年3月</b>　ドイツ線の再開予定（<a href="https://news.livedoor.com/article/detail/32906149/" target="_blank" rel="noopener">報道での言及</a>）</div>
+      <div class="d"><b>2027/4/23</b>　四日市〜中部国際空港 直通バスの運行開始を目指す（3社が国土交通省中部運輸局へ認可申請）</div>
     </div>
-  </section>
-</main>
+    <div class="note">12/19の報道見出しでは、年末年始の国際線予約は前年比2%減の13万人、最多は台湾・香港とされています（Meltwater収録ニュース、2026/12/19）。</div>
+  </div>
+
+  <h3>優先アクション6選</h3>
+  <div id="actions"></div>
+
+  <h3>明日からそのまま試せる独自プロンプト3選（Claude × Meltwater）</h3>
+  <div id="prompts"></div>
+</section>
 
 <footer>
-  <div class="wrap">データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</div>
+  <details>
+    <summary>データ検証（三重照合）</summary>
+    <div class="note" style="margin-top:6px">各データセットについて、(1) Meltwaterの集計合計、(2) 日次バケットの合算、(3) センチメント内訳の合算を照合し、すべて一致しました。</div>
+    <div class="scroll"><table id="t-verify"></table></div>
+  </details>
+  <details>
+    <summary>検索スコープと検索式</summary>
+    <p class="note" style="margin-top:6px"><b>出典：</b>Meltwater ／ ブール検索（保存検索は作成せず直接指定）／ 期間 2026/09/25〜2026/12/24（JST、12/24は部分日）／ 言語：日本語 ／ 全媒体（GATE 01・02・05）、ニュースのみ（GATE 03のIR比率・ニュース話題別）／ n＝105,274（総言及）・93,968（オーガニック）・7,013（ニュース）。</p>
+    <p class="note"><b>基本クエリ：</b><code>("セントレア" OR "中部国際空港" OR "Centrair" OR "FLIGHT OF DREAMS" OR "フライトオブドリームズ")</code></p>
+    <p class="note"><b>オーガニックの除外条件：</b>懸賞型リポスト（「空旅キャンペーン」「エアロK航空」、往復航空券×プレゼント／応募／リポスト等）、消火設備、鳥獣被害対策・鳥獣忌避剤・植林地、四日市×空港アクセスバス／直通バス／認可申請。</p>
+    <p class="note"><b>測定と推定の区別：</b>件数・センチメント・エンゲージメントはMeltwaterの実測値です。CEP分類（キーワードベース）、ピーク日の要因読み取り、ネガ上位投稿の分類は推定・判断を含みます。センチメントはMeltwaterの自動判定であり、誤判定を含み得ます。リーチ指標は媒体の潜在到達でエンゲージメントとは別物のため、合算していません。</p>
+  </details>
+  <p>本レポートはMeltwaterのデータに基づくドラフトです。社外共有の前に、担当者による確認・検証をお願いいたします。</p>
 </footer>
+</main>
 
-<script id="report-data" type="application/json">{"slug": "centrair", "company_ja": "中部国際空港株式会社（セントレア）", "company_en": "Central Japan International Airport (Centrair)", "palette": {"primary": "#0072CE", "dark": "#003B73", "accent": "#00A9E0", "soft": "#EBF5FC", "ink": "#0F1E2E"}, "media": {"count": 7024, "reach": 69020118348, "sentiment": {"positive": 467, "neutral": 6306, "negative": 246, "unknown": 5}, "sentimentDenominator": 7019, "sentPct": {"pos": 6.7, "neu": 89.8, "neg": 3.5}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 157}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 630}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 471}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 285}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 459}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 601}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 664}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 557}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 617}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 627}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 730}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 437}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 487}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 302}], "sources": [{"name": "中部経済新聞", "count": 225, "reach": 322943315}, {"name": "Infoseekニュース", "count": 202, "reach": 487849999}, {"name": "Excite エキサイト", "count": 201, "reach": 668727223}, {"name": "BtoBプラットフォーム 業界チャネル", "count": 200, "reach": 23817016}, {"name": "みんなの経済新聞ネットワーク", "count": 200, "reach": 519448844}, {"name": "Yahoo!ニュース Japan", "count": 183, "reach": 22919425006}, {"name": "Note", "count": 177, "reach": 10560844956}, {"name": "産経新聞ニュース", "count": 159, "reach": 1738525428}], "keyphrases": [{"phrase": "国際展示場", "count": 457}, {"phrase": "名古屋市", "count": 414}, {"phrase": "旅行者", "count": 399}, {"phrase": "愛知県", "count": 398}], "evidence": [{"title": "四日市～中部国際空港の直通バスが再開へ、3社で運行、バスタ整備やビジネス需要などにらみ", "source": "Yahoo!ニュース Japan", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "三重交通、名阪近鉄バス、三岐鉄道の3社は、四日市～中部国際空港の直通バス再開に向け認可申請し、2027年4月23日の運行開始を目指す。乗務員不足で2024年3月に休止した路線を、空港行きの事前予約制などを導入して共同運行する。四日市～空港と長島温泉～空港の2系統を設け、一部便は金城ふ頭を経由する。再開記念運賃は四日市市内・長島温泉～空港が…", "url": "https://article.yahoo.co.jp/detail/4cf0e5e46a5233f9ae22ef7fb6e580998b91e8b5"}, {"title": "中部国際空港で「セントレア空港事業者合同企業説明会」を開催！空港島内の18社が集結し、300人以上の参加者に対し、空を支える仕事を紹介しました。", "source": "朝日新聞", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "中部国際空港は2026年12月19日、セントレア第1ターミナルで6回目となる空港事業者合同企業説明会を開催しました。航空会社やグランドハンドリング、旅客サービス、保安、施設管理など18社が出展し、300人を超える求職者に仕事内容や職場環境、採用情報を紹介しました。新卒・第二新卒から転職希望者まで幅広い参加者を対象に、個別相談や理系向け相談…", "url": "https://www.asahi.com/and/pressrelease/17156120"}, {"title": "四日市―中部国際空港の高速バス復活へ 来年4月にも、キオクシア正門前などに停留所", "source": "中日新聞Web", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "2024年3月末に運転手不足で休止した四日市市―中部国際空港の高速バスが、2025年4月23日に運行を再開する見通しとなった。三重交通、名阪近鉄バス、三岐鉄道の3社が路線認可を申請した。近鉄四日市駅、生桑車庫、キオクシア正門前、垂坂駐車場に停留所を設け、近鉄四日市駅から空港まで約1時間20分。2028年3月までのキャンペーン運賃は片道2,…", "url": "https://www.chunichi.co.jp/article/1357454"}, {"title": "東邦ガス・名古屋鉄道・中部国際空港の女性活躍推進を支援 中部地域の3社が企業横断型「クロスメンタリング」に参画", "source": "TBS NEWS DIG", "date": "2026/12/21", "sentiment": "positive", "excerpt": "パーソルテンプスタッフが女性のキャリア形成を支援する企業横断型「クロスメンタリング」を立ち上げ、東邦ガス、名古屋鉄道、中部国際空港の3社が参画しました。2026年10月から2027年2月まで、女性メンター5人とメンティー5人が交流や研修、3回のメンタリングに参加します。異なる企業の経験や価値観に触れ、キャリアの視野や選択肢を広げるとともに…", "url": "https://newsdig.tbs.co.jp/articles/prtimes/3171597?display=1"}, {"title": "HAMBURGER BOYS・金田ヒデミさんに聞く！「セントレア道民割」キャンペーンと中部旅の魅力", "source": "Yahoo!ニュース Japan", "date": "2026/12/16", "sentiment": "neutral", "excerpt": "HAMBURGER BOYSの金田ヒデミさんが、セントレア公式応援サポーターとしてPRする「セントレア道民割2026-2027」を紹介。北海道在住者が対象路線の直行便を往復利用すると、中部地方の名産品や愛知県内の賛同施設で使える特典が受けられる。期間は2026年12月1日から2027年5月31日までで、前回は約1万人が利用した。金田さんは…", "url": "https://article.yahoo.co.jp/detail/bf026e1143d371dfa6d8ad5b70e4558e8c319b97"}], "peak": {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 730}}, "social": {"count": 92683, "engagement": 1210183, "reach": 917220323, "sentiment": {"positive": 21904, "neutral": 66967, "negative": 3812, "unknown": 0}, "sentimentDenominator": 92683, "sentPct": {"pos": 23.6, "neu": 72.3, "neg": 4.1}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 2501}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 9369}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 4467}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 4903}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 7755}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 6477}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 9913}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 7684}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 7779}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 6274}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 5644}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 7622}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 6699}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 5596}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 89127, "engagement": 775683}, {"key": "instagram", "name": "Instagram", "count": 1195, "engagement": 381488}, {"key": "bluesky", "name": "Bluesky", "count": 990, "engagement": 2697}, {"key": "youtube", "name": "YouTube", "count": 626, "engagement": 50312}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 491, "engagement": 0}, {"key": "social_blogs", "name": "ブログ", "count": 248, "engagement": 0}, {"key": "reddit", "name": "Reddit", "count": 4, "engagement": 3}], "keyphrases": [{"phrase": "セントレア発", "count": 3727}, {"phrase": "オリジナルグッズ", "count": 3224}, {"phrase": "航空券", "count": 3223}, {"phrase": "スポット", "count": 3178}, {"phrase": "エアライン紹介", "count": 3172}, {"phrase": "セントレア空旅キャンペーン", "count": 3161}, {"phrase": "プレゼントキャンペーン", "count": 3160}], "evidence": [{"platform": "Instagram", "author": "セントレア【公式】", "date": "2026/10/14", "sentiment": "neutral", "engagement": 8030, "excerpt": "＼この写真、約20年前！👀✈️／ 写真に写っている機体は何かわかりますか？ 実は、約20年前のドリームリフターなんです！📸 ボーイング747LCFドリームリフターは、2026年で初飛行から20周年を迎えました🎉 当時は現在とは見た目が大きく異なり、ずいぶん印象が違いますね👀✨ ボーイング787の主要部品を運ぶドリームリフター✈️ 世界にわずか4機しかない、と…", "url": "https://www.instagram.com/p/DeeSi_iFHfc/"}, {"platform": "YouTube", "author": "一般ユーザー", "date": "2026/12/07", "sentiment": "neutral", "engagement": 7099, "excerpt": "✈️セントレア発着の国内線ペア往復航空券が抽選で5組10名様に！12/15(火)まで。 応募はInstagram「公式アカウント」をフォロー＆キャンペーン投稿にクイズ回答！ ※上限・利用条件あり。詳細は同Instagramのハイライトへ。TikTokのコメントは応募対象外です。 ==いつかまた== ［出演］ 山本栞 根井深考 早坂架威 石川翔鈴 吉田叡史…", "url": "https://www.youtube.com/watch?v=x-aJEpfAPSs"}, {"platform": "Instagram", "author": "JAL公式アカウント", "date": "2026/11/13", "sentiment": "positive", "engagement": 6486, "excerpt": "＼行ってみたい！と思った方は「✈️」でコメントしてください🎵／ JALが提案する観光ガイド「 #OnTripJAL 」から、今回は“空港から出ずに楽しめるスポット5選”をご紹介🙌 フライトまで少し時間があるなら、空港内のスポットを楽しんでみませんか？✨ 飛行機を間近で楽しめるスポットから、チョコレート工場の見学、ワインや沖縄文化を満喫できる場所まで、空港での…", "url": "https://www.instagram.com/p/DfrUE9NEwVh/"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/09/29", "sentiment": "positive", "engagement": 12928, "excerpt": "中部国際空港名物、外国人はこういうの置いとけば喜ぶんだろみたいな安直な発想のNINJA", "url": "https://x.com/oumi_channel/status/2104881266810339714"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/03", "sentiment": "neutral", "engagement": 18793, "excerpt": "中部国際空港セントレアで、消火設備をデザインに溶け込ませた事例を紹介する投稿。Apple Store 5番街の、消火器を隠す小さな扉の写真も引用されている。", "url": "https://x.com/komakom24459384/status/2106292566144819330"}], "peak": {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 9913}}}</script>
+<div id="fp" role="dialog" aria-modal="true" aria-label="算出式"><div class="in"><b class="tt" id="fpt"></b><div class="bd" id="fpb"></div><p style="margin:12px 0 0"><button class="btn" id="fpx" type="button">閉じる</button></p></div></div>
+
 <script>
+(function(){
+"use strict";
+/* ===================== DATA (Meltwater, JST, ja) ===================== */
+var fmt=function(n){return Number(n).toLocaleString("ja-JP");};
+var pct=function(a,b,d){return (a/b*100).toFixed(d==null?1:d);};
+var T=105274,O=93968,N=7013;
+var TOT=[1057,1082,776,1370,1204,1726,999,840,1432,2938,987,1009,859,778,696,513,526,730,745,568,569,573,983,1407,692,574,522,1832,2064,1378,1668,976,1074,1137,911,924,1430,1040,872,1739,1114,1512,1020,1890,2897,1027,1224,941,1066,2395,1029,858,995,1031,1044,758,1761,1496,1649,767,802,1162,1261,1085,1046,1205,1354,885,896,907,887,916,814,1066,1272,704,1706,1224,1296,1206,1023,871,1370,1179,1222,961,999,1220,1944,2461,656];
+var ORG=[1046,1060,762,1352,1186,1656,992,831,882,955,928,1003,857,775,695,513,526,729,745,567,568,572,982,1405,692,574,521,1244,1846,1358,1660,969,1065,1124,874,908,1066,737,757,1513,1001,1465,976,1807,2779,947,1142,847,883,1027,1014,850,993,1026,1043,756,1761,871,1300,744,789,1155,1254,1078,1026,1169,1238,855,860,895,883,915,810,1064,1272,704,763,1018,1289,1202,1013,870,1367,1177,1191,959,970,1217,1241,1496,501];
+var NEWS=[87,49,22,182,123,54,163,81,20,6,158,65,84,68,77,9,6,53,37,12,83,67,17,14,97,44,60,39,170,30,16,80,60,183,108,94,45,40,120,16,87,186,98,62,86,119,99,64,135,89,37,14,111,111,135,72,129,15,48,51,92,116,203,126,24,29,196,214,91,121,67,31,10,109,112,56,35,63,7,12,91,46,15,92,162,30,44,124,111,63,34];
+var START=new Date(2026,8,25);
+function dAt(i){var d=new Date(START.getTime());d.setDate(d.getDate()+i);return d;}
+function md(i){var d=dAt(i);return (d.getMonth()+1)+"/"+d.getDate();}
+function ymd(d){return d.getFullYear()+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+("0"+d.getDate()).slice(-2);}
+var WEEKS=[
+ {k:"2026/09/21",tot:2915,org:2868,news:158,n:3},{k:"2026/09/28",tot:10509,org:7854,news:629,n:7},{k:"2026/10/05",tot:5368,org:5297,news:467,n:7},
+ {k:"2026/10/12",tot:5575,org:5568,news:283,n:7},{k:"2026/10/19",tot:8730,org:7895,news:456,n:7},{k:"2026/10/26",tot:7492,org:6743,news:610,n:7},
+ {k:"2026/11/02",tot:11044,org:10298,news:655,n:7},{k:"2026/11/09",tot:8540,org:6710,news:557,n:7},{k:"2026/11/16",tot:8734,org:7750,news:621,n:7},
+ {k:"2026/11/23",tot:7328,org:7215,news:641,n:7},{k:"2026/11/30",tot:6659,org:6456,news:730,n:7},{k:"2026/12/07",tot:8474,org:7312,news:394,n:7},
+ {k:"2026/12/14",tot:7625,org:7547,news:480,n:7},{k:"2026/12/21",tot:6281,org:4455,news:332,n:4}];
+var WNOTE={"2026/09/28":"消火設備デザインのバイラル（10/3〜10/4）","2026/10/19":"空旅キャンペーン等の懸賞投稿（10/22〜10/23）","2026/11/09":"エアロK航空の投稿キャンペーン（11/13）","2026/12/07":"ヒトデ忌避剤の記事RT拡散（12/10）","2026/12/21":"空旅キャンペーン＋四日市バス再開報道（12/22〜12/23）"};
+/* CEP (organic): [name, neutral, positive, negative, note] */
+var CEP=[
+ ["展望・FLIGHT OF DREAMS・風の湯",14095,4384,616,1],
+ ["アクセス・移動",14456,2752,1134,0],
+ ["旅の出発・帰着シーン",13227,4345,360,0],
+ ["イベント・コラボ",13177,3918,210,0],
+ ["新規就航・路線・LCC（運休・減便含む）",9046,2293,548,0],
+ ["グルメ・ショッピング",4973,2283,156,0],
+ ["混雑・手続き・遅延（摩擦）",5252,630,271,0],
+ ["インバウンド・観光",3996,1321,199,0],
+ ["決算・業績・財務（IR相当）",756,63,29,0]];
+var ORGS={pos:23241,neu:66531,neg:4196};
+/* News-only */
+var NS={pos:405,neu:6422,neg:186,ir:[324,20,2],nonir:[6098,385,184],outlets:451};
+var NCEP=[["イベント・施設",3974,264,8],["インバウンド・観光",2198,123,7],["アクセス・混雑・遅延",2026,36,95],["就航・路線",1816,59,64]];
+/* Rivals: [neu,pos,neg,unk] all / friction / praise */
+var RV=[
+ {k:"セントレア",all:[77472,23429,4236,0],fr:[5722,450,342,0],pr:[10750,4990,302,0],c:"#005BAC"},
+ {k:"羽田空港",all:[270016,70457,56235,21],fr:[21073,3702,6285,21],pr:[42961,23454,4657,21],c:"#00A3E0"},
+ {k:"成田空港",all:[137804,34833,48252,16],fr:[12532,938,2019,16],pr:[15257,18421,833,16],c:"#E8A200"},
+ {k:"関西国際空港",all:[87620,19422,21365,2],fr:[8664,1575,1320,1],pr:[10546,3775,492,2],c:"#8E6BD1"}];
+/* Cebu: [md, news, social] */
+var CEBU=[["11/9",0,2],["11/10",0,1],["11/11",0,0],["11/12",25,0],["11/13",1,0],["11/14",0,1],["11/15",0,1],["11/16",1,0],["11/17",0,0],["11/18",0,1],["11/19",0,3],["11/20",21,5],["11/21",0,0],["11/22",1,0],["11/23",0,2],["11/24",0,0],["11/25",0,0],["11/26",1,0],["11/27",0,0],["11/28",0,0],["11/29",0,3],["11/30",0,1],["12/1",5,53],["12/2",40,17],["12/3",11,11],["12/4",0,4],["12/5",2,3],["12/6",0,4],["12/7",0,3],["12/8",0,1],["12/9",21,8],["12/10",0,25],["12/11",0,11],["12/12",0,3],["12/13",0,4],["12/14",0,0],["12/15",0,3],["12/16",0,2],["12/17",0,2],["12/18",23,8],["12/19",1,3],["12/20",0,1],["12/21",0,1],["12/22",0,0],["12/23",0,5],["12/24",0,0]];
 
-(function() {
-  const DATA = JSON.parse(document.getElementById("report-data").textContent);
+/* ===================== FORMULA PANEL ===================== */
+var F={};
+function reg(k,t,b){F[k]={t:t,b:b};}
+var SCOPE="Meltwater一般インデックス／日本語／2026/09/25〜2026/12/24（JST）";
+reg("total","総言及の算出式",SCOPE+"。基本クエリに一致する全ドキュメント件数＝<b>"+fmt(T)+"件</b>。<br>検証：センチメント内訳 ポジ23,452＋ニュートラル77,586＋ネガ4,236＝105,274（未判定0件）。");
+reg("org","オーガニックの算出式","総言及 "+fmt(T)+"件から、懸賞型リポスト（7,048件）・消火設備デザインのバイラル（2,577件）・ヒトデ忌避剤の記事拡散（1,157件）・四日市直通バス再開（526件）を検索式で除外。<br>クラスタ合計11,308件のうち2件は重複のため、除外後は <b>"+fmt(O)+"件</b>（＝"+fmt(T)+"−11,306）。<br>構成比＝"+fmt(O)+"÷"+fmt(T)+"＝<b>"+pct(O,T)+"%</b>。");
+reg("gimmick","仕掛け・バイラルの構成比","(7,048＋2,577＋1,157＋526−重複2)＝11,306件 ÷ 総言及 "+fmt(T)+"件＝<b>"+pct(11306,T)+"%</b>。<br>内訳の構成比（各÷"+fmt(T)+"）：懸賞型リポスト6.7%／消火設備デザイン2.4%／ヒトデ忌避剤1.1%／四日市バス0.5%。");
+reg("net","ネットセンチメントの算出式","(ポジ "+fmt(ORGS.pos)+" − ネガ "+fmt(ORGS.neg)+") ÷ オーガニック総数 "+fmt(O)+" ×100＝<b>+"+pct(ORGS.pos-ORGS.neg,O,2)+"</b>。<br>分母はニュートラルを含む全件（未判定0件）。Meltwaterの集計値（20.27）と一致。");
+reg("pos","ポジ率の算出式","ポジ "+fmt(ORGS.pos)+" ÷ オーガニック総数 "+fmt(O)+"＝<b>"+pct(ORGS.pos,O,2)+"%</b>。分母＝ポジ＋ニュートラル＋ネガ（未判定0件）。");
+reg("neg","ネガ率の算出式","ネガ "+fmt(ORGS.neg)+" ÷ オーガニック総数 "+fmt(O)+"＝<b>"+pct(ORGS.neg,O,2)+"%</b>。分母＝ポジ＋ニュートラル＋ネガ（未判定0件）。");
+reg("auth","ユニーク投稿者・エンゲージメント","オーガニックのユニーク投稿者（近似値）＝<b>39,427</b>、エンゲージメント（いいね・コメント・共有等の合計）＝<b>1,291,888</b>。いずれもMeltwaterの集計値。リーチとは別指標で、合算していません。");
+reg("nnews","ニュース件数・媒体数","ニュースのみ（オンライン・紙・アプリ）に絞った一致件数＝<b>"+fmt(N)+"件</b>、ユニーク媒体（近似値）＝<b>451</b>。<br>検証：センチメント内訳 ポジ405＋ニュートラル6,422＋ネガ186＝7,013。");
+reg("nnet","ニュースのネットセンチメント","(ポジ405 − ネガ186) ÷ 7,013 ×100＝<b>+"+pct(405-186,7013,2)+"</b>。ニュートラルが6,422件（"+pct(6422,7013)+"%）を占めるため、数値は小さくなります。");
+reg("ir","IR系／非IR報道の比率","IR系（セントレア・中部国際空港・Centrair×決算・業績・営業利益・純利益・経常・株主・配当・株価・増収・赤字・黒字・社債・格付・上場・資金調達）＝ポジ20＋ニュートラル324＋ネガ2＝<b>346件</b>。<br>非IR＝上記の語を含まない報道＝6,098＋385＋184＝<b>6,667件</b>。<br>IR比率＝346÷7,013＝<b>"+pct(346,7013,2)+"%</b>、非IR比率＝6,667÷7,013＝<b>"+pct(6667,7013,2)+"%</b>（合計"+(346+6667)+"件＝全件）。");
+reg("wk","曜日別の1日平均","オーガニック：平日（月〜金・65日）合計65,101件÷65＝1,001.6件／日、週末（26日）合計28,867件÷26＝1,110.3件／日。差＝+10.9%。<br>ニュース：平日6,290件÷65＝96.8件／日、週末723件÷26＝27.8件／日。<br>日付は期間初日の2026/09/25（金）から91日間。");
+reg("corr","相関係数の算出","91日分の日次データ同士のピアソン相関。ニュース日次件数×オーガニック日次件数：同日 r＝0.20、ニュースが1日先行 r＝0.03、2日先行 r＝0.14。<br>オーガニックにはニュース（約7.5%）も含まれるため、同日の相関はやや過大に出ている可能性があります。");
+reg("cebu","セブ線の算出","クエリ：（セントレア OR 中部国際空港）AND（セブパシフィック OR セブ線 OR “セブ・パシフィック” OR “名古屋(中部)＝セブ” OR（セブ AND 就航））。全期間378件＝ニュース161＋SNS等217（ユニーク投稿者130）。<br>12/1〜12/3のSNS等＝53＋17＋11＝81件、81÷217＝<b>"+pct(81,217)+"%</b>。センチメント：ポジ55（"+pct(55,378)+"%）／ネガ1／ニュートラル322。");
+reg("negshare","ネガに占めるアクセス系の比率","アクセス・移動のネガ1,134件 ÷ オーガニックのネガ総数4,196件＝<b>"+pct(1134,4196)+"%</b>。<br>新規就航・路線548件＝"+pct(548,4196)+"%、混雑・手続き・遅延271件＝"+pct(271,4196)+"%。カテゴリは重複を許容するため合計は100%を超えない保証はありません。");
+reg("share","声量の算出","各カテゴリの件数＝ポジ＋ニュートラル＋ネガ（未判定0件）。構成比＝件数 ÷ オーガニック総数 "+fmt(O)+"。1件が複数カテゴリに該当し得るため、合計は100%になりません。");
 
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function fmt(n) { return Number(n || 0).toLocaleString("ja-JP"); }
+/* ===================== INFO ICON ===================== */
+function ib(k){return '<button class="i" type="button" data-f="'+k+'" aria-label="算出式を表示">ⓘ</button>';}
+function openF(k){
+  var e=F[k]; if(!e) return;
+  document.getElementById("fpt").textContent=e.t;
+  document.getElementById("fpb").innerHTML=e.b;
+  document.getElementById("fp").classList.add("on");
+}
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest&&ev.target.closest("button.i");
+  if(b){openF(b.getAttribute("data-f"));return;}
+  var fp=document.getElementById("fp");
+  if(ev.target===fp||ev.target.id==="fpx"){fp.classList.remove("on");}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("fp").classList.remove("on");});
 
-  // 1. KPI Info Popovers
-  const infoBtns = Array.from(document.querySelectorAll(".info-btn"));
-  function closeAllPopovers() {
-    infoBtns.forEach(function(b) {
-      b.setAttribute("aria-expanded", "false");
-      const pop = document.getElementById(b.getAttribute("data-info-target"));
-      if (pop) pop.hidden = true;
-    });
-  }
-  infoBtns.forEach(function(btn) {
-    btn.addEventListener("click", function(e) {
-      e.stopPropagation();
-      const target = document.getElementById(btn.getAttribute("data-info-target"));
-      const willOpen = target ? target.hidden : false;
-      closeAllPopovers();
-      if (target && willOpen) {
-        target.hidden = false;
-        btn.setAttribute("aria-expanded", "true");
-      }
-    });
+/* ===================== HELPERS ===================== */
+function E(id){return document.getElementById(id);}
+function svgOpen(w,h){return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" style="display:block;max-width:100%">';}
+function bp(cls,l,v,unit,s,f){return '<div class="bp '+cls+'"><div class="l">'+l+(f?ib(f):"")+'</div><div class="v">'+v+(unit?'<small>'+unit+'</small>':"")+'</div><div class="s">'+s+'</div></div>';}
+
+/* ===================== HERO BOARD ===================== */
+E("board").innerHTML=
+ '<div class="r"><span>NGO ▸ 総言及</span><span>'+fmt(T)+' 件</span></div>'+
+ '<div class="r"><span>NGO ▸ オーガニックの声</span><span>'+fmt(O)+' 件（'+pct(O,T)+'%）</span></div>'+
+ '<div class="r"><span>NGO ▸ ネットセンチメント</span><span>+'+pct(ORGS.pos-ORGS.neg,O)+'</span></div>'+
+ '<div class="r"><span>NGO ▸ ニュース露出 / IR系比率</span><span>'+fmt(N)+' 件 / '+pct(346,N)+'%</span></div>';
+E("o-total").textContent=fmt(T);E("o-org").textContent=fmt(O);
+
+/* ===================== OVERVIEW KPIs ===================== */
+E("kpis").innerHTML=
+ bp("","総言及",fmt(T),"件","全媒体・日本語・90日","total")+
+ bp("sky","オーガニックの声",fmt(O),"件","総言及の"+pct(O,T)+"%","org")+
+ bp("amb","仕掛け・バイラル",fmt(T-O),"件","総言及の"+pct(T-O,T)+"%","gimmick")+
+ bp("pos","ネットセンチメント","+"+pct(ORGS.pos-ORGS.neg,O),"","オーガニック","net")+
+ bp("pos","ポジ率",pct(ORGS.pos,O),"%","ポジ"+fmt(ORGS.pos)+"件","pos")+
+ bp("neg","ネガ率",pct(ORGS.neg,O),"%","ネガ"+fmt(ORGS.neg)+"件","neg")+
+ bp("sky","ユニーク投稿者",fmt(39427),"人","エンゲージメント"+fmt(1291888),"auth");
+
+/* ===================== WEEKLY CHART ===================== */
+(function(){
+  var w=820,h=330,l=46,r=10,t=18,b=78,iw=w-l-r,ih=h-t-b;
+  var max=0;WEEKS.forEach(function(x){if(x.tot>max)max=x.tot;});max=Math.ceil(max/2000)*2000;
+  var bw=iw/WEEKS.length*0.62, s='';
+  s+=svgOpen(w,h);
+  for(var g=0;g<=4;g++){var y=t+ih-ih*g/4;s+='<line class="ax" x1="'+l+'" x2="'+(w-r)+'" y1="'+y+'" y2="'+y+'"/><text class="t" x="'+(l-6)+'" y="'+(y+3)+'" text-anchor="end">'+fmt(max*g/4)+'</text>';}
+  WEEKS.forEach(function(x,i){
+    var cx=l+iw/WEEKS.length*(i+0.5), ho=ih*x.org/max, hg=ih*(x.tot-x.org)/max;
+    var part=x.n<7?"*":"";
+    s+='<g><title>'+x.k+'週'+(x.n<7?'（部分週・'+x.n+'日間）':'')+'｜総言及 '+fmt(x.tot)+'件／オーガニック '+fmt(x.org)+'件／仕掛け・バイラル '+fmt(x.tot-x.org)+'件</title>';
+    s+='<rect x="'+(cx-bw/2)+'" y="'+(t+ih-ho)+'" width="'+bw+'" height="'+ho+'" fill="var(--blue)" rx="2"/>';
+    s+='<rect x="'+(cx-bw/2)+'" y="'+(t+ih-ho-hg)+'" width="'+bw+'" height="'+hg+'" fill="var(--amber)" rx="2"/></g>';
+    s+='<text class="t" transform="translate('+(cx+3)+','+(t+ih+10)+') rotate(50)" font-size="9.5">'+x.k+'週'+part+'</text>';
+    if(WNOTE[x.k]&&(x.tot-x.org)>800){s+='<text class="tb" x="'+cx+'" y="'+(t+ih-ho-hg-5)+'" text-anchor="middle" font-size="9.5">+'+fmt(x.tot-x.org)+'</text>';}
   });
-  document.addEventListener("click", function(e) {
-    if (!e.target.closest(".info-popover") && !e.target.closest(".info-btn")) closeAllPopovers();
-  });
-  document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") closeAllPopovers();
-  });
-
-  // 2. Tabs
-  const tabs = Array.from(document.querySelectorAll(".tab-btn"));
-  const panels = Array.from(document.querySelectorAll(".tab-panel"));
-  tabs.forEach(function(t) {
-    t.addEventListener("click", function() {
-      tabs.forEach(function(x) { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
-      panels.forEach(function(p) { p.hidden = true; });
-      t.classList.add("active");
-      t.setAttribute("aria-selected", "true");
-      const panel = document.getElementById(t.getAttribute("aria-controls"));
-      if (panel) panel.hidden = false;
-    });
-  });
-
-  // 3. Interactive SVG Trend Chart
-  function renderTrend(svgId, tipId, series, total, color) {
-    const svg = document.getElementById(svgId);
-    const tip = document.getElementById(tipId);
-    if (!svg || !series || !series.length) return;
-    const W = 960, H = 220, padL = 52, padR = 24, padT = 22, padB = 34;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
-    const maxV = Math.max(1, ...series.map(function(d) { return d.count; }));
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-
-    let out = "";
-    // Horizontal grid lines
-    for (let i = 0; i <= 4; i++) {
-      const y = padT + (plotH * i / 4);
-      const v = Math.round(maxV * (4 - i) / 4);
-      out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-dasharray="3 3"/>';
-      out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#64748B">' + fmt(v) + '</text>';
-    }
-
-    const pts = series.map(function(d, i) {
-      const x = padL + (series.length === 1 ? plotW / 2 : (plotW * i / (series.length - 1)));
-      const y = padT + plotH - (d.count / maxV) * plotH;
-      return { x: x, y: y, d: d };
-    });
-
-    // Area fill
-    const areaD = "M " + pts[0].x + " " + (padT + plotH) + " " +
-      pts.map(function(p) { return "L " + p.x.toFixed(1) + " " + p.y.toFixed(1); }).join(" ") +
-      " L " + pts[pts.length - 1].x.toFixed(1) + " " + (padT + plotH) + " Z";
-    out += '<path d="' + areaD + '" fill="' + color + '" fill-opacity="0.12"/>';
-
-    // Line
-    const lineD = pts.map(function(p, i) { return (i === 0 ? "M " : "L ") + p.x.toFixed(1) + " " + p.y.toFixed(1); }).join(" ");
-    out += '<path d="' + lineD + '" fill="none" stroke="' + color + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';
-
-    // Points & X labels
-    pts.forEach(function(p, i) {
-      if (i % 2 === 0 || i === pts.length - 1) {
-        out += '<text x="' + p.x.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="#64748B">' + esc(p.d.label) + '</text>';
-      }
-      out += '<circle class="pt" data-idx="' + i + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="5" fill="#FFFFFF" stroke="' + color + '" stroke-width="2.5" style="cursor:pointer"/>';
-    });
-    svg.innerHTML = out;
-
-    svg.querySelectorAll(".pt").forEach(function(c) {
-      function showTip() {
-        const idx = Number(c.getAttribute("data-idx"));
-        const p = pts[idx];
-        const share = total > 0 ? ((p.d.count / total) * 100).toFixed(1) : "0.0";
-        tip.innerHTML = esc(p.d.weekLabel) + "：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
-        const rect = svg.getBoundingClientRect();
-        const leftPct = p.x / W;
-        const leftPx = Math.min(Math.max(leftPct * rect.width - 70, 8), Math.max(8, rect.width - 210));
-        const topPx = Math.max(6, (p.y / H) * rect.height - 42);
-        tip.style.left = leftPx + "px";
-        tip.style.top = topPx + "px";
-        tip.style.opacity = "1";
-        c.setAttribute("r", "7");
-      }
-      function hideTip() {
-        tip.style.opacity = "0";
-        c.setAttribute("r", "5");
-      }
-      c.addEventListener("mouseenter", showTip);
-      c.addEventListener("click", showTip);
-      c.addEventListener("mouseleave", hideTip);
-    });
-  }
-
-  renderTrend("svg-media-trend", "tip-media", DATA.media.weekly, DATA.media.count, DATA.palette.primary);
-  renderTrend("svg-social-trend", "tip-social", DATA.social.weekly, DATA.social.count, DATA.palette.accent);
-
-  // 4. Rankings & Chips
-  function renderRank(elId, rows, suffix) {
-    const el = document.getElementById(elId);
-    if (!el) return;
-    if (!rows || !rows.length) {
-      el.innerHTML = '<div style="font-size:0.84rem;color:var(--muted)">対象期間内の集計データなし</div>';
-      return;
-    }
-    const maxV = Math.max(1, ...rows.map(function(r) { return r.count; }));
-    el.innerHTML = rows.map(function(r) {
-      const pct = Math.max(4, Math.round((r.count / maxV) * 100));
-      const extra = r.engagement ? " / Eng " + fmt(r.engagement) : "";
-      return '<div class="rank-row">' +
-        '<div class="rank-name" title="' + esc(r.name) + '">' + esc(r.name) + '</div>' +
-        '<div class="rank-track"><div class="rank-fill" style="width:' + pct + '%"></div></div>' +
-        '<div class="rank-val">' + fmt(r.count) + suffix + extra + '</div>' +
-      '</div>';
-    }).join("");
-  }
-  renderRank("media-sources", DATA.media.sources, "件");
-  renderRank("social-platforms", DATA.social.platforms, "件");
-
-  function renderChips(elId, rows) {
-    const el = document.getElementById(elId);
-    if (!el) return;
-    if (!rows || !rows.length) {
-      el.innerHTML = '<span class="chip">関連キーワード集計中</span>';
-      return;
-    }
-    el.innerHTML = rows.map(function(r) {
-      return '<span class="chip">' + esc(r.phrase) + ' <small>' + fmt(r.count) + '</small></span>';
-    }).join("");
-  }
-  renderChips("media-kps", DATA.media.keyphrases);
-  renderChips("social-kps", DATA.social.keyphrases);
-
-  // 5. Evidence panels
-  const sentLabel = { positive: "ポジティブ", neutral: "ニュートラル", negative: "ネガティブ" };
-  function renderMediaEv() {
-    const el = document.getElementById("media-ev-panel");
-    if (!el) return;
-    el.innerHTML = DATA.media.evidence.map(function(item) {
-      const s = item.sentiment in sentLabel ? item.sentiment : "neutral";
-      return '<article class="ev-item">' +
-        '<div class="ev-meta"><span class="ev-src">' + esc(item.source) + '</span><span>' + esc(item.date) + '</span>' +
-        '<span class="ev-sent ev-sent-' + s + '">' + sentLabel[s] + '</span></div>' +
-        '<h3 class="ev-title">' + esc(item.title) + '</h3>' +
-        '<p class="ev-excerpt">' + esc(item.excerpt) + '</p>' +
-        '<a class="ev-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">記事リンクを開く ↗</a>' +
-      '</article>';
-    }).join("");
-  }
-  function renderSocialEv() {
-    const el = document.getElementById("social-ev-panel");
-    if (!el) return;
-    el.innerHTML = DATA.social.evidence.map(function(item) {
-      const s = item.sentiment in sentLabel ? item.sentiment : "neutral";
-      return '<article class="ev-item">' +
-        '<div class="ev-meta"><span class="ev-src">' + esc(item.platform) + '</span><span>' + esc(item.author) + '</span><span>' + esc(item.date) + '</span>' +
-        '<span>Eng ' + fmt(item.engagement) + '</span>' +
-        '<span class="ev-sent ev-sent-' + s + '">' + sentLabel[s] + '</span></div>' +
-        '<p class="ev-excerpt">' + esc(item.excerpt) + '</p>' +
-        '<a class="ev-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">投稿リンクを開く ↗</a>' +
-      '</article>';
-    }).join("");
-  }
-  renderMediaEv();
-  renderSocialEv();
-
-  [["btn-media-ev", "media-ev-panel"], ["btn-social-ev", "social-ev-panel"]].forEach(function(pair) {
-    const btn = document.getElementById(pair[0]);
-    const panel = document.getElementById(pair[1]);
-    if (!btn || !panel) return;
-    btn.addEventListener("click", function() {
-      const open = panel.hidden;
-      panel.hidden = !open;
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      const arrow = btn.querySelector(".ev-arrow");
-      if (arrow) arrow.textContent = open ? "▲" : "▼";
-    });
-  });
-
-  // 6. Copy MCP prompt
-  document.querySelectorAll(".copy-btn").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      const el = document.getElementById(btn.getAttribute("data-copy-target"));
-      if (!el) return;
-      const text = el.textContent.trim();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function() {
-          const orig = btn.textContent;
-          btn.textContent = "コピーしました ✓";
-          setTimeout(function() { btn.textContent = orig; }, 1600);
-        });
-      }
-    });
-  });
+  s+='</svg>';
+  var nl=WEEKS.filter(function(x){return WNOTE[x.k];}).map(function(x){return '<li>'+x.k+'週：+'+fmt(x.tot-x.org)+'件　'+WNOTE[x.k]+'</li>';}).join("");
+  E("c-week").innerHTML=s+'<div class="note" style="margin-top:6px">柱上の数字は「仕掛け・バイラル」の週次件数（800件超の週のみ表示）。要因はピーク日のキーフレーズ・投稿内容からの読み取りです。</div><ul class="note" style="margin:4px 0 0;padding-left:18px">'+nl+'</ul>';
 })();
 
+/* ===================== CLUSTERS ===================== */
+E("clusters").innerHTML=[
+ ["懸賞型リポスト企画","7,048件","6.7%","往復航空券プレゼントなど「フォロー＆リポスト」型。X（6,777件）が中心で、ピーク日（10/22〜23・11/13・12/22〜23）を作りました。","示唆：量は出せても“旅行者の言葉”は増えません。応募条件に「体験の一言」を加え、UGCの中身を取りに行く設計が有効です。"],
+ ["消火設備のデザイン化（偶発バイラル）","2,577件","2.4%","空港内の消火設備のデザインを称賛する投稿が10/3〜10/4に拡散（一般ユーザーの投稿のRTが中心）。火災や事故の話ではなく、設備の意外な魅力への好意的な反応です。","示唆：“設備・サイン類の遊び心”は狙わずに最大級の話題を生みました。設備デザイン探しを公式の企画にできます。"],
+ ["ヒトデ忌避剤（循環・サステナ）","1,157件","1.1%","空港周辺で採取したヒトデを、岐阜県大野町の植林地で鳥獣忌避剤として活用する取り組みの記事が12/10にRT拡散。","示唆：サステナ施策は「意外性」と「地域連携」で届く。旅行者向けにも翻訳して発信できる素材です。"],
+ ["四日市直通バス再開（新規アクセス）","526件","0.5%","三重交通・名阪近鉄バス・三岐鉄道が認可申請、2027年4月23日の運行開始を目指す（12/23発表）。","示唆：アクセス不安（GATE 02）に対する“答え”になる。確定情報が出た今が、代替アクセス訴求の入口です。"]
+].map(function(c){return '<div class="card"><span class="chip">'+c[1]+'</span><span class="chip">総言及の'+c[2]+'</span><b style="display:block;margin:4px 0">'+c[0]+'</b><div style="font-size:12.5px">'+c[3]+'</div><div style="font-size:12.5px;margin-top:6px;color:var(--blue)"><b>'+c[4]+'</b></div></div>';}).join("");
+
+/* ===================== DAILY ORGANIC ===================== */
+(function(){
+  var w=820,h=300,l=46,r=14,t=22,b=34,iw=w-l-r,ih=h-t-b,n=ORG.length;
+  var max=3000, s=svgOpen(w,h);
+  for(var g=0;g<=3;g++){var y=t+ih-ih*g/3;s+='<line class="ax" x1="'+l+'" x2="'+(w-r)+'" y1="'+y+'" y2="'+y+'"/><text class="t" x="'+(l-6)+'" y="'+(y+3)+'" text-anchor="end">'+fmt(max*g/3)+'</text>';}
+  var X=function(i){return l+iw*i/(n-1);},Y=function(v){return t+ih-ih*v/max;};
+  var p='',a='';
+  for(var i=0;i<n;i++){p+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(ORG[i]).toFixed(1);}
+  a=p+'L'+X(n-1)+' '+(t+ih)+'L'+X(0)+' '+(t+ih)+'Z';
+  s+='<path d="'+a+'" fill="var(--blue)" opacity=".14"/><path d="'+p+'" fill="none" stroke="var(--blue)" stroke-width="1.8"/>';
+  for(i=0;i<n;i+=7){s+='<text class="t" x="'+X(i)+'" y="'+(h-14)+'" text-anchor="middle">'+md(i)+'</text>';}
+  s+='<text class="t" x="'+X(n-1)+'" y="'+(h-3)+'" text-anchor="end">12/24（部分日）</text>';
+  for(i=0;i<n;i++){s+='<rect x="'+(X(i)-iw/n/2)+'" y="'+t+'" width="'+(iw/n)+'" height="'+ih+'" fill="transparent"><title>'+md(i)+'｜オーガニック '+fmt(ORG[i])+'件／総言及 '+fmt(TOT[i])+'件'+(i===n-1?'（部分日）':'')+'</title></rect>';}
+  [[44,"11/8 地震・名鉄運転見合わせ"],[28,"10/23 大型貨物機の話題"]].forEach(function(a){
+    var x=X(a[0]),y=Y(ORG[a[0]]);var anchor=a[0]>50?"end":"start";
+    s+='<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="var(--amber)" stroke="var(--card)" stroke-width="1.5"/><text class="tb" x="'+(x+(anchor==="end"?-8:8))+'" y="'+(y-6)+'" text-anchor="'+anchor+'">'+a[1]+'（'+fmt(ORG[a[0]])+'件）</text>';
+  });
+  s+='</svg>';E("c-day").innerHTML=s;
+})();
+
+/* ===================== WEEKDAY / WEEKEND ===================== */
+(function(){
+  var w=360,h=250,l=14,t=18,b=44,s=svgOpen(w,h);
+  var groups=[["オーガニック（件／日）",1001.6,1110.3,1200],["ニュース（件／日）",96.8,27.8,120]];
+  var gw=(w-l*2)/2;
+  groups.forEach(function(g,gi){
+    var base=h-b,ih=h-t-b,x0=l+gi*gw;
+    [[g[1],"平日","var(--blue)"],[g[2],"週末","var(--sky)"]].forEach(function(v,vi){
+      var bh=ih*v[0]/g[3],x=x0+gw*0.12+vi*gw*0.38;
+      s+='<rect x="'+x+'" y="'+(base-bh)+'" width="'+gw*0.3+'" height="'+bh+'" fill="'+v[2]+'" rx="3"/><text class="tb" x="'+(x+gw*0.15)+'" y="'+(base-bh-5)+'" text-anchor="middle">'+v[0].toFixed(1)+'</text><text class="t" x="'+(x+gw*0.15)+'" y="'+(base+14)+'" text-anchor="middle">'+v[1]+'</text>';
+    });
+    s+='<text class="tb" x="'+(x0+gw/2)+'" y="'+(h-8)+'" text-anchor="middle">'+g[0]+'</text>';
+  });
+  s+='<line class="ax" x1="'+l+'" x2="'+(w-l)+'" y1="'+(h-b)+'" y2="'+(h-b)+'"/></svg>';
+  E("c-wk").innerHTML=s;
+})();
+
+/* ===================== DRIVER MAP ===================== */
+(function(){
+  var w=820,h=400,l=52,r=20,t=20,b=46,iw=w-l-r,ih=h-t-b;
+  var X=function(v){return l+iw*v/7.5;},Y=function(v){return t+ih-ih*(v-6)/(34-6);};
+  var s=svgOpen(w,h);
+  s+='<rect x="'+l+'" y="'+t+'" width="'+iw*0.4+'" height="'+ih*0.5+'" fill="var(--pos)" opacity=".07"/>';
+  s+='<rect x="'+(l+iw*0.5)+'" y="'+(t+ih*0.5)+'" width="'+iw*0.5+'" height="'+ih*0.5+'" fill="var(--neg)" opacity=".07"/>';
+  for(var g=0;g<=3;g++){var v=6+g*(28/3);var y=Y(v);s+='<line class="ax" x1="'+l+'" x2="'+(w-r)+'" y1="'+y+'" y2="'+y+'"/><text class="t" x="'+(l-6)+'" y="'+(y+3)+'" text-anchor="end">'+v.toFixed(0)+'%</text>';}
+  for(g=0;g<=5;g++){var vx=g*1.5;s+='<text class="t" x="'+X(vx)+'" y="'+(h-24)+'" text-anchor="middle">'+vx.toFixed(1)+'%</text>';}
+  s+='<text class="t" x="'+(l+iw/2)+'" y="'+(h-6)+'" text-anchor="middle">ネガ率（摩擦の強さ）→</text><text class="t" transform="translate(14,'+(t+ih/2)+') rotate(-90)" text-anchor="middle">ポジ率（称賛の強さ）→</text>';
+  s+='<text class="tb" x="'+(l+8)+'" y="'+(t+14)+'" fill="var(--pos)" style="fill:var(--pos)">称賛エンジン</text><text class="tb" x="'+(w-r-8)+'" y="'+(h-b-8)+'" text-anchor="end" style="fill:var(--neg)">要改善ゾーン</text>';
+  var maxn=19095;
+  CEP.forEach(function(c,i){
+    var n=c[1]+c[2]+c[3],p=c[2]/n*100,g2=c[3]/n*100;
+    if(c[0].indexOf("決算")===0)return;
+    var rad=6+22*Math.sqrt(n/maxn),x=X(g2),y=Y(p);
+    var col=c[4]?"var(--neu)":(g2>4?"var(--neg)":"var(--pos)");
+    var nm=c[0].replace(/（.*?）/g,"");
+    s+='<g><title>'+c[0]+'｜'+fmt(n)+'件／ポジ率 '+p.toFixed(1)+'%／ネガ率 '+g2.toFixed(1)+'%</title><circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+col+'" opacity=".55" stroke="'+col+'"/></g>';
+    var dy=(i%2?-1:1)*(rad+11);
+    s+='<text class="tb" x="'+x+'" y="'+(y+dy)+'" text-anchor="middle" font-size="10.5">'+nm+'</text>';
+  });
+  s+='</svg>';E("c-map").innerHTML=s;
+})();
+
+/* ===================== CEP TABLE ===================== */
+(function(){
+  var h='<tr><th>会話カテゴリ（CEP）</th><th>件数</th><th>声量構成比</th><th>ポジ率</th><th>ネガ率</th><th>ネットセンチメント</th></tr>';
+  CEP.forEach(function(c,i){
+    var n=c[1]+c[2]+c[3],key="cep"+i;
+    reg(key+"n","声量："+c[0],"件数＝ニュートラル"+fmt(c[1])+"＋ポジ"+fmt(c[2])+"＋ネガ"+fmt(c[3])+"＝<b>"+fmt(n)+"件</b>（未判定0件）。<br>構成比＝"+fmt(n)+"÷"+fmt(O)+"＝<b>"+pct(n,O)+"%</b>。1件が複数カテゴリに該当し得るため合計は100%になりません。");
+    reg(key+"p","ポジ率："+c[0],"ポジ"+fmt(c[2])+" ÷ カテゴリ件数"+fmt(n)+" ＝ <b>"+pct(c[2],n)+"%</b>。分母＝ニュートラル＋ポジ＋ネガ（未判定0件）。");
+    reg(key+"g","ネガ率："+c[0],"ネガ"+fmt(c[3])+" ÷ カテゴリ件数"+fmt(n)+" ＝ <b>"+pct(c[3],n)+"%</b>。分母＝ニュートラル＋ポジ＋ネガ（未判定0件）。");
+    reg(key+"t","ネットセンチメント："+c[0],"(ポジ"+fmt(c[2])+" − ネガ"+fmt(c[3])+") ÷ "+fmt(n)+" ×100 ＝ <b>"+((c[2]-c[3])/n*100>=0?"+":"")+pct(c[2]-c[3],n)+"</b>。");
+    h+='<tr><td>'+c[0]+(c[4]?' <span class="chip">参考</span>':'')+'</td><td>'+fmt(n)+ib(key+"n")+'</td><td>'+pct(n,O)+'%'+ib(key+"n")+'</td><td class="good">'+pct(c[2],n)+'%'+ib(key+"p")+'</td><td class="bad">'+pct(c[3],n)+'%'+ib(key+"g")+'</td><td>'+((c[2]-c[3])>=0?"+":"")+pct(c[2]-c[3],n)+ib(key+"t")+'</td></tr>';
+  });
+  E("t-cep").innerHTML=h;
+})();
+
+/* ===================== AUDIT ===================== */
+(function(){
+  var rows=[
+   ["10/5","Instagram（航空ニュース系アカウント）","小松空港の滑走路損傷でJAL便が中部国際空港へ目的地変更","外部要因（他空港の障害の迂回受け入れ）","https://www.instagram.com/p/DeGazX_nw1r/","858"],
+   ["10/31","Instagram（一般ユーザー）","屋久島からの帰路でフェリーが欠航し、最後にセントレアへ帰宅した旅行記","無関係（旅程中の欠航）","https://www.instagram.com/reel/DfJLLBDzWrd/","820"],
+   ["11/8","X（報道アカウント）","震度5強で名鉄空港線等が運転見合わせ、空港駅へ列車が入れない","アクセスの脆弱性（実害）","https://x.com/i/status/2119206191264092576","240"],
+   ["12/7","X（一般ユーザー）","空港への鉄道は名鉄常滑線のみで、運休・遅延時の影響が大きい旨の懸念","アクセスの脆弱性（懸念）","https://x.com/i/status/2129743958603686017","91"],
+   ["9/29","X（一般ユーザー）","空港に到着し、ミュースカイで名古屋駅へ向かうという投稿","センチメントの誤判定（不満なし）","https://x.com/i/status/2104821820021252580","62"],
+   ["10/10","X（一般ユーザー）","地方から学会へ向かう直行便が限られる、との嘆き（セントレア含む）","路線ネットワークの不足（間接）","https://x.com/i/status/2108771739077611652","52"],
+   ["9/28","X（一般ユーザー）","台風で成田発中部行きが欠航し、ぎりぎり到着できたという投稿","外部要因（気象）","https://x.com/i/status/2104420795095363961","49"],
+   ["11/14","X（一般ユーザー）","ミュースカイ車内の忘れ物を問い合わせた際のやり取りの感想","実質ネガではない","https://x.com/i/status/2121401373434736658","48"]];
+  var h='<tr><th>日付(JST)</th><th>媒体</th><th style="text-align:left">内容（要約）</th><th style="text-align:left">分類（判断）</th><th>Eng.</th></tr>';
+  rows.forEach(function(r){h+='<tr><td>'+r[0]+'</td><td style="text-align:left">'+r[1]+'</td><td style="text-align:left"><a href="'+r[4]+'" target="_blank" rel="noopener">'+r[2]+'</a></td><td style="text-align:left"><b>'+r[3]+'</b></td><td>'+r[5]+'</td></tr>';});
+  E("t-audit").innerHTML=h;
+})();
+
+/* ===================== PRAISE ===================== */
+E("praise").innerHTML=[
+ ["11/21","Instagram（一般ユーザー）","セントレア近く（新舞子）のARTE MUSEUM NAGOYAに開業した韓国発レストランを紹介。「セントレアの近くで韓国旅行気分」","7,303","空港“周辺”の立ち寄り需要","https://www.instagram.com/reel/Df-4THIT5sm/"],
+ ["11/13","Instagram（航空会社公式）","「空港から出ずに楽しめるスポット5選」の1つとしてFLIGHT OF DREAMSを紹介（潜在到達 896,061）","6,486","第三者による施設体験の推薦","https://www.instagram.com/p/DfrUE9NEwVh/"],
+ ["12/11","Instagram（菓子ブランド公式）","ポムポムプリンとのコラボ菓子を、2027/1/5からセントレア銘品館等で販売予定と告知","5,110","ご当地×限定コラボのお土産","https://www.instagram.com/p/DgzCcXzAY9B/"],
+ ["12/16","X（一般ユーザー）","夜遅くにセントレアで食事中、ストリートピアノの演奏が聞こえて周りが盛り上がった様子を「最高」と投稿","3,285","偶発的な“体験の瞬間”","https://x.com/i/status/2133197182664937496"],
+ ["12/20","Instagram（トラベル系インフルエンサー・PR表記あり）","セントレア発のエアアジアで乗り継ぎ旅を紹介。国際線リピーター向けクーポンにも言及（潜在到達 791,307）","3,055","国際線の需要喚起（広告・PR）","https://www.instagram.com/reel/DhKwuEOIMNH/"],
+ ["10/29","Instagram（セントレア公式）","公式Instagramのフォロワー10万人突破を報告し、見たい投稿をコメントで募集","1,918","公式アカウントのファン基盤","https://www.instagram.com/p/DfDdT6FEvxF/"]
+].map(function(c){return '<div class="ev p"><div class="m">'+c[0]+'｜'+c[1]+'｜エンゲージメント '+c[3]+'｜<b>'+c[4]+'</b></div><a href="'+c[5]+'" target="_blank" rel="noopener">'+c[2]+'</a></div>';}).join("");
+
+/* ===================== NEWS ===================== */
+E("nkpis").innerHTML=
+ bp("","ニュース件数",fmt(N),"件","ユニーク媒体 451","nnews")+
+ bp("amb","IR（財務）系",fmt(346),"件","報道の"+pct(346,N)+"%","ir")+
+ bp("sky","非IR（ブランド・事業・PR）",fmt(6667),"件","報道の"+pct(6667,N)+"%","ir")+
+ bp("pos","ニュースのネットセンチメント","+"+pct(405-186,N),"","ニュートラル"+pct(6422,N)+"%","nnet");
+(function(){
+  var w=360,h=120,s=svgOpen(w,h),irw=(w-20)*346/N,nw=(w-20)-irw;
+  s+='<rect x="10" y="26" width="'+irw+'" height="34" fill="var(--amber)" rx="3"/><rect x="'+(10+irw)+'" y="26" width="'+nw+'" height="34" fill="var(--blue)" rx="3"/>';
+  s+='<text class="tb" x="10" y="18">IR（財務）系 346件 ('+pct(346,N)+'%)</text><text class="tb" x="'+(w-10)+'" y="84" text-anchor="end">非IR 6,667件 ('+pct(6667,N)+'%)</text>';
+  s+='<text class="t" x="10" y="108">合計 7,013件＝全ニュース。IR系の語を含まない報道を非IRとして分類。</text></svg>';
+  E("c-ir").innerHTML=s;
+  var h2='<tr><th>話題</th><th>件数</th><th>報道比</th><th>ポジ率</th><th>ネガ率</th></tr>';
+  NCEP.forEach(function(c,i){
+    var n=c[1]+c[2]+c[3],k="nc"+i;
+    reg(k,"ニュース話題別："+c[0],"件数＝ニュートラル"+fmt(c[1])+"＋ポジ"+fmt(c[2])+"＋ネガ"+fmt(c[3])+"＝"+fmt(n)+"件。<br>報道比＝"+fmt(n)+"÷7,013＝"+pct(n,N)+"%。ポジ率＝"+fmt(c[2])+"÷"+fmt(n)+"＝"+pct(c[2],n)+"%。ネガ率＝"+fmt(c[3])+"÷"+fmt(n)+"＝"+pct(c[3],n)+"%。重複を許容するため合計は100%になりません。");
+    h2+='<tr><td>'+c[0]+'</td><td>'+fmt(n)+ib(k)+'</td><td>'+pct(n,N)+'%'+ib(k)+'</td><td class="good">'+pct(c[2],n)+'%'+ib(k)+'</td><td class="bad">'+pct(c[3],n)+'%'+ib(k)+'</td></tr>';
+  });
+  E("t-ncep").innerHTML=h2;
+})();
+(function(){
+  var w=820,h=290,l=40,r=10,t=16,b=44,n=CEBU.length,iw=w-l-r,ih=h-t-b,max=60,bw=iw/n*0.72,s=svgOpen(w,h);
+  for(var g=0;g<=3;g++){var y=t+ih-ih*g/3;s+='<line class="ax" x1="'+l+'" x2="'+(w-r)+'" y1="'+y+'" y2="'+y+'"/><text class="t" x="'+(l-6)+'" y="'+(y+3)+'" text-anchor="end">'+(max*g/3)+'</text>';}
+  CEBU.forEach(function(c,i){
+    var cx=l+iw/n*(i+0.5),hs=ih*c[2]/max,hn=ih*c[1]/max;
+    s+='<g><title>'+c[0]+'｜ニュース '+c[1]+'件／SNS等 '+c[2]+'件'+(c[0]==="12/24"?'（部分日）':'')+'</title><rect x="'+(cx-bw/2)+'" y="'+(t+ih-hs)+'" width="'+bw+'" height="'+hs+'" fill="var(--sky)"/><rect x="'+(cx-bw/2)+'" y="'+(t+ih-hs-hn)+'" width="'+bw+'" height="'+hn+'" fill="var(--blue)"/></g>';
+    if(i%4===0||c[0]==="12/1")s+='<text class="t" x="'+cx+'" y="'+(h-24)+'" text-anchor="middle" font-size="10">'+c[0]+'</text>';
+  });
+  var i1=22,cx1=l+iw/n*(i1+0.5);
+  s+='<text class="tb" x="'+(cx1-6)+'" y="'+(t+8)+'" text-anchor="end">12/1 就航日：SNS等53件</text><text class="t" x="'+(w-r)+'" y="'+(h-6)+'" text-anchor="end">12/24は部分日</text></svg>';
+  E("c-cebu").innerHTML=s;
+})();
+E("newslist").innerHTML=[
+ ["11/26","ライブドアニュース（媒体の潜在到達 9,276,215）","主要空港で一人負け？ 中部国際空港セントレアに旅行系YouTuberが1泊して感じた課題","https://news.livedoor.com/article/detail/32906149/","国際線の苦戦（2026年度上半期の国際線旅客は前年同期比10.1%減、発着回数は約19.8%減、国内線旅客は+2.9%と記事は紹介）と、施設の快適さへの高評価が併記された記事。見出しの「一人負け？」というフレーミングが、約928万の潜在到達で広がった点が注意点です。","n"],
+ ["12/2","報道・プレスリリース転載","セブ・パシフィック航空 名古屋（中部）＝セブ線 新規就航記念プレゼントキャンペーン／中部国際空港がセブ線新規就航記念キャンペーンを実施","https://30min.jp/release/prtimes/detail/871592","新規就航当日のニュースは、懸賞企画と一体で配信されました。","p"],
+ ["12/9","報道・プレスリリース","犬山の歴史文化体験を世界へ。セブパシフィック航空のセントレア就航記念FAMツアーを運営","","就航を起点とした観光連携（FAMツアー）の報道。インバウンド・観光の話題に連なります。","p"],
+ ["12/19","Meltwater収録ニュース","中部空港の年末年始予約、国際線2％減13万人 最多は台湾・香港","","Q1の需要を占う先行指標。台湾・香港が最多である点は、春節期の訴求先の目安になります。","n"],
+ ["12/23","Yahoo!ニュース／中日新聞","四日市～中部国際空港の直通バスが再開へ、3社で運行（2027年4月23日の運行開始を目指す）","https://article.yahoo.co.jp/detail/4cf0e5e46a5233f9ae22ef7fb6e580998b91e8b5","運転手不足で2024年3月に休止していた路線の再開。アクセスの選択肢が増える明るい材料です。","p"]
+].map(function(c){return '<div class="ev '+c[5]+'"><div class="m">'+c[0]+'｜'+c[1]+'</div>'+(c[3]?'<a href="'+c[3]+'" target="_blank" rel="noopener">'+c[2]+'</a>':'<b>'+c[2]+'</b>')+'<div style="font-size:12.5px;margin-top:3px">'+c[4]+'</div></div>';}).join("");
+
+/* ===================== RIVALS ===================== */
+function sum(a){return a.reduce(function(x,y){return x+y;},0);}
+var RT={all:sum(RV.map(function(x){return sum(x.all);})),fr:sum(RV.map(function(x){return sum(x.fr);})),pr:sum(RV.map(function(x){return sum(x.pr);}))};
+E("rv-legend").innerHTML=RV.map(function(x){return '<span><i style="background:'+x.c+'"></i>'+x.k+'</span>';}).join("");
+(function(){
+  var rows=[["全体の会話","all"],["摩擦会話（混雑・遅延・手続き・アクセス）","fr"],["称賛会話（グルメ・展望・イベント・ラウンジ・快適さ）","pr"]];
+  var w=820,h=210,l=250,r=14,iw=w-l-r,s=svgOpen(w,h);
+  rows.forEach(function(rw,ri){
+    var y=18+ri*62,x=l,tot=RT[rw[1]];
+    s+='<text class="tb" x="'+(l-8)+'" y="'+(y+20)+'" text-anchor="end">'+rw[0].replace(/（.*）/,"")+'</text>';
+    RV.forEach(function(a,ai){
+      var v=sum(a[rw[1]]),bw=iw*v/tot;
+      reg("sov"+ri+ai,a.k+"のSOV："+rw[0],a.k+"の件数 "+fmt(v)+"件 ÷ 4空港の合計 "+fmt(tot)+"件 ＝ <b>"+pct(v,tot)+"%</b>。<br>4空港の単純合算（重複あり）。未判定を含む全件が分母・分子に入っています。");
+      s+='<g><title>'+a.k+'｜'+fmt(v)+'件｜'+pct(v,tot)+'%</title><rect x="'+x+'" y="'+y+'" width="'+bw+'" height="34" fill="'+a.c+'"/></g>';
+      if(bw>40)s+='<text x="'+(x+bw/2)+'" y="'+(y+21)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">'+pct(v,tot)+'%</text>';
+      x+=bw;
+    });
+  });
+  s+='<text class="t" x="'+l+'" y="'+(h-6)+'">セントレアのSOV：全体 '+pct(sum(RV[0].all),RT.all)+'%／摩擦会話 '+pct(sum(RV[0].fr),RT.fr)+'%／称賛会話 '+pct(sum(RV[0].pr),RT.pr)+'%</text></svg>';
+  E("c-sov").innerHTML=s+'<div class="note" style="margin-top:4px">'+[0,1,2].map(function(ri){return rows[ri][0].replace(/（.*）/,"")+'：'+RV.map(function(a,ai){return a.k+' '+pct(sum(a[rows[ri][1]]),RT[rows[ri][1]])+'%'+ib("sov"+ri+ai);}).join("／");}).join("<br>")+'</div>';
+})();
+(function(){
+  var h='<tr><th>空港</th><th>摩擦会話比率</th><th>怒り率（摩擦会話内のネガ）</th><th>称賛会話比率</th><th>称賛ポジ化率（称賛会話内のポジ）</th><th>全体ネガ率（参考）</th></tr>';
+  RV.forEach(function(a,i){
+    var A=sum(a.all),Fr=sum(a.fr),P=sum(a.pr),k="rv"+i;
+    reg(k+"a","摩擦会話比率："+a.k,"摩擦キーワードを含む会話 "+fmt(Fr)+"件 ÷ 全体 "+fmt(A)+"件 ＝ <b>"+pct(Fr,A)+"%</b>。摩擦キーワード：混雑・行列・長蛇・待ち時間・保安検査・遅延・欠航・案内・入国審査・渋滞・駐車場・乗り遅れ。");
+    reg(k+"b","怒り率："+a.k,"摩擦会話内のネガ "+fmt(a.fr[2])+"件 ÷ 摩擦会話 "+fmt(Fr)+"件（ニュートラル"+fmt(a.fr[0])+"＋ポジ"+fmt(a.fr[1])+"＋ネガ"+fmt(a.fr[2])+"＋未判定"+fmt(a.fr[3])+"）＝ <b>"+pct(a.fr[2],Fr)+"%</b>。");
+    reg(k+"c","称賛会話比率："+a.k,"称賛キーワードを含む会話 "+fmt(P)+"件 ÷ 全体 "+fmt(A)+"件 ＝ <b>"+pct(P,A)+"%</b>。称賛キーワード：グルメ・ランチ・お土産・ショップ・展望・温泉・風の湯・イベント・ラウンジ・快適・綺麗・楽しい・最高・絶景・美味しい。");
+    reg(k+"d","称賛ポジ化率："+a.k,"称賛会話内のポジ "+fmt(a.pr[1])+"件 ÷ 称賛会話 "+fmt(P)+"件（ニュートラル"+fmt(a.pr[0])+"＋ポジ"+fmt(a.pr[1])+"＋ネガ"+fmt(a.pr[2])+"＋未判定"+fmt(a.pr[3])+"）＝ <b>"+pct(a.pr[1],P)+"%</b>。");
+    reg(k+"e","全体ネガ率："+a.k,"全体のネガ "+fmt(a.all[2])+"件 ÷ 全体 "+fmt(A)+"件（ニュートラル"+fmt(a.all[0])+"＋ポジ"+fmt(a.all[1])+"＋ネガ"+fmt(a.all[2])+"＋未判定"+fmt(a.all[3])+"）＝ <b>"+pct(a.all[2],A)+"%</b>。運航障害・入管関連ニュースの引用投稿を含むため、CXの純粋な比較ではありません。");
+    var hl=i===0?' style="background:var(--chip)"':'';
+    h+='<tr'+hl+'><td><b>'+a.k+'</b></td><td>'+pct(Fr,A)+'%'+ib(k+"a")+'</td><td class="'+(i===0?'good':'bad')+'">'+pct(a.fr[2],Fr)+'%'+ib(k+"b")+'</td><td>'+pct(P,A)+'%'+ib(k+"c")+'</td><td class="'+(i===2?'good':'')+'">'+pct(a.pr[1],P)+'%'+ib(k+"d")+'</td><td>'+pct(a.all[2],A)+'%'+ib(k+"e")+'</td></tr>';
+  });
+  E("t-rv").innerHTML=h;
+})();
+
+/* ===================== ACTIONS ===================== */
+E("actions").innerHTML=[
+ ["アクセス不安を「運行情報ハブ」で先回りする","11/8の地震では名鉄の運転見合わせが空港駅への乗り入れ不可として拡散し、12/7には「鉄道は名鉄常滑線のみ」という危機管理上の懸念も投稿されました。ネガ投稿の27.0%（1,134件）がアクセス系です。","運転見合わせ時の代替手段（バス・タクシー等）を1ページに集約し、公式Xの固定投稿・多言語で即時発信。四日市直通バス（2027/4/23目標）など新しい選択肢を“冗長性”として継続訴求します。","アクセス系ネガ率（現状6.2%）、災害日のネガ投稿件数"],
+ ["「一人負け？」フレームを事実と明るい材料で上書きする","『主要空港で一人負け？』の記事は潜在到達約928万。国際線は上半期−10.1%という事実がある一方、現場の声は高評価（オーガニックのネットセンチメント+20.3）です。","事実を隠さず、セブ線（12月就航）・ドイツ線（2027年3月再開予定）・台湾・香港の予約首位を「増える路線」として定期発信。YouTuber等が評価した施設体験を一次情報として併走させます。","ニュースの就航・路線系ネガ率（現状3.3%）、「一人負け」系フレームの再出現数"],
+ ["就航日は“当日”に投稿導線を用意する","セブ線のSNS等は12/1〜12/3の3日で37.3%が発生し、12/4以降は急減しました。ニュースはあってもUGCの材料が少ない状態です。","就航日に撮影スポット・ハッシュタグ・搭乗記募集を同時展開し、就航後72時間のUGCを最大化。懸賞は「体験の一言」付きにして中身を取りに行きます。","就航後72時間のUGC件数、ユニーク投稿者数"],
+ ["UGC誘発は「金〜日」に、ニュース配信は平日に分担する","ニュースは平日偏重（96.8件／日 vs 27.8件／日）、UGCは週末が+10.9%強い。ニュース露出とUGCの相関は弱く（r=0.20）、報道だけでは語りは増えません。","プレスリリースは火〜木、UGC企画・フォトスポット告知は金曜夕〜日曜に配置。春休み・卒業旅行期は金曜出発の旅行者を狙います。","週末のオーガニック件数、週末ポジ率"],
+ ["偶発バイラルを“仕掛け可能な資産”にする","消火設備デザイン（2,577件）やヒトデ忌避剤（1,157件）は、狙わずに生まれた最大級の話題です。懸賞（7,048件）は件数は出ても声の中身は増えません。","「空港のデザイン・仕掛け探しスタンプラリー」「サステナ取り組みの旅行者向け解説」を企画。懸賞は投稿ハッシュタグの質を評価基準に変更します。","バイラル系クラスタの再現件数、懸賞の“語りの中身”比率"],
+ ["グルメ・お土産と“空港周辺”をセットで出す","ポジ率が最も高いのはグルメ・ショッピング（30.8%）。コラボ土産の告知（エンゲージメント5,110）や、空港近くの新店（同7,303）が強く反応しています。","1/5発売のコラボ土産を起点に「春休み限定お土産」特集を先行告知。空港＋新舞子など周辺スポットの半日周遊ルートを公式で提案します。","グルメ・ショッピングの声量、周辺スポット言及数"]
+].map(function(a,i){return '<div class="card act"><div class="no">'+(i+1)+'</div><div><b>'+a[0]+'</b><dl><dt>根拠</dt><dd>'+a[1]+'</dd><dt>打ち手</dt><dd>'+a[2]+'</dd><dt>KPI</dt><dd>'+a[3]+'</dd></dl></div></div>';}).join("");
+
+/* ===================== PROMPTS ===================== */
+var PROMPTS=[
+ ["① アクセス・摩擦の早期警戒（毎朝）","直近14日間の日本語の投稿と記事のうち、（セントレア OR 中部国際空港）AND（名鉄 OR ミュースカイ OR 空港線 OR 運転見合わせ OR 混雑 OR 保安検査 OR 遅延 OR 欠航）に一致するものを集計してください。\n1) 日次件数と前週同日比\n2) ネガ判定の投稿を「空港運営起因／外部要因（災害・他空港・気象）／センチメント誤判定」に分類（上位20件を目視で確認し、根拠URLを付記）\n3) アクセス不安の初出日と、拡散した投稿の日付・媒体種別\n4) 24時間以内に公式が出すべき告知文案を3パターン\nソースタイプ別のシェアは出さず、会話カテゴリ（CEP）別で整理してください。"],
+ ["② 新規就航・再開の波及測定（就航の都度）","（路線名を入力：例 ○○線）の新規就航・運航再開について、発表日の7日前から14日後までの日次件数を、ニュースとSNS等（一般ユーザーを含む）に分けて集計してください。\n1) 就航日・前後3日のUGC件数と、減衰して1日5件以下になるまでの日数\n2) ポジ率・ネット感情とポジティブ投稿の主なテーマ\n3) 懸賞リポスト型の投稿を除外した場合のオーガニック件数\n4) 次回就航時に就航当日までに準備すべきUGC導線の提案を5つ（根拠データ付き）"],
+ ["③ Q1の会話カテゴリ別SOV（競合3空港比較）","（期間を入力：例 2027/02/15〜2027/03/31）の日本語投稿・記事で、セントレア・関西国際空港・羽田空港・成田空港を比較してください。\n1) 摩擦会話（混雑・遅延・手続き・アクセス）と称賛会話（グルメ・展望・イベント・ラウンジ・快適さ）それぞれのSOV\n2) 各空港の怒り率（摩擦会話内のネガ割合）と称賛ポジ化率（称賛会話内のポジ割合）\n3) セントレアが他空港に劣る会話カテゴリ上位3つと、その会話が生まれている具体的な投稿・記事（URL付き）\n4) 春休み・卒業旅行向けに先回りで打つべき発信を優先順位付きで\nソースタイプ別SOVは禁止。件数・分母・未判定の扱いも明記してください。"]
+];
+E("prompts").innerHTML=PROMPTS.map(function(p,i){return '<div class="prompt"><b>'+p[0]+'</b><pre id="pr'+i+'">'+p[1].replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</pre><button class="btn" type="button" data-copy="pr'+i+'">コピー</button></div>';}).join("");
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest&&ev.target.closest("button[data-copy]");if(!b)return;
+  var txt=E(b.getAttribute("data-copy")).textContent;
+  function done(){b.textContent="コピーしました";b.classList.add("ok");setTimeout(function(){b.textContent="コピー";b.classList.remove("ok");},1800);}
+  function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done();}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fb);}else{fb();}
+});
+
+/* ===================== VERIFY TABLE ===================== */
+(function(){
+  function s(a){return a.reduce(function(x,y){return x+y;},0);}
+  var rows=[["総言及（全媒体）",T,s(TOT),23452+77586+4236],["オーガニック",O,s(ORG),ORGS.pos+ORGS.neu+ORGS.neg],["ニュースのみ",N,s(NEWS),NS.pos+NS.neu+NS.neg],["セブ線",378,378,55+322+1]];
+  var h='<tr><th>データセット</th><th>(1) 集計合計</th><th>(2) 日次バケット合算</th><th>(3) センチメント合算</th><th>判定</th></tr>';
+  rows.forEach(function(r,i){
+    var d2=(i===3)?"378（ニュース161＋SNS等217。グラフ表示の11/9以降は345件）":fmt(r[2]);
+    var ok=(r[1]===r[2]&&r[1]===r[3]);
+    h+='<tr><td>'+r[0]+'</td><td>'+fmt(r[1])+'</td><td>'+d2+'</td><td>'+fmt(r[3])+'</td><td class="'+(ok?'good':'bad')+'">'+(ok?'一致':'不一致')+'</td></tr>';
+  });
+  h+='<tr><td>仕掛け・バイラル内訳</td><td colspan="4" style="text-align:left">7,048＋2,577＋1,157＋526＝11,308、重複2件を引いて11,306＝105,274−93,968 で一致</td></tr>';
+  E("t-verify").innerHTML=h;
+})();
+
+/* ===================== ROUTER ===================== */
+var VIEWS=["overview","drivers","news","rivals","q1"];
+function route(){
+  var h=(location.hash||"#overview").replace("#","");if(VIEWS.indexOf(h)<0)h="overview";
+  VIEWS.forEach(function(v){E("v-"+v).classList.toggle("on",v===h);});
+  Array.prototype.forEach.call(document.querySelectorAll("#tabs a"),function(a){a.classList.toggle("on",a.getAttribute("data-v")===h);});
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
+})();
 </script>
 </body>
 </html>
