@@ -4,106 +4,1052 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>ルックスオティカジャパン｜メディア・SNS・AI評価分析</title>
+<title>ルックスオティカジャパン｜メディア・SNS・AI検索インテリジェンス分析</title>
 <style>
-:root{--brand:#1A1A1A;--deep:#0B0B0B;--accent:#C8102E;--soft:#f6f7f8;--ink:#122033;--mute:#5b6775}
+:root{
+  --obsidian:#111111;
+  --charcoal:#1F2329;
+  --crimson:#C8102E;
+  --crimson-soft:#FDF2F4;
+  --gold:#B08D57;
+  --gold-soft:#FBF8F3;
+  --teal:#0F766E;
+  --amber:#B45309;
+  --bg:#F7F6F4;
+  --card:#FFFFFF;
+  --ink:#14181F;
+  --mute:#5A6270;
+  --line:#E6E4E0;
+  --shadow:0 2px 12px rgba(17,17,17,.05);
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;color:var(--ink);background:#fff}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid #e6e8eb}
-.logo{font-weight:800;letter-spacing:.02em;color:var(--brand);font-size:22px}
-.badges{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:12px}
-.badge{border:1px solid #d5dbe1;border-radius:999px;padding:3px 10px}
-.hero{padding:28px 28px 8px;background:linear-gradient(180deg, #f3f3f3 0%, #fff 100%)}
-h1{font-size:28px;line-height:1.35;margin:0 0 8px}
-.sub{color:var(--mute);margin:0 0 18px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 18px}
-.kpi{background:#fff;border:1px solid #e6e8eb;border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left}
-.kpi .lbl{font-size:12px;color:var(--mute)}
-.kpi .num{font-size:28px;font-weight:800;margin-top:4px}
-.kpi .hint{font-size:12px;color:var(--mute);margin-top:4px}
-.tabs{display:flex;gap:8px;padding:0 28px;position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid #e6e8eb}
-.tab{border:0;background:transparent;padding:14px 12px;font-size:15px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent}
-.tab.active{color:var(--brand);border-bottom-color:var(--accent);font-weight:700}
-main{padding:22px 28px 40px}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+/* Header */
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 32px;background:var(--obsidian);color:#fff;
+  border-bottom:2px solid var(--crimson);
+}
+.brand-lockup{display:flex;align-items:baseline;gap:12px}
+.brand-lockup .logo{font-weight:800;letter-spacing:.14em;font-size:17px;text-transform:uppercase}
+.brand-lockup .sublogo{font-size:11px;letter-spacing:.08em;color:#B5BAC2;border-left:1px solid #3A3F47;padding-left:12px}
+.header-right{display:flex;align-items:center;gap:10px;font-size:12px}
+.sample-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:3px 11px;font-weight:600;letter-spacing:.04em}
+.mw-mark{display:inline-flex;align-items:center;gap:6px;color:#D4D8DF;font-weight:600;letter-spacing:.02em}
+.mw-dot{width:8px;height:8px;border-radius:50%;background:#28BBBB;display:inline-block}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,#111111 0%,#23262C 62%,#2C171B 100%);
+  color:#fff;
+  padding:32px 32px 28px;
+}
+.hero-inner{max-width:1240px;margin:0 auto}
+.hero-eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#E5B87B;font-weight:700;margin-bottom:8px}
+.hero h1{font-size:27px;line-height:1.35;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+.hero-meta{font-size:13px;color:#C5CBD3;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.hero-meta span::before{content:"• ";color:var(--crimson)}
+.hero-meta span:first-child::before{content:""}
+
+/* KPI Strip */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{
+  background:rgba(255,255,255,.98);color:var(--ink);
+  border-radius:14px;padding:16px 18px;position:relative;
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.kpi:hover{transform:translateY(-2px)}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.kpi-lbl{font-size:12px;color:var(--mute);font-weight:700}
+.kpi-num{font-size:30px;font-weight:800;line-height:1.15;margin:6px 0 4px;letter-spacing:-.02em;color:var(--obsidian)}
+.kpi-num.accent{color:var(--crimson)}
+.kpi-sub{font-size:12px;color:var(--mute)}
+.kpi-go{margin-top:8px;display:inline-block;font-size:11px;font-weight:700;color:var(--crimson);cursor:pointer;border:0;background:none;padding:0}
+.kpi-go:hover{text-decoration:underline}
+
+/* Info popover button */
+.info-btn{
+  width:20px;height:20px;border-radius:50%;border:1px solid #CFD4DC;
+  background:#F8F9FA;color:var(--mute);font-size:11px;font-weight:700;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .15s;
+}
+.info-btn:hover,.info-btn[aria-expanded="true"]{background:var(--obsidian);color:#fff;border-color:var(--obsidian)}
+
+/* Global Popover */
+#popover{
+  position:fixed;z-index:999;max-width:340px;background:var(--obsidian);color:#fff;
+  padding:14px 16px;border-radius:12px;font-size:12.5px;line-height:1.55;
+  box-shadow:0 14px 36px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.14);
+  display:none;
+}
+#popover.open{display:block}
+#popover .pop-title{font-weight:700;color:#F3D098;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+#popover .pop-close{background:none;border:0;color:#aaa;cursor:pointer;font-size:15px;padding:0 2px}
+#popover .pop-close:hover{color:#fff}
+
+/* Sticky Tabs */
+.tabs-wrap{
+  position:sticky;top:0;z-index:50;background:#fff;
+  border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.03);
+}
+.tabs{max-width:1240px;margin:0 auto;display:flex;gap:6px;padding:0 32px;overflow-x:auto}
+.tab{
+  border:0;background:transparent;padding:15px 18px;font-size:14.5px;
+  cursor:pointer;color:var(--mute);font-weight:700;
+  border-bottom:3px solid transparent;white-space:nowrap;transition:color .15s;
+}
+.tab:hover{color:var(--obsidian)}
+.tab.active{color:var(--obsidian);border-bottom-color:var(--crimson)}
+.tab .tnum{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;font-size:11px;margin-right:7px;
+  background:#EFECE8;color:var(--mute);
+}
+.tab.active .tnum{background:var(--crimson);color:#fff}
+
+/* Main */
+main{max-width:1240px;margin:0 auto;padding:26px 32px 48px}
 .panel{display:none}
-.panel.active{display:block}
-.grid{display:grid;grid-template-columns:1.4fr .8fr;gap:16px}
-.card{border:1px solid #e6e8eb;border-radius:16px;padding:16px 18px;background:#fff}
-h2{font-size:20px;margin:0 0 10px}
-h3{font-size:15px;margin:0 0 8px}
-svg{width:100%;height:auto}
-.srow{display:grid;grid-template-columns:88px 1fr 58px 64px;gap:8px;align-items:center;margin:8px 0;font-size:13px}
-.strack{height:10px;background:#eef1f4;border-radius:99px;overflow:hidden}
-.strack i{display:block;height:100%}
-.srow em{font-style:normal;color:var(--mute);text-align:right}
-ul{margin:8px 0 0;padding-left:18px}
-li{margin:6px 0;line-height:1.55}
-.ev{margin-top:12px}
-.ev a{color:var(--brand)}
-.mcp{margin-top:18px;background:var(--soft);border-radius:16px;padding:16px 18px}
-.q{background:#fff;border:1px solid #e4e8ec;border-radius:12px;padding:10px 12px;margin:8px 0}
-footer{padding:8px 28px 32px;color:var(--mute);font-size:13px}
-.note{font-size:12px;color:var(--mute)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{border-bottom:1px solid #eceff2;padding:8px 6px;text-align:left}
-@media(max-width:800px){.kpis,.grid{grid-template-columns:1fr} h1{font-size:22px} header,.hero,main,.tabs,footer{padding-left:16px;padding-right:16px}}
+.panel.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Layout Grids */
+.grid-2{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;margin-bottom:18px}
+.grid-even{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+
+/* Cards */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:20px 22px;box-shadow:var(--shadow);margin-bottom:18px;
+}
+.grid-2 .card,.grid-even .card,.grid-3 .card{margin-bottom:0}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.card h2{font-size:17px;margin:0;font-weight:800;color:var(--obsidian);display:flex;align-items:center;gap:8px}
+.card-takeaway{
+  font-size:13px;color:var(--charcoal);background:var(--bg);
+  border-left:3px solid var(--crimson);padding:8px 12px;border-radius:0 8px 8px 0;
+  margin:0 0 14px;font-weight:600;
+}
+
+/* So What + Now What Action Cards */
+.action-card{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+  border-top:3px solid var(--obsidian);box-shadow:var(--shadow);
+}
+.action-card.crimson{border-top-color:var(--crimson)}
+.action-card.gold{border-top-color:var(--gold)}
+.action-card .tag{
+  display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;
+  padding:2px 8px;border-radius:6px;margin-bottom:8px;
+  background:var(--crimson-soft);color:var(--crimson);
+}
+.action-card.gold .tag{background:var(--gold-soft);color:#8A6830}
+.action-card h3{font-size:14.5px;margin:0 0 8px;line-height:1.4;color:var(--obsidian)}
+.action-card p{font-size:12.8px;color:var(--mute);margin:0 0 8px}
+.action-card .now-what{
+  font-size:12.5px;color:var(--ink);background:#F8F9FA;padding:8px 10px;
+  border-radius:8px;border:1px solid #ECEAE5;font-weight:600;
+}
+.action-card .now-what strong{color:var(--crimson)}
+
+/* Charts */
+.chart-box{position:relative;width:100%}
+.chart-svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mute);margin-bottom:10px}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.swatch{width:10px;height:10px;border-radius:3px;display:inline-block}
+.chart-tip{
+  position:absolute;pointer-events:none;background:rgba(17,17,17,.94);color:#fff;
+  padding:8px 11px;border-radius:8px;font-size:12px;line-height:1.45;
+  box-shadow:0 6px 18px rgba(0,0,0,.22);display:none;z-index:20;white-space:nowrap;
+}
+
+/* Horizontal Bars */
+.bar-list{display:flex;flex-direction:column;gap:11px}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.bar-label{font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.bar-val{font-size:13px;font-weight:800;color:var(--obsidian);text-align:right;white-space:nowrap}
+.bar-track{grid-column:1 / -1;height:10px;background:#EFECE8;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .4s ease}
+.pill{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:#F1F0EC;color:var(--mute)}
+.pill.pos{background:#ECFDF5;color:var(--teal)}
+.pill.neg{background:#FEF2F2;color:var(--crimson)}
+.pill.self{background:var(--obsidian);color:#fff}
+
+/* Donut Layout */
+.donut-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center;padding:8px 0}
+.donut-stats{flex:1;min-width:200px;display:flex;flex-direction:column;gap:10px}
+.dstat{padding:10px 12px;border-radius:10px;background:var(--bg);border-left:4px solid var(--crimson)}
+.dstat.stock{border-left-color:#64748B}
+.dstat .dlbl{font-size:12px;color:var(--mute);font-weight:700}
+.dstat .dnum{font-size:21px;font-weight:800;color:var(--obsidian)}
+.dstat .dsub{font-size:11.5px;color:var(--mute)}
+
+/* Sentiment Bar */
+.sent-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;margin:10px 0 8px;background:#EFECE8}
+.sent-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute)}
+
+/* Evidence Cards WITH Image Previews */
+.ev-filter{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.ev-btn{
+  border:1px solid var(--line);background:#fff;color:var(--mute);
+  padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;
+}
+.ev-btn.active{background:var(--obsidian);color:#fff;border-color:var(--obsidian)}
+.ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ev-card{
+  display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;
+  transition:transform .15s,box-shadow .15s,border-color .15s;
+}
+.ev-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(17,17,17,.09);border-color:#CFCBC4}
+.ev-thumb{
+  height:142px;background:linear-gradient(135deg,#1C1F26,#313640);
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.ev-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ev-thumb.no-img{height:52px;background:linear-gradient(90deg,#1A1D24,#2E333E);justify-content:flex-start;padding:0 14px}
+.ev-thumb .ev-badge{
+  position:absolute;top:10px;left:10px;background:rgba(17,17,17,.84);color:#fff;
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);
+}
+.ev-thumb.no-img .ev-badge{position:static}
+.ev-body{padding:14px 15px;display:flex;flex-direction:column;flex:1}
+.ev-meta{font-size:11.5px;color:var(--mute);display:flex;justify-content:space-between;gap:6px;margin-bottom:6px;font-weight:600}
+.ev-title{font-size:13.5px;font-weight:800;line-height:1.45;color:var(--obsidian);margin:0 0 7px}
+.ev-excerpt{font-size:12.2px;color:var(--mute);margin:0 0 12px;flex:1}
+.ev-link{font-size:12px;font-weight:700;color:var(--crimson);display:inline-flex;align-items:center;gap:4px}
+
+/* Hashtag Cloud */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:8px}
+.htag{
+  background:var(--bg);border:1px solid var(--line);border-radius:999px;
+  padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--obsidian);
+}
+.htag em{font-style:normal;color:var(--mute);font-weight:600;margin-left:5px;font-size:11.5px}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--bg);color:var(--mute);font-weight:700;text-align:left;padding:10px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid #EFECE8;vertical-align:top}
+.num-cell{text-align:center;font-weight:800;white-space:nowrap}
+.hi-self{background:var(--crimson-soft);color:var(--crimson);border-radius:6px;padding:2px 7px;display:inline-block}
+.hi-peer{background:#F1F5F9;color:#334155;border-radius:6px;padding:2px 7px;display:inline-block}
+
+/* MCP Prompt Box */
+.mcp-box{
+  background:linear-gradient(135deg,#15181E,#222730);color:#fff;
+  border-radius:16px;padding:22px 24px;margin-top:18px;
+}
+.mcp-box h2{color:#fff;margin:0 0 6px;font-size:17px}
+.mcp-box .mcp-sub{color:#B8C0CC;font-size:13px;margin:0 0 14px}
+.prompt-item{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;padding:12px 14px;margin-bottom:10px;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+}
+.prompt-item:last-child{margin-bottom:0}
+.prompt-text{font-size:13px;line-height:1.5;color:#F3F4F6}
+.prompt-tag{display:inline-block;font-size:10.5px;font-weight:700;color:#F3D098;margin-bottom:3px;letter-spacing:.04em}
+.copy-btn{
+  background:var(--crimson);color:#fff;border:0;border-radius:8px;
+  padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;
+}
+.copy-btn:hover{background:#A90D26}
+
+/* Footer */
+footer{
+  max-width:1240px;margin:0 auto;padding:0 32px 44px;
+}
+.footer-grid{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;display:grid;grid-template-columns:1fr 1fr;gap:20px;
+}
+.footer-grid h3{font-size:14px;margin:0 0 8px;color:var(--obsidian)}
+.footer-grid p,.footer-grid li{font-size:12.5px;color:var(--mute);margin:4px 0}
+.footer-grid ul{margin:0;padding-left:18px}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:14px;font-size:12px;color:var(--mute);padding:0 4px;
+}
+
+@media(max-width:960px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid-2,.grid-even,.grid-3,.ev-grid,.footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  header,.hero,main,footer{padding-left:16px;padding-right:16px}
+  .tabs{padding:0 12px}
+  .kpis{grid-template-columns:1fr}
+  .hero h1{font-size:21px}
+  .kpi-num{font-size:26px}
+  .prompt-item{flex-direction:column;align-items:flex-start}
+}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo">Luxottica Japan</div>
-  <div class="badges"><span class="badge">サンプル</span><span>Meltwater</span></div>
+  <div class="brand-lockup">
+    <div class="logo">LUXOTTICA JAPAN</div>
+    <div class="sublogo">EssilorLuxottica（Euronext: EL）</div>
+  </div>
+  <div class="header-right">
+    <span class="sample-badge">サンプル</span>
+    <span class="mw-mark"><span class="mw-dot"></span>Meltwater</span>
+  </div>
 </header>
+
 <section class="hero">
-  <h1>国内におけるルックスオティカジャパン ブランドのメディア・SNS・AI評価分析</h1>
-  <p class="sub">対象期間：2026年9月25日〜12月24日（90日間）｜対象市場：日本｜広報・コーポレートコミュニケーション向け｜Ray-Ban / Oakley</p>
-  <div class="kpis"><button class="kpi" data-go="media"><div class="lbl">ニュース報道</div><div class="num">2,825件</div><div class="hint">直近90日</div></button><button class="kpi" data-go="social"><div class="lbl">SNS言及</div><div class="num">20,387件</div><div class="hint">主力はX 92.0%</div></button><button class="kpi" data-go="genai"><div class="lbl">Ray-BanのAI言及</div><div class="num">63.9%</div><div class="hint">36回答中23件</div></button><button class="kpi" data-go="genai"><div class="lbl">OakleyのAI言及</div><div class="num">47.2%</div><div class="hint">36回答中17件</div></button></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">BRAND · PR · MARKETING INTELLIGENCE</div>
+    <h1>ルックスオティカジャパン｜メディア・SNS・AI検索インテリジェンス分析</h1>
+    <div class="hero-meta">
+      <span>対象期間：2026年9月25日〜12月24日（90日間）</span>
+      <span>対象市場：日本（日本語）</span>
+      <span>対象ポートフォリオ：Ray-Ban / Oakley / Oliver Peoples / Ray-Ban Meta</span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-lbl">総言及数（90日間）</span>
+          <button class="info-btn" data-info="kpi-all" aria-label="計算方法を表示">ⓘ</button>
+        </div>
+        <div class="kpi-num">34,435<span style="font-size:15px;font-weight:700">件</span></div>
+        <div class="kpi-sub">ニュース報道 4,070件 ／ SNS 30,251件</div>
+        <button class="kpi-go" data-go="social">CEP・SNS分析を見る →</button>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-lbl">非株式・ブランドPR比率</span>
+          <button class="info-btn" data-info="kpi-pr" aria-label="計算方法を表示">ⓘ</button>
+        </div>
+        <div class="kpi-num accent">67.7<span style="font-size:16px;font-weight:700">%</span></div>
+        <div class="kpi-sub">非株式PR 2,754件 ／ 株式・IR 1,316件（32.3%）</div>
+        <button class="kpi-go" data-go="media">株式/IR分離チャートへ →</button>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-lbl">最大CEP：スマートグラス・AI</span>
+          <button class="info-btn" data-info="kpi-cep" aria-label="計算方法を表示">ⓘ</button>
+        </div>
+        <div class="kpi-num">10,895<span style="font-size:15px;font-weight:700">件</span></div>
+        <div class="kpi-sub">5大CEP構成比 34.4% ／ ポジティブ率 20.4%</div>
+        <button class="kpi-go" data-go="social">CEP別SOVを見る →</button>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-lbl">AI検索での推奨率（GenAI Lens）</span>
+          <button class="info-btn" data-info="kpi-ai" aria-label="計算方法を表示">ⓘ</button>
+        </div>
+        <div class="kpi-num">63.9<span style="font-size:16px;font-weight:700">%</span></div>
+        <div class="kpi-sub">Ray-Ban 23/36回答 ／ Oakley 47.2%（17/36）</div>
+        <button class="kpi-go" data-go="genai">AI検索・引用元分析へ →</button>
+      </div>
+    </div>
+  </div>
 </section>
-<nav class="tabs">
-  <button class="tab active" data-tab="media">メディアモニタリング</button>
-  <button class="tab" data-tab="social">ソーシャルリスニング</button>
-  <button class="tab" data-tab="genai">GenAI Lens</button>
-</nav>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="media" role="tab" aria-selected="true"><span class="tnum">1</span>メディア・PR分析（株式/IR分離）</button>
+    <button class="tab" data-tab="social" role="tab" aria-selected="false"><span class="tnum">2</span>SNS・CEP・ブランドSOV分析</button>
+    <button class="tab" data-tab="genai" role="tab" aria-selected="false"><span class="tnum">3</span>GenAI Lens（AI検索実測＆デモ）</button>
+  </nav>
+</div>
+
 <main>
-  <section class="panel active" id="media">
-    <div class="grid">
-      <div class="card"><h2>メディアモニタリング</h2><h3>週次の報道件数</h3><svg viewBox="0 0 640 208" role="img" aria-label="週次推移"><rect class="bar" x="6.0" y="102.3" width="39.3" height="77.7" rx="3" fill="#1A1A1A"><title>09/21週 161件</title></rect><text x="25.6" y="198" text-anchor="middle" font-size="11" fill="#64748b">09/21</text><rect class="bar" x="51.3" y="48.3" width="39.3" height="131.7" rx="3" fill="#1A1A1A"><title>09/28週 273件</title></rect><rect class="bar" x="96.6" y="71.0" width="39.3" height="109.0" rx="3" fill="#1A1A1A"><title>10/05週 226件</title></rect><text x="116.2" y="198" text-anchor="middle" font-size="11" fill="#64748b">10/05</text><rect class="bar" x="141.9" y="69.1" width="39.3" height="110.9" rx="3" fill="#1A1A1A"><title>10/12週 230件</title></rect><rect class="bar" x="187.1" y="93.7" width="39.3" height="86.3" rx="3" fill="#1A1A1A"><title>10/19週 179件</title></rect><text x="206.8" y="198" text-anchor="middle" font-size="11" fill="#64748b">10/19</text><rect class="bar" x="232.4" y="116.3" width="39.3" height="63.7" rx="3" fill="#1A1A1A"><title>10/26週 132件</title></rect><rect class="bar" x="277.7" y="110.1" width="39.3" height="69.9" rx="3" fill="#1A1A1A"><title>11/02週 145件</title></rect><text x="297.4" y="198" text-anchor="middle" font-size="11" fill="#64748b">11/02</text><rect class="bar" x="323.0" y="99.9" width="39.3" height="80.1" rx="3" fill="#1A1A1A"><title>11/09週 166件</title></rect><rect class="bar" x="368.3" y="77.7" width="39.3" height="102.3" rx="3" fill="#1A1A1A"><title>11/16週 212件</title></rect><text x="387.9" y="198" text-anchor="middle" font-size="11" fill="#64748b">11/16</text><rect class="bar" x="413.6" y="112.0" width="39.3" height="68.0" rx="3" fill="#1A1A1A"><title>11/23週 141件</title></rect><rect class="bar" x="458.9" y="65.2" width="39.3" height="114.8" rx="3" fill="#1A1A1A"><title>11/30週 238件</title></rect><text x="478.5" y="198" text-anchor="middle" font-size="11" fill="#64748b">11/30</text><rect class="bar" x="504.1" y="35.8" width="39.3" height="144.2" rx="3" fill="#1A1A1A"><title>12/07週 299件</title></rect><rect class="bar" x="549.4" y="16.0" width="39.3" height="164.0" rx="3" fill="#1A1A1A"><title>12/14週 340件</title></rect><text x="569.1" y="198" text-anchor="middle" font-size="11" fill="#64748b">12/14</text><rect class="bar" x="594.7" y="140.0" width="39.3" height="40.0" rx="3" fill="#1A1A1A"><title>12/21週 83件</title></rect></svg><p class="note">検索：ルックスオティカ / Luxottica / レイバン / Ray-Ban / オークリー。週次。最大は12/14週の340件。</p></div>
-      <div class="card"><h3>報道の感情内訳</h3><p class="note"> 判定済み 2,823件</p><div class="srow"><span>ニュートラル</span><div class="strack"><i style="width:93.5%;background:#94a3b8"></i></div><b>93.5%</b><em>2,639</em></div><div class="srow"><span>ポジティブ</span><div class="strack"><i style="width:6.1%;background:#16a34a"></i></div><b>6.1%</b><em>173</em></div><div class="srow"><span>ネガティブ</span><div class="strack"><i style="width:0.4%;background:#dc2626"></i></div><b>0.4%</b><em>11</em></div></div>
+  <!-- TAB 1: MEDIA & PR (LISTED COMPANY STOCK/IR SPLIT) -->
+  <section class="panel active" id="panel-media">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2>週次ニュース報道推移：非株式ブランドPR vs. 株式・IR/M&amp;A <button class="info-btn" data-info="chart-media-split" aria-label="計算方法">ⓘ</button></h2>
+        </div>
+        <p class="card-takeaway">12/7週は報道全体の55.2%がアルマーニ株式取得等のIR/M&amp;A報道。純粋なブランドPRのピークは12/14週（339件・非株式比率81.9%）でした。</p>
+        <div class="chart-legend">
+          <span><i class="swatch" style="background:#C8102E"></i>非株式・ブランドPR報道（計 2,754件）</span>
+          <span><i class="swatch" style="background:#94A3B8"></i>株式・IR・M&amp;A報道（計 1,316件）</span>
+        </div>
+        <div class="chart-box" id="chart-media-weekly"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>上場企業メディア構造（EssilorLuxottica） <button class="info-btn" data-info="chart-donut-split" aria-label="計算方法">ⓘ</button></h2>
+        </div>
+        <p class="card-takeaway">報道全体の約3分の1（32.3%）が資本・業績文脈。IRノイズを分離して初めてPR施策の純増分が可視化されます。</p>
+        <div class="donut-wrap" id="chart-stock-donut"></div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid #EFECE8">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700">
+            <span>非株式・ブランドPR報道の論調（判定済み 2,754件）</span>
+            <button class="info-btn" data-info="sent-news" aria-label="計算方法">ⓘ</button>
+          </div>
+          <div class="sent-bar">
+            <div style="width:5.6%;background:#0F766E"></div>
+            <div style="width:94.0%;background:#CBD5E1"></div>
+            <div style="width:0.4%;background:#C8102E"></div>
+          </div>
+          <div class="sent-legend">
+            <span><b style="color:#0F766E">ポジティブ 5.6%</b>（153件）</span>
+            <span><b>ニュートラル 94.0%</b>（2,590件）</span>
+            <span><b style="color:#C8102E">ネガティブ 0.4%</b>（11件）</span>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="card" style="margin-top:16px"><h3>報道から見えること</h3><ul><li>90日間のニュースは2,825件。報道の山は12月上旬から中旬にあります。</li><li>掲載元の上位はYahoo!ニュース、note、Infoseekニュースです。</li><li>オークリーのコラボレーションや、レイバンのスマートグラスに関する製品報道が並びます。</li></ul><h3>根拠と事例</h3><ul class="ev"><li><a href="https://news.yahoo.co.jp/articles/cbb8d175728b62dd1403425ec878966723c61487" target="_blank" rel="noopener">人気女子プロゴルファー、レジェンド男子ゴルファーとの思わぬ2ショットに反響「素敵なツーショット」「安定の可愛さです」</a><div class="note">2026-12-22 ニュース</div></li><li><a href="https://www.oricon.co.jp/pressrelease/3148719/" target="_blank" rel="noopener">PALACE SKATEBOARDSとOAKLEYが再びタッグを組み、スノーボードの限定コレクションを発表</a><div class="note">2026-12-23 ニュース</div></li><li><a href="https://news.yahoo.co.jp/articles/8c722241efbcb7d430a4400a24814e355f78587b" target="_blank" rel="noopener">サングラス姿もバッチリの2人！ 安田祐香が松山英樹と対談するも「緊張して質問あまりできませんでした…」</a><div class="note">2026-12-22 ニュース</div></li><li><a href="https://news.yahoo.co.jp/articles/2ff973572f1a1ba5aac480f9845415ed4fa89fff" target="_blank" rel="noopener">両目フルカラーで50g以下。AIメガネ、いよいよ「ふつうのメガネ」と見分けがつかなくなりそう</a><div class="note">2026-12-22 ニュース</div></li></ul></div>
+
+    <div class="grid-3">
+      <div class="action-card crimson">
+        <span class="tag">SO WHAT + NOW WHAT ①</span>
+        <h3>IR報道とブランドPRの分離で「真のPR成果」を経営報告</h3>
+        <p>11/16週（IR比率55.8%）や12/7週（同55.2%）はアルマーニ株式15%取得やMeta業績記事が件数を押し上げました。</p>
+        <div class="now-what"><strong>次の一手：</strong>月次PR報告では非株式フィルタを標準化し、12/14週（339件）のような製品・コラボ由来の純増をKPI化。</div>
+      </div>
+      <div class="action-card">
+        <span class="tag">SO WHAT + NOW WHAT ②</span>
+        <h3>Ray-Ban Meta × AI秘書「Muse」がテック誌からファッション誌へ波及</h3>
+        <p>ギズモード等のテック系に加え、GQ JAPANの街歩きレビューが登場。スマートグラスがファッション文脈へ越境し始めています。</p>
+        <div class="now-what"><strong>次の一手：</strong>2027年Q1に向け、テック媒体だけでなくライフスタイル・ファッション誌への先行体験貸出を拡大。</div>
+      </div>
+      <div class="action-card gold">
+        <span class="tag">SO WHAT + NOW WHAT ③</span>
+        <h3>スマートグラスのプライバシー議論を早期検知</h3>
+        <p>12/23にReuters経由でカメラ搭載グラスのプライバシー懸念記事が日本配信。現時点でネガティブ報道は0.4%と極小です。</p>
+        <div class="now-what"><strong>次の一手：</strong>本格普及前にLED撮影インジケーター仕様や配慮設計をまとめた日本語プレス向けQ&amp;Aを先回り整備。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>主要掲載記事エビデンス（実記事リンク・画像プレビュー付き）</h2>
+      </div>
+      <div class="ev-filter" id="news-filter">
+        <button class="ev-btn active" data-filter="all">すべて（8件）</button>
+        <button class="ev-btn" data-filter="brand">非株式・ブランドPR（5件）</button>
+        <button class="ev-btn" data-filter="stock">株式・IR/M&amp;A（3件）</button>
+      </div>
+      <div class="ev-grid" id="news-cards-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>主要掲載媒体トップ8（ニュース報道 4,070件中） <button class="info-btn" data-info="top-sources" aria-label="計算方法">ⓘ</button></h2>
+      </div>
+      <div class="bar-list" id="top-sources-bars"></div>
+    </div>
   </section>
-  <section class="panel" id="social">
-    <div class="grid">
-      <div class="card"><h2>ソーシャルリスニング</h2><h3>週次の投稿件数</h3><svg viewBox="0 0 640 208" role="img" aria-label="週次推移"><rect class="bar" x="6.0" y="40.3" width="39.3" height="139.7" rx="3" fill="#C8102E"><title>09/21週 3,388件</title></rect><text x="25.6" y="198" text-anchor="middle" font-size="11" fill="#64748b">09/21</text><rect class="bar" x="51.3" y="16.0" width="39.3" height="164.0" rx="3" fill="#C8102E"><title>09/28週 3,978件</title></rect><rect class="bar" x="96.6" y="119.3" width="39.3" height="60.7" rx="3" fill="#C8102E"><title>10/05週 1,472件</title></rect><text x="116.2" y="198" text-anchor="middle" font-size="11" fill="#64748b">10/05</text><rect class="bar" x="141.9" y="144.6" width="39.3" height="35.4" rx="3" fill="#C8102E"><title>10/12週 858件</title></rect><rect class="bar" x="187.1" y="133.8" width="39.3" height="46.2" rx="3" fill="#C8102E"><title>10/19週 1,121件</title></rect><text x="206.8" y="198" text-anchor="middle" font-size="11" fill="#64748b">10/19</text><rect class="bar" x="232.4" y="124.5" width="39.3" height="55.5" rx="3" fill="#C8102E"><title>10/26週 1,346件</title></rect><rect class="bar" x="277.7" y="139.6" width="39.3" height="40.4" rx="3" fill="#C8102E"><title>11/02週 979件</title></rect><text x="297.4" y="198" text-anchor="middle" font-size="11" fill="#64748b">11/02</text><rect class="bar" x="323.0" y="140.4" width="39.3" height="39.6" rx="3" fill="#C8102E"><title>11/09週 961件</title></rect><rect class="bar" x="368.3" y="142.7" width="39.3" height="37.3" rx="3" fill="#C8102E"><title>11/16週 905件</title></rect><text x="387.9" y="198" text-anchor="middle" font-size="11" fill="#64748b">11/16</text><rect class="bar" x="413.6" y="140.4" width="39.3" height="39.6" rx="3" fill="#C8102E"><title>11/23週 960件</title></rect><rect class="bar" x="458.9" y="140.7" width="39.3" height="39.3" rx="3" fill="#C8102E"><title>11/30週 954件</title></rect><text x="478.5" y="198" text-anchor="middle" font-size="11" fill="#64748b">11/30</text><rect class="bar" x="504.1" y="115.6" width="39.3" height="64.4" rx="3" fill="#C8102E"><title>12/07週 1,563件</title></rect><rect class="bar" x="549.4" y="124.4" width="39.3" height="55.6" rx="3" fill="#C8102E"><title>12/14週 1,348件</title></rect><text x="569.1" y="198" text-anchor="middle" font-size="11" fill="#64748b">12/14</text><rect class="bar" x="594.7" y="157.2" width="39.3" height="22.8" rx="3" fill="#C8102E"><title>12/21週 554件</title></rect></svg><p class="note">同じ検索条件のSNS。最大は9/28週の3,978件。</p></div>
-      <div class="card"><h3>SNSの感情内訳</h3><p class="note"> 判定済み 20,386件</p><div class="srow"><span>ニュートラル</span><div class="strack"><i style="width:77.3%;background:#94a3b8"></i></div><b>77.3%</b><em>15,751</em></div><div class="srow"><span>ポジティブ</span><div class="strack"><i style="width:19.3%;background:#16a34a"></i></div><b>19.3%</b><em>3,938</em></div><div class="srow"><span>ネガティブ</span><div class="strack"><i style="width:3.4%;background:#dc2626"></i></div><b>3.4%</b><em>697</em></div><h3 style="margin-top:14px">プラットフォーム</h3><ul><li>X (旧Twitter) 18,752件</li><li>Instagram 834件</li><li>YouTube 278件</li><li>掲示板 194件</li></ul></div>
+
+  <!-- TAB 2: SOCIAL, CEP & PORTFOLIO SOV (ZERO SOURCE TYPE SOV) -->
+  <section class="panel" id="panel-social">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2>消費者CEP別 Share of Voice（5大エントリーポイント） <button class="info-btn" data-info="chart-cep-sov" aria-label="計算方法">ⓘ</button></h2>
+        </div>
+        <p class="card-takeaway">「スマートグラス・AI（34.4%）」がファッション（28.2%）を抜き最大CEPに。一方「店舗・ギフト・度付き」はネガティブ率5.4%と最高値です。</p>
+        <div class="bar-list" id="cep-sov-bars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>自社ポートフォリオSOV vs. 日本アイウェア競合SOV <button class="info-btn" data-info="chart-peer-sov" aria-label="計算方法">ⓘ</button></h2>
+        </div>
+        <p class="card-takeaway">自社3ブランド合算で国内SOV31.1%（2位）。ただしポジティブ率は17.3%でJINS（34.7%）やGentle Monster（33.1%）に差があります。</p>
+        <div style="font-size:12px;font-weight:800;color:var(--mute);margin-bottom:8px">▼ ポートフォリオ内ブランド構成比（延べ35,827件）</div>
+        <div class="bar-list" id="subbrand-bars" style="margin-bottom:18px"></div>
+        <div style="font-size:12px;font-weight:800;color:var(--mute);margin-bottom:8px;padding-top:12px;border-top:1px solid #EFECE8">▼ 日本市場アイウェア主要5社SOV＆ポジティブ率（計110,649件）</div>
+        <div class="bar-list" id="peer-bars"></div>
+      </div>
     </div>
-    <div class="card" style="margin-top:16px"><h3>SNSから見えること</h3><ul><li>SNSは20,387件で、Xが大半を占めます。</li><li>ポジティブは3,938件、ネガティブは697件です。</li><li>スマートグラスやコラボ商品への反応が、生活者の会話に出ています。</li></ul><h3>根拠と事例</h3><ul class="ev"><li><a href="https://x.com/grok/status/2135704159546446262" target="_blank" rel="noopener">一般ユーザー：Metaの新ハードは米国を起点に段階展開するケースが多いです。 Meta Ray-Ban Displayは25年9月米国発売後、需要が想定超えで供給不足となり、海外展開を一時延期（</a><div class="note">2026-12-23 SNS</div></li><li><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q14333479244" target="_blank" rel="noopener">一般ユーザー：オークリーのストレートジャケット\r\n楽天で日本正規品と載っていても偽物の可能性ありますか？\n</a><div class="note">2026-12-15 SNS</div></li><li><a href="https://x.com/grok/status/2134656176432230857" target="_blank" rel="noopener">一般ユーザー：@Tanatosu_DP04 MetaにはRay-Ban Displayがあるよ。右レンズにフルカラーディスプレイ（600×600）付きでNeural Band操作。米欧で799ド</a><div class="note">2026-12-20 SNS</div></li><li><a href="https://x.com/grok/status/2134654505362821619" target="_blank" rel="noopener">一般ユーザー：@Tanatosu_DP04 MetaのRay-Ban Metaがおすすめ。特にGen 3は3Kカメラ・最大9時間バッテリー・日本語対応のMeta AIとライブ翻訳付きで、見た目も</a><div class="note">2026-12-20 SNS</div></li></ul></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>週次SNS言及推移：全体（30,251件）vs. スマートグラス・AI CEP（10,895件） <button class="info-btn" data-info="chart-social-weekly" aria-label="計算方法">ⓘ</button></h2>
+      </div>
+      <p class="card-takeaway">9/28週にSNS全体が4,718件でピーク到達（うち76.6%相当の3,614件がスマートグラス文脈）。12月も毎週500〜600件の定常熱量を維持しています。</p>
+      <div class="chart-legend">
+        <span><i class="swatch" style="background:#111111"></i>SNS言及 全体（30,251件）</span>
+        <span><i class="swatch" style="background:#C8102E"></i>うちスマートグラス・AI CEP（全媒体 10,895件）</span>
+      </div>
+      <div class="chart-box" id="chart-social-weekly"></div>
+    </div>
+
+    <div class="grid-3">
+      <div class="action-card crimson">
+        <span class="tag">SO WHAT + NOW WHAT ①</span>
+        <h3>スマートグラスの熱量（Pos 20.4%）を実店舗来店へ接続</h3>
+        <p>SNSでは「日本展開はいつ？」「度付き対応は？」という購入前の実用質問が急増しています。</p>
+        <div class="now-what"><strong>次の一手：</strong>公式SNS・LPで「度付きレンズ対応・日本語AI機能・正規取扱店」の3点解説コンテンツを常設化。</div>
+      </div>
+      <div class="action-card gold">
+        <span class="tag">SO WHAT + NOW WHAT ②</span>
+        <h3>店舗・EC領域のネガティブ要因（5.4%）＝「真贋不安」を解消</h3>
+        <p>Yahoo!知恵袋等でEC上の「正規品か偽物か見分けがつかない」という相談や激安セール投稿がブランド毀損の火種に。</p>
+        <div class="now-what"><strong>次の一手：</strong>正規認定マーク・公式オンライン保証のビジュアル訴求を強化し、検索・Q&amp;A上の不安を先回りで払拭。</div>
+      </div>
+      <div class="action-card">
+        <span class="tag">SO WHAT + NOW WHAT ③</span>
+        <h3>OakleyコラボのUGC設計をRay-Ban／Oliver Peoplesへ横展開</h3>
+        <p>PALACE×Oakleyや#松田元太・#藤田ニコルの着用ハッシュタグが自然拡散。一方Oliver PeoplesはSOV 4.4%と余地が大。</p>
+        <div class="now-what"><strong>次の一手：</strong>競合（Gentle Monster Pos 33.1%）に対抗し、Oliver Peoplesでスタイリスト・俳優着用UGC施策を設計。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>注目SNS投稿エビデンス（実投稿リンク・画像プレビュー付き）</h2>
+      </div>
+      <div class="ev-grid" id="social-cards-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>SNS頻出ハッシュタグ（上位・実測値） <button class="info-btn" data-info="top-hashtags" aria-label="計算方法">ⓘ</button></h2>
+      </div>
+      <div class="tag-cloud" id="hashtag-cloud"></div>
+    </div>
   </section>
-  <section class="panel" id="genai">
-    <div class="card"><h2>GenAI Lens</h2><p class="note">GenAI Lens（Phoenix）、2026年12月18日〜24日、4プロンプト×9モデル＝36回答。ブランド名が回答本文に出た件数。</p>
-      <table><thead><tr><th>対象</th><th>言及した回答</th><th>比率</th></tr></thead><tbody><tr><td>Ray-Ban / レイバン</td><td>23 / 36</td><td>63.9%</td></tr><tr><td>Oakley / オークリー</td><td>17 / 36</td><td>47.2%</td></tr><tr><td>Zoff</td><td>8 / 36</td><td>22.2%</td></tr><tr><td>JINS</td><td>7 / 36</td><td>19.4%</td></tr><tr><td>ルックスオティカ</td><td>1 / 36</td><td>2.8%</td></tr></tbody></table>
+
+  <!-- TAB 3: GENAI LENS (LIVE DATA) & MCP DEMO PROMPTS -->
+  <section class="panel" id="panel-genai">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2>AI検索におけるブランド推奨シェア（GenAI Lens実測） <button class="info-btn" data-info="genai-share" aria-label="計算方法">ⓘ</button></h2>
+        </div>
+        <p class="card-takeaway">Ray-Ban（63.9%）・Oakley（47.2%）が2強を維持。一方Oliver Peoplesはわずか2.8%（1/36回答）でAI可視性に大きな伸び代があります。</p>
+        <div class="bar-list" id="genai-brand-bars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>AI回答が引用した上位ドメイン（計149件の引用URL） <button class="info-btn" data-info="genai-domains" aria-label="計算方法">ⓘ</button></h2>
+        </div>
+        <p class="card-takeaway">自社公式（ray-ban.com）の引用はわずか3件（2.0%）。AIの推奨ロジックは第三者レビュー・ファッション誌・知恵袋に強く依存しています。</p>
+        <div class="bar-list" id="genai-domain-bars"></div>
+      </div>
     </div>
-    <div class="grid" style="margin-top:16px">
-      <div class="card"><h3>プロンプト別</h3><table><thead><tr><th>質問</th><th>結果</th></tr></thead><tbody><tr><td>初めてのサングラスで、1万円前後で長く使えるおすすめブランドある？</td><td>Ray-Ban 5/9、Oakley 2/9、JINS 7/9、Zoff 7/9</td></tr><tr><td>スポーツするときにずれにくいサングラスってどれがいい？</td><td>Oakley 6/9、Ray-Ban 0/9</td></tr><tr><td>レイバンのサングラスって流行遅れじゃない？評判が知りたい</td><td>Ray-Ban 9/9</td></tr><tr><td>レイバンとオークリーのサングラスで迷ってるんだけど、普段使いならどっちがいい？</td><td>Ray-Ban 9/9、Oakley 9/9</td></tr></tbody></table></div>
-      <div class="card"><h3>よく引用された情報源</h3><ul><li>google.com 13</li><li>nlab.itmedia.co.jp 11</li><li>wayfarers.jp 5</li><li>mensnonno.jp 5</li><li>youtube.com 5</li><li>note.com 5</li></ul><h3>広報での見方</h3><ul><li>会社名のルックスオティカより、Ray-BanとOakleyのブランド名でAIに認識されています。</li><li>初めてのサングラスでは、JINSとZoffのほうがRay-Banより多く挙がっています。</li><li>スポーツ用途ではOakleyが6/9で、Ray-Banは出てきませんでした。</li></ul></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>自然消費者プロンプト別：9主要AIモデルの推奨比較（各9回答） <button class="info-btn" data-info="genai-prompts" aria-label="計算方法">ⓘ</button></h2>
+      </div>
+      <p class="card-takeaway">「1万円前後の初サングラス」ではZoff・JINS（各7/9）がRay-Ban（5/9）を逆転。「スポーツ」ではOakley（6/9）にSWANS（5/9）が肉薄しています。</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>実際の消費者プロンプト（日本市場）</th>
+              <th class="num-cell">Ray-Ban</th>
+              <th class="num-cell">Oakley</th>
+              <th class="num-cell">JINS</th>
+              <th class="num-cell">Zoff</th>
+              <th class="num-cell">SWANS</th>
+              <th>PR・マーケティング示唆</th>
+            </tr>
+          </thead>
+          <tbody id="genai-prompt-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="action-card crimson">
+        <span class="tag">GEO ACTION ①</span>
+        <h3>エントリー価格帯でのAI推奨シェア奪還</h3>
+        <p>「初めてのサングラス」質問でZoff・JINSに先行される主因は、1〜2万円台モデルのコスパ解説記事の不足です。</p>
+        <div class="now-what"><strong>次の一手：</strong>定番モデル（Wayfarer等）の「長く使える理由・選び方」を価格帯比較メディアやMEN'S NON-NO系媒体で強化。</div>
+      </div>
+      <div class="action-card gold">
+        <span class="tag">GEO ACTION ②</span>
+        <h3>公式ドメイン引用率（2.0%）の底上げ</h3>
+        <p>AIは構造化されたFAQ（サイズ選び・アジアンフィット・度付き・正規店保証）を好んで引用します。</p>
+        <div class="now-what"><strong>次の一手：</strong>公式日本語サイトに「用途別サングラス選び方ガイド」「Ray-Ban vs Oakley比較FAQ」を構造化データ付きで整備。</div>
+      </div>
+      <div class="action-card">
+        <span class="tag">GEO ACTION ③</span>
+        <h3>スポーツ領域でのOakley優位をSWANSから防衛</h3>
+        <p>「ずれにくいスポーツサングラス」でOakley（6/9）に対しSWANS（5/9）が迫っています。</p>
+        <div class="now-what"><strong>次の一手：</strong>Prizmレンズやアジアンフィットの優位性をランニング・ゴルフ専門メディアの比較レビューに継続露出。</div>
+      </div>
+    </div>
+
+    <div class="mcp-box">
+      <h2>Meltwater MCP ライブデモ用プロンプト（ブランド・PR・マーケティング向け）</h2>
+      <p class="mcp-sub">商談や定例ミーティングの場で、Meltwater MCPから最新データを即座に引き出すための日本語プロンプト例です。</p>
+      <div class="prompt-item">
+        <div>
+          <span class="prompt-tag">① 上場企業PR向け｜株式・IRノイズ分離</span>
+          <div class="prompt-text" id="p1">直近90日間の日本国内ニュース報道から、ルックスオティカ（Ray-Ban / Oakley / Oliver Peoples / EssilorLuxottica）の言及を「株式・IR・M&amp;A報道」と「非株式ブランド・製品PR報道」に分離し、週次推移と主要掲載記事を上位5件ずつまとめてください。</div>
+        </div>
+        <button class="copy-btn" data-copy="p1">コピー</button>
+      </div>
+      <div class="prompt-item">
+        <div>
+          <span class="prompt-tag">② ブランド・商品企画向け｜スマートグラス＆CEP深掘り</span>
+          <div class="prompt-text" id="p2">直近90日間の日本SNS上で「Ray-Ban Meta」「Oakley Meta」「スマートグラス」に関する消費者の期待ポイント（機能・デザイン）と購入障壁（価格・日本展開時期・プライバシー懸念・度付き対応）を実投稿ベースで分類してください。</div>
+        </div>
+        <button class="copy-btn" data-copy="p2">コピー</button>
+      </div>
+      <div class="prompt-item">
+        <div>
+          <span class="prompt-tag">③ 競合・コラボ分析向け｜Gentle Monster・JINS・Zoff比較</span>
+          <div class="prompt-text" id="p3">直近90日間の日本市場で、Ray-Ban・Oakley・Oliver Peoplesと、JINS・Zoff・Gentle Monsterのポジティブ論調の要因を比較し、特にファッションコラボや店舗体験で差がついているポイントを3点提案してください。</div>
+        </div>
+        <button class="copy-btn" data-copy="p3">コピー</button>
+      </div>
     </div>
   </section>
-  <section class="mcp"><h3>Meltwater MCP ライブデモ：その場で聞ける質問例</h3><div class="q">過去90日間の日本でのレイバンとオークリーの報道件数を週別で比べて</div><div class="q">サングラスについて、SNSでポジティブな投稿とネガティブな投稿の例を見せて</div><div class="q">ChatGPTなどがサングラスを勧めるとき、レイバンとオークリーはどう紹介されている？</div></section>
 </main>
+
 <footer>
-  <p>今後の注目点：ブランド名でのAI上の見え方と、スポーツ・ファッションそれぞれの報道の違い。</p>
-  <p>調査方法と出典：Meltwaterのニュース・SNS集計（2026/09/25〜12/24）と、GenAI Lensの36回答（2026/12/18〜12/24）。件数は取得結果の集計です。</p>
-  <p>データ：Meltwater</p>
+  <div class="footer-grid">
+    <div>
+      <h3>今後の注目点</h3>
+      <ul>
+        <li><strong>Ray-Ban Meta / AIグラスの日本市場浸透：</strong>米国でのAI秘書「Muse」展開に伴う日本国内の期待感と、プライバシー議論のバランスを継続監視。</li>
+        <li><strong>大型コラボの継続効果：</strong>12/26発売のPALACE × Oakley、Kiko Kostadinov × Oakleyなどストリート・モード領域の熱量を年明けの売上・UGCへ波及。</li>
+        <li><strong>AI検索（GEO）での公式サイト引用改善：</strong>現在2.0%にとどまる公式ドメイン引用率を引き上げ、エントリー層およびOliver Peoplesの認知を拡張。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>調査方法と出典</h3>
+      <ul>
+        <li><strong>対象期間（報道・SNS）：</strong>2026年9月25日〜12月24日（90日間）／日本語コンテンツ</li>
+        <li><strong>株式・IR分離定義：</strong>親会社EssilorLuxottica（Euronext Paris: EL）を含む対象クエリに対し、株価・決算・業績・M&amp;A・投資家・株式・IR等の金融語彙一致を「株式・IR報道」、非一致を「非株式・ブランドPR報道」として排他集計（合計4,070件で完全一致）。</li>
+        <li><strong>GenAI Lens実測：</strong>2026年12月18日〜24日、9主要AIモデル（ChatGPT / Claude / Gemini / Perplexity / Grok / DeepSeek / Llama / Google AI Mode / AI Overviews）× 4自然消費者プロンプト＝計36回答を実測集計。</li>
+        <li><strong>プライバシー配慮：</strong>SNSの一般個人アカウントは「一般ユーザー」として匿名化しています。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>データ：Meltwater</span>
+    <span>作成日：2026年12月24日｜サンプルレポート（noindex）</span>
+  </div>
 </footer>
+
+<div id="popover" role="dialog" aria-live="polite">
+  <div class="pop-title"><span id="pop-heading">計算方法</span><button class="pop-close" id="pop-close" aria-label="閉じる">×</button></div>
+  <div id="pop-body"></div>
+</div>
+
 <script>
-const tabs=[...document.querySelectorAll('.tab')];
-const panels=[...document.querySelectorAll('.panel')];
-function show(id){
-  tabs.forEach(t=>t.classList.toggle('active', t.dataset.tab===id));
-  panels.forEach(p=>p.classList.toggle('active', p.id===id));
+function imgFail(el){ if(el && el.parentElement){ el.parentElement.classList.add("no-img"); } if(el){ el.style.display="none"; } }
+const DATA = {"period":"2026年9月25日〜12月24日（90日間）","genaiPeriod":"2026年12月18日〜24日（9主要AIモデル × 4自然プロンプト＝36回答）","totals":{"all":34435,"news":4070,"social":30251,"other":114,"newsNonStock":2754,"newsStock":1316},"sentiment":{"newsAll":{"pos":275,"neu":3779,"neg":15,"unk":1},"newsNonStock":{"pos":153,"neu":2590,"neg":11,"unk":0},"newsStock":{"pos":122,"neu":1189,"neg":4,"unk":1},"socialAll":{"pos":5627,"neu":23538,"neg":1086,"unk":0},"all":{"pos":5950,"neu":27361,"neg":1123,"unk":1}},"weekly":[{"d":"2026-09-21","l":"9/21","newsAll":200,"nonStock":179,"stock":21,"social":3836,"smart":841},{"d":"2026-09-28","l":"9/28","newsAll":406,"nonStock":317,"stock":89,"social":4718,"smart":3614},{"d":"2026-10-05","l":"10/5","newsAll":339,"nonStock":254,"stock":85,"social":2117,"smart":1183},{"d":"2026-10-12","l":"10/12","newsAll":290,"nonStock":207,"stock":83,"social":1517,"smart":384},{"d":"2026-10-19","l":"10/19","newsAll":251,"nonStock":213,"stock":38,"social":1842,"smart":486},{"d":"2026-10-26","l":"10/26","newsAll":227,"nonStock":173,"stock":54,"social":2107,"smart":486},{"d":"2026-11-02","l":"11/2","newsAll":218,"nonStock":141,"stock":77,"social":1558,"smart":486},{"d":"2026-11-09","l":"11/9","newsAll":304,"nonStock":184,"stock":120,"social":1633,"smart":441},{"d":"2026-11-16","l":"11/16","newsAll":373,"nonStock":165,"stock":208,"social":1819,"smart":592},{"d":"2026-11-23","l":"11/23","newsAll":197,"nonStock":122,"stock":75,"social":1738,"smart":469},{"d":"2026-11-30","l":"11/30","newsAll":349,"nonStock":189,"stock":160,"social":1717,"smart":551},{"d":"2026-12-07","l":"12/7","newsAll":388,"nonStock":174,"stock":214,"social":2687,"smart":627},{"d":"2026-12-14","l":"12/14","newsAll":414,"nonStock":339,"stock":75,"social":2068,"smart":549},{"d":"2026-12-21","l":"12/21","newsAll":114,"nonStock":97,"stock":17,"social":894,"smart":186}],"topSources":[{"name":"Yahoo!ニュース Japan","count":256},{"name":"LINE NEWS","count":126},{"name":"TRILL","count":124},{"name":"Infoseekニュース","count":121},{"name":"Note","count":108},{"name":"dメニューニュース (smt.docomo)","count":107},{"name":"MSN Japan","count":98},{"name":"みんなの経済新聞ネットワーク","count":88}],"ceps":[{"name":"スマートグラス・AI（Ray-Ban / Oakley Meta）","count":10895,"pos":2217,"neu":8469,"neg":208,"unk":1,"color":"#C8102E","tag":"最大成長CEP"},{"name":"ファッション・コーデ・コラボ","count":8925,"pos":1016,"neu":7870,"neg":38,"unk":1,"color":"#111111","tag":"中核ブランド資産"},{"name":"店舗体験・ギフト・度付き/メガネ","count":6872,"pos":957,"neu":5542,"neg":372,"unk":1,"color":"#B08D57","tag":"ネガ率5.4%要注意"},{"name":"スポーツ・機能性・UV/偏光","count":3195,"pos":517,"neu":2644,"neg":33,"unk":1,"color":"#0F766E","tag":"Oakley強み領域"},{"name":"企業・IR・M&A（EssilorLuxottica）","count":1760,"pos":146,"neu":1585,"neg":28,"unk":1,"color":"#64748B","tag":"投資家・経営文脈"}],"subBrands":[{"name":"Ray-Ban（レイバン）","count":22992,"color":"#C8102E"},{"name":"Oakley（オークリー）","count":10151,"color":"#111111"},{"name":"Oliver Peoples（オリバーピープルズ）","count":1567,"color":"#B08D57"},{"name":"EssilorLuxottica / ルックスオティカ","count":1117,"color":"#64748B"}],"peers":[{"name":"Zoff","count":41355,"pos":12551,"neu":27981,"neg":811,"unk":12,"self":false},{"name":"Luxottica Japan（3ブランド計）","count":34435,"pos":5950,"neu":27361,"neg":1123,"unk":1,"self":true},{"name":"JINS","count":27837,"pos":9652,"neu":14812,"neg":3373,"unk":0,"self":false},{"name":"Gentle Monster","count":6440,"pos":2134,"neu":4219,"neg":86,"unk":1,"self":false},{"name":"SWANS（アイウェア）","count":582,"pos":93,"neu":470,"neg":19,"unk":0,"self":false}],"hashtags":[{"tag":"#松田元太","count":1959},{"tag":"#travisjapan","count":1794},{"tag":"#セール","count":1523},{"tag":"#raybanmeta","count":1286},{"tag":"#Oakley","count":1179},{"tag":"#oakley","count":1124},{"tag":"#藤田ニコル","count":691},{"tag":"#レイバン","count":656},{"tag":"#長谷川慎","count":569}],"newsBrandCards":[{"date":"2026/12/24","source":"Yahoo!ニュース（WWD JAPAN）","badge":"コラボ・Oakley","title":"「パレス スケートボード」と「オークリー」がコラボ スノーボードカルチャーに着想したコレクションを用意","excerpt":"12月26日より東京・大阪・福岡およびDSM銀座で発売。ストリート×ウィンタースポーツの融合で年末の話題を牽引。","url":"https://news.yahoo.co.jp/articles/53c2a517ada3026f6cd8e9c0917b488af6fa35d8","img":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261224-02582422-wwdjapan-000-1-view.jpg?exp=10800"},{"date":"2026/12/17","source":"Yahoo!ニュース（ギズモード）","badge":"Ray-Ban Meta・AI","title":"レイバンのメガネにAI秘書「Muse」がやってきた。かなり便利そう","excerpt":"MetaのAIエージェント「Muse」がレイバン製スマートグラスに対応。12/14週の非株式PRピーク（339件）を牽引した象徴記事。","url":"https://news.yahoo.co.jp/articles/b0fbb8a63de1d93ec057a8fe33c5e1f35145582e","img":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261217-00000016-giz-000-1-view.jpg?exp=10800"},{"date":"2026/12/14","source":"Yahoo!ニュース（GQ JAPAN）","badge":"体験レビュー","title":"レイバンのAIグラスでソウルを街歩きしてみた──GQエディターズ・ピックス","excerpt":"ファッション誌編集者による実体験レビュー。ガジェット層だけでなくライフスタイル・ファッション層へ波及。","url":"https://news.yahoo.co.jp/articles/798b95dd360b23bd518db72d417ac2fb7c400b9d","img":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261214-00010004-gqjapan-000-1-view.jpg?exp=10800"},{"date":"2026/12/14","source":"Yahoo!ニュース（FASHIONSNAP）","badge":"コラボ・Oakley","title":"キコ・コスタディノフ、オークリーとのコラボアイウェア発売","excerpt":"ハイファッションデザイナーとの協業により、Oakleyのモード・ファッション文脈での存在感が一段と強化。","url":"https://news.yahoo.co.jp/articles/da1509942b52154dda3c705073a9d41bb05948e4","img":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261214-00551878-fashions-000-1-view.jpg?exp=10800"},{"date":"2026/12/23","source":"TradingView（Reuters）","badge":"PRリスク監視","title":"スマートグラス巡り世界でプライバシー懸念強まる","excerpt":"カメラ搭載アイウェア普及に伴うプライバシー議論が国際報道で浮上。日本展開に向けた事前Q&A整備のシグナル。","url":"https://jp.tradingview.com/news/reuters.com,2026:newsml_L4N47Y0S5:0/","img":"https://s.tradingview.com/static/images/illustrations/news-story.jpg"}],"newsStockCards":[{"date":"2026/12/17","source":"Yahoo!ニュース（FASHIONSNAP）","badge":"株式・M&A","title":"アルマーニ、株式15％をロレアルやエシロールルックスオティカなどに売却","excerpt":"親会社EssilorLuxotticaの資本提携報道。12/7週の報道急増（株式・IR比率55.2%）の主因となった大型トピック。","url":"https://news.yahoo.co.jp/articles/434986b89742cc510b7e8e0ae60ef55c23967db8","img":""},{"date":"2026/12/15","source":"Yahoo!ニュース（WWD JAPAN）","badge":"株式・M&A","title":"アルマーニの株式15％取得、ロレアルとルックスオティカが今週中にも合意か","excerpt":"ファッション業界紙経由で投資家・経営層に拡散。非株式PR報道と分離して計測することで純粋な製品PR効果を正確に把握可能。","url":"https://news.yahoo.co.jp/articles/e46f3e7b059c758ad2badc365bdea67b4bb5ab11","img":""},{"date":"2026/12/20","source":"note（テック投資分析）","badge":"業績・株価文脈","title":"業績好調でも株価下落。MetaがAIエージェント「Muse」に賭ける理由。","excerpt":"Metaの業績・株価分析の中でRay-Ban Metaが次世代ハードウェアの柱として頻繁に引用される構図。","url":"https://note.com/wise_hippo6988/n/na4667329710d","img":"https://assets.st-note.com/production/uploads/images/352423883/rectangle_large_type_2_1b0b76ef6993dd401b8cdbcc4266c521.png?fit=bounds&quality=85&width=1280"}],"socialCards":[{"date":"2026/12/21","platform":"X","author":"Fullress（ファッションメディア）","badge":"コラボ・高反響","eng":"252","title":"OAKLEY × Palace Skateboards 2026 HOLIDAY COLLECTION 12/26発売","excerpt":"スノーボード仕様の限定コラボ情報がSNSで急速拡散。Oakleyのストリートカルチャー文脈での高い支持を実証。","url":"https://x.com/fullress/status/2135008505774100521","img":"https://pbs.twimg.com/media/HaESy__aIAEBmME.jpg"},{"date":"2026/12/20","platform":"X","author":"Fashion Press（公式）","badge":"Ray-Ban・コラボ","eng":"216","title":"レイバン「ハリー・ポッター」のキッズ向け丸メガネ＆サングラス、ホグワーツ着想の紋章入り","excerpt":"ファミリー・ギフト層へリーチするIPコラボが好反応を獲得。既存ファン以外のエントリー層開拓に貢献。","url":"https://x.com/fashionpressnet/status/2134574549740171427","img":"https://pbs.twimg.com/media/HZ-IPXGbsAIES9k.jpg"},{"date":"2026/12/21","platform":"X","author":"UP TO DATE（ストリートメディア）","badge":"コラボ・拡散","eng":"217","title":"PALACE SKATEBOARDS × OAKLEY “HOLIDAY 26” Week5 国内12月26日より発売","excerpt":"複数スニーカー・ストリート系メディアが連動投稿し、発売前から購買意欲の高いUGCが集中。","url":"https://x.com/uptod4te/status/2135039548954673584","img":"https://pbs.twimg.com/media/HaEvJplaUAAWXQ8.jpg"},{"date":"2026/12/24","platform":"X","author":"WWDJAPAN（公式）","badge":"メディア連動","eng":"ニュース速報","title":"「パレス スケートボード」と「オークリー」がコラボ スノーボードカルチャーに着想したコレクションを用意","excerpt":"業界紙の記事公開と同時にXでも画像付きで拡散され、PR露出とSNSバズが連動。","url":"https://x.com/wwd_jp/status/2135949616529228264","img":"https://pbs.twimg.com/media/HaRq2OyaQAAwdrb.jpg"},{"date":"2026/12/17","platform":"X","author":"ギズモード・ジャパン（公式）","badge":"Ray-Ban Meta","eng":"151","title":"レイバンのメガネにAI秘書「Muse」がやってきた。かなり便利そう","excerpt":"米国ベータ開始のニュースに対し、日本国内のアーリーアダプターから「日本展開待ち」の期待が集中。","url":"https://x.com/gizmodojapan/status/2133526398744604781","img":""},{"date":"2026/12/15","platform":"Yahoo!知恵袋","author":"一般ユーザー","badge":"真贋不安（Neg要因）","eng":"Q&A","title":"オークリーのストレートジャケット、ECサイトで「日本正規品」と載っていても偽物の可能性は？","excerpt":"店舗・ギフト・EC文脈のネガティブ率（5.4%）を押し上げる典型例。公式ストア・正規取扱店の安心導線が課題。","url":"https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q14333479244","img":"https://s.yimg.jp/images/ks/clap/image/ogp/ogp.png"}],"genai":{"totalAnswers":36,"models":9,"brands":[{"name":"Ray-Ban（レイバン）","count":23,"pct":63.9,"self":true},{"name":"Oakley（オークリー）","count":17,"pct":47.2,"self":true},{"name":"Zoff","count":8,"pct":22.2,"self":false},{"name":"JINS","count":7,"pct":19.4,"self":false},{"name":"SWANS（スワンズ）","count":6,"pct":16.7,"self":false},{"name":"OWNDAYS","count":4,"pct":11.1,"self":false},{"name":"Eyevol","count":2,"pct":5.6,"self":false},{"name":"Oliver Peoples","count":1,"pct":2.8,"self":true}],"prompts":[{"q":"初めてのサングラスで、1万円前後で長く使えるおすすめブランドある？","rb":5,"ok":2,"jins":7,"zoff":7,"swans":1,"takeaway":"エントリー価格帯ではZoff・JINS（各7/9）がRay-Ban（5/9）を上回る"},{"q":"スポーツするときにずれにくいサングラスってどれがいい？","rb":0,"ok":6,"jins":0,"zoff":1,"swans":5,"takeaway":"Oakley（6/9）が首位だが国内勢SWANS（5/9）が1回答差で肉薄"},{"q":"レイバンのサングラスって流行遅れじゃない？評判が知りたい","rb":9,"ok":0,"jins":0,"zoff":0,"swans":0,"takeaway":"全9モデルが「定番・王道」と回答。サイズ感・偽物注意の引用あり"},{"q":"レイバンとオークリーのサングラスで迷ってるんだけど、普段使いならどっちがいい？","rb":9,"ok":9,"jins":0,"zoff":0,"swans":0,"takeaway":"街使い＝Ray-Ban／機能・スポーツ＝Oakleyと明確に住み分け"}],"domains":[{"domain":"nlab.itmedia.co.jp","count":8,"type":"第三者メディア"},{"domain":"mensnonno.jp","count":5,"type":"ファッション誌"},{"domain":"youtube.com","count":5,"type":"動画レビュー"},{"domain":"note.com","count":5,"type":"個人ブログ"},{"domain":"detail.chiebukuro.yahoo.co.jp","count":4,"type":"Q&Aサイト"},{"domain":"wayfarers.jp","count":3,"type":"専門レビュー"},{"domain":"kakaku.com","count":3,"type":"比較・口コミ"},{"domain":"ray-ban.com（公式）","count":3,"type":"自社公式"}],"totalCitations":149}};
+
+const INFOS = {
+  "kpi-all": {
+    title: "総言及数（90日間）の計算方法",
+    body: "対象期間（2026/9/25〜12/24）の日本語全ソースにおける対象クエリ（Ray-Ban / Oakley / Oliver Peoples / EssilorLuxottica / ルックスオティカ）の一致件数合計＝34,435件。内訳：ニュース報道 4,070件＋SNS 30,251件＋その他（放送等）114件。"
+  },
+  "kpi-pr": {
+    title: "非株式・ブランドPR比率の計算方法",
+    body: "計算式：非株式ブランドPR報道 ÷ ニュース報道総数 ＝ 2,754 ÷ 4,070 ＝ 67.67%（表示67.7%）。株式・IR/M&A報道は 1,316 ÷ 4,070 ＝ 32.33%（表示32.3%）。両者は排他条件のため合計100.0%（4,070件）に完全一致します。"
+  },
+  "kpi-cep": {
+    title: "最大CEP（スマートグラス・AI）の計算方法",
+    body: "対象クエリにスマートグラス関連語（Meta / メタ / スマートグラス / ウェアラブル / Ray-Ban Meta / Oakley Meta）をAND結合した件数＝10,895件。5大CEP合計（延べ31,647件）に占める構成比＝10,895 ÷ 31,647 ＝ 34.4%。ポジティブ率は未判定1件を除外した10,894件を分母に 2,217 ÷ 10,894 ＝ 20.4%。"
+  },
+  "kpi-ai": {
+    title: "GenAI Lens AI言及率の計算方法",
+    body: "2026/12/18〜24に9主要AIモデルへ日本の消費者向け4自然プロンプトを実行した計36回答が分母。Ray-Ban言及＝23 ÷ 36 ＝ 63.9%、Oakley言及＝17 ÷ 36 ＝ 47.2%、Oliver Peoples＝1 ÷ 36 ＝ 2.8%。"
+  },
+  "chart-media-split": {
+    title: "週次ニュース報道推移の集計定義",
+    body: "各週（月曜開始・JST基準）のニュース報道を「非株式・ブランドPR」と「株式・IR/M&A」に排他分類して積み上げ集計。14週合計＝非株式2,754件＋株式1,316件＝4,070件（総数と完全一致）。最大週は2026/12/14週（計414件、うち非株式339件）。"
+  },
+  "chart-donut-split": {
+    title: "上場企業メディア構造の分離ルール",
+    body: "EssilorLuxottica（Euronext Paris: EL）は上場企業のため、株価・決算・業績・M&A・買収・株式・IR・投資家・証券等の金融語彙を含む記事（1,316件＝32.3%）を分離し、純粋なブランド・製品PR報道（2,754件＝67.7%）と区別しています。"
+  },
+  "sent-news": {
+    title: "非株式・ブランドPR報道の論調計算",
+    body: "判定済み2,754件（未判定0件）を分母に算出。ポジティブ：153 ÷ 2,754 ＝ 5.56%（5.6%）、ニュートラル：2,590 ÷ 2,754 ＝ 94.04%（94.0%）、ネガティブ：11 ÷ 2,754 ＝ 0.40%（0.4%）。合計100.0%。"
+  },
+  "top-sources": {
+    title: "主要掲載媒体ランキングの集計定義",
+    body: "ニュース報道4,070件における媒体別記事数（Meltwater sources集計の上位8媒体）。配信先アグリゲーター（Yahoo!ニュース・LINE NEWS等）を含めた実到達ベース。"
+  },
+  "chart-cep-sov": {
+    title: "消費者CEP別SOVの計算方法",
+    body: "5つの消費者エントリーポイント（CEP）各クエリの一致件数を合算した延べ31,647件を分母に構成比を算出（複数CEPに該当する投稿は重複計上）。各CEPのポジティブ率・ネガティブ率は未判定（各1件）を除外した判定済み件数を分母に算出。"
+  },
+  "chart-peer-sov": {
+    title: "ポートフォリオSOV＆競合SOVの計算方法",
+    body: "【ポートフォリオ】4サブブランド言及の延べ合計35,827件を分母に算出（複数ブランド併記は重複）。【競合比較】日本アイウェア主要5社の90日間日本語全ソース言及合計110,649件を分母にSOVを算出。各社のポジティブ率は未判定件数（Zoff 12件、Luxottica 1件、Gentle Monster 1件）を除外して算出。"
+  },
+  "chart-social-weekly": {
+    title: "週次SNS推移の集計定義",
+    body: "黒線：SNS言及全体（14週合計30,251件、ピーク2026/9/28週 4,718件）。赤線：スマートグラス・AI CEP（全媒体14週合計10,895件、ピーク2026/9/28週 3,614件）。"
+  },
+  "top-hashtags": {
+    title: "SNS頻出ハッシュタグの集計定義",
+    body: "SNS言及30,251件に含まれるハッシュタグの出現件数上位（Meltwater hashtags集計、PR表記タグ除く主要ブランド・人物・カテゴリタグを抽出）。"
+  },
+  "genai-share": {
+    title: "AI検索ブランド言及率の計算方法",
+    body: "GenAI Lens（2026/12/18〜24）で取得した全36回答（9AIモデル×4プロンプト）のうち、各ブランド名（日本語・英語表記含む）が回答本文に含まれた件数 ÷ 36 × 100。"
+  },
+  "genai-domains": {
+    title: "AI引用ドメインの集計定義",
+    body: "36回答の本文および引用情報から抽出した全149件の外部URL（検索エンジン汎用URL除く主要コンテンツドメイン上位8件）の出現回数。"
+  },
+  "genai-prompts": {
+    title: "自然プロンプト別推奨数の集計定義",
+    body: "各プロンプトにつき9つのAIモデル（Claude / ChatGPT / DeepSeek / Google AI Mode / AI Overviews / Gemini / Llama / Perplexity / Grok）が生成した9回答中のブランド言及数（分子/9）。"
+  }
+};
+
+// Popover controller
+const pop = document.getElementById("popover");
+const popHeading = document.getElementById("pop-heading");
+const popBody = document.getElementById("pop-body");
+let activeInfoBtn = null;
+
+function closePop() {
+  pop.classList.remove("open");
+  if (activeInfoBtn) { activeInfoBtn.setAttribute("aria-expanded", "false"); activeInfoBtn = null; }
 }
-tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.tab)));
-document.querySelectorAll('.kpi').forEach(k=>k.addEventListener('click',()=>show(k.dataset.go)));
+document.getElementById("pop-close").addEventListener("click", closePop);
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".info-btn");
+  if (btn) {
+    e.stopPropagation();
+    const key = btn.dataset.info;
+    const info = INFOS[key];
+    if (!info) return;
+    if (activeInfoBtn === btn) { closePop(); return; }
+    closePop();
+    activeInfoBtn = btn;
+    btn.setAttribute("aria-expanded", "true");
+    popHeading.textContent = info.title;
+    popBody.textContent = info.body;
+    pop.classList.add("open");
+    const r = btn.getBoundingClientRect();
+    const pw = Math.min(340, window.innerWidth - 24);
+    let left = r.left + r.width / 2 - pw / 2;
+    left = Math.max(12, Math.min(left, window.innerWidth - pw - 12));
+    let top = r.bottom + 8;
+    if (top + pop.offsetHeight > window.innerHeight - 12) top = Math.max(12, r.top - pop.offsetHeight - 8);
+    pop.style.left = left + "px";
+    pop.style.top = top + "px";
+    return;
+  }
+  if (!e.target.closest("#popover")) closePop();
+});
+
+// Tabs
+function switchTab(id) {
+  document.querySelectorAll(".tab").forEach(t => {
+    const on = t.dataset.tab === id;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  document.querySelectorAll(".panel").forEach(p => {
+    p.classList.toggle("active", p.id === "panel-" + id);
+  });
+  closePop();
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => switchTab(t.dataset.tab)));
+document.querySelectorAll(".kpi-go").forEach(b => b.addEventListener("click", () => {
+  switchTab(b.dataset.go);
+  document.querySelector(".tabs-wrap").scrollIntoView({ behavior: "smooth" });
+}));
+
+// Helper: fmt YYYY/MM/DD週
+function fmtWeek(iso) {
+  const [y, m, d] = iso.split("-");
+  return y + "/" + m + "/" + d + "週";
+}
+
+// 1. Stacked Bar Chart: Weekly News (Non-Stock vs Stock/IR)
+(function renderMediaWeekly() {
+  const box = document.getElementById("chart-media-weekly");
+  const W = 680, H = 260, padL = 42, padR = 16, padT = 18, padB = 34;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const maxV = 460;
+  const n = DATA.weekly.length;
+  const bw = (cw / n) * 0.64;
+  const step = cw / n;
+
+  let svg = '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '">';
+  // Gridlines
+  [0, 100, 200, 300, 400].forEach(v => {
+    const y = padT + ch - (v / maxV) * ch;
+    svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#ECEAE5" stroke-dasharray="3,3"/>';
+    svg += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10.5" fill="#7A8290">' + v + '</text>';
+  });
+
+  DATA.weekly.forEach((w, i) => {
+    const x = padL + i * step + (step - bw) / 2;
+    const hNon = (w.nonStock / maxV) * ch;
+    const hStk = (w.stock / maxV) * ch;
+    const yNon = padT + ch - hNon;
+    const yStk = yNon - hStk;
+    svg += '<g class="mw-bar" data-idx="' + i + '" style="cursor:pointer">';
+    svg += '<rect x="' + x + '" y="' + yNon + '" width="' + bw + '" height="' + hNon + '" fill="#C8102E" rx="2"/>';
+    svg += '<rect x="' + x + '" y="' + yStk + '" width="' + bw + '" height="' + hStk + '" fill="#94A3B8" rx="2"/>';
+    if (w.d === "2026-12-14") {
+      svg += '<text x="' + (x + bw / 2) + '" y="' + (yStk - 6) + '" text-anchor="middle" font-size="10" font-weight="800" fill="#C8102E">PR最大 339</text>';
+    } else if (w.d === "2026-12-07") {
+      svg += '<text x="' + (x + bw / 2) + '" y="' + (yStk - 6) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">IR 55%</text>';
+    }
+    svg += '<text x="' + (x + bw / 2) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="10.5" fill="#5A6270">' + w.l + '</text>';
+    svg += '</g>';
+  });
+  svg += '</svg><div class="chart-tip" id="tip-media"></div>';
+  box.innerHTML = svg;
+
+  const tip = document.getElementById("tip-media");
+  box.querySelectorAll(".mw-bar").forEach(g => {
+    g.addEventListener("mousemove", (e) => {
+      const w = DATA.weekly[Number(g.dataset.idx)];
+      const stkPct = ((w.stock / w.newsAll) * 100).toFixed(1);
+      const prPct = ((w.nonStock / w.newsAll) * 100).toFixed(1);
+      tip.innerHTML = '<strong>' + fmtWeek(w.d) + '</strong><br>報道合計：' + w.newsAll + '件<br>非株式ブランドPR：' + w.nonStock + '件（' + prPct + '%）<br>株式・IR/M&amp;A：' + w.stock + '件（' + stkPct + '%）';
+      const br = box.getBoundingClientRect();
+      tip.style.display = "block";
+      tip.style.left = Math.min(br.width - 190, Math.max(8, e.clientX - br.left + 12)) + "px";
+      tip.style.top = Math.max(4, e.clientY - br.top - 56) + "px";
+    });
+    g.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+  });
+})();
+
+// 2. Donut Chart: Stock/IR vs Non-Stock
+(function renderDonut() {
+  const wrap = document.getElementById("chart-stock-donut");
+  const nonPct = 67.7, stkPct = 32.3;
+  const r = 64, cx = 82, cy = 82, circ = 2 * Math.PI * r;
+  const dashNon = (nonPct / 100) * circ;
+  const dashStk = (stkPct / 100) * circ;
+
+  wrap.innerHTML =
+    '<svg width="164" height="164" viewBox="0 0 164 164" style="flex-shrink:0">' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#EFECE8" stroke-width="22"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#C8102E" stroke-width="22" stroke-dasharray="' + dashNon + ' ' + circ + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#94A3B8" stroke-width="22" stroke-dasharray="' + dashStk + ' ' + circ + '" stroke-dashoffset="' + (-dashNon) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>' +
+      '<text x="' + cx + '" y="' + (cy - 4) + '" text-anchor="middle" font-size="22" font-weight="800" fill="#111111">67.7%</text>' +
+      '<text x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle" font-size="10.5" fill="#5A6270">非株式ブランドPR</text>' +
+    '</svg>' +
+    '<div class="donut-stats">' +
+      '<div class="dstat"><div class="dlbl">非株式・ブランド/PR報道</div><div class="dnum">2,754件 <span style="font-size:13px;color:#C8102E">（67.7%）</span></div><div class="dsub">Ray-Ban Meta・コラボ・新作・着用露出</div></div>' +
+      '<div class="dstat stock"><div class="dlbl">株式・IR・M&amp;A報道（EssilorLuxottica）</div><div class="dnum">1,316件 <span style="font-size:13px;color:#64748B">（32.3%）</span></div><div class="dsub">アルマーニ株式取得・買収・Meta業績文脈</div></div>' +
+    '</div>';
+})();
+
+// 3. Top Sources Bars
+(function renderTopSources() {
+  const el = document.getElementById("top-sources-bars");
+  const max = DATA.topSources[0].count;
+  el.innerHTML = DATA.topSources.map((s, i) =>
+    '<div class="bar-row">' +
+      '<div class="bar-label">' + (i + 1) + '. ' + s.name + '</div>' +
+      '<div class="bar-val">' + s.count.toLocaleString() + '件</div>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + (s.count / max * 100).toFixed(1) + '%;background:' + (i === 0 ? "#C8102E" : "#1F2329") + '"></div></div>' +
+    '</div>'
+  ).join("");
+})();
+
+// 4. Evidence Cards Renderer (with real image thumbnails + clean fallback)
+function cardHtml(c, type) {
+  const hasImg = !!c.img;
+  const metaRight = type === "social" ? (c.platform + (c.eng ? "・反響 " + c.eng : "")) : c.source;
+  const authorLine = type === "social" ? (c.author + "｜" + c.date) : c.date;
+  return '<a class="ev-card" data-kind="' + (c.kind || "") + '" href="' + c.url + '" target="_blank" rel="noopener noreferrer">' +
+    '<div class="ev-thumb ' + (hasImg ? "" : "no-img") + '">' +
+      (hasImg ? '<img src="' + c.img + '" alt="' + c.title.replace(/"/g, "&quot;") + '" loading="lazy" onerror="imgFail(this)">' : "") +
+      '<span class="ev-badge">' + c.badge + '</span>' +
+    '</div>' +
+    '<div class="ev-body">' +
+      '<div class="ev-meta"><span>' + authorLine + '</span><span>' + metaRight + '</span></div>' +
+      '<h3 class="ev-title">' + c.title + '</h3>' +
+      '<p class="ev-excerpt">' + c.excerpt + '</p>' +
+      '<span class="ev-link">実記事・投稿を開く ↗</span>' +
+    '</div>' +
+  '</a>';
+}
+
+const allNewsCards = [
+  ...DATA.newsBrandCards.map(c => ({ ...c, kind: "brand" })),
+  ...DATA.newsStockCards.map(c => ({ ...c, kind: "stock" })),
+];
+const newsGrid = document.getElementById("news-cards-grid");
+function renderNewsCards(filter) {
+  const list = filter === "all" ? allNewsCards : allNewsCards.filter(c => c.kind === filter);
+  newsGrid.innerHTML = list.map(c => cardHtml(c, "news")).join("");
+}
+renderNewsCards("all");
+document.querySelectorAll("#news-filter .ev-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#news-filter .ev-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderNewsCards(btn.dataset.filter);
+  });
+});
+
+document.getElementById("social-cards-grid").innerHTML = DATA.socialCards.map(c => cardHtml(c, "social")).join("");
+
+// 5. CEP SOV Bars
+(function renderCepSov() {
+  const totalCep = DATA.ceps.reduce((a, c) => a + c.count, 0);
+  const el = document.getElementById("cep-sov-bars");
+  el.innerHTML = DATA.ceps.map(c => {
+    const share = (c.count / totalCep * 100).toFixed(1);
+    const rated = c.pos + c.neu + c.neg;
+    const posPct = (c.pos / rated * 100).toFixed(1);
+    const negPct = (c.neg / rated * 100).toFixed(1);
+    return '<div class="bar-row">' +
+      '<div class="bar-label">' + c.name +
+        ' <span class="pill pos">Pos ' + posPct + '%</span>' +
+        (Number(negPct) >= 3 ? ' <span class="pill neg">Neg ' + negPct + '%</span>' : '') +
+      '</div>' +
+      '<div class="bar-val">' + share + '% <span style="font-weight:600;color:#5A6270;font-size:12px">(' + c.count.toLocaleString() + '件)</span></div>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + (Number(share) * 2.5).toFixed(1) + '%;max-width:100%;background:' + c.color + '"></div></div>' +
+    '</div>';
+  }).join("");
+})();
+
+// 6. Sub-Brand Portfolio SOV & Peer SOV
+(function renderPortfolioAndPeers() {
+  const subTotal = DATA.subBrands.reduce((a, b) => a + b.count, 0);
+  document.getElementById("subbrand-bars").innerHTML = DATA.subBrands.map(b => {
+    const pct = (b.count / subTotal * 100).toFixed(1);
+    return '<div class="bar-row">' +
+      '<div class="bar-label">' + b.name + '</div>' +
+      '<div class="bar-val">' + pct + '% <span style="font-weight:600;color:#5A6270;font-size:12px">(' + b.count.toLocaleString() + '件)</span></div>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + b.color + '"></div></div>' +
+    '</div>';
+  }).join("");
+
+  const peerTotal = DATA.peers.reduce((a, p) => a + p.count, 0);
+  document.getElementById("peer-bars").innerHTML = DATA.peers.map(p => {
+    const pct = (p.count / peerTotal * 100).toFixed(1);
+    const rated = p.pos + p.neu + p.neg;
+    const posPct = (p.pos / rated * 100).toFixed(1);
+    return '<div class="bar-row">' +
+      '<div class="bar-label">' + p.name + (p.self ? ' <span class="pill self">自社</span>' : '') + ' <span class="pill pos">Pos ' + posPct + '%</span></div>' +
+      '<div class="bar-val">' + pct + '% <span style="font-weight:600;color:#5A6270;font-size:12px">(' + p.count.toLocaleString() + '件)</span></div>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + (Number(pct) * 2.4).toFixed(1) + '%;max-width:100%;background:' + (p.self ? "#C8102E" : "#94A3B8") + '"></div></div>' +
+    '</div>';
+  }).join("");
+})();
+
+// 7. Social Weekly Line Chart (Total vs Smart Glasses CEP)
+(function renderSocialWeekly() {
+  const box = document.getElementById("chart-social-weekly");
+  const W = 980, H = 240, padL = 48, padR = 20, padT = 18, padB = 34;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const maxV = 5000;
+  const n = DATA.weekly.length;
+  const xs = DATA.weekly.map((_, i) => padL + (i / (n - 1)) * cw);
+  const yOf = v => padT + ch - (v / maxV) * ch;
+
+  const ptsAll = DATA.weekly.map((w, i) => xs[i].toFixed(1) + "," + yOf(w.social).toFixed(1)).join(" ");
+  const ptsSmart = DATA.weekly.map((w, i) => xs[i].toFixed(1) + "," + yOf(w.smart).toFixed(1)).join(" ");
+  const areaSmart = padL + "," + (padT + ch) + " " + ptsSmart + " " + (padL + cw) + "," + (padT + ch);
+
+  let svg = '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '">';
+  [0, 1000, 2000, 3000, 4000, 5000].forEach(v => {
+    const y = yOf(v);
+    svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#ECEAE5" stroke-dasharray="3,3"/>';
+    svg += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10.5" fill="#7A8290">' + v.toLocaleString() + '</text>';
+  });
+  svg += '<polygon points="' + areaSmart + '" fill="rgba(200,16,46,.10)"/>';
+  svg += '<polyline fill="none" stroke="#111111" stroke-width="2.6" points="' + ptsAll + '"/>';
+  svg += '<polyline fill="none" stroke="#C8102E" stroke-width="2.4" stroke-dasharray="6,3" points="' + ptsSmart + '"/>';
+
+  DATA.weekly.forEach((w, i) => {
+    const x = xs[i];
+    svg += '<g class="soc-pt" data-idx="' + i + '" style="cursor:pointer">';
+    svg += '<circle cx="' + x + '" cy="' + yOf(w.social) + '" r="4.5" fill="#111111" stroke="#fff" stroke-width="1.5"/>';
+    svg += '<circle cx="' + x + '" cy="' + yOf(w.smart) + '" r="4" fill="#C8102E" stroke="#fff" stroke-width="1.5"/>';
+    if (w.d === "2026-09-28") {
+      svg += '<text x="' + (x + 8) + '" y="' + (yOf(w.social) - 6) + '" font-size="10.5" font-weight="800" fill="#111111">ピーク 4,718件</text>';
+    }
+    svg += '<text x="' + x + '" y="' + (H - 10) + '" text-anchor="middle" font-size="10.5" fill="#5A6270">' + w.l + '</text>';
+    svg += '<rect x="' + (x - 24) + '" y="' + padT + '" width="48" height="' + ch + '" fill="transparent"/>';
+    svg += '</g>';
+  });
+  svg += '</svg><div class="chart-tip" id="tip-social"></div>';
+  box.innerHTML = svg;
+
+  const tip = document.getElementById("tip-social");
+  box.querySelectorAll(".soc-pt").forEach(g => {
+    g.addEventListener("mousemove", (e) => {
+      const w = DATA.weekly[Number(g.dataset.idx)];
+      tip.innerHTML = '<strong>' + fmtWeek(w.d) + '</strong><br>SNS全体：' + w.social.toLocaleString() + '件<br>スマートグラス・AI CEP：' + w.smart.toLocaleString() + '件';
+      const br = box.getBoundingClientRect();
+      tip.style.display = "block";
+      tip.style.left = Math.min(br.width - 190, Math.max(8, e.clientX - br.left + 12)) + "px";
+      tip.style.top = Math.max(4, e.clientY - br.top - 48) + "px";
+    });
+    g.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+  });
+})();
+
+// 8. Hashtags
+document.getElementById("hashtag-cloud").innerHTML = DATA.hashtags.map(h =>
+  '<span class="htag">' + h.tag + '<em>' + h.count.toLocaleString() + '件</em></span>'
+).join("");
+
+// 9. GenAI Lens Charts & Prompt Table
+document.getElementById("genai-brand-bars").innerHTML = DATA.genai.brands.map(b =>
+  '<div class="bar-row">' +
+    '<div class="bar-label">' + b.name + (b.self ? ' <span class="pill self">自社</span>' : '') + '</div>' +
+    '<div class="bar-val">' + b.pct.toFixed(1) + '% <span style="font-weight:600;color:#5A6270;font-size:12px">(' + b.count + '/36)</span></div>' +
+    '<div class="bar-track"><div class="bar-fill" style="width:' + b.pct + '%;background:' + (b.self ? "#C8102E" : "#94A3B8") + '"></div></div>' +
+  '</div>'
+).join("");
+
+const maxDom = DATA.genai.domains[0].count;
+document.getElementById("genai-domain-bars").innerHTML = DATA.genai.domains.map(d =>
+  '<div class="bar-row">' +
+    '<div class="bar-label">' + d.domain + ' <span class="pill">' + d.type + '</span></div>' +
+    '<div class="bar-val">' + d.count + '件</div>' +
+    '<div class="bar-track"><div class="bar-fill" style="width:' + (d.count / maxDom * 100).toFixed(1) + '%;background:' + (d.type === "自社公式" ? "#C8102E" : "#1F2329") + '"></div></div>' +
+  '</div>'
+).join("");
+
+document.getElementById("genai-prompt-tbody").innerHTML = DATA.genai.prompts.map(p =>
+  '<tr>' +
+    '<td><strong>' + p.q + '</strong></td>' +
+    '<td class="num-cell"><span class="' + (p.rb >= 5 ? "hi-self" : "") + '">' + p.rb + '/9</span></td>' +
+    '<td class="num-cell"><span class="' + (p.ok >= 5 ? "hi-self" : "") + '">' + p.ok + '/9</span></td>' +
+    '<td class="num-cell"><span class="' + (p.jins >= 5 ? "hi-peer" : "") + '">' + p.jins + '/9</span></td>' +
+    '<td class="num-cell"><span class="' + (p.zoff >= 5 ? "hi-peer" : "") + '">' + p.zoff + '/9</span></td>' +
+    '<td class="num-cell"><span class="' + (p.swans >= 5 ? "hi-peer" : "") + '">' + p.swans + '/9</span></td>' +
+    '<td style="font-size:12.5px;color:#475569">' + p.takeaway + '</td>' +
+  '</tr>'
+).join("");
+
+// Copy prompt buttons
+document.querySelectorAll(".copy-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const txt = document.getElementById(btn.dataset.copy).textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+    btn.textContent = "コピー済 ✓";
+    setTimeout(() => { btn.textContent = "コピー"; }, 1800);
+  });
+});
 </script>
 </body>
 </html>
