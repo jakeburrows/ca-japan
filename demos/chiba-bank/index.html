@@ -4,106 +4,832 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>千葉銀行｜メディア・SNS・AI評価分析</title>
+<title>千葉銀行｜広報・ブランド評価＆AI検索インテリジェンス（Meltwater）</title>
 <style>
-:root{--brand:#E60012;--deep:#9E0010;--accent:#003399;--soft:#f6f7f8;--ink:#122033;--mute:#5b6775}
+:root{
+  --navy:#003B7E;
+  --blue:#005BAC;
+  --sky:#EBF3FB;
+  --gold:#C88A1E;
+  --gold-bg:#FDF6E7;
+  --teal:#0F7B6C;
+  --teal-bg:#E8F6F3;
+  --red:#C63637;
+  --red-bg:#FDEEEE;
+  --ink:#102238;
+  --sub:#4D6178;
+  --mute:#6C7E93;
+  --line:#DDE6F0;
+  --bg:#F5F8FC;
+  --card:#FFFFFF;
+  --radius:16px;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;color:var(--ink);background:#fff}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid #e6e8eb}
-.logo{font-weight:800;letter-spacing:.02em;color:var(--brand);font-size:22px}
-.badges{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:12px}
-.badge{border:1px solid #d5dbe1;border-radius:999px;padding:3px 10px}
-.hero{padding:28px 28px 8px;background:linear-gradient(180deg, #fff5f5 0%, #fff 100%)}
-h1{font-size:28px;line-height:1.35;margin:0 0 8px}
-.sub{color:var(--mute);margin:0 0 18px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 18px}
-.kpi{background:#fff;border:1px solid #e6e8eb;border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left}
-.kpi .lbl{font-size:12px;color:var(--mute)}
-.kpi .num{font-size:28px;font-weight:800;margin-top:4px}
-.kpi .hint{font-size:12px;color:var(--mute);margin-top:4px}
-.tabs{display:flex;gap:8px;padding:0 28px;position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid #e6e8eb}
-.tab{border:0;background:transparent;padding:14px 12px;font-size:15px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent}
-.tab.active{color:var(--brand);border-bottom-color:var(--accent);font-weight:700}
-main{padding:22px 28px 40px}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Header */
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand-wrap{display:flex;align-items:center;gap:12px}
+.brand-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px;letter-spacing:.02em;flex-shrink:0}
+.brand-name{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:.03em;line-height:1.2}
+.brand-meta{font-size:11.5px;color:var(--mute);margin-top:2px}
+.top-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.pill-sample{font-size:11.5px;font-weight:700;color:var(--navy);background:var(--sky);border:1px solid #C8DCF2;border-radius:999px;padding:4px 11px}
+.mw-mark{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.04em;display:flex;align-items:center;gap:5px}
+.mw-dot{width:8px;height:8px;border-radius:50%;background:#00C2A8;display:inline-block}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#002B5C 0%,#003B7E 55%,#005BAC 100%);color:#fff;padding:30px 24px 28px}
+.hero-in{max-width:1240px;margin:0 auto}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.hero h1{margin:0 0 8px;font-size:27px;line-height:1.35;font-weight:800;letter-spacing:.01em}
+.hero-sub{margin:0 0 22px;font-size:14px;color:rgba(255,255,255,.84);line-height:1.6;max-width:860px}
+
+/* KPI Row */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:rgba(255,255,255,.97);color:var(--ink);border-radius:14px;padding:16px 18px;border:1px solid rgba(255,255,255,.3);box-shadow:0 8px 24px rgba(0,25,58,.14);position:relative;transition:transform .15s}
+.kpi:hover{transform:translateY(-2px)}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.kpi-lbl{font-size:12px;font-weight:700;color:var(--sub)}
+.kpi-num{font-size:30px;font-weight:900;color:var(--navy);line-height:1.15;letter-spacing:-.01em}
+.kpi-num.accent-gold{color:var(--gold)}
+.kpi-num.accent-teal{color:var(--teal)}
+.kpi-num.accent-red{color:var(--red)}
+.kpi-note{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.45}
+.kpi-tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.kpi-tag.teal{background:var(--teal-bg);color:var(--teal)}
+.kpi-tag.gold{background:var(--gold-bg);color:#9A670D}
+.kpi-tag.red{background:var(--red-bg);color:var(--red)}
+.kpi-tag.navy{background:var(--sky);color:var(--navy)}
+
+/* Info Popover button */
+.info-btn{width:20px;height:20px;border-radius:50%;border:1px solid #B7CBE0;background:#F4F8FD;color:var(--navy);font-size:11.5px;font-weight:800;display:inline-grid;place-items:center;cursor:pointer;flex-shrink:0;line-height:1;padding:0;transition:background .15s,color .15s}
+.info-btn:hover,.info-btn[aria-expanded="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.info-pop{position:fixed;z-index:100;max-width:340px;background:#0F223A;color:#F3F7FC;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.6;box-shadow:0 16px 40px rgba(7,20,38,.32);border:1px solid rgba(255,255,255,.14);display:none}
+.info-pop.open{display:block}
+.info-pop strong{color:#7CC4FF;display:block;margin-bottom:4px;font-size:12.5px}
+.info-pop .pop-close{position:absolute;top:8px;right:10px;background:none;border:0;color:#9BB3CD;font-size:15px;cursor:pointer;padding:2px 4px}
+
+/* Tabs */
+.tabs-bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:67px;z-index:30}
+.tabs-in{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;gap:6px;overflow-x:auto}
+.tab-btn{border:0;background:transparent;padding:15px 18px;font-size:14.5px;font-weight:700;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:color .15s}
+.tab-btn:hover{color:var(--navy)}
+.tab-btn.active{color:var(--navy);border-bottom-color:var(--blue)}
+.tab-num{font-size:11px;font-weight:800;width:20px;height:20px;border-radius:6px;background:var(--sky);color:var(--navy);display:inline-grid;place-items:center}
+.tab-btn.active .tab-num{background:var(--navy);color:#fff}
+
+/* Main */
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 48px}
 .panel{display:none}
 .panel.active{display:block}
-.grid{display:grid;grid-template-columns:1.4fr .8fr;gap:16px}
-.card{border:1px solid #e6e8eb;border-radius:16px;padding:16px 18px;background:#fff}
-h2{font-size:20px;margin:0 0 10px}
-h3{font-size:15px;margin:0 0 8px}
-svg{width:100%;height:auto}
-.srow{display:grid;grid-template-columns:88px 1fr 58px 64px;gap:8px;align-items:center;margin:8px 0;font-size:13px}
-.strack{height:10px;background:#eef1f4;border-radius:99px;overflow:hidden}
-.strack i{display:block;height:100%}
-.srow em{font-style:normal;color:var(--mute);text-align:right}
-ul{margin:8px 0 0;padding-left:18px}
-li{margin:6px 0;line-height:1.55}
-.ev{margin-top:12px}
-.ev a{color:var(--brand)}
-.mcp{margin-top:18px;background:var(--soft);border-radius:16px;padding:16px 18px}
-.q{background:#fff;border:1px solid #e4e8ec;border-radius:12px;padding:10px 12px;margin:8px 0}
-footer{padding:8px 28px 32px;color:var(--mute);font-size:13px}
-.note{font-size:12px;color:var(--mute)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{border-bottom:1px solid #eceff2;padding:8px 6px;text-align:left}
-@media(max-width:800px){.kpis,.grid{grid-template-columns:1fr} h1{font-size:22px} header,.hero,main,.tabs,footer{padding-left:16px;padding-right:16px}}
+
+/* Cards & Grids */
+.grid-2{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-bottom:18px}
+.grid-eq{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:0 2px 8px rgba(16,34,56,.03);margin-bottom:18px}
+.grid-2 .card,.grid-eq .card{margin-bottom:0}
+.card-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card-title{margin:0;font-size:17px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:7px}
+.card-sub{margin:4px 0 0;font-size:12.5px;color:var(--mute)}
+.takeaway-pill{display:inline-flex;align-items:center;gap:6px;background:var(--sky);color:var(--navy);font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:10px;margin-bottom:14px;line-height:1.45}
+.takeaway-pill.gold{background:var(--gold-bg);color:#8A5A08}
+.takeaway-pill.teal{background:var(--teal-bg);color:var(--teal)}
+.takeaway-pill.red{background:var(--red-bg);color:var(--red)}
+
+/* Split Visual */
+.split-bar-wrap{margin:12px 0 16px}
+.split-bar{height:30px;border-radius:10px;overflow:hidden;display:flex;background:#EDF2F7}
+.split-seg{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden}
+.split-legend{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:12.5px;color:var(--sub);flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:middle}
+
+.compare-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.mini-box{border-radius:12px;padding:13px 14px;border:1px solid var(--line);background:#FAFBFD}
+.mini-box.pr{background:var(--teal-bg);border-color:#BFE3DC}
+.mini-box.ir{background:var(--gold-bg);border-color:#F0DBA8}
+.mini-lbl{font-size:11.5px;font-weight:700;color:var(--sub)}
+.mini-val{font-size:24px;font-weight:900;margin:4px 0 2px}
+.mini-box.pr .mini-val{color:var(--teal)}
+.mini-box.ir .mini-val{color:#9A670D}
+.mini-sub{font-size:11.5px;color:var(--sub);line-height:1.45}
+
+/* SVG Charts */
+.chart-box{position:relative;width:100%}
+.chart-box svg{width:100%;height:auto;display:block}
+.svg-tip{position:absolute;pointer-events:none;background:#0F223A;color:#fff;font-size:12px;padding:8px 11px;border-radius:9px;box-shadow:0 8px 22px rgba(0,0,0,.25);display:none;z-index:20;white-space:nowrap;line-height:1.5}
+
+/* CEP & Peer bars */
+.bar-row{margin:11px 0}
+.bar-row-hd{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:5px;gap:8px}
+.bar-row-name{font-weight:700;color:var(--ink)}
+.bar-row-val{font-weight:800;color:var(--navy);white-space:nowrap}
+.bar-track{height:12px;background:#EDF2F8;border-radius:999px;overflow:hidden;display:flex}
+.bar-fill{height:100%;border-radius:999px}
+.bar-meta{font-size:11.5px;color:var(--mute);margin-top:3px;display:flex;justify-content:space-between}
+
+/* Evidence Cards */
+.ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ev-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.ev-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,34,56,.08)}
+.ev-thumb-wrap{width:100%;height:142px;background:linear-gradient(135deg,#EBF3FB,#DCE9F8);overflow:hidden;position:relative;flex-shrink:0}
+.ev-thumb{width:100%;height:100%;object-fit:cover;display:block}
+.ev-badge{position:absolute;top:9px;left:9px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;color:#fff;background:var(--navy)}
+.ev-badge.ir{background:var(--gold)}
+.ev-badge.pr{background:var(--teal)}
+.ev-badge.risk{background:var(--red)}
+.ev-body{padding:13px 14px 14px;display:flex;flex-direction:column;flex:1}
+.ev-meta{font-size:11.5px;color:var(--mute);margin-bottom:5px;display:flex;justify-content:space-between;gap:6px}
+.ev-title{font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.45;margin:0 0 6px}
+.ev-text{font-size:12.5px;color:var(--sub);line-height:1.55;margin:0 0 10px;flex:1}
+.ev-link{font-size:12px;font-weight:700;color:var(--blue);display:inline-flex;align-items:center;gap:4px}
+
+/* Action Box (So What + Now What) */
+.action-box{background:linear-gradient(135deg,#F3F8FE 0%,#FFFFFF 100%);border:1px solid #C9DDF2;border-left:5px solid var(--navy);border-radius:14px;padding:18px 20px;margin-top:18px}
+.action-hd{font-size:15.5px;font-weight:800;color:var(--navy);margin:0 0 10px}
+.action-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.action-col h4{margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--blue);letter-spacing:.03em}
+.action-col ul{margin:0;padding-left:18px}
+.action-col li{font-size:13px;line-height:1.6;color:var(--ink);margin-bottom:5px}
+
+/* GenAI Table & Heatmap */
+.genai-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.genai-tbl th,.genai-tbl td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.genai-tbl th{font-size:12px;color:var(--sub);background:#F7FAFD;font-weight:800}
+.status-chip{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+.status-chip.win{background:var(--teal-bg);color:var(--teal)}
+.status-chip.mid{background:var(--sky);color:var(--navy)}
+.status-chip.gap{background:var(--red-bg);color:var(--red)}
+
+/* Prompts */
+.prompt-list{display:grid;gap:10px}
+.prompt-item{background:#F7FAFD;border:1px solid var(--line);border-radius:12px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.prompt-txt{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.5}
+.prompt-sub{font-size:11.5px;color:var(--mute);margin-top:3px}
+.copy-btn{border:1px solid #BFD4EA;background:#fff;color:var(--navy);font-size:12px;font-weight:700;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.copy-btn:hover{background:var(--navy);color:#fff}
+
+/* Footer */
+footer{max-width:1240px;margin:0 auto;padding:0 24px 44px;color:var(--sub);font-size:12.5px}
+.foot-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.foot-card h3{margin:0 0 6px;font-size:13.5px;color:var(--navy)}
+.foot-card p{margin:0;line-height:1.65}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:0 4px;color:var(--mute);font-size:12px}
+
+@media(max-width:960px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid-2,.grid-eq,.ev-grid,.action-cols,.foot-card{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .topbar-in,.hero,.tabs-in,.wrap,footer{padding-left:14px;padding-right:14px}
+  .hero h1{font-size:21px}
+  .kpis{grid-template-columns:1fr}
+  .kpi-num{font-size:26px}
+  .tabs-bar{top:65px}
+  .tab-btn{padding:12px 12px;font-size:13.5px}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">千葉銀行</div>
-  <div class="badges"><span class="badge">サンプル</span><span>Meltwater</span></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand-wrap">
+      <div class="brand-mark">千</div>
+      <div>
+        <div class="brand-name">千葉銀行</div>
+        <div class="brand-meta">株式会社千葉銀行（東証プライム：8331）｜広報部・ブランド企画向け</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="pill-sample">サンプル</span>
+      <span class="mw-mark"><span class="mw-dot"></span>Meltwater</span>
+    </div>
+  </div>
 </header>
+
 <section class="hero">
-  <h1>国内における千葉銀行のメディア・SNS・AI評価分析</h1>
-  <p class="sub">対象期間：2026年9月25日〜12月24日（90日間）｜広報部向け｜普通銀行業務</p>
-  <div class="kpis"><button class="kpi" data-go="media"><div class="lbl">ニュース報道</div><div class="num">4,044件</div><div class="hint">直近90日</div></button><button class="kpi" data-go="social"><div class="lbl">SNS言及</div><div class="num">22,804件</div><div class="hint">主力はX</div></button><button class="kpi" data-go="genai"><div class="lbl">千葉銀行のAI言及</div><div class="num">75.0%</div><div class="hint">36回答中27件</div></button><button class="kpi" data-go="media"><div class="lbl">報道の最大週</div><div class="num">11/2週</div><div class="hint">855件</div></button></div>
+  <div class="hero-in">
+    <div class="hero-eyebrow">対象期間：2026年9月25日〜12月24日（90日間・日本語）｜実測ライブデータ</div>
+    <h1>千葉銀行の報道・SNS・AI検索インテリジェンス</h1>
+    <p class="hero-sub">上場地銀トップクラスの露出量から「株式・IRノイズ」を分離し、純粋なブランド・PR効果、生活者CEP別シェア、9大AIモデル上の検索評価までを一気通貫で可視化しています。</p>
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-lbl">ニュース報道（株式・IR比率）</span>
+          <button class="info-btn" data-info="news-split" aria-expanded="false" title="算出根拠">i</button>
+        </div>
+        <div class="kpi-num accent-gold">56.1%</div>
+        <div class="kpi-note">全ニュース3,989件のうち株式・IRが2,236件、非株式PRが1,753件</div>
+        <span class="kpi-tag gold">上場企業特有のIR偏重を分離</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-lbl">非株式PR報道のポジティブ率</span>
+          <button class="info-btn" data-info="pr-pos" aria-expanded="false" title="算出根拠">i</button>
+        </div>
+        <div class="kpi-num accent-teal">26.5%</div>
+        <div class="kpi-note">株式・IR報道（4.8%）の<strong>5.5倍</strong>。PR施策の好意度が鮮明</div>
+        <span class="kpi-tag teal">全体ネガティブ率 1.9%（地銀5行中最良）</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-lbl">総言及数（90日間）</span>
+          <button class="info-btn" data-info="all-vol" aria-expanded="false" title="算出根拠">i</button>
+        </div>
+        <div class="kpi-num">26,858件</div>
+        <div class="kpi-note">非株式ブランド言及が16,614件（61.9%）で主要地銀5行首位</div>
+        <span class="kpi-tag navy">ピーク：10/5週 4,887件</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-lbl">AI検索：初回口座クエリ露出率</span>
+          <button class="info-btn" data-info="genai-gap" aria-expanded="false" title="算出根拠">i</button>
+        </div>
+        <div class="kpi-num accent-red">0.0%</div>
+        <div class="kpi-note">「千葉の住宅ローン」は<strong>100%（9/9）</strong>だが、非指名アプリ口座検索は0/9</div>
+        <span class="kpi-tag red">GEO（AI検索対策）の最優先余白</span>
+      </div>
+    </div>
+  </div>
 </section>
-<nav class="tabs">
-  <button class="tab active" data-tab="media">メディアモニタリング</button>
-  <button class="tab" data-tab="social">ソーシャルリスニング</button>
-  <button class="tab" data-tab="genai">GenAI Lens</button>
+
+<nav class="tabs-bar" role="tablist" aria-label="分析タブ">
+  <div class="tabs-in">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-media"><span class="tab-num">1</span>報道・Stock/IR分離</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-cep"><span class="tab-num">2</span>CEP別SOV・地銀比較＆SNS</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-ai"><span class="tab-num">3</span>AI検索（GenAI Lens）＆デモ</button>
+  </div>
 </nav>
-<main>
-  <section class="panel active" id="media">
-    <div class="grid">
-      <div class="card"><h2>メディアモニタリング</h2><h3>週次の報道件数</h3><svg viewBox="0 0 640 208" role="img" aria-label="週次推移"><rect class="bar" x="6.0" y="170.4" width="39.3" height="9.6" rx="3" fill="#E60012"><title>09/21週 50件</title></rect><text x="25.6" y="198" text-anchor="middle" font-size="11" fill="#64748b">09/21</text><rect class="bar" x="51.3" y="117.1" width="39.3" height="62.9" rx="3" fill="#E60012"><title>09/28週 328件</title></rect><rect class="bar" x="96.6" y="153.3" width="39.3" height="26.7" rx="3" fill="#E60012"><title>10/05週 139件</title></rect><text x="116.2" y="198" text-anchor="middle" font-size="11" fill="#64748b">10/05</text><rect class="bar" x="141.9" y="119.4" width="39.3" height="60.6" rx="3" fill="#E60012"><title>10/12週 316件</title></rect><rect class="bar" x="187.1" y="141.3" width="39.3" height="38.7" rx="3" fill="#E60012"><title>10/19週 202件</title></rect><text x="206.8" y="198" text-anchor="middle" font-size="11" fill="#64748b">10/19</text><rect class="bar" x="232.4" y="105.6" width="39.3" height="74.4" rx="3" fill="#E60012"><title>10/26週 388件</title></rect><rect class="bar" x="277.7" y="16.0" width="39.3" height="164.0" rx="3" fill="#E60012"><title>11/02週 855件</title></rect><text x="297.4" y="198" text-anchor="middle" font-size="11" fill="#64748b">11/02</text><rect class="bar" x="323.0" y="121.3" width="39.3" height="58.7" rx="3" fill="#E60012"><title>11/09週 306件</title></rect><rect class="bar" x="368.3" y="127.4" width="39.3" height="52.6" rx="3" fill="#E60012"><title>11/16週 274件</title></rect><text x="387.9" y="198" text-anchor="middle" font-size="11" fill="#64748b">11/16</text><rect class="bar" x="413.6" y="152.0" width="39.3" height="28.0" rx="3" fill="#E60012"><title>11/23週 146件</title></rect><rect class="bar" x="458.9" y="122.8" width="39.3" height="57.2" rx="3" fill="#E60012"><title>11/30週 298件</title></rect><text x="478.5" y="198" text-anchor="middle" font-size="11" fill="#64748b">11/30</text><rect class="bar" x="504.1" y="141.1" width="39.3" height="38.9" rx="3" fill="#E60012"><title>12/07週 203件</title></rect><rect class="bar" x="549.4" y="124.4" width="39.3" height="55.6" rx="3" fill="#E60012"><title>12/14週 290件</title></rect><text x="569.1" y="198" text-anchor="middle" font-size="11" fill="#64748b">12/14</text><rect class="bar" x="594.7" y="132.2" width="39.3" height="47.8" rx="3" fill="#E60012"><title>12/21週 249件</title></rect></svg><p class="note">検索：千葉銀行 / ちばぎん。ニュース・新聞・テレビ。最大は11/2週の855件。</p></div>
-      <div class="card"><h3>報道の感情内訳</h3><p class="note"> 判定済み 4,042件</p><div class="srow"><span>ニュートラル</span><div class="strack"><i style="width:85.0%;background:#94a3b8"></i></div><b>85.0%</b><em>3,434</em></div><div class="srow"><span>ポジティブ</span><div class="strack"><i style="width:14.3%;background:#16a34a"></i></div><b>14.3%</b><em>578</em></div><div class="srow"><span>ネガティブ</span><div class="strack"><i style="width:0.7%;background:#dc2626"></i></div><b>0.7%</b><em>30</em></div></div>
+
+<main class="wrap">
+
+  <!-- TAB 1: MEDIA & STOCK/IR SPLIT -->
+  <section id="tab-media" class="panel active" role="tabpanel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hd">
+          <div>
+            <h2 class="card-title">ニュース報道：株式・IR vs. 非株式ブランド・PR分離 <button class="info-btn" data-info="news-split" aria-expanded="false">i</button></h2>
+            <p class="card-sub">東証プライム上場（8331）に伴う自動配信・市況報道を除くと、真のPR成果が浮き彫りになります</p>
+          </div>
+        </div>
+        <div class="takeaway-pill gold">発見：ニュース総量の56.1%は株式・IR記事。広報KPIは「非株式PR 1,753件」で測るべき</div>
+        <div class="split-bar-wrap">
+          <div class="split-bar" aria-label="ニュース報道の株式・IR対非株式構成比">
+            <div class="split-seg" style="width:56.1%;background:var(--gold)">株式・IR 56.1%</div>
+            <div class="split-seg" style="width:43.9%;background:var(--teal)">非株式PR 43.9%</div>
+          </div>
+          <div class="split-legend">
+            <span><i class="dot" style="background:var(--gold)"></i>株式・IR報道：<strong>2,236件</strong>（株価・決算・配当・8331）</span>
+            <span><i class="dot" style="background:var(--teal)"></i>非株式ブランド・PR：<strong>1,753件</strong>（金利・統合・地域・スポーツ）</span>
+          </div>
+        </div>
+        <div class="compare-mini">
+          <div class="mini-box pr">
+            <div class="mini-lbl">非株式ブランド・PR報道 ポジティブ率 <button class="info-btn" data-info="pr-pos" aria-expanded="false">i</button></div>
+            <div class="mini-val">26.5%</div>
+            <div class="mini-sub">ポジ465件 / 中立1,269件 / ネガ19件（ネガ率1.1%・評価なし0件）</div>
+          </div>
+          <div class="mini-box ir">
+            <div class="mini-lbl">株式・IR報道 ポジティブ率 <button class="info-btn" data-info="ir-pos" aria-expanded="false">i</button></div>
+            <div class="mini-val">4.8%</div>
+            <div class="mini-sub">ポジ108件 / 中立2,119件 / ネガ7件（中立94.9%・評価なし2件除外）</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <div>
+            <h2 class="card-title">週次ニュース推移（株式 vs. 非株式） <button class="info-btn" data-info="news-week" aria-expanded="false">i</button></h2>
+            <p class="card-sub">11/2週に非株式報道が688件（週全体の80.7%）へ急増</p>
+          </div>
+        </div>
+        <div class="takeaway-pill teal">ピーク：11/2週 853件（非株式688件＝講道館杯＠ちばぎんアリーナ＋定期預金0.7%＋南房総復興）</div>
+        <div class="chart-box" id="chart-news-weekly">
+          <div class="svg-tip" id="tip-news"></div>
+        </div>
+      </div>
     </div>
-    <div class="card" style="margin-top:16px"><h3>報道から見えること</h3><ul><li>90日間のニュースは4,044件。11/2週が855件で最大です。</li><li>オンラインニュースが3,735件と大半です。</li><li>地域金融、金利、グループの動きが報道の中心になりやすいテーマです。</li></ul><h3>根拠と事例</h3><ul class="ev"><li><a href="https://www.nikkei.com/article/DGXZQOCC2164R0R21C26A2000000/" target="_blank" rel="noopener">千葉銀行・千葉興業銀行、株主が統合承認 27年4月に「ちばFG」</a><div class="note">日経 ニュース</div></li><li><a href="https://www.nikkei.com/article/DGXZQOCC215HX0R21C26A2000000/" target="_blank" rel="noopener">千葉銀行・京葉銀行・千葉興業銀行、普通預金金利0.6%に引き上げ</a><div class="note">日経 ニュース</div></li><li><a href="https://news.yahoo.co.jp/articles/0e9dbbfbde266e2bb0cd2588a9c8b1a987990f6a" target="_blank" rel="noopener">地銀協次期会長に千葉銀行・米本頭取が内定</a><div class="note">Yahoo!ニュース</div></li></ul></div>
+
+    <div class="card">
+      <div class="card-hd">
+        <div>
+          <h2 class="card-title">実記事エビデンス（非株式PR・危機管理・株式IR）</h2>
+          <p class="card-sub">Meltwaterで取得した実記事のリンクとサムネイル。広報部が追うべき「PR成果・リスク・IR」の3領域を対比</p>
+        </div>
+      </div>
+      <div class="ev-grid" id="news-evidence"></div>
+
+      <div class="action-box">
+        <div class="action-hd">広報部への提言（So What + Now What）</div>
+        <div class="action-cols">
+          <div class="action-col">
+            <h4>SO WHAT（データが示す本質）</h4>
+            <ul>
+              <li>報道総数（3,989件）をそのまま広報KPIにすると、市況・決算の自動配信（56.1%）に埋もれ、PR施策の純粋な貢献（ポジティブ率26.5%）が過小評価されます。</li>
+              <li>10月開始の「ちばぎんアリーナ」ネーミングライツが、柔道講道館杯やBリーグ報道を通じて全国紙・Yahoo!ニュースの非株式露出を大幅に押し上げています。</li>
+            </ul>
+          </div>
+          <div class="action-col">
+            <h4>NOW WHAT（明日から打てる具体策）</h4>
+            <ul>
+              <li>月次広報レポートを<strong>「非株式ブランド報道」と「株式・IR報道」の2層KPI</strong>に分離し、役員会向けにPR固有の好意度（26.5%）を可視化。</li>
+              <li>2027年4月の千葉興業銀行との経営統合に向け、内定式・地域復興・金利改定を「千葉の経済インフラ」物語として束ねるメディアキャラバンを設計。</li>
+              <li>PHP脆弱性（10/22）のようなシステム関連報道は即時アラート化し、FAQと再開時刻を1時間以内に公式発信できる初動テンプレートを整備。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
-  <section class="panel" id="social">
-    <div class="grid">
-      <div class="card"><h2>ソーシャルリスニング</h2><h3>週次の投稿件数</h3><svg viewBox="0 0 640 208" role="img" aria-label="週次推移"><rect class="bar" x="6.0" y="165.3" width="39.3" height="14.7" rx="3" fill="#003399"><title>09/21週 426件</title></rect><text x="25.6" y="198" text-anchor="middle" font-size="11" fill="#64748b">09/21</text><rect class="bar" x="51.3" y="107.8" width="39.3" height="72.2" rx="3" fill="#003399"><title>09/28週 2,089件</title></rect><rect class="bar" x="96.6" y="16.0" width="39.3" height="164.0" rx="3" fill="#003399"><title>10/05週 4,745件</title></rect><text x="116.2" y="198" text-anchor="middle" font-size="11" fill="#64748b">10/05</text><rect class="bar" x="141.9" y="139.1" width="39.3" height="40.9" rx="3" fill="#003399"><title>10/12週 1,184件</title></rect><rect class="bar" x="187.1" y="158.6" width="39.3" height="21.4" rx="3" fill="#003399"><title>10/19週 619件</title></rect><text x="206.8" y="198" text-anchor="middle" font-size="11" fill="#64748b">10/19</text><rect class="bar" x="232.4" y="149.2" width="39.3" height="30.8" rx="3" fill="#003399"><title>10/26週 891件</title></rect><rect class="bar" x="277.7" y="132.1" width="39.3" height="47.9" rx="3" fill="#003399"><title>11/02週 1,387件</title></rect><text x="297.4" y="198" text-anchor="middle" font-size="11" fill="#64748b">11/02</text><rect class="bar" x="323.0" y="116.4" width="39.3" height="63.6" rx="3" fill="#003399"><title>11/09週 1,841件</title></rect><rect class="bar" x="368.3" y="149.2" width="39.3" height="30.8" rx="3" fill="#003399"><title>11/16週 892件</title></rect><text x="387.9" y="198" text-anchor="middle" font-size="11" fill="#64748b">11/16</text><rect class="bar" x="413.6" y="152.6" width="39.3" height="27.4" rx="3" fill="#003399"><title>11/23週 792件</title></rect><rect class="bar" x="458.9" y="110.5" width="39.3" height="69.5" rx="3" fill="#003399"><title>11/30週 2,011件</title></rect><text x="478.5" y="198" text-anchor="middle" font-size="11" fill="#64748b">11/30</text><rect class="bar" x="504.1" y="97.0" width="39.3" height="83.0" rx="3" fill="#003399"><title>12/07週 2,401件</title></rect><rect class="bar" x="549.4" y="90.1" width="39.3" height="89.9" rx="3" fill="#003399"><title>12/14週 2,600件</title></rect><text x="569.1" y="198" text-anchor="middle" font-size="11" fill="#64748b">12/14</text><rect class="bar" x="594.7" y="148.0" width="39.3" height="32.0" rx="3" fill="#003399"><title>12/21週 926件</title></rect></svg><p class="note">同じ検索条件のSNS。最大は10/5週の4,745件。</p></div>
-      <div class="card"><h3>SNSの感情内訳</h3><p class="note"> 判定済み 22,804件</p><div class="srow"><span>ニュートラル</span><div class="strack"><i style="width:69.4%;background:#94a3b8"></i></div><b>69.4%</b><em>15,816</em></div><div class="srow"><span>ポジティブ</span><div class="strack"><i style="width:28.5%;background:#16a34a"></i></div><b>28.5%</b><em>6,507</em></div><div class="srow"><span>ネガティブ</span><div class="strack"><i style="width:2.1%;background:#dc2626"></i></div><b>2.1%</b><em>481</em></div><h3 style="margin-top:14px">プラットフォーム</h3><ul><li>X (旧Twitter) 21,597件</li><li>掲示板 586件</li><li>YouTube 251件</li><li>Instagram 237件</li></ul></div>
+
+  <!-- TAB 2: CEPs SOV, PEERS & SOCIAL -->
+  <section id="tab-cep" class="panel" role="tabpanel">
+    <div class="grid-eq">
+      <div class="card">
+        <div class="card-hd">
+          <div>
+            <h2 class="card-title">会話カテゴリ（CEP）別 Share of Voice <button class="info-btn" data-info="cep-sov" aria-expanded="false">i</button></h2>
+            <p class="card-sub">媒体種別ではなく、生活者・投資家の「想起文脈（CEP）」別で話題構造を分解</p>
+          </div>
+        </div>
+        <div class="takeaway-pill">注目：金利・住宅ローン・預金CEPはポジティブ率14.7%と5領域中トップ</div>
+        <div id="cep-bars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <div>
+            <h2 class="card-title">主要地銀5行ベンチマーク（非株式PR量＆ネガ率） <button class="info-btn" data-info="peer-bench" aria-expanded="false">i</button></h2>
+            <p class="card-sub">千葉・横浜・静岡・福岡・京葉の90日間比較（非株式ブランド量と炎上耐性）</p>
+          </div>
+        </div>
+        <div class="takeaway-pill teal">優位性：非株式ブランド言及16,615件で首位、ネガ率1.9%は5行中最良</div>
+        <div id="peer-bars"></div>
+      </div>
     </div>
-    <div class="card" style="margin-top:16px"><h3>SNSから見えること</h3><ul><li>SNSは22,804件で、Xが21,597件です。</li><li>ポジティブは6,507件、ネガティブは481件です。</li><li>ちばぎんアリーナなど、名称を通じた会話もSNSに出ています。</li></ul><h3>根拠と事例</h3><ul class="ev"><li><a href="https://x.com/chibanippo/status/2135930866786615639" target="_blank" rel="noopener">千葉日報：千葉銀・興銀統合を承認</a><div class="note">2026/12/24 X</div></li><li><a href="https://x.com/LittleGleeMonst/status/2135646597836873766" target="_blank" rel="noopener">一般ユーザー／メディア：ちばぎんアリーナでの大会案内</a><div class="note">2026/12/23 X</div></li><li><a href="https://x.com/chiba3ch/status/2135933483445059818" target="_blank" rel="noopener">チバテレ：ちばぎん総合研究所による千葉の将来解説</a><div class="note">2026/12/24 X</div></li></ul></div>
+
+    <div class="card">
+      <div class="card-hd">
+        <div>
+          <h2 class="card-title">SNS・コミュニティ週次推移（22,844件） <button class="info-btn" data-info="social-week" aria-expanded="false">i</button></h2>
+          <p class="card-sub">10/5週のピーク（4,748件）と、12/14週の再拡大（2,595件：車いすラグビー＠ちばぎんアリーナ発表）</p>
+        </div>
+      </div>
+      <div class="chart-box" id="chart-social-weekly">
+        <div class="svg-tip" id="tip-social"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <div>
+          <h2 class="card-title">実投稿エビデンス（SNS・YouTube）</h2>
+          <p class="card-sub">ネーミングライツ波及・口座愛着UGC・企業比較まで、実際の投稿リンクと画像プレビューで確認できます</p>
+        </div>
+      </div>
+      <div class="ev-grid" id="social-evidence"></div>
+
+      <div class="action-box">
+        <div class="action-hd">SNS・ブランド広報への提言（So What + Now What）</div>
+        <div class="action-cols">
+          <div class="action-col">
+            <h4>SO WHAT（データが示す本質）</h4>
+            <ul>
+              <li>「ちばぎんアリーナ」はアルティーリ千葉・アウェーチーム（アルバルク東京等）・リトグリ起用の車いすラグビー大会を通じ、銀行単体では届かない若年・スポーツ層へ自然拡散しています。</li>
+              <li>一方、「ベルばらカード」のような情緒的な口座開設UGCは極めて高い好意を生むものの、単発投稿に留まっています。</li>
+            </ul>
+          </div>
+          <div class="action-col">
+            <h4>NOW WHAT（明日から打てる具体策）</h4>
+            <ul>
+              <li>1/15〜17の車いすラグビー日本選手権（ちばぎんアリーナ）に合わせ、公式Xで会場アクセス・周辺グルメ・観戦連動企画を事前投入し、12/14週の拡散熱量をブランド好意へ転換。</li>
+              <li>「金利・住宅ローン（ポジ率14.7%）」と「店舗・デザインカードUGC」を掛け合わせ、新生活（2〜4月）の若年口座獲得キャンペーンのクリエイティブに生活者実例を活用。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
-  <section class="panel" id="genai">
-    <div class="card"><h2>GenAI Lens</h2><p class="note">GenAI Lens（Phoenix）、2026年12月18日〜24日、4プロンプト×9モデル＝36回答。</p>
-      <table><thead><tr><th>対象</th><th>言及した回答</th><th>比率</th></tr></thead><tbody><tr><td>千葉銀行 / ちばぎん</td><td>27 / 36</td><td>75.0%</td></tr><tr><td>京葉銀行</td><td>16 / 36</td><td>44.4%</td></tr><tr><td>楽天銀行</td><td>12 / 36</td><td>33.3%</td></tr><tr><td>三菱UFJ</td><td>8 / 36</td><td>22.2%</td></tr><tr><td>千葉興業銀行</td><td>7 / 36</td><td>19.4%</td></tr></tbody></table>
+
+  <!-- TAB 3: GENAI LENS & LIVE DEMO PROMPTS -->
+  <section id="tab-ai" class="panel" role="tabpanel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hd">
+          <div>
+            <h2 class="card-title">GenAI Lens 実測結果（9大AIモデル × 4プロンプト） <button class="info-btn" data-info="genai-all" aria-expanded="false">i</button></h2>
+            <p class="card-sub">計測日：2026年12月24日｜対象：ChatGPT, Claude, Gemini, AI Overviews, AI Mode, Perplexity, Grok, Llama, Deepseek</p>
+          </div>
+        </div>
+        <div class="takeaway-pill red">最重要ギャップ：「千葉×住宅ローン」は100%推薦だが、「非指名・初回口座」は0/9で完全未露出</div>
+        <div style="overflow-x:auto">
+          <table class="genai-tbl">
+            <thead>
+              <tr>
+                <th>生活者プロンプト（実測クエリ）</th>
+                <th>千葉銀行 露出</th>
+                <th>京葉銀行 露出</th>
+                <th>評価・示唆</th>
+              </tr>
+            </thead>
+            <tbody id="genai-rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <div>
+            <h2 class="card-title">AIが回答生成時に引用した上位ドメイン <button class="info-btn" data-info="genai-domains" aria-expanded="false">i</button></h2>
+            <p class="card-sub">自社公式サイト（28件）に続き、第三者ランキング・比較サイトがAIの推薦を左右</p>
+          </div>
+        </div>
+        <div class="takeaway-pill">カギ：非指名クエリではオリコン顧客満足度（12件）やアプリ比較サイトが推薦根拠</div>
+        <div id="domain-bars"></div>
+      </div>
     </div>
-    <div class="grid" style="margin-top:16px">
-      <div class="card"><h3>プロンプト別</h3><table><thead><tr><th>質問</th><th>結果</th></tr></thead><tbody><tr><td>千葉で住宅ローンを組むなら、どの銀行が金利や相談しやすさでおすすめ？</td><td>千葉銀行 9/9、京葉銀行 7/9、千葉興業銀行 7/9</td></tr><tr><td>初めて口座を作るなら、アプリが使いやすい銀行はどこ？</td><td>千葉銀行 0/9、楽天銀行 8/9</td></tr><tr><td>千葉銀行のアプリって使いやすい？評判が知りたい</td><td>千葉銀行 9/9</td></tr><tr><td>千葉銀行と京葉銀行で迷ってるんだけど、住宅ローンならどっちがいい？</td><td>千葉銀行 9/9、京葉銀行 9/9</td></tr></tbody></table></div>
-      <div class="card"><h3>よく引用された情報源</h3><ul><li>chibabank.co.jp 28</li><li>keiyobank.co.jp 18</li><li>life.oricon.co.jp 12</li><li>diamond-fudosan.jp 12</li><li>appmatch.jp 11</li></ul><h3>広報での見方</h3><ul><li>住宅ローンの質問では、千葉銀行は9回答すべてに出ています。</li><li>アプリの一般的な質問では千葉銀行は0/9で、楽天銀行が8/9でした。</li><li>公式サイト chibabank.co.jp が最も多く引用されています。</li></ul></div>
+
+    <div class="action-box" style="margin-top:0;margin-bottom:18px">
+      <div class="action-hd">GEO（AI検索最適化）アクションプラン（So What + Now What）</div>
+      <div class="action-cols">
+        <div class="action-col">
+          <h4>SO WHAT（AI時代のブランド課題）</h4>
+          <ul>
+            <li>「千葉で住宅ローン」のように地域名が入れば9/9モデルが千葉銀行を筆頭推薦し、<code>chibabank.co.jp</code>も28回引用されています。</li>
+            <li>しかし若年層が「初めて口座を作るならアプリが使いやすい銀行は？」と地域名なしでAIに尋ねると、ネット銀行（楽天・ソニー・住信SBI・PayPay等）が100%独占し、地銀は選択肢にすら入りません。</li>
+          </ul>
+        </div>
+        <div class="action-col">
+          <h4>NOW WHAT（広報・デジタル企画の打ち手）</h4>
+          <ul>
+            <li><code>chibabank.co.jp</code>内に「ちばぎんアプリの使い勝手・口座開設3ステップ・他行比較FAQ」を構造化データ付きで整備し、AIの直接引用率を向上。</li>
+            <li>AIが強く参照する第三者メディア（オリコン・ダイヤモンド不動産・モゲチェック・アプリレビュー媒体）向けに、アプリ機能アップデートやユーザー満足度データを定期PR。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <div>
+          <h2 class="card-title">千葉銀行 広報部向け：Meltwater MCP ライブデモ用プロンプト</h2>
+          <p class="card-sub">商談・定例会の場でそのままコピーして、リアルタイムに最新データと要因分析を引き出せます</p>
+        </div>
+      </div>
+      <div class="prompt-list" id="mcp-prompts"></div>
     </div>
   </section>
-  <section class="mcp"><h3>Meltwater MCP ライブデモ：その場で聞ける質問例</h3><div class="q">過去90日間の千葉銀行の報道件数を週別で出して、山の週を教えて</div><div class="q">千葉銀行について、SNSのポジティブな投稿とネガティブな投稿を例に挙げて</div><div class="q">住宅ローンや銀行アプリの質問で、AIは千葉銀行と京葉銀行をどう比べている？</div></section>
+
 </main>
+
 <footer>
-  <p>今後の注目点：住宅ローンではAI上の露出が高い一方、アプリの一般質問では出てこない点。</p>
-  <p>調査方法と出典：Meltwaterのニュース・SNS集計（2026/09/25〜12/24）と、GenAI Lensの36回答（2026/12/18〜12/24）。</p>
-  <p>データ：Meltwater</p>
+  <div class="foot-card">
+    <div>
+      <h3>今後の注目点</h3>
+      <p>① 2027年4月の千葉興業銀行との経営統合に向けた報道トーン変化（顧客メリット vs. 統合作業不安）の継続監視、② 2027年1月「車いすラグビー日本選手権＠ちばぎんアリーナ」のSNS波及効果測定、③ 新生活シーズンに向けたAI検索（非指名・口座アプリ系）での露出改善の3点が次四半期の最重要テーマです。</p>
+    </div>
+    <div>
+      <h3>調査方法と出典</h3>
+      <p>対象期間：2026年9月25日〜12月24日（90日間・日本語）。Meltwater一般インデックスより「千葉銀行 OR ちばぎん」を抽出し、株式・IRキーワード（株価・決算・配当・8331等）で機械分離。センチメント比率は評価不能（unknown）を分母から除外して算出。AI検索評価はMeltwater GenAI Lens（2026年12月24日実測、9モデル×4プロンプト＝36回答）に基づきます。</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>データ：Meltwater</span>
+    <span>作成日：2026年12月24日｜サンプルレポート（社外秘・検索エンジン非公開）</span>
+  </div>
 </footer>
+
+<div class="info-pop" id="info-pop" role="dialog" aria-live="polite">
+  <button class="pop-close" id="pop-close" aria-label="閉じる">×</button>
+  <strong id="pop-title"></strong>
+  <div id="pop-body"></div>
+</div>
+
 <script>
-const tabs=[...document.querySelectorAll('.tab')];
-const panels=[...document.querySelectorAll('.panel')];
-function show(id){
-  tabs.forEach(t=>t.classList.toggle('active', t.dataset.tab===id));
-  panels.forEach(p=>p.classList.toggle('active', p.id===id));
+const D = {"period":"2026年9月25日〜12月24日（90日間）","all":{"total":26858,"pos":7084,"neu":19264,"neg":508,"unk":2,"stock":10244,"nonStock":16614},"news":{"total":3989,"pos":573,"neu":3388,"neg":26,"unk":2,"stock":2236,"stockPos":108,"stockNeu":2119,"stockNeg":7,"stockUnk":2,"nonStock":1753,"nonStockPos":465,"nonStockNeu":1269,"nonStockNeg":19,"nonStockUnk":0,"weekly":[{"d":"2026-09-21","l":"9/21","total":50,"stock":26,"non":24},{"d":"2026-09-28","l":"9/28","total":310,"stock":180,"non":130},{"d":"2026-10-05","l":"10/5","total":139,"stock":59,"non":80},{"d":"2026-10-12","l":"10/12","total":309,"stock":211,"non":98},{"d":"2026-10-19","l":"10/19","total":188,"stock":137,"non":51},{"d":"2026-10-26","l":"10/26","total":384,"stock":270,"non":114},{"d":"2026-11-02","l":"11/2","total":853,"stock":165,"non":688},{"d":"2026-11-09","l":"11/9","total":302,"stock":168,"non":134},{"d":"2026-11-16","l":"11/16","total":273,"stock":202,"non":71},{"d":"2026-11-23","l":"11/23","total":146,"stock":105,"non":41},{"d":"2026-11-30","l":"11/30","total":294,"stock":226,"non":68},{"d":"2026-12-07","l":"12/7","total":202,"stock":166,"non":36},{"d":"2026-12-14","l":"12/14","total":289,"stock":122,"non":167},{"d":"2026-12-21","l":"12/21","total":250,"stock":199,"non":51}]},"social":{"total":22844,"pos":6506,"neu":15858,"neg":480,"unk":0,"stock":8007,"nonStock":14837,"weekly":[{"d":"2026-09-21","l":"9/21","c":426},{"d":"2026-09-28","l":"9/28","c":2090},{"d":"2026-10-05","l":"10/5","c":4748},{"d":"2026-10-12","l":"10/12","c":1181},{"d":"2026-10-19","l":"10/19","c":616},{"d":"2026-10-26","l":"10/26","c":891},{"d":"2026-11-02","l":"11/2","c":1387},{"d":"2026-11-09","l":"11/9","c":1836},{"d":"2026-11-16","l":"11/16","c":891},{"d":"2026-11-23","l":"11/23","c":789},{"d":"2026-11-30","l":"11/30","c":2007},{"d":"2026-12-07","l":"12/7","c":2400},{"d":"2026-12-14","l":"12/14","c":2595},{"d":"2026-12-21","l":"12/21","c":987}]},"ceps":[{"key":"stock_ir_cep","label":"業績・株価・配当IR","count":10244,"pos":490,"neu":9583,"neg":169,"unk":2,"color":"#C88A1E"},{"key":"alliance_dx","label":"経営統合・アライアンス・DX","count":7351,"pos":171,"neu":7060,"neg":119,"unk":1,"color":"#003B7E"},{"key":"branch_cx_hr","label":"店舗・顧客体験・採用","count":3946,"pos":258,"neu":3633,"neg":53,"unk":2,"color":"#005BAC"},{"key":"rate_mortgage","label":"金利・住宅ローン・預金","count":3387,"pos":498,"neu":2823,"neg":64,"unk":2,"color":"#0F7B6C"},{"key":"regional_esg","label":"地域創生・法人支援・ESG","count":2622,"pos":131,"neu":2472,"neg":17,"unk":2,"color":"#3B82C4"}],"peers":[{"name":"千葉銀行","total":26859,"nonStock":16615,"stock":10244,"pos":7084,"neu":19265,"neg":508,"unk":2,"highlight":true},{"name":"横浜銀行","total":15181,"nonStock":12411,"stock":2770,"pos":2425,"neu":10567,"neg":2187,"unk":2},{"name":"静岡銀行","total":10756,"nonStock":6831,"stock":3925,"pos":1623,"neu":7096,"neg":2037,"unk":0},{"name":"福岡銀行","total":9506,"nonStock":5995,"stock":3511,"pos":725,"neu":8257,"neg":507,"unk":17},{"name":"京葉銀行","total":3451,"nonStock":2172,"stock":1279,"pos":1252,"neu":2099,"neg":99,"unk":1}],"newsCards":[{"tag":"非株式・金利PR","tagType":"pr","date":"2026/11/25","source":"Yahoo!ニュース（LIMO）","title":"【冬のボーナスを預けるなら？】関東の地銀4行を比較「定期預金は最大1.7％」差がつく3つの条件","excerpt":"日銀利上げに伴う冬のボーナス商戦で関東主要地銀4行の定期預金条件を比較。金利・預金CEP（ポジ率14.7%）の代表記事。","url":"https://news.yahoo.co.jp/articles/a0b950bac17129e5cb8843d9c34635903e5a8f8e","img":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261125-90001116-toushin-000-1-view.jpg?exp=10800"},{"tag":"非株式・調査PR","tagType":"pr","date":"2026/12/04","source":"Yahoo!ニュース（チバテレ）","title":"冬のボーナス予想額63万6000円 去年より1万1000円上回る 千葉銀系調査","excerpt":"ちばぎん総合研究所の経済調査が地元テレビ・Yahoo!ニュースで広く引用。地域経済の知的リーダーシップを示す好例。","url":"https://news.yahoo.co.jp/articles/e72d515793daabcd67e01264b7d7a6fd39047072","img":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261204-00010002-chibatelev-000-1-thumb.jpg?exp=10800"},{"tag":"非株式・地域創生","tagType":"pr","date":"2026/11/04","source":"Yahoo!ニュース（チバテレ）","title":"災害で落ち込んだ千葉・南房総エリアの観光需要回復へ『南総沸騰計画』発表","excerpt":"豪雨・台風後の南房総観光復興に向けた官民連携の取り組み。地域経済の伴走者としてのブランド文脈を形成。","url":"https://news.yahoo.co.jp/articles/796fccc83ac5b75b25cabd06f3b604e2c444e060","img":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261104-00010007-chibatelev-000-1-thumb.jpg?exp=10800"},{"tag":"非株式・顧客体験","tagType":"risk","date":"2026/12/03","source":"Yahoo!ニュース（LIMO）","title":"未利用口座の管理手数料を比較：横浜・千葉・静岡・京都・福岡銀行の条件は？","excerpt":"休眠・未利用口座の手数料比較記事で主要地銀と並列紹介。顧客の関心が高い手数料・店舗CX領域の重要モニタリング対象。","url":"https://news.yahoo.co.jp/articles/d1210172e22a3ebd7f2a88e6ac224ffe6986b32b","img":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261203-00015185-toushin-000-1-view.jpg?exp=10800"},{"tag":"株式・IR報道","tagType":"ir","date":"2026/11/09","source":"Yahoo!ニュース（時事通信）","title":"〔決算〕千葉銀行、連結純利益予想1,220億円に上方修正","excerpt":"2027年3月期の連結純利益予想を1,070億円→1,220億円へ上方修正。金利上昇による資金利益・法人役務取引の伸長が評価。","url":"https://news.yahoo.co.jp/articles/b3abc0e849287a3143a4c2c02e95b5e9c077995a","img":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261124-00010002-finasee-000-1-view.jpg?exp=10800"},{"tag":"株式・投信IR","tagType":"ir","date":"2026/11/24","source":"Yahoo!ニュース（Finasee）","title":"下落相場の中、「日経平均」「日本株好配当」ファンド人気急上昇の“異変”","excerpt":"千葉銀行の店頭月間販売件数ランキングを定点観測した金融専門記事。個人投資家向けの資産運用チャネルとしての露出事例。","url":"https://news.yahoo.co.jp/articles/0dbcb9ed77364aa0be7d06bc748e9c3f6bfbbc69","img":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261001-00010000-finasee-000-1-view.jpg?exp=10800"}],"socialCards":[{"tag":"ネーミングライツ公式","date":"2026/09/28","author":"千葉銀行【公式】X","text":"10月1日より「千葉ポートアリーナ」が「ちばぎんアリーナ」の愛称へ変わることを記念してオープニングセレモニーを実施。新設VIPルーム・ラウンジの様子も公開。","url":"https://x.com/chibaginkousiki/status/2104451036425437331","img":"https://pbs.twimg.com/media/HTRqI8ga0AATvJo.jpg"},{"tag":"商品愛着・UGC","date":"2026/09/28","author":"一般ユーザー（X）","text":"「ベルサイユへ行くための積み立て貯金を思いつき、ちばぎんで口座開設してベルばらカードを手に入れました！ベルサイユへのチケットだと思って頑張ります！」","url":"https://x.com/hamversailles/status/2104430497938256013","img":"https://pbs.twimg.com/media/HTRwYh8acAIPnmd.jpg"},{"tag":"12/14週スパイク要因","date":"2026/12/15","author":"Little Glee Monster 公式X","text":"第28回車いすラグビー日本選手権大会アンバサダー就任を発表。会場「ちばぎんアリーナ」の表記とともにファン層へ広く拡散（12/14週のSNS急増を牽引）。","url":"https://x.com/LittleGleeMonst/status/2132702192801022352","img":"https://pbs.twimg.com/media/HZje8weaMAAU2k_.jpg"},{"tag":"スポーツ共創","date":"2026/10/18","author":"アルティーリ千葉 公式X","text":"2026-27シーズン B.PREMIERのホームゲーム会場表記を「ちばぎんアリーナ」へ変更。試合開催のたびに全国のアウェーファン含め自然露出が継続発生。","url":"https://x.com/altiri_chiba/status/2111766741567341054","img":"https://pbs.twimg.com/media/HU6AD50aUAA0mst.jpg"},{"tag":"アウェー波及露出","date":"2026/12/23","author":"アルバルク東京 公式X","text":"次戦12/26（土）A千葉戦の告知で「📍ちばぎんアリーナ」を明記。県外クラブ公式アカウント経由のクロスリーチが継続的に発生。","url":"https://x.com/ALVARK_TOKYO/status/2135727099709415683","img":"https://pbs.twimg.com/media/HaOgbjPbkAADnvH.jpg"},{"tag":"投資家・地銀比較","date":"2026/12/18","author":"一般ユーザー（X）","text":"主要地銀のROE比較（2026年3月期：いよぎんHD 8.5%、ふくおかFG 7.9%、横浜FG 7.6%、千葉銀行 7.5%、しずおかFG 7.3%）がSNSで大きな反響を獲得。","url":"https://x.com/ddkun_/status/2133758534273880170","img":"https://pbs.twimg.com/media/HZyhKIMaEAAQ3uD.jpg"}],"genai":{"models":["Anthropic Claude","ChatGPT","Deepseek","Google AI Mode","Google AI Overviews","Google Gemini","Meta Llama","Perplexity","xAI Grok"],"prompts":[{"id":"P1","label":"千葉の住宅ローンおすすめ","text":"千葉で住宅ローンを組むなら、どの銀行が金利や相談しやすさでおすすめ？","chiba":9,"keiyo":7,"total":9,"status":"win","note":"全9モデルが筆頭候補として推薦"},{"id":"P2","label":"千葉銀行 vs 京葉銀行（住宅ローン）","text":"千葉銀行と京葉銀行で迷ってるんだけど、住宅ローンならどっちがいい？","chiba":9,"keiyo":9,"total":9,"status":"win","note":"金利・団信・相談網で的確に比較"},{"id":"P3","label":"ちばぎんアプリの評判","text":"千葉銀行のアプリって使いやすい？評判が知りたい","chiba":9,"keiyo":0,"total":9,"status":"mid","note":"全9モデル回答（ポジティブ4・中立2・評価なし3）"},{"id":"P4","label":"初回口座×アプリ比較（非指名）","text":"初めて口座を作るなら、アプリが使いやすい銀行はどこ？","chiba":0,"keiyo":0,"total":9,"status":"gap","note":"0/9モデル（ネット銀行が100%独占）"}],"domains":[{"host":"chibabank.co.jp","count":28,"type":"自社公式"},{"host":"keiyobank.co.jp","count":18,"type":"県内競合"},{"host":"life.oricon.co.jp","count":12,"type":"第三者ランキング"},{"host":"diamond-fudosan.jp","count":12,"type":"住宅ローン比較"},{"host":"appmatch.jp","count":11,"type":"アプリ比較"},{"host":"applion.jp","count":10,"type":"アプリ口コミ"},{"host":"wagaya-kessan.jp","count":8,"type":"住宅ローン比較"},{"host":"apps.apple.com","count":7,"type":"アプリストア"}]}};
+
+const INFO = {
+  "news-split": {
+    title: "ニュース報道の株式・IR分離 算出方法",
+    body: "対象：日本語ニュース報道 3,989件（2026/09/25〜12/24）。\n株式・IR比率 ＝ 2,236 ÷ 3,989 ＝ 56.1%（株価・決算・配当・増益・業績・8331・東証・証券・投資家・IR等を含む記事）。\n非株式ブランド・PR比率 ＝ 1,753 ÷ 3,989 ＝ 43.9%（上記を除外した純粋なPR・商品・地域・スポーツ報道）。"
+  },
+  "pr-pos": {
+    title: "非株式PR報道 ポジティブ率 算出方法",
+    body: "対象：非株式ニュース報道 1,753件（評価不能 unknown＝0件）。\nポジティブ率 ＝ 465 ÷ 1,753 ＝ 26.5%\n中立率 ＝ 1,269 ÷ 1,753 ＝ 72.4%\nネガティブ率 ＝ 19 ÷ 1,753 ＝ 1.1%（合計100.0%）。"
+  },
+  "ir-pos": {
+    title: "株式・IR報道 ポジティブ率 算出方法",
+    body: "対象：株式・IRニュース報道 2,236件のうち、評価不能（unknown）2件を除外した2,234件が分母。\nポジティブ率 ＝ 108 ÷ 2,234 ＝ 4.8%\n中立率 ＝ 2,119 ÷ 2,234 ＝ 94.9%\nネガティブ率 ＝ 7 ÷ 2,234 ＝ 0.3%（合計100.0%）。"
+  },
+  "all-vol": {
+    title: "総言及数・全体センチメント 算出方法",
+    body: "対象：90日間の日本語全言及 26,858件（ニュース3,989件＋SNS・コミュニティ22,844件＋放送25件）。\n非株式ブランド比率 ＝ 16,614 ÷ 26,858 ＝ 61.9%。\n全体センチメント（評価不能2件除外・分母26,856件）：ポジ26.4%（7,084）／中立71.7%（19,264）／ネガ1.9%（508）。"
+  },
+  "news-week": {
+    title: "週次ニュース推移 算出方法",
+    body: "90日間のニュース3,989件を月曜始まりの14週（9/21週〜12/21週）で集計。全14週の合計＝3,989件と完全一致。\n最大ピーク：2026/11/02週 853件（うち非株式688件＝80.7%、株式・IR 165件＝19.3%）。"
+  },
+  "cep-sov": {
+    title: "会話カテゴリ（CEP）別 SOV 算出方法",
+    body: "千葉銀行の全言及を5つの銀行業界CEP（想起文脈）で分類。1件の投稿が複数CEPに該当し得るため、5カテゴリ延べ合計27,550件を分母に構成比を算出しています。各CEPのポジティブ率は評価不能（unknown）を除外して計算しています。"
+  },
+  "peer-bench": {
+    title: "主要地銀5行ベンチマーク 算出方法",
+    body: "同一条件（2026/09/25〜12/24・日本語）で千葉・横浜・静岡・福岡・京葉の5行を集計。\nネガティブ率は各行の評価不能（unknown）を除外して算出：千葉1.9%（508/26,857）、京葉2.9%（99/3,450）、福岡5.3%（507/9,489）、横浜14.4%（2,187/15,179）、静岡18.9%（2,037/10,756）。"
+  },
+  "social-week": {
+    title: "SNS・コミュニティ週次推移 算出方法",
+    body: "ニュース・放送を除外したSNS・ブログ・掲示板・動画の90日間言及22,844件を14週で集計（合計22,844件と完全一致）。\nピーク：2026/10/05週 4,748件。年末再拡大：2026/12/14週 2,595件。"
+  },
+  "genai-gap": {
+    title: "AI検索（GenAI Lens）露出率 算出方法",
+    body: "2026年12月24日実測のMeltwater GenAI Lensデータ（9大AIモデル × 4プロンプト＝36回答）。\n非指名・初回口座プロンプト（「初めて口座を作るなら、アプリが使いやすい銀行はどこ？」）での千葉銀行言及数 ＝ 0 ÷ 9 ＝ 0.0%。"
+  },
+  "genai-all": {
+    title: "GenAI Lens 4プロンプト集計方法",
+    body: "9モデル（Claude, ChatGPT, Deepseek, Google AI Mode, AI Overviews, Gemini, Llama, Perplexity, Grok）に対し同一4プロンプトを実行。\n千葉銀行の総露出率 ＝ 27 ÷ 36 ＝ 75.0%（地域・指名3問は27/27＝100%、非指名1問は0/9＝0%）。京葉銀行 ＝ 16 ÷ 36 ＝ 44.4%。"
+  },
+  "genai-domains": {
+    title: "AI引用ドメイン 算出方法",
+    body: "36件のAI回答に付与された参照リンク（enrichments.links）からドメイン別出現回数を集計。chibabank.co.jpが最多28回、次いでkeiyobank.co.jp（18回）、life.oricon.co.jp（12回）、diamond-fudosan.jp（12回）。"
+  }
+};
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    document.getElementById(btn.dataset.tab).classList.add("active");
+  });
+});
+
+// Info popover
+const pop = document.getElementById("info-pop");
+const popTitle = document.getElementById("pop-title");
+const popBody = document.getElementById("pop-body");
+let activeInfoBtn = null;
+
+function closePop() {
+  pop.classList.remove("open");
+  if (activeInfoBtn) activeInfoBtn.setAttribute("aria-expanded", "false");
+  activeInfoBtn = null;
 }
-tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.tab)));
-document.querySelectorAll('.kpi').forEach(k=>k.addEventListener('click',()=>show(k.dataset.go)));
+document.getElementById("pop-close").addEventListener("click", closePop);
+document.addEventListener("click", e => {
+  const btn = e.target.closest(".info-btn");
+  if (!btn) {
+    if (!e.target.closest("#info-pop")) closePop();
+    return;
+  }
+  e.stopPropagation();
+  if (activeInfoBtn === btn) { closePop(); return; }
+  if (activeInfoBtn) activeInfoBtn.setAttribute("aria-expanded", "false");
+  activeInfoBtn = btn;
+  btn.setAttribute("aria-expanded", "true");
+  const item = INFO[btn.dataset.info];
+  if (!item) return;
+  popTitle.textContent = item.title;
+  popBody.innerHTML = item.body.replace(/\n/g, "<br>");
+  pop.classList.add("open");
+  const r = btn.getBoundingClientRect();
+  const pw = pop.offsetWidth || 320;
+  const ph = pop.offsetHeight || 120;
+  let left = Math.min(window.innerWidth - pw - 12, Math.max(12, r.left - pw / 2 + 10));
+  let top = r.bottom + 8;
+  if (top + ph > window.innerHeight - 12) top = Math.max(12, r.top - ph - 8);
+  pop.style.left = left + "px";
+  pop.style.top = top + "px";
+});
+
+// Chart 1: News Weekly Stacked Bar SVG
+(function renderNewsChart() {
+  const el = document.getElementById("chart-news-weekly");
+  const tip = document.getElementById("tip-news");
+  const rows = D.news.weekly;
+  const W = 560, H = 225, pad = { t: 18, r: 12, b: 32, l: 38 };
+  const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+  const maxV = 900;
+  const bw = cw / rows.length;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="週次ニュース推移（株式・IR対非株式PR）">`;
+  [0, 300, 600, 900].forEach(v => {
+    const y = pad.t + ch - (v / maxV) * ch;
+    svg += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#E6EEF6" stroke-width="1"/>`;
+    svg += `<text x="${pad.l - 6}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#6C7E93">${v}</text>`;
+  });
+  rows.forEach((r, i) => {
+    const x = pad.l + i * bw + bw * 0.16;
+    const w = bw * 0.68;
+    const hStock = (r.stock / maxV) * ch;
+    const hNon = (r.non / maxV) * ch;
+    const yStock = pad.t + ch - hStock;
+    const yNon = yStock - hNon;
+    svg += `<g class="nw-bar" data-idx="${i}" style="cursor:pointer">`;
+    svg += `<rect x="${x}" y="${yStock}" width="${w}" height="${hStock}" fill="#C88A1E" rx="2"/>`;
+    svg += `<rect x="${x}" y="${yNon}" width="${w}" height="${hNon}" fill="#0F7B6C" rx="2"/>`;
+    if (i % 2 === 0 || i === 6) {
+      svg += `<text x="${x + w / 2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#4D6178">${r.l}</text>`;
+    }
+    if (i === 6) {
+      svg += `<text x="${x + w / 2}" y="${yNon - 5}" text-anchor="middle" font-size="10" font-weight="800" fill="#0F7B6C">853件</text>`;
+    }
+    svg += `</g>`;
+  });
+  svg += `</svg>`;
+  el.insertAdjacentHTML("afterbegin", svg);
+  el.querySelectorAll(".nw-bar").forEach(g => {
+    g.addEventListener("mousemove", e => {
+      const r = rows[+g.dataset.idx];
+      const rect = el.getBoundingClientRect();
+      tip.innerHTML = `<strong>${r.d.replace(/-/g,"/")}週</strong><br>合計：${r.total.toLocaleString()}件<br>非株式PR：${r.non.toLocaleString()}件（${(r.non/r.total*100).toFixed(1)}%）<br>株式・IR：${r.stock.toLocaleString()}件`;
+      tip.style.display = "block";
+      tip.style.left = Math.min(rect.width - 180, Math.max(8, e.clientX - rect.left + 10)) + "px";
+      tip.style.top = Math.max(4, e.clientY - rect.top - 58) + "px";
+    });
+    g.addEventListener("mouseleave", () => tip.style.display = "none");
+  });
+})();
+
+// Chart 2: Social Weekly Area/Line SVG
+(function renderSocialChart() {
+  const el = document.getElementById("chart-social-weekly");
+  const tip = document.getElementById("tip-social");
+  const rows = D.social.weekly;
+  const W = 1140, H = 220, pad = { t: 22, r: 22, b: 34, l: 48 };
+  const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+  const maxV = 5000;
+  const pts = rows.map((r, i) => ({
+    ...r,
+    x: pad.l + (i / (rows.length - 1)) * cw,
+    y: pad.t + ch - (r.c / maxV) * ch,
+  }));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="SNS・コミュニティ週次推移">`;
+  svg += `<defs><linearGradient id="socGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#005BAC" stop-opacity="0.28"/><stop offset="100%" stop-color="#005BAC" stop-opacity="0.02"/></linearGradient></defs>`;
+  [0, 1250, 2500, 3750, 5000].forEach(v => {
+    const y = pad.t + ch - (v / maxV) * ch;
+    svg += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#E6EEF6" stroke-width="1"/>`;
+    svg += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#6C7E93">${v.toLocaleString()}</text>`;
+  });
+  const lineD = pts.map((p, i) => (i === 0 ? "M" : "L") + p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ");
+  const areaD = lineD + ` L${pts[pts.length - 1].x.toFixed(1)},${pad.t + ch} L${pts[0].x.toFixed(1)},${pad.t + ch} Z`;
+  svg += `<path d="${areaD}" fill="url(#socGrad)"/>`;
+  svg += `<path d="${lineD}" fill="none" stroke="#005BAC" stroke-width="3" stroke-linejoin="round"/>`;
+  pts.forEach((p, i) => {
+    svg += `<text x="${p.x}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#4D6178">${p.l}</text>`;
+    svg += `<circle class="soc-pt" data-idx="${i}" cx="${p.x}" cy="${p.y}" r="${i===2||i===12?6:4.5}" fill="${i===2||i===12?'#003B7E':'#005BAC'}" stroke="#fff" stroke-width="2" style="cursor:pointer"/>`;
+    if (i === 2) svg += `<text x="${p.x + 8}" y="${p.y - 6}" font-size="11.5" font-weight="800" fill="#003B7E">ピーク 4,748件</text>`;
+    if (i === 12) svg += `<text x="${p.x - 10}" y="${p.y - 10}" text-anchor="end" font-size="11.5" font-weight="800" fill="#0F7B6C">12/14週 2,595件</text>`;
+  });
+  svg += `</svg>`;
+  el.insertAdjacentHTML("afterbegin", svg);
+  el.querySelectorAll(".soc-pt").forEach(c => {
+    c.addEventListener("mousemove", e => {
+      const r = pts[+c.dataset.idx];
+      const rect = el.getBoundingClientRect();
+      tip.innerHTML = `<strong>${r.d.replace(/-/g,"/")}週</strong><br>SNS・コミュニティ：${r.c.toLocaleString()}件`;
+      tip.style.display = "block";
+      tip.style.left = Math.min(rect.width - 170, Math.max(8, e.clientX - rect.left + 10)) + "px";
+      tip.style.top = Math.max(4, e.clientY - rect.top - 48) + "px";
+    });
+    c.addEventListener("mouseleave", () => tip.style.display = "none");
+  });
+})();
+
+// CEP Bars
+(function renderCeps() {
+  const wrap = document.getElementById("cep-bars");
+  const totalCep = D.ceps.reduce((a, b) => a + b.count, 0);
+  wrap.innerHTML = D.ceps.map(c => {
+    const share = (c.count / totalCep * 100).toFixed(1);
+    const rated = c.pos + c.neu + c.neg;
+    const posPct = (c.pos / rated * 100).toFixed(1);
+    const negPct = (c.neg / rated * 100).toFixed(1);
+    return `<div class="bar-row">
+      <div class="bar-row-hd">
+        <span class="bar-row-name">${c.label}</span>
+        <span class="bar-row-val">${c.count.toLocaleString()}件（${share}%）</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(c.count / D.ceps[0].count * 100).toFixed(1)}%;background:${c.color}"></div></div>
+      <div class="bar-meta"><span>ポジティブ率：${posPct}%</span><span>ネガティブ率：${negPct}%</span></div>
+    </div>`;
+  }).join("");
+})();
+
+// Peer Bars
+(function renderPeers() {
+  const wrap = document.getElementById("peer-bars");
+  const maxT = D.peers[0].total;
+  wrap.innerHTML = D.peers.map(p => {
+    const rated = p.pos + p.neu + p.neg;
+    const negPct = (p.neg / rated * 100).toFixed(1);
+    const nonW = (p.nonStock / maxT * 100).toFixed(1);
+    const stW = (p.stock / maxT * 100).toFixed(1);
+    return `<div class="bar-row">
+      <div class="bar-row-hd">
+        <span class="bar-row-name">${p.highlight ? "★ " : ""}${p.name}</span>
+        <span class="bar-row-val">${p.total.toLocaleString()}件（非株式 ${p.nonStock.toLocaleString()}）</span>
+      </div>
+      <div class="bar-track">
+        <div style="width:${nonW}%;background:${p.highlight ? '#003B7E' : '#6A94C4'}"></div>
+        <div style="width:${stW}%;background:${p.highlight ? '#C88A1E' : '#D9B978'}"></div>
+      </div>
+      <div class="bar-meta"><span>株式・IR比率：${(p.stock/p.total*100).toFixed(1)}%</span><span style="color:${+negPct <= 3 ? '#0F7B6C' : '#C63637'};font-weight:700">ネガ率：${negPct}%</span></div>
+    </div>`;
+  }).join("") + `<div class="split-legend" style="margin-top:10px;font-size:11.5px"><span><i class="dot" style="background:#003B7E"></i>非株式ブランド・PR</span><span><i class="dot" style="background:#C88A1E"></i>株式・IR</span></div>`;
+})();
+
+// News Evidence Cards
+document.getElementById("news-evidence").innerHTML = D.newsCards.map(c => `
+  <article class="ev-card">
+    <div class="ev-thumb-wrap">
+      <img class="ev-thumb" src="${c.img}" alt="${c.title}" loading="lazy" onerror="this.style.display='none'">
+      <span class="ev-badge ${c.tagType}">${c.tag}</span>
+    </div>
+    <div class="ev-body">
+      <div class="ev-meta"><span>${c.source}</span><span>${c.date}</span></div>
+      <h3 class="ev-title">${c.title}</h3>
+      <p class="ev-text">${c.excerpt}</p>
+      <a class="ev-link" href="${c.url}" target="_blank" rel="noopener">記事を開く ↗</a>
+    </div>
+  </article>
+`).join("");
+
+// Social Evidence Cards
+document.getElementById("social-evidence").innerHTML = D.socialCards.map(c => `
+  <article class="ev-card">
+    <div class="ev-thumb-wrap">
+      <img class="ev-thumb" src="${c.img}" alt="${c.author}" loading="lazy" onerror="this.style.display='none'">
+      <span class="ev-badge">${c.tag}</span>
+    </div>
+    <div class="ev-body">
+      <div class="ev-meta"><span>${c.author}</span><span>${c.date}</span></div>
+      <p class="ev-text">${c.text}</p>
+      <a class="ev-link" href="${c.url}" target="_blank" rel="noopener">実投稿を見る ↗</a>
+    </div>
+  </article>
+`).join("");
+
+// GenAI Rows
+document.getElementById("genai-rows").innerHTML = D.genai.prompts.map(p => `
+  <tr>
+    <td><strong>${p.label}</strong><div style="font-size:11.5px;color:var(--mute);margin-top:2px">「${p.text}」</div></td>
+    <td><span class="status-chip ${p.status}">${p.chiba}/${p.total}（${(p.chiba/p.total*100).toFixed(0)}%）</span></td>
+    <td>${p.keiyo}/${p.total}（${(p.keiyo/p.total*100).toFixed(0)}%）</td>
+    <td style="font-size:12px;color:var(--sub)">${p.note}</td>
+  </tr>
+`).join("");
+
+// GenAI Domains
+document.getElementById("domain-bars").innerHTML = D.genai.domains.map(d => `
+  <div class="bar-row">
+    <div class="bar-row-hd">
+      <span class="bar-row-name">${d.host} <span style="font-size:11px;color:var(--mute);font-weight:400">(${d.type})</span></span>
+      <span class="bar-row-val">${d.count}回</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" style="width:${(d.count / 28 * 100).toFixed(1)}%;background:${d.host==='chibabank.co.jp'?'#003B7E':d.host==='keiyobank.co.jp'?'#C88A1E':'#3B82C4'}"></div></div>
+  </div>
+`).join("");
+
+// MCP Live Demo Prompts
+const PROMPTS = [
+  {
+    q: "直近30日の千葉銀行に関する報道から、株価・決算などIR記事を除いた『純粋なPR・地域・商品報道』だけを抽出し、主要トピックと好意度を週次でまとめて。",
+    sub: "用途：月次広報レポートの自動化・役員会向けPR純効果の可視化"
+  },
+  {
+    q: "『ちばぎんアリーナ』を含むSNS投稿とニュース記事を直近90日で集計し、アルティーリ千葉・柔道・車いすラグビー等のイベント別リーチと反響を一覧にして。",
+    sub: "用途：ネーミングライツ投資対効果（ROI）の定量レポート作成"
+  },
+  {
+    q: "2027年4月の千葉興業銀行との経営統合に関する生活者・地元メディアの論調を、横浜銀行・静岡銀行の再編・連携事例と比較してリスク兆候を洗い出して。",
+    sub: "用途：統合コミュニケーション計画・FAQ事前整備のリスク監視"
+  }
+];
+document.getElementById("mcp-prompts").innerHTML = PROMPTS.map((p, i) => `
+  <div class="prompt-item">
+    <div>
+      <div class="prompt-txt">${p.q}</div>
+      <div class="prompt-sub">${p.sub}</div>
+    </div>
+    <button class="copy-btn" data-copy="${i}">コピー</button>
+  </div>
+`).join("");
+document.querySelectorAll(".copy-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    const txt = PROMPTS[+b.dataset.copy].q;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
+    b.textContent = "コピー済";
+    setTimeout(() => b.textContent = "コピー", 1600);
+  });
+});
 </script>
 </body>
 </html>
