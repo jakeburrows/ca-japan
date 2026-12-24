@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>成田空港免税店 Fa-So-La インバウンド・リテール会話分析（90日）｜NAAリテイリング サンプル</title>
+<style>
+:root{--navy:#0B1F3A;--navy2:#16345C;--gold:#B8975A;--gold2:#D8C39A;--ivory:#F7F3EA;--paper:#FFFDF9;--ink:#1B2330;--muted:#66707F;--line:#E4DCCB;--pos:#2E7D6B;--neu:#A9A49A;--neg:#9E3B3B;
+--serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Times New Roman",serif;
+--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+.top{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+.top-in{max-width:1180px;margin:0 auto;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:16px;min-width:0}
+.brand .wm{font-family:var(--serif);font-size:26px;letter-spacing:.22em;color:#fff;white-space:nowrap}
+.brand .wm span{color:var(--gold2)}
+.brand .co{border-left:1px solid rgba(216,195,154,.45);padding-left:16px;font-size:12px;letter-spacing:.08em;color:var(--gold2);line-height:1.4}
+.brand .co b{display:block;color:#fff;font-weight:500;font-size:13px}
+.marks{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.sample{border:1px solid var(--gold);color:var(--gold2);font-size:11px;letter-spacing:.2em;padding:2px 9px}
+.pw{font-size:10.5px;color:rgba(255,255,255,.62);letter-spacing:.04em}.pw b{color:rgba(255,255,255,.9);font-weight:600}
+.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);color:#fff}
+.hero-in{max-width:1180px;margin:0 auto;padding:44px 28px 40px;display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:end}
+.eyebrow{font-size:12px;letter-spacing:.28em;color:var(--gold2);margin:0 0 14px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:38px;line-height:1.35;margin:0 0 16px;letter-spacing:.04em}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p.lead{margin:0;color:rgba(255,255,255,.82);font-size:15px;max-width:620px}
+.hero .period{margin-top:18px;font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.06em}
+.pass{background:var(--paper);color:var(--ink);border-top:4px solid var(--gold);padding:20px 22px;position:relative}
+.pass:before,.pass:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--navy2);top:50%}
+.pass:before{left:-9px}.pass:after{right:-9px}
+.pass .ph{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.22em;color:var(--gold);border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:12px}
+.pass .big{font-family:var(--serif);font-size:46px;line-height:1;color:var(--navy)}
+.pass .big small{font-size:15px;margin-left:4px;color:var(--muted)}
+.pass .pl{font-size:12.5px;color:var(--muted);margin-top:6px}
+.pass .prow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+.pass .prow b{display:block;font-family:var(--serif);font-size:22px;color:var(--navy);font-weight:500}
+.pass .prow span{font-size:11.5px;color:var(--muted)}
+.tabs{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs-in{max-width:1180px;margin:0 auto;padding:0 28px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs-in::-webkit-scrollbar{display:none}
+[role=tab]{background:none;border:0;border-bottom:3px solid transparent;padding:16px 18px 13px;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap;letter-spacing:.06em}
+[role=tab][aria-selected=true]{color:var(--navy);border-bottom-color:var(--gold);font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:36px 28px 20px}
+section.panel[hidden]{display:none}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin:0 0 6px}
+.sec-h h2{font-family:var(--serif);font-weight:500;font-size:26px;margin:0;color:var(--navy);letter-spacing:.04em}
+.sec-h .no{font-family:var(--serif);color:var(--gold);font-size:14px;letter-spacing:.2em}
+.sec-sub{color:var(--muted);font-size:13.5px;margin:0 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.kpi{background:var(--paper);border:1px solid var(--line);padding:20px 20px 18px;position:relative}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.kpi .kl{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.kpi .kv{font-family:var(--serif);font-size:40px;line-height:1.15;color:var(--navy);margin-top:6px}
+.kpi .kv small{font-size:15px;color:var(--muted);margin-left:3px}
+.kpi .kn{font-size:12px;color:var(--muted);margin-top:4px}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.box{background:var(--paper);border:1px solid var(--line);padding:22px 22px 18px;min-width:0}
+.box h3{margin:0 0 4px;font-size:16px;color:var(--navy);font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.box .bs{font-size:12px;color:var(--muted);margin:0 0 12px}
+.chart{width:100%}
+.chart svg{display:block;max-width:100%}
+.grid line{stroke:#ECE5D6}.axis{stroke:#CFC4AC}.ax{font-size:11px;fill:var(--muted);font-family:var(--sans)}.axpeak{fill:var(--navy);font-weight:700}
+.area{fill:rgba(184,151,90,.18)}.line{fill:none;stroke:var(--navy);stroke-width:2.2}
+.dot{fill:var(--paper);stroke:var(--navy);stroke-width:2}.dot.peak{fill:var(--gold);stroke:var(--navy)}.dot.partial{stroke-dasharray:2 2}
+.peaklab{font-size:12px;font-weight:700;fill:var(--navy)}
+.note{font-size:11.5px;color:var(--muted);margin-top:8px}
+.sbar{display:flex;height:18px;width:100%;overflow:hidden;margin:14px 0 12px}
+.sbar .pos,.sw.pos{background:var(--pos)}.sbar .neu,.sw.neu{background:var(--neu)}.sbar .neg,.sw.neg{background:var(--neg)}
+.slegend{display:flex;flex-direction:column;gap:8px}
+.sleg{display:flex;align-items:center;gap:8px;font-size:13.5px}.sleg b{margin-left:auto;font-family:var(--serif);font-size:18px;color:var(--navy)}
+.sw{width:10px;height:10px;display:inline-block}
+.sowhat{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sw-card{padding:18px 20px;border:1px solid var(--line);background:#FBF8F1}
+.sw-card.now{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sw-card .lbl{font-size:11px;letter-spacing:.24em;color:var(--gold);margin-bottom:6px}
+.sw-card p{margin:0;font-size:14.5px}
+.takeaway{margin:26px 0 0;padding:14px 18px;border-left:3px solid var(--gold);background:#FBF8F1;font-size:14.5px}
+.cat{margin-bottom:16px}
+.cat-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px}
+.cat-v{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.cat-v b{font-family:var(--serif);font-size:20px;color:var(--navy);font-weight:500}.cat-v small{color:var(--muted);font-size:12px}
+.cat-t{height:10px;background:#EFE9DB;margin-top:6px}.cat-t span{display:block;height:100%;background:var(--navy2)}
+.cat:nth-child(1) .cat-t span{background:var(--gold)}
+.cep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.cep{border:1px solid var(--line);background:var(--paper);padding:18px}
+.cep .tag{font-size:10.5px;letter-spacing:.2em;color:var(--gold)}
+.cep h4{margin:6px 0 6px;font-family:var(--serif);font-weight:500;font-size:18px;color:var(--navy)}
+.cep p{margin:0;font-size:13px;color:var(--muted)}
+.cep .cv{font-family:var(--serif);font-size:30px;color:var(--navy);margin-top:8px}
+.aud{display:grid;grid-template-columns:1fr 1.2fr;gap:20px}
+.aud-big{font-family:var(--serif);font-size:64px;line-height:1;color:var(--navy)}
+.aud-big small{font-size:22px;color:var(--gold)}
+.stack{display:flex;height:26px;margin:16px 0 10px;overflow:hidden}
+.stack span{display:block;height:100%}
+.aud-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:13.5px}
+.aud-list div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:4px 0}
+.out{display:grid;grid-template-columns:26px minmax(0,1.3fr) minmax(0,1.4fr) 40px;align-items:center;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px solid #F0EBDD}
+.out-r{font-family:var(--serif);color:var(--gold)}
+.out-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.out-b{height:8px;background:#EFE9DB}.out-b i{display:block;height:100%;background:var(--navy2)}
+.out-c{text-align:right;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s;min-width:0}
+.card:hover{box-shadow:0 8px 24px rgba(11,31,58,.12);transform:translateY(-2px)}
+.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy),var(--navy2));overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center;color:var(--gold2);font-family:var(--serif);letter-spacing:.2em;font-size:14px}
+.thumb.noimg .thumb-fb{display:flex}
+.card-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-k{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.kind{border:1px solid var(--gold);color:#8a6d34;padding:0 6px;font-size:10.5px;letter-spacing:.1em}
+.sent{margin-left:auto}.sent.positive{color:var(--pos)}.sent.negative{color:var(--neg)}
+.card-t{font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-m{font-size:11.5px;color:var(--muted);margin-top:auto}
+.card-l{font-size:12px;color:var(--navy);letter-spacing:.04em}
+.sub-h{font-family:var(--serif);font-size:19px;color:var(--navy);margin:30px 0 14px;font-weight:500}
+.prompts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prompt{background:var(--navy);color:#fff;padding:20px;position:relative}
+.prompt .pn{font-family:var(--serif);color:var(--gold2);font-size:12px;letter-spacing:.22em}
+.prompt p{margin:10px 0 0;font-size:14px;line-height:1.7}
+.prompt .pu{margin-top:12px;font-size:11.5px;color:rgba(255,255,255,.6)}
+footer{background:var(--navy);color:rgba(255,255,255,.82);margin-top:48px;border-top:3px solid var(--gold)}
+.foot-in{max-width:1180px;margin:0 auto;padding:36px 28px;display:grid;grid-template-columns:1fr 1.4fr;gap:36px}
+footer h3{font-family:var(--serif);font-weight:500;color:var(--gold2);font-size:17px;margin:0 0 10px;letter-spacing:.06em}
+footer ul{margin:0;padding-left:18px;font-size:13.5px}footer li{margin-bottom:6px}
+footer p{font-size:13px;margin:0 0 8px}
+.foot-b{border-top:1px solid rgba(216,195,154,.3);max-width:1180px;margin:0 auto;padding:14px 28px 22px;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.6);gap:10px;flex-wrap:wrap}
+.info{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1px solid currentColor;background:transparent;color:var(--gold);font-size:11px;line-height:1;cursor:pointer;padding:0;vertical-align:middle;font-family:var(--sans);opacity:.9}
+.info:hover,.info[aria-expanded=true]{opacity:1;background:rgba(184,151,90,.15)}
+.infopop{position:absolute;z-index:100;background:#fff;color:var(--ink);border:1px solid var(--gold);box-shadow:0 10px 30px rgba(11,31,58,.18);padding:14px 34px 14px 16px;font-size:12.5px;line-height:1.7}
+.infopop-t{font-weight:700;color:var(--navy);margin-bottom:4px}
+.infopop code{font-size:11.5px;background:#F4EFE4;padding:1px 4px;word-break:break-all}
+.infopop-x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted)}
+.ctip{position:absolute;z-index:90;background:var(--navy);color:#fff;font-size:12px;padding:6px 10px;pointer-events:none;white-space:nowrap}
+@media (max-width:900px){.hero-in,.grid2,.aud,.foot-in{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.cards,.prompts,.cep-grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:30px}}
+@media (max-width:560px){.top-in{padding:14px 16px}.brand .wm{font-size:20px;letter-spacing:.16em}.brand .co{display:none}.hero-in,main,.foot-in,.foot-b{padding-left:16px;padding-right:16px}.tabs-in{padding:0 8px}[role=tab]{padding:13px 10px 10px;font-size:13px}.kpis,.sowhat{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:14px}.kpi .kv{font-size:30px}.cards,.prompts,.cep-grid{grid-template-columns:1fr}.hero h1{font-size:25px}.aud-list{grid-template-columns:1fr}.box{padding:16px}.pass .big{font-size:40px}.out{grid-template-columns:22px minmax(0,1.6fr) minmax(0,1fr) 34px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <div class="brand"><div class="wm">Fa-So-La<span> SHOPS</span></div><div class="co"><b>NAAリテイリング株式会社</b>経営計画部 経営企画課 向け</div></div>
+  <div class="marks"><span class="sample">サンプル</span><span class="pw">Powered by <b>Meltwater</b></span></div>
+</div></header>
+<div class="hero"><div class="hero-in">
+  <div>
+    <p class="eyebrow">INBOUND RETAIL INTELLIGENCE ・ 90 DAYS</p>
+    <h1>成田の免税店は、<em>旅のどこで</em><br>語られているか。</h1>
+    <p class="lead">Fa-So-La・成田空港免税店に関する会話を、訪日客の購買シーン（カテゴリー・エントリー・ポイント）ごとに整理しました。インバウンド動向の把握と、販売・販促企画の検討材料としてご覧いただけます。</p>
+    <div class="period">対象期間：2026/09/25 – 2026/12/24（JST・90日間）｜データ：Meltwater</div>
+  </div>
+  <div class="pass">
+    <div class="ph"><span>BOARDING PASS</span><span>NRT RETAIL</span></div>
+    <div class="pl">期間中の総言及数 <button type="button" class="info" aria-expanded="false" aria-label="総言及数の計算方法" data-title="総言及数" data-info="計算式：検索条件に一致した公開オンライン上の言及件数（Meltwater metrics.count）<br>値：416件<br>週次バケットの合計：416件（一致）">ⓘ</button></div>
+    <div class="big" id="heroTotal"></div>
+    <div class="prow"><div><b id="heroChina"></b><span>中国語圏プラットフォームの言及 <button type="button" class="info" aria-expanded="false" aria-label="中国語圏プラットフォームの言及の計算方法" data-title="中国語圏プラットフォームの言及" data-info="計算式：（WeChat＋小紅書＋微博＋抖音の言及数）÷ 総言及数<br>分子：WeChat 103＋小紅書（RED） 49＋微博（Weibo） 2＋抖音（Douyin） 1 ＝ 155件<br>分母：416件<br>結果：37.3%">ⓘ</button></span></div><div><b id="heroPeak"></b><span>最多週 <button type="button" class="info" aria-expanded="false" aria-label="最多週の計算方法" data-title="最多週" data-info="計算式：週次バケットのうち言及数が最大の週<br>最大値：2026/09/28週 73件">ⓘ</button></span></div></div>
+  </div>
+</div></div>
+<nav class="tabs" aria-label="レポート内ナビゲーション"><div class="tabs-in" role="tablist">
+  <button role="tab" data-key="overview" aria-controls="p-overview">概況</button>
+  <button role="tab" data-key="cep" aria-controls="p-cep">購買シーン別シェア</button>
+  <button role="tab" data-key="inbound" aria-controls="p-inbound">訪日客の声・メディア</button>
+  <button role="tab" data-key="evidence" aria-controls="p-evidence">注目コンテンツ</button>
+  <button role="tab" data-key="mcp" aria-controls="p-mcp">MCPライブデモ</button>
+</div></nav>
+<main>
+<section class="panel" id="p-overview" role="tabpanel">
+  <div class="sec-h"><span class="no">01</span><h2>90日間の概況</h2></div>
+  <p class="sec-sub">言及量の推移と評価の傾向</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="box"><h3>週次の言及数推移</h3><p class="bs">月曜始まりの暦週（JST）。* は部分週</p><div class="chart" id="trend"></div><div class="note">* 9/21週は9/25から、12/21週は12/24までの部分週です。</div></div>
+    <div class="box"><h3>センチメント構成 <button type="button" class="info" aria-expanded="false" aria-label="センチメント構成の計算方法" data-title="センチメント構成" data-info="計算式：各感情の件数 ÷（ポジティブ＋ニュートラル＋ネガティブ）<br>ポジティブ 89件／ニュートラル 323件／ネガティブ 4件<br>分母（判定あり）：416件<br>判定なし（除外）：0件">ⓘ</button></h3><p class="bs">判定なしを除いた比率</p><div id="sent"></div>
+      <div class="note" style="margin-top:14px">ネガティブは4件のみ。免税店での購買体験そのものへの不満はほとんど見られません。</div></div>
+  </div>
+  <div class="sowhat">
+    <div class="sw-card"><div class="lbl">SO WHAT</div><p>最多は9/28週（73件）。第1ターミナル「Fa-So-La TAX FREE AKIHABARA アネックス」の9/30リニューアルオープンが、期間中もっとも大きな話題でした。</p></div>
+    <div class="sw-card now"><div class="lbl">NOW WHAT</div><p>店舗施策の話題は一過性です。継続的に語られる「お土産・限定品」「ラグジュアリー」を軸に、訪日客向けの情報発信を設計する余地があります。</p></div>
+  </div>
+</section>
+<section class="panel" id="p-cep" role="tabpanel" hidden>
+  <div class="sec-h"><span class="no">02</span><h2>購買シーン別の会話シェア</h2></div>
+  <p class="sec-sub">媒体種別ではなく、訪日客が免税店を思い浮かべる場面（カテゴリー）ごとに集計 <button type="button" class="info" aria-expanded="false" aria-label="カテゴリー別シェアの計算方法" data-title="カテゴリー別シェア" data-info="計算式：カテゴリー条件に一致する言及数 ÷ 総言及数<br>分母：416件（総言及数）<br>1件の言及が複数カテゴリーに該当する場合があるため、合計は100%になりません。媒体種別（X・ニュース等）による区分ではありません。">ⓘ</button></p>
+  <div class="grid2">
+    <div class="box"><h3>カテゴリー別シェア（総言及数に占める割合）</h3><p class="bs">カテゴリーは重複するため合計は100%になりません</p><div id="cats"></div></div>
+    <div class="box"><h3>読み解き</h3>
+      <p style="font-size:14px;margin:8px 0">会話の中心は「免税店・免税ショッピング全般」（74.8%）で、その中でも<strong>お土産・食品・限定品（65.4%）</strong>と<strong>ラグジュアリー・ブランドショップ（58.7%）</strong>の2つが大きな柱です。</p>
+      <p style="font-size:14px;margin:8px 0">一方、<strong>事前予約・ネット免税店は11.5%</strong>にとどまり、予約サイトの認知・利用は会話上まだ小さい領域です。</p>
+      <div class="takeaway">So What：訪日客は「お土産探し」と「ブランド買い」の2つの目的でFa-So-Laを語っています。</div>
+    </div>
+  </div>
+  <div class="cep-grid">
+    <div class="cep"><div class="tag">CEP 01</div><h4>帰国前のお土産探し</h4><div class="cv">65.4%</div><p>東京ばな奈、限定スイーツ、食品など。韓国語・中国語の旅行ブログでも購入品レビューが継続的に投稿されています。</p></div>
+    <div class="cep"><div class="tag">CEP 02</div><h4>ブランド品・コスメ・香水</h4><div class="cv">58.7%</div><p>エルメス等の「エルパト」ブログや、空港限定コスメの購入品投稿。公式YouTubeの香水紹介も接点になっています。</p></div>
+    <div class="cep"><div class="tag">CEP 03</div><h4>事前に予約して受け取る</h4><div class="cv">11.5%</div><p>第3ターミナルのインターネット免税予約の利用方法を紹介する韓国語ブログなど。販促で伸ばせる余地のある領域です。</p></div>
+  </div>
+</section>
+<section class="panel" id="p-inbound" role="tabpanel" hidden>
+  <div class="sec-h"><span class="no">03</span><h2>訪日客の声と掲載メディア</h2></div>
+  <p class="sec-sub">中国語圏プラットフォームでの言及と、編集メディアでの掲載状況</p>
+  <div class="aud">
+    <div class="box"><h3>中国語圏プラットフォームの言及 <button type="button" class="info" aria-expanded="false" aria-label="中国語圏プラットフォームの言及の計算方法" data-title="中国語圏プラットフォームの言及" data-info="計算式：（WeChat＋小紅書＋微博＋抖音の言及数）÷ 総言及数<br>分子：WeChat 103＋小紅書（RED） 49＋微博（Weibo） 2＋抖音（Douyin） 1 ＝ 155件<br>分母：416件<br>結果：37.3%">ⓘ</button></h3><p class="bs">WeChat・小紅書・微博・抖音の合計</p>
+      <div class="aud-big" id="cnBig"></div>
+      <div class="stack" id="cnStack"></div>
+      <div class="aud-list" id="cnList"></div>
+      <div class="takeaway">Now What：中国語圏の旅行者向けには、お土産・限定品の購入体験を軸にした情報設計が有効と考えられます。</div>
+    </div>
+    <div class="box"><h3>編集メディア掲載ランキング <button type="button" class="info" aria-expanded="false" aria-label="編集メディア掲載ランキングの計算方法" data-title="編集メディア掲載ランキング" data-info="編集系ニュース媒体の掲載件数順です。note.com / note.jp はユーザー投稿型プラットフォームのため、このランキングからは除外し、総言及数には含めています。<br>除外件数：上位10媒体内での該当なし">ⓘ</button></h3><p class="bs">編集系ニュース媒体のみ（上位10媒体）</p><div id="outs"></div>
+      <div class="note">訪日客・インバウンド旅行者の声に該当する会話：224件（53.8%）<button type="button" class="info" aria-expanded="false" aria-label="訪日客・インバウンド旅行者の声の計算方法" data-title="訪日客・インバウンド旅行者の声" data-info="計算式：該当カテゴリーの言及数 ÷ 総言及数<br>分子：224件<br>分母：416件<br>抽出条件：<code>&quot;インバウンド&quot; OR &quot;訪日&quot; OR &quot;外国人観光客&quot; OR &quot;観光客&quot; OR language:ko OR language:zh-hans OR language:zh-hant</code>">ⓘ</button></div></div>
+  </div>
+</section>
+<section class="panel" id="p-evidence" role="tabpanel" hidden>
+  <div class="sec-h"><span class="no">04</span><h2>注目コンテンツ</h2></div>
+  <p class="sec-sub">カードをクリックすると元の記事・投稿が開きます。個人の投稿者は「一般ユーザー」と表記しています。</p>
+  <div class="sub-h">ニュース記事</div><div class="cards" id="newsCards"></div>
+  <div class="sub-h">SNS・ブログ投稿</div><div class="cards" id="socialCards"></div>
+</section>
+<section class="panel" id="p-mcp" role="tabpanel" hidden>
+  <div class="sec-h"><span class="no">05</span><h2>Meltwater MCP ライブデモ用プロンプト</h2></div>
+  <p class="sec-sub">経営企画の検討テーマに合わせた質問例です。自然文で質問するだけで、最新データから回答を得られます。</p>
+  <div class="prompts">
+    <div class="prompt"><div class="pn">PROMPT 01</div><p>過去90日間の成田空港免税店（Fa-So-La）に関する会話を、「お土産・限定品」「ラグジュアリー・ブランド」「事前予約」の購買シーン別に週次で比較し、伸びているシーンを教えてください。</p><div class="pu">用途：販促企画のテーマ選定</div></div>
+    <div class="prompt"><div class="pn">PROMPT 02</div><p>韓国語・中国語で投稿された成田空港の免税店に関する旅行者の声から、よく購入されている商品と、買い物体験で繰り返し挙げられるポイントを抽出してください。</p><div class="pu">用途：訪日インバウンド客のトレンド分析</div></div>
+    <div class="prompt"><div class="pn">PROMPT 03</div><p>2026年9月30日の第1ターミナル「Fa-So-La TAX FREE AKIHABARA アネックス」リニューアル以降、店舗に関する言及がどのカテゴリー・国や地域の旅行者に広がったかを要約してください。</p><div class="pu">用途：店舗施策の効果検証</div></div>
+  </div>
+</section>
+</main>
+<footer><div class="foot-in">
+  <div><h3>今後の注目点</h3><ul>
+    <li>年末年始・春節期の訪日客によるお土産・限定品の会話量</li>
+    <li>事前予約・ネット免税店の認知が広がるか</li>
+    <li>中国語圏プラットフォームでのFa-So-La言及の推移</li>
+  </ul></div>
+  <div><h3>調査方法と出典</h3>
+    <p>Meltwater MCP（読み取り専用）で、2026/09/25〜2026/12/24（JST）の公開オンライン会話を集計しました。</p>
+    <p>検索条件：<code style="font-size:11.5px;word-break:break-all">("NAAリテイリング" OR caseSensitive:("Fa-So-La") OR "成田空港免税店") NOT ("Do-Re-Mi" OR "ドレミ" OR solfege OR crossword OR "Mi-Fa")</code></p>
+    <p>「Fa-So-La」は大文字小文字を区別して抽出し、音楽の階名（ドレミファソラ）等の無関係な言及を除外しています。カテゴリーは条件に該当する言及の総言及数に対する割合で、重複を含みます。</p>
+  </div>
+</div><div class="foot-b"><span>NAAリテイリング株式会社 経営計画部 経営企画課 向けサンプル</span><span>データ：Meltwater</span></div></footer>
+
+<script>
+
+/* ---------- shared behaviour ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => (n === null || n === undefined) ? "—" : Number(n).toLocaleString("ja-JP");
+const md = d => { const [y,m,dd] = d.split("-"); return (+m) + "/" + (+dd); };
+const ymd = d => d.replace(/-/g, "/");
+const pct1 = (n, d) => (Math.round(n / d * 1000) / 10).toFixed(1);
+
+/* info popovers */
+const pop = document.createElement("div");
+pop.className = "infopop"; pop.setAttribute("role", "dialog"); pop.hidden = true;
+document.body.appendChild(pop);
+let popBtn = null;
+function closePop(){ if(!pop.hidden){ pop.hidden = true; if(popBtn){ popBtn.setAttribute("aria-expanded","false"); } popBtn = null; } }
+function openPop(btn){
+  if (popBtn === btn) { closePop(); return; }
+  closePop();
+  popBtn = btn; btn.setAttribute("aria-expanded","true");
+  pop.innerHTML = '<button class="infopop-x" type="button" aria-label="閉じる">×</button><div class="infopop-t">' + esc(btn.dataset.title || "計算方法") + '</div><div class="infopop-b">' + btn.dataset.info + '</div>';
+  pop.hidden = false;
+  const r = btn.getBoundingClientRect();
+  const pw = Math.min(340, window.innerWidth - 24);
+  pop.style.width = pw + "px";
+  let left = r.left + window.scrollX - 8;
+  left = Math.max(12 + window.scrollX, Math.min(left, window.scrollX + window.innerWidth - pw - 12));
+  pop.style.left = left + "px";
+  pop.style.top = (r.bottom + window.scrollY + 8) + "px";
+  const pr = pop.getBoundingClientRect();
+  if (pr.bottom > window.innerHeight - 8 && r.top > pr.height + 16) pop.style.top = (r.top + window.scrollY - pr.height - 8) + "px";
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".info");
+  if (b) { e.preventDefault(); e.stopPropagation(); openPop(b); return; }
+  if (e.target.closest(".infopop-x")) { closePop(); return; }
+  if (!e.target.closest(".infopop")) closePop();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePop(); });
+window.addEventListener("resize", closePop);
+function info(title, html){ return '<button type="button" class="info" aria-expanded="false" aria-label="' + esc(title) + 'の計算方法" data-title="' + esc(title) + '" data-info="' + esc(html) + '">ⓘ</button>'; }
+
+/* chart tooltip */
+const tip = document.createElement("div"); tip.className = "ctip"; tip.hidden = true; document.body.appendChild(tip);
+function bindTips(root){
+  root.querySelectorAll("[data-tip]").forEach(el => {
+    const show = ev => { tip.innerHTML = el.dataset.tip; tip.hidden = false;
+      const x = (ev.clientX ?? el.getBoundingClientRect().left) + window.scrollX, y = (ev.clientY ?? el.getBoundingClientRect().top) + window.scrollY;
+      tip.style.left = Math.min(x + 12, window.scrollX + window.innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (y - tip.offsetHeight - 10) + "px"; };
+    el.addEventListener("mouseenter", show); el.addEventListener("mousemove", show);
+    el.addEventListener("mouseleave", () => tip.hidden = true);
+    el.addEventListener("click", ev => { ev.stopPropagation(); show(ev.touches ? ev.touches[0] : ev); });
+  });
+}
+document.addEventListener("click", () => tip.hidden = true);
+
+/* tabs */
+function initTabs(){
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  const activate = t => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on ? "true" : "false"); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+    closePop(); redrawAll();
+    if (history.replaceState) history.replaceState(null, "", "#" + t.dataset.key);
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => activate(t));
+    t.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); activate(n); } });
+  });
+  const h = location.hash.slice(1);
+  const start = tabs.find(t => t.dataset.key === h) || tabs[0];
+  activate(start);
+}
+
+/* weekly trend chart (SVG) */
+const charts = [];
+function weeklyChart(el, D, opt){
+  charts.push(() => {
+    const W = Math.max(300, el.clientWidth || 600), H = opt.height || (W < 480 ? 240 : 300);
+    const ml = W < 480 ? 40 : 52, mr = 12, mt = 26, mb = 40;
+    const iw = W - ml - mr, ih = H - mt - mb;
+    const ws = D.weekly_trend, n = ws.length;
+    const max = Math.max(...ws.map(w => w.count));
+    const step = Math.pow(10, Math.floor(Math.log10(max)));
+    const nice = Math.ceil(max / step * 1.08) * step;
+    const y = v => mt + ih - v / nice * ih;
+    const bw = iw / n;
+    const x = i => ml + bw * i + bw / 2;
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="週次言及数の推移">';
+    const ticks = 4;
+    for (let i = 0; i <= ticks; i++) { const v = nice / ticks * i; s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(v) + '" y2="' + y(v) + '" class="grid"/><text x="' + (ml - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" class="ax">' + fmt(Math.round(v)) + '</text>'; }
+    const avg = D.total_mentions / n;
+    if (opt.style !== "bars") {
+      let pts = ws.map((w, i) => x(i) + "," + y(w.count)).join(" ");
+      if (opt.style === "area") s += '<polygon points="' + ml + ',' + y(0) + ' ' + pts + ' ' + x(n-1) + ',' + y(0) + '" class="area"/>';
+      s += '<polyline points="' + pts + '" class="line"/>';
+    }
+    ws.forEach((w, i) => {
+      const partial = i === 0 || i === n - 1;
+      const peak = w.week_start === D.peak_week.week_start;
+      const tipHtml = '<b>' + ymd(w.week_start) + '週</b><br>' + fmt(w.count) + '件' + (i === 0 ? '<br>※部分週（' + ymd(D.window.from) + 'から）' : '') + (i === n - 1 ? '<br>※部分週（' + ymd(D.window.to) + 'まで）' : '') + (peak ? '<br>期間中の最多週' : '');
+      if (opt.style === "bars") {
+        const bwid = bw * 0.62;
+        s += '<rect x="' + (x(i) - bwid/2) + '" y="' + y(w.count) + '" width="' + bwid + '" height="' + (y(0) - y(w.count)) + '" class="bar' + (peak ? ' peak' : '') + (partial ? ' partial' : '') + '" data-tip="' + esc(tipHtml) + '"/>';
+      } else {
+        s += '<circle cx="' + x(i) + '" cy="' + y(w.count) + '" r="' + (peak ? 6 : 4) + '" class="dot' + (peak ? ' peak' : '') + (partial ? ' partial' : '') + '" data-tip="' + esc(tipHtml) + '"/>';
+        s += '<rect x="' + (ml + bw * i) + '" y="' + mt + '" width="' + bw + '" height="' + ih + '" fill="transparent" data-tip="' + esc(tipHtml) + '"/>';
+      }
+      const showLab = W >= 560 || i % 2 === 0;
+      if (showLab) s += '<text x="' + x(i) + '" y="' + (H - mb + 18) + '" text-anchor="middle" class="ax' + (peak ? ' axpeak' : '') + '">' + md(w.week_start) + (partial ? '*' : '') + '</text>';
+      if (peak) s += '<text x="' + x(i) + '" y="' + (y(w.count) - 12) + '" text-anchor="middle" class="peaklab">' + fmt(w.count) + '</text>';
+    });
+    s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(0) + '" y2="' + y(0) + '" class="axis"/>';
+    s += '</svg>';
+    el.innerHTML = s;
+    bindTips(el);
+  });
+}
+function redrawAll(){ charts.forEach(f => f()); }
+window.addEventListener("resize", () => { clearTimeout(window.__rt); window.__rt = setTimeout(redrawAll, 120); });
+
+/* sentiment bar */
+function sentimentBar(el, D){
+  const c = D.sentiment.counts, rated = c.positive + c.neutral + c.negative;
+  const rows = [["positive","ポジティブ","pos"],["neutral","ニュートラル","neu"],["negative","ネガティブ","neg"]];
+  el.innerHTML = '<div class="sbar">' + rows.map(([k,,cl]) => '<span class="' + cl + '" style="width:' + (c[k] / rated * 100) + '%"></span>').join("") + '</div>' +
+    '<div class="slegend">' + rows.map(([k,lab,cl]) => '<div class="sleg"><span class="sw ' + cl + '"></span>' + lab + '<b>' + pct1(c[k], rated) + '%</b>' +
+      info(lab + "比率", '計算式：' + lab + '件数 ÷（ポジティブ＋ニュートラル＋ネガティブ）<br>分子：' + fmt(c[k]) + '件<br>分母：' + fmt(rated) + '件<br>判定なし（除外）：' + fmt(c.unrated) + '件') + '</div>').join("") + '</div>';
+}
+
+/* category bars */
+function catBars(el, cats, total, opt){
+  opt = opt || {};
+  const max = Math.max(...cats.map(c => c.share_of_total_pct));
+  el.innerHTML = cats.map((c, i) => {
+    const p = pct1(c.count, total);
+    return '<div class="cat' + (opt.highlight && opt.highlight(c) ? ' hl' : '') + '"><div class="cat-h"><span class="cat-n">' + (opt.rank ? '<i>' + String(i+1).padStart(2,"0") + '</i>' : '') + esc(c.category) + '</span><span class="cat-v"><b>' + p + '%</b><small>' + fmt(c.count) + '件</small>' +
+      info(c.category, '計算式：このカテゴリに該当する言及数 ÷ 総言及数<br>分子：' + fmt(c.count) + '件<br>分母：' + fmt(total) + '件（総言及数）<br>カテゴリは重複するため合計は100%になりません。' + (c.query ? '<br>抽出条件：<code>' + esc(c.query) + '</code>' : '')) + '</span></div>' +
+      '<div class="cat-t"><span style="width:' + (c.share_of_total_pct / max * 100) + '%"></span></div></div>';
+  }).join("");
+}
+
+/* outlets */
+function outletList(el, D){
+  const o = D.top_editorial_outlets.outlets.filter(x => !/note\.(com|jp)/i.test(x.name + " " + x.url));
+  const max = Math.max(...o.map(x => x.count));
+  el.innerHTML = o.map(x => '<div class="out"><span class="out-r">' + x.rank + '</span><span class="out-n">' + esc(x.name) + '</span><span class="out-b"><i style="width:' + (x.count / max * 100) + '%"></i></span><span class="out-c">' + fmt(x.count) + '</span></div>').join("");
+}
+
+/* evidence cards */
+function cards(el, items, opt){
+  opt = opt || {};
+  el.innerHTML = items.map(f => {
+    const who = f.kind === "news" ? esc(f.source_name) : esc(f.author || "一般ユーザー");
+    const plat = {instagram:"Instagram", youtube:"YouTube", twitter:"X", social_blogs:"ブログ", news:"ニュース"}[f.platform] || f.platform;
+    const img = f.image_url ? '<div class="thumb"><img src="' + esc(f.image_url) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'noimg\');this.style.display=\'none\'"><span class="thumb-fb">' + esc(plat) + '</span></div>'
+      : '<div class="thumb noimg"><span class="thumb-fb">' + esc(plat) + '</span></div>';
+    const meta = [f.date.replace(/-/g,"/"), f.reach ? 'リーチ ' + fmt(f.reach) : null, (f.engagement !== null && f.engagement !== undefined) ? 'エンゲージメント ' + fmt(f.engagement) : null].filter(Boolean).join(" ・ ");
+    return '<a class="card ' + f.kind + '" href="' + esc(f.url) + '" target="_blank" rel="noopener">' + img +
+      '<div class="card-b"><div class="card-k"><span class="kind">' + (f.kind === "news" ? "記事" : "投稿") + '</span><span>' + who + '</span><span class="sent ' + f.sentiment + '">' + ({positive:"ポジティブ",neutral:"ニュートラル",negative:"ネガティブ"}[f.sentiment] || "") + '</span></div>' +
+      '<div class="card-t">' + esc(f.title) + '</div><div class="card-m">' + meta + '</div><div class="card-l">元の' + (f.kind === "news" ? "記事" : "投稿") + 'を開く ↗</div></div></a>';
+  }).join("");
+}
+
+function fillInfos(){
+  document.querySelectorAll("[data-autoinfo]").forEach(b => {});
+}
+
+
+const D = {"slug":"naa-retailing","account":"NAAリテイリング株式会社 (Fa-So-La)","listed":false,"ticker":null,"target_department":"経営計画部 経営企画課","window":{"from":"2026-09-25","to":"2026-12-24","timezone":"Asia/Tokyo","days":90},"query":"(\"NAAリテイリング\" OR caseSensitive:(\"Fa-So-La\") OR \"成田空港免税店\") NOT (\"Do-Re-Mi\" OR \"ドレミ\" OR solfege OR crossword OR \"Mi-Fa\")","total_mentions":416,"weekly_trend":[{"week_start":"2026-09-21","count":9},{"week_start":"2026-09-28","count":73},{"week_start":"2026-10-05","count":43},{"week_start":"2026-10-12","count":32},{"week_start":"2026-10-19","count":15},{"week_start":"2026-10-26","count":20},{"week_start":"2026-11-02","count":20},{"week_start":"2026-11-09","count":44},{"week_start":"2026-11-16","count":32},{"week_start":"2026-11-23","count":53},{"week_start":"2026-11-30","count":17},{"week_start":"2026-12-07","count":26},{"week_start":"2026-12-14","count":18},{"week_start":"2026-12-21","count":14}],"weekly_trend_notes":"Calendar weeks starting Monday (JST). First bucket 2026-09-21 is a partial week (window starts 2026-09-25); last bucket 2026-12-21 covers 12-21 to 12-24.","weekly_sum":416,"weekly_sum_matches_total":true,"peak_week":{"week_start":"2026-09-28","count":73},"sentiment":{"counts":{"positive":89,"neutral":323,"negative":4,"unrated":0},"rated_total":416,"pct_excluding_unrated":{"positive":21.4,"neutral":77.6,"negative":1},"pct_sum":100,"method":"Percentages computed on rated mentions only (positive+neutral+negative); unrated/unknown excluded from denominator and stored as raw count."},"category_sov":{"basis":"Conversation categories / topics / CEPs via Boolean sub-queries (not source type). Categories overlap, so shares are each category's share of total mentions and do not sum to 100%.","categories":[{"category":"免税店・免税ショッピング全般","count":311,"share_of_total_pct":74.8,"query":"\"免税店\" OR \"免税\" OR \"duty free\" OR \"duty-free\" OR \"면세점\""},{"category":"お土産・食品・限定品","count":272,"share_of_total_pct":65.4,"query":"\"お土産\" OR \"土産\" OR \"限定\" OR \"東京ばな奈\" OR \"お菓子\" OR \"食品\""},{"category":"ラグジュアリー・ブランドショップ","count":244,"share_of_total_pct":58.7,"query":"\"エルメス\" OR \"シャネル\" OR \"ルイヴィトン\" OR \"ブランド\" OR \"化粧品\" OR \"香水\" OR \"時計\""},{"category":"訪日客・インバウンド旅行者の声","count":224,"share_of_total_pct":53.8,"query":"\"インバウンド\" OR \"訪日\" OR \"外国人観光客\" OR \"観光客\" OR language:ko OR language:zh-hans OR language:zh-hant"},{"category":"店舗リニューアル・新規出店・企業リリース","count":66,"share_of_total_pct":15.9,"query":"\"リニューアル\" OR \"オープン\" OR \"開店\" OR \"開業\" OR \"NAAリテイリング\" OR \"新店舗\""},{"category":"事前予約・ネット免税店","count":48,"share_of_total_pct":11.5,"query":"\"事前予約\" OR \"予約\" OR \"インターネット면세점\" OR \"オンライン\" OR \"ネット\""}]},"retweets_or_reposts":16,"media_social_split":[{"platform":"news-online","count":142},{"platform":"wechat","count":103},{"platform":"twitter","count":51},{"platform":"little_red_book","count":49},{"platform":"social_message_boards","count":18},{"platform":"social_blogs","count":13},{"platform":"youtube","count":11},{"platform":"instagram","count":9},{"platform":"reddit","count":7},{"platform":"bluesky","count":6},{"platform":"pinterest","count":4},{"platform":"sina_weibo","count":2},{"platform":"douyin","count":1}],"top_editorial_outlets":{"scope":"editorial news sources","note_exclusion":"note.com / note.jp excluded from this ranking but retained in total volume.","note_counts_excluded":[],"outlets":[{"rank":1,"name":"Excite エキサイト","url":"https://www.excite.co.jp","count":5},{"rank":2,"name":"Mapion","url":"https://www.mapion.co.jp","count":4},{"rank":3,"name":"＠Press","url":"https://www.atpress.ne.jp","count":4},{"rank":4,"name":"PR TIMES - Powered by Dow Jones","url":"https://www.dowjones.com","count":3},{"rank":5,"name":"オリコン - ORICON NEWS","url":"https://www.oricon.co.jp","count":3},{"rank":6,"name":"朝日新聞","url":"https://www.asahi.com","count":3},{"rank":7,"name":"財経新聞","url":"https://zaikei.co.jp","count":3},{"rank":8,"name":"BtoBプラットフォーム 業界チャネル","url":"https://b2b-ch.infomart.co.jp","count":3},{"rank":9,"name":"東洋経済オンライン","url":"https://toyokeizai.net","count":3},{"rank":10,"name":"StartHome Kingsoft","url":"https://home.kingsoft.jp","count":3}]},"featured_items":[{"kind":"news","title":"成田空港の免税店 第１ターミナル「Fa-So-La TAX FREE AKIHABARA アネックス」が9月30日（水）リニューアルオープン","url":"https://www.oricon.co.jp/pressrelease/3012784/","image_url":"https://prtimes.jp/img/190677/2/thumb/d190677-2-aa148889117b9a37dd8d-0.png","source_name":"oricon.co.jp","platform":"news","author":null,"date":"2026-09-30","sentiment":"neutral","reach":40965630,"engagement":null},{"kind":"news","title":"Creating Memorable Airport Experiences: The Retail Vision of Fa-So-La","url":"https://www.magzter.com/stories/news/Newsweek-US/CREATING-MEMORABLE-AIRPORT-EXPERIENCES-THE-RETAIL-VISION-OF-FASOLA","image_url":null,"source_name":"magzter.com","platform":"news","author":null,"date":"2026-12-19","sentiment":"positive","reach":413839,"engagement":null},{"kind":"news","title":"東京ばな奈が35周年！バナナではなくなぜ「ばな奈」？名前の由来から多彩なシリーズ商品まで一挙紹介","url":"https://news.yahoo.co.jp/articles/7d228d95ac652b279cee1f4d4ace78bfd55ef1d5","image_url":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261120-01458509-tkwalk-000-1-view.jpg?exp=10800","source_name":"news.yahoo.co.jp","platform":"news","author":null,"date":"2026-11-20","sentiment":"positive","reach":125448306,"engagement":null},{"kind":"news","title":"愛車への想いを、旅のおともに。ジムニーシエラの3Dキーチェーンを成田空港で販売","url":"https://beauty.oricon.co.jp/pressrelease/3084071/","image_url":"https://prtimes.jp/img/40971/1579/thumb/d40971-1579-6c9b680d2335486604e9-14.png","source_name":"beauty.oricon.co.jp","platform":"news","author":null,"date":"2026-11-13","sentiment":"neutral","reach":40063621,"engagement":null},{"kind":"news","title":"日本4大機場指定免稅店購物、人氣愛店採買 秋冬赴日必逛亮點一次看 刷卡最高享5%回饋","url":"https://www.ettoday.net/news/20261015/3250758.htm","image_url":"https://cdn2.ettoday.net/images/8958/e8958074.jpg","source_name":"ettoday.net","platform":"news","author":null,"date":"2026-10-15","sentiment":"neutral","reach":6574033,"engagement":null},{"kind":"news","title":"成田空港第1ターミナルに新しい免税店が登場！","url":"https://news.3rd-in.co.jp/article/e9588fc8-bc83-11f1-ac21-9ca3ba09c411","image_url":"https://img.news.3rd-in.co.jp/storage/articles/2026/09/30/e9588fc8-bc83-11f1-ac21-9ca3ba09c411/TfJltzUmZz4AyWLkCRuR.webp","source_name":"news.3rd-in.co.jp","platform":"news","author":null,"date":"2026-09-30","sentiment":"positive","reach":155041,"engagement":null},{"kind":"social","title":"【東京車站人氣烤布蕾甜點，在成田機場能以免稅價格買到！】✈️ BRULEE MERIZE 的人氣烤布蕾甜點，現在於成田機場第一航廈免稅店「Fa-So-La TAX FREE AKIHABARA」販售中🎉 搭機前可以免稅價格入手，四款商品一","url":"https://www.instagram.com/p/DfPCu0NjHUh/","image_url":null,"source_name":"instagram.com","platform":"instagram","author":"一般ユーザー","date":"2026-11-02","sentiment":"positive","reach":17914,"engagement":241},{"kind":"social","title":"【香水紹介】成田空港免税店スタッフ、ガチのおすすめ香水７選！秋はこれ使って！","url":"https://www.youtube.com/watch?v=1EqznGtAS8E","image_url":"https://i.ytimg.com/vi/1EqznGtAS8E/default.jpg","source_name":"youtube.com","platform":"youtube","author":"成田空港免税店 Fa-So-La SHOPS","date":"2026-10-16","sentiment":"neutral","reach":38600,"engagement":70},{"kind":"social","title":"【成田空港第1ターミナルの免税店「Fa-So-La TAX FREE AKIHABARA アネックス」がリニューアルオープン✨】 成田空港第1ターミナル（保安検査後）にある免税店「Fa-So-La TAX FREE AKIHABARA アネ","url":"https://www.instagram.com/p/Df9tnRuHDYk/","image_url":null,"source_name":"instagram.com","platform":"instagram","author":"一般ユーザー","date":"2026-11-20","sentiment":"neutral","reach":5954,"engagement":34},{"kind":"social","title":"【岡山 倉敷】絶対外さないおすすめ土産＆グルメ＆スポット紹介！お土産のプロ成田空港免税店社員本気のおすすめ！","url":"https://www.youtube.com/watch?v=StYIbHXCong","image_url":"https://i4.ytimg.com/vi/StYIbHXCong/hqdefault.jpg","source_name":"youtube.com","platform":"youtube","author":"成田空港免税店 Fa-So-La SHOPS","date":"2026-12-04","sentiment":"neutral","reach":43200,"engagement":13},{"kind":"social","title":"【さらに5%OFF】成田を使うならFa-So-Laの予約サイトでもっとお得にショッピング！ #Fasola免税店","url":"https://www.youtube.com/watch?v=TCQr_OXLEV0","image_url":"https://i1.ytimg.com/vi/TCQr_OXLEV0/hqdefault.jpg","source_name":"youtube.com","platform":"youtube","author":"成田空港免税店 Fa-So-La SHOPS","date":"2026-12-11","sentiment":"neutral","reach":43200,"engagement":4},{"kind":"social","title":"나리타공항 제3터미널 인터넷 면세점(Fa-So-La) 이용 후기 및 방법","url":"https://blog.naver.com/aemine_ricecake/224506305845?fromRss=true&trackingCode=rss","image_url":null,"source_name":"blog.naver.com","platform":"social_blogs","author":"一般ユーザー","date":"2026-12-06","sentiment":"neutral","reach":39200410,"engagement":null}],"featured_count":12,"featured_with_url":12,"retweet_share_pct":3.8};
+const T = D.total_mentions, S = D.sentiment.counts, rated = S.positive+S.neutral+S.negative;
+const plats = Object.fromEntries(D.media_social_split.map(x=>[x.platform,x.count]));
+const cnKeys = [["wechat","WeChat","#0B1F3A"],["little_red_book","小紅書（RED）","#B8975A"],["sina_weibo","微博（Weibo）","#6E7F99"],["douyin","抖音（Douyin）","#D8C39A"]];
+const cnTotal = cnKeys.reduce((a,[k])=>a+(plats[k]||0),0);
+document.getElementById("heroTotal").innerHTML = fmt(T) + "<small>件</small>";
+document.getElementById("heroChina").textContent = pct1(cnTotal,T) + "%";
+document.getElementById("heroPeak").textContent = md(D.peak_week.week_start) + "週";
+const souvenir = D.category_sov.categories.find(c=>c.category.startsWith("お土産"));
+document.getElementById("kpis").innerHTML = [
+ ["総言及数", fmt(T), "件", "90日間", info("総言及数","計算式：検索条件に一致した言及件数（Meltwater metrics.count）<br>値："+fmt(T)+"件<br>週次バケット合計："+fmt(D.weekly_sum)+"件（一致）")],
+ ["最多週の言及数", fmt(D.peak_week.count), "件", ymd(D.peak_week.week_start)+"週", info("最多週の言及数","計算式：週次バケットの最大値<br>値："+ymd(D.peak_week.week_start)+"週 "+D.peak_week.count+"件<br>総言及数に占める割合："+D.peak_week.count+" ÷ "+T+" ＝ "+pct1(D.peak_week.count,T)+"%")],
+ ["ポジティブ比率", pct1(S.positive,rated), "%", "ポジティブ "+S.positive+"件 ÷ 判定あり "+rated+"件", info("ポジティブ比率","計算式：ポジティブ件数 ÷（ポジティブ＋ニュートラル＋ネガティブ）<br>分子："+S.positive+"件<br>分母："+rated+"件<br>判定なし（除外）："+S.unrated+"件")],
+ ["お土産・限定品の会話", pct1(souvenir.count,T), "%", souvenir.count+"件 ÷ 総言及数 "+T+"件", info("お土産・限定品の会話","計算式：カテゴリー該当件数 ÷ 総言及数<br>分子："+souvenir.count+"件<br>分母："+T+"件<br>抽出条件：<code>"+esc(souvenir.query)+"</code>")],
+].map(([l,v,u,n,i])=>'<div class="kpi"><div class="kl">'+l+i+'</div><div class="kv">'+v+'<small>'+u+'</small></div><div class="kn">'+n+'</div></div>').join("");
+weeklyChart(document.getElementById("trend"), D, {style:"area"});
+sentimentBar(document.getElementById("sent"), D);
+catBars(document.getElementById("cats"), D.category_sov.categories, T);
+document.getElementById("cnBig").innerHTML = pct1(cnTotal,T) + '<small>%</small>';
+document.getElementById("cnStack").innerHTML = cnKeys.map(([k,,c])=>'<span style="width:'+((plats[k]||0)/cnTotal*100)+'%;background:'+c+'"></span>').join("") + '<span style="flex:1;background:#EFE9DB"></span>';
+document.getElementById("cnList").innerHTML = cnKeys.map(([k,nm,c])=>'<div><span><span class="sw" style="background:'+c+'"></span> '+nm+'</span><b>'+fmt(plats[k]||0)+'件</b></div>').join("") + '<div><span><span class="sw" style="background:#EFE9DB"></span> その他</span><b>'+fmt(T-cnTotal)+'件</b></div>';
+outletList(document.getElementById("outs"), D);
+cards(document.getElementById("newsCards"), D.featured_items.filter(x=>x.kind==="news"));
+cards(document.getElementById("socialCards"), D.featured_items.filter(x=>x.kind!=="news"));
+initTabs();
+
+</script>
+</body>
+</html>

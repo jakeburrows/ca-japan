@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>箱根観光・小田急箱根 エリアインテリジェンス（90日）｜G-AKTY サンプル</title>
+<style>
+  :root {
+    --washi: #FAF7F2;
+    --paper: #FFFFFF;
+    --cedar: #183629;
+    --cedar-mid: #254E3C;
+    --vermilion: #C6462B;
+    --vermilion-soft: #FBECE8;
+    --ochre: #B98327;
+    --ochre-soft: #FBF4E4;
+    --ink: #1C2320;
+    --muted: #5A6660;
+    --line: #E6DFD3;
+    --pos: #247A53;
+    --neu: #7D8983;
+    --neg: #C6462B;
+    --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+    --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--washi);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* Subtle Yosegi geometric top bar */
+  .yosegi-strip {
+    height: 6px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--cedar) 0px, var(--cedar) 28px,
+      var(--vermilion) 28px, var(--vermilion) 40px,
+      var(--ochre) 40px, var(--ochre) 52px,
+      #3F6A58 52px, #3F6A58 80px
+    );
+  }
+  .masthead {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .masthead-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-emblem {
+    width: 38px; height: 38px;
+    border-radius: 6px;
+    background: var(--cedar);
+    color: #FAF7F2;
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(185,131,39,0.5);
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: var(--cedar);
+    line-height: 1.25;
+  }
+  .brand-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+  .co-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .badge-sample {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--vermilion-soft);
+    color: var(--vermilion);
+    border: 1px solid rgba(198,70,43,0.22);
+    letter-spacing: 0.06em;
+  }
+  .powered {
+    font-size: 11.5px;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .powered-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #28B4A0;
+    display: inline-block;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #132C21 0%, #1D4131 58%, #294E3E 100%);
+    color: #FAF7F2;
+    padding: 40px 24px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(198,70,43,0.22) 0%, rgba(198,70,43,0) 70%);
+    pointer-events: none;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .hero-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .scope-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(250,247,242,0.12);
+    border: 1px solid rgba(250,247,242,0.24);
+    color: #F4E7D3;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(24px, 3.3vw, 36px);
+    font-weight: 700;
+    margin: 0 0 10px;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+  .hero-lead {
+    margin: 0 0 24px;
+    max-width: 820px;
+    font-size: 14.5px;
+    color: rgba(250,247,242,0.86);
+  }
+  .scope-notice {
+    background: rgba(250,247,242,0.08);
+    border-left: 3px solid var(--ochre);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 12.5px;
+    color: rgba(250,247,242,0.88);
+    margin-bottom: 24px;
+    max-width: 880px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .kpi-card {
+    background: rgba(255,255,255,0.97);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 18px 18px 16px;
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+    position: relative;
+  }
+  .kpi-card.accent {
+    border-top: 3px solid var(--vermilion);
+  }
+  .kpi-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .kpi-val {
+    font-family: var(--serif);
+    font-size: clamp(24px, 2.4vw, 31px);
+    font-weight: 700;
+    color: var(--cedar);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .kpi-card.accent .kpi-val { color: var(--vermilion); }
+  .kpi-sub {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Info button & popover */
+  .info-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px; height: 19px;
+    border-radius: 50%;
+    border: 1px solid #C8C1B4;
+    background: #FAF7F2;
+    color: var(--cedar);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .info-btn:hover, .info-btn[aria-expanded="true"] {
+    background: var(--cedar);
+    color: #fff;
+    border-color: var(--cedar);
+  }
+  .popover {
+    position: fixed;
+    z-index: 1000;
+    width: min(340px, calc(100vw - 24px));
+    background: #172720;
+    color: #FAF7F2;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+    border: 1px solid rgba(255,255,255,0.14);
+    font-size: 12.5px;
+    line-height: 1.6;
+    display: none;
+  }
+  .popover.open { display: block; }
+  .popover-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-weight: 700;
+    color: #F2C97D;
+    font-size: 12.5px;
+  }
+  .popover-close {
+    background: none;
+    border: none;
+    color: #FAF7F2;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+  }
+
+  /* Tabs */
+  .tabs-wrap {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 15px 16px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab-btn:hover { color: var(--cedar); }
+  .tab-btn.active {
+    color: var(--cedar);
+    border-bottom-color: var(--vermilion);
+  }
+
+  /* Main content */
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 24px 56px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(24,54,41,0.04);
+  }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .card-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cedar);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 4px 0 0;
+  }
+  .takeaway {
+    background: #F4F0E8;
+    border-left: 4px solid var(--vermilion);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 13.5px;
+  }
+  .takeaway strong { color: var(--cedar); }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  /* Charts */
+  .chart-box {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+  .chart-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .chart-tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: rgba(24,54,41,0.96);
+    color: #FAF7F2;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    z-index: 900;
+    display: none;
+    white-space: nowrap;
+  }
+
+  /* Sentiment bars */
+  .sent-block { margin-bottom: 18px; }
+  .sent-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+  }
+  .sent-bar {
+    height: 22px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    background: #EFECE6;
+  }
+  .sent-seg {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .sent-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+  }
+
+  /* Horizontal bar rows */
+  .hbar-list { display: flex; flex-direction: column; gap: 11px; }
+  .hbar-row {
+    display: grid;
+    grid-template-columns: minmax(150px, 260px) 1fr 98px;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .hbar-name {
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .hbar-track {
+    height: 14px;
+    background: #F1ECE3;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .hbar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cedar) 0%, #316A52 100%);
+  }
+  .hbar-fill.highlight {
+    background: linear-gradient(90deg, var(--vermilion) 0%, #E06B4F 100%);
+  }
+  .hbar-fill.ochre {
+    background: linear-gradient(90deg, var(--ochre) 0%, #D9A443 100%);
+  }
+  .hbar-val {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--cedar);
+    font-size: 12.5px;
+  }
+
+  /* Featured cards */
+  .filter-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .pill {
+    border: 1px solid var(--line);
+    background: var(--washi);
+    color: var(--muted);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--cedar);
+    color: #fff;
+    border-color: var(--cedar);
+  }
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .ev-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .ev-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(24,54,41,0.1);
+    border-color: var(--vermilion);
+  }
+  .ev-thumb {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    background: #EFECE6;
+    display: block;
+  }
+  .ev-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .ev-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .ev-tag {
+    background: #EFECE6;
+    color: var(--cedar);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 11px;
+  }
+  .ev-tag.ig { background: #FCE9F1; color: #A62666; }
+  .ev-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink);
+    margin: 0 0 6px;
+    line-height: 1.45;
+  }
+  .ev-snippet {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 10px;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ev-link {
+    margin-top: auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--vermilion);
+  }
+
+  /* Prompts */
+  .prompt-card {
+    background: #FAF7F2;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--cedar);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .prompt-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--vermilion);
+    margin-bottom: 6px;
+  }
+  .prompt-text {
+    font-size: 13.5px;
+    color: var(--ink);
+    margin: 0 0 10px;
+    line-height: 1.6;
+  }
+  .copy-btn {
+    border: 1px solid var(--cedar);
+    background: #fff;
+    color: var(--cedar);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--cedar); color: #fff; }
+
+  /* Footer */
+  footer {
+    background: #182921;
+    color: rgba(250,247,242,0.85);
+    padding: 36px 24px;
+    margin-top: 24px;
+  }
+  .footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+  footer h3 {
+    font-family: var(--serif);
+    color: #F2C97D;
+    font-size: 15px;
+    margin: 0 0 10px;
+  }
+  footer p, footer li {
+    font-size: 12.5px;
+    line-height: 1.7;
+    margin: 0 0 6px;
+  }
+  footer ul { padding-left: 18px; margin: 0; }
+  .footer-bottom {
+    max-width: 1180px;
+    margin: 22px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid rgba(250,247,242,0.14);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: rgba(250,247,242,0.68);
+  }
+
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2, .evidence-grid, .footer-inner { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .masthead-inner { padding: 12px 16px; }
+    .hero { padding: 28px 16px 24px; }
+    main { padding: 20px 16px 40px; }
+    .kpi-grid { grid-template-columns: 1fr; }
+    .hbar-row { grid-template-columns: 1fr; gap: 5px; }
+    .hbar-val { text-align: left; }
+    .card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="yosegi-strip"></div>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand-lockup">
+      <div class="brand-emblem">箱根</div>
+      <div>
+        <div class="brand-title">G-AKTY株式会社｜小田急箱根向け エリア分析</div>
+        <div class="brand-sub">箱根観光・小田急箱根 エリアインテリジェンス（90日）</div>
+      </div>
+    </div>
+    <div class="co-brand">
+      <span class="badge-sample">サンプル</span>
+      <span class="powered"><span class="powered-dot"></span>Powered by Meltwater</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="scope-pill">集計期間：2026年9月25日〜12月24日（直近90日・JST）｜カテゴリビュー（箱根駅伝除外）</div>
+    <h1>箱根観光・小田急箱根 エリアインテリジェンス（90日）</h1>
+    <p class="hero-lead">小田急箱根へのご提案・SNSトレンド企画に向けて、箱根観光全体の205,034件の会話から「小田急箱根」2,767件の立ち位置、未開拓の土産・グルメCEP、訪日インバウンドの多言語需要を可視化しました。</p>
+    <div class="scope-notice">
+      <strong>カテゴリビュー注記：</strong>G-AKTY社名自体の言及は直近90日間で1件（無関係語）であったため、ご提案先である小田急箱根の商圏全体を捉える「箱根観光カテゴリビュー」で集計し、箱根駅伝関連ノイズを除外しています。
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span>箱根観光 総言及数</span>
+          <button class="info-btn" type="button" data-title="箱根観光 総言及数の算出" data-body="算出式：2026/09/25〜2026/12/24（JST）の週次バケット合計＝205,034件（Meltwater raw metrics.count＝205,034と完全一致）。箱根駅伝関連ノイズを除外し、訪日英語Hakone観光言及を含みます。">i</button>
+        </div>
+        <div class="kpi-val">205,034<span style="font-size:15px;font-weight:600;margin-left:3px;">件</span></div>
+        <div class="kpi-sub">総エンゲージメント 4,713,761</div>
+      </div>
+      <div class="kpi-card accent">
+        <div class="kpi-head">
+          <span>うち「小田急箱根」言及</span>
+          <button class="info-btn" type="button" data-title="小田急箱根サブセグメント" data-body="算出式：箱根観光会話205,034件のうち「小田急箱根」を直接含む言及＝2,767件（全体の1.35%）。※グループ交通・ロープウェイ・登山電車等を含む広義カテゴリは16,362件（8.0%）。">i</button>
+        </div>
+        <div class="kpi-val">2,767<span style="font-size:15px;font-weight:600;margin-left:3px;">件</span></div>
+        <div class="kpi-sub">広義グループ交通カテゴリ 16,362件</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span>エリア全体 ポジティブ比率</span>
+          <button class="info-btn" type="button" data-title="ポジティブ比率の算出" data-body="算出式：ポジティブ81,766件 ÷ 判定済205,009件＝39.9%（中立117,595件＝57.4%、ネガティブ5,648件＝2.8%、合計100.1%・端数丸め）。未判定25件は分母から除外。">i</button>
+        </div>
+        <div class="kpi-val">39.9<span style="font-size:16px;font-weight:600;">%</span></div>
+        <div class="kpi-sub">ネガティブ 2.8%（判定済205,009件）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span>ピーク週（紅葉・連休）</span>
+          <button class="info-btn" type="button" data-title="ピーク週の算出" data-body="週次集計（月曜始まり・JST）における最大値：2026/11/02週＝22,171件（14週間の最大バケット）。次点は2026/12/14週の18,780件（年末旅行計画・冬イベント期）。">i</button>
+        </div>
+        <div class="kpi-val">22,171<span style="font-size:15px;font-weight:600;margin-left:3px;">件</span></div>
+        <div class="kpi-sub">2026/11/02週（最大バケット）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs-wrap" aria-label="レポートセクション">
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">エリア総括・トレンド</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="cep">CEP・カテゴリSOV</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="inbound">訪日インバウンド・多言語</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="evidence">編集ニュース・投稿実例</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="prompts">MCPライブデモ</button>
+  </div>
+</nav>
+
+<main>
+  <!-- TAB 1: OVERVIEW -->
+  <section class="tab-panel active" id="panel-overview">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">
+            箱根観光 週次言及トレンド（14週）
+            <button class="info-btn" type="button" data-title="週次トレンドの定義" data-body="週は月曜始まり（JST）。全14週の合計＝205,034件。先頭の9/21週（4,673件）は9/25以降、末尾の12/21週（13,573件）は12/24までの部分週です。最大値は11/2週の22,171件。">i</button>
+          </h2>
+          <p class="card-sub">11月上旬の紅葉ピーク（22,171件）に続き、12月中旬にも18,780件へ再上昇する二峰性カーブ</p>
+        </div>
+      </div>
+      <div class="chart-box" id="chart-weekly"></div>
+      <div class="takeaway">
+        <strong>So What / Now What：</strong>紅葉ピーク（11/2週）だけでなく、12月第2〜3週に年末年始の旅行計画・冬イベント需要で再び1.8万件超へ跳ね上がっています。小田急箱根への次回企画提案では「紅葉後の冬〜春先（1〜3月）の立ち上がり前」にInstagram×ニュース横断の事前投下スケジュールを組むのが有効です。
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">
+              センチメント比較：箱根全体 vs 小田急箱根
+              <button class="info-btn" type="button" data-title="センチメント比較の算出" data-body="【箱根観光全体】ポジ81,766(39.9%)／中立117,595(57.4%)／ネガ5,648(2.8%)、分母205,009件（未判定25件除外、計100.1%）。【小田急箱根】ポジ480(17.3%)／中立2,170(78.4%)／ネガ117(4.2%)、分母2,767件（未判定0件、計99.9%）。【編集ニュース】ポジ5,607(19.7%)／中立22,361(78.5%)／ネガ526(1.8%)、分母28,494件（未判定11件除外、計100.0%）。">i</button>
+            </h2>
+            <p class="card-sub">旅行体験全体は39.9%がポジティブ一方、小田急箱根言及は78.4%が事実・運行情報寄り</p>
+          </div>
+        </div>
+        <div class="sent-block">
+          <div class="sent-label-row">
+            <span>箱根観光全体（判定済 205,009件）</span>
+            <span style="color:var(--pos);">Pos 39.9%</span>
+          </div>
+          <div class="sent-bar">
+            <div class="sent-seg" style="width:39.9%;background:var(--pos);">39.9%</div>
+            <div class="sent-seg" style="width:57.4%;background:var(--neu);">57.4%</div>
+            <div class="sent-seg" style="width:2.8%;background:var(--neg);"></div>
+          </div>
+        </div>
+        <div class="sent-block">
+          <div class="sent-label-row">
+            <span>小田急箱根 直接言及（判定済 2,767件）</span>
+            <span style="color:var(--cedar);">Pos 17.3%</span>
+          </div>
+          <div class="sent-bar">
+            <div class="sent-seg" style="width:17.3%;background:var(--pos);">17.3%</div>
+            <div class="sent-seg" style="width:78.4%;background:var(--neu);">78.4%</div>
+            <div class="sent-seg" style="width:4.2%;background:var(--neg);"></div>
+          </div>
+        </div>
+        <div class="sent-block" style="margin-bottom:8px;">
+          <div class="sent-label-row">
+            <span>編集ニュース（判定済 28,494件）</span>
+            <span style="color:var(--ochre);">Pos 19.7%</span>
+          </div>
+          <div class="sent-bar">
+            <div class="sent-seg" style="width:19.7%;background:var(--pos);">19.7%</div>
+            <div class="sent-seg" style="width:78.5%;background:var(--neu);">78.5%</div>
+            <div class="sent-seg" style="width:1.8%;background:var(--neg);"></div>
+          </div>
+        </div>
+        <div class="sent-legend">
+          <span><span class="dot" style="background:var(--pos);"></span>ポジティブ</span>
+          <span><span class="dot" style="background:var(--neu);"></span>中立</span>
+          <span><span class="dot" style="background:var(--neg);"></span>ネガティブ（全体2.8%／小田急箱根4.2%／ニュース1.8%）</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">代理店提案に効く3つの発見</h2>
+            <p class="card-sub">単一SNS分析ツールでは見えないエリア横断インサイト</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:13.5px;">
+          <div style="padding:12px 14px;background:#FAF7F2;border-radius:10px;border:1px solid var(--line);">
+            <strong style="color:var(--vermilion);">1. 「移動インフラ」から「体験ブランド」への転換余地</strong><br>
+            小田急箱根の直接言及（2,767件）は中立78.4%と運行・施策報道が中心。箱根全体（ポジ39.9%）の熱量を、ビームスコラボ土産や湯あがりスタンド等の駅ナカ体験へ接続することで好意度を引き上げられます。
+          </div>
+          <div style="padding:12px 14px;background:#FAF7F2;border-radius:10px;border:1px solid var(--line);">
+            <strong style="color:var(--cedar);">2. 「お土産・おすすめ・グルメ」CEPは依然ブルーオーシャン</strong><br>
+            温泉・宿泊（43.5%）と美術館（23.4%）が過半を占める一方、お土産（2.4%）とクライアント関心CEP（0.4%）は未開拓。PR投稿を除いた実体験UGCの育成が直結します。
+          </div>
+          <div style="padding:12px 14px;background:#FAF7F2;border-radius:10px;border:1px solid var(--line);">
+            <strong style="color:var(--ochre);">3. 非日本語の訪日会話が16.2%（33,281件）を占有</strong><br>
+            簡体字・英語・繁体字での箱根投稿が活発。日本語Instagram単体では捉えきれない訪日客のリアルな周遊ルート・天候時の代替需要を、提案の差別化材料にできます。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: CEP / CATEGORY SOV -->
+  <section class="tab-panel" id="panel-cep">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">
+            会話カテゴリ・CEP別 シェアオブボイス（SOV）
+            <button class="info-btn" type="button" data-title="カテゴリ・CEP SOVの算出" data-body="算出式：各カテゴリ言及数 ÷ 箱根観光総言及数205,034件 × 100。1件の投稿が複数カテゴリに該当し得るマルチタグ集計（重複可）です。媒体別SOVではなく、旅行者の関心・CEP軸で分類しています。">i</button>
+          </h2>
+          <p class="card-sub">箱根観光205,034件における旅行者ニーズ（CEP）の構成比（複数該当可）</p>
+        </div>
+      </div>
+      <div class="hbar-list" id="cep-bars"></div>
+      <div class="takeaway">
+        <strong>So What / Now What：</strong>「温泉・宿泊（43.5%）」「美術館・アート（23.4%）」に会話が集中する一方、駅ナカ・物販に直結する「グルメ・食べ歩き（10.1%）」「お土産・みやげ（2.4%）」「おすすめ・土産・グルメ複合CEP（0.4%）」は伸びしろが大きい構造です。ロープウェイ有料優先改札や箱根湯本駅ナカ新店舗など「交通×グルメ・土産」の同時訴求が最も効きます。
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: INBOUND / LANGUAGES -->
+  <section class="tab-panel" id="panel-inbound">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">
+            言語別エリア会話ボリューム（訪日インバウンド構成）
+            <button class="info-btn" type="button" data-title="言語別シェアの算出" data-body="算出式：各言語の言及数 ÷ 総言及数205,034件 × 100。日本語171,753件（83.8%）、非日本語計33,281件（16.2%）。上位言語は簡体字12,364件（6.0%）、英語9,971件（4.9%）、繁体字1,691件（0.8%）、韓国語242件（0.1%）。">i</button>
+          </h2>
+          <p class="card-sub">全205,034件のうち16.2%（33,281件）が非日本語の訪日・海外発会話</p>
+        </div>
+      </div>
+      <div class="hbar-list" id="lang-bars"></div>
+      <div class="takeaway">
+        <strong>So What / Now What：</strong>簡体字（12,364件）・英語（9,971件）・繁体字（1,691件）だけで約2.4万件の規模があります。繁体字Instagram事例にも見られる通り「富士山の雨天代替で箱根を訪れて高満足」といった訪日特有のストーリーは、雨天時・オフピークの周遊パス販促企画にそのまま転用できます。
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: EDITORIAL & FEATURED -->
+  <section class="tab-panel" id="panel-evidence">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">
+            編集ニュース媒体ランキング（上位12媒体）
+            <button class="info-btn" type="button" data-title="編集ニュース集計とnote除外ルール" data-body="編集ニュース総数＝28,505件（ポジ19.7%・中立78.5%・ネガ1.8%、未判定11件除外）。個人ブログ系プラットフォームであるnote.com / note.jp（997件）は総言及量には含めつつ、本編集ニュース媒体ランキングからは除外しています。">i</button>
+          </h2>
+          <p class="card-sub">note.com / note.jp（997件）を除外した純粋な編集・配信ニュース媒体の露出順位</p>
+        </div>
+      </div>
+      <div class="hbar-list" id="outlet-bars"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">注目ニュース・Instagram投稿実例（全10件）</h2>
+          <p class="card-sub">実URLから元記事・元投稿を直接確認可能（個人アカウントは「一般ユーザー」表記）</p>
+        </div>
+      </div>
+      <div class="filter-pills" id="ev-filters">
+        <button class="pill active" type="button" data-filter="all">すべて（10）</button>
+        <button class="pill" type="button" data-filter="news">ニュース（7）</button>
+        <button class="pill" type="button" data-filter="social">Instagram（3）</button>
+      </div>
+      <div class="evidence-grid" id="ev-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: MCP PROMPTS -->
+  <section class="tab-panel" id="panel-prompts">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">小田急箱根向け提案でそのまま使える Meltwater MCP ライブデモプロンプト</h2>
+          <p class="card-sub">企画会議・月次レポーティング時にAIからリアルタイム集計を引き出す実務プロンプト例</p>
+        </div>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-label">PROMPT 01｜PR投稿除外の「箱根土産・グルメ」リアルUGC発掘</div>
+        <p class="prompt-text" id="p1">直近90日の箱根観光の会話から、PR・広告・懸賞投稿を除外し、「箱根土産」「食べ歩き」「箱根湯本グルメ」に関する一般ユーザーの自然発生投稿でエンゲージメント上位10件と頻出メニュー・スポットを抽出してください。</p>
+        <button class="copy-btn" type="button" data-copy="p1">プロンプトをコピー</button>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-label">PROMPT 02｜小田急箱根の新施策（優先改札・コラボ店舗）の反響診断</div>
+        <p class="prompt-text" id="p2">「小田急箱根」を含む直近90日のニュースおよびSNS言及を、ロープウェイ優先改札・ローズゴンドラ・箱根湯本駅ナカ店舗（ビームス／湯あがりスタンド）の施策別に分類し、好意要因と混雑・価格面の懸念点を比較してください。</p>
+        <button class="copy-btn" type="button" data-copy="p2">プロンプトをコピー</button>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-label">PROMPT 03｜訪日インバウンド（簡体字・英語・繁体字）の周遊ボトルネック抽出</div>
+        <p class="prompt-text" id="p3">英語・簡体字・繁体字の箱根旅行投稿を比較し、フリーパス・ロープウェイ・大涌谷・芦ノ湖の周遊において言語圏ごとに評価されている体験と、天候・移動時の不満点を整理してください。</p>
+        <button class="copy-btn" type="button" data-copy="p3">プロンプトをコピー</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h3>今後の注目点</h3>
+      <ul>
+        <li>箱根町の宿泊税条例可決を受けた2027年の旅行者・宿泊施設側の受け止め変化</li>
+        <li>箱根ロープウェイ有料優先改札の試験結果と、春の行楽期（GW前）の混雑緩和ニーズ</li>
+        <li>1月11日終了予定の箱根湯本ビームス期間限定ショップ後の「地域共創型お土産」次期企画</li>
+      </ul>
+    </div>
+    <div>
+      <h3>調査方法と出典</h3>
+      <p>集計対象：2026年9月25日〜12月24日（JST・直近90日）のニュース・SNS・ブログ・掲示板等。箱根駅伝関連のノイズを除外し、訪日英語観光言及を含めて集計しました。センチメント比率は未判定件数を分母から除外して算出しています。編集ニュース媒体ランキングではnote.com / note.jp（997件）を除外しています。</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>データ：Meltwater</span>
+    <span>本ページはG-AKTY株式会社様向けのデモンストレーション用サンプルです（非公開・検索インデックス除外）</span>
+  </div>
+</footer>
+
+<div class="popover" id="popover" role="dialog" aria-modal="false">
+  <div class="popover-head">
+    <span id="pop-title"></span>
+    <button class="popover-close" id="pop-close" type="button" aria-label="閉じる">×</button>
+  </div>
+  <div id="pop-body"></div>
+</div>
+<div class="chart-tooltip" id="chart-tooltip"></div>
+
+<script>
+const DATA = {"total":205034,"reach":256306277101,"engagement":4713761,"odakyu":2767,"odakyuSent":{"counts":{"positive":480,"neutral":2170,"negative":117,"unrated":0},"rated_total":2767,"pct_excluding_unrated":{"positive":17.3,"neutral":78.4,"negative":4.2},"pct_sum":99.9,"formula":"pct = count / (positive + neutral + negative); unrated/unknown excluded from denominator"},"peak":{"week_start":"2026-11-02","count":22171},"weekly":[{"week_start":"2026-09-21","count":4673},{"week_start":"2026-09-28","count":14578},{"week_start":"2026-10-05","count":16299},{"week_start":"2026-10-12","count":13026},{"week_start":"2026-10-19","count":15156},{"week_start":"2026-10-26","count":11958},{"week_start":"2026-11-02","count":22171},{"week_start":"2026-11-09","count":17170},{"week_start":"2026-11-16","count":12636},{"week_start":"2026-11-23","count":12961},{"week_start":"2026-11-30","count":14332},{"week_start":"2026-12-07","count":17721},{"week_start":"2026-12-14","count":18780},{"week_start":"2026-12-21","count":13573}],"sent":{"counts":{"positive":81766,"neutral":117595,"negative":5648,"unrated":25},"rated_total":205009,"pct_excluding_unrated":{"positive":39.9,"neutral":57.4,"negative":2.8},"pct_sum":100.1,"formula":"pct = count / (positive + neutral + negative); unrated/unknown excluded from denominator"},"categories":[{"category":"温泉・宿泊・旅館/ホテル","count":89292,"share_of_total_pct":43.5},{"category":"美術館・アート・観光スポット","count":48011,"share_of_total_pct":23.4},{"category":"季節・イベント・自然（紅葉/あじさい/イルミ）","count":31528,"share_of_total_pct":15.4},{"category":"グルメ・食べ歩き","count":20757,"share_of_total_pct":10.1},{"category":"交通・周遊（ロープウェイ/登山電車/海賊船/フリーパス）","count":17537,"share_of_total_pct":8.6},{"category":"小田急箱根・グループ交通","count":16362,"share_of_total_pct":8},{"category":"インバウンド・訪日","count":5803,"share_of_total_pct":2.8},{"category":"お土産・みやげ","count":4925,"share_of_total_pct":2.4},{"category":"クライアント関心CEP（おすすめ/土産/グルメ）","count":731,"share_of_total_pct":0.4}],"languages":[{"language":"ja","count":171753},{"language":"zh-Hans","count":12364},{"language":"en","count":9971},{"language":"zh-Hant","count":1691},{"language":"ko","count":242},{"language":"es","count":152},{"language":"fr","count":115},{"language":"pt","count":112},{"language":"th","count":109},{"language":"de","count":104}],"news":{"news_total":28505,"news_sentiment":{"counts":{"positive":5607,"neutral":22361,"negative":526,"unrated":11},"rated_total":28494,"pct_excluding_unrated":{"positive":19.7,"neutral":78.5,"negative":1.8},"pct_sum":100,"formula":"pct = count / (positive + neutral + negative); unrated/unknown excluded from denominator"},"top_outlets_excluding_note":[{"outlet":"みんなの経済新聞ネットワーク","count":1066,"source_urls":["https://keizai.biz"]},{"outlet":"PR TIMES","count":949,"source_urls":["https://www.dowjones.com","https://prtimes.jp"]},{"outlet":"Infoseekニュース","count":606,"source_urls":["https://news.infoseek.co.jp"]},{"outlet":"Excite エキサイト","count":568,"source_urls":["https://www.excite.co.jp"]},{"outlet":"smt.docomo.ne.jp","count":499,"source_urls":["https://smt.docomo.ne.jp"]},{"outlet":"Yahoo!ニュース Japan","count":493,"source_urls":["https://www.yahoo.co.jp"]},{"outlet":"BtoBプラットフォーム 業界チャネル","count":443,"source_urls":["https://b2b-ch.infomart.co.jp"]},{"outlet":"産経新聞ニュース","count":443,"source_urls":["https://www.sankei.com/"]},{"outlet":"iza：イザ！","count":439,"source_urls":["https://www.iza.ne.jp"]},{"outlet":"NEWSRELEA.SE","count":391,"source_urls":["https://newsrelea.se"]},{"outlet":"@DIME","count":375,"source_urls":["https://dime.jp"]},{"outlet":"とれまがニュース","count":356,"source_urls":["https://news.toremaga.com"]}],"note_excluded_counts":{"Note":997},"note_exclusion_rule":"note.com / note.jp は編集ニュース媒体ランキングから除外（総量には含む）"},"featured":[{"type":"news","topic":"箱根町の宿泊税条例可決","title":"箱根町 1泊350円の“宿泊税”の条例可決 使途制限ない「普通税」として導入へ 総務省からの同意得て実現すれば全国初","snippet":"神奈川県箱根町できょう、税金の使い道が限定されない「普通税」として宿泊税を導入する条例が可決されました。 「全員賛成。よって、議案第53号は、原案の通り可決することに決定いたしました」 箱根町によりますと、通常、宿泊税は税金の使い道が決められている「目的税」として導入されますが、きょう、箱根町議会は「普通税」として導入する条例を可決しました。 ごみ処理施設でおよそ8割を占める「観光関連のごみ」の処理費用など、幅広い財政需要に充てたいとし","url":"https://news.yahoo.co.jp/articles/fd3a472621540ed9ec8a95a2b211be395b4bbdff","image_url":null,"source_name":"Yahoo!ニュース Japan","platform":"news","date":"2026-10-02","language":"ja","sentiment":"neutral","reach":129518229,"engagement":null,"author_display":null,"verified_on_topic":true},{"type":"news","topic":"箱根湯本駅『湯あがりスタンド』","title":"箱根湯本駅に「湯あがりスタンド」誕生！温泉帰りに楽しみたい新スポット","snippet":"温泉ライターの泉よしかです。 箱根旅行の帰り、ロマンスカーに乗る前にちょっと甘いものが欲しい。そんなときに便利なのが、 箱根湯本駅の改札内に2026年9月にオープンした「湯あがりスタンド」 です。 見た目も映えて味にもこだわりあり！テイクアウト専門なので、 ここで購入したドリンクやスイーツを手に小田急ロマンスカーに乗り込むことも できますよ！ 仕事柄、箱根温泉郷によく行く私ですが、立ち寄りやすく面白いスタンドが登場したと思います。 箱根","url":"https://news.yahoo.co.jp/expert/articles/8298d72d71f9ecc25c29fee15aaae61fb5fa0a67","image_url":"https://newsatcl-pctr.c.yimg.jp/t/iwiz-yn/creators/izumiyoshika/02725139/title-1789977077408.jpeg?exp=10800","source_name":"Yahoo!ニュース Japan","platform":"news","date":"2026-09-25","language":"ja","sentiment":"neutral","reach":129518229,"engagement":null,"author_display":null,"verified_on_topic":true},{"type":"news","topic":"箱根ガラスの森美術館 秋イベント","title":"箱根ガラスの森美術館に秋到来。「クリスタルのススキ」からコンサートまで、で秋の箱根を五感で満喫","snippet":"『箱根ガラスの森美術館』で、紅葉シーズンを楽しむ季節限定企画が開催される。10月中旬にかけて順次始まるのは、新フォトスポットや、グッズ、限定スイーツなど。「芸術の秋」「食欲の秋」を箱根で堪能できるイベントとなっている。 秋の箱根を五感で堪能、まもなく紅葉の時季！ 箱根の代表的な観光スポットである『箱根ガラスの森美術館』。例年10月中旬から11月下旬ごろに迎える紅葉時期がまもなく始まり、それに伴い秋ならではの企画が目白押し！秋を五感で楽し","url":"https://news.yahoo.co.jp/articles/8e24fb6389b1ce2016bd1105386bef0e46f4ec68","image_url":null,"source_name":"Yahoo!ニュース Japan","platform":"news","date":"2026-10-02","language":"ja","sentiment":"positive","reach":129518229,"engagement":null,"author_display":null,"verified_on_topic":true},{"type":"news","topic":"箱根ロープウェイ ローズゴンドラ","title":"箱根ロープウェイ 「ローズゴンドラ」を運行","snippet":"株式会社小田急箱根","url":"https://beauty.oricon.co.jp/pressrelease/3030454/","image_url":"https://prtimes.jp/img/98471/313/thumb/d98471-313-d9a9fc73e210462c11dd-0.jpg","source_name":"オリコン  -  ORICON NEWS","platform":"news","date":"2026-10-09","language":"ja","sentiment":"neutral","reach":41335681,"engagement":null,"author_display":null,"verified_on_topic":true},{"type":"news","topic":"小田急箱根 箱根ロープウェイ有料優先改札の試験導入","title":"小田急箱根、箱根ロープウェイで有料優先改札予約を試験導入、1人500円、15分ごとに100人分の予約枠","snippet":"小田急箱根は、2026年11月21～22日の2日間、神奈川県の箱根ロープウェイで「有料優先改札予約（有料ファストレーン）」を初めて試験導入する。紅葉シーズンなどの混雑期に、利用客が計画的に快適な箱根観光を楽しめるようにする。 対象区間は早雲山駅から大涌谷方面と、大涌谷駅から姥子・桃源台方面の2ルート。早雲山駅は11～15時、大涌谷駅は11～16時に、各100名の予約枠を15分ごとに設ける。1組5人まで予約できる。 利用料金は小学生以上一","url":"https://news.yahoo.co.jp/articles/2151cf639c6a65fc5bdf2900d4986dde4d7480d1","image_url":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261110-00010001-travelv-000-1-view.jpg?exp=10800","source_name":"Yahoo!ニュース Japan","platform":"news","date":"2026-11-10","language":"ja","sentiment":"neutral","reach":125448306,"engagement":null,"author_display":null,"verified_on_topic":true},{"type":"news","topic":"箱根湯本 ビームス期間限定ショップ（土産・工芸）","title":"箱根湯本にビームスの期間限定ショップ 箱根・小田原の工芸品取りそろえ 来年１月１１日まで","snippet":"衣料品や雑貨のセレクトショップを展開するビームス（東京都渋谷区）の期間限定ショップが箱根登山電車箱根湯本駅構内にオープンした。エリアの魅力を発信する地域共創型の土産物店で、箱根寄木細工をモチーフにした雑貨などが観光客らの関心を集めている。 小田急箱根（小田原市）との協業で「ビームスジャパン箱根ポップアップストア」として展開。小田原の間伐材を用いた木札をはじめ箱根・小田原の工芸品を独自に開発したほか、菓子類や限定色のトートバッグ、ポーチ、","url":"https://news.yahoo.co.jp/articles/395301bd05b9da1dee3c03ebf3ae3bd4add6ce3c","image_url":null,"source_name":"Yahoo!ニュース Japan","platform":"news","date":"2026-10-29","language":"ja","sentiment":"positive","reach":125527061,"engagement":null,"author_display":null,"verified_on_topic":true},{"type":"news","topic":"箱根登山電車","title":"箱根登山電車から珍しいループ構造の路線まで 天下の鹸を行き来する鉄道の山登り「スイッチバック」","snippet":"♪箱根の山は天下の鹸と歌われる「箱根八里」は、日本の唱歌として一度は耳にしたことがある曲ではないだろうか。勾配のきつい山岳を登る鉄道は、つづら折りのように前進、後進を繰り返しながら緩やかに山をのぼってゆく。このような方法を「スイッチバック」と呼ぶ。なかでも、観光地を走る路線として箱根登山電車はつとに有名だ。そのスイッチバックには様々な種類があり、ここではそのなかのほんの一例を紹介することにしよう。","url":"https://news.yahoo.co.jp/articles/4d05c1daa27c5880f736a19e9714a7425ef29f2a","image_url":null,"source_name":"Yahoo!ニュース Japan","platform":"news","date":"2026-11-21","language":"ja","sentiment":"neutral","reach":125448306,"engagement":null,"author_display":null,"verified_on_topic":true},{"type":"social","topic":"Instagram 弾丸箱根旅行","title":null,"snippet":"弾丸箱根旅行│ ̂⩊፟ ̂𐅀♡ お団子美味しすぎて色んな味食べた🍡🤤 誰と行ったでしょうか^^;","url":"https://www.instagram.com/p/Deob9BTk_-I/","image_url":null,"source_name":null,"platform":"instagram","date":"2026-10-18","language":"ja","sentiment":"positive","reach":1128861,"engagement":47533,"author_display":"一般ユーザー","verified_on_topic":true},{"type":"social","topic":"Instagram 約15年ぶりの箱根・大涌谷とロープウェイ","title":null,"snippet":"約15年ぶりの箱根は大人モードで^ - ^ 大涌谷とロープウェイの景観が真っ白だったことだけ心残り🌀 近々、天気いい日に弾丸箱根するんだ（強気） Back in Hakone for the first time in almost 15 years, this time with a more grown-up vibe ^ - ^ My only regret? Everything was completely covered i","url":"https://www.instagram.com/p/DfzIYj2o2Tl/","image_url":null,"source_name":null,"platform":"instagram","date":"2026-11-16","language":"ja","sentiment":"neutral","reach":16015,"engagement":14394,"author_display":"一般ユーザー","verified_on_topic":true},{"type":"social","topic":"Instagram（繁体字）雨の日の箱根","title":null,"snippet":"可惜，那天下雨，原以为没能如愿再见富士山。 幸好，也因为这场雨，才有机会临时走一趟箱根。 有时候，旅行就像人生。 不是所有的期待都能如愿， 但计划之外的风景，往往也有意想不到的美好。 一切的发生，都有它的意义。 有些错过，是为了让我们遇见另一种美好。 🍂","url":"https://www.instagram.com/reel/Df7OMcEqc7E/","image_url":null,"source_name":null,"platform":"instagram","date":"2026-11-19","language":"zh-Hant","sentiment":"positive","reach":229514,"engagement":6369,"author_display":"一般ユーザー","verified_on_topic":true}]};
+
+function fmtDateAxis(iso) {
+  const [y, m, d] = iso.split('-');
+  return Number(m) + '/' + Number(d);
+}
+function fmtDateTip(iso) {
+  const [y, m, d] = iso.split('-');
+  return y + '/' + m + '/' + d + '週';
+}
+function fmtNum(n) { return Number(n).toLocaleString('ja-JP'); }
+
+// Weekly line/area chart (pure inline SVG)
+function renderWeeklyChart() {
+  const wrap = document.getElementById('chart-weekly');
+  const rows = DATA.weekly;
+  const W = 920, H = 290, padL = 62, padR = 24, padT = 26, padB = 42;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const maxV = Math.max(...rows.map(r => r.count));
+  const yMax = Math.ceil(maxV / 5000) * 5000;
+  const stepX = plotW / (rows.length - 1);
+
+  const pts = rows.map((r, i) => ({
+    x: padL + i * stepX,
+    y: padT + plotH - (r.count / yMax) * plotH,
+    ...r
+  }));
+
+  let grid = '';
+  for (let i = 0; i <= 4; i++) {
+    const val = (yMax / 4) * i;
+    const y = padT + plotH - (val / yMax) * plotH;
+    grid += '<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="#E6DFD3" stroke-dasharray="3,4" />';
+    grid += '<text x="'+(padL-10)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#5A6660">'+fmtNum(val)+'</text>';
+  }
+
+  const lineD = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+  const areaD = lineD + ' L' + pts[pts.length-1].x.toFixed(1) + ',' + (padT+plotH) + ' L' + pts[0].x.toFixed(1) + ',' + (padT+plotH) + ' Z';
+
+  let labels = '';
+  let dots = '';
+  pts.forEach((p, idx) => {
+    const isPeak = p.week_start === DATA.peak.week_start;
+    if (idx % 2 === 0 || isPeak || idx === pts.length - 1) {
+      labels += '<text x="'+p.x.toFixed(1)+'" y="'+(H-14)+'" text-anchor="middle" font-size="11" fill="'+(isPeak ? '#C6462B' : '#5A6660')+'" font-weight="'+(isPeak ? '700' : '500')+'">'+fmtDateAxis(p.week_start)+'</text>';
+    }
+    if (isPeak) {
+      labels += '<text x="'+p.x.toFixed(1)+'" y="'+(p.y-12).toFixed(1)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C6462B">ピーク '+fmtNum(p.count)+'件</text>';
+    }
+    dots += '<circle class="wk-pt" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(isPeak ? 6 : 4.5)+'" fill="'+(isPeak ? '#C6462B' : '#183629')+'" stroke="#fff" stroke-width="2" data-week="'+p.week_start+'" data-count="'+p.count+'" style="cursor:pointer" />';
+  });
+
+  wrap.innerHTML = '<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="箱根観光 週次言及トレンド">'
+    + '<defs><linearGradient id="hakoneGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#183629" stop-opacity="0.26"/><stop offset="100%" stop-color="#183629" stop-opacity="0.02"/></linearGradient></defs>'
+    + grid
+    + '<path d="'+areaD+'" fill="url(#hakoneGrad)" />'
+    + '<path d="'+lineD+'" fill="none" stroke="#183629" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />'
+    + labels + dots
+    + '</svg>';
+
+  const tip = document.getElementById('chart-tooltip');
+  wrap.querySelectorAll('.wk-pt').forEach(el => {
+    el.addEventListener('mouseenter', e => {
+      tip.innerHTML = '<strong>' + fmtDateTip(el.dataset.week) + '</strong><br>' + fmtNum(el.dataset.count) + ' 件';
+      tip.style.display = 'block';
+    });
+    el.addEventListener('mousemove', e => {
+      tip.style.left = Math.min(window.innerWidth - 170, e.clientX + 12) + 'px';
+      tip.style.top = (e.clientY - 46) + 'px';
+    });
+    el.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  });
+}
+
+function renderCepBars() {
+  const wrap = document.getElementById('cep-bars');
+  const maxC = Math.max(...DATA.categories.map(c => c.count));
+  wrap.innerHTML = DATA.categories.map(c => {
+    const pctW = Math.max(2, (c.count / maxC) * 100);
+    const isClient = c.category.includes('小田急') || c.category.includes('土産') || c.category.includes('クライアント');
+    return '<div class="hbar-row">'
+      + '<div class="hbar-name">' + c.category + '</div>'
+      + '<div class="hbar-track"><div class="hbar-fill ' + (isClient ? 'highlight' : '') + '" style="width:' + pctW.toFixed(1) + '%"></div></div>'
+      + '<div class="hbar-val">' + fmtNum(c.count) + '件 (' + c.share_of_total_pct.toFixed(1) + '%)</div>'
+      + '</div>';
+  }).join('');
+}
+
+function renderLangBars() {
+  const langNames = {
+    'ja': '日本語',
+    'zh-Hans': '中国語（簡体字）',
+    'en': '英語',
+    'zh-Hant': '中国語（繁体字）',
+    'ko': '韓国語',
+    'es': 'スペイン語',
+    'fr': 'フランス語',
+    'pt': 'ポルトガル語',
+    'th': 'タイ語',
+    'de': 'ドイツ語'
+  };
+  const wrap = document.getElementById('lang-bars');
+  const maxC = Math.max(...DATA.languages.map(l => l.count));
+  wrap.innerHTML = DATA.languages.map(l => {
+    const share = (l.count / DATA.total * 100);
+    const pctW = Math.max(1.5, (l.count / maxC) * 100);
+    return '<div class="hbar-row">'
+      + '<div class="hbar-name">' + (langNames[l.language] || l.language) + '</div>'
+      + '<div class="hbar-track"><div class="hbar-fill ' + (l.language !== 'ja' ? 'ochre' : '') + '" style="width:' + pctW.toFixed(1) + '%"></div></div>'
+      + '<div class="hbar-val">' + fmtNum(l.count) + '件 (' + share.toFixed(1) + '%)</div>'
+      + '</div>';
+  }).join('');
+}
+
+function renderOutlets() {
+  const wrap = document.getElementById('outlet-bars');
+  const list = DATA.news.top_outlets_excluding_note;
+  const maxC = Math.max(...list.map(o => o.count));
+  wrap.innerHTML = list.map((o, i) => {
+    const pctW = Math.max(4, (o.count / maxC) * 100);
+    return '<div class="hbar-row">'
+      + '<div class="hbar-name">' + (i + 1) + '. ' + o.outlet + '</div>'
+      + '<div class="hbar-track"><div class="hbar-fill" style="width:' + pctW.toFixed(1) + '%"></div></div>'
+      + '<div class="hbar-val">' + fmtNum(o.count) + '件</div>'
+      + '</div>';
+  }).join('');
+}
+
+function renderEvidence(filter = 'all') {
+  const grid = document.getElementById('ev-grid');
+  const items = DATA.featured.filter(it => filter === 'all' || it.type === filter);
+  grid.innerHTML = items.map(it => {
+    const isIg = it.platform === 'instagram';
+    const badge = isIg ? '<span class="ev-tag ig">Instagram</span>' : '<span class="ev-tag">' + (it.source_name || 'ニュース') + '</span>';
+    const heading = it.title || it.topic;
+    const imgHtml = it.image_url ? '<img class="ev-thumb" src="' + it.image_url + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '';
+    const author = it.type === 'social' ? '一般ユーザー' : (it.source_name || 'ニュース');
+    return '<a class="ev-card" href="' + it.url + '" target="_blank" rel="noopener">'
+      + imgHtml
+      + '<div class="ev-body">'
+      + '<div class="ev-meta">' + badge + '<span>' + it.date + '｜' + author + '</span></div>'
+      + '<h3 class="ev-title">' + heading + '</h3>'
+      + '<p class="ev-snippet">' + (it.snippet || '') + '</p>'
+      + '<span class="ev-link">元の記事・投稿を開く →</span>'
+      + '</div></a>';
+  }).join('');
+}
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Evidence filter
+document.querySelectorAll('#ev-filters .pill').forEach(p => {
+  p.addEventListener('click', () => {
+    document.querySelectorAll('#ev-filters .pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    renderEvidence(p.dataset.filter);
+  });
+});
+
+// Copy prompt
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const txt = document.getElementById(btn.dataset.copy).textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+    const old = btn.textContent;
+    btn.textContent = 'コピーしました';
+    setTimeout(() => { btn.textContent = old; }, 1600);
+  });
+});
+
+// Info popover
+const pop = document.getElementById('popover');
+const popTitle = document.getElementById('pop-title');
+const popBody = document.getElementById('pop-body');
+let activeInfoBtn = null;
+
+function closePopover() {
+  pop.classList.remove('open');
+  if (activeInfoBtn) activeInfoBtn.setAttribute('aria-expanded', 'false');
+  activeInfoBtn = null;
+}
+document.querySelectorAll('.info-btn').forEach(btn => {
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (activeInfoBtn === btn && pop.classList.contains('open')) {
+      closePopover();
+      return;
+    }
+    if (activeInfoBtn) activeInfoBtn.setAttribute('aria-expanded', 'false');
+    activeInfoBtn = btn;
+    btn.setAttribute('aria-expanded', 'true');
+    popTitle.textContent = btn.dataset.title;
+    popBody.textContent = btn.dataset.body;
+    pop.classList.add('open');
+    const r = btn.getBoundingClientRect();
+    const pw = pop.offsetWidth || 320;
+    const ph = pop.offsetHeight || 130;
+    let left = r.left + r.width / 2 - pw / 2;
+    left = Math.max(12, Math.min(window.innerWidth - pw - 12, left));
+    let top = r.bottom + 8;
+    if (top + ph > window.innerHeight - 12) top = Math.max(12, r.top - ph - 8);
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  });
+});
+document.getElementById('pop-close').addEventListener('click', closePopover);
+document.addEventListener('click', e => {
+  if (pop.classList.contains('open') && !pop.contains(e.target)) closePopover();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePopover(); });
+
+renderWeeklyChart();
+renderCepBars();
+renderLangBars();
+renderOutlets();
+renderEvidence('all');
+</script>
+</body>
+</html>

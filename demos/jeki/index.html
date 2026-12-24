@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>ジェイアール東日本企画（jeki）｜MASTRUM・OOHメディア価値 Social Lift インテリジェンス</title>
+<style>
+  :root {
+    --jeki-green: #00893D;
+    --jeki-green-dark: #00662D;
+    --jeki-green-bright: #00B853;
+    --jeki-green-soft: #E9F7EF;
+    --jeki-ink: #111D18;
+    --jeki-slate: #43564E;
+    --jeki-muted: #6C7F76;
+    --jeki-bg: #F4F7F5;
+    --jeki-card: #FFFFFF;
+    --jeki-line: #DCE6E0;
+    --jeki-amber: #D97706;
+    --jeki-red: #C81E1E;
+    --font-sans: "Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; background: var(--jeki-bg); color: var(--jeki-ink); font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--jeki-green-dark); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Transit-inspired top rail accent */
+  .rail-stripe { height: 5px; background: linear-gradient(90deg, var(--jeki-green) 0%, var(--jeki-green-bright) 55%, #111D18 55%, #111D18 100%); }
+
+  header.brand-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--jeki-line);
+    position: sticky; top: 0; z-index: 40;
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto; padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand-left { display: flex; align-items: center; gap: 14px; }
+  .jeki-mark {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--jeki-green); color: #fff; font-weight: 800; letter-spacing: 0.04em;
+    padding: 6px 13px; border-radius: 6px; font-size: 16px; line-height: 1;
+  }
+  .jeki-mark .rail-dot { width: 8px; height: 8px; border-radius: 50%; background: #A7F3D0; display: inline-block; }
+  .brand-title-group h1 { font-size: 15px; font-weight: 700; color: var(--jeki-ink); line-height: 1.3; }
+  .brand-title-group .dept { font-size: 12px; color: var(--jeki-slate); }
+  .brand-right { display: flex; align-items: center; gap: 10px; }
+  .sample-pill {
+    font-size: 11px; font-weight: 700; color: var(--jeki-green-dark);
+    background: var(--jeki-green-soft); border: 1px solid #B7E4C7;
+    padding: 3px 10px; border-radius: 999px; letter-spacing: 0.04em;
+  }
+  .mw-mark { font-size: 11px; color: var(--jeki-muted); font-weight: 600; }
+
+  /* Hero band */
+  .hero-band {
+    background: linear-gradient(135deg, #0D231A 0%, #004D24 58%, #007A37 100%);
+    color: #FFFFFF; padding: 30px 20px 26px;
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; color: #A7F3D0; letter-spacing: 0.05em; margin-bottom: 10px;
+  }
+  .hero-kicker span.station-badge {
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(167,243,208,0.4);
+    padding: 2px 9px; border-radius: 4px; color: #ECFDF5;
+  }
+  .hero-title { font-size: clamp(22px, 3vw, 30px); font-weight: 800; line-height: 1.3; margin-bottom: 10px; }
+  .hero-sub { font-size: 14px; color: #D1FAE5; max-width: 820px; }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 16px;
+    font-size: 12px; color: #B7E4C7;
+  }
+
+  /* Tab navigation */
+  .nav-wrap { background: #FFFFFF; border-bottom: 1px solid var(--jeki-line); }
+  .tab-bar {
+    max-width: 1200px; margin: 0 auto; padding: 0 20px;
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    appearance: none; background: transparent; border: none; border-bottom: 3px solid transparent;
+    padding: 14px 16px; font-family: inherit; font-size: 13.5px; font-weight: 700;
+    color: var(--jeki-slate); cursor: pointer; white-space: nowrap; transition: color .15s, border-color .15s;
+  }
+  .tab-btn:hover { color: var(--jeki-green); }
+  .tab-btn.active { color: var(--jeki-green-dark); border-bottom-color: var(--jeki-green); }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 20px 56px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* KPI Grid */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+  @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+  .kpi-card {
+    background: var(--jeki-card); border: 1px solid var(--jeki-line); border-radius: 12px;
+    padding: 18px 18px 16px; position: relative; border-top: 4px solid var(--jeki-green);
+    box-shadow: 0 1px 3px rgba(17,29,24,0.04);
+  }
+  .kpi-card.accent-dark { border-top-color: #111D18; }
+  .kpi-card.accent-bright { border-top-color: var(--jeki-green-bright); }
+  .kpi-label {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 12px; font-weight: 700; color: var(--jeki-slate); margin-bottom: 8px;
+  }
+  .kpi-value { font-size: 30px; font-weight: 800; color: var(--jeki-ink); font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .kpi-unit { font-size: 14px; font-weight: 700; color: var(--jeki-slate); margin-left: 3px; }
+  .kpi-foot { font-size: 12px; color: var(--jeki-muted); margin-top: 6px; }
+
+  /* Info button */
+  .info-btn {
+    appearance: none; border: 1px solid #B7E4C7; background: var(--jeki-green-soft);
+    color: var(--jeki-green-dark); width: 20px; height: 20px; border-radius: 50%;
+    font-size: 12px; font-weight: 800; line-height: 1; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .info-btn:hover { background: var(--jeki-green); color: #fff; border-color: var(--jeki-green); }
+
+  /* Card container */
+  .card {
+    background: var(--jeki-card); border: 1px solid var(--jeki-line); border-radius: 12px;
+    padding: 20px 22px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(17,29,24,0.04);
+  }
+  .card-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .card-title { font-size: 16px; font-weight: 800; color: var(--jeki-ink); display: flex; align-items: center; gap: 8px; }
+  .card-sub { font-size: 12.5px; color: var(--jeki-muted); margin-top: 3px; }
+
+  /* Insight strip */
+  .insight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+  @media (max-width: 860px) { .insight-grid { grid-template-columns: 1fr; } }
+  .insight-tile {
+    background: #FFFFFF; border: 1px solid var(--jeki-line); border-radius: 12px; padding: 18px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .insight-tag {
+    display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 800;
+    padding: 2px 9px; border-radius: 4px; background: var(--jeki-green-soft); color: var(--jeki-green-dark);
+  }
+  .insight-tile h3 { font-size: 15px; font-weight: 800; color: var(--jeki-ink); line-height: 1.4; }
+  .insight-tile p { font-size: 13px; color: var(--jeki-slate); }
+  .insight-action {
+    margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--jeki-line);
+    font-size: 12.5px; font-weight: 700; color: var(--jeki-green-dark);
+  }
+
+  /* Chart area */
+  .chart-wrap { position: relative; width: 100%; overflow: visible; }
+  .chart-svg { width: 100%; height: auto; display: block; }
+  .chart-tooltip {
+    position: absolute; pointer-events: none; background: #111D18; color: #FFFFFF;
+    padding: 8px 12px; border-radius: 8px; font-size: 12px; line-height: 1.45;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22); opacity: 0; transition: opacity .12s;
+    z-index: 20; white-space: nowrap;
+  }
+  .chart-tooltip.visible { opacity: 1; }
+  .chart-note { font-size: 12px; color: var(--jeki-muted); margin-top: 10px; }
+
+  /* Two-column split */
+  .two-col { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* Category SOV bars */
+  .cat-list { display: flex; flex-direction: column; gap: 13px; }
+  .cat-row-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13.5px; margin-bottom: 5px; }
+  .cat-name { font-weight: 700; color: var(--jeki-ink); }
+  .cat-val { font-weight: 800; color: var(--jeki-green-dark); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 6px; }
+  .bar-track { width: 100%; height: 12px; background: #EAF1ED; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--jeki-green) 0%, var(--jeki-green-bright) 100%); }
+
+  /* Sentiment stacked bar */
+  .sent-bar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; margin: 12px 0 14px; }
+  .sent-pos { background: var(--jeki-green); }
+  .sent-neu { background: #9BB5A8; }
+  .sent-neg { background: var(--jeki-red); }
+  .sent-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .sent-box { background: #F7FAF8; border: 1px solid var(--jeki-line); border-radius: 8px; padding: 10px 12px; }
+  .sent-box .lbl { font-size: 11.5px; color: var(--jeki-slate); font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
+  .sent-box .pct { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 3px; }
+  .sent-box .cnt { font-size: 11.5px; color: var(--jeki-muted); }
+
+  /* Outlet ranking */
+  .outlet-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; }
+  @media (max-width: 720px) { .outlet-list { grid-template-columns: 1fr; } }
+  .outlet-row {
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+    border: 1px solid var(--jeki-line); border-radius: 8px; background: #FCFDFC;
+  }
+  .outlet-rank {
+    width: 24px; height: 24px; border-radius: 6px; background: var(--jeki-green-soft);
+    color: var(--jeki-green-dark); font-size: 12px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .outlet-name { font-size: 13px; font-weight: 700; color: var(--jeki-ink); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .outlet-cnt { font-size: 13px; font-weight: 800; color: var(--jeki-green-dark); font-variant-numeric: tabular-nums; }
+
+  /* Filter pills & Evidence cards */
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .filter-btn {
+    appearance: none; border: 1px solid var(--jeki-line); background: #fff; color: var(--jeki-slate);
+    padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .filter-btn.active { background: var(--jeki-green); color: #fff; border-color: var(--jeki-green); }
+
+  .evidence-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 960px) { .evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .evidence-grid { grid-template-columns: 1fr; } }
+  .ev-card {
+    background: #fff; border: 1px solid var(--jeki-line); border-radius: 12px; overflow: hidden;
+    display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s;
+  }
+  .ev-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,137,61,0.08); }
+  .ev-thumb { width: 100%; height: 152px; object-fit: cover; display: block; background: #EAF1ED; }
+  .ev-body { padding: 14px 15px 16px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+  .ev-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--jeki-muted); flex-wrap: wrap; }
+  .ev-badge { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 4px; background: var(--jeki-green-soft); color: var(--jeki-green-dark); }
+  .ev-badge.social { background: #111D18; color: #ECFDF5; }
+  .ev-title { font-size: 14px; font-weight: 800; color: var(--jeki-ink); line-height: 1.45; }
+  .ev-snippet { font-size: 12.5px; color: var(--jeki-slate); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .ev-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid #EEF3F0; display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+  .ev-link { font-weight: 700; color: var(--jeki-green-dark); }
+
+  /* Prompts */
+  .prompt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 900px) { .prompt-grid { grid-template-columns: 1fr; } }
+  .prompt-card {
+    background: #FFFFFF; border: 1px solid var(--jeki-line); border-left: 4px solid var(--jeki-green);
+    border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .prompt-card h3 { font-size: 14.5px; font-weight: 800; color: var(--jeki-ink); }
+  .prompt-box {
+    background: #F4F8F5; border: 1px solid var(--jeki-line); border-radius: 8px;
+    padding: 12px; font-size: 12.5px; color: #1E332A; line-height: 1.6;
+  }
+  .copy-btn {
+    align-self: flex-start; appearance: none; border: 1px solid var(--jeki-green);
+    background: #fff; color: var(--jeki-green-dark); padding: 6px 12px; border-radius: 6px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--jeki-green); color: #fff; }
+
+  /* Popover */
+  .popover-backdrop {
+    position: fixed; inset: 0; background: rgba(17,29,24,0.35); display: none;
+    align-items: center; justify-content: center; padding: 20px; z-index: 100;
+  }
+  .popover-backdrop.open { display: flex; }
+  .popover-dialog {
+    background: #fff; border-radius: 12px; max-width: 480px; width: 100%;
+    padding: 20px 22px; box-shadow: 0 18px 42px rgba(0,0,0,0.22); border-top: 4px solid var(--jeki-green);
+  }
+  .popover-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .popover-title { font-size: 15px; font-weight: 800; color: var(--jeki-ink); }
+  .popover-close {
+    appearance: none; border: none; background: #EEF3F0; color: var(--jeki-ink);
+    width: 28px; height: 28px; border-radius: 50%; font-size: 16px; cursor: pointer;
+  }
+  .popover-body { font-size: 13px; color: var(--jeki-slate); line-height: 1.65; }
+  .popover-formula {
+    margin-top: 10px; background: #F4F8F5; border: 1px solid var(--jeki-line);
+    border-radius: 8px; padding: 10px 12px; font-size: 12.5px; color: var(--jeki-ink); font-weight: 600;
+  }
+
+  /* Footer */
+  footer.report-footer {
+    max-width: 1200px; margin: 0 auto 40px; padding: 22px 24px;
+    background: #FFFFFF; border: 1px solid var(--jeki-line); border-radius: 12px;
+    display: grid; grid-template-columns: 1.2fr 1.2fr 0.6fr; gap: 20px; font-size: 12.5px; color: var(--jeki-slate);
+  }
+  @media (max-width: 820px) { footer.report-footer { grid-template-columns: 1fr; } }
+  footer h4 { font-size: 13px; font-weight: 800; color: var(--jeki-ink); margin-bottom: 6px; }
+  .data-credit { font-weight: 800; color: var(--jeki-green-dark); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="rail-stripe"></div>
+<header class="brand-header">
+  <div class="header-inner">
+    <div class="brand-left">
+      <div class="jeki-mark"><span class="rail-dot"></span>jeki</div>
+      <div class="brand-title-group">
+        <h1>ジェイアール東日本企画｜ソーシャルリフト＆話題構造レポート</h1>
+        <div class="dept">MASTRUM推進センター・経営企画局向け 90日間ライブ分析（2026年9月25日〜12月24日）</div>
+      </div>
+    </div>
+    <div class="brand-right">
+      <span class="sample-pill">サンプル</span>
+      <span class="mw-mark">Powered by Meltwater</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero-band">
+  <div class="hero-inner">
+    <div class="hero-kicker">
+      <span class="station-badge">MASTRUM / OOH MEDIA INTELLIGENCE</span>
+      <span>90-DAY LIVE SNAPSHOT</span>
+    </div>
+    <h2 class="hero-title">駅・沿線体験とMASTRUM拡大が牽引する「移動者コミュニケーション」の波及構造</h2>
+    <p class="hero-sub">直近90日間のジェイアール東日本企画に関する全2,263件の言及を分析。地域共創（41.8%）・駅イベント（41.4%）・交通広告／MASTRUM（39.1%）の3領域が拮抗し、ネガティブ比率わずか0.6%の極めて健全なブランド資産を形成しています。</p>
+    <div class="hero-meta">
+      <span>対象期間：2026/09/25〜2026/12/24（90日間・JST）</span>
+      <span>検索条件：「ジェイアール東日本企画」OR「JR東日本企画」</span>
+      <span>ピーク週：2026/12/14週（297件）</span>
+    </div>
+  </div>
+</section>
+
+<nav class="nav-wrap" aria-label="レポートセクション">
+  <div class="tab-bar" role="tablist">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">1. Social Lift概況</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="sov">2. 話題カテゴリーSOV &amp; 論調</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="evidence">3. 報道媒体 &amp; 実投稿</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="prompts">4. MASTRUM×MCP実演プロンプト</button>
+  </div>
+</nav>
+
+<main>
+  <!-- TAB 1: OVERVIEW -->
+  <section id="tab-overview" class="tab-panel active">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <span>総言及数（90日間）</span>
+          <button type="button" class="info-btn" data-info="total" aria-label="総言及数の算出根拠">i</button>
+        </div>
+        <div class="kpi-value">2,263<span class="kpi-unit">件</span></div>
+        <div class="kpi-foot">週次14バケット合計と完全一致</div>
+      </div>
+      <div class="kpi-card accent-bright">
+        <div class="kpi-label">
+          <span>週次ピーク言及数</span>
+          <button type="button" class="info-btn" data-info="peak" aria-label="週次ピークの算出根拠">i</button>
+        </div>
+        <div class="kpi-value">297<span class="kpi-unit">件</span></div>
+        <div class="kpi-foot">2026/12/14週（MASTRUM京急販売開始ほか）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <span>ポジティブ比率</span>
+          <button type="button" class="info-btn" data-info="pos" aria-label="ポジティブ比率の算出根拠">i</button>
+        </div>
+        <div class="kpi-value">7.1<span class="kpi-unit">%</span></div>
+        <div class="kpi-foot">ネガティブ0.6%（14件）と極めて低リスク</div>
+      </div>
+      <div class="kpi-card accent-dark">
+        <div class="kpi-label">
+          <span>リポスト・再拡散率</span>
+          <button type="button" class="info-btn" data-info="rt" aria-label="リポスト拡散率の算出根拠">i</button>
+        </div>
+        <div class="kpi-value">22.4<span class="kpi-unit">%</span></div>
+        <div class="kpi-foot">506件がSNS上で二次拡散（応援広告・駅企画）</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">週次言及トレンド（2026/09/21週〜2026/12/21週）</div>
+          <div class="card-sub">9月下旬・10月中旬・12月中旬の3つの山を形成。12/14週は京急電鉄サイネージのMASTRUM販売開始やJR松戸駅リニューアル発表が重なり最大値（297件）を記録。</div>
+        </div>
+        <button type="button" class="info-btn" data-info="trend" aria-label="週次トレンドの算出根拠">i</button>
+      </div>
+      <div class="chart-wrap" id="jeki-trend-wrap">
+        <svg id="jeki-trend-svg" class="chart-svg" viewBox="0 0 960 300" role="img" aria-label="ジェイアール東日本企画 週次言及トレンド"></svg>
+        <div id="jeki-trend-tip" class="chart-tooltip"></div>
+      </div>
+      <div class="chart-note">※月曜起点（JST）。最初の「9/21」週（16件）は計測開始日9/25以降の部分週、最終「12/21」週（119件）は12/24までの部分週です。</div>
+    </div>
+
+    <div class="insight-grid">
+      <div class="insight-tile">
+        <span class="insight-tag">SO WHAT 01｜OOH×SNS連動</span>
+        <h3>「MASTRUM拡大」と「応援広告・エキタグ」がリアル接触をSNS拡散へ転換</h3>
+        <p>交通広告・OOH関連が39.1%を占める一方、Cheering AD（ガンダムSEED応援広告）や小田急線エキタグ拡大など、駅での体験がSNS投稿を生む構造が鮮明です。</p>
+        <div class="insight-action">Now What：MASTRUM出稿案件の提案書に「駅サイネージ接触→SNS自然波及（Social Lift）」の定量指標を標準組み込み。</div>
+      </div>
+      <div class="insight-tile">
+        <span class="insight-tag">SO WHAT 02｜BtoB信頼資産</span>
+        <h3>調査研究発信（23.6%）が業界メディアの安定露出を下支え</h3>
+        <p>「イマドキ家族の研究」などの独自インサイト発信が535件の言及を獲得。BtoBプラットフォームや@DIMEなどビジネス系媒体での引用が継続しています。</p>
+        <div class="insight-action">Now What：生活者調査レポートにリアルタイムSNSクラスター分析を掛け合わせ、広告主向け提案の差別化軸を強化。</div>
+      </div>
+      <div class="insight-tile">
+        <span class="insight-tag">SO WHAT 03｜沿線共創ハブ</span>
+        <h3>地域共創（41.8%）と駅イベント（41.4%）が最大の話題ドライバー</h3>
+        <p>福井戦国新幹線や鉄道博物館フェス、ACCヤングコンペ準グランプリ受賞企画など、JR沿線外の自治体・パートナーとの共創事例が高い好意度を獲得しています。</p>
+        <div class="insight-action">Now What：JR本体・自治体向け効果検証レポートで、報道到達数とSNS好意反応を統合した「共創インパクト指標」を提示。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: CATEGORY SOV & SENTIMENT -->
+  <section id="tab-sov" class="tab-panel">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">話題カテゴリー別 Share of Voice（全2,263件比）</div>
+            <div class="card-sub">出典タイプではなく、ビジネス文脈・話題カテゴリー別に分類。複数カテゴリーにまたがる投稿を含む重複集計です。</div>
+          </div>
+          <button type="button" class="info-btn" data-info="sov" aria-label="話題カテゴリーSOVの算出根拠">i</button>
+        </div>
+        <div class="cat-list" id="jeki-cat-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">センチメント構成比（評価済み2,262件）</div>
+            <div class="card-sub">プレスリリース・事実報道中心のためニュートラルが92.3%。ネガティブは0.6%（14件）と極めて安定。</div>
+          </div>
+          <button type="button" class="info-btn" data-info="sent" aria-label="センチメント構成比の算出根拠">i</button>
+        </div>
+        <div class="sent-bar" aria-label="センチメント構成バー">
+          <div class="sent-pos" style="width:7.1%" title="ポジティブ 7.1%"></div>
+          <div class="sent-neu" style="width:92.3%" title="ニュートラル 92.3%"></div>
+          <div class="sent-neg" style="width:0.6%" title="ネガティブ 0.6%"></div>
+        </div>
+        <div class="sent-legend">
+          <div class="sent-box">
+            <div class="lbl"><span>ポジティブ</span><button type="button" class="info-btn" data-info="pos" aria-label="ポジティブ比率詳細">i</button></div>
+            <div class="pct" style="color:var(--jeki-green-dark)">7.1%</div>
+            <div class="cnt">160件</div>
+          </div>
+          <div class="sent-box">
+            <div class="lbl"><span>ニュートラル</span><button type="button" class="info-btn" data-info="neu" aria-label="ニュートラル比率詳細">i</button></div>
+            <div class="pct" style="color:#43564E">92.3%</div>
+            <div class="cnt">2,088件</div>
+          </div>
+          <div class="sent-box">
+            <div class="lbl"><span>ネガティブ</span><button type="button" class="info-btn" data-info="neg" aria-label="ネガティブ比率詳細">i</button></div>
+            <div class="pct" style="color:var(--jeki-red)">0.6%</div>
+            <div class="cnt">14件</div>
+          </div>
+        </div>
+        <div class="chart-note" style="margin-top:14px;">※未判定（Unrated）1件を分母から除外し、評価済み2,262件を100%として算出（合計100.0%）。</div>
+
+        <div style="margin-top:18px; padding-top:16px; border-top:1px solid var(--jeki-line);">
+          <div style="font-size:13.5px; font-weight:800; margin-bottom:6px;">MASTRUM提案への応用インサイト</div>
+          <p style="font-size:12.8px; color:var(--jeki-slate);">
+            「地域共創（41.8%）」「駅イベント（41.4%）」「交通広告・OOH（39.1%）」の3領域が近接しているため、単なるサイネージ枠販売ではなく、<strong>エリア体験×OOH×SNSクラスター</strong>を一体設計した効果検証レポートがJR本体・広告主双方の意思決定を後押しします。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: OUTLETS & EVIDENCE -->
+  <section id="tab-evidence" class="tab-panel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">上位エディトリアル報道媒体 Top 10</div>
+          <div class="card-sub">BtoB業界チャネル・全国紙系デジタル・経済ポータルが上位を占め、ビジネス意思決定層への到達力が高い構成です。</div>
+        </div>
+        <button type="button" class="info-btn" data-info="outlets" aria-label="報道媒体ランキングの算出根拠">i</button>
+      </div>
+      <div class="outlet-list" id="jeki-outlet-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">注目記事・実SNS投稿エビデンス（全9件・実リンク付き）</div>
+          <div class="card-sub">MASTRUM拡大、独自調査、Cheering AD、エキタグ、沿線企画など主要トピックの実データ。個人アカウントは「一般ユーザー」として匿名化しています。</div>
+        </div>
+      </div>
+      <div class="filter-row" id="jeki-filter-row">
+        <button type="button" class="filter-btn active" data-kind="all">すべて（9件）</button>
+        <button type="button" class="filter-btn" data-kind="news">ニュース・リリース（5件）</button>
+        <button type="button" class="filter-btn" data-kind="social">SNS投稿（4件）</button>
+      </div>
+      <div class="evidence-grid" id="jeki-evidence-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MCP PROMPTS -->
+  <section id="tab-prompts" class="tab-panel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">MASTRUM推進センター・経営企画局向け Meltwater MCP 実演プロンプト例</div>
+          <div class="card-sub">生成AIとMeltwater MCPを接続し、クライアント提案資料や効果検証レポートの初稿を数分で組み立てる実践例です。</div>
+        </div>
+      </div>
+      <div class="prompt-grid">
+        <div class="prompt-card">
+          <h3>① OOH出稿後のSocial Lift定量検証</h3>
+          <div class="prompt-box" id="jeki-p1">直近30日間で［広告主ブランド名］と「駅広告 OR サイネージ OR 渋谷駅 OR 新宿駅」を含むSNS投稿を抽出し、掲出前後14日間の言及数リフト率・リポスト拡散率・主な好意コメント3類型をクライアント報告向けに要約してください。</div>
+          <button type="button" class="copy-btn" data-copy="jeki-p1">プロンプトをコピー</button>
+        </div>
+        <div class="prompt-card">
+          <h3>② 沿線・駅イベントのオーディエンス・クラスター分析</h3>
+          <div class="prompt-box" id="jeki-p2">「エキタグ」および「Cheering AD（応援広告）」に関する直近90日間の日本語SNS投稿から、主要オーディエンス層（推し活・鉄道ファン・ファミリー・訪日観光等）別の話題構成比と高エンゲージメント投稿の共通点を整理してください。</div>
+          <button type="button" class="copy-btn" data-copy="jeki-p2">プロンプトをコピー</button>
+        </div>
+        <div class="prompt-card">
+          <h3>③ JR本体・広告主向け提案用 競合OOHインサイト</h3>
+          <div class="prompt-box" id="jeki-p3">「MASTRUM」と主要デジタルOOH・交通広告プラットフォームに関する直近90日間の報道・BtoBメディア露出を比較し、市場で評価されている強み（ネットワーク規模・配信柔軟性・効果計測）の差別化ポイントを3点にまとめてください。</div>
+          <button type="button" class="copy-btn" data-copy="jeki-p3">プロンプトをコピー</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="report-footer">
+  <div>
+    <h4>今後の注目点</h4>
+    <p>京急電鉄サイネージへのMASTRUMネットワーク拡大に伴うBtoB・広告主からの反響推移、および2027年春ダイヤ改正・新生活シーズンに向けた駅OOH×SNS連動キャンペーンのSocial Lift効果計測に注目です。</p>
+  </div>
+  <div>
+    <h4>調査方法と出典</h4>
+    <p>Meltwater MCP（read-only）により2026年9月25日〜12月24日（JST・90日間）のオンラインニュース・SNS・ブログ等を集計。一般的な海外語とのノイズを避けるため、日本語社名「ジェイアール東日本企画」「JR東日本企画」で厳密抽出しています。</p>
+  </div>
+  <div>
+    <h4>データ出典</h4>
+    <p class="data-credit">データ：Meltwater</p>
+    <p style="margin-top:4px;">サンプルレポート（社内検討用）</p>
+  </div>
+</footer>
+
+<div class="popover-backdrop" id="info-popover" role="dialog" aria-modal="true" aria-labelledby="popover-title">
+  <div class="popover-dialog">
+    <div class="popover-head">
+      <div class="popover-title" id="popover-title">算出根拠</div>
+      <button type="button" class="popover-close" id="popover-close" aria-label="閉じる">×</button>
+    </div>
+    <div class="popover-body" id="popover-body"></div>
+    <div class="popover-formula" id="popover-formula"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const DATA = {"weekly":[{"week_start":"2026-09-21","count":16},{"week_start":"2026-09-28","count":282},{"week_start":"2026-10-05","count":179},{"week_start":"2026-10-12","count":193},{"week_start":"2026-10-19","count":269},{"week_start":"2026-10-26","count":139},{"week_start":"2026-11-02","count":105},{"week_start":"2026-11-09","count":131},{"week_start":"2026-11-16","count":152},{"week_start":"2026-11-23","count":79},{"week_start":"2026-11-30","count":119},{"week_start":"2026-12-07","count":183},{"week_start":"2026-12-14","count":297},{"week_start":"2026-12-21","count":119}],"sentiment":{"counts":{"positive":160,"neutral":2088,"negative":14,"unrated":1},"rated_total":2262,"pct_excluding_unrated":{"positive":7.1,"neutral":92.3,"negative":0.6},"pct_sum":100,"method":"Percentages computed on rated mentions only (positive+neutral+negative); unrated/unknown excluded from denominator and stored as raw count."},"categories":[{"category":"地域共創・観光・まちづくり","count":945,"share_of_total_pct":41.8,"query":"\"地域\" OR \"観光\" OR \"まちづくり\" OR \"共創\" OR \"地方創生\" OR \"沿線\""},{"category":"駅・沿線イベント／キャンペーン","count":936,"share_of_total_pct":41.4,"query":"\"イベント\" OR \"キャンペーン\" OR \"スタンプラリー\" OR \"ハイキング\" OR \"ウォーキング\" OR \"駅から\""},{"category":"交通広告・OOH・デジタルサイネージ","count":885,"share_of_total_pct":39.1,"query":"\"交通広告\" OR \"広告\" OR \"サイネージ\" OR \"MASTRUM\" OR \"OOH\" OR \"駅広告\" OR \"中づり\""},{"category":"採用・人事・企業情報","count":662,"share_of_total_pct":29.3,"query":"\"採用\" OR \"人事\" OR \"社長\" OR \"新卒\" OR \"決算\""},{"category":"調査・研究・インサイト発信","count":535,"share_of_total_pct":23.6,"query":"\"調査\" OR \"研究\" OR \"研究所\" OR \"レポート\" OR \"インサイト\""},{"category":"受賞・クリエイティブ・コンペ","count":442,"share_of_total_pct":19.5,"query":"\"受賞\" OR \"賞\" OR \"コンペ\" OR \"ACC\""}],"outlets":[{"rank":1,"name":"BtoBプラットフォーム 業界チャネル","url":"https://b2b-ch.infomart.co.jp","count":46},{"rank":2,"name":"Excite エキサイト","url":"https://www.excite.co.jp","count":41},{"rank":3,"name":"NEWSRELEA.SE","url":"https://newsrelea.se","count":40},{"rank":4,"name":"PR TIMES - Powered by Dow Jones","url":"https://www.dowjones.com","count":39},{"rank":5,"name":"iza：イザ！","url":"https://www.iza.ne.jp","count":38},{"rank":6,"name":"産経新聞ニュース","url":"https://www.sankei.com/","count":37},{"rank":7,"name":"Infoseekニュース","url":"https://news.infoseek.co.jp","count":37},{"rank":8,"name":"みんなの経済新聞ネットワーク","url":"https://keizai.biz","count":36},{"rank":9,"name":"@DIME","url":"https://dime.jp","count":36},{"rank":10,"name":"Straight Press","url":"https://straightpress.jp","count":35}],"items":[{"kind":"news","title":"ACCヤングコンペ準グランプリ受賞 日本酒を通じて日本文化を学ぶ体験プログラム『留学の仕込み』","snippet":"本を語れる力」を育む旅プログラム 03 駅・沿線地域での観光・誘客や地域活性化に関する知見・業務経験を活かした企画 株式会社ジェイアール東日本企画（本社：東京都渋谷区、代表取締役社長：石川 明彦、以下 jeki）の石原 滉士（企画制作本部 プロモーション局）が、福井 萌氏（株式","url":"https://www.asahi.com/and/pressrelease/17157350","image_url":null,"source_name":"asahi.com","platform":"news","author":null,"date":"2026-12-23","sentiment":"neutral","reach":21886604,"engagement":null,"verified_on_topic":true},{"kind":"news","title":"〈京急電鉄の駅デジタルサイネージ MASTRUMによる販売開始〉 京急ステーションビジョン・川崎［改札内］、京急ホームドアビジョン・羽田空港第３ターミナル","snippet":"株式会社ジェイアール東日本企画 株式会社ジェイアール東日本企画 移動者との最適なコミュニケーションを目指すMASTRUMのメディアネットワークが益々拡大。 株式会社ジェイアール東日本企画（東京都渋谷区：代表取締役社長 石川 明彦）が提供する「MASTRUM（マストラム）」は、","url":"https://newsdig.tbs.co.jp/articles/prtimes/3167922?display=1","image_url":"https://newsdig.ismcdn.jp/mwimgs/3/0/1200w/img_30008826bc361f1be60c0cea1fbedf5d32052.png","source_name":"newsdig.tbs.co.jp","platform":"news","author":null,"date":"2026-12-18","sentiment":"neutral","reach":31193490,"engagement":null,"verified_on_topic":true},{"kind":"news","title":"JR松戸駅のリニューアルに伴い、新しい周辺案内地図の製作・施工をサポート","snippet":"東日本旅客鉄道株式会社（以下「JR東日本」）によって駅舎の改修が進むJR松戸駅において、同社の駅広告などの事業を担う株式会社ジェイアール東日本企画（以下「jeki」）のもと、協力会社として新しい周辺案内地図の製作・施工に携わりました。 JR松戸駅に設置された周辺案内地図 JR松","url":"https://www.asahi.com/and/pressrelease/17141373","image_url":null,"source_name":"asahi.com","platform":"news","author":null,"date":"2026-12-17","sentiment":"positive","reach":21886604,"engagement":null,"verified_on_topic":true},{"kind":"news","title":"2026年度研究【イマドキ家族の研究】 AI時代でも、子育ての考え事はパパに相談。「一緒にやる」の先は、「一緒に考える」へ。","snippet":"株式会社ジェイアール東日本企画 株式会社ジェイアール東日本企画 ～5年前・10年前比較で見えてきた最新のママインサイト～ 2026年度研究【イマドキ家族の研究】 ～5年前・10年前比較で見えてきた最新のママインサイト～ AI時代でも、子育ての考え事はパパに相談。 「一緒","url":"https://newsdig.tbs.co.jp/articles/prtimes/3145674?display=1","image_url":"https://newsdig.ismcdn.jp/mwimgs/1/2/1200w/img_12ba3081c46635c41b763cd64c3ac7a227028.png","source_name":"newsdig.tbs.co.jp","platform":"news","author":null,"date":"2026-12-09","sentiment":"neutral","reach":31193490,"engagement":null,"verified_on_topic":true},{"kind":"news","title":"「とれたんず10周年ありがとうフェスティバル in 鉄道博物館」 を開催！","snippet":"株式会社ジェイアール東日本企画 株式会社ジェイアール東日本企画 ○JR東日本の新幹線などの列車をモチーフにしたキャラクター「とれたんず」は、2025年12月に10周年を迎え、この1年間さまざまな10周年企画を展開してまいりました。その締めくくりとして、鉄道博物館にて「とれたんず","url":"https://newsdig.tbs.co.jp/articles/prtimes/3111148?display=1","image_url":"https://newsdig.ismcdn.jp/mwimgs/c/7/1200w/img_c7f07b9bb017b7c507aba90a1148771182565.png","source_name":"newsdig.tbs.co.jp","platform":"news","author":null,"date":"2026-11-25","sentiment":"neutral","reach":34532844,"engagement":null,"verified_on_topic":true},{"kind":"social","title":"ジェイアール東日本企画、「Cheering AD」で「機動戦士ガンダムSEEDシリーズ」の応援広告の受付を開始 https://t.co/edhjLuN20v https://t.co/fQIsnrijFI","snippet":"ジェイアール東日本企画、「Cheering AD」で「機動戦士ガンダムSEEDシリーズ」の応援広告の受付を開始 https://t.co/edhjLuN20v https://t.co/fQIsnrijFI","url":"https://x.com/gamebiznews/status/2110246975857668518","image_url":"https://pbs.twimg.com/media/HUkWYPFaQAA67Rk.jpg","source_name":"x.com","platform":"twitter","author":"一般ユーザー","date":"2026-10-14","sentiment":"neutral","reach":38970,"engagement":428,"verified_on_topic":true},{"kind":"social","title":"集める楽しさ！広がる！！ 10月1日から小田急線エキタグ設置駅を拡大します！ 小田急線では、現在設置している町田駅・鶴川駅に加え、2026年10月1日（木）から、 新宿駅・代々木上原駅・下北沢駅・成城学園前駅・登戸駅・新百合ヶ丘駅・相模大野","snippet":"置対象駅の情報も、順次公開していきますので楽しみにお待ちください♪ ※「エキタグ」および「エキタグロゴ」は株式会社ジェイアール東日本企画の登録商標です。 #小田急 #おだきゅう #小田急線 #エキタグ #デジタル駅スタンプ #スタンプ #駅スタンプ#鉄道 #鉄道好き #電車好き","url":"https://www.instagram.com/p/Dduzjb0CAui/","image_url":null,"source_name":"instagram.com","platform":"instagram","author":"一般ユーザー","date":"2026-09-26","sentiment":"positive","reach":10720,"engagement":369,"verified_on_topic":true},{"kind":"social","title":"本日は、福井県とJR東日本企画殿のツアー【福井戦国新幹線】に出陣である。 間もなく新幹線に乗り込むぞ。 超高速で、いざ参る！ https://t.co/YbLChV6VgD","snippet":"本日は、福井県とJR東日本企画殿のツアー【福井戦国新幹線】に出陣である。 間もなく新幹線に乗り込むぞ。 超高速で、いざ参る！ https://t.co/YbLChV6VgD","url":"https://x.com/Otanigyoubu1600/status/2113450234701615239","image_url":"https://pbs.twimg.com/media/HVR7yGcaQAAyXB7.jpg","source_name":"x.com","platform":"twitter","author":"一般ユーザー","date":"2026-10-23","sentiment":"neutral","reach":3096,"engagement":331,"verified_on_topic":true},{"kind":"social","title":"LUMINE ART FAIR 2026が無事盛況なうちに会期が終了しました。 お越しくださった皆さま、作品やグッズを購入してくださった皆さま、気にかけてくださった皆さま、アーティストの皆さま、戸塚さん kentaro_totsuka をは","snippet":"：株式会社ルミネ lumine_official ／アッシュ・ペー・フランス株式会社 hpfrance_official ／ 株式会社ジェイアール東日本企画 協賛：セイコーエプソン株式会社 epson_japan ／ 若潮酒造 wakashio_distillery ×Woven","url":"https://www.instagram.com/p/DfPkJw5mYss/","image_url":null,"source_name":"instagram.com","platform":"instagram","author":"一般ユーザー","date":"2026-11-02","sentiment":"positive","reach":31971,"engagement":1101,"verified_on_topic":true}],"total":2263,"peak":{"week_start":"2026-12-14","count":297},"rtCount":506,"rtPct":22.4};
+
+  const INFO_MAP = {
+    total: {
+      title: "総言及数（2,263件）の算出根拠",
+      body: "対象期間（2026/09/25〜2026/12/24・JST）に収集された全メディア合計件数です。他言語の同形語（約1.46万件）を除外するため日本語社名のみで集計しています。",
+      formula: "総言及数 = 2,263件（週次14バケット合計：16+282+179+193+269+139+105+131+152+79+119+183+297+119 = 2,263件）"
+    },
+    peak: {
+      title: "週次ピーク（297件）の算出根拠",
+      body: "月曜起点の週次バケット全14週のうち最大値を記録した週です。京急電鉄サイネージのMASTRUM販売開始およびJR松戸駅リニューアル関連の報道が集中しました。",
+      formula: "最大週 = 2026/12/14週：297件（全期間合計2,263件の13.1%）"
+    },
+    pos: {
+      title: "ポジティブ比率（7.1%）の算出根拠",
+      body: "センチメント自動判定のうち「未判定（Unrated）」を分母から除外し、評価済み言及のみを母数として算出しています。",
+      formula: "160件 ÷ 2,262件（評価済み合計：Pos 160 + Neu 2,088 + Neg 14）= 7.07% → 7.1%（未判定1件除外）"
+    },
+    neu: {
+      title: "ニュートラル比率（92.3%）の算出根拠",
+      body: "プレスリリース転載・イベント案内・事実報道が大半を占めるため、ニュートラル比率が高い構成となっています。",
+      formula: "2,088件 ÷ 2,262件（評価済み合計）= 92.31% → 92.3%（未判定1件除外）"
+    },
+    neg: {
+      title: "ネガティブ比率（0.6%）の算出根拠",
+      body: "評価済み言及に占めるネガティブ判定の割合です。90日間でわずか14件と非常に低水準です。",
+      formula: "14件 ÷ 2,262件（評価済み合計）= 0.62% → 0.6%（未判定1件除外）"
+    },
+    sent: {
+      title: "センチメント構成比の算出方法",
+      body: "全2,263件から未判定（Unrated）1件を除外した2,262件を分母とし、小数第1位で四捨五入しています（合計100.0%）。",
+      formula: "Pos 7.1%（160件）+ Neu 92.3%（2,088件）+ Neg 0.6%（14件）= 100.0%（母数2,262件、除外：未判定1件）"
+    },
+    rt: {
+      title: "リポスト・再拡散率（22.4%）の算出根拠",
+      body: "総言及数に占めるリポスト／再共有投稿の割合です。Cheering ADや沿線企画などファン参加型トピックが拡散を牽引しています。",
+      formula: "506件 ÷ 2,263件（総言及数）= 22.36% → 22.4%"
+    },
+    trend: {
+      title: "週次言及トレンドの集計ルール",
+      body: "日本標準時（JST）の月曜起点で14週に集計しています。期間端の2バケットは部分週です。",
+      formula: "9/21週（9/25〜9/27の3日間：16件）、12/21週（12/21〜12/24の4日間：119件）、合計2,263件"
+    },
+    sov: {
+      title: "話題カテゴリー別SOVの算出方法",
+      body: "出典タイプではなく6つのビジネス話題カテゴリーごとにBoolean条件で件数を集計し、総言及数2,263件に対する割合を算出しています。1件の投稿が複数テーマに該当する場合があるため、合計は100%を超えます。",
+      formula: "各カテゴリー比率（%）= カテゴリー該当件数 ÷ 2,263件 × 100（重複あり）"
+    },
+    outlets: {
+      title: "上位エディトリアル報道媒体ランキングの算出根拠",
+      body: "ニュース・報道系ドメイン別の記事掲載件数ランキングです。純粋な編集報道力を評価するため、個人投稿プラットフォームであるnote.com / note.jpは本ランキングから除外しています（総言及数2,263件には含まれます）。",
+      formula: "エディトリアル報道媒体別件数 Top 10（note.com / note.jp除外：本期間の上位除外該当0件）"
+    }
+  };
+
+  // Tabs
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const panels = document.querySelectorAll(".tab-panel");
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab");
+      tabBtns.forEach(b => { b.classList.toggle("active", b === btn); b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+      panels.forEach(p => p.classList.toggle("active", p.id === "tab-" + target));
+    });
+  });
+
+  // Popover
+  const backdrop = document.getElementById("info-popover");
+  const popTitle = document.getElementById("popover-title");
+  const popBody = document.getElementById("popover-body");
+  const popFormula = document.getElementById("popover-formula");
+  const popClose = document.getElementById("popover-close");
+
+  function openInfo(key, custom) {
+    const d = custom || INFO_MAP[key];
+    if (!d) return;
+    popTitle.textContent = d.title;
+    popBody.textContent = d.body;
+    popFormula.textContent = d.formula;
+    backdrop.classList.add("open");
+  }
+  function closeInfo() { backdrop.classList.remove("open"); }
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".info-btn");
+    if (btn) {
+      const key = btn.getAttribute("data-info");
+      if (key === "cat") {
+        const idx = Number(btn.getAttribute("data-cat-idx"));
+        const c = DATA.categories[idx];
+        openInfo(null, {
+          title: "カテゴリー「" + c.category + "」の算出根拠",
+          body: "対象期間の全2,263件のうち、本カテゴリーのキーワード条件に合致した言及の割合です（他カテゴリーとの重複あり）。",
+          formula: c.count.toLocaleString() + "件 ÷ 2,263件 = " + c.share_of_total_pct.toFixed(1) + "%"
+        });
+      } else {
+        openInfo(key);
+      }
+    }
+  });
+  popClose.addEventListener("click", closeInfo);
+  backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeInfo(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeInfo(); });
+
+  // Render weekly SVG chart (Transit-rail inspired)
+  function fmtAxisDate(iso) {
+    const parts = iso.split("-");
+    return Number(parts[1]) + "/" + Number(parts[2]);
+  }
+  function fmtTooltipDate(iso, idx, len) {
+    const base = iso.replace(/-/g, "/") + "週";
+    if (idx === 0) return base + "（部分週：9/25〜）";
+    if (idx === len - 1) return base + "（部分週：〜12/24）";
+    return base;
+  }
+
+  const svg = document.getElementById("jeki-trend-svg");
+  const tip = document.getElementById("jeki-trend-tip");
+  const wrap = document.getElementById("jeki-trend-wrap");
+  const W = 960, H = 300, padL = 52, padR = 26, padT = 26, padB = 42;
+  const chartW = W - padL - padR, chartH = H - padT - padB;
+  const maxVal = 330;
+  const pts = DATA.weekly.map((w, i) => {
+    const x = padL + (i / (DATA.weekly.length - 1)) * chartW;
+    const y = padT + chartH - (w.count / maxVal) * chartH;
+    return { ...w, x, y, idx: i };
+  });
+
+  let svgHtml = '<defs><linearGradient id="jekiArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00893D" stop-opacity="0.26"/><stop offset="100%" stop-color="#00893D" stop-opacity="0.02"/></linearGradient></defs>';
+  [0, 100, 200, 300].forEach(v => {
+    const y = padT + chartH - (v / maxVal) * chartH;
+    svgHtml += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E3ECE7" stroke-dasharray="4 4"/>';
+    svgHtml += '<text x="' + (padL - 10) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11.5" fill="#6C7F76">' + v + '</text>';
+  });
+  const linePath = pts.map((p, i) => (i === 0 ? "M" : "L") + p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ");
+  const areaPath = linePath + " L" + pts[pts.length - 1].x.toFixed(1) + "," + (padT + chartH) + " L" + pts[0].x.toFixed(1) + "," + (padT + chartH) + " Z";
+  svgHtml += '<path d="' + areaPath + '" fill="url(#jekiArea)"/>';
+  svgHtml += '<path d="' + linePath + '" fill="none" stroke="#00893D" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>';
+
+  pts.forEach((p, i) => {
+    const isPeak = p.week_start === DATA.peak.week_start;
+    const isPartial = i === 0 || i === pts.length - 1;
+    svgHtml += '<text x="' + p.x.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="11" fill="' + (isPeak ? "#00662D" : "#5B6E65") + '" font-weight="' + (isPeak ? "800" : "600") + '">' + fmtAxisDate(p.week_start) + '</text>';
+    if (isPeak) {
+      svgHtml += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 13) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#00662D">ピーク ' + p.count + '件</text>';
+    }
+    svgHtml += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (isPeak ? 6.5 : 4.5) + '" fill="' + (isPartial ? "#FFFFFF" : "#00893D") + '" stroke="#00893D" stroke-width="2.5" class="chart-dot" data-idx="' + i + '" style="cursor:pointer"/>';
+  });
+  svg.innerHTML = svgHtml;
+
+  svg.querySelectorAll(".chart-dot").forEach(dot => {
+    dot.addEventListener("mouseenter", () => {
+      const i = Number(dot.getAttribute("data-idx"));
+      const p = pts[i];
+      tip.innerHTML = "<strong>" + fmtTooltipDate(p.week_start, i, pts.length) + "</strong><br>言及数：<strong>" + p.count.toLocaleString() + "件</strong>";
+      const rect = svg.getBoundingClientRect();
+      const leftPx = (p.x / W) * rect.width;
+      const topPx = (p.y / H) * rect.height;
+      tip.style.left = Math.min(Math.max(leftPx - 70, 8), rect.width - 170) + "px";
+      tip.style.top = Math.max(topPx - 58, 4) + "px";
+      tip.classList.add("visible");
+    });
+    dot.addEventListener("mouseleave", () => tip.classList.remove("visible"));
+  });
+
+  // Render Category SOV
+  const catList = document.getElementById("jeki-cat-list");
+  catList.innerHTML = DATA.categories.map((c, idx) => {
+    const pctW = Math.min(100, (c.share_of_total_pct / 45) * 100);
+    return '<div>' +
+      '<div class="cat-row-head">' +
+        '<span class="cat-name">' + c.category + '</span>' +
+        '<span class="cat-val">' + c.share_of_total_pct.toFixed(1) + '%（' + c.count.toLocaleString() + '件）' +
+          '<button type="button" class="info-btn" data-info="cat" data-cat-idx="' + idx + '" aria-label="算出根拠">i</button>' +
+        '</span>' +
+      '</div>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + pctW.toFixed(1) + '%"></div></div>' +
+    '</div>';
+  }).join("");
+
+  // Render Outlets
+  const outletList = document.getElementById("jeki-outlet-list");
+  outletList.innerHTML = DATA.outlets.map(o =>
+    '<div class="outlet-row">' +
+      '<span class="outlet-rank">' + o.rank + '</span>' +
+      '<a class="outlet-name" href="' + o.url + '" target="_blank" rel="noopener">' + o.name + '</a>' +
+      '<span class="outlet-cnt">' + o.count + '件</span>' +
+    '</div>'
+  ).join("");
+
+  // Render Evidence Cards
+  const evGrid = document.getElementById("jeki-evidence-grid");
+  function renderEvidence(filterKind) {
+    const list = filterKind === "all" ? DATA.items : DATA.items.filter(it => it.kind === filterKind);
+    evGrid.innerHTML = list.map(it => {
+      const isSocial = it.kind === "social";
+      const imgTag = it.image_url ? '<img class="ev-thumb" src="' + it.image_url + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '';
+      const authorLabel = isSocial ? (it.author || "一般ユーザー") : it.source_name;
+      const metric = isSocial && it.engagement ? ("反応 " + it.engagement.toLocaleString()) : (it.reach ? ("推定リーチ " + Math.round(it.reach / 10000).toLocaleString() + "万") : "");
+      return '<article class="ev-card">' +
+        imgTag +
+        '<div class="ev-body">' +
+          '<div class="ev-meta">' +
+            '<span class="ev-badge ' + (isSocial ? "social" : "") + '">' + (isSocial ? it.platform.toUpperCase() : "NEWS") + '</span>' +
+            '<span>' + it.date + '｜' + authorLabel + '</span>' +
+          '</div>' +
+          '<h3 class="ev-title">' + it.title + '</h3>' +
+          '<p class="ev-snippet">' + (it.snippet || "") + '</p>' +
+          '<div class="ev-foot">' +
+            '<span style="color:#6C7F76">' + metric + '</span>' +
+            '<a class="ev-link" href="' + it.url + '" target="_blank" rel="noopener">元記事・投稿を開く →</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+  renderEvidence("all");
+
+  document.getElementById("jeki-filter-row").addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    document.querySelectorAll("#jeki-filter-row .filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+    renderEvidence(btn.getAttribute("data-kind"));
+  });
+
+  // Copy buttons
+  document.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-copy");
+      const text = document.getElementById(id).textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      const orig = btn.textContent;
+      btn.textContent = "コピーしました";
+      setTimeout(() => { btn.textContent = orig; }, 1500);
+    });
+  });
+})();
+</script>
+</body>
+</html>

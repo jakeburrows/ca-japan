@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>GENERAL / ノクリア ブランド移行とCX会話分析（90日）｜ゼネラル株式会社 サンプル</title>
+<style>
+:root{--slate:#1E2A36;--slate2:#2C3E50;--ice:#E8F3F8;--ice2:#CFE6F0;--blue:#2F80B7;--blue2:#6FB3D6;--red:#D8232A;--bg:#F4F7F9;--paper:#FFFFFF;--ink:#1B2530;--muted:#61707E;--line:#D5DEE5;--pos:#2F80B7;--neu:#B7C3CC;--neg:#D8232A;
+--mono:"SFMono-Regular",Menlo,Consolas,"Roboto Mono","DejaVu Sans Mono",monospace;
+--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+.top{background:#fff;border-bottom:1px solid var(--line);position:relative}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;background:linear-gradient(90deg,var(--red) 0 120px,var(--blue) 120px 100%)}
+.top-in{max-width:1200px;margin:0 auto;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:16px;min-width:0}
+.brand .wm{font-family:Arial,"Helvetica Neue",sans-serif;font-weight:800;font-size:28px;letter-spacing:.16em;color:var(--slate);line-height:1}
+.brand .wm b{color:var(--red)}
+.brand .co{border-left:1px solid var(--line);padding-left:16px;font-size:12px;color:var(--muted);line-height:1.45}
+.brand .co b{display:block;color:var(--slate);font-weight:600;font-size:13px}
+.marks{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.sample{border:1px solid var(--blue2);color:var(--blue);font-size:11px;letter-spacing:.18em;padding:2px 9px;border-radius:2px;background:var(--ice)}
+.pw{font-size:10.5px;color:var(--muted)}.pw b{color:var(--slate)}
+.hero{background:var(--slate);color:#fff;position:relative;overflow:hidden;
+ background-image:linear-gradient(rgba(111,179,214,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(111,179,214,.08) 1px,transparent 1px),linear-gradient(160deg,#1E2A36,#24384A);background-size:32px 32px,32px 32px,auto}
+.hero-in{max-width:1200px;margin:0 auto;padding:46px 28px 42px;display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--blue2);margin:0 0 14px}
+.hero h1{font-weight:700;font-size:38px;line-height:1.35;margin:0 0 16px;letter-spacing:.02em}
+.hero h1 em{font-style:normal;color:#fff;border-bottom:4px solid var(--red);padding-bottom:2px}
+.hero p.lead{margin:0;color:#C9D6DF;font-size:15px;max-width:620px}
+.hero .period{margin-top:18px;font-family:var(--mono);font-size:12px;color:#8FA3B3}
+.spec{background:rgba(255,255,255,.04);border:1px solid rgba(111,179,214,.35);padding:18px 20px}
+.spec .sh{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--blue2);border-bottom:1px solid rgba(111,179,214,.3);padding-bottom:8px;margin-bottom:6px}
+.spec .row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(111,179,214,.22)}
+.spec .row:last-child{border-bottom:0}
+.spec .row span{font-size:12.5px;color:#C9D6DF}
+.spec .row b{font-family:var(--mono);font-size:26px;font-weight:700;color:#fff}
+.spec .row b small{font-size:13px;color:#9FB3C2;margin-left:3px}
+.spec .row.hl b{color:#FF6B70}
+.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);margin-top:4px}
+.tabs-in{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs-in::-webkit-scrollbar{display:none}
+[role=tab]{background:none;border:0;padding:14px 16px;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap}
+[role=tab] .tn{font-family:var(--mono);font-size:11px;color:var(--blue2);margin-right:6px}
+[role=tab][aria-selected=true]{color:var(--slate);font-weight:700;box-shadow:inset 0 -3px 0 var(--red)}
+main{max-width:1200px;margin:0 auto;padding:36px 28px 20px}
+section.panel[hidden]{display:none}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin:0 0 4px}
+.sec-h h2{font-weight:700;font-size:26px;margin:0;color:var(--slate)}
+.sec-h .no{font-family:var(--mono);color:var(--red);font-size:14px;letter-spacing:.1em}
+.sec-sub{color:var(--muted);font-size:13.5px;margin:0 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--blue);padding:18px 18px 16px;min-width:0}
+.kpi.red{border-top-color:var(--red)}
+.kpi .kl{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.kpi .kv{font-family:var(--mono);font-weight:700;font-size:38px;line-height:1.2;color:var(--slate);margin-top:4px;letter-spacing:-.02em}
+.kpi .kv small{font-size:14px;color:var(--muted);margin-left:3px;font-weight:400}
+.kpi .kn{font-size:12px;color:var(--muted);margin-top:2px}
+.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
+.box{background:var(--paper);border:1px solid var(--line);padding:20px 22px 18px;min-width:0;position:relative}
+.box:before,.box:after{content:"";position:absolute;width:8px;height:8px;border-color:var(--blue2);border-style:solid}
+.box:before{left:5px;top:5px;border-width:1px 0 0 1px}.box:after{right:5px;bottom:5px;border-width:0 1px 1px 0}
+.box h3{margin:0 0 4px;font-size:16px;color:var(--slate);font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.box .bs{font-size:12px;color:var(--muted);margin:0 0 12px}
+.chart{width:100%}.chart svg{display:block;max-width:100%}
+.grid line{stroke:#E6EDF1}.axis{stroke:#C5D2DB}.ax{font-size:11px;fill:var(--muted);font-family:var(--mono)}.axpeak{fill:var(--red);font-weight:700}
+.area{fill:rgba(47,128,183,.14)}.line{fill:none;stroke:var(--blue);stroke-width:2.2}
+.dot{fill:#fff;stroke:var(--blue);stroke-width:2}.dot.peak{fill:var(--red);stroke:var(--red)}.dot.partial{stroke-dasharray:2 2}
+.peaklab{font-size:12px;font-weight:700;fill:var(--red);font-family:var(--mono)}
+.note{font-size:11.5px;color:var(--muted);margin-top:8px}
+.sbar{display:flex;height:16px;width:100%;overflow:hidden;margin:14px 0 12px;border-radius:2px}
+.sbar .pos,.sw.pos{background:var(--pos)}.sbar .neu,.sw.neu{background:var(--neu)}.sbar .neg,.sw.neg{background:var(--neg)}
+.slegend{display:flex;flex-direction:column;gap:8px}
+.sleg{display:flex;align-items:center;gap:8px;font-size:13.5px}.sleg b{margin-left:auto;font-family:var(--mono);font-size:18px;color:var(--slate)}
+.sw{width:10px;height:10px;display:inline-block}
+.sowhat{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sw-card{padding:16px 20px;background:var(--ice);border-left:4px solid var(--blue)}
+.sw-card.now{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red)}
+.sw-card .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--blue);margin-bottom:6px}
+.sw-card.now .lbl{color:var(--red)}
+.sw-card p{margin:0;font-size:14.5px}
+.takeaway{margin:20px 0 0;padding:13px 18px;background:var(--slate);color:#fff;font-size:14.5px;border-left:4px solid var(--blue2)}
+.cat{margin-bottom:15px}
+.cat-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px}
+.cat-n i{font-style:normal;font-family:var(--mono);color:var(--blue);margin-right:8px;font-size:12px}
+.cat-v{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.cat-v b{font-family:var(--mono);font-size:19px;color:var(--slate)}.cat-v small{color:var(--muted);font-size:12px}
+.cat-t{height:9px;background:#E8EEF2;margin-top:6px;border-radius:1px}.cat-t span{display:block;height:100%;background:var(--blue)}
+.cat.hl .cat-t span{background:var(--red)}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.fl{background:#fff;border:1px solid var(--line);padding:16px 18px}
+.fl .tag{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--red)}
+.fl h4{margin:4px 0 6px;font-size:16px;color:var(--slate)}
+.fl p{margin:0;font-size:13px;color:var(--muted)}
+.fl .cv{font-family:var(--mono);font-size:30px;color:var(--slate);margin-top:6px}
+.ind .cat-t span{background:var(--slate2)}
+.ind .cat.hl .cat-t span{background:var(--red)}
+.cx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.cx{background:#fff;border:1px solid var(--line);padding:18px;border-top:3px solid var(--blue)}
+.cx.neg{border-top-color:var(--red)}
+.cx .cl{font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.cx .cv{font-family:var(--mono);font-size:34px;font-weight:700;color:var(--slate)}
+.cx p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.out{display:grid;grid-template-columns:26px minmax(0,1.3fr) minmax(0,1.4fr) 40px;align-items:center;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px solid #EDF2F5}
+.out-r{font-family:var(--mono);color:var(--blue)}
+.out-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.out-b{height:8px;background:#E8EEF2}.out-b i{display:block;height:100%;background:var(--slate2)}
+.out-c{text-align:right;color:var(--muted);font-family:var(--mono)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit;min-width:0;transition:box-shadow .15s}
+.card:hover{box-shadow:0 6px 20px rgba(30,42,54,.12)}
+.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#E8F3F8,#CFE6F0);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center;color:var(--blue);font-family:var(--mono);letter-spacing:.2em;font-size:14px}
+.thumb.noimg .thumb-fb{display:flex}
+.card-b{padding:13px 15px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-k{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.kind{border:1px solid var(--blue2);color:var(--blue);padding:0 6px;font-size:10.5px;letter-spacing:.08em}
+.sent{margin-left:auto}.sent.positive{color:var(--blue)}.sent.negative{color:var(--red)}
+.card-t{font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-m{font-size:11.5px;color:var(--muted);margin-top:auto;font-family:var(--mono)}
+.card-l{font-size:12px;color:var(--slate);font-weight:600}
+.sub-h{font-size:18px;color:var(--slate);margin:28px 0 14px;font-weight:700;border-left:4px solid var(--red);padding-left:10px}
+.prompts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prompt{background:#fff;border:1px solid var(--line);padding:20px;border-top:3px solid var(--blue)}
+.prompt .pn{font-family:var(--mono);color:var(--red);font-size:12px;letter-spacing:.18em}
+.prompt p{margin:10px 0 0;font-size:14px;line-height:1.7}
+.prompt .pu{margin-top:12px;font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+footer{background:var(--slate);color:#C9D6DF;margin-top:48px;border-top:3px solid var(--red)}
+.foot-in{max-width:1200px;margin:0 auto;padding:34px 28px;display:grid;grid-template-columns:1fr 1.4fr;gap:36px}
+footer h3{font-weight:700;color:#fff;font-size:17px;margin:0 0 10px}
+footer ul{margin:0;padding-left:18px;font-size:13.5px}footer li{margin-bottom:6px}
+footer p{font-size:13px;margin:0 0 8px}
+.foot-b{border-top:1px solid rgba(111,179,214,.25);max-width:1200px;margin:0 auto;padding:14px 28px 22px;display:flex;justify-content:space-between;font-size:12px;color:#8FA3B3;gap:10px;flex-wrap:wrap}
+.info{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1px solid currentColor;background:transparent;color:var(--blue);font-size:11px;line-height:1;cursor:pointer;padding:0;vertical-align:middle;font-family:var(--sans)}
+.hero .info,.spec .info{color:var(--blue2)}
+.infopop{position:absolute;z-index:100;background:#fff;color:var(--ink);border:1px solid var(--blue2);border-top:3px solid var(--blue);box-shadow:0 10px 30px rgba(30,42,54,.18);padding:14px 34px 14px 16px;font-size:12.5px;line-height:1.7}
+.infopop-t{font-weight:700;color:var(--slate);margin-bottom:4px}
+.infopop code{font-size:11.5px;background:var(--ice);padding:1px 4px;word-break:break-all}
+.infopop-x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted)}
+.ctip{position:absolute;z-index:90;background:var(--slate);color:#fff;font-size:12px;padding:6px 10px;pointer-events:none;white-space:nowrap}
+@media (max-width:960px){.hero-in,.grid2,.foot-in{grid-template-columns:1fr}.kpis,.cx-grid{grid-template-columns:repeat(2,1fr)}.cards,.prompts,.flow{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:30px}}
+@media (max-width:560px){.top-in{padding:14px 16px}.brand .wm{font-size:22px}.brand .co{display:none}.hero-in,main,.foot-in,.foot-b{padding-left:16px;padding-right:16px}.tabs-in{padding:0 6px}[role=tab]{padding:12px 9px;font-size:13px}.kpis,.sowhat,.cx-grid{grid-template-columns:1fr 1fr;gap:10px}.sowhat{grid-template-columns:1fr}.kpi{padding:13px}.kpi .kv{font-size:28px}.cards,.prompts,.flow{grid-template-columns:1fr}.hero h1{font-size:25px}.box{padding:16px}.out{grid-template-columns:22px minmax(0,1.6fr) minmax(0,1fr) 34px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <div class="brand"><div class="wm">GEN<b>E</b>RAL</div><div class="co"><b>ゼネラル株式会社（旧・富士通ゼネラル）</b>CX ／ マーケティング向け</div></div>
+  <div class="marks"><span class="sample">サンプル</span><span class="pw">Powered by <b>Meltwater</b></span></div>
+</div></header>
+<div class="hero"><div class="hero-in">
+  <div>
+    <p class="eyebrow">CUSTOMER EXPERIENCE INTELLIGENCE ｜ 90 DAYS</p>
+    <h1>「GENERAL」への移行期、<br>お客様は<em>何を語っているか</em>。</h1>
+    <p class="lead">GENERAL／ノクリアに関する会話を、ブランド移行・商品・お手入れやサポートといったテーマごとに整理しました。SNS上のお客様の声から、空調機器の商品・サービス企画やCX改善のヒントを得るための材料としてご覧いただけます。</p>
+    <div class="period">対象期間：2026/09/25 – 2026/12/24（JST・90日間）｜データ：Meltwater</div>
+  </div>
+  <div class="spec">
+    <div class="sh"><span>SPEC SHEET</span><span>GENERAL / nocria</span></div>
+    <div class="row"><span>90日間の総言及数 <button type="button" class="info" aria-expanded="false" aria-label="総言及数の計算方法" data-title="総言及数" data-info="計算式：検索条件に一致した公開オンライン上の言及件数（Meltwater metrics.count）<br>値：2,234件<br>週次バケットの合計：2,234件（一致）">ⓘ</button></span><b>2,234<small>件</small></b></div>
+    <div class="row"><span>企業情報・社名変更・経営の会話 <button type="button" class="info" aria-expanded="false" aria-label="企業情報・社名変更・経営の会話の計算方法" data-title="企業情報・社名変更・経営の会話" data-info="計算式：カテゴリー該当件数 ÷ 総言及数<br>分子：809件<br>分母：2,234件<br>抽出条件：<code>&quot;社名&quot; OR &quot;商号&quot; OR &quot;パロマ&quot; OR &quot;富士通&quot; OR &quot;決算&quot; OR &quot;社長&quot;</code>">ⓘ</button></span><b>36.2<small>%</small></b></div>
+    <div class="row hl"><span>ネガティブ比率 <button type="button" class="info" aria-expanded="false" aria-label="ネガティブ比率の計算方法" data-title="ネガティブ比率" data-info="計算式：ネガティブ件数 ÷（ポジティブ＋ニュートラル＋ネガティブ）<br>分子：171件<br>分母：2,229件<br>判定なし（除外）：5件">ⓘ</button></span><b>7.7<small>%</small></b></div>
+  </div>
+</div></div>
+<nav class="tabs" aria-label="レポート内ナビゲーション"><div class="tabs-in" role="tablist">
+  <button role="tab" data-key="overview" aria-controls="p-overview"><span class="tn">01</span>概況</button>
+  <button role="tab" data-key="brand" aria-controls="p-brand"><span class="tn">02</span>ブランド移行とテーマ別シェア</button>
+  <button role="tab" data-key="cx" aria-controls="p-cx"><span class="tn">03</span>CX・お客様の声</button>
+  <button role="tab" data-key="industry" aria-controls="p-industry"><span class="tn">04</span>業界内ポジション</button>
+  <button role="tab" data-key="evidence" aria-controls="p-evidence"><span class="tn">05</span>注目コンテンツ</button>
+  <button role="tab" data-key="mcp" aria-controls="p-mcp"><span class="tn">06</span>MCPライブデモ</button>
+</div></nav>
+<main>
+<section class="panel" id="p-overview" role="tabpanel">
+  <div class="sec-h"><span class="no">01</span><h2>90日間の概況</h2></div>
+  <p class="sec-sub">言及量の推移と評価の傾向</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="box"><h3>週次の言及数推移</h3><p class="bs">月曜始まりの暦週（JST）。* は部分週</p><div class="chart" id="trend"></div><div class="note">* 9/21週は9/25から、12/21週は12/24までの部分週です。</div></div>
+    <div class="box"><h3>センチメント構成 <button type="button" class="info" aria-expanded="false" aria-label="センチメント構成の計算方法" data-title="センチメント構成" data-info="計算式：各感情の件数 ÷（ポジティブ＋ニュートラル＋ネガティブ）<br>ポジティブ 634件／ニュートラル 1,424件／ネガティブ 171件<br>分母（判定あり）：2,229件<br>判定なし（除外）：5件">ⓘ</button></h3><p class="bs">判定なしを除いた比率</p><div id="sent"></div>
+      <div class="note" style="margin-top:14px">ネガティブ 7.7%（171件）。競合を含む比較や使用時の不満など、CX観点で確認したい声が含まれます。</div></div>
+  </div>
+  <div class="sowhat">
+    <div class="sw-card"><div class="lbl">SO WHAT</div><p>最多は11/23週（510件）。会話全体では「企業情報・社名変更・経営」が36.2%と最も大きく、ブランド移行期の企業としての話題が商品の話題（ノクリア 29.1%）を上回っています。</p></div>
+    <div class="sw-card now"><div class="lbl">NOW WHAT</div><p>社名変更後の「GENERAL」ブランドを、ノクリアの商品価値（暖房性能・省エネ・お手入れ性）と結びつけて伝えることで、企業の話題を商品への関心につなげられます。</p></div>
+  </div>
+</section>
+<section class="panel" id="p-brand" role="tabpanel" hidden>
+  <div class="sec-h"><span class="no">02</span><h2>ブランド移行とテーマ別シェア</h2></div>
+  <p class="sec-sub">媒体種別ではなく、会話のテーマ・お客様の利用シーン（カテゴリー）ごとに集計 <button type="button" class="info" aria-expanded="false" aria-label="テーマ別シェアの計算方法" data-title="テーマ別シェア" data-info="計算式：カテゴリー条件に一致する言及数 ÷ 総言及数<br>分母：2,234件（総言及数）<br>1件の言及が複数カテゴリーに該当する場合があるため、合計は100%になりません。媒体種別（X・ニュース等）による区分ではありません。">ⓘ</button></p>
+  <div class="grid2">
+    <div class="box"><h3>テーマ別シェア（総言及数に占める割合）</h3><p class="bs">カテゴリーは重複するため合計は100%になりません</p><div id="cats"></div></div>
+    <div class="box"><h3>読み解き</h3>
+      <p style="font-size:14px;margin:8px 0">「富士通の名を返す日――帰ってきたゼネラル、90年の物語」のような動画など、ブランドの歩みを振り返るコンテンツが話題になっています。</p>
+      <p style="font-size:14px;margin:8px 0">商品面では、<strong>ノクリア ルームエアコン（29.1%）</strong>に加え、<strong>暖房・寒冷地・冬の備え（14.7%）</strong>と<strong>お手入れ・故障・サポート（15.4%）</strong>がほぼ同じ規模で語られています。</p>
+      <div class="takeaway">So What：冬の暖房ニーズと「自分で手入れできるか」が、商品選びの会話における重要な入口になっています。</div>
+    </div>
+  </div>
+  <div class="flow">
+    <div class="fl"><div class="tag">THEME 01</div><h4>ブランドの歩み・社名変更</h4><div class="cv">36.2%</div><p>企業情報・社名変更・経営に関する会話。ブランド移行の受け止めを追う指標になります。</p></div>
+    <div class="fl"><div class="tag">CEP 02</div><h4>寒い冬をしっかり暖めたい</h4><div class="cv">14.7%</div><p>暖房・寒冷地・冬の備えに関する会話。「ゴク暖ノクリア」の発売（2026年10月）が該当します。</p></div>
+    <div class="fl"><div class="tag">CEP 03</div><h4>電気代を抑えたい</h4><div class="cv">7.2%</div><p>省エネ・電気代・節電に関する会話。2027年度省エネ基準への対応が訴求ポイントです。</p></div>
+  </div>
+</section>
+<section class="panel" id="p-cx" role="tabpanel" hidden>
+  <div class="sec-h"><span class="no">03</span><h2>CX・お客様の声</h2></div>
+  <p class="sec-sub">お手入れ・サポート、口コミ、評価の傾向から見る顧客体験</p>
+  <div class="cx-grid" id="cxCards"></div>
+  <div class="grid2">
+    <div class="box"><h3>お客様の声のテーマ</h3><div id="cxCats"></div>
+      <div class="takeaway">Now What：お手入れ性は商品の強みとして発信されています。サポート・不具合の声と合わせて定点観測すると、商品・サービス企画の改善点を見つけやすくなります。</div></div>
+    <div class="box"><h3>編集メディア掲載ランキング <button type="button" class="info" aria-expanded="false" aria-label="編集メディア掲載ランキングの計算方法" data-title="編集メディア掲載ランキング" data-info="編集系ニュース媒体の掲載件数順です。note.com / note.jp はユーザー投稿型プラットフォームのため、このランキングからは除外し、総言及数には含めています。<br>除外件数：Note 6件">ⓘ</button></h3><p class="bs">編集系ニュース媒体のみ（上位10媒体）</p><div id="outs"></div>
+      <div class="note">海外の配信・市場調査系メディアの掲載が多く含まれます。</div></div>
+  </div>
+</section>
+<section class="panel" id="p-industry" role="tabpanel" hidden>
+  <div class="sec-h"><span class="no">04</span><h2>家庭用エアコン市場の中でのポジション</h2></div>
+  <p class="sec-sub">業界ビュー：家庭用エアコン市場（ダイキン・三菱・パナソニック・日立・GENERAL／ノクリア 等）｜業界全体 25,045件 <button type="button" class="info" aria-expanded="false" aria-label="業界ビューの計算方法" data-title="業界ビュー" data-info="検索条件：<code>&quot;エアコン&quot; AND (ダイキン OR 三菱 OR パナソニック OR 日立 OR ノクリア OR 富士通ゼネラル OR 霧ヶ峰 OR エオリア OR 白くまくん OR ルームエアコン)</code><br>業界会話の総言及数：25,045件<br>各ブランド・テーマのシェア ＝ 該当件数 ÷ 25,045件">ⓘ</button></p>
+  <div class="grid2">
+    <div class="box"><h3>業界会話におけるブランド・テーマ別シェア</h3><p class="bs">業界会話の総言及数に占める割合（重複あり）</p><div id="ind" class="ind"></div></div>
+    <div class="box"><h3>読み解き</h3>
+      <p style="font-size:14px;margin:8px 0">業界会話では<strong>ダイキン（48.3%）</strong>が最大で、GENERAL／ノクリア／富士通ゼネラルは<strong>2.8%</strong>です。</p>
+      <p style="font-size:14px;margin:8px 0">テーマでは<strong>工事・取り付け・取り外し（25.6%）</strong>、<strong>暖房・寒冷地（19.6%）</strong>、<strong>省エネ・電気代（14.9%）</strong>が業界共通の関心事です。</p>
+      <div class="takeaway">Now What：業界で多く語られる「工事」「暖房」「省エネ」の場面で、GENERALならではの価値を伝える余地があります。</div>
+    </div>
+  </div>
+</section>
+<section class="panel" id="p-evidence" role="tabpanel" hidden>
+  <div class="sec-h"><span class="no">05</span><h2>注目コンテンツ</h2></div>
+  <p class="sec-sub">カードをクリックすると元の記事・投稿が開きます。個人の投稿者は「一般ユーザー」と表記しています。</p>
+  <div class="sub-h">ニュース記事</div><div class="cards" id="newsCards"></div>
+  <div class="sub-h">SNS投稿</div><div class="cards" id="socialCards"></div>
+</section>
+<section class="panel" id="p-mcp" role="tabpanel" hidden>
+  <div class="sec-h"><span class="no">06</span><h2>Meltwater MCP ライブデモ用プロンプト</h2></div>
+  <p class="sec-sub">CX・マーケティングの検討テーマに合わせた質問例です。自然文で質問するだけで、最新データから回答を得られます。</p>
+  <div class="prompts">
+    <div class="prompt"><div class="pn">PROMPT 01</div><p>過去90日間のGENERAL／ノクリアに関する会話を、「企業情報・社名変更」「ノクリア商品」「お手入れ・サポート」に分け、それぞれのセンチメントの違いと代表的な投稿を教えてください。</p><div class="pu">用途：ブランド移行期の顧客認識の把握</div></div>
+    <div class="prompt"><div class="pn">PROMPT 02</div><p>ノクリアの「お手入れ」「掃除」「故障」「サポート」に関するお客様の声から、満足している点と不満の要因を抽出し、商品・サービス企画への示唆をまとめてください。</p><div class="pu">用途：CX改善・サービス企画</div></div>
+    <div class="prompt"><div class="pn">PROMPT 03</div><p>家庭用エアコン市場の会話で、「暖房・寒冷地」と「省エネ・電気代」の文脈が、GENERAL／ノクリアと主要競合でそれぞれどのように語られているかを比較してください。</p><div class="pu">用途：マーケティング訴求の検討</div></div>
+  </div>
+</section>
+</main>
+<footer><div class="foot-in">
+  <div><h3>今後の注目点</h3><ul>
+    <li>冬本番に向けた「ゴク暖ノクリア」など暖房性能への反応</li>
+    <li>「GENERAL」ブランド名の浸透と企業話題から商品話題への移行</li>
+    <li>お手入れ・サポートに関するお客様の声の変化</li>
+  </ul></div>
+  <div><h3>調査方法と出典</h3>
+    <p>Meltwater MCP（読み取り専用）で、2026/09/25〜2026/12/24（JST）の公開オンライン会話を集計しました。</p>
+    <p>検索条件：<code style="font-size:11.5px;word-break:break-all">&quot;ノクリア&quot; OR &quot;nocria&quot; OR &quot;富士通ゼネラル&quot; OR &quot;Fujitsu General&quot; OR (&quot;株式会社ゼネラル&quot; AND (エアコン OR ノクリア OR 空調 OR 富士通 OR ゼネラルエアコン OR &quot;GENERAL Air&quot;))</code></p>
+    <p>同名の別企業（印刷用資材メーカー等）や無関係な言及を除外しています。カテゴリーは条件に該当する言及の総言及数に対する割合で、重複を含みます。2025年8月に上場廃止となっているため、株価・IR関連の区分は行っていません。</p>
+  </div>
+</div><div class="foot-b"><span>ゼネラル株式会社 CX／マーケティング向けサンプル</span><span>データ：Meltwater</span></div></footer>
+
+<script>
+
+/* ---------- shared behaviour ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => (n === null || n === undefined) ? "—" : Number(n).toLocaleString("ja-JP");
+const md = d => { const [y,m,dd] = d.split("-"); return (+m) + "/" + (+dd); };
+const ymd = d => d.replace(/-/g, "/");
+const pct1 = (n, d) => (Math.round(n / d * 1000) / 10).toFixed(1);
+
+/* info popovers */
+const pop = document.createElement("div");
+pop.className = "infopop"; pop.setAttribute("role", "dialog"); pop.hidden = true;
+document.body.appendChild(pop);
+let popBtn = null;
+function closePop(){ if(!pop.hidden){ pop.hidden = true; if(popBtn){ popBtn.setAttribute("aria-expanded","false"); } popBtn = null; } }
+function openPop(btn){
+  if (popBtn === btn) { closePop(); return; }
+  closePop();
+  popBtn = btn; btn.setAttribute("aria-expanded","true");
+  pop.innerHTML = '<button class="infopop-x" type="button" aria-label="閉じる">×</button><div class="infopop-t">' + esc(btn.dataset.title || "計算方法") + '</div><div class="infopop-b">' + btn.dataset.info + '</div>';
+  pop.hidden = false;
+  const r = btn.getBoundingClientRect();
+  const pw = Math.min(340, window.innerWidth - 24);
+  pop.style.width = pw + "px";
+  let left = r.left + window.scrollX - 8;
+  left = Math.max(12 + window.scrollX, Math.min(left, window.scrollX + window.innerWidth - pw - 12));
+  pop.style.left = left + "px";
+  pop.style.top = (r.bottom + window.scrollY + 8) + "px";
+  const pr = pop.getBoundingClientRect();
+  if (pr.bottom > window.innerHeight - 8 && r.top > pr.height + 16) pop.style.top = (r.top + window.scrollY - pr.height - 8) + "px";
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".info");
+  if (b) { e.preventDefault(); e.stopPropagation(); openPop(b); return; }
+  if (e.target.closest(".infopop-x")) { closePop(); return; }
+  if (!e.target.closest(".infopop")) closePop();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePop(); });
+window.addEventListener("resize", closePop);
+function info(title, html){ return '<button type="button" class="info" aria-expanded="false" aria-label="' + esc(title) + 'の計算方法" data-title="' + esc(title) + '" data-info="' + esc(html) + '">ⓘ</button>'; }
+
+/* chart tooltip */
+const tip = document.createElement("div"); tip.className = "ctip"; tip.hidden = true; document.body.appendChild(tip);
+function bindTips(root){
+  root.querySelectorAll("[data-tip]").forEach(el => {
+    const show = ev => { tip.innerHTML = el.dataset.tip; tip.hidden = false;
+      const x = (ev.clientX ?? el.getBoundingClientRect().left) + window.scrollX, y = (ev.clientY ?? el.getBoundingClientRect().top) + window.scrollY;
+      tip.style.left = Math.min(x + 12, window.scrollX + window.innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (y - tip.offsetHeight - 10) + "px"; };
+    el.addEventListener("mouseenter", show); el.addEventListener("mousemove", show);
+    el.addEventListener("mouseleave", () => tip.hidden = true);
+    el.addEventListener("click", ev => { ev.stopPropagation(); show(ev.touches ? ev.touches[0] : ev); });
+  });
+}
+document.addEventListener("click", () => tip.hidden = true);
+
+/* tabs */
+function initTabs(){
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  const activate = t => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on ? "true" : "false"); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+    closePop(); redrawAll();
+    if (history.replaceState) history.replaceState(null, "", "#" + t.dataset.key);
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => activate(t));
+    t.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); activate(n); } });
+  });
+  const h = location.hash.slice(1);
+  const start = tabs.find(t => t.dataset.key === h) || tabs[0];
+  activate(start);
+}
+
+/* weekly trend chart (SVG) */
+const charts = [];
+function weeklyChart(el, D, opt){
+  charts.push(() => {
+    const W = Math.max(300, el.clientWidth || 600), H = opt.height || (W < 480 ? 240 : 300);
+    const ml = W < 480 ? 40 : 52, mr = 12, mt = 26, mb = 40;
+    const iw = W - ml - mr, ih = H - mt - mb;
+    const ws = D.weekly_trend, n = ws.length;
+    const max = Math.max(...ws.map(w => w.count));
+    const step = Math.pow(10, Math.floor(Math.log10(max)));
+    const nice = Math.ceil(max / step * 1.08) * step;
+    const y = v => mt + ih - v / nice * ih;
+    const bw = iw / n;
+    const x = i => ml + bw * i + bw / 2;
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="週次言及数の推移">';
+    const ticks = 4;
+    for (let i = 0; i <= ticks; i++) { const v = nice / ticks * i; s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(v) + '" y2="' + y(v) + '" class="grid"/><text x="' + (ml - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" class="ax">' + fmt(Math.round(v)) + '</text>'; }
+    const avg = D.total_mentions / n;
+    if (opt.style !== "bars") {
+      let pts = ws.map((w, i) => x(i) + "," + y(w.count)).join(" ");
+      if (opt.style === "area") s += '<polygon points="' + ml + ',' + y(0) + ' ' + pts + ' ' + x(n-1) + ',' + y(0) + '" class="area"/>';
+      s += '<polyline points="' + pts + '" class="line"/>';
+    }
+    ws.forEach((w, i) => {
+      const partial = i === 0 || i === n - 1;
+      const peak = w.week_start === D.peak_week.week_start;
+      const tipHtml = '<b>' + ymd(w.week_start) + '週</b><br>' + fmt(w.count) + '件' + (i === 0 ? '<br>※部分週（' + ymd(D.window.from) + 'から）' : '') + (i === n - 1 ? '<br>※部分週（' + ymd(D.window.to) + 'まで）' : '') + (peak ? '<br>期間中の最多週' : '');
+      if (opt.style === "bars") {
+        const bwid = bw * 0.62;
+        s += '<rect x="' + (x(i) - bwid/2) + '" y="' + y(w.count) + '" width="' + bwid + '" height="' + (y(0) - y(w.count)) + '" class="bar' + (peak ? ' peak' : '') + (partial ? ' partial' : '') + '" data-tip="' + esc(tipHtml) + '"/>';
+      } else {
+        s += '<circle cx="' + x(i) + '" cy="' + y(w.count) + '" r="' + (peak ? 6 : 4) + '" class="dot' + (peak ? ' peak' : '') + (partial ? ' partial' : '') + '" data-tip="' + esc(tipHtml) + '"/>';
+        s += '<rect x="' + (ml + bw * i) + '" y="' + mt + '" width="' + bw + '" height="' + ih + '" fill="transparent" data-tip="' + esc(tipHtml) + '"/>';
+      }
+      const showLab = W >= 560 || i % 2 === 0;
+      if (showLab) s += '<text x="' + x(i) + '" y="' + (H - mb + 18) + '" text-anchor="middle" class="ax' + (peak ? ' axpeak' : '') + '">' + md(w.week_start) + (partial ? '*' : '') + '</text>';
+      if (peak) s += '<text x="' + x(i) + '" y="' + (y(w.count) - 12) + '" text-anchor="middle" class="peaklab">' + fmt(w.count) + '</text>';
+    });
+    s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(0) + '" y2="' + y(0) + '" class="axis"/>';
+    s += '</svg>';
+    el.innerHTML = s;
+    bindTips(el);
+  });
+}
+function redrawAll(){ charts.forEach(f => f()); }
+window.addEventListener("resize", () => { clearTimeout(window.__rt); window.__rt = setTimeout(redrawAll, 120); });
+
+/* sentiment bar */
+function sentimentBar(el, D){
+  const c = D.sentiment.counts, rated = c.positive + c.neutral + c.negative;
+  const rows = [["positive","ポジティブ","pos"],["neutral","ニュートラル","neu"],["negative","ネガティブ","neg"]];
+  el.innerHTML = '<div class="sbar">' + rows.map(([k,,cl]) => '<span class="' + cl + '" style="width:' + (c[k] / rated * 100) + '%"></span>').join("") + '</div>' +
+    '<div class="slegend">' + rows.map(([k,lab,cl]) => '<div class="sleg"><span class="sw ' + cl + '"></span>' + lab + '<b>' + pct1(c[k], rated) + '%</b>' +
+      info(lab + "比率", '計算式：' + lab + '件数 ÷（ポジティブ＋ニュートラル＋ネガティブ）<br>分子：' + fmt(c[k]) + '件<br>分母：' + fmt(rated) + '件<br>判定なし（除外）：' + fmt(c.unrated) + '件') + '</div>').join("") + '</div>';
+}
+
+/* category bars */
+function catBars(el, cats, total, opt){
+  opt = opt || {};
+  const max = Math.max(...cats.map(c => c.share_of_total_pct));
+  el.innerHTML = cats.map((c, i) => {
+    const p = pct1(c.count, total);
+    return '<div class="cat' + (opt.highlight && opt.highlight(c) ? ' hl' : '') + '"><div class="cat-h"><span class="cat-n">' + (opt.rank ? '<i>' + String(i+1).padStart(2,"0") + '</i>' : '') + esc(c.category) + '</span><span class="cat-v"><b>' + p + '%</b><small>' + fmt(c.count) + '件</small>' +
+      info(c.category, '計算式：このカテゴリに該当する言及数 ÷ 総言及数<br>分子：' + fmt(c.count) + '件<br>分母：' + fmt(total) + '件（総言及数）<br>カテゴリは重複するため合計は100%になりません。' + (c.query ? '<br>抽出条件：<code>' + esc(c.query) + '</code>' : '')) + '</span></div>' +
+      '<div class="cat-t"><span style="width:' + (c.share_of_total_pct / max * 100) + '%"></span></div></div>';
+  }).join("");
+}
+
+/* outlets */
+function outletList(el, D){
+  const o = D.top_editorial_outlets.outlets.filter(x => !/note\.(com|jp)/i.test(x.name + " " + x.url));
+  const max = Math.max(...o.map(x => x.count));
+  el.innerHTML = o.map(x => '<div class="out"><span class="out-r">' + x.rank + '</span><span class="out-n">' + esc(x.name) + '</span><span class="out-b"><i style="width:' + (x.count / max * 100) + '%"></i></span><span class="out-c">' + fmt(x.count) + '</span></div>').join("");
+}
+
+/* evidence cards */
+function cards(el, items, opt){
+  opt = opt || {};
+  el.innerHTML = items.map(f => {
+    const who = f.kind === "news" ? esc(f.source_name) : esc(f.author || "一般ユーザー");
+    const plat = {instagram:"Instagram", youtube:"YouTube", twitter:"X", social_blogs:"ブログ", news:"ニュース"}[f.platform] || f.platform;
+    const img = f.image_url ? '<div class="thumb"><img src="' + esc(f.image_url) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'noimg\');this.style.display=\'none\'"><span class="thumb-fb">' + esc(plat) + '</span></div>'
+      : '<div class="thumb noimg"><span class="thumb-fb">' + esc(plat) + '</span></div>';
+    const meta = [f.date.replace(/-/g,"/"), f.reach ? 'リーチ ' + fmt(f.reach) : null, (f.engagement !== null && f.engagement !== undefined) ? 'エンゲージメント ' + fmt(f.engagement) : null].filter(Boolean).join(" ・ ");
+    return '<a class="card ' + f.kind + '" href="' + esc(f.url) + '" target="_blank" rel="noopener">' + img +
+      '<div class="card-b"><div class="card-k"><span class="kind">' + (f.kind === "news" ? "記事" : "投稿") + '</span><span>' + who + '</span><span class="sent ' + f.sentiment + '">' + ({positive:"ポジティブ",neutral:"ニュートラル",negative:"ネガティブ"}[f.sentiment] || "") + '</span></div>' +
+      '<div class="card-t">' + esc(f.title) + '</div><div class="card-m">' + meta + '</div><div class="card-l">元の' + (f.kind === "news" ? "記事" : "投稿") + 'を開く ↗</div></div></a>';
+  }).join("");
+}
+
+function fillInfos(){
+  document.querySelectorAll("[data-autoinfo]").forEach(b => {});
+}
+
+
+const D = {"slug":"general-ww","account":"株式会社ゼネラル (GENERAL Inc., formerly 富士通ゼネラル) — air conditioners / HVAC","listed":false,"ticker":null,"target_department":"CX (customer experience) / marketing","window":{"from":"2026-09-25","to":"2026-12-24","timezone":"Asia/Tokyo","days":90},"query":"\"ノクリア\" OR \"nocria\" OR \"富士通ゼネラル\" OR \"Fujitsu General\" OR (\"株式会社ゼネラル\" AND (エアコン OR ノクリア OR 空調 OR 富士通 OR ゼネラルエアコン OR \"GENERAL Air\"))","total_mentions":2234,"weekly_trend":[{"week_start":"2026-09-21","count":75},{"week_start":"2026-09-28","count":213},{"week_start":"2026-10-05","count":121},{"week_start":"2026-10-12","count":96},{"week_start":"2026-10-19","count":80},{"week_start":"2026-10-26","count":122},{"week_start":"2026-11-02","count":182},{"week_start":"2026-11-09","count":131},{"week_start":"2026-11-16","count":260},{"week_start":"2026-11-23","count":510},{"week_start":"2026-11-30","count":116},{"week_start":"2026-12-07","count":106},{"week_start":"2026-12-14","count":114},{"week_start":"2026-12-21","count":108}],"weekly_trend_notes":"Calendar weeks starting Monday (JST). First bucket 2026-09-21 is a partial week (window starts 2026-09-25); last bucket 2026-12-21 covers 12-21 to 12-24.","weekly_sum":2234,"weekly_sum_matches_total":true,"peak_week":{"week_start":"2026-11-23","count":510},"sentiment":{"counts":{"positive":634,"neutral":1424,"negative":171,"unrated":5},"rated_total":2229,"pct_excluding_unrated":{"positive":28.4,"neutral":63.9,"negative":7.7},"pct_sum":100,"method":"Percentages computed on rated mentions only (positive+neutral+negative); unrated/unknown excluded from denominator and stored as raw count."},"category_sov":{"basis":"Conversation categories / topics / CEPs via Boolean sub-queries (not source type). Categories overlap, so shares are each category's share of total mentions and do not sum to 100%.","categories":[{"category":"企業情報・社名変更・経営","count":809,"share_of_total_pct":36.2,"query":"\"社名\" OR \"商号\" OR \"パロマ\" OR \"富士通\" OR \"決算\" OR \"社長\""},{"category":"ノクリア ルームエアコン（商品）","count":650,"share_of_total_pct":29.1,"query":"\"ノクリア\" OR \"nocria\""},{"category":"業務用空調・海外市場","count":357,"share_of_total_pct":16,"query":"\"業務用\" OR \"海外\" OR \"グローバル\" OR \"VRF\" OR \"北米\" OR \"欧州\" OR \"ヒートポンプ\""},{"category":"お手入れ・故障・サポート（CX）","count":344,"share_of_total_pct":15.4,"query":"\"お手入れ\" OR \"掃除\" OR \"故障\" OR \"修理\" OR \"フィルター\" OR \"サポート\" OR \"問い合わせ\""},{"category":"暖房・寒冷地・冬の備え","count":329,"share_of_total_pct":14.7,"query":"\"暖房\" OR \"寒い\" OR \"冬\" OR \"寒冷地\" OR \"ゴク暖\""},{"category":"省エネ・電気代・節電（CEP: 電気代を抑えたい）","count":160,"share_of_total_pct":7.2,"query":"\"省エネ\" OR \"電気代\" OR \"節電\" OR \"省エネ性能\""}],"additional_categories":[{"category":"口コミ・レビュー・不具合の声","count":153,"share_of_total_pct":6.8,"query":"\"口コミ\" OR \"レビュー\" OR \"不具合\" OR \"故障\" OR \"評判\""}]},"retweets_or_reposts":378,"media_social_split":[{"platform":"news-online","count":841},{"platform":"twitter","count":760},{"platform":"youtube","count":298},{"platform":"social_message_boards","count":115},{"platform":"broadcast-tv","count":55},{"platform":"instagram","count":47},{"platform":"little_red_book","count":37},{"platform":"news-print","count":25},{"platform":"linkedin","count":16},{"platform":"reddit","count":9},{"platform":"bluesky","count":7},{"platform":"broadcast-audio","count":7},{"platform":"social_blogs","count":6},{"platform":"social_reviews","count":4},{"platform":"wechat","count":4},{"platform":"pinterest","count":3}],"top_editorial_outlets":{"scope":"editorial news sources","note_exclusion":"note.com / note.jp excluded from this ranking but retained in total volume.","note_counts_excluded":[{"name":"Note","count":6}],"outlets":[{"rank":1,"name":"GlobeNewswire","url":"https://www.globenewswire.com","count":25},{"rank":2,"name":"IndexBox","url":"https://www.indexbox.io","count":21},{"rank":3,"name":"Yahoo! Finance","url":"https://finance.yahoo.com","count":20},{"rank":4,"name":"The Middle East North Africa Financial Network","url":"https://menafn.com","count":18},{"rank":5,"name":"The Business Research Company Market Reports - Powered by Dow Jones","url":"https://www.dowjones.com/","count":17},{"rank":6,"name":"openPR.de","url":"https://www.openpr.com","count":15},{"rank":7,"name":"Financial Services Monitor Worldwide","url":"https://www.worldcat.org/title/financial-services-monitor-worldwide/oclc/973171204","count":13},{"rank":8,"name":"Excite エキサイト","url":"https://www.excite.co.jp","count":12},{"rank":9,"name":"NEWSRELEA.SE","url":"https://newsrelea.se","count":12},{"rank":10,"name":"UK Yahoo! Finance","url":"https://uk.finance.yahoo.com/","count":11}]},"featured_items":[{"kind":"news","title":"ゴク寒に強い「ゴク暖ノクリア」で、厳しい冬も快適に 暖房能力No.1※1のZNシリーズとお手入れしやすいWNシリーズを発売","url":"https://www.oricon.co.jp/pressrelease/3009720/","image_url":"https://prtimes.jp/img/113438/78/thumb/d113438-78-9e596a7c6a1772eaeaaf-3.png","source_name":"oricon.co.jp","platform":"news","author":null,"date":"2026-09-29","sentiment":"neutral","reach":40965630,"engagement":null},{"kind":"social","title":"ゼネラルのエアコン、27年度省エネ対応 外気温-25℃でもしっかり暖房 https://t.co/TdkWgAs3iz https://t.co/FBeNbLCB1f","url":"https://x.com/kaden_watch/status/2105131542393807126","image_url":"https://pbs.twimg.com/media/HTbt-4RbkAAGsCO.jpg","source_name":"x.com","platform":"twitter","author":"家電 Watch（公式）","date":"2026-09-30","sentiment":"neutral","reach":47947,"engagement":15,"replaced_dead_link":"https://news.yahoo.co.jp/articles/e42da6eaca199004cbd224bcc295e65c5bba88f7"},{"kind":"news","title":"エアコン出荷額35年ぶり最高 4〜9月29%増7000億円、補助金効果","url":"https://www.nikkei.com/article/DGXZQOUC207BJ0Q6A021C2000000/","image_url":"https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO3754713020102026000000-1.jpg?auto=compress&bg=FFFF&crop=focalpoint&fit=crop&fm=jpg&fp-x=0.08&fp-y=0.4&h=630&w=1200&s=bf1b26b2df5251fdb4f7e56ce2e205ea","source_name":"nikkei.com","platform":"news","author":null,"date":"2026-10-20","sentiment":"neutral","reach":22312582,"engagement":null},{"kind":"news","title":"【家電大賞2026-27】省エネ新基準に対応! 先進「エアコン部門」","url":"https://topics.smt.docomo.ne.jp/article/getnavi/trend/getnavi-https_getnavi.jp_p_1121579","image_url":null,"source_name":"topics.smt.docomo.ne.jp","platform":"news","author":null,"date":"2026-11-24","sentiment":"neutral","reach":24665664,"engagement":null},{"kind":"social","title":"富士通の名を返す日――帰ってきたゼネラル、90年の物語","url":"https://www.youtube.com/watch?v=iveWlXULh78","image_url":"https://i2.ytimg.com/vi/iveWlXULh78/hqdefault.jpg","source_name":"youtube.com","platform":"youtube","author":"一般ユーザー","date":"2026-11-16","sentiment":"neutral","reach":17100,"engagement":287},{"kind":"social","title":"自分で掃除したい人必見！送風路まで外せるGENERAL Lシリーズ  #shorts","url":"https://www.youtube.com/watch?v=kZW5o25LwMU","image_url":"https://i.ytimg.com/vi/kZW5o25LwMU/default.jpg","source_name":"youtube.com","platform":"youtube","author":"一般ユーザー","date":"2026-11-02","sentiment":"neutral","reach":null,"engagement":196},{"kind":"social","title":"エアコン 今週の目玉品のご紹介👀 【GENERAL ノクリア WYシリーズ】 新省エネ基準全機種達成🌱 【TOSHIBA 大清快 DZシリーズ】 プラズマ空清でお部屋の空気もキレイに✨ 【SHARP Vシリーズ】 温度、湿度、気流も快適","url":"https://x.com/yamada_official/status/2132339806084702304","image_url":"https://pbs.twimg.com/media/HZdnCEzaMAAbQa9.jpg","source_name":"x.com","platform":"twitter","author":"一般ユーザー","date":"2026-12-14","sentiment":"positive","reach":794409,"engagement":29},{"kind":"social","title":"無事終わった〜！ ノクリアXシリーズ1人で4台はなかなかシンドかったよ〜 バイトさん急な休みでさ、そのおかげでまた新境地に達しましたよ！ アドレナリンバンバンで帰りに倉庫に寄って、明日の準備しててふと思いました…あと1台はイケるかな！笑 h","url":"https://x.com/clean_irie/status/2111372415549018290","image_url":"https://pbs.twimg.com/media/HU0aADMbgAAA6Ek.jpg","source_name":"x.com","platform":"twitter","author":"一般ユーザー","date":"2026-10-17","sentiment":"positive","reach":5244,"engagement":87}],"featured_count":9,"featured_with_url":9,"retweet_share_pct":16.9,"supplementary_category_view":{"label":"業界ビュー：家庭用エアコン市場（ダイキン・三菱・パナソニック・日立・GENERAL/ノクリア 等）","query":"\"エアコン\" AND (ダイキン OR 三菱 OR パナソニック OR 日立 OR ノクリア OR 富士通ゼネラル OR 霧ヶ峰 OR エオリア OR 白くまくん OR ルームエアコン)","total_mentions":25045,"categories":[{"category":"ダイキン","count":12085,"share_of_total_pct":48.3},{"category":"工事・取り付け・取り外し","count":6417,"share_of_total_pct":25.6},{"category":"パナソニック（エオリア）","count":5288,"share_of_total_pct":21.1},{"category":"暖房・寒冷地","count":4920,"share_of_total_pct":19.6},{"category":"三菱電機（霧ヶ峰）","count":3762,"share_of_total_pct":15},{"category":"省エネ・電気代","count":3741,"share_of_total_pct":14.9},{"category":"日立（白くまくん）","count":3228,"share_of_total_pct":12.9},{"category":"GENERAL / ノクリア / 富士通ゼネラル","count":701,"share_of_total_pct":2.8}]}};
+const T = D.total_mentions, S = D.sentiment.counts, rated = S.positive+S.neutral+S.negative;
+const cats = [...D.category_sov.categories, ...D.category_sov.additional_categories];
+const C = p => cats.find(c => c.category.startsWith(p));
+const prod = C("ノクリア"), care = C("お手入れ"), rev = C("口コミ");
+document.getElementById("kpis").innerHTML = [
+ ["総言及数", fmt(T), "件", "90日間", info("総言及数","計算式：検索条件に一致した言及件数（Meltwater metrics.count）<br>値："+fmt(T)+"件<br>週次バケット合計："+fmt(D.weekly_sum)+"件（一致）"), ""],
+ ["最多週の言及数", fmt(D.peak_week.count), "件", ymd(D.peak_week.week_start)+"週", info("最多週の言及数","計算式：週次バケットの最大値<br>値："+ymd(D.peak_week.week_start)+"週 "+fmt(D.peak_week.count)+"件<br>総言及数に占める割合："+fmt(D.peak_week.count)+" ÷ "+fmt(T)+" ＝ "+pct1(D.peak_week.count,T)+"%"), ""],
+ ["ノクリア商品の会話", pct1(prod.count,T), "%", fmt(prod.count)+"件 ÷ 総言及数 "+fmt(T)+"件", info("ノクリア商品の会話","計算式：カテゴリー該当件数 ÷ 総言及数<br>分子："+fmt(prod.count)+"件<br>分母："+fmt(T)+"件<br>抽出条件：<code>"+esc(prod.query)+"</code>"), ""],
+ ["ネガティブ比率", pct1(S.negative,rated), "%", "ネガティブ "+fmt(S.negative)+"件 ÷ 判定あり "+fmt(rated)+"件", info("ネガティブ比率","計算式：ネガティブ件数 ÷（ポジティブ＋ニュートラル＋ネガティブ）<br>分子："+fmt(S.negative)+"件<br>分母："+fmt(rated)+"件<br>判定なし（除外）："+S.unrated+"件"), "red"],
+].map(([l,v,u,n,i,cl])=>'<div class="kpi '+cl+'"><div class="kl">'+l+i+'</div><div class="kv">'+v+'<small>'+u+'</small></div><div class="kn">'+n+'</div></div>').join("");
+weeklyChart(document.getElementById("trend"), D, {style:"area"});
+sentimentBar(document.getElementById("sent"), D);
+catBars(document.getElementById("cats"), cats, T, {rank:true, highlight: c => /^企業情報/.test(c.category)});
+document.getElementById("cxCards").innerHTML = [
+ ["お手入れ・故障・サポート", pct1(care.count,T)+"%", fmt(care.count)+"件 ÷ 総言及数 "+fmt(T)+"件", info("お手入れ・故障・サポート","計算式：カテゴリー該当件数 ÷ 総言及数<br>分子："+fmt(care.count)+"件<br>分母："+fmt(T)+"件<br>抽出条件：<code>"+esc(care.query)+"</code>"), ""],
+ ["口コミ・レビュー・不具合の声", pct1(rev.count,T)+"%", fmt(rev.count)+"件 ÷ 総言及数 "+fmt(T)+"件", info("口コミ・レビュー・不具合の声","計算式：カテゴリー該当件数 ÷ 総言及数<br>分子："+fmt(rev.count)+"件<br>分母："+fmt(T)+"件<br>抽出条件：<code>"+esc(rev.query)+"</code>"), ""],
+ ["ネガティブ比率", pct1(S.negative,rated)+"%", "ネガティブ "+fmt(S.negative)+"件 ÷ 判定あり "+fmt(rated)+"件", info("ネガティブ比率","計算式：ネガティブ件数 ÷（ポジティブ＋ニュートラル＋ネガティブ）<br>分子："+fmt(S.negative)+"件<br>分母："+fmt(rated)+"件<br>判定なし（除外）："+S.unrated+"件"), "neg"],
+].map(([l,v,n,i,cl])=>'<div class="cx '+cl+'"><div class="cl">'+l+i+'</div><div class="cv">'+v+'</div><p>'+n+'</p></div>').join("");
+catBars(document.getElementById("cxCats"), [care, rev], T);
+const IND = D.supplementary_category_view;
+catBars(document.getElementById("ind"), IND.categories, IND.total_mentions, {highlight: c => /^GENERAL/.test(c.category)});
+outletList(document.getElementById("outs"), D);
+cards(document.getElementById("newsCards"), D.featured_items.filter(x=>x.kind==="news" && !x.exclude));
+cards(document.getElementById("socialCards"), D.featured_items.filter(x=>x.kind!=="news" && !x.exclude));
+initTabs();
+
+</script>
+</body>
+</html>

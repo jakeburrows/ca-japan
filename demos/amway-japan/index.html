@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>日本アムウェイ ブランド＆カテゴリー・インテリジェンス（90日）｜Amway Japan Sample</title>
+<style>
+  :root {
+    --navy: #0A2240;
+    --navy-light: #163963;
+    --botanical: #1E7A4C;
+    --botanical-soft: #E9F5EE;
+    --copper: #B9784E;
+    --copper-soft: #FBF2EC;
+    --bg: #F4F7FA;
+    --white: #FFFFFF;
+    --ink: #132030;
+    --muted: #5A6B7D;
+    --line: #DDE5EE;
+    --pos: #1E7A4C;
+    --neu: #6D7F94;
+    --neg: #C84B4B;
+    --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .topbar {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 13px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    display: flex;
+    flex-direction: column;
+  }
+  .wordmark {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    line-height: 1.1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .wordmark-bar {
+    display: inline-block;
+    width: 18px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--botanical) 55%, var(--copper) 100%);
+  }
+  .brand-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .lang-btn.active {
+    background: var(--navy);
+    color: #fff;
+  }
+  .sample-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--botanical-soft);
+    color: var(--botanical);
+    border: 1px solid rgba(30,122,76,0.2);
+  }
+  .powered {
+    font-size: 11.5px;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .powered-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #28B4A0;
+  }
+
+  /* Hero - Clean White/Light Executive Header */
+  .hero {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    padding: 34px 24px 30px;
+  }
+  .hero-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--botanical);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(23px, 3vw, 33px);
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+  }
+  .hero-lead {
+    margin: 0 0 24px;
+    max-width: 820px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .kpi {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    position: relative;
+  }
+  .kpi.navy {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .kpi-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .kpi.navy .kpi-head { color: rgba(255,255,255,0.78); }
+  .kpi-num {
+    font-size: clamp(24px, 2.3vw, 30px);
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi.navy .kpi-num { color: #fff; }
+  .kpi-num.green { color: var(--botanical); }
+  .kpi-foot {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .kpi.navy .kpi-foot { color: rgba(255,255,255,0.72); }
+
+  /* Info button */
+  .info-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px; height: 19px;
+    border-radius: 50%;
+    border: 1px solid #C2D0DF;
+    background: #fff;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .kpi.navy .info-btn {
+    background: rgba(255,255,255,0.14);
+    border-color: rgba(255,255,255,0.35);
+    color: #fff;
+  }
+  .info-btn:hover, .info-btn[aria-expanded="true"] {
+    background: var(--botanical);
+    border-color: var(--botanical);
+    color: #fff;
+  }
+  .popover {
+    position: fixed;
+    z-index: 1000;
+    width: min(350px, calc(100vw - 24px));
+    background: var(--navy);
+    color: #F4F7FA;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 14px 34px rgba(10,34,64,0.28);
+    border: 1px solid rgba(255,255,255,0.15);
+    font-size: 12.5px;
+    line-height: 1.6;
+    display: none;
+  }
+  .popover.open { display: block; }
+  .popover-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-weight: 700;
+    color: #7EE0B0;
+  }
+  .popover-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+
+  /* Nav tabs */
+  .nav-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-tabs {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 14px 16px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active {
+    color: var(--navy);
+    border-bottom-color: var(--botanical);
+  }
+
+  main {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 26px 24px 52px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--navy);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-sub {
+    margin: 4px 0 16px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .callout {
+    background: var(--botanical-soft);
+    border-left: 4px solid var(--botanical);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 13.5px;
+  }
+  .callout strong { color: var(--navy); }
+
+  .chart-svg { width: 100%; height: auto; display: block; }
+  .tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: var(--navy);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    box-shadow: 0 8px 20px rgba(10,34,64,0.24);
+    z-index: 900;
+    display: none;
+    white-space: nowrap;
+  }
+
+  /* Sentiment stacked bars */
+  .sent-row { margin-bottom: 18px; }
+  .sent-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .sent-track {
+    height: 22px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    background: #E8EEF5;
+  }
+  .sent-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+  }
+
+  /* Horizontal bars */
+  .hbar-list { display: flex; flex-direction: column; gap: 12px; }
+  .hbar-row {
+    display: grid;
+    grid-template-columns: minmax(170px, 290px) 1fr 112px;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .hbar-name { font-weight: 600; color: var(--ink); line-height: 1.35; }
+  .hbar-track {
+    height: 14px;
+    background: #E9EFF6;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .hbar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--navy) 0%, #24548C 100%);
+  }
+  .hbar-fill.green { background: linear-gradient(90deg, var(--botanical) 0%, #34A36A 100%); }
+  .hbar-fill.copper { background: linear-gradient(90deg, var(--copper) 0%, #D99B72 100%); }
+  .hbar-val {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 12.5px;
+  }
+
+  /* Featured cards */
+  .ev-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .ev-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+  .ev-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(10,34,64,0.09);
+    border-color: var(--botanical);
+  }
+  .ev-thumb {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background: #E9EFF6;
+    display: block;
+  }
+  .ev-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .ev-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    background: var(--bg);
+    color: var(--navy);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 11px;
+  }
+  .tag.pos { background: var(--botanical-soft); color: var(--botanical); }
+  .ev-title {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.45;
+  }
+  .ev-snip {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ev-cta {
+    margin-top: auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--botanical);
+  }
+
+  /* Prompts */
+  .prompt-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--navy);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .prompt-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--botanical);
+    margin-bottom: 6px;
+  }
+  .prompt-p {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .copy-btn {
+    border: 1px solid var(--navy);
+    background: #fff;
+    color: var(--navy);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--navy); color: #fff; }
+
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.85);
+    padding: 34px 24px;
+  }
+  .footer-grid {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+  footer h3 {
+    color: #7EE0B0;
+    font-size: 14.5px;
+    margin: 0 0 10px;
+  }
+  footer p, footer li { font-size: 12.5px; line-height: 1.7; margin: 0 0 6px; }
+  footer ul { padding-left: 18px; margin: 0; }
+  .footer-bar {
+    max-width: 1160px;
+    margin: 20px auto 0;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.68);
+  }
+
+  @media (max-width: 900px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2, .ev-grid, .footer-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .topbar-inner { padding: 11px 16px; }
+    .hero { padding: 24px 16px 22px; }
+    main { padding: 18px 16px 40px; }
+    .kpi-row { grid-template-columns: 1fr; }
+    .hbar-row { grid-template-columns: 1fr; gap: 5px; }
+    .hbar-val { text-align: left; }
+    .card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">
+        <div class="wordmark">Amway Japan <span class="wordmark-bar"></span></div>
+        <div class="brand-sub" data-i18n="brandSub">日本アムウェイ合同会社｜ブランド評判＆製品CEPインテリジェンス</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn active" type="button" data-lang="ja">日本語</button>
+        <button class="lang-btn" type="button" data-lang="en">EN</button>
+      </div>
+      <span class="sample-pill" data-i18n="sampleBadge">サンプル</span>
+      <span class="powered"><span class="powered-dot"></span>Powered by Meltwater</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow" data-i18n="eyebrow">90日間リアルタイム分析｜2026年9月25日〜12月24日（JST・日本語言及）</div>
+    <h1 data-i18n="heroTitle">ブランド評判・製品CEP・報道トーンの立体診断</h1>
+    <p class="hero-lead" data-i18n="heroLead">国内ニュース・SNS・掲示板・YouTube等を横断し、日本アムウェイに関する24,200件の日本語会話を構造化。報道メディアの好意・中立基調（ネガティブわずか2.1%）と、製品・CSR・ビジネス評判の会話ギャップを可視化します。</p>
+    <div class="kpi-row">
+      <div class="kpi navy">
+        <div class="kpi-head">
+          <span data-i18n="kpi1Label">国内総言及数（90日）</span>
+          <button class="info-btn" type="button" data-info="kpi1">i</button>
+        </div>
+        <div class="kpi-num">24,200<span style="font-size:15px;font-weight:600;margin-left:3px;" data-i18n="unitMentions">件</span></div>
+        <div class="kpi-foot" data-i18n="kpi1Foot">総エンゲージメント 129,244</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-head">
+          <span data-i18n="kpi2Label">編集ニュース 健全トーン</span>
+          <button class="info-btn" type="button" data-info="kpi2">i</button>
+        </div>
+        <div class="kpi-num green">97.9<span style="font-size:16px;font-weight:700;">%</span></div>
+        <div class="kpi-foot" data-i18n="kpi2Foot">ポジ10.0%＋中立87.9%（ネガ2.1%）</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-head">
+          <span data-i18n="kpi3Label">ピーク週（12/14週）</span>
+          <button class="info-btn" type="button" data-info="kpi3">i</button>
+        </div>
+        <div class="kpi-num">4,243<span style="font-size:15px;font-weight:600;margin-left:3px;" data-i18n="unitMentions">件</span></div>
+        <div class="kpi-foot" data-i18n="kpi3Foot">2026/12/14週（14週最大）</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-head">
+          <span data-i18n="kpi4Label">CSR・社会貢献シェア</span>
+          <button class="info-btn" type="button" data-info="kpi4">i</button>
+        </div>
+        <div class="kpi-num">11.1<span style="font-size:16px;font-weight:700;">%</span></div>
+        <div class="kpi-foot" data-i18n="kpi4Foot">2,689件（評判カテゴリに次ぐ第2位）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="nav-wrap" aria-label="Report navigation">
+  <div class="nav-tabs" role="tablist">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview" data-i18n="tab1">エグゼクティブ総括</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="cep" data-i18n="tab2">カテゴリ・CEP SOV</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="editorial" data-i18n="tab3">報道メディア・注目事例</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="prompts" data-i18n="tab4">MCP活用・アクション</button>
+  </div>
+</nav>
+
+<main>
+  <!-- TAB 1 -->
+  <section class="panel active" id="panel-overview">
+    <div class="card">
+      <h2 class="card-title">
+        <span data-i18n="weeklyTitle">週次言及トレンド（14週間・日本語）</span>
+        <button class="info-btn" type="button" data-info="weekly">i</button>
+      </h2>
+      <p class="card-sub" data-i18n="weeklySub">平常時は週1,000〜2,200件で推移し、11/16週（2,663件）と12/14週（4,243件）に明確な山を形成</p>
+      <div id="chart-weekly"></div>
+      <div class="callout" data-i18n="weeklyCallout">
+        <strong>So What / Now What：</strong>11月16日週の盛り上がりは「KANSAIウオーク2026（特別協賛）」等のポジティブ報道が寄与しました。平時のベースラインとスパイク要因を自動切り分けし、CS・サーベイデータと突合することで「どの施策が好意度を動かしたか」を即時に検証できます。
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 class="card-title">
+          <span data-i18n="sentTitle">センチメント構造：全体 vs 編集ニュース</span>
+          <button class="info-btn" type="button" data-info="sent">i</button>
+        </h2>
+        <p class="card-sub" data-i18n="sentSub">編集ニュースはポジ10.0%・ネガ2.1%と極めて安定的。全体との温度差が明確</p>
+        <div class="sent-row">
+          <div class="sent-meta">
+            <span data-i18n="sentAllLabel">全会話（判定済 24,199件）</span>
+            <span style="color:var(--navy);">Pos 6.2% / Neg 22.4%</span>
+          </div>
+          <div class="sent-track">
+            <div class="sent-seg" style="width:6.2%;background:var(--pos);"></div>
+            <div class="sent-seg" style="width:71.4%;background:var(--neu);">71.4%</div>
+            <div class="sent-seg" style="width:22.4%;background:var(--neg);">22.4%</div>
+          </div>
+        </div>
+        <div class="sent-row" style="margin-bottom:8px;">
+          <div class="sent-meta">
+            <span data-i18n="sentNewsLabel">編集ニュース（判定済 420件）</span>
+            <span style="color:var(--botanical);">Pos 10.0% / Neg 2.1%</span>
+          </div>
+          <div class="sent-track">
+            <div class="sent-seg" style="width:10.0%;background:var(--pos);">10%</div>
+            <div class="sent-seg" style="width:87.9%;background:var(--neu);">87.9%</div>
+            <div class="sent-seg" style="width:2.1%;background:var(--neg);"></div>
+          </div>
+        </div>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--pos);"></span><span data-i18n="legPos">ポジティブ</span></span>
+          <span><span class="dot" style="background:var(--neu);"></span><span data-i18n="legNeu">中立</span></span>
+          <span><span class="dot" style="background:var(--neg);"></span><span data-i18n="legNeg">ネガティブ</span></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" data-i18n="execTitle">アクションにつながる3つの示唆</h2>
+        <p class="card-sub" data-i18n="execSub">分析から次の一手へつなぐ国内ブランド戦略ポイント</p>
+        <div style="display:flex;flex-direction:column;gap:11px;font-size:13.5px;">
+          <div style="padding:11px 14px;background:var(--bg);border-radius:10px;border:1px solid var(--line);" data-i18n="insight1">
+            <strong style="color:var(--navy);">1. 報道メディアでは「健康・科学・地域貢献」が定着</strong><br>
+            編集ニュース421件ではネガティブがわずか2.1%。KANSAIウオーク特別協賛やAIFNサイエンス・セミナーなど、信頼性の高い第三者共催の文脈が安定露出を生んでいます。
+          </div>
+          <div style="padding:11px 14px;background:var(--bg);border-radius:10px;border:1px solid var(--line);" data-i18n="insight2">
+            <strong style="color:var(--botanical);">2. 製品CEP（健康・美容・ホームケア）の会話比率を底上げ</strong><br>
+            ニュートリライト（3.1%）、ホームケア・XS（2.8%）、アーティストリー（1.5%）の合計はまだ7.4%。製品単体の使用実感・成分エビデンス発信を増やす余地が大きくあります。
+          </div>
+          <div style="padding:11px 14px;background:var(--bg);border-radius:10px;border:1px solid var(--line);" data-i18n="insight3">
+            <strong style="color:var(--copper);">3. 外部データ（CS・サーベイ）との横断統合で意思決定を高速化</strong><br>
+            SNS・掲示板上の懸念キーワードと自社サーベイ・CS問い合わせを同一指標で追跡することで、早期のFAQ改善・広報メッセージ調整へ直結できます。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: CATEGORY / CEP SOV -->
+  <section class="panel" id="panel-cep">
+    <div class="card">
+      <h2 class="card-title">
+        <span data-i18n="cepTitle">会話カテゴリ・CEP別 シェアオブボイス（SOV）</span>
+        <button class="info-btn" type="button" data-info="cep">i</button>
+      </h2>
+      <p class="card-sub" data-i18n="cepSub">全24,200件におけるテーマ・CEP別の会話占有率（複数カテゴリ該当可・媒体別SOV不使用）</p>
+      <div class="hbar-list" id="cep-bars"></div>
+      <div class="callout" data-i18n="cepCallout">
+        <strong>So What / Now What：</strong>ビジネスモデル・評判関連の会話（43.3%）に対し、CSR・社会貢献が11.1%（2,689件）と第2の柱を形成しています。次の打ち手として、ニュートリライト（健康管理CEP：3.1%）やアーティストリー（美容CEP：1.5%）、浄水器・ホームケア（2.8%）といった「生活課題解決ストーリー」の露出比重を高めることで、ブランド想起のポートフォリオを健全化できます。
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: EDITORIAL & FEATURED -->
+  <section class="panel" id="panel-editorial">
+    <div class="card">
+      <h2 class="card-title">
+        <span data-i18n="outletTitle">編集ニュース媒体ランキング（上位12媒体）</span>
+        <button class="info-btn" type="button" data-info="outlets">i</button>
+      </h2>
+      <p class="card-sub" data-i18n="outletSub">note.com / note.jp（17件）を除外した国内編集ニュース・専門媒体の露出順位</p>
+      <div class="hbar-list" id="outlet-bars"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title" data-i18n="featTitle">注目ニュース・製品紹介投稿（実例5件）</h2>
+      <p class="card-sub" data-i18n="featSub">実URLより元記事・元投稿を確認可能（個人アカウントは「一般ユーザー」表記）</p>
+      <div class="ev-grid" id="ev-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MCP PROMPTS -->
+  <section class="panel" id="panel-prompts">
+    <div class="card">
+      <h2 class="card-title" data-i18n="promptTitle">日本アムウェイ様向け Meltwater MCP ライブデモプロンプト例</h2>
+      <p class="card-sub" data-i18n="promptSub">日本語精度・分析からアクションへの接続・CS/サーベイ統合を体感できる実務プロンプト</p>
+      <div class="prompt-box">
+        <div class="prompt-tag" data-i18n="p1Tag">PROMPT 01｜ニュートリライト／アーティストリーのCEP別インサイト抽出</div>
+        <p class="prompt-p" id="p1" data-i18n="p1Text">直近90日の日本語SNS・口コミデータから、ニュートリライトおよびアーティストリーに関する製品使用感の投稿のみを抽出し、評価ポイント（成分・実感・コスパ）と改善要望をCEP別に整理してください。</p>
+        <button class="copy-btn" type="button" data-copy="p1" data-i18n="copyBtn">プロンプトをコピー</button>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-tag" data-i18n="p2Tag">PROMPT 02｜CSR・サイエンス協賛の報道波及とポジティブ要因分析</div>
+        <p class="prompt-p" id="p2" data-i18n="p2Text">KANSAIウオーク2026や国際栄養食品協会サイエンス・セミナーなど特別協賛施策の報道露出とSNS波及を分析し、好意的な反応を生んだキーワードと次回の広報フックを提案してください。</p>
+        <button class="copy-btn" type="button" data-copy="p2" data-i18n="copyBtn">プロンプトをコピー</button>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-tag" data-i18n="p3Tag">PROMPT 03｜ブランド評判リスクの早期兆候とCS・サーベイ連携アクション</div>
+        <p class="prompt-p" id="p3" data-i18n="p3Text">日本語ニュース・掲示板・SNSにおける直近30日のネガティブ急増トピックを検出し、一過性の話題と構造的な誤解を切り分けたうえで、CS・広報チームが優先対応すべきFAQおよび発信テーマを3点提案してください。</p>
+        <button class="copy-btn" type="button" data-copy="p3" data-i18n="copyBtn">プロンプトをコピー</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3 data-i18n="footWatchTitle">今後の注目点</h3>
+      <ul>
+        <li data-i18n="footWatch1">春先の健康・ウェルネス需要期に向けたニュートリライトおよびサイエンス・セミナー発信の強化</li>
+        <li data-i18n="footWatch2">浄水器・ホームケアなど生活密着製品の自然発生UGC（使用実感・環境配慮）の可視化と展開</li>
+        <li data-i18n="footWatch3">SNS・掲示板データと自社サーベイ／CSデータを統合した月次レピュテーションKPIの定点観測</li>
+      </ul>
+    </div>
+    <div>
+      <h3 data-i18n="footMethTitle">調査方法と出典</h3>
+      <p data-i18n="footMethBody">集計期間：2026年9月25日〜12月24日（JST・直近90日）。日本語の国内ニュース・SNS・ブログ・掲示板・YouTube等を対象に海外ノイズを除外して集計しました。センチメント比率は未判定件数を分母から除外して算出しています。編集ニュース媒体ランキングではnote.com / note.jp（17件）を除外しています。</p>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span data-i18n="footData">データ：Meltwater</span>
+    <span data-i18n="footNote">本ページは日本アムウェイ合同会社様向けのデモンストレーション用サンプルです（検索インデックス除外）</span>
+  </div>
+</footer>
+
+<div class="popover" id="popover" role="dialog" aria-modal="false">
+  <div class="popover-head">
+    <span id="pop-title"></span>
+    <button class="popover-close" id="pop-close" type="button" aria-label="Close">×</button>
+  </div>
+  <div id="pop-body"></div>
+</div>
+<div class="tooltip" id="chart-tooltip"></div>
+
+<script>
+const DATA = {"total":24200,"reach":2996456288,"engagement":129244,"peak":{"week_start":"2026-12-14","count":4243},"weekly":[{"week_start":"2026-09-21","count":723},{"week_start":"2026-09-28","count":1750},{"week_start":"2026-10-05","count":2178},{"week_start":"2026-10-12","count":2211},{"week_start":"2026-10-19","count":1114},{"week_start":"2026-10-26","count":2119},{"week_start":"2026-11-02","count":1043},{"week_start":"2026-11-09","count":1008},{"week_start":"2026-11-16","count":2663},{"week_start":"2026-11-23","count":1191},{"week_start":"2026-11-30","count":1680},{"week_start":"2026-12-07","count":1378},{"week_start":"2026-12-14","count":4243},{"week_start":"2026-12-21","count":899}],"sent":{"counts":{"positive":1494,"neutral":17290,"negative":5415,"unrated":1},"rated_total":24199,"pct_excluding_unrated":{"positive":6.2,"neutral":71.4,"negative":22.4},"pct_sum":100,"formula":"pct = count / (positive + neutral + negative); unrated/unknown excluded from denominator"},"categories":[{"category":"勧誘・ビジネス評判・マルチ商法イメージ","count":10478,"share_of_total_pct":43.3},{"category":"CSR・社会貢献・財団・協賛イベント","count":2689,"share_of_total_pct":11.1},{"category":"ビジネス・業績・経営・市場","count":1178,"share_of_total_pct":4.9},{"category":"ニュートリライト・サプリメント・栄養（CEP: 健康管理）","count":745,"share_of_total_pct":3.1},{"category":"XS・エナジードリンク/ホームケア等その他製品","count":683,"share_of_total_pct":2.8},{"category":"アーティストリー・化粧品・スキンケア（CEP: 美容）","count":368,"share_of_total_pct":1.5}],"news":{"news_total":421,"news_sentiment":{"counts":{"positive":42,"neutral":369,"negative":9,"unrated":1},"rated_total":420,"pct_excluding_unrated":{"positive":10,"neutral":87.9,"negative":2.1},"pct_sum":100,"formula":"pct = count / (positive + neutral + negative); unrated/unknown excluded from denominator"},"top_outlets_excluding_note":[{"outlet":"Girls Channel","count":21,"source_urls":["https://girlschannel.net"]},{"outlet":"健康産業新聞","count":19,"source_urls":["https://www.dowjones.com"]},{"outlet":"＠Press","count":18,"source_urls":["https://www.atpress.ne.jp"]},{"outlet":"Newscast","count":14,"source_urls":["https://newscast.jp"]},{"outlet":"Vietnam.vn","count":14,"source_urls":["https://www.vietnam.vn/"]},{"outlet":"NEWSRELEA.SE","count":13,"source_urls":["https://newsrelea.se"]},{"outlet":"StartHome Kingsoft","count":11,"source_urls":["https://home.kingsoft.jp"]},{"outlet":"東京ビューティー","count":11,"source_urls":["https://tokyo-beauty.jp"]},{"outlet":"Excite エキサイト","count":11,"source_urls":["https://www.excite.co.jp"]},{"outlet":"Mapion","count":11,"source_urls":["https://www.mapion.co.jp"]},{"outlet":"ZDNet Japan","count":10,"source_urls":["https://japan.zdnet.com"]},{"outlet":"とれまがニュース","count":10,"source_urls":["https://news.toremaga.com"]}],"note_excluded_counts":{"Note":17},"note_exclusion_rule":"note.com / note.jp は編集ニュース媒体ランキングから除外（総量には含む）"},"featured":[{"type":"news","topic":"KANSAIウオーク2026（特別協賛）開催レポート","title":"大阪城や難波宮跡… 雨の中、約800人が「KANSAIウオーク」歴史彩る名所を巡る","snippet":"関西の魅力あふれる街並みを歩いて巡る「KANSAIウオーク2026」（産経新聞社主催、日本アムウェイ特別協賛）が15日、大阪市内で開催され、難波別院を発着点に約800人の参加者が雨の名所を歩いて回った。 スペシャル（約12キロ）とファミリー（約8キロ）の2コースがあり、順位やタイムを競わず自分のペースでウオーキングを楽しめるのが特徴。今回は「大阪城と城下町船場・内町を歩く」をテーマに、北御堂や少彦名神社、大阪城、難波宮跡など大阪の歴史を","url":"https://news.yahoo.co.jp/articles/13f82a92e2bf5c7148267630ce242915d2d8b760","image_url":null,"source_name":"Yahoo!ニュース Japan","platform":"news","date":"2026-11-16","language":"ja","sentiment":"positive","reach":125448306,"engagement":null,"author_display":null,"verified_on_topic":true},{"type":"news","topic":"KANSAIウオーク2026 イベントレポート（PR TIMES）","title":"【イベントレポート】大阪城と城下町船場・内町を歩く「KANSAIウオーク2026」を開催 健康づくりと地域・社会の貢献を実現へ","snippet":"主催：産経新聞社 特別協賛：日本アムウェイ合同会社","url":"https://prtimes.jp/main/html/rd/p/000000034.000148465.html","image_url":"https://prcdn.freetls.fastly.net/release_image/148465/34/148465-34-bca258dedcee15ae27128cbaefe96995-592x376.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260","source_name":"PR TIMES","platform":"news","date":"2026-11-17","language":"ja","sentiment":"positive","reach":28439761,"engagement":13,"author_display":null,"verified_on_topic":true},{"type":"news","topic":"サイエンス・セミナー ファイトケミカルス×マイクロバイオーム（特別協賛）","title":"サイエンス・セミナー・シリーズ 健康寿命を探求する 【第2回】ファイトケミカルス × マイクロバイオーム — 「植物の力」を活かす鍵とはー","snippet":"主催：一般社団法人 国際栄養食品協会（AIFN）特別協賛：日本アムウェイ合同会社 2026年10月16日（金）開催 一般社団法人 国際栄養食品協会（AIFN）（東京都新宿区西新宿6-5-1 新宿アイランドタワー モバフ20F、理事長：天ヶ瀬 晴信）主催、日本アムウェイ合同会社（本社：東京都渋谷区宇田川町7-1、社長：イリーナ・メンシコヴァ）特別協賛による「サイエンス・セミナー・シリーズ 健康寿命を探求する 【第2回】ファイトケミカルス ","url":"https://www.oricon.co.jp/pressrelease/3044720/","image_url":"https://prtimes.jp/img/148465/33/thumb/d148465-33-c5c45598755aee970191-0.jpg","source_name":"オリコン  -  ORICON NEWS","platform":"news","date":"2026-10-20","language":"ja","sentiment":"neutral","reach":41335681,"engagement":null,"author_display":null,"verified_on_topic":true},{"type":"social","topic":"Amway浄水器キャンペーン紹介","title":null,"snippet":"2026/10/10まで浄水器のキャンペーンをやってるもので、浄水器動画を作ってみました。 Amwayの浄水器って実は人気あるみたいなんですよ。 実際、売上高No.1みたいなデータも出てるんですけど、安心できる浄水器を探している人たちには、候補に上がるもののようです。 システムキッチンの販売の人も、やはりAmwayの浄水器のユーザが多いと言っていました。 ＜こんな人には向かない＞ ・湧水や井戸水を使っている 数多くの物質を除去するデータ","url":"https://www.instagram.com/reel/DdyPNwbg3EI/","image_url":null,"source_name":null,"platform":"instagram","date":"2026-09-27","language":"ja","sentiment":"neutral","reach":26297,"engagement":690,"author_display":"一般ユーザー","verified_on_topic":true},{"type":"social","topic":"Amway食器用洗剤の特徴紹介","title":null,"snippet":"Amwayの食器用洗剤の特徴 手肌への配慮 廃棄物量への配慮 環境中に排出される原液量の低減 油汚れへの対応を考慮 泡立ちを考慮しつつ、すすぎやすさにも配慮 を目的とした処方および製品設計が採用されています。 その結果、こんな泡立ちになってるようです。 とはいえ、油汚れがひどいものや、観賞用に泡が欲しいと言う場合は4倍程度に希釈すると良いです。 自分は標準の８倍ではなく７倍希釈にしてます。 また、Amway以外のスポンジを使っている場合","url":"https://www.instagram.com/reel/Df6tb5UA4Su/","image_url":null,"source_name":null,"platform":"instagram","date":"2026-11-19","language":"ja","sentiment":"neutral","reach":27271,"engagement":592,"author_display":"一般ユーザー","verified_on_topic":true}]};
+let currentLang = 'ja';
+
+const I18N = {
+  ja: {
+    brandSub: '日本アムウェイ合同会社｜ブランド評判＆製品CEPインテリジェンス',
+    sampleBadge: 'サンプル',
+    eyebrow: '90日間リアルタイム分析｜2026年9月25日〜12月24日（JST・日本語言及）',
+    heroTitle: 'ブランド評判・製品CEP・報道トーンの立体診断',
+    heroLead: '国内ニュース・SNS・掲示板・YouTube等を横断し、日本アムウェイに関する24,200件の日本語会話を構造化。報道メディアの好意・中立基調（ネガティブわずか2.1%）と、製品・CSR・ビジネス評判の会話ギャップを可視化します。',
+    kpi1Label: '国内総言及数（90日）',
+    kpi1Foot: '総エンゲージメント 129,244',
+    kpi2Label: '編集ニュース 健全トーン',
+    kpi2Foot: 'ポジ10.0%＋中立87.9%（ネガ2.1%）',
+    kpi3Label: 'ピーク週（12/14週）',
+    kpi3Foot: '2026/12/14週（14週最大）',
+    kpi4Label: 'CSR・社会貢献シェア',
+    kpi4Foot: '2,689件（評判カテゴリに次ぐ第2位）',
+    unitMentions: '件',
+    tab1: 'エグゼクティブ総括',
+    tab2: 'カテゴリ・CEP SOV',
+    tab3: '報道メディア・注目事例',
+    tab4: 'MCP活用・アクション',
+    weeklyTitle: '週次言及トレンド（14週間・日本語）',
+    weeklySub: '平常時は週1,000〜2,200件で推移し、11/16週（2,663件）と12/14週（4,243件）に明確な山を形成',
+    weeklyCallout: '<strong>So What / Now What：</strong>11月16日週の盛り上がりは「KANSAIウオーク2026（特別協賛）」等のポジティブ報道が寄与しました。平時のベースラインとスパイク要因を自動切り分けし、CS・サーベイデータと突合することで「どの施策が好意度を動かしたか」を即時に検証できます。',
+    sentTitle: 'センチメント構造：全体 vs 編集ニュース',
+    sentSub: '編集ニュースはポジ10.0%・ネガ2.1%と極めて安定的。全体との温度差が明確',
+    sentAllLabel: '全会話（判定済 24,199件）',
+    sentNewsLabel: '編集ニュース（判定済 420件）',
+    legPos: 'ポジティブ',
+    legNeu: '中立',
+    legNeg: 'ネガティブ',
+    execTitle: 'アクションにつながる3つの示唆',
+    execSub: '分析から次の一手へつなぐ国内ブランド戦略ポイント',
+    insight1: '<strong style="color:var(--navy);">1. 報道メディアでは「健康・科学・地域貢献」が定着</strong><br>編集ニュース421件ではネガティブがわずか2.1%。KANSAIウオーク特別協賛やAIFNサイエンス・セミナーなど、信頼性の高い第三者共催の文脈が安定露出を生んでいます。',
+    insight2: '<strong style="color:var(--botanical);">2. 製品CEP（健康・美容・ホームケア）の会話比率を底上げ</strong><br>ニュートリライト（3.1%）、ホームケア・XS（2.8%）、アーティストリー（1.5%）の合計はまだ7.4%。製品単体の使用実感・成分エビデンス発信を増やす余地が大きくあります。',
+    insight3: '<strong style="color:var(--copper);">3. 外部データ（CS・サーベイ）との横断統合で意思決定を高速化</strong><br>SNS・掲示板上の懸念キーワードと自社サーベイ・CS問い合わせを同一指標で追跡することで、早期のFAQ改善・広報メッセージ調整へ直結できます。',
+    cepTitle: '会話カテゴリ・CEP別 シェアオブボイス（SOV）',
+    cepSub: '全24,200件におけるテーマ・CEP別の会話占有率（複数カテゴリ該当可・媒体別SOV不使用）',
+    cepCallout: '<strong>So What / Now What：</strong>ビジネスモデル・評判関連の会話（43.3%）に対し、CSR・社会貢献が11.1%（2,689件）と第2の柱を形成しています。次の打ち手として、ニュートリライト（健康管理CEP：3.1%）やアーティストリー（美容CEP：1.5%）、浄水器・ホームケア（2.8%）といった「生活課題解決ストーリー」の露出比重を高めることで、ブランド想起のポートフォリオを健全化できます。',
+    outletTitle: '編集ニュース媒体ランキング（上位12媒体）',
+    outletSub: 'note.com / note.jp（17件）を除外した国内編集ニュース・専門媒体の露出順位',
+    featTitle: '注目ニュース・製品紹介投稿（実例5件）',
+    featSub: '実URLより元記事・元投稿を確認可能（個人アカウントは「一般ユーザー」表記）',
+    promptTitle: '日本アムウェイ様向け Meltwater MCP ライブデモプロンプト例',
+    promptSub: '日本語精度・分析からアクションへの接続・CS/サーベイ統合を体感できる実務プロンプト',
+    p1Tag: 'PROMPT 01｜ニュートリライト／アーティストリーのCEP別インサイト抽出',
+    p1Text: '直近90日の日本語SNS・口コミデータから、ニュートリライトおよびアーティストリーに関する製品使用感の投稿のみを抽出し、評価ポイント（成分・実感・コスパ）と改善要望をCEP別に整理してください。',
+    p2Tag: 'PROMPT 02｜CSR・サイエンス協賛の報道波及とポジティブ要因分析',
+    p2Text: 'KANSAIウオーク2026や国際栄養食品協会サイエンス・セミナーなど特別協賛施策の報道露出とSNS波及を分析し、好意的な反応を生んだキーワードと次回の広報フックを提案してください。',
+    p3Tag: 'PROMPT 03｜ブランド評判リスクの早期兆候とCS・サーベイ連携アクション',
+    p3Text: '日本語ニュース・掲示板・SNSにおける直近30日のネガティブ急増トピックを検出し、一過性の話題と構造的な誤解を切り分けたうえで、CS・広報チームが優先対応すべきFAQおよび発信テーマを3点提案してください。',
+    copyBtn: 'プロンプトをコピー',
+    copied: 'コピーしました',
+    openLink: '元の記事・投稿を開く →',
+    peakLabel: 'ピーク',
+    footWatchTitle: '今後の注目点',
+    footWatch1: '春先の健康・ウェルネス需要期に向けたニュートリライトおよびサイエンス・セミナー発信の強化',
+    footWatch2: '浄水器・ホームケアなど生活密着製品の自然発生UGC（使用実感・環境配慮）の可視化と展開',
+    footWatch3: 'SNS・掲示板データと自社サーベイ／CSデータを統合した月次レピュテーションKPIの定点観測',
+    footMethTitle: '調査方法と出典',
+    footMethBody: '集計期間：2026年9月25日〜12月24日（JST・直近90日）。日本語の国内ニュース・SNS・ブログ・掲示板・YouTube等を対象に海外ノイズを除外して集計しました。センチメント比率は未判定件数を分母から除外して算出しています。編集ニュース媒体ランキングではnote.com / note.jp（17件）を除外しています。',
+    footData: 'データ：Meltwater',
+    footNote: '本ページは日本アムウェイ合同会社様向けのデモンストレーション用サンプルです（検索インデックス除外）',
+    catNames: [
+      '勧誘・ビジネス評判・マルチ商法イメージ',
+      'CSR・社会貢献・財団・協賛イベント',
+      'ビジネス・業績・経営・市場',
+      'ニュートリライト・サプリメント・栄養（CEP: 健康管理）',
+      'XS・エナジードリンク/ホームケア等その他製品',
+      'アーティストリー・化粧品・スキンケア（CEP: 美容）'
+    ],
+    info: {
+      kpi1: ['国内総言及数の算出', '算出式：2026/09/25〜2026/12/24（JST）の週次バケット合計＝24,200件（Meltwater raw metrics.count＝24,200と一致）。日本語言及に限定し、海外Amway Center等のノイズを除外しています。'],
+      kpi2: ['編集ニュース健全トーンの算出', '算出式：（ポジティブ42件＋中立369件）÷ 判定済420件＝97.9%（ポジ10.0%、中立87.9%、ネガ9件＝2.1%、合計100.0%）。未判定1件は分母から除外。'],
+      kpi3: ['ピーク週の算出', '週次集計（月曜始まり・JST）14週間の最大バケット：2026/12/14週＝4,243件。次点は2026/11/16週の2,663件。'],
+      kpi4: ['CSR・社会貢献シェアの算出', '算出式：CSR・社会貢献カテゴリ2,689件 ÷ 総言及数24,200件 × 100＝11.1%（複数カテゴリ該当可のカスタムファセット集計）。'],
+      weekly: ['週次トレンドの定義', '週は月曜始まり（JST）。全14週合計＝24,200件。先頭の9/21週（723件）は9/25以降、末尾の12/21週（899件）は12/24までの部分週です。最大値は12/14週の4,243件。'],
+      sent: ['センチメント算出式', '【全会話】ポジ1,494(6.2%)／中立17,290(71.4%)／ネガ5,415(22.4%)、分母24,199件（未判定1件除外、計100.0%）。【編集ニュース】ポジ42(10.0%)／中立369(87.9%)／ネガ9(2.1%)、分母420件（未判定1件除外、計100.0%）。'],
+      cep: ['カテゴリ・CEP SOVの算出', '算出式：各カテゴリ言及数 ÷ 総言及数24,200件 × 100。1投稿が複数カテゴリに該当し得るマルチタグ集計です。媒体別SOVではなく、ブランド評判・CSR・製品CEP軸で分類しています。'],
+      outlets: ['編集ニュース集計とnote除外ルール', '編集ニュース総数＝421件（判定済420件、未判定1件除外）。個人ブログ系プラットフォームのnote.com / note.jp（17件）は総言及量に含めつつ、本編集ニュース媒体ランキングからは除外しています。']
+    }
+  },
+  en: {
+    brandSub: 'Amway Japan G.K. | Brand Reputation & Product CEP Intelligence',
+    sampleBadge: 'Sample',
+    eyebrow: '90-Day Real-Time Analysis | Sep 25 – Dec 24, 2026 (JST · Japanese Mentions)',
+    heroTitle: 'Brand Reputation, Product CEPs & Editorial Tone Diagnostic',
+    heroLead: 'Structuring 24,200 Japanese-language conversations across domestic news, social media, forums, and YouTube. Highlights the gap between stable editorial coverage (only 2.1% negative) and legacy business-model chatter.',
+    kpi1Label: 'Total Domestic Mentions (90d)',
+    kpi1Foot: 'Total Engagement: 129,244',
+    kpi2Label: 'Editorial News Healthy Tone',
+    kpi2Foot: 'Pos 10.0% + Neu 87.9% (Neg 2.1%)',
+    kpi3Label: 'Peak Week (Week of Dec 14)',
+    kpi3Foot: 'Week of 2026/12/14 (14-week max)',
+    kpi4Label: 'CSR & Sponsorship Share',
+    kpi4Foot: '2,689 mentions (#2 theme overall)',
+    unitMentions: '',
+    tab1: 'Executive Overview',
+    tab2: 'Category & CEP SOV',
+    tab3: 'Editorial & Featured',
+    tab4: 'MCP Live Prompts',
+    weeklyTitle: 'Weekly Mention Trend (14 Weeks · Japanese)',
+    weeklySub: 'Baseline runs 1,000–2,200/wk with clear peaks in Week of Nov 16 (2,663) and Week of Dec 14 (4,243)',
+    weeklyCallout: '<strong>So What / Now What:</strong> The mid-November lift was anchored by positive editorial coverage of the KANSAI Walk 2026 sponsorship. Separating baseline vs. event spikes and linking them with CS/survey data lets the team verify which initiatives truly move brand favorability.',
+    sentTitle: 'Sentiment Structure: Overall vs. Editorial News',
+    sentSub: 'Editorial news is remarkably balanced (10.0% positive, 2.1% negative) vs. broader social chatter',
+    sentAllLabel: 'All Conversations (Rated: 24,199)',
+    sentNewsLabel: 'Editorial News (Rated: 420)',
+    legPos: 'Positive',
+    legNeu: 'Neutral',
+    legNeg: 'Negative',
+    execTitle: 'Three Actionable Brand Takeaways',
+    execSub: 'Moving from Japanese social listening to concrete comms & CX action',
+    insight1: '<strong style="color:var(--navy);">1. Health, Science & Community Anchor Editorial Trust</strong><br>Editorial news (421 items) registers just 2.1% negative. Third-party co-sponsored events such as KANSAI Walk and the AIFN Science Seminar consistently generate credible positive/neutral coverage.',
+    insight2: '<strong style="color:var(--botanical);">2. High Headroom to Grow Product CEP Share</strong><br>Nutrilite (3.1%), Home Care / XS (2.8%), and Artistry (1.5%) currently total 7.4% of conversation. Expanding science-backed product usage storytelling offers immediate share-of-voice upside.',
+    insight3: '<strong style="color:var(--copper);">3. Connect Social Signals with CS & Survey Data</strong><br>Tracking recurring perception themes alongside internal CS inquiries and customer surveys enables faster FAQ updates and proactive Japan-market messaging.',
+    cepTitle: 'Share of Voice by Conversation Category & CEP',
+    cepSub: 'Share of 24,200 total mentions by topic/CEP (multi-label allowed; no Source Type SOV)',
+    cepCallout: '<strong>So What / Now What:</strong> While business-model perception accounts for 43.3%, CSR & community sponsorship already forms a strong #2 pillar at 11.1% (2,689 mentions). Elevating everyday solution narratives around Nutrilite (Health CEP: 3.1%), Artistry (Beauty CEP: 1.5%), and Home Care (2.8%) will steadily rebalance brand recall.',
+    outletTitle: 'Top 12 Editorial News Outlets (Excluding note.com / note.jp)',
+    outletSub: 'Pure editorial & trade media ranking with note.com / note.jp (17 items) excluded',
+    featTitle: 'Featured Editorial & Product Conversations (5 Verified Items)',
+    featSub: 'Click any card to open the original live article or post (private individuals anonymized)',
+    promptTitle: 'Meltwater MCP Live-Demo Prompts for Amway Japan',
+    promptSub: 'Practical prompts showcasing Japanese accuracy, actionability, and CS/survey alignment',
+    p1Tag: 'PROMPT 01 | Nutrilite & Artistry CEP Insight Extraction',
+    p1Text: 'From the last 90 days of Japanese social and review mentions, isolate product-experience posts for Nutrilite and Artistry, and summarize key praise drivers (ingredients, efficacy, value) vs. unmet needs by CEP.',
+    p2Tag: 'PROMPT 02 | CSR & Science Sponsorship Pull-Through Analysis',
+    p2Text: 'Analyze editorial coverage and social ripple effects for KANSAI Walk 2026 and the AIFN Science Seminar sponsorships, identifying the phrases that drove positive sentiment and recommending next-quarter PR hooks.',
+    p3Tag: 'PROMPT 03 | Early Perception Signals Linked to CS & FAQ Action',
+    p3Text: 'Detect emerging negative topics across Japanese news, forums, and social over the past 30 days, distinguish transient chatter from structural misconceptions, and propose 3 priority FAQ/comms actions for CS and PR.',
+    copyBtn: 'Copy prompt',
+    copied: 'Copied',
+    openLink: 'Open original source →',
+    peakLabel: 'Peak',
+    footWatchTitle: 'What to Watch Next',
+    footWatch1: 'Spring wellness season momentum for Nutrilite and third-party science seminar communications',
+    footWatch2: 'Organic UGC around everyday home care & water purifier durability and eco-friendly design',
+    footWatch3: 'Unified monthly reputation scorecard combining Japanese social/forum signals with internal CS & survey metrics',
+    footMethTitle: 'Methodology & Sources',
+    footMethBody: 'Window: Sep 25 – Dec 24, 2026 (JST, 90 days). Japanese-language domestic news, social, blogs, forums, and YouTube; overseas noise excluded. Sentiment % excludes unrated documents from the denominator. Editorial outlet rankings exclude note.com / note.jp (17 items).',
+    footData: 'Data: Meltwater',
+    footNote: 'Sample demonstration report prepared for Amway Japan G.K. (noindex)',
+    catNames: [
+      'Recruitment / Business Model Perception',
+      'CSR, Foundation & Community Sponsorships',
+      'Corporate Business, Results & Market',
+      'Nutrilite / Supplements / Nutrition (CEP: Wellness)',
+      'XS Energy & Home Care / Other Products',
+      'Artistry / Cosmetics / Skincare (CEP: Beauty)'
+    ],
+    info: {
+      kpi1: ['Total Domestic Mentions Formula', 'Formula: Sum of weekly buckets (2026/09/25–2026/12/24 JST) = 24,200 (exact match to Meltwater raw metrics.count = 24,200). Filtered to Japanese-language mentions, excluding overseas noise.'],
+      kpi2: ['Editorial Healthy Tone Formula', 'Formula: (Positive 42 + Neutral 369) / Rated 420 = 97.9% (Pos 10.0%, Neu 87.9%, Neg 9 = 2.1%; sum = 100.0%). Unrated (1 item) excluded from denominator.'],
+      kpi3: ['Peak Week Formula', 'Maximum weekly bucket (Monday-start, JST) across 14 weeks: Week of 2026/12/14 = 4,243 mentions. Runner-up: Week of 2026/11/16 = 2,663 mentions.'],
+      kpi4: ['CSR & Sponsorship Share Formula', 'Formula: CSR category 2,689 / Total mentions 24,200 × 100 = 11.1% (multi-label custom facet).'],
+      weekly: ['Weekly Trend Definition', 'Weeks start Monday (JST). Sum of all 14 buckets = 24,200. First bucket (9/21) covers 9/25 onward; final bucket (12/21) covers through 12/24. Max = 12/14 week (4,243).'],
+      sent: ['Sentiment Calculation Formula', 'All Conversations: Pos 1,494 (6.2%) / Neu 17,290 (71.4%) / Neg 5,415 (22.4%), denominator 24,199 (1 unrated excluded, sum 100.0%). Editorial News: Pos 42 (10.0%) / Neu 369 (87.9%) / Neg 9 (2.1%), denominator 420 (1 unrated excluded, sum 100.0%).'],
+      cep: ['Category & CEP SOV Formula', 'Formula: Category count / Total mentions 24,200 × 100. Multi-label classification (posts may match more than one category). Strictly topic/CEP-based—no Source Type SOV.'],
+      outlets: ['Editorial Ranking & note Exclusion', 'Editorial news total = 421 items (420 rated, 1 unrated excluded). User-generated platform note.com / note.jp (17 items) is retained in total volume but excluded from this editorial outlet ranking.']
+    }
+  }
+};
+
+function fmtAxis(iso) { const [, m, d] = iso.split('-'); return Number(m) + '/' + Number(d); }
+function fmtTip(iso) {
+  const [y, m, d] = iso.split('-');
+  return currentLang === 'ja' ? (y + '/' + m + '/' + d + '週') : ('Week of ' + y + '/' + m + '/' + d);
+}
+function fmtNum(n) { return Number(n).toLocaleString(currentLang === 'ja' ? 'ja-JP' : 'en-US'); }
+
+function renderWeekly() {
+  const wrap = document.getElementById('chart-weekly');
+  const rows = DATA.weekly;
+  const W = 900, H = 280, padL = 58, padR = 24, padT = 26, padB = 40;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const yMax = 5000;
+  const stepX = plotW / (rows.length - 1);
+  const pts = rows.map((r, i) => ({
+    x: padL + i * stepX,
+    y: padT + plotH - (r.count / yMax) * plotH,
+    ...r
+  }));
+  let grid = '';
+  for (let i = 0; i <= 5; i++) {
+    const val = i * 1000;
+    const y = padT + plotH - (val / yMax) * plotH;
+    grid += '<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="#DDE5EE" stroke-dasharray="3,4" />';
+    grid += '<text x="'+(padL-10)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#5A6B7D">'+fmtNum(val)+'</text>';
+  }
+  const lineD = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+  const areaD = lineD + ' L' + pts[pts.length-1].x.toFixed(1) + ',' + (padT+plotH) + ' L' + pts[0].x.toFixed(1) + ',' + (padT+plotH) + ' Z';
+  let labels = '', dots = '';
+  pts.forEach((p, idx) => {
+    const isPeak = p.week_start === DATA.peak.week_start;
+    if (idx % 2 === 0 || isPeak || idx === pts.length - 1) {
+      labels += '<text x="'+p.x.toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle" font-size="11" fill="'+(isPeak ? '#1E7A4C' : '#5A6B7D')+'" font-weight="'+(isPeak ? '700' : '500')+'">'+fmtAxis(p.week_start)+'</text>';
+    }
+    if (isPeak) {
+      const pkTxt = I18N[currentLang].peakLabel + ' ' + fmtNum(p.count);
+      labels += '<text x="'+Math.min(W-80, p.x).toFixed(1)+'" y="'+(p.y-12).toFixed(1)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E7A4C">'+pkTxt+'</text>';
+    }
+    dots += '<circle class="wk-pt" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(isPeak ? 6 : 4.5)+'" fill="'+(isPeak ? '#1E7A4C' : '#0A2240')+'" stroke="#fff" stroke-width="2" data-week="'+p.week_start+'" data-count="'+p.count+'" style="cursor:pointer" />';
+  });
+  wrap.innerHTML = '<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Weekly trend">'
+    + '<defs><linearGradient id="amwayGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0A2240" stop-opacity="0.22"/><stop offset="100%" stop-color="#0A2240" stop-opacity="0.02"/></linearGradient></defs>'
+    + grid + '<path d="'+areaD+'" fill="url(#amwayGrad)" />'
+    + '<path d="'+lineD+'" fill="none" stroke="#0A2240" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />'
+    + labels + dots + '</svg>';
+
+  const tip = document.getElementById('chart-tooltip');
+  wrap.querySelectorAll('.wk-pt').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      const unit = currentLang === 'ja' ? ' 件' : ' mentions';
+      tip.innerHTML = '<strong>' + fmtTip(el.dataset.week) + '</strong><br>' + fmtNum(el.dataset.count) + unit;
+      tip.style.display = 'block';
+    });
+    el.addEventListener('mousemove', e => {
+      tip.style.left = Math.min(window.innerWidth - 180, e.clientX + 12) + 'px';
+      tip.style.top = (e.clientY - 46) + 'px';
+    });
+    el.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  });
+}
+
+function renderCep() {
+  const wrap = document.getElementById('cep-bars');
+  const maxC = Math.max(...DATA.categories.map(c => c.count));
+  const names = I18N[currentLang].catNames;
+  const unit = currentLang === 'ja' ? '件' : '';
+  wrap.innerHTML = DATA.categories.map((c, idx) => {
+    const w = Math.max(3, (c.count / maxC) * 100);
+    const cls = idx === 1 ? 'green' : (idx >= 3 ? 'copper' : '');
+    return '<div class="hbar-row">'
+      + '<div class="hbar-name">' + (names[idx] || c.category) + '</div>'
+      + '<div class="hbar-track"><div class="hbar-fill ' + cls + '" style="width:' + w.toFixed(1) + '%"></div></div>'
+      + '<div class="hbar-val">' + fmtNum(c.count) + unit + ' (' + c.share_of_total_pct.toFixed(1) + '%)</div>'
+      + '</div>';
+  }).join('');
+}
+
+function renderOutlets() {
+  const wrap = document.getElementById('outlet-bars');
+  const list = DATA.news.top_outlets_excluding_note;
+  const maxC = Math.max(...list.map(o => o.count));
+  const unit = currentLang === 'ja' ? '件' : '';
+  wrap.innerHTML = list.map((o, i) => {
+    const w = Math.max(5, (o.count / maxC) * 100);
+    return '<div class="hbar-row">'
+      + '<div class="hbar-name">' + (i + 1) + '. ' + o.outlet + '</div>'
+      + '<div class="hbar-track"><div class="hbar-fill" style="width:' + w.toFixed(1) + '%"></div></div>'
+      + '<div class="hbar-val">' + fmtNum(o.count) + unit + '</div>'
+      + '</div>';
+  }).join('');
+}
+
+function renderFeatured() {
+  const grid = document.getElementById('ev-grid');
+  const openTxt = I18N[currentLang].openLink;
+  grid.innerHTML = DATA.featured.map(it => {
+    const isNews = it.type === 'news';
+    const src = isNews ? (it.source_name || 'News') : 'Instagram';
+    const author = isNews ? src : (currentLang === 'ja' ? '一般ユーザー' : 'General User');
+    const tagCls = it.sentiment === 'positive' ? 'tag pos' : 'tag';
+    const heading = it.title || it.topic;
+    const imgHtml = it.image_url ? '<img class="ev-thumb" src="' + it.image_url + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '';
+    return '<a class="ev-card" href="' + it.url + '" target="_blank" rel="noopener">'
+      + imgHtml
+      + '<div class="ev-body">'
+      + '<div class="ev-meta"><span class="' + tagCls + '">' + src + '</span><span>' + it.date + ' · ' + author + '</span></div>'
+      + '<h3 class="ev-title">' + heading + '</h3>'
+      + '<p class="ev-snip">' + (it.snippet || '') + '</p>'
+      + '<span class="ev-cta">' + openTxt + '</span>'
+      + '</div></a>';
+  }).join('');
+}
+
+function applyLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  const dict = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  closePopover();
+  renderWeekly();
+  renderCep();
+  renderOutlets();
+  renderFeatured();
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+});
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Copy prompt
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const txt = document.getElementById(btn.dataset.copy).textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+    btn.textContent = I18N[currentLang].copied;
+    setTimeout(() => { btn.textContent = I18N[currentLang].copyBtn; }, 1600);
+  });
+});
+
+// Info popover
+const pop = document.getElementById('popover');
+const popTitle = document.getElementById('pop-title');
+const popBody = document.getElementById('pop-body');
+let activeBtn = null;
+function closePopover() {
+  pop.classList.remove('open');
+  if (activeBtn) activeBtn.setAttribute('aria-expanded', 'false');
+  activeBtn = null;
+}
+document.querySelectorAll('.info-btn').forEach(btn => {
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (activeBtn === btn && pop.classList.contains('open')) { closePopover(); return; }
+    if (activeBtn) activeBtn.setAttribute('aria-expanded', 'false');
+    activeBtn = btn;
+    btn.setAttribute('aria-expanded', 'true');
+    const [t, b] = I18N[currentLang].info[btn.dataset.info];
+    popTitle.textContent = t;
+    popBody.textContent = b;
+    pop.classList.add('open');
+    const r = btn.getBoundingClientRect();
+    const pw = pop.offsetWidth || 330;
+    const ph = pop.offsetHeight || 130;
+    let left = Math.max(12, Math.min(window.innerWidth - pw - 12, r.left + r.width / 2 - pw / 2));
+    let top = r.bottom + 8;
+    if (top + ph > window.innerHeight - 12) top = Math.max(12, r.top - ph - 8);
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  });
+});
+document.getElementById('pop-close').addEventListener('click', closePopover);
+document.addEventListener('click', e => { if (pop.classList.contains('open') && !pop.contains(e.target)) closePopover(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePopover(); });
+
+applyLang('ja');
+</script>
+</body>
+</html>
