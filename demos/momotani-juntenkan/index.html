@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>化粧品・スキンケア（明色化粧品・美顔水等）</span>
+      <span>化粧品・スキンケア（明色化粧品・美顔水）｜ブランドマーケ／SNS・口コミ分析／PR・商品企画部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">1,019<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-11-09（159 件）</div>
+      <div class="kpi-note">ピーク週：2026/11/09（159 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">5,788<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（92.4%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">33.1<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 1,915 件 / ネガティブ 0.9%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">6,807<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 15.0% ／ Social 85.0%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 1,019 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 1,019 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:12.8%;background:var(--pos)" title="ポジティブ 12.8%"></span>
           <span style="width:87.2%;background:var(--neu)" title="ニュートラル 87.2%"></span>
@@ -344,10 +350,10 @@ html, body {
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 1,019 件のオンライン報道を確認。最大ピークは 2026-11-09 週の 159 件（週平均 73 件の約 2.2 倍）でした。</li>
-<li>主要掲載媒体のトップは「みんなの経済新聞ネットワーク」（75 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 12.8%（130 件）・ニュートラル 87.2%・ネガティブ 0.0%（0 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 1,019 件。最大ピークは 2026/11/09週の 159 件で、3社合同発表会のイベントレポート「『未来の肌に今何する？』日本のコスメの歩みとこれから」（11/10）や、「平成女児のトキメキが止まらない！ニキビを防ぐ薬用化粧水『美顔水』が数量限定…」（11/10、ナルミヤキャラクターズとのコラボ）が報じられた週です。</li>
+<li>主要掲載媒体は「みんなの経済新聞ネットワーク」（75 件）、「Excite エキサイト」（38 件）、「PR TIMES」（32 件）。商品面では「新商品『大人の美顔水』の発売を記念して」（9/29）、新シリーズ「1＋Me（ワンプラスミー）」の肌悩み別美容液（10/2）、DETクリアと「可哀想に！」のコラボ（11/20）、「ハンドクリームお仕立て体験」などが報じられています。</li>
+<li>報道センチメントはポジティブ 12.8%（130 件）・ニュートラル 87.2%（889 件）・ネガティブ 0.0%（0 件）。PR・商品企画部門は、ロングセラー商品のリブランディングとキャラクターコラボによる若年層への訴求が、どの媒体で取り上げられたかを確認するのが有効です。</li>
+</ul>
       </div>
     </div>
 
@@ -382,7 +388,7 @@ html, body {
           <div class="hbar-val">29 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="PR TIMES - Powered by Dow Jones">PR TIMES - Powered by Dow Jones</div>
+          <div class="hbar-label" title="PR TIMES">PR TIMES</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:34.7%"></div></div>
           <div class="hbar-val">26 件</div>
         </div>
@@ -400,17 +406,11 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">肌悩み</span>
 <span class="tag">スキンケア</span>
-<span class="tag">株式会社桃谷順天</span>
-<span class="tag">本社:大阪府</span>
-<span class="tag">代表取締役社長:</span>
-<span class="tag">大阪市</span>
-<span class="tag">京都市</span>
-<span class="tag">京都府</span>
-<span class="tag">ご用意</span>
+<span class="tag">株式会社桃谷順天館</span>
 <span class="tag">美容成分</span>
         </div>
       </div>
@@ -424,48 +424,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-20 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
+                <span class="doc-meta">2026/11/10 · オリコン ORICON NEWS · リーチ 40,063,621</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">新発売の注目コスメをライバル企業社員が本音レビュー！コスメメーカー3社の合同発表会をレポート</div>
-              <p class="doc-excerpt">桃谷順天館、BCLカンパニー、pdcは2026年11月9日、「未来の肌に今何する？」をテーマに合同発表会を開催し、日本のコスメの強みと肌の健康寿命を保つ「スキンロンジェビティ」を紹介した。桃谷順天館は、成長因子EGF・FGFを含む成分を日本初のオレオソームカプセルに配合した美容液「メディダーマ オレオリペアセラム」（30mL、3,960円）などを発表。会場では各社の担当者が新商品を実際に使い、使用感を率直にレビューした。三社は競合の垣根</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/e69ecf6eca6d8e1e577006dc83283a144792720a" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">【イベントレポート】「未来の肌に今何する？」日本のコスメの歩みとこれからのスキンケアを紐解く、桃谷順天館・pdc・BCLカンパニー3社合同発表会を開催</div>
+              <p class="doc-excerpt">創業141年「人と地球の美しい未来を創る」をパーパスに掲げる株式会社桃谷順天館（本社：大阪府大阪市、代表取締役社長：桃谷誠一郎）は、化粧品メーカー3社（株式会社桃谷順天館、株式会社スタイリングライフ・ホールディングス BCLカンパニー、株式会社pdc）による合同発表会を開催いたしました。 本発表会では、 「未来の肌に今何する？」 をテーマに、日本のスキンケアの歴史と技術の進…</p>
+              <a class="doc-link" href="https://beauty.oricon.co.jp/pressrelease/3079242/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-23 · Note · リーチ 60,502,443</span>
+                <span class="doc-meta">2026/09/29 · TBS NEWS DIG · リーチ 36,906,293</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">せっかち・時短大好き40代ワーママが、100日以上愛用したコスメ。</div>
-              <p class="doc-excerpt">せっかちで時短を重視する40代ワーママが、100日以上愛用したコスメを紹介。年間330日使うRMKのデューイーメルトリップは、落ちにくく、色やツヤも気に入っているという。ほかに、前髪ホールドマスカラ、美顔水、オバジのリップエッセンス、NARSの下地、ロージーローザのパフなどを、手軽さや使い心地とともに紹介している。</p>
-              <a class="doc-link" href="https://note.com/chinana/n/nc6d1a7e20ae3" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">新商品「大人の美顔水」の発売を記念して超ロングセラー「美顔シリーズ」が@cosme STORE全国21店舗に期間限定で登場</div>
+              <p class="doc-excerpt">株式会社桃谷順天館 株式会社桃谷順天館 2026年9月30日(水)より開始 人と地球の美しい未来を創る、桃谷順天館（ももたにじゅんてんかん）グループの株式会社 明色化粧品（めいしょくけしょうひん）（本社:大阪府大阪市 代表取締役会⾧兼社⾧:桃谷 誠一郎）は、ニキビケアでおなじみの「美顔シリーズ」から、大人の肌あれに着目した新商品「明色 大人の美顔水」を2026年9月1日（火…</p>
+              <a class="doc-link" href="https://newsdig.tbs.co.jp/articles/prtimes/2975437?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-26 · Note · リーチ 60,502,443</span>
+                <span class="doc-meta">2026/09/29 · PR TIMES · リーチ 34,162,225</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">悩み別・毛穴ケアの商品一覧（毛穴章）</div>
-              <p class="doc-excerpt">「40代から始める毛穴ケア」の商品一覧で、毛穴の悩みを黒ずみ・詰まり、開き・テカリ、乾燥・ハリ不足、頬の縦長毛穴の4タイプに分け、クレンジングから下地まで31商品を紹介しています。各商品について、向いている悩みやメーカー公式情報に基づく使い方・使用量、注意点を掲載しています。角栓を押し出さない、毛穴パックを繰り返さない、保湿を省かないことを勧め、基本の洗顔・保湿・紫外線対策と、改善しない場合の専門機関への相談を案内しています。</p>
-              <a class="doc-link" href="https://note.com/natural10beauty/n/n0782ac809a80" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">新商品「大人の美顔水」の発売を記念して超ロングセラー「美顔シリーズ」が@cosme STORE全国21店舗に期間限定で登場</div>
+              <p class="doc-excerpt">人と地球の美しい未来を創る、桃谷順天館（ももたにじゅんてんかん）グループの株式会社 明色化粧品（めいしょくけしょうひん）（本社:大阪府大阪市 代表取締役会⾧兼社⾧:桃谷 誠一郎）は、ニキビケアでおなじみの「美顔シリーズ」から、大人の肌あれに着目した新商品「明色 大人の美顔水」を2026年9月1日（火）より発売を開始。発売を記念し、「明色 大人の美顔水」「明色美顔水 薬用化粧…</p>
+              <a class="doc-link" href="https://prtimes.jp/main/html/rd/p/000000622.000028974.html" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-24 · Note · リーチ 60,502,443</span>
+                <span class="doc-meta">2026/10/02 · オリコン ORICON NEWS · リーチ 40,965,630</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">ワセリンとグリシルグリシンで毛穴が消えるは本当か｜根拠を調べて、試してみることにした</div>
-              <p class="doc-excerpt">美容皮膚科で毛穴の目立ちを指摘された筆者は、ワセリンで角栓を柔らかくしてオイルで落とし、グリシルグリシンなどでケアする方法を調査。資生堂の研究では皮脂による毛穴の目立ちにグリシルグリシンが有用とされ、花王の角栓研究やワセリンの保湿効果も方法の根拠として紹介する。成分の役割や製品を比較し、グリシルグリシン6.5％配合のプラスキレイを選んだ。プロペトを週1回、約10分置いてオイルで落とし、普段のケアに美容液を加えて2か月試す予定で、刺激の強</p>
-              <a class="doc-link" href="https://note.com/chiikawako/n/n1e658d03be9d" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">新シリーズ「1＋Me（ワンプラスミー）」から肌悩み別美容液 ２品が登場！</div>
+              <p class="doc-excerpt">〜お肌のトラブルから守るわたしのかわいい味方〜 創業141年「人と地球の美しい未来を創る」をパーパスに掲げる株式会社桃谷順天館（本社：大阪府大阪市、代表取締役社長：桃谷誠一郎）は、新美容液シリーズ「1＋Me（ワンプラスミー）」を立ち上げ、「1＋Me Conditioning Essence」および「1＋Me Firming Essence」を発売いたします。2026年10月…</p>
+              <a class="doc-link" href="https://beauty.oricon.co.jp/pressrelease/3020086/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-02 · Note · リーチ 58,429,815</span>
+                <span class="doc-meta">2026/11/20 · TBS NEWS DIG · リーチ 34,532,844</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">&quot;一次情報で読む生活・消費財メーカー業界の「穴場」優良企業100社｜会社概要・今後の注力分野・志望動機に盛り込むポイントつき&quot;</div>
-              <p class="doc-excerpt">資料は、生活・消費財メーカーの中堅・中小企業100社を一次情報に基づいて紹介する就活向け企業研究記事です。掲載企業には、日用品・化粧品分野の株式会社桃谷順天館を含み、家具・文具・玩具・生活家電なども扱います。各社の会社概要や今後の注力分野、志望動機に盛り込むポイントをまとめ、目次と最初の3社を無料公開しています。</p>
-              <a class="doc-link" href="https://note.com/papertrail_jpn/n/n299062c81e2e" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">「おぱんちゅうさぎ」「んぽちゃむ」と初コラボが決定！大人気角質ケアシリーズ「DETクリア」でひたむきに健気に、つるすべ肌爆誕！</div>
+              <p class="doc-excerpt">株式会社桃谷順天館 株式会社桃谷順天館 2026年11月20日（金）に新発売 人と地球の美しい未来を創る、桃谷順天館（ももたにじゅんてんかん）グループの株式会社 明色化粧品（めいしょくけしょうひん）（本社：大阪府大阪市 代表取締役会長兼社長：桃谷 誠一郎）は、シリーズ累計出荷数2,200万本突破、ピーリング市場売上13年連続第1位※の「DETクリア」シリーズから、「DETク…</p>
+              <a class="doc-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3100973?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +476,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-11-09 週（2,104 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/11/09週（2,104 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +484,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 5,788 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 5,788 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:33.1%;background:var(--pos)" title="ポジティブ 33.1%"></span>
           <span style="width:66.0%;background:var(--neu)" title="ニュートラル 66.0%"></span>
@@ -497,7 +497,8 @@ html, body {
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">90日間でSNSポジティブ比率33.1%（ネガティブ0.9%）、メディアポジティブ比率12.8%と極めて好意的な評価を獲得しています。「美顔水」の創業ストーリーやロングセラーへの信頼感に加え、40代向け時短コスメ・合同発表会など現代的なスキンケア文脈でも支持が広がっており、世代別の口コミ資産を可視化することで商品PRの打率をさらに上げられます。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 5,788 件。最多は 2026/11/09週の 2,104 件で、明色美顔水公式による「平成女児集合～!! 美顔水×ナルミヤキャラクターズ」コラボのプレゼントキャンペーン投稿（11/12〜13）が大きなエンゲージメントを集めました。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSでは「平成女児」「ナルミヤキャラクターズ」「美顔水」「ニキビ」「化粧水」が頻出。創業者・桃谷政次郎がニキビに悩む妻のために開発したというブランドストーリーの紹介（10/20）、DETクリア×「可哀想に！」コラボ（11/20）、ドン・キホーテでの陳列紹介（12/5）などが見られます。SNSポジティブ比率は 33.1%（1,915 件）と高く、レトロかわいい世界観への共感が広がっています。</p>
       </div>
     </div>
 
@@ -517,7 +518,7 @@ html, body {
           <div class="hbar-val">362 件 (6.3%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">social_reviews</div>
+          <div class="hbar-label">レビューサイト</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">36 件 (0.6%)</div>
         </div>
@@ -532,7 +533,7 @@ html, body {
           <div class="hbar-val">12 件 (0.2%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">10 件 (0.2%)</div>
         </div>
@@ -550,17 +551,12 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">キャラ</span>
-<span class="tag">応募方法 ①</span>
-<span class="tag">ナルミヤキャラクターズ    コラボデザイン</span>
+          <span class="tag">ナルミヤキャラクターズ コラボデザイン</span>
 <span class="tag">平成女児</span>
-<span class="tag">引用リポスト</span>
-<span class="tag">当選率</span>
 <span class="tag">美顔水</span>
 <span class="tag">ニキビ</span>
-<span class="tag">: ナカムラくん</span>
 <span class="tag">化粧水</span>
 <span class="tag">スキンケア</span>
 <span class="tag">明色化粧品</span>
@@ -576,48 +572,43 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-20 · X（旧Twitter） · 一般ユーザー · ENG 5,403</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
-              </div>
-              
-              <p class="doc-excerpt">桃谷順天館の創業者・桃谷政次郎は、ニキビに悩む妻のために美顔水を開発したと紹介されている。主成分のホモスルファミンは医薬品成分となり、薬以外では既得権が認められた美顔水に配合されているという。創業141年を迎え、美顔水も同い年で現役だと感謝を伝えている。</p>
-              <a class="doc-link" href="https://x.com/hihin_hihin1218/status/2112471576503554412" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-12-09 · YouTube · 一般ユーザー · ENG 5,017</span>
+                <span class="doc-meta">2026/11/13 · X（旧Twitter） · 明色美顔水【公式】 · ENG 4,961</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">美容やスキンケアのおすすめ商品を紹介する、ガールズちゃんねるの話題をまとめた動画。越冬クリームやアロインス オーデクリームS、明色化粧品のホワイトモイスチュアミルクなど、手頃な定番品を含む16商品を紹介している。忙しい家事や仕事の合間に参考にしてほしいと呼びかけている。Amazonアソシエイトに参加しており、価格は変動する場合がある。</p>
-              <a class="doc-link" href="https://www.youtube.com/watch?v=U1s3340yPMA" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-11-13 · X（旧Twitter） · 明色美顔水【公式】 · ENG 4,961</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              
               <p class="doc-excerpt">明色美顔水【公式】は、「平成女児」向けの美顔水×ナルミヤキャラクターズのコラボデザインを記念したプレゼントキャンペーンを実施。応募は投稿のリポストといいね、さらに推しキャラを書いて引用リポストすることで、期限は11月22日まで。</p>
               <a class="doc-link" href="https://x.com/bigan_official/status/2121060504055730254" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-09 · Instagram · 一般ユーザー · ENG 4,532</span>
+                <span class="doc-meta">2026/11/12 · X（旧Twitter） · 明色美顔水【公式】 · ENG 2,311</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">明治・大正時代に発売され、今も購入できるコスメを紹介。明治18年発売の明石美顔水、明治30年の資生堂オイデルミン、明治39年のクラブ洗粉、明治44年のクラブ美身クリーム、大正4年のヘチマコロンを取り上げ、昔も今も「きれいになりたい」という気持ちは変わらないと伝えている。</p>
-              <a class="doc-link" href="https://www.instagram.com/reel/DeRdWkHv5n3/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-11-12 · X（旧Twitter） · 明色美顔水【公式】 · ENG 2,311</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              
               <p class="doc-excerpt">明色美顔水がナルミヤキャラクターズと限定コラボ。ナカムラくん、ベリエちゃん、ミントくんの全3種で、11月10日から全国のドラッグストアなどで数量限定発売。</p>
               <a class="doc-link" href="https://x.com/bigan_official/status/2120718234962035022" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/20 · Instagram · 一般ユーザー · ENG 2,139</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <p class="doc-excerpt">DETクリアと「可哀想に！」の限定コラボで、おぱんちゅうさぎ＆んぽちゃむのパッケージのピーリングジェリーが登場。無香料タイプと炭ハードタイプの2種類で、各1,430円（税込）。2026年11月20日発売、全国のドラッグストア・バラエティショップで数量限定販売。明色化粧品のコラボ商品。</p>
+              <a class="doc-link" href="https://www.instagram.com/p/Df9rdKKE3R0/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/10/20 · X（旧Twitter） · 一般ユーザー · ENG 5,403</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
+              </div>
+              <p class="doc-excerpt">桃谷順天館の創業者・桃谷政次郎は、ニキビに悩む妻のために美顔水を開発したと紹介されている。主成分のホモスルファミンは医薬品成分となり、薬以外では既得権が認められた美顔水に配合されているという。創業141年を迎え、美顔水も同い年で現役だと感謝を伝えている。</p>
+              <a class="doc-link" href="https://x.com/hihin_hihin1218/status/2112471576503554412" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/12/05 · Instagram · 一般ユーザー · ENG 1,179</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
+              </div>
+              <p class="doc-excerpt">ドン・キホーテで、明色化粧品のスキンケアブランド「DETクリア」と「可哀想に❗️」のコラボ商品を発見。限定デザインに惹かれて3種類を購入し、ピーリングでつるすべ肌を目指すと紹介しています。 #おぱんちゅうさぎ #ドンキ購入品 #DETクリア</p>
+              <a class="doc-link" href="https://www.instagram.com/p/DgjdLfloAEl/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
     </div>
@@ -631,41 +622,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="過去90日間のSNS投稿から、美顔水・明色化粧品・Detclearそれぞれがどの年代・肌悩み（ニキビ・毛穴・時短ケア等）で高く評価されているか整理して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【ブランドマーケ向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="桃谷順天館の美顔水×ナルミヤキャラクターズ、DETクリア×「可哀想に！」などキャラクターコラボについて、過去90日間の国内SNSでの反応と話題の広がりを比較して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">過去90日間のSNS投稿から、美顔水・明色化粧品・Detclearそれぞれがどの年代・肌悩み（ニキビ・毛穴・時短ケア等）で高く評価されているか整理して。</p>
+          <p class="prompt-text">桃谷順天館の美顔水×ナルミヤキャラクターズ、DETクリア×「可哀想に！」などキャラクターコラボについて、過去90日間の国内SNSでの反応と話題の広がりを比較して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="「創業者が妻のために開発した美顔水」のようなブランドヘリテージ文脈の投稿と、機能・コスパ重視のレビュー投稿のエンゲージメント差を比較して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【SNS・口コミ分析担当向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="明色化粧品の美顔水、DETクリア、1＋Me（ワンプラスミー）について、国内SNSでの口コミを商品別に整理し、効果実感・使用感・価格に関する評価を教えて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">「創業者が妻のために開発した美顔水」のようなブランドヘリテージ文脈の投稿と、機能・コスパ重視のレビュー投稿のエンゲージメント差を比較して。</p>
+          <p class="prompt-text">明色化粧品の美顔水、DETクリア、1＋Me（ワンプラスミー）について、国内SNSでの口コミを商品別に整理し、効果実感・使用感・価格に関する評価を教えて。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="ドラッグストア・バラエティショップ系の競合スキンケアと比べ、桃谷順天館が春先（花粉・ゆらぎ肌シーズン）に狙うべきPRキーワードを提案して。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【PR・商品企画向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="桃谷順天館の「大人の美顔水」や3社合同発表会「未来の肌に今何する？」に関する国内報道を整理し、ロングセラーブランドの再評価に関する論点を抽出して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">ドラッグストア・バラエティショップ系の競合スキンケアと比べ、桃谷順天館が春先（花粉・ゆらぎ肌シーズン）に狙うべきPRキーワードを提案して。</p>
+          <p class="prompt-text">桃谷順天館の「大人の美顔水」や3社合同発表会「未来の肌に今何する？」に関する国内報道を整理し、ロングセラーブランドの再評価に関する論点を抽出して。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">化粧品・スキンケア（明色化粧品・美顔水）の直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">ブランドマーケティング部門</div>
+          <p>美顔水×ナルミヤキャラクターズ、DETクリア×「可哀想に！」などキャラクターコラボの反響を比較し、若年層・平成リバイバル層への訴求を強化する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">SNS・口コミ分析担当</div>
+          <p>美顔水・DETクリア・1＋Meなど商品別の口コミから、ニキビ・肌悩みへの効果実感や使用感に関する声を整理する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">PR・商品企画部門</div>
+          <p>「大人の美顔水」や3社合同発表会など、ロングセラーの価値再発見につながる報道露出を評価し、新商品企画・PR展開に活かす。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>2〜3月の花粉・季節の変わり目（ゆらぎ肌・毛穴ケア）に向けたスキンケア口コミの立ち上がり</li>
-<li>ロングセラー商品（美顔水等）のZ世代・SNSトレンド再燃シグナルの早期捕捉</li>
-<li>新製品発表会やタイアップ施策後のInstagram・X・美容メディアでの波及持続期間</li>
-        </ul>
+          <li>春の新生活シーズンに向けたニキビケア・スキンケア需要と、美顔水・DETクリアの口コミ推移</li>
+<li>キャラクターコラボ商品の第2弾・追加展開の有無と反応</li>
+<li>ドラッグストア・バラエティショップでの陳列・購入体験に関する投稿</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>&quot;桃谷順天館&quot; OR &quot;明色化粧品&quot; OR &quot;美顔水&quot; OR &quot;Detclear&quot; OR &quot;デットクリア&quot; OR &quot;ジュネフォース&quot;</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -694,7 +704,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "株式会社桃谷順天館", "company_en": "Momotani Juntenkan Ltd.", "palette": {"primary": "#2E6F5E", "secondary": "#3B2838", "accent": "#D9778B", "tint": "#F0FDF4"}, "media_series": [{"date": "2026-09-21", "count": 46}, {"date": "2026-09-28", "count": 142}, {"date": "2026-10-05", "count": 28}, {"date": "2026-10-12", "count": 31}, {"date": "2026-10-19", "count": 77}, {"date": "2026-10-26", "count": 105}, {"date": "2026-11-02", "count": 29}, {"date": "2026-11-09", "count": 159}, {"date": "2026-11-16", "count": 60}, {"date": "2026-11-23", "count": 86}, {"date": "2026-11-30", "count": 111}, {"date": "2026-12-07", "count": 139}, {"date": "2026-12-14", "count": 4}, {"date": "2026-12-21", "count": 2}], "social_series": [{"date": "2026-09-21", "count": 102}, {"date": "2026-09-28", "count": 170}, {"date": "2026-10-05", "count": 167}, {"date": "2026-10-12", "count": 186}, {"date": "2026-10-19", "count": 533}, {"date": "2026-10-26", "count": 230}, {"date": "2026-11-02", "count": 154}, {"date": "2026-11-09", "count": 2104}, {"date": "2026-11-16", "count": 1058}, {"date": "2026-11-23", "count": 210}, {"date": "2026-11-30", "count": 159}, {"date": "2026-12-07", "count": 374}, {"date": "2026-12-14", "count": 240}, {"date": "2026-12-21", "count": 101}], "media_peak": {"date": "2026-11-09", "count": 159}, "social_peak": {"date": "2026-11-09", "count": 2104}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 1,019 件（14週平均 73 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"桃谷順天館\" OR \"明色化粧品\" OR \"美顔水\" OR \"Detclear\" OR \"デットクリア\" OR \"ジュネフォース\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 5,788 件（X（旧Twitter）構成比 92.4%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"桃谷順天館\" OR \"明色化粧品\" OR \"美顔水\" OR \"Detclear\" OR \"デットクリア\" OR \"ジュネフォース\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（1,915 件） ÷ SNS総投稿数（5,788 件） × 100 = 33.1%（参考：ネガティブ 0.9% / 52 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"桃谷順天館\" OR \"明色化粧品\" OR \"美顔水\" OR \"Detclear\" OR \"デットクリア\" OR \"ジュネフォース\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（1,019 件・15.0%） + SNS投稿（5,788 件・85.0%） = 合計 6,807 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"桃谷順天館\" OR \"明色化粧品\" OR \"美顔水\" OR \"Detclear\" OR \"デットクリア\" OR \"ジュネフォース\""}}};
+  var DATA = {"company_ja": "株式会社桃谷順天館", "company_en": "Momotani Juntenkan Ltd.", "palette": {"primary": "#2E6F5E", "secondary": "#3B2838", "accent": "#D9778B", "tint": "#F0FDF4"}, "media_series": [{"date": "2026-09-21", "count": 46}, {"date": "2026-09-28", "count": 142}, {"date": "2026-10-05", "count": 28}, {"date": "2026-10-12", "count": 31}, {"date": "2026-10-19", "count": 77}, {"date": "2026-10-26", "count": 105}, {"date": "2026-11-02", "count": 29}, {"date": "2026-11-09", "count": 159}, {"date": "2026-11-16", "count": 60}, {"date": "2026-11-23", "count": 86}, {"date": "2026-11-30", "count": 111}, {"date": "2026-12-07", "count": 139}, {"date": "2026-12-14", "count": 4}, {"date": "2026-12-21", "count": 2}], "social_series": [{"date": "2026-09-21", "count": 102}, {"date": "2026-09-28", "count": 170}, {"date": "2026-10-05", "count": 167}, {"date": "2026-10-12", "count": 186}, {"date": "2026-10-19", "count": 533}, {"date": "2026-10-26", "count": 230}, {"date": "2026-11-02", "count": 154}, {"date": "2026-11-09", "count": 2104}, {"date": "2026-11-16", "count": 1058}, {"date": "2026-11-23", "count": 210}, {"date": "2026-11-30", "count": 159}, {"date": "2026-12-07", "count": 374}, {"date": "2026-12-14", "count": 240}, {"date": "2026-12-21", "count": 101}], "media_peak": {"date": "2026-11-09", "count": 159}, "social_peak": {"date": "2026-11-09", "count": 2104}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 1,019 件（14週平均 73 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"桃谷順天館\" OR \"明色化粧品\" OR \"美顔水\" OR \"Detclear\" OR \"デットクリア\" OR \"ジュネフォース\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 5,788 件（X（旧Twitter）構成比 92.4%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"桃谷順天館\" OR \"明色化粧品\" OR \"美顔水\" OR \"Detclear\" OR \"デットクリア\" OR \"ジュネフォース\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（1,915 件） ÷ センチメント判定済みSNS投稿数（5,788 件 ＝ ポジティブ 1,915 ＋ ニュートラル 3,821 ＋ ネガティブ 52） × 100 = 33.1%（参考：ネガティブ 52 件 ÷ 5,788 件 = 0.9%。SNS総投稿数は 5,788 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"桃谷順天館\" OR \"明色化粧品\" OR \"美顔水\" OR \"Detclear\" OR \"デットクリア\" OR \"ジュネフォース\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（1,019 件・15.0%） + SNS投稿（5,788 件・85.0%） = 合計 6,807 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"桃谷順天館\" OR \"明色化粧品\" OR \"美顔水\" OR \"Detclear\" OR \"デットクリア\" OR \"ジュネフォース\""}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -833,7 +843,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -851,7 +861,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

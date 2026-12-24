@@ -22,7 +22,8 @@
     --radius: 14px;
     --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
   }
-  * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
   a { color: var(--brand); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -155,6 +156,17 @@
     .kpi-grid { grid-template-columns: 1fr; }
     .topbar-inner { flex-wrap: wrap; }
   }
+
+
+  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
+  .dept-name { font-size: 0.86rem; font-weight: 800; color: var(--brand-dark); margin-bottom: 6px; }
+  .dept-text { margin: 0; font-size: 0.86rem; color: #334155; }
+  .dept-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--brand-dark); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+  .hero-pill-dept { background: rgba(255,255,255,0.26); }
+  .note-small { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
+  @media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -177,20 +189,18 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-meta">
-      <span class="hero-pill">業界：アパレル・セレクトショップ</span>
+      <span class="hero-pill hero-pill-dept">セレクトショップ・ファッション｜ブランドマーケ・EC／SNS運用・PR／店舗・事業開発部門向け</span>
       <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（直近90日間）</span>
       <span class="hero-pill">データ：Meltwater MCP</span>
     </div>
     <h1>株式会社ビームス メディア＆ソーシャル動向レポート</h1>
-    <p class="hero-lead">創業50周年「BEAMS PARK」や飲食事業強化など話題が集中し、メディア9,310件（推定リーチ1,273億）・SNS237万エンゲージメントを達成。</p>
+    <p class="hero-lead">メディア報道 9,310件（最大 11/16週 1,159件）・SNS言及 79,198件（最大 10/5週 9,966件）。SNS好意度 24.8%、SNS言及の中心はX（旧Twitter）（65,501件）。</p>
   </div>
 </section>
 
 <main class="wrap">
-  
   <div class="section-title">要点（直近90日間の主要KPI・各カードの ⓘ で算出式を表示）</div>
   <section class="kpi-grid" aria-label="主要KPI">
-    
         <article class="kpi-card">
           <div class="kpi-head">
             <span class="kpi-label">メディア報道件数</span>
@@ -198,9 +208,9 @@
           </div>
           <div class="kpi-value">9,310件</div>
           <div class="kpi-sub">推定リーチ 1273.8億</div>
-          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出詳細" hidden>
+          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出根拠" hidden>
             <div class="pop-title">メディア報道件数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のオンラインニュース・印刷・放送（news / broadcast）で検索条件に一致した記事・番組の総件数（doc count）。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（127,375,601,109）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のニュース・放送で検索条件に一致した記事・番組の総件数（doc count）＝9,310件。週次バケット14週の合計（9,310件）と一致。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（127,375,601,109）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -210,9 +220,9 @@
           </div>
           <div class="kpi-value">79,198件</div>
           <div class="kpi-sub">総エンゲージメント 2,372,580</div>
-          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出詳細" hidden>
+          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出根拠" hidden>
             <div class="pop-title">ソーシャル言及数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（2,372,580件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数＝79,198件。週次バケット14週の合計（79,198件）と一致。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（2,372,580件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -221,10 +231,10 @@
             <button type="button" class="info-btn" aria-label="ソーシャル好意度の算出方法" aria-expanded="false" data-info-target="pop-2">ⓘ</button>
           </div>
           <div class="kpi-value">24.8%</div>
-          <div class="kpi-sub">ポジ 19,655 / ネガ 1.8%</div>
-          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出詳細" hidden>
+          <div class="kpi-sub">ポジ 19,655件 / ネガ 1.8%</div>
+          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出根拠" hidden>
             <div class="pop-title">ソーシャル好意度の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ投稿数（19,655件）÷ センチメント判定総数（79,198件）× 100 ＝ 24.8%。<br><strong>内訳：</strong>ポジティブ 24.8%（19,655件）／ニュートラル 73.4%（58,138件）／ネガティブ 1.8%（1,401件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
+            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ19,655件 ÷ センチメント判定済み件数（ポジ19,655＋ニュートラル58,138＋ネガ1,401＝79,194件）× 100 ＝ 24.8%。<br><strong>内訳：</strong>ポジティブ 24.8%（19,655件）／ニュートラル 73.4%（58,138件）／ネガティブ 1.8%（1,401件）。<br><strong>判定対象外：</strong>センチメント判定なし（unknown）4件は分母から除外。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -232,11 +242,11 @@
             <span class="kpi-label">最大話題ピーク週</span>
             <button type="button" class="info-btn" aria-label="最大話題ピーク週の算出方法" aria-expanded="false" data-info-target="pop-3">ⓘ</button>
           </div>
-          <div class="kpi-value">09:00週</div>
-          <div class="kpi-sub">SNS 9,966件（メディア最大：09:00週 1,159件）</div>
-          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出詳細" hidden>
+          <div class="kpi-value">10/5週</div>
+          <div class="kpi-sub">SNS 9,966件（メディア最大：11/16週 1,159件）</div>
+          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出根拠" hidden>
             <div class="pop-title">最大話題ピーク週の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）からソーシャル言及数が最大となった週を抽出。最大週は 0:00+09:00週（9,966件、SNS全体の12.6%）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。</div>
+            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）のうち、ソーシャル言及数が最大の週を抽出。最大は 2026/10/05週（9,966件、SNS全体 79,198件の12.6%）。メディア報道の最大週は 2026/11/16週（1,159件）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。</div>
           </div>
         </article>
   </section>
@@ -247,29 +257,27 @@
     <button type="button" class="tab-btn" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">3. MCP活用＆年明けアクション</button>
   </nav>
 
-  <!-- TAB 1: MEDIA -->
   <section class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media">
     <div class="card">
       <h2>週次メディア報道推移（ニュース・放送）</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/11/16週 1,159件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-media-trend" role="img" aria-label="週次メディア報道推移チャート"></svg>
         <div class="chart-tooltip" id="tip-media"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>メディア論調（センチメント構成）</h2>
-        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳</p>
+        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳（判定済み 9,292件）</p>
         <div class="sent-bar" aria-label="メディアセンチメント比率">
           <div class="sent-seg-pos" style="width:8.9%"></div>
-          <div class="sent-seg-neu" style="width:90.8%"></div>
+          <div class="sent-seg-neu" style="width:91.0%"></div>
           <div class="sent-seg-neg" style="width:0.1%"></div>
         </div>
         <div class="sent-legend">
           <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>8.9%</strong>（826件）</span>
-          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>90.8%</strong>（8,454件）</span>
+          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>91.0%</strong>（8,454件）</span>
           <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>0.1%</strong>（12件）</span>
         </div>
         <div style="margin-top:16px">
@@ -277,17 +285,15 @@
           <div class="chips" id="media-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>主要掲載媒体ランキング</h2>
-        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体</p>
+        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体（配信元表記を統一して合算）</p>
         <div class="rank-list" id="media-sources"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>メディア分析の主要インサイト</h2>
-      <ul class="takeaways"><li>11月16日週に1,159件のメディアピーク。国立代々木競技場での創業50周年イベント「BEAMS PARK」や、アパレル各社が挑む飲食事業強化のビジネス分析記事がYahoo!ニュース・ITmediaビジネスオンライン等で大きく取り上げられた。</li><li>ファッション誌・Webメディアでの季節アウター紹介（40〜50代向け等）も厚く、カルチャー・ビジネス・日常スタイリングの3層で強固な報道ポジションを築いている。</li><li>メディアポジティブ826件に対しネガティブはわずか12件。ブランド50周年の節目を追い風に、多角化戦略が前向きに評価されている。</li></ul>
+      <h2>メディア分析の主要インサイト（ブランドマーケ・EC／SNS運用・PR／店舗・事業開発部門向け）</h2>
+      <ul class="takeaways"><li>メディア報道は90日間で9,310件、最大ピークは2026/11/16週の1,159件（報道全体の12.4%）。SNS言及の最大ピークは2026/10/05週の9,966件。</li><li>根拠欄には、MILK TEA SERVICE原宿店オープン（複数媒体）、BEAMS PARK開催告知、アパレル企業の飲食事業強化を論じた記事、BEAMSのアウター紹介がある。</li><li>報道センチメントはポジティブ 8.9%（826件）／ニュートラル 91.0%（8,454件）／ネガティブ 0.1%（12件）。最も掲載が多かった媒体は「Yahoo!ニュース Japan」（505件）。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-media-ev" aria-expanded="false" aria-controls="media-ev-panel">
           <span>根拠と事例を見る（実記事 5件）</span>
@@ -298,17 +304,15 @@
     </div>
   </section>
 
-  <!-- TAB 2: SOCIAL -->
   <section class="tab-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
     <div class="card">
       <h2>週次ソーシャル言及推移</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/10/05週 9,966件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-social-trend" role="img" aria-label="週次ソーシャル言及推移チャート"></svg>
         <div class="chart-tooltip" id="tip-social"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>ソーシャルセンチメント構成</h2>
@@ -328,17 +332,15 @@
           <div class="chips" id="social-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>プラットフォーム別シェア</h2>
         <p class="card-sub">言及数・エンゲージメントの多い主要SNSプラットフォーム</p>
         <div class="rank-list" id="social-platforms"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>広報・マーケティングへの示唆</h2>
-      <ul class="takeaways"><li>SNSは79,198件・237.2万エンゲージメント。10月5日週（9,966件）を筆頭に、Salomon × Ray BEAMSコラボスニーカーやコーディネート投稿がInstagramで高い保存・反応を獲得。</li><li>ポジティブ比率24.8%・ネガティブ1.8%。レーベル別（Ray BEAMS / BEAMS BOY / BEAMS PLUS等）およびコラボ相手別のSNS熱量を分解することで、MD・PR投資配分の精度を高められる。</li></ul>
+      <h2>想定活用部門への示唆（ブランドマーケ・EC／SNS運用・PR／店舗・事業開発部門向け）</h2>
+      <ul class="takeaways"><li>SNS言及は90日間で79,198件、最大ピークは2026/10/05週の9,966件（SNS全体の12.6%）。X（旧Twitter）が65,501件（82.7%）で最多。</li><li>SNS事例には、MILK TEA SERVICE原宿店の紹介、創業50周年記念バッグの復刻、mmtsとの共同プロデュース、BEAMS PARK内フリマ、50周年特別コレクションがある。英語の一般名詞 &quot;beams&quot;（梁）や単なる購入場所としての言及は除外した。</li><li>SNSセンチメントはポジティブ 24.8%（19,655件）／ニュートラル 73.4%（58,138件）／ネガティブ 1.8%（1,401件）。想定活用部門：ブランドマーケ・EC／SNS運用・PR／店舗・事業開発部門。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-social-ev" aria-expanded="false" aria-controls="social-ev-panel">
           <span>根拠と事例を見る（実投稿 5件・個人名は匿名化済）</span>
@@ -349,26 +351,34 @@
     </div>
   </section>
 
-  <!-- TAB 3: MCP & ACTION -->
   <section class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
     <div class="card">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">セレクトショップ・ファッション｜ブランドマーケ・EC／SNS運用・PR／店舗・事業開発部門向け　｜　直近90日間の実データ（メディア最大 2026/11/16週・SNS最大 2026/10/05週）に基づく部門別の活用ポイント</p>
+      <div class="dept-grid">
+        <div class="dept-card"><div class="dept-name">ブランドマーケティング・EC部門</div><p class="dept-text">SNS言及は10/5週に最大9,966件。SNS上位語は「ショッピングバッグ」「数量限定」「別注アイテム」など。創業50周年記念の肩がけショッピングバッグ復刻、50周年特別コレクション、別注コラボが話題の軸。</p></div>
+        <div class="dept-card"><div class="dept-name">SNS運用・PR部門</div><p class="dept-text">メディア報道は90日間で9,310件、11/16週に最大1,159件。12月後半は原宿のミルクティー専門店「MILK TEA SERVICE」初の単独店オープン（12月22日）と、2027年2月6日開催の創業50周年イベント「BEAMS PARK」告知が複数媒体で報じられた。</p></div>
+        <div class="dept-card"><div class="dept-name">店舗・事業開発部門</div><p class="dept-text">飲食事業（MILK TEA SERVICE）やSTARBUCKS STAND by BEAMS、Ray BEAMS×Salomonなど、アパレル外・コラボ領域の話題が報道・SNS双方に見られる。新規事業の認知を測る。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
       <h2>Meltwater MCP × 生成AI（Claude / ChatGPT）実践プロンプト例</h2>
-      <p class="card-sub">Meltwater MCPを接続したAIにそのまま聞くだけで、最新データに基づく分析・レポート化を数分で実行できます</p>
+      <p class="card-sub">部門別に、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです</p>
       <div class="prompt-grid">
-        
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 1</div>
-        <p class="prompt-text" id="mcp-p-0">ビームス創業50周年イベント「BEAMS PARK」および飲食事業強化に関する直近90日間のメディア・SNS反響を整理し、ブランドイメージへの寄与を分析して。</p>
+        <div><span class="dept-tag">【ブランドマーケティング・EC向け】</span><div class="prompt-num">MCP活用例 1</div></div>
+        <p class="prompt-text" id="mcp-p-0">直近90日間のビームスの創業50周年関連（記念バッグ、特別コレクション、BEAMS PARK）の報道とSNS投稿を施策ごとに整理し、反応の大きさを比較して。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-0">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 2</div>
-        <p class="prompt-text" id="mcp-p-1">直近3ヶ月のBEAMS各レーベル・外部ブランドコラボ（Salomon等）のInstagram/Xエンゲージメント上位を抽出し、ヒットコラボの共通要素をまとめて。</p>
+        <div><span class="dept-tag">【SNS運用・PR担当向け】</span><div class="prompt-num">MCP活用例 2</div></div>
+        <p class="prompt-text" id="mcp-p-1">ビームスのミルクティー専門店「MILK TEA SERVICE」原宿店オープンに関する報道とSNS投稿の論調・エンゲージメントをまとめ、次の発信に活かせるポイントを教えて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-1">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 3</div>
-        <p class="prompt-text" id="mcp-p-2">国内主要セレクトショップ（ユナイテッドアローズ・シップ・ジャーナルスタンダード等）とBEAMSの直近90日間のメディア露出量・SNS好意度を比較して。</p>
+        <div><span class="dept-tag">【店舗・事業開発向け】</span><div class="prompt-num">MCP活用例 3</div></div>
+        <p class="prompt-text" id="mcp-p-2">ビームスのコラボレーション（Ray BEAMS、BEAMS T、こども ビームス、STARBUCKS STAND by BEAMSなど）に関するSNS投稿を抽出し、話題になったコラボをランキングして。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-2">プロンプトをコピー</button>
       </div>
       </div>
@@ -376,16 +386,18 @@
 
     <div class="card">
       <h2>今後の注目点（2027年Q1に向けた優先ウォッチ項目）</h2>
-      <ul class="takeaways"><li>創業50周年イヤーを通じた大型イベント・コラボレーションの波及効果と若年層リーチ計測</li><li>飲食・ライフスタイル領域など非アパレル事業に対するビジネス誌・SNS双方の受容度追跡</li><li>春夏コレクション立ち上げに向けたInstagramリール／ストリートスナップ系UGCの伸び監視</li></ul>
+      <ul class="takeaways"><li>BEAMS PARK（2027年2月6日）に向けた告知露出</li><li>MILK TEA SERVICE原宿店の来店・レビュー投稿</li><li>春夏商戦・50周年企画のSNS反応</li></ul>
     </div>
 
     <div class="card">
       <h2>調査方法と出典</h2>
       <table class="method-table">
-        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由でライブ集計）</td></tr>
+        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由で集計）</td></tr>
         <tr><th>集計期間</th><td>2026年9月25日 00:00 〜 2026年12月24日 23:59（JST・直近90日間）</td></tr>
         <tr><th>対象スコープ</th><td>日本市場・ブランド言及（直近90日間）</td></tr>
         <tr><th>検索条件（Boolean）</th><td><span class="code-pill">(&quot;ビームス&quot; OR &quot;BEAMS&quot;)</span></td></tr>
+        <tr><th>週次の定義</th><td>週次バケットは月曜始まり（JST）。グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」。</td></tr>
+        <tr><th>根拠事例</th><td>根拠欄はブランドとの関連が確認できる実記事・実投稿から選定しています（期間内の話題量上位とは限りません）。</td></tr>
         <tr><th>プライバシー配慮</th><td>ソーシャル投稿事例における個人アカウント名はすべて「一般ユーザー」として匿名化しています。</td></tr>
       </table>
     </div>
@@ -396,8 +408,9 @@
   <div class="wrap">データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</div>
 </footer>
 
-<script id="report-data" type="application/json">{"slug": "beams", "company_ja": "株式会社ビームス", "company_en": "BEAMS Co., Ltd.", "palette": {"primary": "#F37021", "dark": "#1A2B4C", "accent": "#FF8C42", "soft": "#FFF4EC", "ink": "#1A2B4C"}, "media": {"count": 9310, "reach": 127375601109, "sentiment": {"positive": 826, "neutral": 8454, "negative": 12, "unknown": 18}, "sentPct": {"pos": 8.9, "neu": 90.8, "neg": 0.1}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 269}, {"week": "0:00+09:00", "label": "09:00", "count": 775}, {"week": "0:00+09:00", "label": "09:00", "count": 831}, {"week": "0:00+09:00", "label": "09:00", "count": 521}, {"week": "0:00+09:00", "label": "09:00", "count": 562}, {"week": "0:00+09:00", "label": "09:00", "count": 576}, {"week": "0:00+09:00", "label": "09:00", "count": 723}, {"week": "0:00+09:00", "label": "09:00", "count": 820}, {"week": "0:00+09:00", "label": "09:00", "count": 1159}, {"week": "0:00+09:00", "label": "09:00", "count": 776}, {"week": "0:00+09:00", "label": "09:00", "count": 543}, {"week": "0:00+09:00", "label": "09:00", "count": 695}, {"week": "0:00+09:00", "label": "09:00", "count": 770}, {"week": "0:00+09:00", "label": "09:00", "count": 290}], "sources": [{"name": "Yahoo!ニュース Japan", "count": 505, "reach": 63236368709}, {"name": "ITmediaビジネスオンライン", "count": 430, "reach": 11137248208}, {"name": "smt.docomo.ne.jp", "count": 279, "reach": 6792384845}, {"name": "Excite エキサイト", "count": 255, "reach": 843081912}, {"name": "Infoseekニュース", "count": 220, "reach": 530539922}, {"name": "TRILL", "count": 202, "reach": 5102564865}, {"name": "LINE NEWS", "count": 200, "reach": 566113400}, {"name": "みんなの経済新聞ネットワーク", "count": 159, "reach": 422910426}], "keyphrases": [{"phrase": "アイテム", "count": 748}, {"phrase": "デザイン", "count": 606}, {"phrase": "ブランド", "count": 442}, {"phrase": "バッグ", "count": 424}, {"phrase": "ファッション", "count": 372}, {"phrase": "イベント", "count": 340}, {"phrase": "amazon調べ", "count": 326}, {"phrase": "機能性", "count": 323}], "evidence": [{"title": "《アウター》40代50代におすすめの3選「ダウンじゃなくても軽くて暖かい」「肩が凝らない」", "source": "Yahoo!ニュース Japan", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "キルティング ノーカラー ブルゾン\n\n暖かいけれど軽くて暖かい、ダウン以外のストレスフリーなアウターを探しているという大人女子は多いですよね。今回は、編集部がセレクトしたダウン以外のアウター3つご紹介します。軽くて暖かく、肩が凝りにくいアイテムをピックアップしたので、ぜひチェックしてみてください。…", "reach": 121048735, "url": "https://article.yahoo.co.jp/detail/c7eeb60b62168f1176bd30027e7fb43f8852ff0d"}, {"title": "ユナイテッドアローズ、ビームスが飲食事業を強化。アパレル企業が「食」に踏み込む理由 #エキスパートトピ", "source": "Yahoo!ニュース Japan", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "ビームスやユナイテッドアローズのグループが、飲食事業を強化している。ビームスは12月22日、東京・原宿にミルクティー専門店「MILK TEA SERVICE」初の単独店舗を開業。ユナイテッドアローズを傘下に持つTABAYAホールディングスも10月、トランジットホールディングスと合弁会社を設立した。…", "reach": 121048735, "url": "https://news.yahoo.co.jp/expert/articles/9e0881a28a4cecb72f37f2a34be3695ac04926ef"}, {"title": "国立代々木競技場でビームス創業50周年イベント「BEAMS PARK」", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "ビームス（渋谷区神宮前1）の創業50周年イベント「BEAMS 50th ANNIVERSARY FES.『BEAMS PARK』」は2月6日、国立代々木競技場第一体育館や国立代々木競技場第二体育館（神南2）と周辺エリアで開催する。（シブヤ経済新聞） 国立代々木競技場第二体育館ではフリーマーケット「B…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/2dc2ac7d168d67334ca472fc21752dc71248f686"}, {"title": "「テイクアウト専門カフェ」がブームに？ スタバ、ナナズ、韓国勢まで相次ぐ参入の背景 #エキスパートトピ", "source": "Yahoo!ニュース Japan", "date": "2026/12/24", "sentiment": "neutral", "excerpt": "12月9日、和カフェ「nana'  green tea」を運営する七葉が、京都駅前にテイクアウト専門の新業態「THIS IS MATCHA」をオープンした。看板商品の抹茶もちバブルラテは1杯870～1090円ながら連日の行列で、開業3日間の売上は目標の約190％に達した。\n\n22日にはビームスが東京…", "reach": 121048735, "url": "https://news.yahoo.co.jp/expert/articles/79f738d4e0738cf5ab81b3e783ab5d5b61d482bb"}, {"title": "業界内にもファンが多い、ビームスのミルクティー専門店が原宿に 紅茶好き必見の限定アイスでひと休み", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "ビームスが手掛けるミルクティー専門店「ミルクティーサービス（MILK TEA SERVICE）」が12月22日、東京・原宿のとんちゃん通りに初の単独店をオープンした。場所は、かつて音楽専門レーベル「ビームス レコーズ（BEAMS RECORDS）」が営業していた跡地だ。ビームス創業の地であり、国内外…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/e9f4bc22a7806fd19595e7e8399da3cdb0718533"}]}, "social": {"count": 79198, "engagement": 2372580, "reach": 2238784713, "sentiment": {"positive": 19655, "neutral": 58138, "negative": 1401, "unknown": 4}, "sentPct": {"pos": 24.8, "neu": 73.4, "neg": 1.8}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 2018}, {"week": "0:00+09:00", "label": "09:00", "count": 4971}, {"week": "0:00+09:00", "label": "09:00", "count": 9966}, {"week": "0:00+09:00", "label": "09:00", "count": 4598}, {"week": "0:00+09:00", "label": "09:00", "count": 6784}, {"week": "0:00+09:00", "label": "09:00", "count": 7836}, {"week": "0:00+09:00", "label": "09:00", "count": 6425}, {"week": "0:00+09:00", "label": "09:00", "count": 7480}, {"week": "0:00+09:00", "label": "09:00", "count": 6535}, {"week": "0:00+09:00", "label": "09:00", "count": 5950}, {"week": "0:00+09:00", "label": "09:00", "count": 5726}, {"week": "0:00+09:00", "label": "09:00", "count": 4811}, {"week": "0:00+09:00", "label": "09:00", "count": 4213}, {"week": "0:00+09:00", "label": "09:00", "count": 1885}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 65501, "engagement": 670912}, {"key": "instagram", "name": "Instagram", "count": 10942, "engagement": 1646848}, {"key": "bluesky", "name": "Bluesky", "count": 1183, "engagement": 561}, {"key": "youtube", "name": "YouTube", "count": 995, "engagement": 54233}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 404, "engagement": 0}, {"key": "social_blogs", "name": "ブログ", "count": 163, "engagement": 0}, {"key": "reddit", "name": "Reddit", "count": 9, "engagement": 26}], "keyphrases": [{"phrase": "ショッピングバッグ", "count": 4457}, {"phrase": "肩がけ", "count": 4297}, {"phrase": "数量限定", "count": 4183}, {"phrase": "ビームス", "count": 3440}, {"phrase": "カードストーリー付き", "count": 3015}, {"phrase": "アイテム", "count": 2386}, {"phrase": "別注アイテム", "count": 2378}, {"phrase": "オーダー予告", "count": 2342}], "evidence": [{"platform": "Instagram", "author": "一般ユーザー", "date": "2026/10/05", "sentiment": "neutral", "engagement": 24163, "excerpt": "Salomon × Ray BEAMS 「XT-WHISPER CHERRY」の発売を記念するローンチパーティーへ🫱🏼‍🫲🏽❤️ ray_beam _official  alomon_japan #PR #Salomon #RayBEAMS #レイビームス #サロモン", "url": "https://www.instagram.com/p/DeG_5QymkkE/"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/09/30", "sentiment": "neutral", "engagement": 20966, "excerpt": "お散歩中にストリートスナップしてもらったよwwwwww “秋の食欲コーデ”みんなもしてみてね🤎 Ray BEAMS：ベロア タンクトップ セット カーディガン #PR #26AW_RayBEAMS #RayBEAMS #レイビームス", "url": "https://www.instagram.com/reel/Dd6EsBeoz0d/"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/07", "sentiment": "neutral", "engagement": 16646, "excerpt": "【新着】ビームスが肩がけショッピングバッグを数量限定で復刻、創業50周年を記念。 http ://t.co/49BXWOdomf http ://t.co/u4BrT18UFd", "url": "https://x.com/fashionsnap/status/2107655042157158634"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/05", "sentiment": "neutral", "engagement": 15386, "excerpt": "QT @eclat_lab_Jp: LILY BROWN秋のダウン。鬼可愛い。 ZOZOWOWNから買える、一軍入りです。 http ://t.co/JwGv1Sh1zf http ://t.co/wZUpH57ZIr ; Ray BEAMSのレイヤードカーディガン‼️ 一枚で着こなしできるし何にでも合わせやすいカラー…", "url": "https://x.com/eclat_lab_Jp/status/2106995664177733808"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/11/07", "sentiment": "positive", "engagement": 14904, "excerpt": "R.A.D® UFO 日本初上陸 日本国内ではBEAMS SPORTS beam _ port  のみで取り扱い！ ¥38,500（税込） 249g（US9） ソール厚：42mm ドロップ：8mm ミッドソール：SUPEFOAM™（PEBA） rad_global クッションはふわふわなのに、ポンッと弾む不思議な感覚。…", "url": "https://www.instagram.com/reel/Dfbnjl1SDCy/"}]}}</script>
+<script id="report-data" type="application/json">{"slug": "beams", "company_ja": "株式会社ビームス", "company_en": "BEAMS Co., Ltd.", "palette": {"primary": "#F37021", "dark": "#1A2B4C", "accent": "#FF8C42", "soft": "#FFF4EC", "ink": "#1A2B4C"}, "media": {"count": 9310, "reach": 127375601109, "sentiment": {"positive": 826, "neutral": 8454, "negative": 12, "unknown": 18}, "sentimentDenominator": 9292, "sentPct": {"pos": 8.9, "neu": 91.0, "neg": 0.1}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 269}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 775}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 831}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 521}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 562}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 576}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 723}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 820}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 1159}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 776}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 543}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 695}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 770}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 290}], "sources": [{"name": "Yahoo!ニュース Japan", "count": 505, "reach": 63236368709}, {"name": "ITmediaビジネスオンライン", "count": 430, "reach": 11137248208}, {"name": "smt.docomo.ne.jp", "count": 279, "reach": 6792384845}, {"name": "Excite エキサイト", "count": 255, "reach": 843081912}, {"name": "Infoseekニュース", "count": 220, "reach": 530539922}, {"name": "TRILL", "count": 202, "reach": 5102564865}, {"name": "LINE NEWS", "count": 200, "reach": 566113400}, {"name": "みんなの経済新聞ネットワーク", "count": 159, "reach": 422910426}], "keyphrases": [{"phrase": "アイテム", "count": 748}, {"phrase": "デザイン", "count": 606}, {"phrase": "ブランド", "count": 442}, {"phrase": "バッグ", "count": 424}, {"phrase": "ファッション", "count": 372}, {"phrase": "イベント", "count": 340}, {"phrase": "機能性", "count": 323}], "evidence": [{"title": "BEAMSのミルクティー専門店「MILK TEA SERVICE」初の単独店舗が東京・原宿にオープン！", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "ビームスのミルクティーブランド「MILK TEA SERVICE」が、2026年12月22日に東京・原宿に初の単独店をオープンした。テイクアウト専門のティースタンドで、オリジナル茶葉のミルクティーなど全5種のドリンクを提供し、原宿限定の抹茶ミルクティーやブランド初のソフトクリームも登場。京都の「SUGiTORA」監修の焼き菓子やオリジナル…", "url": "https://news.yahoo.co.jp/articles/207b4b1495fef49d8bf377b4ff3a8d4b6ce1c287"}, {"title": "業界内にもファンが多い、ビームスのミルクティー専門店が原宿に 紅茶好き必見の限定アイスでひと休み", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "ビームスのミルクティー専門店「MILK TEA SERVICE」が12月22日、東京・原宿のとんちゃん通りに初の単独店をオープンした。定番のミルクティーや13種のスパイスなどを使ったチャイに加え、原宿店限定の抹茶ミルクティーと、ブランド初のミルクティーソフトクリームを販売する。抹茶ミルクティーは抹茶・ミルク・紅茶の3層で、ソフトクリームは…", "url": "https://news.yahoo.co.jp/articles/e9f4bc22a7806fd19595e7e8399da3cdb0718533"}, {"title": "国立代々木競技場でビームス創業50周年イベント「BEAMS PARK」", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "ビームスの創業50周年イベント「BEAMS PARK」が2月6日、国立代々木競技場と周辺で開催される。第二体育館では、設楽洋さんら同社ゆかりの72人が参加するフリーマーケットを実施。19店舗が集まるフードエリアや、賞金総額50万円を懸けたモルック大会なども予定する。音楽フェスには小泉今日子さん、コーネリアス、Suchmosら7組が出演し、…", "url": "https://news.yahoo.co.jp/articles/2dc2ac7d168d67334ca472fc21752dc71248f686"}, {"title": "ユナイテッドアローズ、ビームスが飲食事業を強化。アパレル企業が「食」に踏み込む理由 #エキスパートトピ", "source": "Yahoo!ニュース Japan", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "ビームスは東京・原宿にミルクティー専門店「MILK TEA SERVICE」初の単独店舗を開き、ユナイテッドアローズ傘下のTABAYAホールディングスはトランジットホールディングスと合弁会社を設立するなど、アパレル各社が飲食を強化している。飲食は、服だけでは伝えにくいライフスタイルを体験してもらい、来店頻度や店舗滞在を増やしてブランドへの…", "url": "https://news.yahoo.co.jp/expert/articles/9e0881a28a4cecb72f37f2a34be3695ac04926ef"}, {"title": "《アウター》40代50代におすすめの3選「ダウンじゃなくても軽くて暖かい」「肩が凝らない」", "source": "Yahoo!ニュース Japan", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "記事では、40～50代におすすめの、ダウン以外でも軽くて暖かいBEAMSのアウター3点を紹介。BEAMS HEARTの撥水キルティングコート（13,750円）、BEAMS BOYのプリマロフト入りライトナイロンコート（29,700円）、Ray BEAMSの軽量キルティングノーカラーブルゾン（15,400円）を取り上げ、機能性や着こなしの魅…", "url": "https://article.yahoo.co.jp/detail/c7eeb60b62168f1176bd30027e7fb43f8852ff0d"}], "peak": {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 1159}}, "social": {"count": 79198, "engagement": 2372580, "reach": 2238784713, "sentiment": {"positive": 19655, "neutral": 58138, "negative": 1401, "unknown": 4}, "sentimentDenominator": 79194, "sentPct": {"pos": 24.8, "neu": 73.4, "neg": 1.8}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 2018}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 4971}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 9966}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 4598}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 6784}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 7836}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 6425}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 7480}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 6535}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 5950}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 5726}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 4811}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 4213}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 1885}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 65501, "engagement": 670912}, {"key": "instagram", "name": "Instagram", "count": 10942, "engagement": 1646848}, {"key": "bluesky", "name": "Bluesky", "count": 1183, "engagement": 561}, {"key": "youtube", "name": "YouTube", "count": 995, "engagement": 54233}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 404, "engagement": 0}, {"key": "social_blogs", "name": "ブログ", "count": 163, "engagement": 0}, {"key": "reddit", "name": "Reddit", "count": 9, "engagement": 26}], "keyphrases": [{"phrase": "ショッピングバッグ", "count": 4457}, {"phrase": "肩がけ", "count": 4297}, {"phrase": "数量限定", "count": 4183}, {"phrase": "ビームス", "count": 3440}, {"phrase": "カードストーリー付き", "count": 3015}, {"phrase": "アイテム", "count": 2386}, {"phrase": "別注アイテム", "count": 2378}, {"phrase": "オーダー予告", "count": 2342}], "evidence": [{"platform": "Instagram", "author": "WWDJAPAN", "date": "2026/12/23", "sentiment": "neutral", "engagement": 0, "excerpt": "リポート：ビームスのミルクティー専門店が原宿にオープン 紅茶好き必見の限定アイスでひと休み ビームスが手掛けるミルクティー専門店「ミルクティーサービス（MILK TEA SERVICE）」が12月22日、東京・原宿のとんちゃん通りに初の単独店をオープンした。場所は、かつて音楽専門レーベル「ビームス レコーズ（BEAMS RECORDS）」が営業していた跡地だ…", "url": "https://www.instagram.com/p/DhRqoCAmJw5/"}, {"platform": "X（旧Twitter）", "author": "FASHIONSNAP", "date": "2026/10/07", "sentiment": "neutral", "engagement": 16646, "excerpt": "【新着】ビームスが肩がけショッピングバッグを数量限定で復刻、創業50周年を記念。", "url": "https://x.com/fashionsnap/status/2107655042157158634"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/12/22", "sentiment": "positive", "engagement": 1053, "excerpt": "mmts ビームスさんと共同プロデュース！ 猫いっぱい、愛いっぱいのブランドだよ 保護猫たちへの寄付にもなるから 人も猫もハッピーに！の願いをこめて❤️ 男女問わず装備できるよ 冬セール！新作もおとくに クリスマスプレゼントゲットしてね", "url": "https://x.com/shoko55mmts/status/2135167113610576222"}, {"platform": "Instagram", "author": "BEAMS公式アカウント", "date": "2026/12/18", "sentiment": "neutral", "engagement": 2, "excerpt": "ㅤ 2027年2月6日（土）開催 BEAMS 50th ANNIVERSARY FES.『BEAMS PARK』内のフリマエリア『BEAMS FLEA MARKET』全ラインナップが決定及び、先行入場チケット先着先行販売開始。 創業以来ビームスとともに歴史をつくってきた歴代スタッフやバイヤーをはじめ、クリエイター、アーティスト、ファッション業界人など、ビーム…", "url": "https://www.instagram.com/p/DhEvy2-kdCY/"}, {"platform": "Instagram", "author": "BEAMS公式アカウント", "date": "2026/12/18", "sentiment": "neutral", "engagement": 20, "excerpt": "… BEAMS 50周年特別コレクション 「THE CLASSIC LOGO」Collection 創業50周年を記念した特別なコレクション「THE CLASSIC LOGO」を、2027年1月9日（土）より発売します。 それに先立って、2026年12月18日（金）より、ビームス店舗及びビームス公式オンラインショップにて先行予約をスタートします。 本コレクシ…", "url": "https://www.instagram.com/p/DhEwccAkZ-r/"}], "peak": {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 9966}}}<\/script>
 <script>
+
 (function() {
   const DATA = JSON.parse(document.getElementById("report-data").textContent);
 
@@ -499,7 +512,7 @@
         const idx = Number(c.getAttribute("data-idx"));
         const p = pts[idx];
         const share = total > 0 ? ((p.d.count / total) * 100).toFixed(1) : "0.0";
-        tip.innerHTML = esc(p.d.week) + "週：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
+        tip.innerHTML = esc(p.d.weekLabel) + "：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
         const rect = svg.getBoundingClientRect();
         const leftPct = p.x / W;
         const leftPx = Math.min(Math.max(leftPct * rect.width - 70, 8), Math.max(8, rect.width - 210));
@@ -620,6 +633,7 @@
     });
   });
 })();
-</script>
+
+<\/script>
 </body>
 </html>

@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>アウトドア・マウンテニアリングアパレル</span>
+      <span>アウトドア・マウンテニアリングアパレル｜ブランドマーケ／SNS・コミュニティ／店舗・リテール部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">1,960<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-09-28（514 件）</div>
+      <div class="kpi-note">ピーク週：2026/09/28（514 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">9,465<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（50.6%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">17.1<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 1,621 件 / ネガティブ 2.6%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">11,425<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 17.2% ／ Social 82.8%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 1,960 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 1,960 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:13.7%;background:var(--pos)" title="ポジティブ 13.7%"></span>
           <span style="width:86.3%;background:var(--neu)" title="ニュートラル 86.3%"></span>
@@ -344,10 +350,10 @@ html, body {
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 1,960 件のオンライン報道を確認。最大ピークは 2026-09-28 週の 514 件（週平均 140 件の約 3.7 倍）でした。</li>
-<li>主要掲載媒体のトップは「みんなの経済新聞ネットワーク」（240 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 13.7%（268 件）・ニュートラル 86.3%・ネガティブ 0.0%（0 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 1,960 件。最大ピークは 2026/09/28週の 514 件で、アンバサダーの岡田准一さんを招いた「MAMMUT INNOVATION 2026」秋冬コレクション発表会（9/30）に関する記事が集中し、「岡田准一『タフなおじさんを目指したい』」「巨大逆さ岩に登り体幹の強さを披露」など芸能・スポーツメディアで広く報じられました。</li>
+<li>主要掲載媒体は「みんなの経済新聞ネットワーク」（240 件）、「ITmediaビジネスオンライン」（219 件）、「Yahoo!ニュース Japan」（142 件）。報道の中心は発表会・アンバサダー関連で、アウトドアブランドとしての機能性（保温性、快適性、耐久性）に関するキーワードも見られます。</li>
+<li>報道センチメントはポジティブ 13.7%（268 件）・ニュートラル 86.3%（1,692 件）・ネガティブ 0.0%（0 件）。ブランドマーケ部門は、アンバサダー起用による露出が製品（冬山ウェア、バックカントリー装備）の関心にどうつながったかを確認するのが有効です。</li>
+</ul>
       </div>
     </div>
 
@@ -392,7 +398,7 @@ html, body {
           <div class="hbar-val">39 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="smt.docomo.ne.jp">smt.docomo.ne.jp</div>
+          <div class="hbar-label" title="dメニューニュース">dメニューニュース</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:13.3%"></div></div>
           <div class="hbar-val">32 件</div>
         </div>
@@ -400,15 +406,14 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">アウトドアブランド</span>
-<span class="tag">- 挑戦</span>
 <span class="tag">機能性</span>
 <span class="tag">ジャケット</span>
 <span class="tag">ブランドスローガン</span>
 <span class="tag">ブランド体験</span>
-<span class="tag">岡田准</span>
+<span class="tag">岡田准一</span>
 <span class="tag">保温性</span>
 <span class="tag">快適性</span>
 <span class="tag">耐久性</span>
@@ -424,48 +429,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-26 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">登山だけじゃなかった。パタゴニアやノースフェイスなどの「薄手フリース」が普段着でも便利</div>
-              <p class="doc-excerpt">記事では、薄手のフリースを登山だけでなく普段着にも便利な「ライトフリース」として紹介。パタゴニアのR1やマムートのAconcagua Lightは、軽くて通気性・速乾性があり、暑くなりすぎにくいため、ロンTでは寒く厚手の服では暑い時期に活躍する。軽く動きやすく、脱いでもかさばりにくい一方、雨や強風には弱く、必要に応じてシェルを重ねる使い方が勧められている。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/expert/articles/c1532f97abe60b59f33292046ac3b17092f31544" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-09-30 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
+                <span class="doc-meta">2026/09/30 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
               </div>
               <div class="doc-title">岡田准一「タフなおじさんを目指したい」 11月に46歳</div>
               <p class="doc-excerpt">MAMMUTアンバサダーの岡田准一が、2026年秋冬コレクション発表会に出席し、技術性や着心地、実用性を備えたウエアを称賛した。特に都市向けコレクション「ALPS」の柔らかさやポケットの多さ、高級感をアピールした。司会やプロデューサー業への挑戦にも触れ、11月に46歳を迎えるにあたり「タフなおじさんを目指したい」と語った。イベントでは腕力で巨大な逆さ岩にぶら下がる姿も披露した。</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/5f5282ebd345697b4e13c5e744c75344dfc5026b" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-30 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/10/02 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
+              </div>
+              <div class="doc-title">岡田准一（45）巨大逆さ岩に登り体幹の強さを披露 「タフなおじさんを目指す」</div>
+              <p class="doc-excerpt">マムートの秋冬コレクション発表会で、岡田准一さん（45）が巨大な逆さ岩に登り、体幹の強さを披露しました。司会業やプロデューサーの仕事にも楽しさを感じていると語り、自然や人生を楽しみ、山岳耐久レースに挑む「タフなおじさん」を目指したいと話しました。</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/a90bf4f8a7d2570218a4b18dce9e3eb83dd66984" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/09/30 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">岡田准一 「司会やMCの挑戦は革新的」 イベントでトレイルラン模したコースに挑戦</div>
+              <p class="doc-excerpt">岡田准一が、マムートの2026年秋冬コレクション発表会にアンバサダーとして出席し、新宿店のトレイルランニング体験コース「逆さ岩」に挑戦した。高さ約3メートルの岩をつかみ、来場者に体験を呼びかけた。最近の革新は司会・MCへの挑戦だと語り、俳優業を軸に新たな変化を楽しんでいると話した。</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/b11fe6db65420df64f78f742a78fb0f91396706e" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/09/30 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">岡田准一、今年のイノベーションについて言及「いろいろ変化をしていくことを楽しめるというのがすごく大事」</div>
               <p class="doc-excerpt">マムート・スポーツグループジャパンは、東京・MAMMUT新宿で「マムート2026年秋冬コレクション発表会」を開催し、アンバサダーの岡田准一が出席した。初の大規模展示イベント「マムート・イノベーション2026」は10月1〜4日に開催され、秋冬の「七つのイノベーション」や巨大な「逆さ岩」を体験できる。岡田は、俳優業を軸にしながら、予定になかった司会やMCにも挑戦し、変化を楽しむことが大切だと語った。</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/70ef5faf59568e4c15560b19f824bf8db26f9c0b" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-02 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
-              </div>
-              <div class="doc-title">岡田准一（45）巨大逆さ岩に登り体幹の強さを披露 「タフなおじさんを目指す」</div>
-              <p class="doc-excerpt">マムートの秋冬コレクション発表会で、岡田准一さん（45）が巨大な逆さ岩に登り、体幹の強さを披露しました。司会業やプロデューサーの仕事にも楽しさを感じていると語り、自然や人生を楽しみ、山岳耐久レースに挑む「タフなおじさん」を目指したいと話しました。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/a90bf4f8a7d2570218a4b18dce9e3eb83dd66984" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-09-30 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/09/30 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">岡田准一 「司会やMCの挑戦は革新的」 イベントでトレイルラン模したコースに挑戦</div>
-              <p class="doc-excerpt">岡田准一が、マムートの2026年秋冬コレクション発表会にアンバサダーとして出席し、新宿店のトレイルランニング体験コース「逆さ岩」に挑戦した。高さ約3メートルの岩をつかみ、来場者に体験を呼びかけた。最近の革新は司会・MCへの挑戦だと語り、俳優業を軸に新たな変化を楽しんでいると話した。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/b11fe6db65420df64f78f742a78fb0f91396706e" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">岡田准一、45歳で新たな挑戦へ意欲「タフなおじさん目指したい」 71.5km超過酷レース参加に興味</div>
+              <p class="doc-excerpt">マムートの2026年秋冬コレクション発表会に岡田准一が出席し、芝居を軸に新たな仕事も楽しみたいと語った。45歳の岡田は、71.5キロを24時間以内に走る日本山岳耐久レースへの参加に興味を示し、「自然を楽しんでいるタフなおじさん」を目指すと抱負を述べた。会場では岩山や巨大な逆さ岩に挑むパフォーマンスも披露した。</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/5727e18a4e38c84f40bfa7db5f599216a1919af8" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +481,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-09-28 週（1,893 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/09/28週（1,893 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +489,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 9,465 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 9,465 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:17.1%;background:var(--pos)" title="ポジティブ 17.1%"></span>
           <span style="width:80.3%;background:var(--neu)" title="ニュートラル 80.3%"></span>
@@ -497,7 +502,8 @@ html, body {
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">90日間でメディア報道1,960件（ポジティブ13.7%・ネガティブ0.0%）、SNS投稿9,465件（ポジティブ17.1%）と、秋冬シーズンに入り本格登山層からタウンユース（薄手フリース・ダウン等）まで非常に健全なブランド評価が広がっています。機能性訴求と日常使いファッション文脈の双方でシェア・オブ・ボイスを追うことで、春夏・秋冬のキャンペーン投資配分を最適化できます。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 9,465 件。最多は 2026/09/28週の 1,893 件で、岡田准一さんの発表会登場や「MAMMUT INNOVATION」キャンペーン開始（10/1）、藤原ヒロシ氏のFragmentとのコラボレーション「Barryvox S2 FRGMT Edition」の投稿が重なりました。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSでは、BEAMS創業50周年を記念した別注「Serac Extreme」（10/21〜23）、西日本のフラッグシップストア「マムート 京都」のオープン3周年（11月）、八ヶ岳・赤岳鉱泉での「MAMMUT NIGHT 2026冬」（12/19）、八ヶ岳登山道整備への協力など、コラボレーション・店舗・山岳コミュニティ活動の投稿が続いています。店舗・リテール部門は冬山シーズンの雪山装備（雪崩対策エアバッグ等）への関心もあわせて把握するのが有効です。</p>
       </div>
     </div>
 
@@ -527,7 +533,7 @@ html, body {
           <div class="hbar-val">149 件 (1.6%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">87 件 (0.9%)</div>
         </div>
@@ -537,7 +543,7 @@ html, body {
           <div class="hbar-val">44 件 (0.5%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">little_red_book</div>
+          <div class="hbar-label">RED（小紅書）</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">17 件 (0.2%)</div>
         </div>
@@ -550,19 +556,10 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">cyou</span>
-<span class="tag">: mammut</span>
-<span class="tag">summary:</span>
-<span class="tag">number of posts on</span>
-<span class="tag">top</span>
-<span class="tag">秋冬コレクション発表会</span>
-<span class="tag">: 岡田准</span>
-<span class="tag">ゴール</span>
+          <span class="tag">秋冬コレクション発表会</span>
 <span class="tag">山岳耐久レース</span>
-<span class="tag">おじさん</span>
-<span class="tag">クラシック音楽</span>
 <span class="tag">オーバーハング</span>
         </div>
       </div>
@@ -576,48 +573,43 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-30 · X（旧Twitter） · オリコンニュース · ENG 2,461</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+                <span class="doc-meta">2026/09/30 · Instagram · 一般ユーザー · ENG 1,923</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
               </div>
-              
-              <p class="doc-excerpt">岡田准一が、マムート（MAMMUT）の秋冬コレクション発表会で、驚異的な身体能力を披露し、山岳耐久レースへの挑戦意欲を語った。また、今年は司会業にも挑戦すると話した。</p>
-              <a class="doc-link" href="https://x.com/oricon/status/2105137169849556995" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-30 · X（旧Twitter） · 一般ユーザー · ENG 1,955</span>
-                <span class="pill" style="color:#B91C1C;background:#FEE2E2">ネガティブ</span>
-              </div>
-              
-              <p class="doc-excerpt">登山中に「熊に会いませんように」「疲れた」「挨拶を無視された」と思う一方、スポルティバの靴や全身マムートの登山者に感心し、異性と登山したいとつづっている。</p>
-              <a class="doc-link" href="https://x.com/LIJDP9/status/2116081866969428149" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-09-30 · Instagram · 一般ユーザー · ENG 1,923</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
-              </div>
-              
-              <p class="doc-excerpt">マムートは2026年9月30日、アンバサダーの岡田准一さんを招き、「MAMMUT INNOVATION 2026」のオープニングイベントを開催しました。秋冬の7つのイノベーションを紹介するイベントは、10月1日から4日までマムート新宿で開催。岡田さんは日本ブランドとのコラボレーションや、挑戦する人を支えるマムートの姿勢に期待を寄せ、会場の巨大な逆さ岩「HANG ROCK」にも挑戦しました。来場者に商品を手に取って自分に合ったギアを探して</p>
+              <p class="doc-excerpt">マムートは2026年9月30日、アンバサダーの岡田准一さんを招き、「MAMMUT INNOVATION 2026」のオープニングイベントを開催しました。秋冬の7つのイノベーションを紹介するイベントは、10月1日から4日までマムート新宿で開催。岡田さんは日本ブランドとのコラボレーションや、挑戦する人を支えるマムートの姿勢に期待を寄せ、会場の巨大な逆さ岩「HANG ROCK」にも挑戦しました。来場…</p>
               <a class="doc-link" href="https://www.instagram.com/p/Dd6giyNkhiw/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-30 · X（旧Twitter） · オリコンニュース · ENG 1,789</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
-              </div>
-              
-              <p class="doc-excerpt">オリコンニュースは、MAMMUT（マムート）の秋冬コレクション発表会で、岡田准一が今年は司会業に挑戦すると紹介。これまでの積み重ねを生かし、想定外の展開も楽しみたいと語った。</p>
-              <a class="doc-link" href="https://x.com/oricon/status/2105135924384510051" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-11-26 · Instagram · 一般ユーザー · ENG 1,429</span>
+                <span class="doc-meta">2026/10/15 · Instagram · 一般ユーザー · ENG 1,310</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">Der Social Post von unzuckable zeigt scherzhaft eine unscharfe Gegenüberstellung eines Films von 2002, eines Albums von 2000 und einer rot markierten Textstelle. Mit dem Hashtag #Radiohead behauptet er ironisch, die Inte</p>
-              <a class="doc-link" href="https://www.instagram.com/p/DgNgHbQG9o2/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">マムートは藤原ヒロシ氏のデザインプロジェクト「Fragment」とコラボした「Barryvox S2 FRGMT Edition」をグローバル発売し、日本では10月15日（木）に先行発売します。最新のBarryvox S2をベースに、Fragmentを象徴する青と白の配色、特別ロゴと起動アニメーションを採用。記念アイテムとしてFragment監修のフーディとクルーネックも同時発売します。コラボ…</p>
+              <a class="doc-link" href="https://www.instagram.com/reel/DegHQQbTO-v/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/10/21 · X（旧Twitter） · 一般ユーザー · ENG 1,006</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <p class="doc-excerpt">Fullressによると、マムート・スポーツグループジャパン株式会社のブランドMAMMUTとBEAMSの2026年秋冬コラボ商品「SERAC EXTREME」が、10月23日に発売予定です。投稿には商品情報のリンクが添えられています。</p>
+              <a class="doc-link" href="https://x.com/fullress/status/2112808748314157407" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/24 · Instagram · mammut_japan · ENG 1,155</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
+              </div>
+              <p class="doc-excerpt">マムート・スポーツグループジャパン株式会社（MAMMUT）は、西日本の旗艦店「マムート 京都」のオープン3周年を記念し、本上まなみさんのトークショーを開催しました。登山や番組撮影、京都の魅力、エッセイ活動について語られ、来場者にはオリジナルビールやクッキーも用意されました。12月6日まで、税込15,000円以上の購入で全10種の記念品が当たるカプセルトイと、フットウェア試着…</p>
+              <a class="doc-link" href="https://www.instagram.com/p/DgHtEqAoPfj/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/12/21 · Instagram · mammut_japan · ENG 638</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <p class="doc-excerpt">マムート・スポーツグループジャパン株式会社（MAMMUT）は、12月19日に八ヶ岳・赤岳鉱泉で宿泊者向けの安全登山啓蒙イベント「MAMMUT NIGHT 2026冬」を開催しました。マムート・アスリートの笹倉孝昭さんと小俣智範さんが、凍傷や低体温症を防ぐレイヤリングを解説。参加者は冬山のリスクや寒さ対策について学び、プロガイドの助言に熱心に耳を傾けました。</p>
+              <a class="doc-link" href="https://www.instagram.com/p/DhNI4bToN-H/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
     </div>
@@ -631,41 +623,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="過去90日間のマムート関連のメディア・SNS言及を「本格登山・アルパイン」と「タウンユース・ファッション」に分類し、それぞれの人気アイテムと評価理由を比較して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【ブランドマーケ向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="マムートの「MAMMUT INNOVATION 2026」とアンバサダー岡田准一さんの起用について、過去90日間の国内報道とSNSでの反応を整理し、ブランドイメージへの影響を教えて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">過去90日間のマムート関連のメディア・SNS言及を「本格登山・アルパイン」と「タウンユース・ファッション」に分類し、それぞれの人気アイテムと評価理由を比較して。</p>
+          <p class="prompt-text">マムートの「MAMMUT INNOVATION 2026」とアンバサダー岡田准一さんの起用について、過去90日間の国内報道とSNSでの反応を整理し、ブランドイメージへの影響を教えて。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="ノースフェイス・パタゴニア・アークテリクス等の競合アウトドアブランドと比べ、マムートが日本の生活者から支持されている独自の強みと認知課題を抽出して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【SNS・コミュニティ向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="マムートのFragment・BEAMSとのコラボレーションや、八ヶ岳登山道整備、MAMMUT NIGHTなどコミュニティ活動に関する国内SNS投稿の反応と話題の広がりを整理して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">ノースフェイス・パタゴニア・アークテリクス等の競合アウトドアブランドと比べ、マムートが日本の生活者から支持されている独自の強みと認知課題を抽出して。</p>
+          <p class="prompt-text">マムートのFragment・BEAMSとのコラボレーションや、八ヶ岳登山道整備、MAMMUT NIGHTなどコミュニティ活動に関する国内SNS投稿の反応と話題の広がりを整理して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="秋冬アウター（フリース・ハードシェル・ダウン）の口コミから、購入の決め手になっている機能やサイズ感・価格に対する本音をまとめて。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【店舗・リテール向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="マムートの国内店舗（マムート 京都など）や冬山・バックカントリー装備（雪崩対策エアバッグ等）に関する国内SNSの言及から、冬季の購買関心が高い商品・テーマを抽出して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">秋冬アウター（フリース・ハードシェル・ダウン）の口コミから、購入の決め手になっている機能やサイズ感・価格に対する本音をまとめて。</p>
+          <p class="prompt-text">マムートの国内店舗（マムート 京都など）や冬山・バックカントリー装備（雪崩対策エアバッグ等）に関する国内SNSの言及から、冬季の購買関心が高い商品・テーマを抽出して。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">アウトドア・マウンテニアリングアパレルの直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">ブランドマーケティング部門</div>
+          <p>岡田准一さんのアンバサダー起用と「MAMMUT INNOVATION 2026」による露出・反応を整理し、Fragment、BEAMSとのコラボが新規層に届いたかを評価する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">SNS・コミュニティ部門</div>
+          <p>登山道整備、MAMMUT NIGHT、山岳耐久レースなど山岳コミュニティ活動への反応を把握し、コアな登山者層との関係づくりに活かす。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">店舗・リテール部門</div>
+          <p>マムート 京都など直営店の周年施策や、冬山・バックカントリー装備への関心を把握し、冬季の店舗販促・在庫訴求に反映する。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>1〜2月の厳冬期・スノーシーズンにおける高機能ウェアの口コミと在庫・サイズ評価</li>
-<li>春の新生活・通勤バックパック需要に向けたアーバンコレクションのSNS話題化</li>
-<li>アンバサダー起用や店舗イベントがもたらすメディア掲載・SNSエンゲージメントの費用対効果</li>
-        </ul>
+          <li>冬山・バックカントリーシーズン（1〜3月）における雪山装備・ウェアの関心と安全装備への言及</li>
+<li>Fragment、BEAMSなどコラボレーション商品の継続的な話題化</li>
+<li>春夏コレクション発表に向けた競合アウトドアブランドの先行プロモーション</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>(&quot;マムート&quot; OR &quot;MAMMUT&quot;) AND NOT (&quot;マンモス&quot; AND NOT &quot;マムート&quot;)</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -694,7 +705,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "マムート・スポーツグループジャパン株式会社", "company_en": "MAMMUT Sports Group Japan Inc.", "palette": {"primary": "#D51F26", "secondary": "#1A1A1A", "accent": "#475569", "tint": "#FEF2F2"}, "media_series": [{"date": "2026-09-21", "count": 23}, {"date": "2026-09-28", "count": 514}, {"date": "2026-10-05", "count": 135}, {"date": "2026-10-12", "count": 72}, {"date": "2026-10-19", "count": 108}, {"date": "2026-10-26", "count": 65}, {"date": "2026-11-02", "count": 110}, {"date": "2026-11-09", "count": 100}, {"date": "2026-11-16", "count": 123}, {"date": "2026-11-23", "count": 198}, {"date": "2026-11-30", "count": 215}, {"date": "2026-12-07", "count": 138}, {"date": "2026-12-14", "count": 68}, {"date": "2026-12-21", "count": 91}], "social_series": [{"date": "2026-09-21", "count": 99}, {"date": "2026-09-28", "count": 1893}, {"date": "2026-10-05", "count": 289}, {"date": "2026-10-12", "count": 277}, {"date": "2026-10-19", "count": 346}, {"date": "2026-10-26", "count": 559}, {"date": "2026-11-02", "count": 479}, {"date": "2026-11-09", "count": 252}, {"date": "2026-11-16", "count": 434}, {"date": "2026-11-23", "count": 668}, {"date": "2026-11-30", "count": 1134}, {"date": "2026-12-07", "count": 1435}, {"date": "2026-12-14", "count": 1074}, {"date": "2026-12-21", "count": 526}], "media_peak": {"date": "2026-09-28", "count": 514}, "social_peak": {"date": "2026-09-28", "count": 1893}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 1,960 件（14週平均 140 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "(\"マムート\" OR \"MAMMUT\") AND NOT (\"マンモス\" AND NOT \"マムート\")"}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 9,465 件（X（旧Twitter）構成比 50.6%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "(\"マムート\" OR \"MAMMUT\") AND NOT (\"マンモス\" AND NOT \"マムート\")"}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（1,621 件） ÷ SNS総投稿数（9,465 件） × 100 = 17.1%（参考：ネガティブ 2.6% / 248 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "(\"マムート\" OR \"MAMMUT\") AND NOT (\"マンモス\" AND NOT \"マムート\")"}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（1,960 件・17.2%） + SNS投稿（9,465 件・82.8%） = 合計 11,425 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "(\"マムート\" OR \"MAMMUT\") AND NOT (\"マンモス\" AND NOT \"マムート\")"}}};
+  var DATA = {"company_ja": "マムート・スポーツグループジャパン株式会社", "company_en": "MAMMUT Sports Group Japan Inc.", "palette": {"primary": "#D51F26", "secondary": "#1A1A1A", "accent": "#475569", "tint": "#FEF2F2"}, "media_series": [{"date": "2026-09-21", "count": 23}, {"date": "2026-09-28", "count": 514}, {"date": "2026-10-05", "count": 135}, {"date": "2026-10-12", "count": 72}, {"date": "2026-10-19", "count": 108}, {"date": "2026-10-26", "count": 65}, {"date": "2026-11-02", "count": 110}, {"date": "2026-11-09", "count": 100}, {"date": "2026-11-16", "count": 123}, {"date": "2026-11-23", "count": 198}, {"date": "2026-11-30", "count": 215}, {"date": "2026-12-07", "count": 138}, {"date": "2026-12-14", "count": 68}, {"date": "2026-12-21", "count": 91}], "social_series": [{"date": "2026-09-21", "count": 99}, {"date": "2026-09-28", "count": 1893}, {"date": "2026-10-05", "count": 289}, {"date": "2026-10-12", "count": 277}, {"date": "2026-10-19", "count": 346}, {"date": "2026-10-26", "count": 559}, {"date": "2026-11-02", "count": 479}, {"date": "2026-11-09", "count": 252}, {"date": "2026-11-16", "count": 434}, {"date": "2026-11-23", "count": 668}, {"date": "2026-11-30", "count": 1134}, {"date": "2026-12-07", "count": 1435}, {"date": "2026-12-14", "count": 1074}, {"date": "2026-12-21", "count": 526}], "media_peak": {"date": "2026-09-28", "count": 514}, "social_peak": {"date": "2026-09-28", "count": 1893}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 1,960 件（14週平均 140 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "(\"マムート\" OR \"MAMMUT\") AND NOT (\"マンモス\" AND NOT \"マムート\")"}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 9,465 件（X（旧Twitter）構成比 50.6%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "(\"マムート\" OR \"MAMMUT\") AND NOT (\"マンモス\" AND NOT \"マムート\")"}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（1,621 件） ÷ センチメント判定済みSNS投稿数（9,465 件 ＝ ポジティブ 1,621 ＋ ニュートラル 7,596 ＋ ネガティブ 248） × 100 = 17.1%（参考：ネガティブ 248 件 ÷ 9,465 件 = 2.6%。SNS総投稿数は 9,465 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "(\"マムート\" OR \"MAMMUT\") AND NOT (\"マンモス\" AND NOT \"マムート\")"}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（1,960 件・17.2%） + SNS投稿（9,465 件・82.8%） = 合計 11,425 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "(\"マムート\" OR \"MAMMUT\") AND NOT (\"マンモス\" AND NOT \"マムート\")"}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -833,7 +844,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -851,7 +862,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

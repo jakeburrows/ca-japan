@@ -22,7 +22,8 @@
     --radius: 14px;
     --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
   }
-  * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
   a { color: var(--brand); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -155,6 +156,17 @@
     .kpi-grid { grid-template-columns: 1fr; }
     .topbar-inner { flex-wrap: wrap; }
   }
+
+
+  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
+  .dept-name { font-size: 0.86rem; font-weight: 800; color: var(--brand-dark); margin-bottom: 6px; }
+  .dept-text { margin: 0; font-size: 0.86rem; color: #334155; }
+  .dept-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--brand-dark); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+  .hero-pill-dept { background: rgba(255,255,255,0.26); }
+  .note-small { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
+  @media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -177,20 +189,18 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-meta">
-      <span class="hero-pill">業界：清掃機器メーカー</span>
+      <span class="hero-pill hero-pill-dept">清掃機器メーカー｜ブランドマーケ／EC・リテール販促／広報・PR部門向け</span>
       <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（直近90日間）</span>
       <span class="hero-pill">データ：Meltwater MCP</span>
     </div>
     <h1>ケルヒャー ジャパン株式会社 メディア＆ソーシャル動向レポート</h1>
-    <p class="hero-lead">年末大掃除シーズン突入とともに11月23日週にSNS言及2,709件のピークを記録。実体験ビフォーアフター投稿が好意度24.5%を牽引。</p>
+    <p class="hero-lead">メディア報道 1,286件（最大 10/26週 215件）・SNS言及 13,193件（最大 11/23週 2,709件）。SNS好意度 24.5%、SNS言及の中心はX（旧Twitter）（12,083件）。</p>
   </div>
 </section>
 
 <main class="wrap">
-  
   <div class="section-title">要点（直近90日間の主要KPI・各カードの ⓘ で算出式を表示）</div>
   <section class="kpi-grid" aria-label="主要KPI">
-    
         <article class="kpi-card">
           <div class="kpi-head">
             <span class="kpi-label">メディア報道件数</span>
@@ -198,9 +208,9 @@
           </div>
           <div class="kpi-value">1,286件</div>
           <div class="kpi-sub">推定リーチ 119.4億</div>
-          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出詳細" hidden>
+          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出根拠" hidden>
             <div class="pop-title">メディア報道件数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のオンラインニュース・印刷・放送（news / broadcast）で検索条件に一致した記事・番組の総件数（doc count）。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（11,939,197,345）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のニュース・放送で検索条件に一致した記事・番組の総件数（doc count）＝1,286件。週次バケット14週の合計（1,286件）と一致。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（11,939,197,345）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -210,9 +220,9 @@
           </div>
           <div class="kpi-value">13,193件</div>
           <div class="kpi-sub">総エンゲージメント 119,360</div>
-          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出詳細" hidden>
+          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出根拠" hidden>
             <div class="pop-title">ソーシャル言及数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（119,360件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数＝13,193件。週次バケット14週の合計（13,193件）と一致。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（119,360件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -221,10 +231,10 @@
             <button type="button" class="info-btn" aria-label="ソーシャル好意度の算出方法" aria-expanded="false" data-info-target="pop-2">ⓘ</button>
           </div>
           <div class="kpi-value">24.5%</div>
-          <div class="kpi-sub">ポジ 3,234 / ネガ 6.3%</div>
-          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出詳細" hidden>
+          <div class="kpi-sub">ポジ 3,234件 / ネガ 6.3%</div>
+          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出根拠" hidden>
             <div class="pop-title">ソーシャル好意度の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ投稿数（3,234件）÷ センチメント判定総数（13,193件）× 100 ＝ 24.5%。<br><strong>内訳：</strong>ポジティブ 24.5%（3,234件）／ニュートラル 69.2%（9,123件）／ネガティブ 6.3%（836件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
+            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ3,234件 ÷ センチメント判定済み件数（ポジ3,234＋ニュートラル9,123＋ネガ836＝13,193件）× 100 ＝ 24.5%。<br><strong>内訳：</strong>ポジティブ 24.5%（3,234件）／ニュートラル 69.2%（9,123件）／ネガティブ 6.3%（836件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -232,11 +242,11 @@
             <span class="kpi-label">最大話題ピーク週</span>
             <button type="button" class="info-btn" aria-label="最大話題ピーク週の算出方法" aria-expanded="false" data-info-target="pop-3">ⓘ</button>
           </div>
-          <div class="kpi-value">09:00週</div>
-          <div class="kpi-sub">SNS 2,709件（メディア最大：09:00週 215件）</div>
-          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出詳細" hidden>
+          <div class="kpi-value">11/23週</div>
+          <div class="kpi-sub">SNS 2,709件（メディア最大：10/26週 215件）</div>
+          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出根拠" hidden>
             <div class="pop-title">最大話題ピーク週の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）からソーシャル言及数が最大となった週を抽出。最大週は 0:00+09:00週（2,709件、SNS全体の20.5%）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。</div>
+            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）のうち、ソーシャル言及数が最大の週を抽出。最大は 2026/11/23週（2,709件、SNS全体 13,193件の20.5%）。メディア報道の最大週は 2026/10/26週（215件）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。</div>
           </div>
         </article>
   </section>
@@ -247,29 +257,27 @@
     <button type="button" class="tab-btn" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">3. MCP活用＆年明けアクション</button>
   </nav>
 
-  <!-- TAB 1: MEDIA -->
   <section class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media">
     <div class="card">
       <h2>週次メディア報道推移（ニュース・放送）</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/10/26週 215件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-media-trend" role="img" aria-label="週次メディア報道推移チャート"></svg>
         <div class="chart-tooltip" id="tip-media"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>メディア論調（センチメント構成）</h2>
-        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳</p>
+        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳（判定済み 1,283件）</p>
         <div class="sent-bar" aria-label="メディアセンチメント比率">
           <div class="sent-seg-pos" style="width:5.4%"></div>
-          <div class="sent-seg-neu" style="width:94.2%"></div>
+          <div class="sent-seg-neu" style="width:94.4%"></div>
           <div class="sent-seg-neg" style="width:0.2%"></div>
         </div>
         <div class="sent-legend">
           <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>5.4%</strong>（69件）</span>
-          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>94.2%</strong>（1,211件）</span>
+          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>94.4%</strong>（1,211件）</span>
           <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>0.2%</strong>（3件）</span>
         </div>
         <div style="margin-top:16px">
@@ -277,17 +285,15 @@
           <div class="chips" id="media-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>主要掲載媒体ランキング</h2>
-        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体</p>
+        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体（配信元表記を統一して合算）</p>
         <div class="rank-list" id="media-sources"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>メディア分析の主要インサイト</h2>
-      <ul class="takeaways"><li>10月26日週にメディア215件のピーク。姫路城での迎春クリーン作戦や新春お年玉キャンペーン、Roomie・Note等のライフスタイル系媒体でのレビュー記事が露出を支えた。</li><li>メディア報道1,286件のうちポジティブ69件・ネガティブわずか3件。清掃文化・文化財保全などのCSR文脈と実用家電レビューが好意的に報道されている。</li><li>家電専門メディアだけでなくNote・Roomieなど生活者目線のWebメディアが上位を占め、購買検討層の検索接点となっている。</li></ul>
+      <h2>メディア分析の主要インサイト（ブランドマーケ／EC・リテール販促／広報・PR部門向け）</h2>
+      <ul class="takeaways"><li>メディア報道は90日間で1,286件、最大ピークは2026/10/26週の215件（報道全体の16.7%）。SNS言及の最大ピークは2026/11/23週の2,709件。</li><li>根拠欄には、ケルヒャー WV 2の窓掃除紹介、姫路城クリーン作戦、ダムでの高圧洗浄による壁画制作、年末のおすすめ日用品記事、購入満足度の高い家電としての紹介がある。</li><li>報道センチメントはポジティブ 5.4%（69件）／ニュートラル 94.4%（1,211件）／ネガティブ 0.2%（3件）。最も掲載が多かった媒体は「Note」（60件）。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-media-ev" aria-expanded="false" aria-controls="media-ev-panel">
           <span>根拠と事例を見る（実記事 5件）</span>
@@ -298,17 +304,15 @@
     </div>
   </section>
 
-  <!-- TAB 2: SOCIAL -->
   <section class="tab-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
     <div class="card">
       <h2>週次ソーシャル言及推移</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/11/23週 2,709件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-social-trend" role="img" aria-label="週次ソーシャル言及推移チャート"></svg>
         <div class="chart-tooltip" id="tip-social"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>ソーシャルセンチメント構成</h2>
@@ -328,17 +332,15 @@
           <div class="chips" id="social-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>プラットフォーム別シェア</h2>
         <p class="card-sub">言及数・エンゲージメントの多い主要SNSプラットフォーム</p>
         <div class="rank-list" id="social-platforms"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>広報・マーケティングへの示唆</h2>
-      <ul class="takeaways"><li>SNSは13,193件・約11.9万エンゲージメント。Instagramのリール動画（「2年放置した油汚れが落ちた」等）やXでの初購入報告が自然拡散のドライバー。</li><li>ポジティブ24.5%・ネガティブ6.3%。ネガティブ層に多い「静音性・収納場所・水跳ね」等の懸念点を拾い、製品選定ガイドやショート動画企画に活かすことでCVR向上に繋がる。</li></ul>
+      <h2>想定活用部門への示唆（ブランドマーケ／EC・リテール販促／広報・PR部門向け）</h2>
+      <ul class="takeaways"><li>SNS言及は90日間で13,193件、最大ピークは2026/11/23週の2,709件（SNS全体の20.5%）。X（旧Twitter）が12,083件（91.6%）で最多。</li><li>SNS事例には、スチームクリーナーのビフォーアフター紹介、購入者の満足投稿、カインズ公式によるモバイル高圧洗浄機の紹介、公式アカウントによる「推しぬい」掃除の提案、外壁清掃業者の施工事例がある。</li><li>SNSセンチメントはポジティブ 24.5%（3,234件）／ニュートラル 69.2%（9,123件）／ネガティブ 6.3%（836件）。想定活用部門：ブランドマーケ／EC・リテール販促／広報・PR部門。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-social-ev" aria-expanded="false" aria-controls="social-ev-panel">
           <span>根拠と事例を見る（実投稿 5件・個人名は匿名化済）</span>
@@ -349,26 +351,34 @@
     </div>
   </section>
 
-  <!-- TAB 3: MCP & ACTION -->
   <section class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
     <div class="card">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">清掃機器メーカー｜ブランドマーケ／EC・リテール販促／広報・PR部門向け　｜　直近90日間の実データ（メディア最大 2026/10/26週・SNS最大 2026/11/23週）に基づく部門別の活用ポイント</p>
+      <div class="dept-grid">
+        <div class="dept-card"><div class="dept-name">ブランドマーケティング部門</div><p class="dept-text">SNS言及は11/23週に最大2,709件。SNS好意度は24.5%。上位投稿はスチームクリーナー「SC 1 Multi &amp; Up」やモバイル高圧洗浄機の実使用レビューが中心で、年末の大掃除需要と重なる。</p></div>
+        <div class="dept-card"><div class="dept-name">EC・リテール販促部門</div><p class="dept-text">根拠欄には、カインズ・ヨドバシなど流通パートナーによるモバイル高圧洗浄機の紹介やキャンペーン、楽天大感謝祭・Amazonセールのおすすめ記事での掲載がある。販売パートナー経由の露出を商品別に把握する。</p></div>
+        <div class="dept-card"><div class="dept-name">広報・PR部門</div><p class="dept-text">メディア報道は10/26週に最大215件。窓用バキュームクリーナー「WV 2」の年末掃除紹介、姫路城の迎春清掃でのケルヒャー製掃除機の使用など、季節文脈での露出が見られる。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
       <h2>Meltwater MCP × 生成AI（Claude / ChatGPT）実践プロンプト例</h2>
-      <p class="card-sub">Meltwater MCPを接続したAIにそのまま聞くだけで、最新データに基づく分析・レポート化を数分で実行できます</p>
+      <p class="card-sub">部門別に、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです</p>
       <div class="prompt-grid">
-        
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 1</div>
-        <p class="prompt-text" id="mcp-p-0">直近90日間のケルヒャーに関するSNS投稿から、購入の決め手になった利用シーン（ベランダ・洗車・キッチン等）と購入前の懸念点（音・サイズ等）を整理して。</p>
+        <div><span class="dept-tag">【ブランドマーケティング向け】</span><div class="prompt-num">MCP活用例 1</div></div>
+        <p class="prompt-text" id="mcp-p-0">直近90日間のケルヒャーに関するSNS投稿を商品カテゴリ（高圧洗浄機・スチームクリーナー・窓用バキューム）ごとに分け、好意的な声と不満の声を整理して。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-0">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 2</div>
-        <p class="prompt-text" id="mcp-p-1">高圧洗浄機・スチームクリーナー領域で、ケルヒャーと競合他社（アイリスオーヤマ・マキタ等）の年末大掃除シーズンのSNS好意度と話題キーワードを比較して。</p>
+        <div><span class="dept-tag">【EC・リテール販促担当向け】</span><div class="prompt-num">MCP活用例 2</div></div>
+        <p class="prompt-text" id="mcp-p-1">ケルヒャー商品が紹介された流通・EC系メディア記事とSNS投稿を販売パートナー別にまとめ、年末商戦で反応が大きかった商品を教えて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-1">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 3</div>
-        <p class="prompt-text" id="mcp-p-2">2027年春の引っ越し・新生活・洗車シーズンに向けて、Instagram/Xで最もエンゲージメントが高い投稿フォーマットと訴求軸を3案作って。</p>
+        <div><span class="dept-tag">【広報・PR部向け】</span><div class="prompt-num">MCP活用例 3</div></div>
+        <p class="prompt-text" id="mcp-p-2">ケルヒャーに関する日本国内報道のうち、季節行事・地域清掃・コラボ企画など商品レビュー以外の文脈での露出を抽出し、広報企画のヒントをまとめて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-2">プロンプトをコピー</button>
       </div>
       </div>
@@ -376,16 +386,18 @@
 
     <div class="card">
       <h2>今後の注目点（2027年Q1に向けた優先ウォッチ項目）</h2>
-      <ul class="takeaways"><li>年末大掃除ピーク後の購入者レビュー（満足点・不満点）の抽出と製品別改善インサイト</li><li>春の新生活・花粉・洗車シーズンに向けたSNS動画施策のトレンド先読み</li><li>業務用・自治体清掃プロジェクト（CSR）のメディア波及効果の定量把握</li></ul>
+      <ul class="takeaways"><li>年末年始〜春の掃除シーズンに向けたSNS言及の推移</li><li>新生活シーズン前のスチームクリーナー・高圧洗浄機のレビュー傾向</li><li>流通パートナーのキャンペーンによる露出効果</li></ul>
     </div>
 
     <div class="card">
       <h2>調査方法と出典</h2>
       <table class="method-table">
-        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由でライブ集計）</td></tr>
+        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由で集計）</td></tr>
         <tr><th>集計期間</th><td>2026年9月25日 00:00 〜 2026年12月24日 23:59（JST・直近90日間）</td></tr>
         <tr><th>対象スコープ</th><td>日本市場・ブランド言及（直近90日間）</td></tr>
         <tr><th>検索条件（Boolean）</th><td><span class="code-pill">(&quot;ケルヒャー&quot; OR &quot;Kärcher&quot; OR &quot;Karcher&quot;)</span></td></tr>
+        <tr><th>週次の定義</th><td>週次バケットは月曜始まり（JST）。グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」。</td></tr>
+        <tr><th>根拠事例</th><td>根拠欄はブランドとの関連が確認できる実記事・実投稿から選定しています（期間内の話題量上位とは限りません）。</td></tr>
         <tr><th>プライバシー配慮</th><td>ソーシャル投稿事例における個人アカウント名はすべて「一般ユーザー」として匿名化しています。</td></tr>
       </table>
     </div>
@@ -396,8 +408,9 @@
   <div class="wrap">データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</div>
 </footer>
 
-<script id="report-data" type="application/json">{"slug": "karcher-japan", "company_ja": "ケルヒャー ジャパン株式会社", "company_en": "Kärcher Japan Co., Ltd.", "palette": {"primary": "#1A1A1A", "dark": "#111111", "accent": "#D4A800", "soft": "#FFFBE6", "ink": "#1A1A1A"}, "media": {"count": 1286, "reach": 11939197345, "sentiment": {"positive": 69, "neutral": 1211, "negative": 3, "unknown": 3}, "sentPct": {"pos": 5.4, "neu": 94.2, "neg": 0.2}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 12}, {"week": "0:00+09:00", "label": "09:00", "count": 66}, {"week": "0:00+09:00", "label": "09:00", "count": 33}, {"week": "0:00+09:00", "label": "09:00", "count": 73}, {"week": "0:00+09:00", "label": "09:00", "count": 89}, {"week": "0:00+09:00", "label": "09:00", "count": 215}, {"week": "0:00+09:00", "label": "09:00", "count": 114}, {"week": "0:00+09:00", "label": "09:00", "count": 109}, {"week": "0:00+09:00", "label": "09:00", "count": 143}, {"week": "0:00+09:00", "label": "09:00", "count": 78}, {"week": "0:00+09:00", "label": "09:00", "count": 67}, {"week": "0:00+09:00", "label": "09:00", "count": 151}, {"week": "0:00+09:00", "label": "09:00", "count": 89}, {"week": "0:00+09:00", "label": "09:00", "count": 47}], "sources": [{"name": "Note", "count": 60, "reach": 3566021968}, {"name": "Roomie", "count": 50, "reach": 74700469}, {"name": "みんなの経済新聞ネットワーク", "count": 48, "reach": 123016998}, {"name": "Excite エキサイト", "count": 35, "reach": 115527061}, {"name": "Infoseekニュース", "count": 34, "reach": 81955712}, {"name": "オールアバウト", "count": 29, "reach": 168537397}, {"name": "PR TIMES - Powered by Dow Jones", "count": 28, "reach": 51193451}, {"name": "iza：イザ！", "count": 27, "reach": 86851001}], "keyphrases": [{"phrase": "高圧洗浄機", "count": 399}, {"phrase": "洗浄技術", "count": 282}, {"phrase": "清掃機器", "count": 227}, {"phrase": "ケルヒャー ジャパン株式会社 お客様", "count": 225}, {"phrase": "清掃体験", "count": 172}, {"phrase": "ケルヒャー ジャパンwebサイト", "count": 133}, {"phrase": "床洗浄機", "count": 130}, {"phrase": "洗浄アート", "count": 128}], "evidence": [{"title": "世界遺産・姫路城で迎春準備 自衛隊が出動、「クリーン作戦」を城内全域に展開", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "兵庫県姫路市の世界文化遺産・姫路城で22日、陸上自衛隊姫路駐屯地の隊員らによる「クリーン作戦」が行われた。城内全域に展開し、城郭の壁や石垣、堀などの清掃作業に当たって迎春準備を整えた。 訓練と地域貢献の一環として、同駐屯地が昭和51年から続けている恒例行事。隊員約400人をはじめ、車両約50両やボー…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/02902692874249d084b7a42978afb08667e8898b"}, {"title": "星野リゾート宿泊ギフト券やポータブル電源などが限定131人に当たる！「新春お年玉キャンペーン」を「くるまのニュース」が開催（株式会社メディア・ヴァーグ）", "source": "Yahoo!ニュース Japan", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "クルマやバイクに関する多彩な情報を毎日提供している自動車総合ウェブメディア「くるまのニュース」（株式会社メディア・ヴァーグ運営）は、豪華賞品が計131人に当たる「くるまのニュース会員限定 2027新春お年玉キャンペーン」を実施します。 賞品は、星野リゾート宿泊ギフト券やポータブル電源などで、応募期間…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/f16ef911c13b2548e4c2c436cadc2d533acd38a7"}, {"title": "星野リゾート宿泊ギフト券やポータブル電源などが限定131人に当たる！「新春お年玉キャンペーン」を「くるまのニュース」が開催", "source": "オリコン  -  ORICON NEWS", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "クルマやバイクに関する多彩な情報を毎日提供している自動車総合ウェブメディア「くるまのニュース」（株式会社メディア・ヴァーグ運営）は、豪華賞品が計131人に当たる「くるまのニュース会員限定 2027新春お年玉キャンペーン」を実施します。\n\n賞品は、星野リゾート宿泊ギフト券やポータブル電源などで、応募期…", "reach": 37566893, "url": "https://beauty.oricon.co.jp/pressrelease/3148419/"}, {"title": "いよいよこの時期が来ましたがな。仕事納めよりも大変な大掃除や……窓掃除に｜ケルヒャー WV 2 Black Edition", "source": "Note", "date": "2026/12/17", "sentiment": "neutral", "excerpt": "※本記事には広告が含まれています。Amazonのアソシエイトとして、男の鉄板モノ図鑑は適格販売により収入を得ています。商品画像はAI生成です。\n\nいよいよこの時期が来ましたがな、仕事納めよりも大変な大掃除や……。\n\nいやもう、年末いうたら色々ありますやん。 挨拶まわりや、忘年会や、今年中に終わらせな…", "reach": 58429815, "url": "https://note.com/rejimae_lounge/n/na09e260c7094"}, {"title": "【年内ラスト】Amazonクリスマスセール開幕！4年ぶりの喉風邪から学んだ「備え＆狙い目厳選まとめ」", "source": "Note", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "# 【年内ラスト】Amazonクリスマスセール開幕！4年ぶりの喉風邪から学んだ「備え＆狙い目厳選まとめ」\n\n年内ラストの大型セール「Amazonクリスマスセール」がやってきました。\n\n今回のカズチャンネルさんの動画は、単なるセール紹介にとどまらず、**「実は4年ぶりに喉風邪をひいてしまった」**とい…", "reach": 58429815, "url": "https://note.com/10p10/n/n08f88a23fd91"}]}, "social": {"count": 13193, "engagement": 119360, "reach": 643023624, "sentiment": {"positive": 3234, "neutral": 9123, "negative": 836, "unknown": 0}, "sentPct": {"pos": 24.5, "neu": 69.2, "neg": 6.3}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 346}, {"week": "0:00+09:00", "label": "09:00", "count": 735}, {"week": "0:00+09:00", "label": "09:00", "count": 826}, {"week": "0:00+09:00", "label": "09:00", "count": 1165}, {"week": "0:00+09:00", "label": "09:00", "count": 641}, {"week": "0:00+09:00", "label": "09:00", "count": 489}, {"week": "0:00+09:00", "label": "09:00", "count": 749}, {"week": "0:00+09:00", "label": "09:00", "count": 455}, {"week": "0:00+09:00", "label": "09:00", "count": 838}, {"week": "0:00+09:00", "label": "09:00", "count": 2709}, {"week": "0:00+09:00", "label": "09:00", "count": 1052}, {"week": "0:00+09:00", "label": "09:00", "count": 1576}, {"week": "0:00+09:00", "label": "09:00", "count": 1139}, {"week": "0:00+09:00", "label": "09:00", "count": 473}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 12083, "engagement": 63238}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 421, "engagement": 0}, {"key": "youtube", "name": "YouTube", "count": 257, "engagement": 8449}, {"key": "instagram", "name": "Instagram", "count": 191, "engagement": 47457}, {"key": "bluesky", "name": "Bluesky", "count": 122, "engagement": 203}, {"key": "social_blogs", "name": "ブログ", "count": 96, "engagement": 0}, {"key": "social_reviews", "name": "レビュー", "count": 14, "engagement": 0}], "keyphrases": [{"phrase": "高圧洗浄機", "count": 2396}, {"phrase": "ケルヒャー", "count": 1474}, {"phrase": "コラボレーション", "count": 1244}, {"phrase": "リバースグラフィティ", "count": 1205}, {"phrase": "手のひらサイズ", "count": 833}, {"phrase": "フォロー ②", "count": 780}, {"phrase": "応募方法", "count": 771}, {"phrase": "お送り", "count": 768}], "evidence": [{"platform": "Instagram", "author": "一般ユーザー", "date": "2026/11/08", "sentiment": "neutral", "engagement": 14892, "excerpt": "⁡特別クーポンはハイライトへ！ ⁡ さすがケルヒャー😳✨ 2年放置したギトギト油汚れも 100℃の高温スチームと圧倒的パワーで スルスル落ちて新品のように🥹 ⁡ キッチン、洗面所、お風呂、リビング、窓掃除まで 一台で何役！？ってほど家中使えるのが本当に便利🤝 ⁡ 動画では撮りきれてないけど なんとシャツのシワまでとれる…", "url": "https://www.instagram.com/reel/DfeYI5uT4W5/"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/17", "sentiment": "neutral", "engagement": 4705, "excerpt": "人生で一度は使ってみたいと思っていた「ケルヒャー」を、ついに購入。コンパクトなガンタイプ。 これがもう、本当に買ってよかった🤭 ベランダ、窓のサッシ、網戸、風呂場、自転車など、手当たり次第にケル＆ヒャーしまくる。 もっとケルしたいし、もっとヒャーしたいのに、もうケルする場所もヒャーする物も残っていないのが目下の悩みです…", "url": "https://x.com/seeeeeeeeeeeeno/status/2122646266832392620"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/11/21", "sentiment": "neutral", "engagement": 3866, "excerpt": "どっちが好き？ぜひコメントで教えてください！ どこでも使えるケルヒャーモバイル高圧洗浄機シリーズ！ ■モバイルシリーズの特徴 ・電源不要でどこでも使える！ ・水源も不要（容器にためた水でOK） ・セットが簡単ですぐに使える ・収納もコンパクトでかさばらない！ ■ OC Handy Compact（ハンディエア） 軽量コ…", "url": "https://www.instagram.com/reel/Df_PA86zBZg/"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/12/17", "sentiment": "positive", "engagement": 3435, "excerpt": "お得なクーポンを送ります🎁 気になる方は 「おでん」or「お鍋」？ どちらが好きかコメントで教えてね！ 5%OFFクーポンコードを DMでお送りします♡ それなりにキレイは保っているし 大掃除をしなくてもいいと思ってた なのに 汚れが落ちていくのが面白くて 気づけば家中を掃除してた😂 今回使ったのは ケルヒャーのスチー…", "url": "https://www.instagram.com/reel/DhDZ2HMT3OL/"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/19", "sentiment": "positive", "engagement": 2635, "excerpt": "QT @KarcherJapan: まさかのケルヒャージャパン様からのコメント😱 ありがとうございます！！ そして、けるひゃとうございます！！ http ://t.co/p6Onr85g5D ; ご愛用いただきありがとうございます！ 『壇蜜』、愛読しております。 もうケルする場所もヒャーする物も残っていないということで…", "url": "https://x.com/seeeeeeeeeeeeno/status/2123349142764413189"}]}}</script>
+<script id="report-data" type="application/json">{"slug": "karcher-japan", "company_ja": "ケルヒャー ジャパン株式会社", "company_en": "Kärcher Japan Co., Ltd.", "palette": {"primary": "#1A1A1A", "dark": "#111111", "accent": "#D4A800", "soft": "#FFFBE6", "ink": "#1A1A1A"}, "media": {"count": 1286, "reach": 11939197345, "sentiment": {"positive": 69, "neutral": 1211, "negative": 3, "unknown": 3}, "sentimentDenominator": 1283, "sentPct": {"pos": 5.4, "neu": 94.4, "neg": 0.2}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 12}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 66}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 33}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 73}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 89}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 215}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 114}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 109}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 143}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 78}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 67}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 151}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 89}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 47}], "sources": [{"name": "Note", "count": 60, "reach": 3566021968}, {"name": "Roomie", "count": 50, "reach": 74700469}, {"name": "みんなの経済新聞ネットワーク", "count": 48, "reach": 123016998}, {"name": "Excite エキサイト", "count": 35, "reach": 115527061}, {"name": "Infoseekニュース", "count": 34, "reach": 81955712}, {"name": "オールアバウト", "count": 29, "reach": 168537397}, {"name": "PR TIMES", "count": 28, "reach": 51193451}, {"name": "iza：イザ！", "count": 27, "reach": 86851001}], "keyphrases": [{"phrase": "高圧洗浄機", "count": 399}, {"phrase": "洗浄技術", "count": 282}, {"phrase": "清掃機器", "count": 227}, {"phrase": "ケルヒャー ジャパン株式会社 お客様", "count": 225}, {"phrase": "清掃体験", "count": 172}, {"phrase": "ケルヒャー ジャパンwebサイト", "count": 133}, {"phrase": "床洗浄機", "count": 130}, {"phrase": "洗浄アート", "count": 128}], "evidence": [{"title": "いよいよこの時期が来ましたがな。仕事納めよりも大変な大掃除や……窓掃除に｜ケルヒャー WV 2 Black Edition", "source": "Note", "date": "2026/12/17", "sentiment": "neutral", "excerpt": "記事は、ケルヒャーの窓用バキュームクリーナー「WV 2 Black Edition」を年末の窓掃除に役立つ道具として紹介する。ガラスや鏡、浴室、結露などの水分を吸い取り、水ダレや拭き跡を減らせる。コードレスで連続使用約35分、本体約0.6kg、幅280mmと170mmのヘッドが付属する。汚れを浮かせる作業は必要で、平らな面向けだが、日常の…", "url": "https://note.com/rejimae_lounge/n/na09e260c7094"}, {"title": "2026年、買ってよかったガジェット・家電7つ。PLAUD、Osmo Action 6、ケルヒャーまで", "source": "Note", "date": "2026/12/19", "sentiment": "neutral", "excerpt": "著者が2026年に使い続けてよかった道具を紹介し、家電ではケルヒャーの小型高圧洗浄機「OC 5 Handy CB」を選んだ。水道ホースが届かないベランダでも、バケツやペットボトルの水を使って手軽に掃除できるという。ランキング上位のApple製品以外に、PLAUD、Osmo Action 6、DJI Mic Mini、Osmo Pocket…", "url": "https://note.com/takk_/n/n145e34ed4677"}, {"title": "世界遺産・姫路城で迎春準備 自衛隊が出動、「クリーン作戦」を城内全域に展開", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "姫路城で陸上自衛隊姫路駐屯地の隊員約400人が恒例の「クリーン作戦」を行い、城壁や石垣、堀を清掃して迎春準備を整えた。車両約50両とボート12隻も使い、普段は近づきにくい場所の草木やごみを除去した。大天守では、独ケルヒャー製の背負い式掃除機が初めて使われ、1年分の汚れやほこりを落とした。", "url": "https://news.yahoo.co.jp/articles/02902692874249d084b7a42978afb08667e8898b"}, {"title": "【楽天大感謝祭】年末に買っておきたい日用品・便利グッズおすすめ10選", "source": "Note", "date": "2026/12/19", "sentiment": "neutral", "excerpt": "楽天大感謝祭（12月19日20時〜24日1時59分）のおすすめ日用品・便利グッズ10選として、ケルヒャーの高圧洗浄機K2サイレント（25,480円〜）などを紹介。玄関やベランダ、車の外回りの大掃除に役立ち、音を抑えた設計でマンションでも使いやすいとしています。セールは12月20日が最もお得で、買いまわりは1ショップ税込1,000円以上、上…", "url": "https://note.com/kurashi_jikken1/n/nd54dc73faefb"}, {"title": "#11 ゴジラとダムカード｜「消えていく巨大ゴジラ」とその記録になったトレカ", "source": "Note", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "佐賀県の「ゴジラ対サガ」企画では、ケルヒャーの高圧洗浄で岩屋川内ダムの50年分の汚れを落とし、巨大なゴジラ壁画を制作した。高さ約60mの壁画は2024年11月22日に完成し、約2か月で21,696人が訪れた。現地配布の記念ダムカードは、完成前の予想図を載せたVer.1.0と、完成後の実写を載せ、誤植や堤頂長も修正したVer.2.0がある。…", "url": "https://note.com/plus_tc/n/n23f4224f44eb"}], "peak": {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 215}}, "social": {"count": 13193, "engagement": 119360, "reach": 643023624, "sentiment": {"positive": 3234, "neutral": 9123, "negative": 836, "unknown": 0}, "sentimentDenominator": 13193, "sentPct": {"pos": 24.5, "neu": 69.2, "neg": 6.3}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 346}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 735}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 826}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 1165}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 641}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 489}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 749}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 455}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 838}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 2709}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 1052}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 1576}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 1139}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 473}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 12083, "engagement": 63238}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 421, "engagement": 0}, {"key": "youtube", "name": "YouTube", "count": 257, "engagement": 8449}, {"key": "instagram", "name": "Instagram", "count": 191, "engagement": 47457}, {"key": "bluesky", "name": "Bluesky", "count": 122, "engagement": 203}, {"key": "social_blogs", "name": "ブログ", "count": 96, "engagement": 0}, {"key": "social_reviews", "name": "レビュー", "count": 14, "engagement": 0}], "keyphrases": [{"phrase": "高圧洗浄機", "count": 2396}, {"phrase": "ケルヒャー", "count": 1474}, {"phrase": "コラボレーション", "count": 1244}, {"phrase": "リバースグラフィティ", "count": 1205}, {"phrase": "手のひらサイズ", "count": 833}, {"phrase": "お送り", "count": 768}, {"phrase": "当選者", "count": 765}, {"phrase": "x限定", "count": 757}], "evidence": [{"platform": "Instagram", "author": "一般ユーザー", "date": "2026/11/08", "sentiment": "neutral", "engagement": 14892, "excerpt": "特別クーポンはハイライトへ！ さすがケルヒャー😳✨ 2年放置したギトギト油汚れも 100℃の高温スチームと圧倒的パワーで スルスル落ちて新品のように🥹 キッチン、洗面所、お風呂、リビング、窓掃除まで 一台で何役！？ってほど家中使えるのが本当に便利🤝 動画では撮りきれてないけど なんとシャツのシワまでとれる優れもの！！ コンパクトだから収納も使いやすさも抜群◎…", "url": "https://www.instagram.com/reel/DfeYI5uT4W5/"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/17", "sentiment": "neutral", "engagement": 4705, "excerpt": "人生で一度は使ってみたいと思っていた「ケルヒャー」を、ついに購入。コンパクトなガンタイプ。 これがもう、本当に買ってよかった🤭 ベランダ、窓のサッシ、網戸、風呂場、自転車など、手当たり次第にケル＆ヒャーしまくる。 もっとケルしたいし、もっとヒャーしたいのに、もうケルする場所もヒャーする物も残っていないのが目下の悩みです。 ケルヒャーッハッハッハッハ🤣", "url": "https://x.com/seeeeeeeeeeeeno/status/2122646266832392620"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/11/21", "sentiment": "neutral", "engagement": 3866, "excerpt": "どっちが好き？ぜひコメントで教えてください！ どこでも使えるケルヒャーモバイル高圧洗浄機シリーズ！ ■モバイルシリーズの特徴 ・電源不要でどこでも使える！ ・水源も不要（容器にためた水でOK） ・セットが簡単ですぐに使える ・収納もコンパクトでかさばらない！ ■ OC Handy Compact（ハンディエア） 軽量コンパクトで折りたたむと手のひらサイズに収…", "url": "https://www.instagram.com/reel/Df_PA86zBZg/"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/12/17", "sentiment": "positive", "engagement": 3435, "excerpt": "お得なクーポンを送ります🎁 気になる方は 「おでん」or「お鍋」？ どちらが好きかコメントで教えてね！ 5%OFFクーポンコードを DMでお送りします♡ それなりにキレイは保っているし 大掃除をしなくてもいいと思ってた なのに 汚れが落ちていくのが面白くて 気づけば家中を掃除してた😂 今回使ったのは ケルヒャーのスチームクリーナー 「SC 1 Multi &…", "url": "https://www.instagram.com/reel/DhDZ2HMT3OL/"}, {"platform": "X（旧Twitter）", "author": "ケルヒャー ジャパン公式アカウント", "date": "2026/12/13", "sentiment": "positive", "engagement": 1791, "excerpt": "丸洗いしにくい大切な「ぬい」も、「蒸気のケルヒャー」におまかせ👌洗剤を使わず除菌＆消臭できて、すぐ乾く！ フワフワの仕上がりに、ヴィヴィくんも大満足🙌 今年お出かけを頑張った推しぬい、年末にキレイにしませんか？🧸 #ケルヒャー #スチームクリーナー #ぬい活 #ヴィヴィくん #大掃除", "url": "https://x.com/KarcherJapan/status/2131924568134599027"}], "peak": {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 2709}}}<\/script>
 <script>
+
 (function() {
   const DATA = JSON.parse(document.getElementById("report-data").textContent);
 
@@ -499,7 +512,7 @@
         const idx = Number(c.getAttribute("data-idx"));
         const p = pts[idx];
         const share = total > 0 ? ((p.d.count / total) * 100).toFixed(1) : "0.0";
-        tip.innerHTML = esc(p.d.week) + "週：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
+        tip.innerHTML = esc(p.d.weekLabel) + "：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
         const rect = svg.getBoundingClientRect();
         const leftPct = p.x / W;
         const leftPx = Math.min(Math.max(leftPct * rect.width - 70, 8), Math.max(8, rect.width - 210));
@@ -620,6 +633,7 @@
     });
   });
 })();
-</script>
+
+<\/script>
 </body>
 </html>

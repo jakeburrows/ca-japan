@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>自動車・EVメーカー</span>
+      <span>EV・輸入自動車メーカー｜広報・PR／ブランドマーケ・販売店／リスク管理・渉外部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">8,963<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-11-30（965 件）</div>
+      <div class="kpi-note">ピーク週：2026/11/30（965 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">145,437<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（85.3%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">5.4<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 7,844 件 / ネガティブ 14.5%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">154,400<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 5.8% ／ Social 94.2%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 8,963 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 8,954 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）。判定対象外 10 件は除外</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:2.2%;background:var(--pos)" title="ポジティブ 2.2%"></span>
           <span style="width:96.8%;background:var(--neu)" title="ニュートラル 96.8%"></span>
@@ -338,16 +344,16 @@ html, body {
         </div>
         <div class="legend">
           <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 2.2%（194件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 96.8%（8,680件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 96.8%（8,670件）</span>
           <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 1.0%（90件）</span>
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 8,963 件のオンライン報道を確認。最大ピークは 2026-11-30 週の 965 件（週平均 640 件の約 1.5 倍）でした。</li>
-<li>主要掲載媒体のトップは「Yahoo!ニュース Japan」（564 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 2.2%（194 件）・ニュートラル 96.8%・ネガティブ 1.0%（90 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 8,963 件。最大ピークは 2026/11/30週の 965 件で、「中国車が39か国で『日本車超え』」（12/1）、「世界で普及『コネクテッドカー』とは？米議会“中国車排除”法案採決へ」（12/4）、「BYDなど中国EVメーカーへの欧州規制強化」「日本市場でのBYDの存在感と課題」など、中国勢の海外シェア拡大と安全保障の論点が重なりました。</li>
+<li>主要掲載媒体は「Yahoo!ニュース Japan」（564 件）、「MSN Japan」（504 件）、「Infoseekニュース」（382 件）、「dメニューニュース」（377 件）など大手ニュース配信が中心。製品面では軽EV「RACCO」の日本専用設計・価格（10/3）、社長による「バッテリーむき出し」発言への回答（10/6）、北海道初のサテライト店舗「BYD AUTO 旭川」（10/2）などが報じられています。</li>
+<li>報道センチメントはポジティブ 2.2%（194 件）・ニュートラル 96.8%（8,670 件）・ネガティブ 1.0%（90 件）。中国車全般への安全保障・規制論調が自社報道に流れ込みやすいため、広報・PR部門は「BYD Auto Japan」固有の話題（RACCO、販売網、補助金）と業界論調を分けて評価するのが適切です。</li>
+</ul>
       </div>
     </div>
 
@@ -372,7 +378,7 @@ html, body {
           <div class="hbar-val">382 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="smt.docomo.ne.jp">smt.docomo.ne.jp</div>
+          <div class="hbar-label" title="dメニューニュース">dメニューニュース</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:66.8%"></div></div>
           <div class="hbar-val">377 件</div>
         </div>
@@ -400,7 +406,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">電気自動車</span>
 <span class="tag">中国製</span>
@@ -424,48 +430,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-06 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/10/06 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">「バッテリーむき出しって本当？」BYD日本法人の社長が、軽EV「ラッコ」の“炎上ネタ”に答えた</div>
               <p class="doc-excerpt">BYD Auto Japanの東福寺厚樹社長に、中国専用開発の軽EV「ラッコ」を巡るSNSの批判や疑問を聞いた記事。東福寺氏は当初、販売網や海外展開の難しさから軽参入に反対したが、王伝福総裁が日本での軽の需要を実感し、開発を決めた。批判の主な論点はバッテリー火災や浸水時の安全性、低い最低地上高、情報流出、開発経緯、記事の広告性など。</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/c941c4eb3a8f39c24a8793e42b95e9dd97bbae8b" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-02 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">補助金減額の逆風でも死角なし!? 大幅刷新の新型EV「BYD ATTO 3 EX」が後輪駆動化でガチすぎる</div>
-              <p class="doc-excerpt">BYD Auto Japanは9月29日、大幅刷新した電動SUV「BYD ATTO 3 EX」を発売。価格は後輪駆動が437万円、四輪駆動が487万3000円で、両車のCEV補助金は15万円。新プラットフォームとCTB技術を採用し、航続距離は後輪駆動モデルで620km、四輪駆動で550kmに伸びた。国内販売は補助金減額の影響で前年同期比32％減の1427台だが、PHEV「SEALION 6」や軽EV「RACCO」が好調で、同社は新型車投</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/9b37f2a9a2d415de28671915293572a54cede1c5" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-09-30 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">たった半年で激変！ インドネシアで進む「日本車包囲網」……定点観測でわかった中国ブランドの猛追</div>
-              <p class="doc-excerpt">ジャカルタでの定点観測では、半年ほどでブルーバードタクシーの主力が現行型に入れ替わり、中国系ブランド車の存在感も増していた。中国系で販売首位のBYDに加え、価格競争力のあるチェリーや、複数のチェリー系ブランド、ビンファストの小型BEVも目立つ。一方、インドネシア全体では日本車が依然強いものの、都市部では多様なニーズを捉える中国メーカーが追い上げており、日本車はユーザーの要望を十分に反映できていないとの指摘もある。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/de761b51d036975f68cf9c1e461915c215b8e34e" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-03 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/10/03 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">BYD初の軽EV「RACCO」｜日本専用設計の特徴や価格、販売状況</div>
               <p class="doc-excerpt">BYD初の軽EV「RACCO」は、日本の軽自動車規格に合わせて専用開発された前輪駆動の軽乗用EVで、2026年7月28日に国内販売を開始した。スーパートールボディと両側電動スライドドアを備え、ブレードバッテリーやCTB技術を採用。3グレードを展開し、価格は214万5,000円から、一充電走行距離は210～320km。日常の買い物や送迎など、日本の軽自動車ユーザーの使い方を踏まえて設計されている。</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/197e9787a04ec499bec4af6f21b16e5cef16ed30" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-02 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/10/02 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">BYD、北海道初のサテライト店舗「BYD AUTO 旭川」を10月17日オープン</div>
-              <p class="doc-excerpt">BYD Auto Japanの正規ディーラー、D＆D Import Japanは10月17日、北海道初のBYDサテライト店舗「BYD AUTO 旭川」をオープンする。旭川駅から徒歩約4分の中心市街地に位置し、木目調のショールームを備える。『ATTO 3 EX』『RACCO』『シーライオン6』などを展示し、EVに詳しいスタッフが商談・試乗を受け付ける。整備は「BYD Academy」を修了したサービススタッフが担当する。</p>
+              <p class="doc-excerpt">BYD Auto Japanの正規ディーラー、D＆D Import Japanは10月17日、北海道初のBYDサテライト店舗「BYD AUTO 旭川」をオープンする。旭川駅から徒歩約4分の中心市街地に位置し、木目調のショールームを備える。『ATTO 3 EX』『RACCO』『シーライオン6』などを展示し、EVに詳しいスタッフが商談・試乗を受け付ける。整備は「BYD Academy」を修了したサ…</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/ed0a6de68cf30879202030baea0314bb59865fb9" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/10/02 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">補助金減額の逆風でも死角なし!? 大幅刷新の新型EV「BYD ATTO 3 EX」が後輪駆動化でガチすぎる</div>
+              <p class="doc-excerpt">BYD Auto Japanは9月29日、大幅刷新した電動SUV「BYD ATTO 3 EX」を発売。価格は後輪駆動が437万円、四輪駆動が487万3000円で、両車のCEV補助金は15万円。新プラットフォームとCTB技術を採用し、航続距離は後輪駆動モデルで620km、四輪駆動で550kmに伸びた。国内販売は補助金減額の影響で前年同期比32％減の1427台だが、PHEV「SEALION 6」や…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/9b37f2a9a2d415de28671915293572a54cede1c5" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/12/02 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">【ヤフコメで話題】「BYDなど中国EVメーカーへの欧州規制強化」「日本市場でのBYDの存在感と課題」 - 世界自動車市場の勢力図に変化</div>
+              <p class="doc-excerpt">なにがあった？ BYDをはじめとする中国EVメーカーへの欧州連合（EU）の規制強化について、Yahoo!ニュースのコメント欄で話題になっています。 コメントでは、EUが中国製EVの台頭に脅威を感じているとの見方や、保護主義的な政策が欧州市場での競争環境を大きく変えているという意見が見られます。日本や韓国の自動車メーカーにも影響が及ぶとの指摘もありました。 一方で、日本市場に…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/5451bfdb01150a790a96a5db460c630fed57f0f5" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +482,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-12-07 週（25,486 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/12/07週（25,486 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +490,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 145,437 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 145,440 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）。判定対象外 1 件は除外</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:5.4%;background:var(--pos)" title="ポジティブ 5.4%"></span>
           <span style="width:80.1%;background:var(--neu)" title="ニュートラル 80.1%"></span>
@@ -492,12 +498,13 @@ html, body {
         </div>
         <div class="legend">
           <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 5.4%（7,844件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 80.1%（116,494件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 80.1%（116,493件）</span>
           <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 14.5%（21,103件）</span>
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">90日間でメディア報道約9,000件・SNS投稿14万件超と圧倒的な注目度を集める一方、SNSネガティブ比率が14.5%と高く、軽EV「ラッコ」や中国製EV全般への先入観・議論が拡散しやすい構造です。報道とSNSの乖離を定量把握し、試乗評価や社長インタビュー等のポジティブ文脈を増幅する広報設計が重要です。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 145,437 件。最多は 2026/12/07週の 25,486 件で、「BYDラッコの認証不備による出荷停止」や、TBS「報道特集」のBYD特集への賛否、BYD製EVのブレーキ故障に関する海外事例の拡散が重なった週です。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNS頻出語には「出荷停止」「ラッコ」「車載カメラ」「エンジンルーム」「出火元」が含まれ、製品・品質・安全保障への懸念が目立ちます。一方で「日本カー・オブ・ザ・イヤーでラッコに1位票」「日本メーカーが軽自動車を分解・研究」といった投稿もあり評価は二極化しています。リスク管理部門は出荷停止・認証の話題の沈静化状況を、ブランドマーケ部門はRACCOの価格・デザイン評価を分けて追うのが有効です。</p>
       </div>
     </div>
 
@@ -532,7 +539,7 @@ html, body {
           <div class="hbar-val">350 件 (0.2%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">231 件 (0.2%)</div>
         </div>
@@ -542,7 +549,7 @@ html, body {
           <div class="hbar-val">43 件 (0.0%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">little_red_book</div>
+          <div class="hbar-label">RED（小紅書）</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">22 件 (0.0%)</div>
         </div>
@@ -550,7 +557,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">中国製</span>
 <span class="tag">中国車</span>
@@ -576,48 +583,43 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-23 · X（旧Twitter） · 一般ユーザー · ENG 24,399</span>
+                <span class="doc-meta">2026/12/13 · X（旧Twitter） · 一般ユーザー · ENG 4,427</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">保守速は、米軍が嘉手納基地でBYD車の進入を全面禁止したと投稿。中国製EVを「動く監視カメラ」とみなし、BYDなどを警戒する流れだと主張している。投稿によれば、米国防総省の1260HリストにはNIOなど他の中国系EVメーカーも追加されている。</p>
-              <a class="doc-link" href="https://x.com/hoshusokuhou/status/2113488732229878258" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">BYDラッコは発売後、前照灯の認証手続き不備が判明して出荷停止となり、再試験後も承認が得られず、機能を削った仕様の出荷手続きも確認中。東福寺社長は12月9日に停止を認め、再開は2027年1月以降の見通しとした。投稿者は、日本の認証対応を甘く見ていたと批判し、BYDの日本参入時期と国交大臣ポストの歴史を結びつけている。</p>
+              <a class="doc-link" href="https://x.com/AsianLife13/status/2131895427964539167" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-26 · X（旧Twitter） · 一般ユーザー · ENG 21,310</span>
+                <span class="doc-meta">2026/12/13 · X（旧Twitter） · 一般ユーザー · ENG 4,811</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">投稿者は、停車・充電していないBYD HANから出火した事故について、消防報告書はエンジンルームを出火元とし、配線故障の可能性を排除できないと指摘した一方、BYD側は賠償に応じず裁判で対応すると説明。こうした事故の実情を取材せず、BYDの軽自動車参入から日本勢が学べるかと報じる日経を批判している。</p>
-              <a class="doc-link" href="https://x.com/kakuyokusyugi/status/2103745010630025515" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">経済評論家の渡邉哲也氏は、出荷停止中の特集を「ひどい」「提灯特集」と批判。TBS「報道特集」が中国EVの日本投入やBYDの軽EV「RACCO」を取り上げ、分解調査で「完全に日本を追い越しているところも」と報じたことに反発した。</p>
+              <a class="doc-link" href="https://x.com/daitojimari/status/2131972686217945247" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-07 · X（旧Twitter） · 一般ユーザー · ENG 15,074</span>
+                <span class="doc-meta">2026/12/07 · X（旧Twitter） · 一般ユーザー · ENG 4,106</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">宮前葵は、他社の新車を分解して研究するのは自動車メーカーの通常の取り組みだと説明し、ドイツの「クリーンディーゼル」を分解したところ新技術がなかったという逸話を紹介。さらに、日本メーカーがBYDの軽自動車を研究所で分解し、技術者が驚いたとの投稿を引用し、日本メーカーが中国の技術を模倣する時代が近いと述べている。</p>
-              <a class="doc-link" href="https://x.com/AOIKEN72/status/2129827501610582145" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">投稿は、BYDの軽自動車を日本の自動車メーカーが分解・研究し、技術者がその技術に驚いたとする内容を紹介している。日本メーカーが将来BYDの技術を取り入れる可能性を示唆し、「撤退前夜のようだ」という反応も添えている。</p>
+              <a class="doc-link" href="https://x.com/jigokumeido/status/2129671580095807738" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-28 · X（旧Twitter） · 一般ユーザー · ENG 15,040</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
-              </div>
-              
-              <p class="doc-excerpt">桜子は、報道特集がBYDを称賛し、元日産の技術者が日本メーカーを脅かすほど優れていると語ったことに不快感を示した。TBSが日本で中国車を売りたいのかと疑問を呈している。</p>
-              <a class="doc-link" href="https://x.com/mintia66/status/2126613357570736489" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-11-26 · X（旧Twitter） · 一般ユーザー · ENG 14,287</span>
+                <span class="doc-meta">2026/12/07 · X（旧Twitter） · 一般ユーザー · ENG 3,495</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">アルゼンチンの整備士が、中国車は約2万ドルで販売するため素材費を削っていると主張する動画が話題になっている。動画では、衝突痕のない車のスタビライザーが走行7万kmで折れた例を紹介し、素材品質の低さが原因だと説明する。投稿者はこの批判をBYDなどの日本市場での展開にも結び付け、購入を勧められないと主張している。また、日本の車両安全規制が中国製車両を認める一方、テスラ・サイバートラックを公道走行不可としていることにも疑問を呈している。</p>
-              <a class="doc-link" href="https://x.com/ev0123456789/status/2125767592216592862" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">2026年の「日本カー・オブ・ザ・イヤー」で、BYDのラッコに1位票を投じたのは渡辺陽一郎氏と金子浩久氏の2人だった。</p>
+              <a class="doc-link" href="https://x.com/sasasanosasayan/status/2129879395469074579" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/12/07 · X（旧Twitter） · 一般ユーザー · ENG 3,373</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
+              </div>
+              <p class="doc-excerpt">BYDのラッコは出荷停止となり販売目標にも届かない一方、スズキのeスカイは目標の4倍を達成。投稿者は、ラッコの先進性がかえって伸び悩みにつながり、ユーザーは高度な自動運転や高性能バッテリーより「電気で動くアルト」のような車を求めていたのではないかと述べています。</p>
+              <a class="doc-link" href="https://x.com/MicasaTrading/status/2129876429295047139" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
     </div>
@@ -631,41 +633,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="軽EV「ラッコ」や「ATTO 3」「シーライオン」に関する直近90日間のSNSネガティブ投稿を、安全性・価格・地政学・充電インフラの4軸で分類し構成比を出して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【広報・PR部向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="BYDの軽EV「RACCO」の出荷停止・認証不備について、国内報道とSNSの論調が12月以降どう推移したか、主な論点と代表的な投稿・見出しを整理して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">軽EV「ラッコ」や「ATTO 3」「シーライオン」に関する直近90日間のSNSネガティブ投稿を、安全性・価格・地政学・充電インフラの4軸で分類し構成比を出して。</p>
+          <p class="prompt-text">BYDの軽EV「RACCO」の出荷停止・認証不備について、国内報道とSNSの論調が12月以降どう推移したか、主な論点と代表的な投稿・見出しを整理して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="東福寺社長のインタビュー記事や試乗レビュー報道が、公開後のX上の論調やポジティブ投稿数に与えた変化を時系列で検証して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【ブランドマーケ・販売店向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="BYD Auto Japanの車種（RACCO、ATTO 3、DOLPHIN、SEAL等）について、過去90日間の国内SNSでの評価を価格・航続距離・デザイン・サポートの観点で車種別に比較して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">東福寺社長のインタビュー記事や試乗レビュー報道が、公開後のX上の論調やポジティブ投稿数に与えた変化を時系列で検証して。</p>
+          <p class="prompt-text">BYD Auto Japanの車種（RACCO、ATTO 3、DOLPHIN、SEAL等）について、過去90日間の国内SNSでの評価を価格・航続距離・デザイン・サポートの観点で車種別に比較して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="EV補助金見直しに関する報道のなかで、BYDが競合EV（テスラ・日産・ヒョンデ等）と比べてどう語られているか、広報上の対応優先順位を提案して。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【リスク管理・渉外向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="BYDに関する国内SNS・報道のうち、「中国製」「車載カメラ」「安全保障」「出火」「品質」に触れたものを抽出し、件数推移と代表例、炎上リスクの高い論点を教えて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">EV補助金見直しに関する報道のなかで、BYDが競合EV（テスラ・日産・ヒョンデ等）と比べてどう語られているか、広報上の対応優先順位を提案して。</p>
+          <p class="prompt-text">BYDに関する国内SNS・報道のうち、「中国製」「車載カメラ」「安全保障」「出火」「品質」に触れたものを抽出し、件数推移と代表例、炎上リスクの高い論点を教えて。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">EV・輸入自動車メーカーの直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">広報・PR部門</div>
+          <p>RACCO出荷停止・認証不備に関する報道とSNSの論調推移を追い、説明・再開情報の発信タイミングとメッセージの受け止められ方を検証する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">ブランドマーケ・販売店部門</div>
+          <p>RACCO、ATTO 3、DOLPHINなど車種別のSNS評価（価格、航続距離、デザイン）と、スズキ eスカイ等の競合軽EVとの比較文脈を整理し、販売店施策に反映する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">リスク管理・渉外部門</div>
+          <p>「中国製」「車載カメラ」「コネクテッドカー規制」など安全保障文脈の言及と、出火・品質に関する投稿を監視し、誤情報や炎上兆候を早期に把握する。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>2027年Q1のEV補助金制度変更や新型車投入に伴うメディア論調とSNSセンチメントの推移</li>
-<li>軽EV「ラッコ」関連の誤情報・不安トピックの早期検知と、試乗者・オーナーの実体験コンテンツ拡散効果</li>
-<li>東京オートサロン2027および販売網拡大ニュースに対する地域別・メディア別の反響</li>
-        </ul>
+          <li>RACCO出荷停止の経緯説明・販売再開に関する報道と、SNSでの信頼回復の度合い</li>
+<li>中国製コネクテッドカーの安全保障・規制をめぐる国内報道の継続状況</li>
+<li>競合軽EV（スズキ eスカイ、日産サクラ、EMTA等）の販売動向とRACCOとの比較投稿</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>(&quot;BYD&quot; OR &quot;ビーワイディー&quot;) AND (&quot;ジャパン&quot; OR &quot;日本&quot; OR &quot;Auto&quot; OR &quot;EV&quot; OR &quot;電気自動車&quot; OR &quot;ドルフィン&quot; OR &quot;シール&quot; OR &quot;ATTO&quot; OR &quot;シーライオン&quot; OR &quot;ラッコ&quot;)</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -694,7 +715,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "BYD Auto Japan株式会社", "company_en": "BYD Auto Japan Inc.", "palette": {"primary": "#003A8F", "secondary": "#18202C", "accent": "#00A0E9", "tint": "#EFF6FF"}, "media_series": [{"date": "2026-09-21", "count": 194}, {"date": "2026-09-28", "count": 702}, {"date": "2026-10-05", "count": 837}, {"date": "2026-10-12", "count": 584}, {"date": "2026-10-19", "count": 672}, {"date": "2026-10-26", "count": 702}, {"date": "2026-11-02", "count": 589}, {"date": "2026-11-09", "count": 626}, {"date": "2026-11-16", "count": 636}, {"date": "2026-11-23", "count": 839}, {"date": "2026-11-30", "count": 965}, {"date": "2026-12-07", "count": 655}, {"date": "2026-12-14", "count": 584}, {"date": "2026-12-21", "count": 378}], "social_series": [{"date": "2026-09-21", "count": 7278}, {"date": "2026-09-28", "count": 9405}, {"date": "2026-10-05", "count": 8104}, {"date": "2026-10-12", "count": 6849}, {"date": "2026-10-19", "count": 15961}, {"date": "2026-10-26", "count": 6159}, {"date": "2026-11-02", "count": 6772}, {"date": "2026-11-09", "count": 5167}, {"date": "2026-11-16", "count": 5528}, {"date": "2026-11-23", "count": 13338}, {"date": "2026-11-30", "count": 12605}, {"date": "2026-12-07", "count": 25486}, {"date": "2026-12-14", "count": 15002}, {"date": "2026-12-21", "count": 7783}], "media_peak": {"date": "2026-11-30", "count": 965}, "social_peak": {"date": "2026-12-07", "count": 25486}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 8,963 件（14週平均 640 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "(\"BYD\" OR \"ビーワイディー\") AND (\"ジャパン\" OR \"日本\" OR \"Auto\" OR \"EV\" OR \"電気自動車\" OR \"ドルフィン\" OR \"シール\" OR \"ATTO\" OR \"シーライオン\" OR \"ラッコ\")"}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 145,437 件（X（旧Twitter）構成比 85.3%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "(\"BYD\" OR \"ビーワイディー\") AND (\"ジャパン\" OR \"日本\" OR \"Auto\" OR \"EV\" OR \"電気自動車\" OR \"ドルフィン\" OR \"シール\" OR \"ATTO\" OR \"シーライオン\" OR \"ラッコ\")"}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（7,844 件） ÷ SNS総投稿数（145,437 件） × 100 = 5.4%（参考：ネガティブ 14.5% / 21,103 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "(\"BYD\" OR \"ビーワイディー\") AND (\"ジャパン\" OR \"日本\" OR \"Auto\" OR \"EV\" OR \"電気自動車\" OR \"ドルフィン\" OR \"シール\" OR \"ATTO\" OR \"シーライオン\" OR \"ラッコ\")"}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（8,963 件・5.8%） + SNS投稿（145,437 件・94.2%） = 合計 154,400 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "(\"BYD\" OR \"ビーワイディー\") AND (\"ジャパン\" OR \"日本\" OR \"Auto\" OR \"EV\" OR \"電気自動車\" OR \"ドルフィン\" OR \"シール\" OR \"ATTO\" OR \"シーライオン\" OR \"ラッコ\")"}}};
+  var DATA = {"company_ja": "BYD Auto Japan株式会社", "company_en": "BYD Auto Japan Inc.", "palette": {"primary": "#003A8F", "secondary": "#18202C", "accent": "#00A0E9", "tint": "#EFF6FF"}, "media_series": [{"date": "2026-09-21", "count": 194}, {"date": "2026-09-28", "count": 702}, {"date": "2026-10-05", "count": 837}, {"date": "2026-10-12", "count": 584}, {"date": "2026-10-19", "count": 672}, {"date": "2026-10-26", "count": 702}, {"date": "2026-11-02", "count": 589}, {"date": "2026-11-09", "count": 626}, {"date": "2026-11-16", "count": 636}, {"date": "2026-11-23", "count": 839}, {"date": "2026-11-30", "count": 965}, {"date": "2026-12-07", "count": 655}, {"date": "2026-12-14", "count": 584}, {"date": "2026-12-21", "count": 378}], "social_series": [{"date": "2026-09-21", "count": 7278}, {"date": "2026-09-28", "count": 9405}, {"date": "2026-10-05", "count": 8104}, {"date": "2026-10-12", "count": 6849}, {"date": "2026-10-19", "count": 15961}, {"date": "2026-10-26", "count": 6159}, {"date": "2026-11-02", "count": 6772}, {"date": "2026-11-09", "count": 5167}, {"date": "2026-11-16", "count": 5528}, {"date": "2026-11-23", "count": 13338}, {"date": "2026-11-30", "count": 12605}, {"date": "2026-12-07", "count": 25486}, {"date": "2026-12-14", "count": 15002}, {"date": "2026-12-21", "count": 7783}], "media_peak": {"date": "2026-11-30", "count": 965}, "social_peak": {"date": "2026-12-07", "count": 25486}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 8,963 件（14週平均 640 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "(\"BYD\" OR \"ビーワイディー\") AND (\"ジャパン\" OR \"日本\" OR \"Auto\" OR \"EV\" OR \"電気自動車\" OR \"ドルフィン\" OR \"シール\" OR \"ATTO\" OR \"シーライオン\" OR \"ラッコ\")"}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 145,437 件（X（旧Twitter）構成比 85.3%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "(\"BYD\" OR \"ビーワイディー\") AND (\"ジャパン\" OR \"日本\" OR \"Auto\" OR \"EV\" OR \"電気自動車\" OR \"ドルフィン\" OR \"シール\" OR \"ATTO\" OR \"シーライオン\" OR \"ラッコ\")"}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（7,844 件） ÷ センチメント判定済みSNS投稿数（145,440 件 ＝ ポジティブ 7,844 ＋ ニュートラル 116,493 ＋ ネガティブ 21,103） × 100 = 5.4%（参考：ネガティブ 21,103 件 ÷ 145,440 件 = 14.5%、判定対象外 1 件は分母から除外。SNS総投稿数は 145,437 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "(\"BYD\" OR \"ビーワイディー\") AND (\"ジャパン\" OR \"日本\" OR \"Auto\" OR \"EV\" OR \"電気自動車\" OR \"ドルフィン\" OR \"シール\" OR \"ATTO\" OR \"シーライオン\" OR \"ラッコ\")"}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（8,963 件・5.8%） + SNS投稿（145,437 件・94.2%） = 合計 154,400 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "(\"BYD\" OR \"ビーワイディー\") AND (\"ジャパン\" OR \"日本\" OR \"Auto\" OR \"EV\" OR \"電気自動車\" OR \"ドルフィン\" OR \"シール\" OR \"ATTO\" OR \"シーライオン\" OR \"ラッコ\")"}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -833,7 +854,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -851,7 +872,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

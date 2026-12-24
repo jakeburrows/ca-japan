@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>鉄道・沿線まちづくり・観光（箱根・江の島）</span>
+      <span>鉄道・沿線まちづくり・観光（箱根・江の島）｜広報・IR／沿線マーケ・観光誘致／運行リスク・お客さま対応部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">18,066<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-09-28（1,953 件）</div>
+      <div class="kpi-note">ピーク週：2026/09/28（1,953 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">151,967<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（90.2%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">14.7<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 22,264 件 / ネガティブ 12.7%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">170,033<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 10.6% ／ Social 89.4%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 18,066 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 18,047 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）。判定対象外 20 件は除外</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:7.0%;background:var(--pos)" title="ポジティブ 7.0%"></span>
           <span style="width:89.9%;background:var(--neu)" title="ニュートラル 89.9%"></span>
@@ -338,16 +344,16 @@ html, body {
         </div>
         <div class="legend">
           <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 7.0%（1,269件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 89.9%（16,245件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 89.9%（16,225件）</span>
           <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 3.1%（553件）</span>
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 18,066 件のオンライン報道を確認。最大ピークは 2026-09-28 週の 1,953 件（週平均 1,290 件の約 1.5 倍）でした。</li>
-<li>主要掲載媒体のトップは「みんなの経済新聞ネットワーク」（1,432 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 7.0%（1,269 件）・ニュートラル 89.9%・ネガティブ 3.1%（553 件）。一部にネガティブ論調が見られるため、トピック別の早期把握が有効です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 18,066 件。最大ピークは 2026/09/28週の 1,953 件で、「10月から従業員守るカスハラ対策を義務化」（9/30）など鉄道各社の顧客対応に関わる記事や、「新宿駅の解体現場から“すごいもの”出る」（9/30）など新宿駅再開発に関する記事が重なりました。</li>
+<li>主要掲載媒体は「みんなの経済新聞ネットワーク」（1,432 件）、「Infoseekニュース」（534 件）、「Excite エキサイト」（532 件）。沿線・観光面では「江の島のナカまで来る『高速バス』…小田急グループならでは」（9/25）、「箱根湯本駅に『湯あがりスタンド』誕生」（9/25）、「小田急・京王・東急の3社が世田谷に集結！限定ロマンスカー弁当」（9/25）、「住み続けたい街（駅）」ランキングでの沿線駅の紹介などが見られます。</li>
+<li>報道センチメントはポジティブ 7.0%（1,269 件）・ニュートラル 89.9%（16,225 件）・ネガティブ 3.1%（553 件）。広報・IR部門は、鉄道事業・再開発・観光の報道と、沿線店舗の紹介など間接的な言及を分けて評価するのが適切です。</li>
+</ul>
       </div>
     </div>
 
@@ -372,7 +378,7 @@ html, body {
           <div class="hbar-val">532 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="smt.docomo.ne.jp">smt.docomo.ne.jp</div>
+          <div class="hbar-label" title="dメニューニュース">dメニューニュース</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:32.3%"></div></div>
           <div class="hbar-val">462 件</div>
         </div>
@@ -400,18 +406,13 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">ご用意</span>
-<span class="tag">東京都</span>
-<span class="tag">ご利用</span>
-<span class="tag">ご確認</span>
-<span class="tag">神奈川県</span>
-<span class="tag">新宿区</span>
-<span class="tag">ご予約</span>
-<span class="tag">イベント</span>
-<span class="tag">利用者</span>
-<span class="tag">世田谷区</span>
+          <span class="tag">小田急電鉄</span>
+<span class="tag">ロマンスカー</span>
+<span class="tag">箱根</span>
+<span class="tag">江の島</span>
+<span class="tag">新宿駅再開発</span>
         </div>
       </div>
     </div>
@@ -424,48 +425,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-25 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">空き地に巨大な月が出現 中秋の夜、芸術鑑賞も</div>
-              <p class="doc-excerpt">小田急電鉄などが主催する、下北沢駅周辺で5年目を迎えた「月」がテーマのアートイベントが10月4日まで開催されている。空き地には月の画像を基にした直径約7メートルのオブジェが設置され、駅前広場などにも作品を展示。中秋の名月には、来場者が作品鑑賞や駅屋上での天体観測を楽しみ、期間中は音楽ライブや演劇、ワークショップも行われる。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/9b9a21f777cb1267c71a08be184f24898fd002c2" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-09-25 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">世田谷区はじめ全国でも課題の“バスの減便”、高齢者など交通弱者の移動手段どうする？</div>
-              <p class="doc-excerpt">世田谷区では、南北移動を支えるバスの減便が進み、運転手不足を背景にコミュニティバスも減便、公共交通不便地域は区内の約15％に及ぶ。小田急線祖師ヶ谷大蔵駅周辺を巡る路線も2025年から平日の運行が約半分となり、高齢者や子育て世帯の移動への影響が懸念されている。保坂展人区長らは、区の助成や運転手確保策に加え、周辺自治体との連携やLUUPなど多様な移動手段の活用を議論した。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/d2d80bc13ecfd4ac687b01296bef0c5c9334a250" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-09-25 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/09/25 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">江の島のナカまで来る「高速バス」だと…？ 小田急グループならではの「新路線」10月誕生</div>
               <p class="doc-excerpt">小田急グループの立川バスは2026年10月16日、立川駅と江の島を結ぶ高速バスを運行開始します。朝の立川駅発と夕方の江の島発の1日1往復で、江の島島内に乗り入れ、所要時間は約2時間10分です。運賃は大人片道1900円、小児950円で、予約不要の座席定員制（52席）。「えのんくん」と「にゃちかわさん」のコラボデザイン車両も運行します。</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/f5c007bf3ad8bcfebe1103342102c2a43e275b6a" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-05 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/09/25 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">無料でギガもらえる「povo Data Oasis」、PASMO加盟の鉄道全駅へ拡大</div>
-              <p class="doc-excerpt">KDDIなどは6日から、無料でデータ容量を受け取れる「povo Data Oasis」をPASMO加盟の鉄道全駅に拡大する。小田急箱根を含む7事業者が新たに加わり、対象は27事業者、約1,300駅となる。駅でpovo2.0アプリから利用すると、24時間有効な0.1GBを無料で受け取れる。利用は1日1回、月10回までで、最大1GBを取得できる。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/d9c8762ff86821588893f7ecfc72e3b30fc7dcd8" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">箱根湯本駅に「湯あがりスタンド」誕生！温泉帰りに楽しみたい新スポット</div>
+              <p class="doc-excerpt">箱根湯本駅の改札内に2026年9月、「湯あがりスタンド」がオープン。テイクアウト専門で、小田急ロマンスカーに持ち込めるドリンクやスイーツを販売する。生黒糖削りやわらび餅入り「湯あがりミルク」、冷凍完熟果実を使った「削りいちご」「削りもも」、3種のパウチ入り飲むわらび餅などが楽しめる。営業時間は10時～17時（土日祝は19時まで）、キャッシュレス決済のみ。</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/expert/articles/8298d72d71f9ecc25c29fee15aaae61fb5fa0a67" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-25 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/09/25 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">中古レコードに写真集、そして焼酎。参宮橋のハイパーミックス・モダン角打ち『寄』</div>
-              <p class="doc-excerpt">東京・参宮橋の居酒屋「寄」は、中古レコードや写真集、衣服の販売と焼酎を楽しめる「ハイパーミックス・モダン角打ち」。八丈島の焼酎や肉厚椎茸を使った料理、油かすと肉じゃがの春巻きなどを提供し、熊本の焼酎や数量限定の本まぐろ細巻きも人気です。小田急線参宮橋駅西口から徒歩3分で、営業時間は11時半～23時、水曜定休です。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/2cbdea365ec1478d994a392ee3c68ddaae4d1512" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">小田急･京王･東急の3社が世田谷に集結！限定ロマンスカー弁当やレア部品販売も【9/26･27 世田谷 鉄道フェスタ】経堂コルティで</div>
+              <p class="doc-excerpt">今週末のお出かけ先は決まりましたか？ 2026年9月26日(土)・27日(日)の2日間、小田急線経堂駅に隣接する「経堂コルティ」にて、第3回「世田谷 鉄道フェスタ」が開催されます。 世田谷区内を走る「小田急電鉄」「京王電鉄」「東急電鉄」の鉄道3社が合同で開催する大人気イベント。子ども用の制服を着て記念撮影ができる「なりきり駅長体験」や鉄道模型（Nゲージ）の運転体験など親子で…</p>
+              <a class="doc-link" href="https://article.yahoo.co.jp/detail/20ad58b3631d1774f0733f9b8a94fa84151e2196" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/10/02 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">箱根山のロープウェイを乗り継ぎ、全長約4キロ、国内有数の長さの空中さんぽ</div>
+              <p class="doc-excerpt">箱根ロープウェイ✕箱根 駒ヶ岳ロープウェー＜神奈川・箱根町＞ 箱根ロープウェイは、山麓と山頂を結ぶのではなく、起終点の早雲山（そううんざん）駅から、箱根山中腹の大涌谷（おおわくだに）駅まで上り、姥子（うばこ）駅を経て、芦ノ湖（あしの）畔の桃源台（とうげんざい）駅まで往復運行している。全長約4キロは国内有数の長さ。区間ごとに景観が変化し、さまざまな箱根の眺望を楽しめる。新しい…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/f0f799c9e059de63dd9f23ce4930a2774145a44a" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/09/28 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">【東京都版】「住み続けたい街（駅）」ランキング！ 2位は「東北沢（小田急線）」、1位は？</div>
+              <p class="doc-excerpt">画像はイメージです（画像：写真AC） 住み慣れた街には、便利さだけでは語れないさまざまな魅力があります。交通アクセスや買い物環境、街並み、自然の豊かさなど、日々の暮らしに心地よさを感じ、これからも長く住み続けたいと思える街も少なくありません。 大東建託は、東京都に居住する20歳以上の男女9万7344人を対象に居住満足度調査を実施し、その結果を「いい部屋ネット 街の幸福度＆住…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/f6b4fe2daed158f12e1f02b6118e340684917992" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +477,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-11-16 週（16,629 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/11/16週（16,629 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +485,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 151,967 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 151,972 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）（総数 151,967 件）</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:14.7%;background:var(--pos)" title="ポジティブ 14.7%"></span>
           <span style="width:72.7%;background:var(--neu)" title="ニュートラル 72.7%"></span>
@@ -497,7 +498,8 @@ html, body {
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">90日間でメディア報道1.8万件超・SNS投稿15万件超と沿線生活・観光・新宿再開発にわたる極めて幅広い言及が発生しています。箱根・江の島観光やロマンスカーへの好意（ポジティブ14.7%）と、新宿西口工事の導線やバス減便・運行情報といった生活者課題（ネガティブ12.7%）をリアルタイムに整理することで、沿線ブランド価値と広報対応力を同時に高められます。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 151,967 件。最多は 2026/11/16週の 16,629 件で、小田急線の車内で喫煙した人物に注意した高校生が暴行された事案への投稿（11/20）や、「新宿駅西口歩行者動線変更 12/19より」の告知（11/18）が大きな反応を集めました。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNS頻出語は「小田急線」「新宿駅」「西口歩行者」「仮設通路」「人身事故」など、運行トラブルや駅の工事・安全に関する語が含まれます。SNSネガティブ比率は 12.7%（19,228 件）。運行リスク・お客さま対応部門は車内トラブルや駅工事に伴う動線変更への不満を、沿線マーケ部門は観光・イベント施策への反応を、それぞれ分けて把握するのが有効です。</p>
       </div>
     </div>
 
@@ -527,7 +529,7 @@ html, body {
           <div class="hbar-val">1,591 件 (1.0%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">1,061 件 (0.7%)</div>
         </div>
@@ -542,7 +544,7 @@ html, body {
           <div class="hbar-val">105 件 (0.1%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">sina_weibo</div>
+          <div class="hbar-label">Weibo（微博）</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">95 件 (0.1%)</div>
         </div>
@@ -550,17 +552,13 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">小田急線</span>
 <span class="tag">乗り換え</span>
-<span class="tag">お願い</span>
-<span class="tag">お待ち</span>
 <span class="tag">大規模</span>
 <span class="tag">新宿駅</span>
-<span class="tag">今新宿駅</span>
 <span class="tag">丸ノ内線⇔jr小田急</span>
-<span class="tag">: 迷子</span>
 <span class="tag">人身事故</span>
 <span class="tag">西口歩行者</span>
 <span class="tag">仮設通路</span>
@@ -576,48 +574,44 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-20 · X（旧Twitter） · 一般ユーザー · ENG 26,910</span>
-                <span class="pill" style="color:#B91C1C;background:#FEE2E2">ネガティブ</span>
+                <span class="doc-meta">2026/12/20 · X（旧Twitter） · 一般ユーザー · ENG 26,910</span>
+                <span class="pill" style="color:#991B1B;background:#FEE2E2">ネガティブ</span>
               </div>
-              
               <p class="doc-excerpt">ヒメユリは、新宿駅西口は大規模工事で通路が複雑になり、地上へ出ようとしても丸ノ内線や小田急百貨店、ビックカメラ方面へ迷い込んだと投稿。工事中の駅構内は迷いやすく危険だと注意を呼びかけています。</p>
               <a class="doc-link" href="https://x.com/Himeyurrrrry/status/2134613425431134411" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-20 · X（旧Twitter） · 一般ユーザー · ENG 22,953</span>
-                <span class="pill" style="color:#B91C1C;background:#FEE2E2">ネガティブ</span>
+                <span class="doc-meta">2026/11/20 · X（旧Twitter） · 一般ユーザー · ENG 22,953</span>
+                <span class="pill" style="color:#991B1B;background:#FEE2E2">ネガティブ</span>
               </div>
-              
-              <p class="doc-excerpt">小田急線で喫煙する人に迷惑しているとの投稿。注意した高校生が暴行された事例にも触れ、喫煙をどうすればやめてもらえるのかと問いかけている。</p>
+              <p class="doc-excerpt">小田急線での喫煙が迷惑だと訴え、注意した高校生が暴行された事例にも触れながら、喫煙をどう止めてもらえるのかと問いかけている。</p>
               <a class="doc-link" href="https://x.com/IkeIkeGoooo_131/status/2123608969067540647" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-09 · X（旧Twitter） · 一般ユーザー · ENG 18,770</span>
+                <span class="doc-meta">2026/11/18 · X（旧Twitter） · 一般ユーザー · ENG 2,752</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">新宿駅周辺のおすすめトイレとして、小田急新宿駅の地下トイレは「1番綺麗」と紹介されている。小田急サザンタワーの地下2～3階駐車場のトイレも、利用者が少ない穴場として挙げられている。</p>
-              <a class="doc-link" href="https://x.com/SaitamaGateway1/status/2119645246627910053" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">新宿駅西口の再開発に伴い、12月19日から歩行者動線が変更され、丸ノ内線とJR・小田急・京王を結ぶ連絡通路はすべて封鎖される予定です。最近の変更より大規模で、乗り換え利用者の混乱が懸念されます。新設された躯体内に仮設通路が設けられます。</p>
+              <a class="doc-link" href="https://x.com/landscape_tomo/status/2122974035843932376" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-05 · X（旧Twitter） · 一般ユーザー · ENG 12,203</span>
+                <span class="doc-meta">2026/11/17 · YouTube · 一般ユーザー · ENG 1,552</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">しゅるろ@ラーメンが、小田急線沿線（小田原線は新松田まで）の駅別おすすめラーメン店を紹介。新宿の味噌屋八郎商店や、狛江の中華そばしば田、相模大野のクックら、本厚木の厚木家、鶴間のラーメン郷などを挙げている。該当店なしの駅や、遠い・行列などの注意点も記載されている。</p>
-              <a class="doc-link" href="https://x.com/ramen_shururu/status/2118184071138537504" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <div class="doc-title">新宿駅の真上で消えた小田急百貨店 電車を止めずにビルを壊す方法 #小田急百貨店 #テコレップ #解体 #建築 #shorts</div>
+              <p class="doc-excerpt">新宿駅西口の小田急百貨店新宿店本館は、小田急線ホームの上に建つ14階建てで、電車や駅前広場、JR線路への影響を避けて解体されました。大成建設の軽量型「テコレップ」工法では、ホームの屋根を設け、建物上部を覆うふたの下で1階ずつ壊し、ジャッキで下ろしました。解体は2022年秋から2024年春まで行われ、跡地には2029年度完成予定の48階建てビルが建設されます。</p>
+              <a class="doc-link" href="https://www.youtube.com/watch?v=s_UQeMoY-Xo" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-04 · X（旧Twitter） · 一般ユーザー · ENG 11,312</span>
-                <span class="pill" style="color:#B91C1C;background:#FEE2E2">ネガティブ</span>
+                <span class="doc-meta">2026/11/18 · Instagram · odakyu_depachika_shinjuku · ENG 2,692</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">投稿者は、小田急線でスケートボードを持った人物が喫煙しているとし、注意による反撃を避けて駅員に伝えるしかないと述べた。人物の逮捕や国外追放、特定を求めている。</p>
-              <a class="doc-link" href="https://x.com/shota201907/status/2106598839675486478" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">小田急百貨店新宿店デパ地下公式アカウントが、「冬のフードフェス」開催中にフォロー＆いいね！キャンペーンを実施。12月1日（火）23:59までに参加した人から抽選で2名に、〈プレスバターサンド〉ショコラバターサンド7個入を贈呈する。フェスは12月1日まで、地下2階・地下1階の食料品売場とSHINJUKU DELISH PARKで開催。</p>
+              <a class="doc-link" href="https://www.instagram.com/p/Df3RDPen5G8/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
     </div>
@@ -631,41 +625,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="過去90日間の小田急電鉄関連のSNS投稿を「運行・ダイヤ」「新宿再開発・駅導線」「ロマンスカー・箱根/江の島観光」「沿線イベント」の4領域に分け、量とセンチメントを比較して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【広報・IR向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="小田急電鉄の新宿駅西口再開発・歩行者動線変更と、カスタマーハラスメント対策に関する過去90日間の国内報道を整理し、論調と主な論点を教えて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">過去90日間の小田急電鉄関連のSNS投稿を「運行・ダイヤ」「新宿再開発・駅導線」「ロマンスカー・箱根/江の島観光」「沿線イベント」の4領域に分け、量とセンチメントを比較して。</p>
+          <p class="prompt-text">小田急電鉄の新宿駅西口再開発・歩行者動線変更と、カスタマーハラスメント対策に関する過去90日間の国内報道を整理し、論調と主な論点を教えて。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="新宿駅西口の大規模工事や沿線バス路線に関する生活者の具体的な不便・要望の声を抽出し、案内改善や広報発信に活かせるポイントを整理して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【沿線マーケ・観光誘致向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="小田急沿線の箱根・江の島など観光地に関する過去90日間の国内報道とSNSでの反応を整理し、冬季から春季の観光誘客に使える話題を抽出して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">新宿駅西口の大規模工事や沿線バス路線に関する生活者の具体的な不便・要望の声を抽出し、案内改善や広報発信に活かせるポイントを整理して。</p>
+          <p class="prompt-text">小田急沿線の箱根・江の島など観光地に関する過去90日間の国内報道とSNSでの反応を整理し、冬季から春季の観光誘客に使える話題を抽出して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="他の関東大手私鉄と比較し、観光（箱根・江の島）および沿線まちづくり領域で小田急が獲得しているメディア露出の強みを分析して。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【運行リスク・お客さま対応向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="小田急線の車内トラブル、人身事故、遅延、新宿駅西口の動線変更に関する国内SNS投稿を過去90日間から抽出し、利用者の不満や懸念の内容と推移をまとめて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">他の関東大手私鉄と比較し、観光（箱根・江の島）および沿線まちづくり領域で小田急が獲得しているメディア露出の強みを分析して。</p>
+          <p class="prompt-text">小田急線の車内トラブル、人身事故、遅延、新宿駅西口の動線変更に関する国内SNS投稿を過去90日間から抽出し、利用者の不満や懸念の内容と推移をまとめて。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">鉄道・沿線まちづくり・観光（箱根・江の島）の直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">広報・IR部門</div>
+          <p>新宿駅西口の再開発・歩行者動線変更や、カスハラ対策など鉄道事業に関わる報道の露出と論調を整理し、企業としての説明発信に活かす。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">沿線マーケティング・観光誘致部門</div>
+          <p>箱根・江の島など沿線観光地の施策（高速バス、湯あがりスタンド、ロマンスカー企画）への反応を把握し、冬季・春季の観光誘客に反映する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">運行リスク・お客さま対応部門</div>
+          <p>車内トラブル、人身事故、遅延、駅工事に伴う混雑など安全・運行に関するSNS投稿を監視し、お客さま対応や注意喚起の改善につなげる。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>年末年始の箱根駅伝・初詣・冬の観光需要におけるロマンスカーおよび箱根・江の島関連のSNS反響</li>
-<li>新宿駅西口再開発の進捗に伴う利用者導線・商業施設変更に対する生活者の声</li>
-<li>来期（2027年度）の沿線プロモーション・広報KPI設計に向けたベースラインデータ整備</li>
-        </ul>
+          <li>新宿駅西口の歩行者動線変更（12/19〜）以降の利用者の反応と、再開発の進捗報道</li>
+<li>箱根駅伝（1月）や春休みの観光シーズンにおける沿線観光地への関心</li>
+<li>車内トラブル・カスタマーハラスメント対策に関する業界動向と利用者の反応</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>&quot;小田急電鉄&quot; OR &quot;小田急線&quot; OR &quot;小田急ロマンスカー&quot; OR (&quot;小田急&quot; AND (&quot;鉄道&quot; OR &quot;新宿&quot; OR &quot;箱根&quot; OR &quot;江の島&quot; OR &quot;再開発&quot; OR &quot;ロマンスカー&quot;))</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -694,7 +707,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "小田急電鉄株式会社", "company_en": "Odakyu Electric Railway Co., Ltd.", "palette": {"primary": "#0072CE", "secondary": "#0B2D52", "accent": "#E03C31", "tint": "#EFF6FF"}, "media_series": [{"date": "2026-09-21", "count": 423}, {"date": "2026-09-28", "count": 1953}, {"date": "2026-10-05", "count": 1250}, {"date": "2026-10-12", "count": 1230}, {"date": "2026-10-19", "count": 1493}, {"date": "2026-10-26", "count": 1366}, {"date": "2026-11-02", "count": 944}, {"date": "2026-11-09", "count": 1670}, {"date": "2026-11-16", "count": 1117}, {"date": "2026-11-23", "count": 1248}, {"date": "2026-11-30", "count": 1564}, {"date": "2026-12-07", "count": 1798}, {"date": "2026-12-14", "count": 1319}, {"date": "2026-12-21", "count": 691}], "social_series": [{"date": "2026-09-21", "count": 3380}, {"date": "2026-09-28", "count": 10803}, {"date": "2026-10-05", "count": 10544}, {"date": "2026-10-12", "count": 10398}, {"date": "2026-10-19", "count": 8044}, {"date": "2026-10-26", "count": 10947}, {"date": "2026-11-02", "count": 12066}, {"date": "2026-11-09", "count": 14168}, {"date": "2026-11-16", "count": 16629}, {"date": "2026-11-23", "count": 9370}, {"date": "2026-11-30", "count": 16165}, {"date": "2026-12-07", "count": 9469}, {"date": "2026-12-14", "count": 12063}, {"date": "2026-12-21", "count": 7921}], "media_peak": {"date": "2026-09-28", "count": 1953}, "social_peak": {"date": "2026-11-16", "count": 16629}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 18,066 件（14週平均 1,290 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"小田急電鉄\" OR \"小田急線\" OR \"小田急ロマンスカー\" OR (\"小田急\" AND (\"鉄道\" OR \"新宿\" OR \"箱根\" OR \"江の島\" OR \"再開発\" OR \"ロマンスカー\"))"}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 151,967 件（X（旧Twitter）構成比 90.2%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"小田急電鉄\" OR \"小田急線\" OR \"小田急ロマンスカー\" OR (\"小田急\" AND (\"鉄道\" OR \"新宿\" OR \"箱根\" OR \"江の島\" OR \"再開発\" OR \"ロマンスカー\"))"}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（22,264 件） ÷ SNS総投稿数（151,967 件） × 100 = 14.7%（参考：ネガティブ 12.7% / 19,228 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"小田急電鉄\" OR \"小田急線\" OR \"小田急ロマンスカー\" OR (\"小田急\" AND (\"鉄道\" OR \"新宿\" OR \"箱根\" OR \"江の島\" OR \"再開発\" OR \"ロマンスカー\"))"}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（18,066 件・10.6%） + SNS投稿（151,967 件・89.4%） = 合計 170,033 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"小田急電鉄\" OR \"小田急線\" OR \"小田急ロマンスカー\" OR (\"小田急\" AND (\"鉄道\" OR \"新宿\" OR \"箱根\" OR \"江の島\" OR \"再開発\" OR \"ロマンスカー\"))"}}};
+  var DATA = {"company_ja": "小田急電鉄株式会社", "company_en": "Odakyu Electric Railway Co., Ltd.", "palette": {"primary": "#0072CE", "secondary": "#0B2D52", "accent": "#E03C31", "tint": "#EFF6FF"}, "media_series": [{"date": "2026-09-21", "count": 423}, {"date": "2026-09-28", "count": 1953}, {"date": "2026-10-05", "count": 1250}, {"date": "2026-10-12", "count": 1230}, {"date": "2026-10-19", "count": 1493}, {"date": "2026-10-26", "count": 1366}, {"date": "2026-11-02", "count": 944}, {"date": "2026-11-09", "count": 1670}, {"date": "2026-11-16", "count": 1117}, {"date": "2026-11-23", "count": 1248}, {"date": "2026-11-30", "count": 1564}, {"date": "2026-12-07", "count": 1798}, {"date": "2026-12-14", "count": 1319}, {"date": "2026-12-21", "count": 691}], "social_series": [{"date": "2026-09-21", "count": 3380}, {"date": "2026-09-28", "count": 10803}, {"date": "2026-10-05", "count": 10544}, {"date": "2026-10-12", "count": 10398}, {"date": "2026-10-19", "count": 8044}, {"date": "2026-10-26", "count": 10947}, {"date": "2026-11-02", "count": 12066}, {"date": "2026-11-09", "count": 14168}, {"date": "2026-11-16", "count": 16629}, {"date": "2026-11-23", "count": 9370}, {"date": "2026-11-30", "count": 16165}, {"date": "2026-12-07", "count": 9469}, {"date": "2026-12-14", "count": 12063}, {"date": "2026-12-21", "count": 7921}], "media_peak": {"date": "2026-09-28", "count": 1953}, "social_peak": {"date": "2026-11-16", "count": 16629}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 18,066 件（14週平均 1,290 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"小田急電鉄\" OR \"小田急線\" OR \"小田急ロマンスカー\" OR (\"小田急\" AND (\"鉄道\" OR \"新宿\" OR \"箱根\" OR \"江の島\" OR \"再開発\" OR \"ロマンスカー\"))"}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 151,967 件（X（旧Twitter）構成比 90.2%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"小田急電鉄\" OR \"小田急線\" OR \"小田急ロマンスカー\" OR (\"小田急\" AND (\"鉄道\" OR \"新宿\" OR \"箱根\" OR \"江の島\" OR \"再開発\" OR \"ロマンスカー\"))"}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（22,264 件） ÷ センチメント判定済みSNS投稿数（151,972 件 ＝ ポジティブ 22,264 ＋ ニュートラル 110,480 ＋ ネガティブ 19,228） × 100 = 14.7%（参考：ネガティブ 19,228 件 ÷ 151,972 件 = 12.7%。SNS総投稿数は 151,967 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"小田急電鉄\" OR \"小田急線\" OR \"小田急ロマンスカー\" OR (\"小田急\" AND (\"鉄道\" OR \"新宿\" OR \"箱根\" OR \"江の島\" OR \"再開発\" OR \"ロマンスカー\"))"}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（18,066 件・10.6%） + SNS投稿（151,967 件・89.4%） = 合計 170,033 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"小田急電鉄\" OR \"小田急線\" OR \"小田急ロマンスカー\" OR (\"小田急\" AND (\"鉄道\" OR \"新宿\" OR \"箱根\" OR \"江の島\" OR \"再開発\" OR \"ロマンスカー\"))"}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -833,7 +846,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -851,7 +864,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

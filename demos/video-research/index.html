@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>視聴率調査・メディアデータ・マーケティングリサーチ</span>
+      <span>視聴率・メディア調査・マーケティングリサーチ｜広報・PR／リサーチ・データサービス／営業・広告主向け提案部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">9,323<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-11-09（987 件）</div>
+      <div class="kpi-note">ピーク週：2026/11/09（987 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">9,114<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（64.1%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">12.9<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 1,178 件 / ネガティブ 3.9%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">18,437<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 50.6% ／ Social 49.4%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 9,323 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 9,320 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）。判定対象外 4 件は除外</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:5.0%;background:var(--pos)" title="ポジティブ 5.0%"></span>
           <span style="width:94.3%;background:var(--neu)" title="ニュートラル 94.3%"></span>
@@ -338,16 +344,16 @@ html, body {
         </div>
         <div class="legend">
           <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 5.0%（465件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 94.3%（8,792件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 94.3%（8,788件）</span>
           <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 0.7%（67件）</span>
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 9,323 件のオンライン報道を確認。最大ピークは 2026-11-09 週の 987 件（週平均 666 件の約 1.5 倍）でした。</li>
-<li>主要掲載媒体のトップは「Yahoo!ニュース Japan」（986 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 5.0%（465 件）・ニュートラル 94.3%・ネガティブ 0.7%（67 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 9,323 件。最大ピークは 2026/11/09週の 987 件で、「地上波連ドラ低迷で異例 VIVANT2期最終回で初の20％台」（11/9）、「『俺たちの箱根駅伝』第5話視聴率は8・2％」、「石橋静河、NHK朝ドラ『ブラッサム』14・5％」など、番組視聴率を伝える記事が集中しました。</li>
+<li>主要掲載媒体は「Yahoo!ニュース Japan」（986 件）、「dメニューニュース」（751 件）、「Infoseekニュース」（671 件）。報道の多くは「ビデオリサーチ調べ」としてドラマ・朝ドラ・スポーツ中継の視聴率を引用する記事で、「朝ドラ『風、薫る』平均視聴率13・8％、歴代下から3番目」（9/28）、「【ブラッサム】初回の平均世帯視聴率15.5％」（9/29）、「『VIVANT』後半戦好発進！ 第19話視聴率15・4％」（10/5）などが見られます。</li>
+<li>報道センチメントはポジティブ 5.0%（465 件）・ニュートラル 94.3%（8,788 件）・ネガティブ 0.7%（67 件）。広報・PR部門は、調査データが番組評価の根拠として引用される露出と、自社の調査サービス・新指標に関する露出を分けて把握するのが有効です。</li>
+</ul>
       </div>
     </div>
 
@@ -362,7 +368,7 @@ html, body {
           <div class="hbar-val">986 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="smt.docomo.ne.jp">smt.docomo.ne.jp</div>
+          <div class="hbar-label" title="dメニューニュース">dメニューニュース</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:76.2%"></div></div>
           <div class="hbar-val">751 件</div>
         </div>
@@ -400,7 +406,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">ドラマ</span>
 <span class="tag">シーズン</span>
@@ -409,9 +415,8 @@ html, body {
 <span class="tag">放送開始</span>
 <span class="tag">平均世帯視聴率</span>
 <span class="tag">ビデオリサーチ調べ</span>
-<span class="tag">nhk連続テレビ小説</span>
+<span class="tag">NHK連続テレビ小説</span>
 <span class="tag">速報値</span>
-<span class="tag">シリーズ</span>
         </div>
       </div>
     </div>
@@ -424,48 +429,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-04 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">「VIVANT」衝撃シーン連発にX戦慄「注意文あったとしても」「全国ネットで…」「駄策」</div>
-              <p class="doc-excerpt">TBS系ドラマ「VIVANT」第19話は、放送冒頭に暴力描写への注意書きを表示し、中国の秘密諜報組織シンシーによる拷問シーンを放送した。Xでは「地上波ではきつい」「全国ネットで拷問に時間を割く必要があるのか」など、描写への批判や登場人物を案じる声が相次いだ。別班奪還作戦が始まり、乃木は「誰1人として死なせない」と全員の帰還を目指す。第2シーズンは世帯平均視聴率15％以上を維持しており、最終回は11月8日。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/b4b3bcd4355a8f82def4024a882fea3a00a3b15c" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-04 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">「そういうこと？」VIVANTでついに核心？「ほぼ確定」「まだ納得できない」Ｘ考察、再白熱</div>
-              <p class="doc-excerpt">TBS系「VIVANT」第19話では、情報ブローカーのタイランが核融合発明者エリシャの生存と、娘プルシャが幼少期に誘拐された経緯を明かした。Xでは、プルシャが「奇跡の子」ジャミーンではないかとの考察が再び過熱し、年齢や母親に関する疑問も投稿された。第2シーズンは7月26日に始まり、ビデオリサーチ調べ（関東地区）で第18話まで世帯平均視聴率15％以上を維持している。最終回は11月8日。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/fffda65a72422b2243dac7058fadf861102602d8" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-09-25 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">フジ社長 13年ぶり復活の「救命病棟24時」に期待「定番のシリーズ。凄く楽しみです」</div>
-              <p class="doc-excerpt">フジテレビは、江口洋介と松嶋菜々子がダブル主演する「救命病棟24時」を13年ぶりに復活させる。第6シリーズは現代の医療現場を舞台に、働き方や患者との向き合い方をめぐる世代間の価値観の違いを描き、シリーズ初の月9枠で放送する。1999年の第1シリーズは、ビデオリサーチ調べ（関東地区）の平均世帯視聴率20.3％を記録。フジテレビの清水賢治社長は、定番シリーズの復活に期待を示した。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/80d53af253ac1023e7339cab8320bc879bd284cf" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-09-30 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">「日本シリーズの日程、変えられないのか？」史上最大の決戦を前にダイエーの“大失態”で王貞治も激怒…「おたくが勝手にされたことでしょう」</div>
-              <p class="doc-excerpt">2000年、王貞治率いるダイエーと長嶋茂雄率いる巨人の「ON決戦」が実現し、日本シリーズ全6戦の平均視聴率は関東31.8％、北部九州43.45％に達した。シリーズを前に、ダイエーの中内正オーナー代行は球団代表の瀬戸山隆三に「日程を変えられないか」と相談した。球団・ドーム・ホテルの「福岡3点セット」は経営難で、福岡事業の有利子負債は約1200億円、ダイエー本体は約1兆2000億円を抱えていた。大型投資をしたドームでは、開業当初から将来の予</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/a5f02744938459bbe394e8a93d78019d96ebbf93" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-09-28 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/09/28 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">朝ドラ「風、薫る」平均視聴率13・8％、歴代下から3番目 「ばけばけ」まで1・4P差</div>
               <p class="doc-excerpt">NHK連続テレビ小説「風、薫る」（全130回）の関東地区期間平均世帯視聴率は13.8％で、ビデオリサーチの調査で分かった。前作「ばけばけ」を1.4ポイント下回り、朝ドラ歴代では「おむすび」「ウェルかめ」に次ぐ低さで、「つばさ」と並ぶ下から3番目だった。最終回は14.5％で、前作最終回より1.0ポイント低かった。番組最高は第48回の16.9％、最低は第94回の10.4％。</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/554622ce703aaa8abc48fe18344b61ab0ebe380b" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/09/29 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">【ブラッサム】初回の平均世帯視聴率15.5％ 前作『風、薫る』を0.6ポイント上回る</div>
+              <p class="doc-excerpt">ビデオリサーチの調べによると、NHK連続テレビ小説『ブラッサム』初回の関東地区平均視聴率は世帯15.5％、個人8.6％だった。前作『風、薫る』の初回を世帯で0.6ポイント、個人で0.3ポイント上回った。石橋静河演じる主人公・葉野珠が、作家・宇野千代をモデルに苦難の中で前向きに生きる姿を描く。</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/b30556817a8796172045b20b79c49b129922385b" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/10/05 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">「VIVANT」後半戦好発進！ 第19話視聴率15・4％ 全話15％超えの快挙続く</div>
+              <p class="doc-excerpt">TBS系「VIVANT」第2シーズン第19話の平均世帯視聴率は、ビデオリサーチ調べ（関東地区）で15.4％だった。初回は18.8％を記録し、これまで全話で15％以上を維持している。2週休止後の後半戦初回では、黒須ら別班員5人の救出作戦が動き出し、人気声優陣のサプライズ出演も話題となった。</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/6ffd926c0c02753cec62b5b9e746e17cda990029" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/09 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">地上波連ドラ低迷で異例 VIVANT2期最終回で初の20％台</div>
+              <p class="doc-excerpt">8日に放送されたTBS系の日曜劇場「VIVANT」（ヴィヴァン、日曜午後9時）の第2シーズン最終回の平均世帯視聴率が、関東地区で21・8％（速報値）だった。ビデオリサーチが9日、発表した。前回のシーズンを通じて、初めて20％台を記録。若者を中心に「テレビ離れ」が言われる近年、ドラマでは異例の数字だ。平均個人視聴率は14・8％だった。 「VIVANT」は今年7月に第2シーズン…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/6461410b6ef670fa62f899cea7c746d641ed927b" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/09 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">「俺たちの箱根駅伝」第５話視聴率は８・２％ 一瞬映った新キャスト「顔が…」体脂肪率４％の細田佳央太に衝撃</div>
+              <p class="doc-excerpt">俳優・大泉洋主演の日本テレビ系新土曜ドラマ「俺たちの箱根駅伝」（土曜・午後９時）の第５話が７日に放送され、世帯平均視聴率が８・２％だったことが９日、分かった。（数字は関東地区、ビデオリサーチ調べ） 初回は８・６％でスタートし、第２話８・９％、そして今回と推移。個人視聴率は初回５・０％、第２話５・５％。第３話は４・９％。第４話は８・６％と推移。個人視聴率は４・８％だった。 日…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/0bbac5fb68f85e41f84d5ed9ad12e95b68128831" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +481,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-12-14 週（3,577 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/12/14週（3,577 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +489,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 9,114 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 9,114 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:12.9%;background:var(--pos)" title="ポジティブ 12.9%"></span>
           <span style="width:83.2%;background:var(--neu)" title="ニュートラル 83.2%"></span>
@@ -497,7 +502,8 @@ html, body {
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">90日間でメディア報道9,323件・SNS投稿9,114件と、テレビ視聴率・話題ドラマ（VIVANT等）・年末特番・メディア構造変化の文脈で日本のメディア業界の中核データソースとして広く引用されています。視聴率データとリアルタイムSNS・オンライン報道を掛け合わせた情報発信やサービス開発において、業界トレンドの定点観測が強力な基盤となります。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 9,114 件。最多は 2026/12/14週の 3,577 件で、ビデオリサーチ公式による「12月22日の『視聴率の日』に、視聴率・視聴人数と見逃し配信の年間ランキングを公開」（12/15）の告知と、それを紹介するオリコンニュース等の投稿が大きな反応を集めました。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSでは「視聴率」「全国推計視聴人数」「ビデオリサーチ調べ」「ラジオ聴取率」「ランキング」が頻出。首都圏ラジオ聴取率調査での「オードリーのオールナイトニッポン」首位（11/18）、Billboard Japanとテレビデータを組み合わせた「TVオンエアチャートTOP20」、Netflixアニメの推計延べ視聴回数（2026年1〜9月、「呪術廻戦」約9,324万回で1位）など、テレビ以外の調査データへの言及も見られます。リサーチ・データサービス部門は、配信・ラジオ・音楽データを含む調査領域の広がりがどう受け取られているかを把握するのが有効です。</p>
       </div>
     </div>
 
@@ -527,7 +533,7 @@ html, body {
           <div class="hbar-val">137 件 (1.5%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">31 件 (0.3%)</div>
         </div>
@@ -550,17 +556,15 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">テレビ</span>
-<span class="tag">サッカー日本代表 w</span>
 <span class="tag">ランキング</span>
 <span class="tag">視聴率</span>
 <span class="tag">全国推計視聴人数</span>
 <span class="tag">ビデオリサーチ調べ</span>
 <span class="tag">テレビ視聴率</span>
 <span class="tag">世帯視聴率</span>
-<span class="tag">[muffin★]</span>
 <span class="tag">ラジオ聴取率</span>
 <span class="tag">なにわ男子</span>
 <span class="tag">連続首位</span>
@@ -576,48 +580,43 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-05 · YouTube · 一般ユーザー · ENG 5,905</span>
+                <span class="doc-meta">2026/12/15 · X（旧Twitter） · ビデオリサーチ【公式】 · ENG 1,630</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">動画は、NHKが受信料収入の減少により2023年度から3年連続の赤字となった経緯を紹介する。1割の値下げや支払督促の約11倍増にもかかわらず、契約は半年で25万件減り、2026年度上半期は197億円の赤字だった。チューナーレステレビの普及やテレビ視聴者の減少、受信料制度への反発などを背景に、NHKの経営が厳しさを増していると伝える。参考資料として、株式会社ビデオリサーチの視聴率データが挙げられている。</p>
-              <a class="doc-link" href="https://www.youtube.com/watch?v=EjK9RekHy7U" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">ビデオリサーチ【公式】は、12月22日の「視聴率の日」に、視聴率・視聴人数と見逃し配信の年間ランキングを公開したと告知。視聴データを通じて一年を振り返る企画として、特設ページを案内している。</p>
+              <a class="doc-link" href="https://x.com/researchboy_vr/status/2132706309023613155" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-18 · X（旧Twitter） · ライブドアニュース · ENG 4,769</span>
+                <span class="doc-meta">2026/12/15 · X（旧Twitter） · オリコンニュース · ENG 3,567</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">ライブドアニュースによると、ビデオリサーチの首都圏ラジオ聴取率調査で、ニッポン放送の「オードリーANN」が62回、「乃木坂46ANN」が30回、「ナインティナインANN」が12回、「SixTONESのANNサタデースペシャル」が32回連続で全局首位を獲得した。</p>
-              <a class="doc-link" href="https://x.com/livedoornews/status/2122881913744765204" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-11-18 · YouTube · 一般ユーザー · ENG 3,940</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              
-              <p class="doc-excerpt">豊登道春は、十両優勝後に角界を離れ、1954年に日本プロレスへ入門。力道山の後継者として活躍し、1965年のデストロイヤー戦中継は関東地区で平均世帯視聴率51.2％を記録した。ギャンブルで会社資金2,000万円を失い団体を追われたが、後に猪木の新日本プロレス旗揚げを支え、猪木から「最大の恩人」と呼ばれた。1998年、67歳で死去した。</p>
-              <a class="doc-link" href="https://www.youtube.com/watch?v=Z_3S1bogpHc" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-12-15 · X（旧Twitter） · オリコンニュース · ENG 3,567</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              
               <p class="doc-excerpt">オリコンニュースによると、ビデオリサーチ速報版の2026年テレビ年間視聴率ランキングで、首位はW杯日本×チュニジア戦（150分）の20.4％。2位は日本×スウェーデン戦の19.8％、3位は箱根駅伝復路の18.4％だった。ドラマでは『VIVANT』最終回が14.8％で最高位となった。</p>
               <a class="doc-link" href="https://x.com/oricon/status/2132715972922622434" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-15 · X（旧Twitter） · 一般ユーザー · ENG 3,111</span>
+                <span class="doc-meta">2026/11/18 · X（旧Twitter） · ライブドアニュース · ENG 4,769</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">ビデオリサーチは、12月22日の「視聴率の日」に、視聴率・視聴人数の年間ランキングと見逃し配信ランキングを公開し、視聴データで一年を振り返るよう呼びかけた。 postには、しゃべくり007の7月13日放送がM!LK出演回だという話題も含まれている。</p>
-              <a class="doc-link" href="https://x.com/umeboshi_80/status/2132755966093615432" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">ライブドアニュースによると、ビデオリサーチの首都圏ラジオ聴取率調査で、ニッポン放送の「オードリーANN」が62回、「乃木坂46ANN」が30回、「ナインティナインANN」が12回、「SixTONESのANNサタデースペシャル」が32回連続で全局首位を獲得した。</p>
+              <a class="doc-link" href="https://x.com/livedoornews/status/2122881913744765204" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/12/09 · X（旧Twitter） · ビデオリサーチ【公式】 · ENG 442</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
+              </div>
+              <p class="doc-excerpt">ビデオリサーチ【公式】は、Webメディア「VR Digest plus」で年間TVオンエアチャートの記事を公開したと告知しました。2026年版では、アーティスト部門でMrs. GREEN APPLEが4連覇し、楽曲部門ではM!LKの「好きすぎて滅！」が首位を獲得しました。</p>
+              <a class="doc-link" href="https://x.com/researchboy_vr/status/2130491877572891068" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/12/21 · X（旧Twitter） · 一般ユーザー · ENG 1,901</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <p class="doc-excerpt">ビデオリサーチ調べの2026年1〜9月日本国内Netflixアニメ推計視聴回数で、「呪術廻戦」が約9,324万回で1位、「銀魂」が約8,885万回で2位、「僕のヒーローアカデミア」が約8,763万回で3位となり、TOP3を週刊少年ジャンプ原作が占めました。「銀魂」や「HUNTER×HUNTER」など長年愛される作品も上位に入り、名作の根強い人気が際立っています。年間確定版は2027年2月下旬に…</p>
+              <a class="doc-link" href="https://x.com/TAR0KABUK/status/2134979696550945111" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
     </div>
@@ -631,41 +630,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="過去90日間でビデオリサーチの調査データや社名が引用されたメディア記事を「テレビ番組・ドラマ視聴率」「CM・広告効果」「生活者調査・メディア動向」に分類し、引用傾向を分析して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【広報・PR部向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="ビデオリサーチの「視聴率の日」（12月22日）に公開された年間ランキングと、VIVANT最終回など注目番組の視聴率に関する過去90日間の国内報道・SNSでの反応を整理して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">過去90日間でビデオリサーチの調査データや社名が引用されたメディア記事を「テレビ番組・ドラマ視聴率」「CM・広告効果」「生活者調査・メディア動向」に分類し、引用傾向を分析して。</p>
+          <p class="prompt-text">ビデオリサーチの「視聴率の日」（12月22日）に公開された年間ランキングと、VIVANT最終回など注目番組の視聴率に関する過去90日間の国内報道・SNSでの反応を整理して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="話題ドラマや年末大型特番の放送前後で、視聴率報道とX上のリアルタイム考察・感想の盛り上がり方にどのような相関・タイムラグがあるか整理して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【リサーチ・データサービス向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="ビデオリサーチの見逃し配信ランキング、Netflixアニメの推計視聴回数、首都圏ラジオ聴取率調査、TVオンエアチャートに関する国内報道・SNSでの言及を整理し、関心の高い調査テーマを教えて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">話題ドラマや年末大型特番の放送前後で、視聴率報道とX上のリアルタイム考察・感想の盛り上がり方にどのような相関・タイムラグがあるか整理して。</p>
+          <p class="prompt-text">ビデオリサーチの見逃し配信ランキング、Netflixアニメの推計視聴回数、首都圏ラジオ聴取率調査、TVオンエアチャートに関する国内報道・SNSでの言及を整理し、関心の高い調査テーマを教えて。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="コネクテッドTV・動画配信・クロスプラットフォーム測定に関する国内メディアとSNSの関心トピックを抽出し、2027年Q1の発信機会を提案して。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【営業・広告主向け提案向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="テレビ局・広告主・広告代理店が、ビデオリサーチの視聴率・視聴人数データを広告効果や番組評価の根拠として引用している国内の投稿・記事を抽出し、提案に使える論点をまとめて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">コネクテッドTV・動画配信・クロスプラットフォーム測定に関する国内メディアとSNSの関心トピックを抽出し、2027年Q1の発信機会を提案して。</p>
+          <p class="prompt-text">テレビ局・広告主・広告代理店が、ビデオリサーチの視聴率・視聴人数データを広告効果や番組評価の根拠として引用している国内の投稿・記事を抽出し、提案に使える論点をまとめて。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">視聴率・メディア調査・マーケティングリサーチの直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">広報・PR部門</div>
+          <p>「視聴率の日」の年間ランキング公開や、VIVANT最終回など注目番組の視聴率報道での引用状況を整理し、調査ブランドとしての信頼性を発信する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">リサーチ・データサービス部門</div>
+          <p>見逃し配信、Netflixアニメの推計視聴回数、ラジオ聴取率、TVオンエアチャートなど、テレビ以外の調査データへの関心を把握し、サービス紹介の訴求に活かす。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">営業・広告主向け提案部門</div>
+          <p>放送局・広告主・代理店が視聴率や視聴人数をどう引用・議論しているかを把握し、広告効果測定やデータ活用の提案に反映する。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>年末年始の大型特番（紅白・箱根駅伝等）の視聴率発表に伴う1月上旬のメディア引用ピーク</li>
-<li>テレビ視聴データとSNSバズ・配信視聴を組み合わせたクロスプラットフォーム評価への業界ニーズ</li>
-<li>ご契約手続き完了後の円滑な立ち上げおよび部門横断での活用定着</li>
-        </ul>
+          <li>2027年1月改編期・正月特番の視聴率報道における調査データの引用状況</li>
+<li>見逃し配信・配信プラットフォームの視聴データに関する議論と、広告指標の変化</li>
+<li>放送局による広告販売会社設立など、広告取引・視聴指標をめぐる業界動向</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>&quot;ビデオリサーチ&quot; OR &quot;Video Research&quot;</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -694,7 +712,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "株式会社ビデオリサーチ", "company_en": "Video Research Ltd.", "palette": {"primary": "#004B91", "secondary": "#0F172A", "accent": "#0D9488", "tint": "#F0F9FF"}, "media_series": [{"date": "2026-09-21", "count": 270}, {"date": "2026-09-28", "count": 977}, {"date": "2026-10-05", "count": 725}, {"date": "2026-10-12", "count": 656}, {"date": "2026-10-19", "count": 703}, {"date": "2026-10-26", "count": 814}, {"date": "2026-11-02", "count": 675}, {"date": "2026-11-09", "count": 987}, {"date": "2026-11-16", "count": 548}, {"date": "2026-11-23", "count": 543}, {"date": "2026-11-30", "count": 728}, {"date": "2026-12-07", "count": 467}, {"date": "2026-12-14", "count": 874}, {"date": "2026-12-21", "count": 356}], "social_series": [{"date": "2026-09-21", "count": 147}, {"date": "2026-09-28", "count": 373}, {"date": "2026-10-05", "count": 117}, {"date": "2026-10-12", "count": 172}, {"date": "2026-10-19", "count": 274}, {"date": "2026-10-26", "count": 249}, {"date": "2026-11-02", "count": 158}, {"date": "2026-11-09", "count": 317}, {"date": "2026-11-16", "count": 949}, {"date": "2026-11-23", "count": 1140}, {"date": "2026-11-30", "count": 389}, {"date": "2026-12-07", "count": 347}, {"date": "2026-12-14", "count": 3577}, {"date": "2026-12-21", "count": 905}], "media_peak": {"date": "2026-11-09", "count": 987}, "social_peak": {"date": "2026-12-14", "count": 3577}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 9,323 件（14週平均 666 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"ビデオリサーチ\" OR \"Video Research\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 9,114 件（X（旧Twitter）構成比 64.1%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"ビデオリサーチ\" OR \"Video Research\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（1,178 件） ÷ SNS総投稿数（9,114 件） × 100 = 12.9%（参考：ネガティブ 3.9% / 356 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"ビデオリサーチ\" OR \"Video Research\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（9,323 件・50.6%） + SNS投稿（9,114 件・49.4%） = 合計 18,437 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"ビデオリサーチ\" OR \"Video Research\""}}};
+  var DATA = {"company_ja": "株式会社ビデオリサーチ", "company_en": "Video Research Ltd.", "palette": {"primary": "#004B91", "secondary": "#0F172A", "accent": "#0D9488", "tint": "#F0F9FF"}, "media_series": [{"date": "2026-09-21", "count": 270}, {"date": "2026-09-28", "count": 977}, {"date": "2026-10-05", "count": 725}, {"date": "2026-10-12", "count": 656}, {"date": "2026-10-19", "count": 703}, {"date": "2026-10-26", "count": 814}, {"date": "2026-11-02", "count": 675}, {"date": "2026-11-09", "count": 987}, {"date": "2026-11-16", "count": 548}, {"date": "2026-11-23", "count": 543}, {"date": "2026-11-30", "count": 728}, {"date": "2026-12-07", "count": 467}, {"date": "2026-12-14", "count": 874}, {"date": "2026-12-21", "count": 356}], "social_series": [{"date": "2026-09-21", "count": 147}, {"date": "2026-09-28", "count": 373}, {"date": "2026-10-05", "count": 117}, {"date": "2026-10-12", "count": 172}, {"date": "2026-10-19", "count": 274}, {"date": "2026-10-26", "count": 249}, {"date": "2026-11-02", "count": 158}, {"date": "2026-11-09", "count": 317}, {"date": "2026-11-16", "count": 949}, {"date": "2026-11-23", "count": 1140}, {"date": "2026-11-30", "count": 389}, {"date": "2026-12-07", "count": 347}, {"date": "2026-12-14", "count": 3577}, {"date": "2026-12-21", "count": 905}], "media_peak": {"date": "2026-11-09", "count": 987}, "social_peak": {"date": "2026-12-14", "count": 3577}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 9,323 件（14週平均 666 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"ビデオリサーチ\" OR \"Video Research\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 9,114 件（X（旧Twitter）構成比 64.1%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"ビデオリサーチ\" OR \"Video Research\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（1,178 件） ÷ センチメント判定済みSNS投稿数（9,114 件 ＝ ポジティブ 1,178 ＋ ニュートラル 7,580 ＋ ネガティブ 356） × 100 = 12.9%（参考：ネガティブ 356 件 ÷ 9,114 件 = 3.9%。SNS総投稿数は 9,114 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"ビデオリサーチ\" OR \"Video Research\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（9,323 件・50.6%） + SNS投稿（9,114 件・49.4%） = 合計 18,437 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"ビデオリサーチ\" OR \"Video Research\""}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -833,7 +851,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -851,7 +869,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

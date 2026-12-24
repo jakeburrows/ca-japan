@@ -22,7 +22,8 @@
     --radius: 14px;
     --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
   }
-  * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
   a { color: var(--brand); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -155,6 +156,17 @@
     .kpi-grid { grid-template-columns: 1fr; }
     .topbar-inner { flex-wrap: wrap; }
   }
+
+
+  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
+  .dept-name { font-size: 0.86rem; font-weight: 800; color: var(--brand-dark); margin-bottom: 6px; }
+  .dept-text { margin: 0; font-size: 0.86rem; color: #334155; }
+  .dept-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--brand-dark); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+  .hero-pill-dept { background: rgba(255,255,255,0.26); }
+  .note-small { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
+  @media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -177,20 +189,18 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-meta">
-      <span class="hero-pill">業界：カメラ小売・フォトサービス</span>
+      <span class="hero-pill hero-pill-dept">カメラ小売・フォトサービス｜販促・商品企画／EC・デジタル／広報・PR部門向け</span>
       <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（直近90日間）</span>
       <span class="hero-pill">データ：Meltwater MCP</span>
     </div>
     <h1>株式会社キタムラ メディア＆ソーシャル動向レポート</h1>
-    <p class="hero-lead">SNSポジティブ比率34.6%（ネガティブわずか0.7%）と極めて高評価。年賀状・アクスタ制作・トイカメラ企画が11月2日週8,595件のピークを創出。</p>
+    <p class="hero-lead">メディア報道 1,586件（最大 10/19週 264件）・SNS言及 28,392件（最大 11/2週 8,595件）。SNS好意度 34.6%、SNS言及の中心はX（旧Twitter）（27,315件）。</p>
   </div>
 </section>
 
 <main class="wrap">
-  
   <div class="section-title">要点（直近90日間の主要KPI・各カードの ⓘ で算出式を表示）</div>
   <section class="kpi-grid" aria-label="主要KPI">
-    
         <article class="kpi-card">
           <div class="kpi-head">
             <span class="kpi-label">メディア報道件数</span>
@@ -198,9 +208,9 @@
           </div>
           <div class="kpi-value">1,586件</div>
           <div class="kpi-sub">推定リーチ 132.2億</div>
-          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出詳細" hidden>
+          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出根拠" hidden>
             <div class="pop-title">メディア報道件数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のオンラインニュース・印刷・放送（news / broadcast）で検索条件に一致した記事・番組の総件数（doc count）。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（13,215,396,971）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のニュース・放送で検索条件に一致した記事・番組の総件数（doc count）＝1,586件。週次バケット14週の合計（1,586件）と一致。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（13,215,396,971）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -210,9 +220,9 @@
           </div>
           <div class="kpi-value">28,392件</div>
           <div class="kpi-sub">総エンゲージメント 231,982</div>
-          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出詳細" hidden>
+          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出根拠" hidden>
             <div class="pop-title">ソーシャル言及数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（231,982件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数＝28,392件。週次バケット14週の合計（28,392件）と一致。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（231,982件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -221,10 +231,10 @@
             <button type="button" class="info-btn" aria-label="ソーシャル好意度の算出方法" aria-expanded="false" data-info-target="pop-2">ⓘ</button>
           </div>
           <div class="kpi-value">34.6%</div>
-          <div class="kpi-sub">ポジ 9,815 / ネガ 0.7%</div>
-          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出詳細" hidden>
+          <div class="kpi-sub">ポジ 9,815件 / ネガ 0.7%</div>
+          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出根拠" hidden>
             <div class="pop-title">ソーシャル好意度の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ投稿数（9,815件）÷ センチメント判定総数（28,392件）× 100 ＝ 34.6%。<br><strong>内訳：</strong>ポジティブ 34.6%（9,815件）／ニュートラル 64.7%（18,372件）／ネガティブ 0.7%（205件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
+            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ9,815件 ÷ センチメント判定済み件数（ポジ9,815＋ニュートラル18,372＋ネガ205＝28,392件）× 100 ＝ 34.6%。<br><strong>内訳：</strong>ポジティブ 34.6%（9,815件）／ニュートラル 64.7%（18,372件）／ネガティブ 0.7%（205件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -232,11 +242,11 @@
             <span class="kpi-label">最大話題ピーク週</span>
             <button type="button" class="info-btn" aria-label="最大話題ピーク週の算出方法" aria-expanded="false" data-info-target="pop-3">ⓘ</button>
           </div>
-          <div class="kpi-value">09:00週</div>
-          <div class="kpi-sub">SNS 8,595件（メディア最大：09:00週 264件）</div>
-          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出詳細" hidden>
+          <div class="kpi-value">11/2週</div>
+          <div class="kpi-sub">SNS 8,595件（メディア最大：10/19週 264件）</div>
+          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出根拠" hidden>
             <div class="pop-title">最大話題ピーク週の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）からソーシャル言及数が最大となった週を抽出。最大週は 0:00+09:00週（8,595件、SNS全体の30.3%）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。</div>
+            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）のうち、ソーシャル言及数が最大の週を抽出。最大は 2026/11/02週（8,595件、SNS全体 28,392件の30.3%）。メディア報道の最大週は 2026/10/19週（264件）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。</div>
           </div>
         </article>
   </section>
@@ -247,21 +257,19 @@
     <button type="button" class="tab-btn" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">3. MCP活用＆年明けアクション</button>
   </nav>
 
-  <!-- TAB 1: MEDIA -->
   <section class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media">
     <div class="card">
       <h2>週次メディア報道推移（ニュース・放送）</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/10/19週 264件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-media-trend" role="img" aria-label="週次メディア報道推移チャート"></svg>
         <div class="chart-tooltip" id="tip-media"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>メディア論調（センチメント構成）</h2>
-        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳</p>
+        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳（判定済み 1,586件）</p>
         <div class="sent-bar" aria-label="メディアセンチメント比率">
           <div class="sent-seg-pos" style="width:10.0%"></div>
           <div class="sent-seg-neu" style="width:87.8%"></div>
@@ -277,17 +285,15 @@
           <div class="chips" id="media-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>主要掲載媒体ランキング</h2>
-        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体</p>
+        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体（配信元表記を統一して合算）</p>
         <div class="rank-list" id="media-sources"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>メディア分析の主要インサイト</h2>
-      <ul class="takeaways"><li>10月19日週にメディア264件のピーク。ECサイト内検索・レコメンド刷新（Supership連携）のDXニュースや、なんばCITY店でのトイカメラ企画など、デジタルとリアル店舗双方の話題が報じられた。</li><li>メディアポジティブ159件に対しネガティブ34件と好意的基調。BtoB業界紙から地域ニュースまで幅広い媒体層で取り上げられている。</li><li>写真プリント・中古カメラ・スマホ修理・スタジオマリオなど多角的なサービス群のうち、若年層向け企画が新たな露出ドライバーになりつつある。</li></ul>
+      <h2>メディア分析の主要インサイト（販促・商品企画／EC・デジタル／広報・PR部門向け）</h2>
+      <ul class="takeaways"><li>メディア報道は90日間で1,586件、最大ピークは2026/10/19週の264件（報道全体の16.6%）。SNS言及の最大ピークは2026/11/02週の8,595件。</li><li>根拠欄には、サイト内検索・レコメンドの拡充、なんばCITY店のクリスマスくじ、年賀状の新サービス、スマホ写真のプリント活用法、ガラスコーティングの利用レポがある。</li><li>報道センチメントはポジティブ 10.0%（159件）／ニュートラル 87.8%（1,393件）／ネガティブ 2.1%（34件）。最も掲載が多かった媒体は「BtoBプラットフォーム 業界チャネル」（62件）。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-media-ev" aria-expanded="false" aria-controls="media-ev-panel">
           <span>根拠と事例を見る（実記事 5件）</span>
@@ -298,17 +304,15 @@
     </div>
   </section>
 
-  <!-- TAB 2: SOCIAL -->
   <section class="tab-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
     <div class="card">
       <h2>週次ソーシャル言及推移</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/11/02週 8,595件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-social-trend" role="img" aria-label="週次ソーシャル言及推移チャート"></svg>
         <div class="chart-tooltip" id="tip-social"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>ソーシャルセンチメント構成</h2>
@@ -328,17 +332,15 @@
           <div class="chips" id="social-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>プラットフォーム別シェア</h2>
         <p class="card-sub">言及数・エンゲージメントの多い主要SNSプラットフォーム</p>
         <div class="rank-list" id="social-platforms"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>広報・マーケティングへの示唆</h2>
-      <ul class="takeaways"><li>SNSは28,392件・23.2万エンゲージメント。2027年版「あなたに届く年賀状」企画や「店頭でアクスタが600円〜作れる」といった推し活・フォトグッズ投稿がXで高拡散。</li><li>ポジティブ34.6%・ネガティブ0.7%という高い顧客満足度。年賀状シーズン終了後の1〜3月（卒業・入学・推し活・中古カメラ需要）へ熱量を繋ぐSNS企画のヒントが豊富。</li></ul>
+      <h2>想定活用部門への示唆（販促・商品企画／EC・デジタル／広報・PR部門向け）</h2>
+      <ul class="takeaways"><li>SNS言及は90日間で28,392件、最大ピークは2026/11/02週の8,595件（SNS全体の30.3%）。X（旧Twitter）が27,315件（96.2%）で最多。</li><li>SNS事例には、公式の「あなたに届く年賀状」告知、学園アイドルマスター・虹ヶ咲・SideMとのコラボ年賀状、声優事務所との年賀状企画、フォトコンテスト2026〈秋冬〉、アクリルスタンド作成への驚きの投稿がある。</li><li>SNSセンチメントはポジティブ 34.6%（9,815件）／ニュートラル 64.7%（18,372件）／ネガティブ 0.7%（205件）。想定活用部門：販促・商品企画／EC・デジタル／広報・PR部門。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-social-ev" aria-expanded="false" aria-controls="social-ev-panel">
           <span>根拠と事例を見る（実投稿 5件・個人名は匿名化済）</span>
@@ -349,26 +351,34 @@
     </div>
   </section>
 
-  <!-- TAB 3: MCP & ACTION -->
   <section class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
     <div class="card">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">カメラ小売・フォトサービス｜販促・商品企画／EC・デジタル／広報・PR部門向け　｜　直近90日間の実データ（メディア最大 2026/10/19週・SNS最大 2026/11/02週）に基づく部門別の活用ポイント</p>
+      <div class="dept-grid">
+        <div class="dept-card"><div class="dept-name">販促・商品企画部門</div><p class="dept-text">SNS言及は11/2週に最大8,595件、好意度34.6%。SNS上位語に「年賀状」「アイドル」「キャラクター」があり、上位投稿は「あなたに届く年賀状」企画やアイドル・声優とのコラボ年賀状の告知が中心。</p></div>
+        <div class="dept-card"><div class="dept-name">EC・デジタル部門</div><p class="dept-text">報道では、ネットショップのサイト内検索・レコメンド機能の拡充（Supership）や、写真プリント・年賀状などフォトサービスの話題が見られる。オンライン接点の評価を把握する。</p></div>
+        <div class="dept-card"><div class="dept-name">広報・PR部門</div><p class="dept-text">メディア報道は10/19週に最大264件。年賀状発行枚数の減少を扱う記事の中で、1枚から注文できるサービスや新サービスが紹介されている。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
       <h2>Meltwater MCP × 生成AI（Claude / ChatGPT）実践プロンプト例</h2>
-      <p class="card-sub">Meltwater MCPを接続したAIにそのまま聞くだけで、最新データに基づく分析・レポート化を数分で実行できます</p>
+      <p class="card-sub">部門別に、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです</p>
       <div class="prompt-grid">
-        
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 1</div>
-        <p class="prompt-text" id="mcp-p-0">直近90日間のカメラのキタムラに関するSNS投稿を「年賀状」「推し活・アクスタ／プリント」「中古カメラ」「スマホ修理」に分類し、エンゲージメントと好意度を比較して。</p>
+        <div><span class="dept-tag">【販促・商品企画向け】</span><div class="prompt-num">MCP活用例 1</div></div>
+        <p class="prompt-text" id="mcp-p-0">直近90日間のカメラのキタムラの年賀状・フォトサービス関連のSNS投稿を企画ごとに整理し、エンゲージメントが高かったコラボを教えて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-0">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 2</div>
-        <p class="prompt-text" id="mcp-p-1">若年層・推し活層による「アクスタ」「チェキ・トイカメラ」関連のSNS投稿から、キタムラ店舗への来店きっかけと改善要望を抽出して。</p>
+        <div><span class="dept-tag">【EC・デジタル担当向け】</span><div class="prompt-num">MCP活用例 2</div></div>
+        <p class="prompt-text" id="mcp-p-1">カメラのキタムラのネットショップ・写真プリント・アプリに関する報道とSNS投稿から、利用者の評価と不満を抽出して。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-1">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 3</div>
-        <p class="prompt-text" id="mcp-p-2">年賀状商戦明けの2027年Q1（卒業・入学・新生活）に向けて、スタジオマリオおよびキタムラ店舗で狙うべきSNSキャンペーンテーマを3案作って。</p>
+        <div><span class="dept-tag">【広報・PR部向け】</span><div class="prompt-num">MCP活用例 3</div></div>
+        <p class="prompt-text" id="mcp-p-2">カメラのキタムラに関する報道を、カメラ販売・買取、フォトサービス、年賀状、イベントに分類し、主要媒体と論調をまとめて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-2">プロンプトをコピー</button>
       </div>
       </div>
@@ -376,16 +386,18 @@
 
     <div class="card">
       <h2>今後の注目点（2027年Q1に向けた優先ウォッチ項目）</h2>
-      <ul class="takeaways"><li>年末年始の年賀状・フォトブック利用者のSNS満足度レビューと来季改善点抽出</li><li>推し活グッズ（アクスタ・トレカ等）およびトイカメラ領域の若年層UGC拡大トレンド</li><li>ECサイト検索・レコメンド刷新後のオンライン購買体験に関する口コミ変化</li></ul>
+      <ul class="takeaways"><li>年賀状シーズン（〜1月）の駆け込み需要と報道</li><li>フォトコンテスト2026〈秋冬〉（2027年2月15日締切）の反響</li><li>卒業・入学シーズンの写真・プリント需要</li></ul>
     </div>
 
     <div class="card">
       <h2>調査方法と出典</h2>
       <table class="method-table">
-        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由でライブ集計）</td></tr>
+        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由で集計）</td></tr>
         <tr><th>集計期間</th><td>2026年9月25日 00:00 〜 2026年12月24日 23:59（JST・直近90日間）</td></tr>
         <tr><th>対象スコープ</th><td>日本市場・ブランド言及（直近90日間）</td></tr>
         <tr><th>検索条件（Boolean）</th><td><span class="code-pill">(&quot;カメラのキタムラ&quot; OR &quot;株式会社キタムラ&quot; OR &quot;スタジオマリオ&quot;)</span></td></tr>
+        <tr><th>週次の定義</th><td>週次バケットは月曜始まり（JST）。グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」。</td></tr>
+        <tr><th>根拠事例</th><td>根拠欄はブランドとの関連が確認できる実記事・実投稿から選定しています（期間内の話題量上位とは限りません）。</td></tr>
         <tr><th>プライバシー配慮</th><td>ソーシャル投稿事例における個人アカウント名はすべて「一般ユーザー」として匿名化しています。</td></tr>
       </table>
     </div>
@@ -396,8 +408,9 @@
   <div class="wrap">データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</div>
 </footer>
 
-<script id="report-data" type="application/json">{"slug": "kitamura", "company_ja": "株式会社キタムラ", "company_en": "Kitamura Co., Ltd.", "palette": {"primary": "#C8102E", "dark": "#1E1E24", "accent": "#E84A5F", "soft": "#FDF0F2", "ink": "#1E1E24"}, "media": {"count": 1586, "reach": 13215396971, "sentiment": {"positive": 159, "neutral": 1393, "negative": 34, "unknown": 0}, "sentPct": {"pos": 10.0, "neu": 87.8, "neg": 2.1}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 50}, {"week": "0:00+09:00", "label": "09:00", "count": 156}, {"week": "0:00+09:00", "label": "09:00", "count": 58}, {"week": "0:00+09:00", "label": "09:00", "count": 177}, {"week": "0:00+09:00", "label": "09:00", "count": 264}, {"week": "0:00+09:00", "label": "09:00", "count": 237}, {"week": "0:00+09:00", "label": "09:00", "count": 108}, {"week": "0:00+09:00", "label": "09:00", "count": 119}, {"week": "0:00+09:00", "label": "09:00", "count": 117}, {"week": "0:00+09:00", "label": "09:00", "count": 91}, {"week": "0:00+09:00", "label": "09:00", "count": 90}, {"week": "0:00+09:00", "label": "09:00", "count": 11}, {"week": "0:00+09:00", "label": "09:00", "count": 48}, {"week": "0:00+09:00", "label": "09:00", "count": 60}], "sources": [{"name": "BtoBプラットフォーム 業界チャネル", "count": 62, "reach": 6974120}, {"name": "みんなの経済新聞ネットワーク", "count": 57, "reach": 159109704}, {"name": "Excite エキサイト", "count": 51, "reach": 172391639}, {"name": "Infoseekニュース", "count": 49, "reach": 119593502}, {"name": "Note", "count": 46, "reach": 2740701732}, {"name": "PR TIMES - Powered by Dow Jones", "count": 45, "reach": 74261756}, {"name": "産経新聞ニュース", "count": 42, "reach": 457223670}, {"name": "iza：イザ！", "count": 41, "reach": 135637746}], "keyphrases": [{"phrase": "カメラ", "count": 778}, {"phrase": "中古カメラ販売", "count": 293}, {"phrase": "新宿区", "count": 271}, {"phrase": "写真プリント", "count": 265}, {"phrase": "証明写真撮影", "count": 248}, {"phrase": "ご家族", "count": 228}, {"phrase": "ご注文", "count": 195}, {"phrase": "新宿 北村写真機", "count": 188}], "evidence": [{"title": "ガラスコーティングしてきたレポ", "source": "Note", "date": "2026/12/24", "sentiment": "neutral", "excerpt": "Photo by milk1234567891\n\n毎日楽に暮らしたい らくらしです。\n\nこの日から1か月弱\n\nまたしてもスマホを落としてひびが入り← もういい加減 フィルムを買いに行って貼る手間が 面倒なので、（年間何枚買いよるんや)今回初めて カメラのキタムラでガラスコーティングしてきました。 （…", "reach": 58429815, "url": "https://note.com/rakurashi123/n/nff0648e6b78b"}, {"title": "Super hip、「カメラのキタムラ」のサイト内検索・レコメンドを「S4」「S4Recommend」で支援―新品・中古品の販売と買取で検索候補を出し分ける機能を拡充", "source": "TBS NEWS DIG", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "Super hip\n\nSuper hip 中古時計専門店への導入と中古品ランキングの表示で、オムニチャネル時代の検索・購買体験を強化\n\nSuper hip株式会社（本社：東京都港区、代表取締役社長CEO：稲葉 真吾、以下、Super hip）は、株式会社キタムラ（本社：東京都新宿区、代表取締役社長：…", "reach": 31193490, "url": "https://newsdig.tbs.co.jp/articles/prtimes/3174851?display=1"}, {"title": "【ハズレなし！】カメラのキタムラ 大阪・なんばCITY店にて、人気トイカメラやクーポンが当たる「クリスマスくじ」を開催", "source": "オリコン  -  ORICON NEWS", "date": "2026/12/18", "sentiment": "neutral", "excerpt": "～2026年12月21日(月)から12月25日(金)までの5日間限定～\n\n株式会社キタムラ（本社：東京都新宿区、代表取締役社長：福本 和宏）が運営するカメラのキタムラ 大阪・なんばCITY店にて、2026年12月21日(月)から12月25日(金)までの5日間限定で、対象商品をご購入いただいたお客さま…", "reach": 37566893, "url": "https://beauty.oricon.co.jp/pressrelease/3142397/"}, {"title": "ＳＮＳ普及や値上げで減少の年賀状、ピークの８分の１に…投函時期繰り延べ・店頭で「まだまだ続けます」", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "電子メールやＳＮＳの普及に、はがき代の値上げが加わって「年賀状離れ」が進んでいる。発行枚数はピークの約８分の１にまで落ち込んでおり、日本郵便は今年、元日に届く年賀状の投函時期を初めて繰り延べる。年賀状を出す人が減る中、売り場は工夫を凝らしている。（舘野夏季）\n\n年賀状の当初発行枚数は２００３年度の４…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/032bb482a658871e1485ae47aac372d0c891de5b"}, {"title": "年賀状受付スタート 発行枚数減少の中でも続々と新サービス・広島", "source": "Yahoo!ニュース Japan", "date": "2026/12/21", "sentiment": "neutral", "excerpt": "年の瀬が迫る中、12月20日から年賀状の受け付けが始まりました。発行枚数が年々減る一方で、様々なニーズに応える動きも出てきています。 ■園児合唱 「もういくつ寝るとお正月～」 21日朝、広島中央郵便局で開かれた年賀状受け付け開始のセレモニー。園児らが元気な歌声を披露し、準備してきた年賀状を投函しまし…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/00b376bd039a7e10bd5239df3f9fb170c12b48cb"}]}, "social": {"count": 28392, "engagement": 231982, "reach": 247109927, "sentiment": {"positive": 9815, "neutral": 18372, "negative": 205, "unknown": 0}, "sentPct": {"pos": 34.6, "neu": 64.7, "neg": 0.7}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 454}, {"week": "0:00+09:00", "label": "09:00", "count": 1614}, {"week": "0:00+09:00", "label": "09:00", "count": 1159}, {"week": "0:00+09:00", "label": "09:00", "count": 936}, {"week": "0:00+09:00", "label": "09:00", "count": 740}, {"week": "0:00+09:00", "label": "09:00", "count": 3408}, {"week": "0:00+09:00", "label": "09:00", "count": 8595}, {"week": "0:00+09:00", "label": "09:00", "count": 1288}, {"week": "0:00+09:00", "label": "09:00", "count": 567}, {"week": "0:00+09:00", "label": "09:00", "count": 569}, {"week": "0:00+09:00", "label": "09:00", "count": 1887}, {"week": "0:00+09:00", "label": "09:00", "count": 1901}, {"week": "0:00+09:00", "label": "09:00", "count": 3745}, {"week": "0:00+09:00", "label": "09:00", "count": 1529}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 27315, "engagement": 175963}, {"key": "social_blogs", "name": "ブログ", "count": 543, "engagement": 0}, {"key": "instagram", "name": "Instagram", "count": 283, "engagement": 54280}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 120, "engagement": 0}, {"key": "youtube", "name": "YouTube", "count": 71, "engagement": 1616}, {"key": "bluesky", "name": "Bluesky", "count": 56, "engagement": 123}, {"key": "social_reviews", "name": "レビュー", "count": 3, "engagement": 0}], "keyphrases": [{"phrase": "カメラ", "count": 18660}, {"phrase": "年賀状", "count": 13867}, {"phrase": "キタムラ", "count": 10510}, {"phrase": "一言メッセージ", "count": 5129}, {"phrase": "アイドル", "count": 3884}, {"phrase": "イラスト", "count": 3645}, {"phrase": "キャラクター", "count": 3611}, {"phrase": "予約受付開始", "count": 3487}], "evidence": [{"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/28", "sentiment": "positive", "engagement": 11550, "excerpt": "＼カメラのキタムラ特別企画🎍／ 「あなたに届く年賀状」2027年版✨ 昨年ご好評いただいた人気企画が今年も始動いたします！ 人気のキャラクター・アイドル・声優・VTuber達から、あなたのもとへ年賀状が届きます💌 今年は全12作品で実施！詳しくはLINEUPをチェック！ 作品によってはメッセージ入りの年賀状も…？ 受付…", "url": "https://x.com/camera_kitamura/status/2115284981740380291"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/09", "sentiment": "neutral", "engagement": 7632, "excerpt": "この間カメラのキタムラの前通ったらアクスタが600円〜作れるって書いてあってほんとに⁉️てなったんだけどネットでオーダー直前までやってみたらほんとにSサイズ600円で作れてびっくり‼️‼️‼️安すぎんか‼️‼️‼️旦那帰ってきたら写真決めて注文する‼️‼️‼️ http ://t.co/gvY7K0GuYH", "url": "https://x.com/Hibiki_2024/status/2108367212138623385"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/05", "sentiment": "positive", "engagement": 5831, "excerpt": "QT @camera_kitamura: ✨🎍「あなたに届く年賀状」 🎍✨ なんと愛美から年賀状が届きます❣️ 2027年は年女🐏❣️ ぜひゲットしてくださいね〜❣️ #カメラのキタムラ http ://t.co/bbgnwQhbFy http ://t.co/m3ROJcTG2E ; ／ 【声優事務所 響×カメラのキ…", "url": "https://x.com/aimi_sound/status/2118251632186327064"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/04", "sentiment": "positive", "engagement": 5830, "excerpt": "／ 【学園アイドルマスター×カメラのキタムラ】 「あなたに届く年賀状」 本日より予約受付開始‼️🎍 ＼ プロデューサーの皆様に年賀状のお知らせです🌸 初星学園のアイドルから年賀状をお届けいたします✨ 年賀状には各アイドルからの一言メッセージ入り💌 ＜お申込みはこちら＞ http ://t.co/4ULr8MBidx #…", "url": "https://x.com/camera_kitamura/status/2117799136460517685"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/04", "sentiment": "neutral", "engagement": 5691, "excerpt": "QT @Nijigaku_movie: 🎍お正月イラスト公開🎍 2027年羊年モチーフの振袖を着たニジガクメンバーたちの新規描き下ろしイラスト🐑 こちらを使用した購買部グッズを制作予定です🎉 さらに、カメラのキタムラからコラボ年賀状も販売予定✨ 年賀状デザインは後日公開されます！お楽しみに💓 #lovelive #虹ヶ…", "url": "https://x.com/Nijigaku_movie/status/2117829192599703789"}]}}</script>
+<script id="report-data" type="application/json">{"slug": "kitamura", "company_ja": "株式会社キタムラ", "company_en": "Kitamura Co., Ltd.", "palette": {"primary": "#C8102E", "dark": "#1E1E24", "accent": "#E84A5F", "soft": "#FDF0F2", "ink": "#1E1E24"}, "media": {"count": 1586, "reach": 13215396971, "sentiment": {"positive": 159, "neutral": 1393, "negative": 34, "unknown": 0}, "sentimentDenominator": 1586, "sentPct": {"pos": 10.0, "neu": 87.8, "neg": 2.1}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 50}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 156}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 58}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 177}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 264}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 237}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 108}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 119}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 117}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 91}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 90}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 11}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 48}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 60}], "sources": [{"name": "BtoBプラットフォーム 業界チャネル", "count": 62, "reach": 6974120}, {"name": "みんなの経済新聞ネットワーク", "count": 57, "reach": 159109704}, {"name": "Excite エキサイト", "count": 51, "reach": 172391639}, {"name": "Infoseekニュース", "count": 49, "reach": 119593502}, {"name": "Note", "count": 46, "reach": 2740701732}, {"name": "PR TIMES", "count": 45, "reach": 74261756}, {"name": "産経新聞ニュース", "count": 42, "reach": 457223670}, {"name": "iza：イザ！", "count": 41, "reach": 135637746}], "keyphrases": [{"phrase": "カメラ", "count": 778}, {"phrase": "中古カメラ販売", "count": 293}, {"phrase": "新宿区", "count": 271}, {"phrase": "写真プリント", "count": 265}, {"phrase": "証明写真撮影", "count": 248}, {"phrase": "ご家族", "count": 228}, {"phrase": "ご注文", "count": 195}, {"phrase": "新宿 北村写真機", "count": 188}], "evidence": [{"title": "Supership、「カメラのキタムラ」のサイト内検索・レコメンドを「S4」「S4Recommend」で支援―新品・中古品の販売と買取で検索候補を出し分ける機能を拡充", "source": "TBS NEWS DIG", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "Supershipは、株式会社キタムラの「カメラのキタムラ」ネットショップなどに検索ソリューション「S4」とレコメンドエンジン「S4Recommend」を提供し、機能を拡充した。新品販売・中古品販売・中古品買取の目的別に検索候補を表示し、中古品の人気ランキングや予約商品の検索結果表示にも対応。ネットショップ本店、リユースサイト、中古時計専…", "url": "https://newsdig.tbs.co.jp/articles/prtimes/3174851?display=1"}, {"title": "【ハズレなし！】カメラのキタムラ 大阪・なんばCITY店にて、人気トイカメラやクーポンが当たる「クリスマスくじ」を開催", "source": "オリコン ORICON NEWS", "date": "2026/12/18", "sentiment": "neutral", "excerpt": "株式会社キタムラ運営のカメラのキタムラ大阪・なんばCITY店は、2026年12月21～25日に、対象商品購入者向けのハズレなし「クリスマスくじ」を開催する。カメラやレンズなどの購入者には、特賞のKodak CHARMERAまたはソフト商品10％オフクーポンを用意。フィルムや使い切りカメラの購入者には、特賞のキタムラオリジナルレンズ付きフィ…", "url": "https://beauty.oricon.co.jp/pressrelease/3142397/"}, {"title": "年賀状受付スタート 発行枚数減少の中でも続々と新サービス・広島", "source": "Yahoo!ニュース Japan", "date": "2026/12/21", "sentiment": "neutral", "excerpt": "カメラのキタムラは、年賀状を1枚から注文できるサービスを始め、親しい人への送付や返信など少量の需要に応えている。広島県内に11店舗を展開し、好きなキャラクターや声優、Vチューバーなど全11タイトルから選ぶと、自分宛てに年賀状が届くサービスも提供する。2026年の年賀状発行枚数は全国で5億6千万枚と、前年より約2億枚減少し、ピーク時の約8分…", "url": "https://news.yahoo.co.jp/articles/00b376bd039a7e10bd5239df3f9fb170c12b48cb"}, {"title": "ＳＮＳ普及や値上げで減少の年賀状、ピークの８分の１に…投函時期繰り延べ・店頭で「まだまだ続けます」", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "電子メールやSNSの普及、はがき代の値上げで年賀状の発行枚数は減少し、2003年度のピーク約44億5000万枚から今年度は約5億5600万枚となった。日本郵便は元日配達の投函目安を今年から12月25日から27日に延長する。カメラのキタムラはオリジナル年賀状印刷で1枚単位の受付を始め、少数枚パックも好調だという。年賀状を少量だけ送るなど、新…", "url": "https://news.yahoo.co.jp/articles/032bb482a658871e1485ae47aac372d0c891de5b"}, {"title": "楽しかった思い出、スマホの写真をカタチに残す4つのアイデア", "source": "smt.docomo.ne.jp", "date": "2026/12/22", "sentiment": "positive", "excerpt": "スマホに眠る1年分の写真や動画を整理し、暮らしの中で楽しむ4つの方法を紹介。カメラのキタムラの「ワンダーシャッフルプリント」は、複数の写真を1枚にまとめて印刷し、飾って思い出を振り返れる。ほかに、フォトブック作成、家族写真共有アプリの活用、チケットやパンフレットをケースやファイルに立てて保管する方法を提案している。", "url": "https://topics.smt.docomo.ne.jp/article/kaden_watch/trend/kaden_watch-2163300"}], "peak": {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 264}}, "social": {"count": 28392, "engagement": 231982, "reach": 247109927, "sentiment": {"positive": 9815, "neutral": 18372, "negative": 205, "unknown": 0}, "sentimentDenominator": 28392, "sentPct": {"pos": 34.6, "neu": 64.7, "neg": 0.7}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 454}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 1614}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 1159}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 936}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 740}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 3408}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 8595}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 1288}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 567}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 569}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 1887}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 1901}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 3745}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 1529}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 27315, "engagement": 175963}, {"key": "social_blogs", "name": "ブログ", "count": 543, "engagement": 0}, {"key": "instagram", "name": "Instagram", "count": 283, "engagement": 54280}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 120, "engagement": 0}, {"key": "youtube", "name": "YouTube", "count": 71, "engagement": 1616}, {"key": "bluesky", "name": "Bluesky", "count": 56, "engagement": 123}, {"key": "social_reviews", "name": "レビュー", "count": 3, "engagement": 0}], "keyphrases": [{"phrase": "カメラ", "count": 18660}, {"phrase": "年賀状", "count": 13867}, {"phrase": "キタムラ", "count": 10510}, {"phrase": "一言メッセージ", "count": 5129}, {"phrase": "アイドル", "count": 3884}, {"phrase": "イラスト", "count": 3645}, {"phrase": "キャラクター", "count": 3611}, {"phrase": "予約受付開始", "count": 3487}], "evidence": [{"platform": "X（旧Twitter）", "author": "カメラのキタムラ【公式】", "date": "2026/10/28", "sentiment": "positive", "engagement": 11550, "excerpt": "＼カメラのキタムラ特別企画🎍／ 「あなたに届く年賀状」2027年版✨ 昨年ご好評いただいた人気企画が今年も始動いたします！ 人気のキャラクター・アイドル・声優・VTuber達から、あなたのもとへ年賀状が届きます💌 今年は全12作品で実施！詳しくはLINEUPをチェック！ 作品によってはメッセージ入りの年賀状も…？ 受付開始は【2027年11月4日10:00】…", "url": "https://x.com/camera_kitamura/status/2115284981740380291"}, {"platform": "X（旧Twitter）", "author": "カメラのキタムラ【公式】", "date": "2026/11/04", "sentiment": "positive", "engagement": 5830, "excerpt": "／ 【学園アイドルマスター×カメラのキタムラ】 「あなたに届く年賀状」 本日より予約受付開始‼️🎍 ＼ プロデューサーの皆様に年賀状のお知らせです🌸 初星学園のアイドルから年賀状をお届けいたします✨ 年賀状には各アイドルからの一言メッセージ入り💌 ＜お申込みはこちら＞ #学マス #カメラのキタムラ #あなたに届く年賀状 #年賀状", "url": "https://x.com/camera_kitamura/status/2117799136460517685"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/04", "sentiment": "neutral", "engagement": 5691, "excerpt": "「ラブライブ！虹ヶ咲学園スクールアイドル同好会」とカメラのキタムラのコラボ年賀状が販売されます。予約は11月4日（水）11時から、カメラのキタムラ公式HPで開始予定です。虹ヶ咲メンバーの新年のあいさつが届くデザインで、詳細は後日公開されます。", "url": "https://x.com/Nijigaku_movie/status/2117829192599703789"}, {"platform": "X（旧Twitter）", "author": "カメラのキタムラ【公式】", "date": "2026/11/04", "sentiment": "positive", "engagement": 5435, "excerpt": "／ 【アイドルマスター SideM×カメラのキタムラ】 「あなたに届く年賀状」 本日より予約受付開始‼️🎍 ＼ プロデューサーの皆様に年賀状のお知らせです💡 「アイドルマスター SideM」と「カメラのキタムラ」が初コラボ！ 新年のあいさつをアイドル達から年賀状でお届けいたします💌 年賀状は各ユニットからお届けする予定です。また、各ユニットリーダーからの一言…", "url": "https://x.com/camera_kitamura/status/2117814278434718152"}, {"platform": "Instagram", "author": "カメラのキタムラ【公式】", "date": "2026/10/01", "sentiment": "neutral", "engagement": 5608, "excerpt": "カメラのキタムラ フォトコンテスト 2026<秋冬>📸🍂❄ 【 応募期間 】 2026年10月1日(木)〜2027年2月15日(月) 【 各賞 】 グランプリ(1名) … 30万円 特選(3名) … 10万円 準特選(7名) … メーカー協賛賞品 入選(20名) … 1万円分の商品券 佳作(50名) … 3千円分の商品券 【 審査員 】 清水 哲朗 先生 【…", "url": "https://www.instagram.com/p/Dd7r7oSgc0r/"}], "peak": {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 8595}}}<\/script>
 <script>
+
 (function() {
   const DATA = JSON.parse(document.getElementById("report-data").textContent);
 
@@ -499,7 +512,7 @@
         const idx = Number(c.getAttribute("data-idx"));
         const p = pts[idx];
         const share = total > 0 ? ((p.d.count / total) * 100).toFixed(1) : "0.0";
-        tip.innerHTML = esc(p.d.week) + "週：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
+        tip.innerHTML = esc(p.d.weekLabel) + "：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
         const rect = svg.getBoundingClientRect();
         const leftPct = p.x / W;
         const leftPx = Math.min(Math.max(leftPct * rect.width - 70, 8), Math.max(8, rect.width - 210));
@@ -620,6 +633,7 @@
     });
   });
 })();
-</script>
+
+<\/script>
 </body>
 </html>

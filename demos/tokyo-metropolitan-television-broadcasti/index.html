@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>テレビ放送・メディア・アニメ編成</span>
+      <span>放送局・メディア（TOKYO MX）｜編成・番組SNS運用／広報・PR／広告営業・コンテンツビジネス部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">21,351<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-09-28（2,241 件）</div>
+      <div class="kpi-note">ピーク週：2026/09/28（2,241 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">795,361<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（93.7%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">29.5<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 234,720 件 / ネガティブ 1.9%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">816,712<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 2.6% ／ Social 97.4%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 21,351 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 21,346 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）。判定対象外 6 件は除外</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:5.7%;background:var(--pos)" title="ポジティブ 5.7%"></span>
           <span style="width:93.8%;background:var(--neu)" title="ニュートラル 93.8%"></span>
@@ -338,16 +344,16 @@ html, body {
         </div>
         <div class="legend">
           <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 5.7%（1,216件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 93.8%（20,021件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 93.8%（20,015件）</span>
           <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 0.5%（115件）</span>
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 21,351 件のオンライン報道を確認。最大ピークは 2026-09-28 週の 2,241 件（週平均 1,525 件の約 1.5 倍）でした。</li>
-<li>主要掲載媒体のトップは「Yahoo!ニュース Japan」（1,716 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 5.7%（1,216 件）・ニュートラル 93.8%・ネガティブ 0.5%（115 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 21,351 件。最大ピークは 2026/09/28週の 2,241 件で、「本日10月2日（金）放送開始の2026年秋アニメ」（10/2）、「＜PSYREN -サイレン-＞安田陸矢×風間万裕子インタビュー」（10/3）、「ももいろクローバーZが『鉄道』の最新情報を調査！インフラバラエティ『ももいろインフラーZ』公開収録イベント開催」（10/4）など、秋の新番組に関する記事が集中しました。</li>
+<li>主要掲載媒体は「Yahoo!ニュース Japan」（1,716 件）、「dメニューニュース」（1,112 件）、「Infoseekニュース」（1,047 件）。ほかに「＜ヘルモード＞テレビアニメ第3期『S級ダンジョン攻略編』制作」（9/25）や、M!LK・吉田仁人さん主演のTOKYO MX金曜ドラマ『溺愛 ～実は、最強ヒーロー～』のキービジュアル・追加キャスト発表（9/25〜10/2）が報じられています。</li>
+<li>報道センチメントはポジティブ 5.7%（1,216 件）・ニュートラル 93.8%（20,015 件）・ネガティブ 0.5%（115 件）。報道の多くはアニメ・ドラマ作品の情報で局名が併記される形のため、広報・PR部門は局自体の取り組みと番組情報を分けて評価するのが適切です。</li>
+</ul>
       </div>
     </div>
 
@@ -362,7 +368,7 @@ html, body {
           <div class="hbar-val">1,716 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="smt.docomo.ne.jp">smt.docomo.ne.jp</div>
+          <div class="hbar-label" title="dメニューニュース">dメニューニュース</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:64.8%"></div></div>
           <div class="hbar-val">1,112 件</div>
         </div>
@@ -400,17 +406,14 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">tvアニメ</span>
+          <span class="tag">TVアニメ</span>
 <span class="tag">アニメ</span>
 <span class="tag">ドラマ</span>
 <span class="tag">放送開始</span>
 <span class="tag">放送日時</span>
-<span class="tag">溺愛 ～</span>
-<span class="tag">番組概要</span>
-<span class="tag">クズ彼氏</span>
-<span class="tag">最強彼氏</span>
+<span class="tag">ドラマ『溺愛』</span>
 <span class="tag">放送情報</span>
         </div>
       </div>
@@ -424,48 +427,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-25 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/09/25 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">＜ヘルモード＞テレビアニメ第3期「S級ダンジョン攻略編」制作 ビジュアルにアレン、メルル、タムタム 新たな仲間と挑む過酷な冒険</div>
               <p class="doc-excerpt">TOKYO MXで9月25日深夜に第2期最終話が放送されたテレビアニメ「ヘルモード」の第3期「S級ダンジョン攻略編」の制作が発表された。舞台は強敵や困難が待ち受けるS級ダンジョンで、アレン、メルル、巨大ゴーレムのタムタムが描かれたビジュアルも公開。新たな仲間と挑む、これまで以上に過酷な冒険が描かれる。原作はハム男のライトノベルで、シリーズ累計発行部数は400万部以上。</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/7432726287ba47d215a304766f6ae7bf2757459e" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-03 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
+                <span class="doc-meta">2026/10/03 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
               </div>
               <div class="doc-title">＜PSYREN -サイレン-＞安田陸矢×風間万裕子インタビュー アゲハの「雨宮を助けたい」という思い 桜子の「弱さ」を軸に</div>
               <p class="doc-excerpt">テレビアニメ「PSYREN -サイレン-」が10月5日からTOKYO MXほかで放送される。岩代俊明さんのマンガが原作で、2008～10年の連載終了後も根強い人気を誇る。夜科アゲハ役の安田陸矢さんと雨宮桜子役の風間万裕子さんは、王道の能力バトルにダークさや不気味さが加わった作品の魅力を語った。安田さんは、アゲハとの出会いが演じる役の幅を広げたという。</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/94bc9057bc93bc766390bd73c3f468e3ebc0444f" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-24 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">Snow Man 佐久間大介、実写映画・朗読劇・声優で広がる表現の幅 ジャンルを越えて積み重ねる確かな演技力</div>
-              <p class="doc-excerpt">Snow Manの佐久間大介は、映画『マッチング TRUE LOVE』、朗読劇『舞鶴への生還「約束の果て」』、TVアニメ『ダイヤのA actⅡ -Second Season-』などに出演し、実写・朗読・声優と表現の幅を広げている。映画では内田英治監督作品に複数出演し、ストーカーや殺し屋など幅のある役柄を演じてきた。朗読劇では3年連続で『舞鶴への生還』に出演し、声優としても多くの作品に参加、2027年放送予定の『風を継ぐもの』ではTVアニ</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/221038352f43cd025f2a7b81dced4443c6e369d1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-01 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/10/01 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">本日10月2日（金）放送開始の2026年秋アニメ</div>
               <p class="doc-excerpt">2026年10月2日（金）に放送開始する秋アニメの情報を紹介。TOKYO MXでは「蒼き伝承 ウェルシュ＆シェダー」が毎週金曜21:25から、「テムパル～アイテムの力～」が毎週金曜23:30から放送される。ほかに「パンどろぼう」「薬屋のひとりごと」第3期、「桃源暗鬼」～日光・華厳の滝編～、「東京リベンジャーズ」三天戦争編も同日放送開始。</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/feaa5cc35f932b8aa5cedd0fe632a4c93c6ce567" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-25 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/10/02 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">世田谷区はじめ全国でも課題の“バスの減便”、高齢者など交通弱者の移動手段どうする？</div>
-              <p class="doc-excerpt">TOKYO MX「堀潤激論サミット」は、保坂展人世田谷区長や区民ら7人と、バス減便による高齢者など交通弱者の移動手段を議論した。世田谷区は南北移動をバスに頼る一方、運転手不足で路線が減り、公共交通不便地域は区内の約15％に及ぶ。日本バス協会は2030年にバス運転手が36,000人不足すると試算している。区は運行費の助成や採用PRを進め、出演者からは周辺自治体との連携やLUUPなど多様な移動手段の活用も提案された。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/d2d80bc13ecfd4ac687b01296bef0c5c9334a250" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">M!LK・吉田仁人主演『溺愛』キービジュアル解禁 追加キャストに西原亜希、日比茉鈴、野口チ優【コメントあり】</div>
+              <p class="doc-excerpt">吉田仁人（M!LK）が連続ドラマ初主演を務める『溺愛 ～ 実は、最強ヒーロー ～』（TOKYO MX 10月30日（金）スタート 毎週（金）午後11時～11時30分）のキービジュアルが解禁。あわせて、西原亜希、日比茉鈴、野口チ優の出演が決定した。 原作は、シリーズ累計3,400万ダウンロードを突破し、「コミックシーモア」2023年上半期ジャンル別ランキング（女性マンガ部門）…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/37619478abbee699ffa833db1a3104f44dddce12" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/10/04 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">ももいろクローバーZが「鉄道」の最新情報を調査！インフラバラエティ『ももいろインフラーZ』公開収録イベント開催</div>
+              <p class="doc-excerpt">TOKYO MX主催・制作の『ももいろインフラーZ』公開収録が、2026年11月12日に有楽町よみうりホールで開催される。ももいろクローバーZと京都大学大学院教授の藤井聡氏が、「鉄道最前線！」をテーマに最新情報を楽しく紹介する。収録は12月6日のレギュラー枠で放送予定。チケットは10月4日からファンクラブ先行抽選、10月31日から一般発売となる。</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/4b311e1f14624ed98d4fe60e8071b2cd9d256424" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +479,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-12-07 週（78,295 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/12/07週（78,295 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +487,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 795,361 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 795,376 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）（総数 795,361 件）</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:29.5%;background:var(--pos)" title="ポジティブ 29.5%"></span>
           <span style="width:68.6%;background:var(--neu)" title="ニュートラル 68.6%"></span>
@@ -497,7 +500,8 @@ html, body {
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">90日間でメディア報道2.1万件超・SNS投稿79万件超、SNSポジティブ比率29.5%と国内テレビ局の中でも突出したSNS熱量を誇ります。深夜アニメ枠や独自バラエティ番組におけるリアルタイム実況・トレンド入りが最大の強みであり、番組別・クール別のSNSエンゲージメントを定量化することでスポンサー営業と編成企画の双方を強化できます。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 795,361 件。最多は 2026/12/07週の 78,295 件で、『わんぱく！刀剣乱舞』のTVアニメが2027年1月6日21:54からTOKYO MXで放送開始予定との告知（12/7）や、TVアニメ「俺と悠兄！」のメインPV解禁（2027年1月10日22:00からTOKYO MXほかで放送、12/11）が大きな反応を集めました。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSでは「tvアニメ」「放送開始」「放送記念キャンペーン開催」「ドラマ」が頻出。M!LKの吉田仁人さん初主演ドラマ『溺愛 ～実は、最強ヒーロー～』（10/30放送開始）のエンディングテーマ決定、『機動戦士Gundam GQuuuuuuX』のTOKYO MXでの再放送（2027年1月5日〜）、『マッシュル-MASHLE-』最終試験編の放送開始（2027年1月9日〜）など、作品公式アカウントによる放送告知が中心です。編成・番組SNS運用部門は、冬アニメの放送開始告知への反応を作品別に把握するのが有効です。</p>
       </div>
     </div>
 
@@ -517,7 +521,7 @@ html, body {
           <div class="hbar-val">44,278 件 (5.6%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">1,826 件 (0.2%)</div>
         </div>
@@ -550,20 +554,14 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">tvアニメ</span>
+          <span class="tag">TVアニメ</span>
 <span class="tag">放送開始</span>
-<span class="tag">ご視聴</span>
-<span class="tag">: ◢◤ tvアニメ</span>
-<span class="tag">◥◣ ⠀</span>
 <span class="tag">放送記念キャンペーン開催</span>
-<span class="tag">サイン</span>
 <span class="tag">放送スタート</span>
 <span class="tag">ドラマ</span>
 <span class="tag">アニメ</span>
-<span class="tag">プレゼント</span>
-<span class="tag">フォロー</span>
         </div>
       </div>
     </div>
@@ -576,47 +574,42 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-24 · YouTube · TVアニメ『ヤニねこ』公式【ハメちゃんねる】 · ENG 287,417</span>
+                <span class="doc-meta">2026/12/07 · X（旧Twitter） · 一般ユーザー · ENG 97,723</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">TVアニメ『ヤニねこ』最終話・第12話の放送を記念し、ヤニねこオールスターズがオープニングテーマ「なんもねえ」を歌う「なんもねえ 〜住人大合唱ver.〜」のミュージックビデオが公開されました。出演は夏吉ゆうこ、松岡美里、船戸ゆり絵、清水彩香、井澤詩織、明智璃子、稲田徹です。アニメは2026年7月からTOKYO MX、BS11、AT-Xで放送中で、Netflixほかでも配信されています。</p>
-              <a class="doc-link" href="https://www.youtube.com/watch?v=ZS1VWzarDHg" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-12-07 · X（旧Twitter） · 一般ユーザー · ENG 97,723</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              
               <p class="doc-excerpt">『わんぱく！刀剣乱舞』のTVアニメが、2027年1月6日(水)21:54からTOKYO MXで放送決定。PVも公開中で、放送を告知しています。</p>
               <a class="doc-link" href="https://x.com/wnpk_tkrb_s/status/2129784207903965342" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-11 · X（旧Twitter） · TVアニメ「俺と悠兄！」【公式】 · ENG 92,640</span>
+                <span class="doc-meta">2026/12/11 · X（旧Twitter） · TVアニメ「俺と悠兄！」【公式】 · ENG 92,640</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
               <p class="doc-excerpt">TVアニメ「俺と悠兄！」のメインPVが解禁。2027年1月10日(日)22:00からTOKYO MXほかで放送開始予定で、オープニングテーマはオーイシマサヨシの「ミスマッチマーチ feat.莉犬」。</p>
               <a class="doc-link" href="https://x.com/oretoyunii/status/2131313539692494855" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-29 · X（旧Twitter） · M!LK OFFICIAL · ENG 78,231</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
+                <span class="doc-meta">2026/10/29 · X（旧Twitter） · M!LK OFFICIAL · ENG 78,231</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
               </div>
-              
               <p class="doc-excerpt">M!LKの吉田仁人が初主演するTOKYO MX金曜ドラマ『溺愛 ～実は、最強ヒーロー～』のエンディングテーマに、新曲「愛の形」が決定。ドラマのために書き下ろされ、11月9日に配信リリース予定です。ドラマと新曲は本日から放送・初オンエアされます。</p>
               <a class="doc-link" href="https://x.com/milk_info/status/2115823471389192644" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-30 · X（旧Twitter） · 一般ユーザー · ENG 65,818</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
+                <span class="doc-meta">2026/10/29 · Instagram · 一般ユーザー · ENG 48,105</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
               </div>
-              
-              <p class="doc-excerpt">TOKYO MX will rebroadcast 『機動戦士Gundam GQuuuuuuX』 starting January 5, 2027, every Tuesday from 22:30 to 23:00. To mark the rebroadcast, character designer and chief animation director Yumi Ikeda created new illustrations </p>
+              <p class="doc-excerpt">TOKYO MXドラマ『溺愛 〜実は、最強ヒーロー〜』は10月30日（金）よる11時に放送開始。真白役の吉田仁人さんと樹役の池田彪馬さんのオフショットが公開され、仲良しな様子が写っています。TVerでは放送後に見逃し配信、FODでは同時刻から配信されます。</p>
+              <a class="doc-link" href="https://www.instagram.com/p/De8HOA6zTn1/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/30 · X（旧Twitter） · 一般ユーザー · ENG 65,818</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
+              </div>
+              <p class="doc-excerpt">TOKYO MX will rebroadcast 『機動戦士Gundam GQuuuuuuX』 starting January 5, 2027, every Tuesday from 22:30 to 23:00. To mark the rebroadcast, character designer and chief animation director Yumi Ikeda crea…</p>
               <a class="doc-link" href="https://x.com/G_GQuuuuuuX/status/2127394780040790179" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
@@ -631,41 +624,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="過去90日間でTOKYO MXのSNS言及を最も牽引した上位5番組（アニメ・バラエティ別）を抽出し、放送時間帯ごとの実況熱量とポジティブ率を比較して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【編成・番組SNS運用向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="TOKYO MXで2027年1月に放送開始するアニメ（わんぱく！刀剣乱舞、俺と悠兄！、マッシュル-MASHLE- 三魔対争神覚者最終試験編 等）について、過去90日間の国内SNSでの放送告知への反応を作品別に整理して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">過去90日間でTOKYO MXのSNS言及を最も牽引した上位5番組（アニメ・バラエティ別）を抽出し、放送時間帯ごとの実況熱量とポジティブ率を比較して。</p>
+          <p class="prompt-text">TOKYO MXで2027年1月に放送開始するアニメ（わんぱく！刀剣乱舞、俺と悠兄！、マッシュル-MASHLE- 三魔対争神覚者最終試験編 等）について、過去90日間の国内SNSでの放送告知への反応を作品別に整理して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="秋クールから冬クール（1月開始）への切り替わりにおいて、SNS上で放送前期待値が急上昇している新作アニメ・注目番組のランキングを作成して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【広報・PR部向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="TOKYO MX制作のドラマ『溺愛 ～実は、最強ヒーロー～』やバラエティ『ももいろインフラーZ』に関する過去90日間の国内報道とSNSでの反応を整理し、局としての露出の特徴を教えて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">秋クールから冬クール（1月開始）への切り替わりにおいて、SNS上で放送前期待値が急上昇している新作アニメ・注目番組のランキングを作成して。</p>
+          <p class="prompt-text">TOKYO MX制作のドラマ『溺愛 ～実は、最強ヒーロー～』やバラエティ『ももいろインフラーZ』に関する過去90日間の国内報道とSNSでの反応を整理し、局としての露出の特徴を教えて。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="番組スポンサー・広告主向けに、TOKYO MXでの放送とX実況・配信（TVer等）が連動して生み出すリーチと好意度の価値を説明するデータストーリーを提案して。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【広告営業・コンテンツビジネス向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="TOKYO MXで放送されるアニメ・ドラマの放送記念キャンペーンやファン投稿から、作品ごとの話題性とスポンサー・配信展開に活かせるポイントを抽出して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">番組スポンサー・広告主向けに、TOKYO MXでの放送とX実況・配信（TVer等）が連動して生み出すリーチと好意度の価値を説明するデータストーリーを提案して。</p>
+          <p class="prompt-text">TOKYO MXで放送されるアニメ・ドラマの放送記念キャンペーンやファン投稿から、作品ごとの話題性とスポンサー・配信展開に活かせるポイントを抽出して。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">放送局・メディア（TOKYO MX）の直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">編成・番組SNS運用部門</div>
+          <p>冬アニメ・ドラマの放送開始告知（わんぱく！刀剣乱舞、俺と悠兄！、マッシュル等）へのSNS反応を作品別に整理し、放送枠ごとの視聴者の関心を把握する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">広報・PR部門</div>
+          <p>『溺愛 ～実は、最強ヒーロー～』や『ももいろインフラーZ』など局制作のドラマ・バラエティの報道露出を整理し、局のブランド発信に活かす。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">広告営業・コンテンツビジネス部門</div>
+          <p>アニメ・ドラマの放送記念キャンペーンやファンの反応から、作品ごとの話題性を把握し、スポンサー提案や配信・グッズ展開の材料にする。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>1月5日〜19日のトライアル期間における冬アニメ新作の初回放送リアクションとSNSトレンド分析</li>
-<li>番組別のリアルタイム実況データを用いた、スポンサー営業向け価値証明レポートの標準化</li>
-<li>ニュース・情報番組のSNS拡散に伴う炎上リスク・世論変化の早期モニタリング</li>
-        </ul>
+          <li>2027年冬アニメ（1月開始）の放送開始前後における作品別のSNS反応と、放送記念キャンペーンの広がり</li>
+<li>局制作ドラマ・バラエティの新シーズンや新番組発表に関する報道</li>
+<li>アニメ配信サービスや他局との放送枠競争に関する業界動向</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>&quot;TOKYO MX&quot; OR &quot;東京メトロポリタンテレビジョン&quot; OR &quot;東京MX&quot;</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -694,7 +706,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "東京メトロポリタンテレビジョン株式会社（TOKYO MX）", "company_en": "Tokyo Metropolitan Television Broadcasting Corp.", "palette": {"primary": "#00A0E9", "secondary": "#111827", "accent": "#F97316", "tint": "#F0F9FF"}, "media_series": [{"date": "2026-09-21", "count": 881}, {"date": "2026-09-28", "count": 2241}, {"date": "2026-10-05", "count": 1607}, {"date": "2026-10-12", "count": 1413}, {"date": "2026-10-19", "count": 1446}, {"date": "2026-10-26", "count": 1611}, {"date": "2026-11-02", "count": 960}, {"date": "2026-11-09", "count": 1327}, {"date": "2026-11-16", "count": 1494}, {"date": "2026-11-23", "count": 1299}, {"date": "2026-11-30", "count": 1886}, {"date": "2026-12-07", "count": 1848}, {"date": "2026-12-14", "count": 2124}, {"date": "2026-12-21", "count": 1214}], "social_series": [{"date": "2026-09-21", "count": 37896}, {"date": "2026-09-28", "count": 69859}, {"date": "2026-10-05", "count": 59715}, {"date": "2026-10-12", "count": 48780}, {"date": "2026-10-19", "count": 41308}, {"date": "2026-10-26", "count": 62706}, {"date": "2026-11-02", "count": 35555}, {"date": "2026-11-09", "count": 45743}, {"date": "2026-11-16", "count": 67015}, {"date": "2026-11-23", "count": 59313}, {"date": "2026-11-30", "count": 72513}, {"date": "2026-12-07", "count": 78295}, {"date": "2026-12-14", "count": 72701}, {"date": "2026-12-21", "count": 43962}], "media_peak": {"date": "2026-09-28", "count": 2241}, "social_peak": {"date": "2026-12-07", "count": 78295}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 21,351 件（14週平均 1,525 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"TOKYO MX\" OR \"東京メトロポリタンテレビジョン\" OR \"東京MX\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 795,361 件（X（旧Twitter）構成比 93.7%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"TOKYO MX\" OR \"東京メトロポリタンテレビジョン\" OR \"東京MX\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（234,720 件） ÷ SNS総投稿数（795,361 件） × 100 = 29.5%（参考：ネガティブ 1.9% / 15,318 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"TOKYO MX\" OR \"東京メトロポリタンテレビジョン\" OR \"東京MX\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（21,351 件・2.6%） + SNS投稿（795,361 件・97.4%） = 合計 816,712 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"TOKYO MX\" OR \"東京メトロポリタンテレビジョン\" OR \"東京MX\""}}};
+  var DATA = {"company_ja": "東京メトロポリタンテレビジョン株式会社（TOKYO MX）", "company_en": "Tokyo Metropolitan Television Broadcasting Corp.", "palette": {"primary": "#00A0E9", "secondary": "#111827", "accent": "#F97316", "tint": "#F0F9FF"}, "media_series": [{"date": "2026-09-21", "count": 881}, {"date": "2026-09-28", "count": 2241}, {"date": "2026-10-05", "count": 1607}, {"date": "2026-10-12", "count": 1413}, {"date": "2026-10-19", "count": 1446}, {"date": "2026-10-26", "count": 1611}, {"date": "2026-11-02", "count": 960}, {"date": "2026-11-09", "count": 1327}, {"date": "2026-11-16", "count": 1494}, {"date": "2026-11-23", "count": 1299}, {"date": "2026-11-30", "count": 1886}, {"date": "2026-12-07", "count": 1848}, {"date": "2026-12-14", "count": 2124}, {"date": "2026-12-21", "count": 1214}], "social_series": [{"date": "2026-09-21", "count": 37896}, {"date": "2026-09-28", "count": 69859}, {"date": "2026-10-05", "count": 59715}, {"date": "2026-10-12", "count": 48780}, {"date": "2026-10-19", "count": 41308}, {"date": "2026-10-26", "count": 62706}, {"date": "2026-11-02", "count": 35555}, {"date": "2026-11-09", "count": 45743}, {"date": "2026-11-16", "count": 67015}, {"date": "2026-11-23", "count": 59313}, {"date": "2026-11-30", "count": 72513}, {"date": "2026-12-07", "count": 78295}, {"date": "2026-12-14", "count": 72701}, {"date": "2026-12-21", "count": 43962}], "media_peak": {"date": "2026-09-28", "count": 2241}, "social_peak": {"date": "2026-12-07", "count": 78295}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 21,351 件（14週平均 1,525 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"TOKYO MX\" OR \"東京メトロポリタンテレビジョン\" OR \"東京MX\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 795,361 件（X（旧Twitter）構成比 93.7%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"TOKYO MX\" OR \"東京メトロポリタンテレビジョン\" OR \"東京MX\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（234,720 件） ÷ センチメント判定済みSNS投稿数（795,376 件 ＝ ポジティブ 234,720 ＋ ニュートラル 545,338 ＋ ネガティブ 15,318） × 100 = 29.5%（参考：ネガティブ 15,318 件 ÷ 795,376 件 = 1.9%。SNS総投稿数は 795,361 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"TOKYO MX\" OR \"東京メトロポリタンテレビジョン\" OR \"東京MX\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（21,351 件・2.6%） + SNS投稿（795,361 件・97.4%） = 合計 816,712 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"TOKYO MX\" OR \"東京メトロポリタンテレビジョン\" OR \"東京MX\""}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -833,7 +845,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -851,7 +863,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>ラグジュアリージュエリー・ブライダルリング</span>
+      <span>ラグジュアリージュエリー・ブライダルリング｜ブランドマーケ／店舗・ブライダルコンサルティング／広報・PR部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">272<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-11-02（65 件）</div>
+      <div class="kpi-note">ピーク週：2026/11/02（65 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">2,876<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（88.3%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">19.4<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 558 件 / ネガティブ 4.8%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">3,148<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 8.6% ／ Social 91.4%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 272 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 272 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:3.7%;background:var(--pos)" title="ポジティブ 3.7%"></span>
           <span style="width:96.0%;background:var(--neu)" title="ニュートラル 96.0%"></span>
@@ -344,10 +350,10 @@ html, body {
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 272 件のオンライン報道を確認。最大ピークは 2026-11-02 週の 65 件（週平均 19 件の約 3.4 倍）でした。</li>
-<li>主要掲載媒体のトップは「Note」（21 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 3.7%（10 件）・ニュートラル 96.0%・ネガティブ 0.4%（1 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 272 件。最大ピークは 2026/11/02週の 65 件ですが、この週の上位には結婚指輪・婚約指輪ブランドの比較ガイド記事や、取扱店「一真堂」のディズニーブライダルコレクションのリリースなど、ブランド比較・小売店の文脈での言及が多く含まれます。</li>
+<li>主要掲載媒体の上位は「Note」（21 件）、「Yahoo!ニュース Japan」（12 件）。ブランド固有の話題としては、12/9の「NIWAKA、『茶庭』をコンセプトにした新フロアをハービスPLAZA ENT 1階にオープン」（オリコン、PR TIMES、朝日新聞等）が代表的です。比較ガイドでは「京都生まれの俄（NIWAKA）は、日本の美意識を込め、指輪一つひとつに名前を付けているブランド」と紹介され、BAILAでは貴島明日香さんが「せせらぎ」「月の雫」を選んだエピソードが紹介されています。</li>
+<li>報道センチメントはポジティブ 3.7%（10 件）・ニュートラル 96.0%（261 件）・ネガティブ 0.4%（1 件）。検索語には同音の一般語が含まれるため、広報・PR部門はブランド名「NIWAKA」「俄（ブライダル）」での露出を切り分けて評価する必要があります。</li>
+</ul>
       </div>
     </div>
 
@@ -372,7 +378,7 @@ html, body {
           <div class="hbar-val">8 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="PR TIMES - Powered by Dow Jones">PR TIMES - Powered by Dow Jones</div>
+          <div class="hbar-label" title="PR TIMES">PR TIMES</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:33.3%"></div></div>
           <div class="hbar-val">7 件</div>
         </div>
@@ -400,17 +406,12 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">ご来店予約</span>
-<span class="tag">e-mail</span>
-<span class="tag">ブライダルジュエリー</span>
+          <span class="tag">ブライダルジュエリー</span>
 <span class="tag">指輪選び</span>
-<span class="tag">新潟市</span>
-<span class="tag">真堂 松本渚店</span>
-<span class="tag">飯田市</span>
+<span class="tag">一真堂 松本渚店</span>
 <span class="tag">ダイヤモンド</span>
-<span class="tag">ご用意</span>
 <span class="tag">ブライダルショップ</span>
         </div>
       </div>
@@ -424,48 +425,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-28 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="doc-meta">2026/12/09 · オリコン ORICON NEWS · リーチ 37,566,893</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">松田聖子、菊池桃子、南野陽子、斉藤由貴… 80年代アイドルソングが描いた春夏秋冬！</div>
-              <p class="doc-excerpt">この記事は、80年代アイドルソングが春夏秋冬をどう描いたかを振り返る。松田聖子の自分軸で恋や季節を楽しむ表現を起点に、菊池桃子、小泉今日子、おニャン子クラブ、南野陽子、荻野目洋子らの楽曲を紹介する。クリスマスブームが冬を恋の季節へ変え、卒業ソングは当時の青春を刻んだ。季節を瑞々しく歌う楽曲の魅力を再発見する内容で、株式会社俄（NIWAKA）に関する情報は含まれていない。</p>
-              <a class="doc-link" href="https://article.yahoo.co.jp/detail/d6bf4c9c47d7ab12ed49cee0862465cda3eb16e7" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">NIWAKA、「茶庭」をコンセプトにした新フロアをハービスPLAZA ENT 1階にオープン ｜ 作家・職人の手仕事が息づく空間で、ジュエリーと出会う</div>
+              <p class="doc-excerpt">京都発のジュエラー「NIWAKA」は、2026年12月9日（水）、ハービスPLAZA ENT（大阪市北区）1階に、NIWAKA 梅田ハービスENT店の新フロアをオープンしました。 新フロアのコンセプトは「茶庭」。茶室へと続く庭に着想を得た空間に、漆喰や岩石、和紙、織物など、さまざまな素材と向き合う作家・職人の手仕事を取り入れています。日本の伝統文化を集成した総合芸術といわれ…</p>
+              <a class="doc-link" href="https://www.oricon.co.jp/pressrelease/3126203/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-02 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
-              </div>
-              <div class="doc-title">舞空瞳が宝塚退団後初の舞台出演！ 様々なダンスで魅せる</div>
-              <p class="doc-excerpt">宝塚歌劇団を2024年に退団した舞空瞳が、約2年ぶりの舞台となるダンスショー『LA VIOLETERA』に出演する。荻田浩一が構成・演出を務め、蘭寿とむ、凪七瑠海、彩風咲奈らが共演し、安寿ミラ、湖月わたる、柚香光も日替わりゲストとして登場。多彩なジャンルのダンスを通じ、宝塚の娘役とは異なる舞空の新たな表現が期待される。舞空は栄養士を目指して学んだ経験も今後の表現に生かし、俳優活動と栄養学の発信に取り組みたいと語った。公演は2027年2月</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/29573e1e3aaf3a681ce43753646547f3ca4235be" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-11-29 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
+                <span class="doc-meta">2026/12/09 · PR TIMES · リーチ 25,759,244</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">キャップとソーがそろい踏み！ポチって気分を高めたい『アベンジャーズ／ドゥームズデイ』のハイクオリティすぎるフィギュアたち</div>
-              <p class="doc-excerpt">映画『アベンジャーズ／ドゥームズデイ』の公開を前に、ホットトイズの関連フィギュアを紹介する記事。スティーブ・ロジャース、ソー、ビーストの1/6スケールフィギュアは、精巧な造形や可動・LED機能を備え、センチネルは全高約60cmの可動式ソフビとして登場する。各商品には武器やジオラマ台座なども付属し、映画の世界観を再現できる。記事は、公開前に予約して盛り上がろうと呼びかけている。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/9d109c509bcc73c0c98033ba93e784b4d9b81348" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">NIWAKA、「茶庭」をコンセプトにした新フロアをハービスPLAZA ENT 1階にオープン ｜ 作家・職人の手仕事が息づく空間で、ジュエリーと出会う</div>
+              <p class="doc-excerpt">新フロアのコンセプトは「茶庭」。茶室へと続く庭に着想を得た空間に、漆喰や岩石、和紙、織物など、さまざまな素材と向き合う作家・職人の手仕事を取り入れています。日本の伝統文化を集成した総合芸術といわれる茶道。訪れる人の喜びのため、工芸の美学を取り込み進化を続けてきたその精神性を継承しながら、成長を続ける西梅田エリアに、都市の只中で自然の静けさをもたらす茶の湯の「市中の山居」をイ…</p>
+              <a class="doc-link" href="https://prtimes.jp/main/html/rd/p/000000078.000002555.html" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-12 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
+                <span class="doc-meta">2026/10/10 · Note · リーチ 59,693,784</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">瀧内公美がNHK夜ドラ「ろんりねす♪ろんりねす」で元アイドル歌手に、津田寛治ら8名も出演</div>
-              <p class="doc-excerpt">NHK夜ドラ「ろんりねす♪ろんりねす」は、令和の孤独に向き合う人々を描くヒューマンコメディで、2027年1月4日に放送開始。皆川猿時演じる、退職後に居場所を失った60歳の男性・野間修を中心に、瀧内公美は野間と20年ぶりに再会する元アイドル歌手・鳴海愛を演じる。足立紳が脚本を担当し、木南晴夏、窪塚愛流、岸本加世子、津田寛治らも出演する。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/26714969630a0825f5d61f1ce684489559c139a7" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">【2026年】50代女性におすすめの婚約指輪ブランド15選｜予算別・普段使いできて手元が老けない選び方</div>
+              <p class="doc-excerpt">記事は、50代女性向けに予算別の婚約指輪ブランド15選と、普段使いできる指輪の選び方を紹介する。京都発のブライダルジュエリーブランド俄（NIWAKA）は、婚約指輪が27万円台からで、中央値は36万円台。指輪に日本の四季や情景にちなんだ名前と物語があり、品のある曲線と落ち着いた華やかさが特徴で、和装にも合わせやすいと評価している。白鈴や花麗をおすすめモデルに挙げ、クリーニングと石のゆるみ確認は無…</p>
+              <a class="doc-link" href="https://note.com/ladysme/n/n3056db1981e6" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-07 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
+                <span class="doc-meta">2026/11/11 · TRILL · リーチ 25,420,388</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">「ポメラート トゥギャザー」リングの物語に魅せられて</div>
-              <p class="doc-excerpt">フィガロジャポン編集者が、ポメラートの新作「ポメラート トゥギャザー」リングを紹介。3本の独立したリングを中央のリンクで結んだデザインが、さまざまな愛や絆を表現する。ふくよかなゴールドのフォルムと金細工の魅力に惹かれ、編集者お気に入りのポメラートジュエリーの順位を変える存在になりそうだ。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/2ae5f613a56e52b8d0f2cbca1ae9b45404682d5c" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">【オール私物】貴島明日香、30歳。等身大のジュエリー事情｜カルティエやヴァンクリなどお気に入りを公開！</div>
+              <p class="doc-excerpt">ジュエリー熱がますます高まっている、ジャストBAILA世代代表の明日香。30歳になった今のリアルな愛用品を、たっぷりと拝見！ 何を選び、どう楽しんでいるのか？ ジュエリーとのつきあい方に迫ります。 これまでとこれからをつなぐ明日香とジュエリーの関係 ふとした瞬間のときめきから始まる明日香のジュエリー選び 出典元： BAILA 小さい頃から、ビーズ遊びやキラキラしたもの、おも…</p>
+              <a class="doc-link" href="https://trilltrill.jp/articles/5175076" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/05 · Note · リーチ 60,502,443</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">結婚指輪おすすめブランド完全ガイド｜ティファニー・カルティエから国内ブライダル専門店まで徹底比較！一生後悔しないマリッジリングの選び方</div>
+              <p class="doc-excerpt">この記事は、ティファニーやカルティエなどの海外ブランドから、俄（NIWAKA）を含む国内ジュエリー・ブライダル専門ブランドまで、結婚指輪の特徴や価格帯、デザインを比較するガイド。ブランドを単純な人気順ではなく、価値観に合わせて選ぶ視点から、相場、素材、着け心地、アフターサービス、購入時の注意点を解説するとしている。結婚生活で毎日身に着ける指輪だからこそ、価格だけでなくデザインや品質、長く使える…</p>
+              <a class="doc-link" href="https://note.com/juicy_shark1090/n/nfc4dee3c1a13" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +477,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-11-09 週（1,344 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/11/09週（1,344 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +485,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 2,876 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 2,876 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:19.4%;background:var(--pos)" title="ポジティブ 19.4%"></span>
           <span style="width:75.8%;background:var(--neu)" title="ニュートラル 75.8%"></span>
@@ -497,7 +498,8 @@ html, body {
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">ブライダル・ハイジュエリー領域では、検討期間が長くSNS上でのリアルな試着体験・デザインストーリー・着け心地の口コミが来店予約に直結します。90日間でSNSポジティブ比率19.4%を獲得しており、クリスマス・年末年始のプロポーズシーズンから春の挙式検討期にかけての検討者インサイトを精緻に捉えることが重要です。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 2,876 件。最多は 2026/11/09週の 1,344 件ですが、この週の上位は福岡の菓子「にわかせんぺい」とローカル番組のコラボ商品に関する投稿が占めており、ジュエラーとしてのNIWAKAとは無関係な同音異義語ノイズです。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">ブランドに関するSNSでは、公式アカウントによる婚約指輪「花雪 HANAYUKI」「花篝 HANAKAGARI」の紹介、梅田ハービスENT店の「茶庭」新フロアの紹介（唐紙工房「かみ添」の手仕事）、KYOTOOOOOOO JEWELRY 2026に合わせた京都本店での企画展「NIWAKA Collection │ Origins and Dialogue」、京都国立近代美術館のジュエリー展への協賛などが見られます。店舗・ブライダルコンサルティング部門は、婚約・結婚の検討期（クリスマス〜3月）に向け、デザインの物語性や店舗体験への反応を把握するのが有効です。</p>
       </div>
     </div>
 
@@ -517,7 +519,7 @@ html, body {
           <div class="hbar-val">217 件 (7.5%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2.0%"></div></div>
           <div class="hbar-val">50 件 (1.7%)</div>
         </div>
@@ -550,18 +552,9 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">h 追加生産</span>
-<span class="tag">xwj</span>
-<span class="tag">リポストor引用</span>
-<span class="tag">リング</span>
-<span class="tag">ご来店</span>
-<span class="tag">井上雅雄氏</span>
-<span class="tag">尼港事件</span>
-<span class="tag">河口閉塞</span>
-<span class="tag">日本人</span>
-<span class="tag">サイン入れ</span>
+          <span class="tag">リング</span>
 <span class="tag">結婚指輪</span>
 <span class="tag">デザイン</span>
         </div>
@@ -576,48 +569,43 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-14 · X（旧Twitter） · 【公式】ゴリパラ見聞録 · ENG 2,459</span>
+                <span class="doc-meta">2026/12/08 · Instagram · niwaka_collections · ENG 86</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">【公式】ゴリパラ見聞録が、コラボにわか煎餅のWEB販売は11月18日（水）までと告知。追加生産は未定で、今回が最後の販売となる可能性がある。あわせて「NO NIWAKA NO LIFE」ステッカー付き煎餅を10名にプレゼントし、ポストのリポストまたは引用で応募、当選者にはDMで連絡すると案内している。</p>
-              <a class="doc-link" href="https://x.com/goripara_tnc/status/2121453308196061226" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">NIWAKAは、日本の美意識と手仕事を現代に再解釈し、時間をかけて一つひとつのジュエリーを制作しています。土、石、和紙、草木、真鍮、光と向き合う6名の作家の美学を取り入れ、12月9日（水）、NIWAKA梅田ハービスENT店に「茶庭（露地）」をコンセプトとした新フロアを開設します。石の感触や和紙を透かす光、天井に揺れる命の記憶を通じて、自然が息づく静かな空間を表現します。</p>
+              <a class="doc-link" href="https://www.instagram.com/reel/DgruCIVuDRV/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-20 · Instagram · 一般ユーザー · ENG 863</span>
-                <span class="pill" style="color:#B91C1C;background:#FEE2E2">ネガティブ</span>
+                <span class="doc-meta">2026/11/06 · Instagram · niwaka_collections · ENG 94</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
               </div>
-              
-              <p class="doc-excerpt">ito__roomさんは2026年11月20日、憧れだったNIWAKAの「にわか面」を手に入れ、贈ってくれた「にこまま」に感謝。破れたら泣くかもしれないほど大切にしていると投稿しました。</p>
-              <a class="doc-link" href="https://www.instagram.com/reel/Df9kk5Mz7GT/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">NIWAKAのコレクション「花雪 HANAYUKI」は、花のように咲く雪の幻想的な情景をダイヤモンドの輝きで表現しています。石座や爪、セッティングの角度を工夫し、立体的な輝きと肌に寄り添う繊細な構造を実現。職人が多数のパーツを緻密に組み上げ、一瞬の美しさを永遠の輝きへと昇華させています。</p>
+              <a class="doc-link" href="https://www.instagram.com/p/DfZHRKqhWJI/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-18 · X（旧Twitter） · 一般ユーザー · ENG 818</span>
+                <span class="doc-meta">2026/11/06 · Instagram · niwaka_collections · ENG 84</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">Angel Combat promotes an AI-generated beachside wrestling showdown between American Brielle “Holy Flag” Carrow and a Russian fighter. The post advertises an MMA- and WWE-inspired match featuring Muay Thai strikes, slams,</p>
-              <a class="doc-link" href="https://x.com/angel_combat00/status/2111843699844055495" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">俄（NIWAKA）は、雪の結晶をモチーフにした婚約指輪「花雪 HANAYUKI」と、朝陽と雪景色の美しい色彩を表現した結婚指輪「雪佳景 SEKKAKEI」を展開。二つのリングが重なると、静かな朝に唯一無二の雪の結晶が薬指へ舞い降りる情景を表します。</p>
+              <a class="doc-link" href="https://www.instagram.com/reel/DfZFYPWu-zR/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-18 · X（旧Twitter） · 【公式】ゴリパラ見聞録 · ENG 777</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
+                <span class="doc-meta">2026/10/25 · Instagram · 一般ユーザー · ENG 164</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">【公式】ゴリパラ見聞録が、千葉の「ゴリパラ雑貨店」に阿部ちゃんが来店し、平日にもかかわらず大盛況だったと報告。来店者への感謝を伝え、「NO NIWAKA」ステッカーへのサインを紹介し、次回は11月28日（土）にゴリけんが来店すると告知した。</p>
-              <a class="doc-link" href="https://x.com/goripara_tnc/status/2123009799168446724" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">KYOTOOOOOOO JEWELRY 2026に合わせ、NIWAKA京都本店で「NIWAKA Collection │ Origins and Dialogue」が2026年10月24日〜11月1日に開催され、住岡真理子の作品数点が他の作家の作品とともに展示されます。会場は京都市中京区福長町105、入場無料で、開館時間は11:00〜20:00、会期中無休です。</p>
+              <a class="doc-link" href="https://www.instagram.com/p/De4bBrjqNS5/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-07 · X（旧Twitter） · 【公式】ゴリパラ見聞録 · ENG 698</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
+                <span class="doc-meta">2026/12/02 · Instagram · 一般ユーザー · ENG 216</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">「ゴリパラ雑貨店 in 千葉」では、来店できなかった人向けに矢野ぺぺが「NO NIWAKA NO LIFE」ステッカーへサイン。翌日からコラボにわか煎餅にセットされ、なくなり次第終了。</p>
-              <a class="doc-link" href="https://x.com/goripara_tnc/status/2119037106161106992" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">中村竜治建築設計事務所が会場デザインを担当した京都国立近代美術館の展覧会「ジュエリーは、誰を夢みる」が、2026年10月24日から2027年1月17日まで開催されます。約70名以上の作家による約350件の作品を展示し、NIWAKAが協賛しています。会場では木製テーブルを輪状に配置し、首飾りを思わせる展示空間を構成しています。</p>
+              <a class="doc-link" href="https://www.instagram.com/p/DgZ7hXmoxiB/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
     </div>
@@ -631,41 +619,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="過去90日間のSNS投稿から、NIWAKA（俄）の婚約指輪・結婚指輪を検討・購入した人が最も高く評価している要素（デザイン名・着け心地・接客・京都の世界観等）を抽出して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【ブランドマーケ向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="NIWAKA（俄）の婚約指輪・結婚指輪（花雪 HANAYUKI、花篝 HANAKAGARI 等）について、過去90日間の国内報道・SNSでの紹介内容と評価ポイントを整理し、ティファニー、カルティエなど他ブランドとの比較文脈も教えて。なお福岡土産の「にわかせんぺい」は除外して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">過去90日間のSNS投稿から、NIWAKA（俄）の婚約指輪・結婚指輪を検討・購入した人が最も高く評価している要素（デザイン名・着け心地・接客・京都の世界観等）を抽出して。</p>
+          <p class="prompt-text">NIWAKA（俄）の婚約指輪・結婚指輪（花雪 HANAYUKI、花篝 HANAKAGARI 等）について、過去90日間の国内報道・SNSでの紹介内容と評価ポイントを整理し、ティファニー、カルティエなど他ブランドとの比較文脈も教えて。なお福岡土産の「にわかせんぺい」は除外して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="国内外の競合ブライダルジュエリーブランドと比較検討されている文脈を分析し、NIWAKAが選ばれる決め手と離脱要因を整理して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【店舗・ブライダルコンサルティング向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="NIWAKAの店舗（梅田ハービスENT店の「茶庭」新フロア、京都本店、銀座本店）に関する国内SNS投稿から、店舗空間や接客体験への反応を抽出して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">国内外の競合ブライダルジュエリーブランドと比較検討されている文脈を分析し、NIWAKAが選ばれる決め手と離脱要因を整理して。</p>
+          <p class="prompt-text">NIWAKAの店舗（梅田ハービスENT店の「茶庭」新フロア、京都本店、銀座本店）に関する国内SNS投稿から、店舗空間や接客体験への反応を抽出して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="年末年始〜バレンタインのプロポーズ・リング探しピークに向けて、X・Instagram上で伸びている検索・相談テーマをまとめて。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【広報・PR部向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="NIWAKA（俄）に関する国内報道・SNSのうち、ジュエリーブランドとしての言及と、菓子「にわかせんぺい」など同音異義語の言及を分けて件数と代表例を示して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">年末年始〜バレンタインのプロポーズ・リング探しピークに向けて、X・Instagram上で伸びている検索・相談テーマをまとめて。</p>
+          <p class="prompt-text">NIWAKA（俄）に関する国内報道・SNSのうち、ジュエリーブランドとしての言及と、菓子「にわかせんぺい」など同音異義語の言及を分けて件数と代表例を示して。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">ラグジュアリージュエリー・ブライダルリングの直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">ブランドマーケティング部門</div>
+          <p>「花雪 HANAYUKI」「花篝 HANAKAGARI」など物語性のあるコレクションへの反応や、比較ガイドでの紹介のされ方を整理し、プロポーズ・入籍シーズンの訴求に活かす。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">店舗・ブライダルコンサルティング部門</div>
+          <p>梅田ハービスENT店「茶庭」新フロアや京都本店・銀座本店の店舗体験に関する投稿を把握し、来店予約・接客体験の訴求に反映する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">広報・PR部門</div>
+          <p>同音異義語（にわかせんぺい等）のノイズを除いたブランド露出を把握し、ジュエリー展への協賛や工芸との協働など文化発信の報道を評価する。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>クリスマス〜年末年始のプロポーズ増加に伴う1〜2月の来店・試着レビューの推移</li>
-<li>ブライダルジュエリー競合との比較検討スレッドにおけるブランド指名理由の変化</li>
-<li>ハイジュエリー・海外展開・文化発信文脈でのメディア掲載の質とトーン</li>
-        </ul>
+          <li>クリスマス〜年末年始のプロポーズ増加に伴う1〜3月の婚約指輪検討・来店に関する言及</li>
+<li>梅田ハービスENT店「茶庭」新フロアの開業後の店舗体験に関する投稿</li>
+<li>ブライダルジュエリー競合との比較ガイドにおけるNIWAKAの紹介内容の変化</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>&quot;NIWAKA&quot; OR (&quot;俄&quot; AND (&quot;結婚指輪&quot; OR &quot;婚約指輪&quot; OR &quot;ブライダル&quot; OR &quot;ジュエリー&quot; OR &quot;リング&quot; OR &quot;指輪&quot; OR &quot;ダイヤモンド&quot;))</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -694,7 +701,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "株式会社俄（NIWAKA）", "company_en": "NIWAKA Corporation", "palette": {"primary": "#1C1B1A", "secondary": "#57534E", "accent": "#A68B5B", "tint": "#FAFAF9"}, "media_series": [{"date": "2026-09-21", "count": 26}, {"date": "2026-09-28", "count": 0}, {"date": "2026-10-05", "count": 40}, {"date": "2026-10-12", "count": 3}, {"date": "2026-10-19", "count": 4}, {"date": "2026-10-26", "count": 36}, {"date": "2026-11-02", "count": 65}, {"date": "2026-11-09", "count": 9}, {"date": "2026-11-16", "count": 6}, {"date": "2026-11-23", "count": 11}, {"date": "2026-11-30", "count": 5}, {"date": "2026-12-07", "count": 54}, {"date": "2026-12-14", "count": 10}, {"date": "2026-12-21", "count": 3}], "social_series": [{"date": "2026-09-21", "count": 42}, {"date": "2026-09-28", "count": 107}, {"date": "2026-10-05", "count": 168}, {"date": "2026-10-12", "count": 87}, {"date": "2026-10-19", "count": 169}, {"date": "2026-10-26", "count": 99}, {"date": "2026-11-02", "count": 81}, {"date": "2026-11-09", "count": 1344}, {"date": "2026-11-16", "count": 251}, {"date": "2026-11-23", "count": 91}, {"date": "2026-11-30", "count": 97}, {"date": "2026-12-07", "count": 138}, {"date": "2026-12-14", "count": 166}, {"date": "2026-12-21", "count": 36}], "media_peak": {"date": "2026-11-02", "count": 65}, "social_peak": {"date": "2026-11-09", "count": 1344}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 272 件（14週平均 19 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"NIWAKA\" OR (\"俄\" AND (\"結婚指輪\" OR \"婚約指輪\" OR \"ブライダル\" OR \"ジュエリー\" OR \"リング\" OR \"指輪\" OR \"ダイヤモンド\"))"}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 2,876 件（X（旧Twitter）構成比 88.3%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"NIWAKA\" OR (\"俄\" AND (\"結婚指輪\" OR \"婚約指輪\" OR \"ブライダル\" OR \"ジュエリー\" OR \"リング\" OR \"指輪\" OR \"ダイヤモンド\"))"}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（558 件） ÷ SNS総投稿数（2,876 件） × 100 = 19.4%（参考：ネガティブ 4.8% / 139 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"NIWAKA\" OR (\"俄\" AND (\"結婚指輪\" OR \"婚約指輪\" OR \"ブライダル\" OR \"ジュエリー\" OR \"リング\" OR \"指輪\" OR \"ダイヤモンド\"))"}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（272 件・8.6%） + SNS投稿（2,876 件・91.4%） = 合計 3,148 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"NIWAKA\" OR (\"俄\" AND (\"結婚指輪\" OR \"婚約指輪\" OR \"ブライダル\" OR \"ジュエリー\" OR \"リング\" OR \"指輪\" OR \"ダイヤモンド\"))"}}};
+  var DATA = {"company_ja": "株式会社俄（NIWAKA）", "company_en": "NIWAKA Corporation", "palette": {"primary": "#1C1B1A", "secondary": "#57534E", "accent": "#A68B5B", "tint": "#FAFAF9"}, "media_series": [{"date": "2026-09-21", "count": 26}, {"date": "2026-09-28", "count": 0}, {"date": "2026-10-05", "count": 40}, {"date": "2026-10-12", "count": 3}, {"date": "2026-10-19", "count": 4}, {"date": "2026-10-26", "count": 36}, {"date": "2026-11-02", "count": 65}, {"date": "2026-11-09", "count": 9}, {"date": "2026-11-16", "count": 6}, {"date": "2026-11-23", "count": 11}, {"date": "2026-11-30", "count": 5}, {"date": "2026-12-07", "count": 54}, {"date": "2026-12-14", "count": 10}, {"date": "2026-12-21", "count": 3}], "social_series": [{"date": "2026-09-21", "count": 42}, {"date": "2026-09-28", "count": 107}, {"date": "2026-10-05", "count": 168}, {"date": "2026-10-12", "count": 87}, {"date": "2026-10-19", "count": 169}, {"date": "2026-10-26", "count": 99}, {"date": "2026-11-02", "count": 81}, {"date": "2026-11-09", "count": 1344}, {"date": "2026-11-16", "count": 251}, {"date": "2026-11-23", "count": 91}, {"date": "2026-11-30", "count": 97}, {"date": "2026-12-07", "count": 138}, {"date": "2026-12-14", "count": 166}, {"date": "2026-12-21", "count": 36}], "media_peak": {"date": "2026-11-02", "count": 65}, "social_peak": {"date": "2026-11-09", "count": 1344}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 272 件（14週平均 19 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"NIWAKA\" OR (\"俄\" AND (\"結婚指輪\" OR \"婚約指輪\" OR \"ブライダル\" OR \"ジュエリー\" OR \"リング\" OR \"指輪\" OR \"ダイヤモンド\"))"}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 2,876 件（X（旧Twitter）構成比 88.3%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"NIWAKA\" OR (\"俄\" AND (\"結婚指輪\" OR \"婚約指輪\" OR \"ブライダル\" OR \"ジュエリー\" OR \"リング\" OR \"指輪\" OR \"ダイヤモンド\"))"}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（558 件） ÷ センチメント判定済みSNS投稿数（2,876 件 ＝ ポジティブ 558 ＋ ニュートラル 2,179 ＋ ネガティブ 139） × 100 = 19.4%（参考：ネガティブ 139 件 ÷ 2,876 件 = 4.8%。SNS総投稿数は 2,876 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"NIWAKA\" OR (\"俄\" AND (\"結婚指輪\" OR \"婚約指輪\" OR \"ブライダル\" OR \"ジュエリー\" OR \"リング\" OR \"指輪\" OR \"ダイヤモンド\"))"}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（272 件・8.6%） + SNS投稿（2,876 件・91.4%） = 合計 3,148 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"NIWAKA\" OR (\"俄\" AND (\"結婚指輪\" OR \"婚約指輪\" OR \"ブライダル\" OR \"ジュエリー\" OR \"リング\" OR \"指輪\" OR \"ダイヤモンド\"))"}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -833,7 +840,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -851,7 +858,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

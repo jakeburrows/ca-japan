@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>自動車・EV（新興モビリティ）</span>
+      <span>EV・新興モビリティ｜広報・PR／ブランドマーケ／販売店開拓・リスク管理部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">280<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-12-21（81 件）</div>
+      <div class="kpi-note">ピーク週：2026/12/21（81 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">579<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（85.5%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">2.2<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 13 件 / ネガティブ 1.9%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">859<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 32.6% ／ Social 67.4%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 280 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 280 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:4.6%;background:var(--pos)" title="ポジティブ 4.6%"></span>
           <span style="width:95.4%;background:var(--neu)" title="ニュートラル 95.4%"></span>
@@ -344,10 +350,10 @@ html, body {
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 280 件のオンライン報道を確認。最大ピークは 2026-12-21 週の 81 件（週平均 20 件の約 4.0 倍）でした。</li>
-<li>主要掲載媒体のトップは「Yahoo!ニュース Japan」（18 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 4.6%（13 件）・ニュートラル 95.4%・ネガティブ 0.0%（0 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 280 件。最大ピークは 2026/12/21週の 81 件（週平均 20 件の約4.0倍）で、「EMTA 販売店調印式」（12/22〜23）、「中国・江蘇省（塩城）の完成車工場」公開（12/22〜23）、「新型 軽スライドドアワゴン 東京オートサロン初公開へ」（12/23）、「第1弾EV、来春発売へ準備着々」が重なった週です。</li>
+<li>主要掲載媒体は「Yahoo!ニュース Japan」（18 件）、「レスポンス」（16 件）、「Carview!」（14 件）など自動車専門・ニュース系が中心。11月上旬の「東京オートサロン2027でブランド第一弾モデルの軽EVを世界初公開」発表（51 件）、11月中旬の「公道走行テスト開始」（53 件）でも山があり、発表→走行確認→販売店網→量産工場という段階的な情報発信が報道量を押し上げています。</li>
+<li>報道センチメントはポジティブ 4.6%（13 件）・ニュートラル 95.4%（267 件）・ネガティブ 0.0%（0 件）。一方で「日本車なのか中国車なのか？」（11/29）のように出自・生産国を問う論調もあり、広報・PR部門では「日本市場向け開発」「オートバックスとの協業」「販売店パートナー」を軸にした説明の準備が有効です。</li>
+</ul>
       </div>
     </div>
 
@@ -387,12 +393,12 @@ html, body {
           <div class="hbar-val">7 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="株式会社サードイノベーション">株式会社サードイノベーション</div>
+          <div class="hbar-label" title="転載ニュース（サードイノベーション）">転載ニュース（サードイノベーション）</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:38.9%"></div></div>
           <div class="hbar-val">7 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="smt.docomo.ne.jp">smt.docomo.ne.jp</div>
+          <div class="hbar-label" title="dメニューニュース">dメニューニュース</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:33.3%"></div></div>
           <div class="hbar-val">6 件</div>
         </div>
@@ -400,18 +406,16 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">自動車ブランド</span>
 <span class="tag">自動車開発</span>
 <span class="tag">自動車企業</span>
 <span class="tag">開発スピード</span>
-<span class="tag">神奈川県</span>
 <span class="tag">自動車体験</span>
 <span class="tag">モデル</span>
 <span class="tag">移動社会</span>
-<span class="tag">emtaブランド</span>
-<span class="tag">ブランド名</span>
+<span class="tag">EMTAブランド</span>
         </div>
       </div>
     </div>
@@ -424,48 +428,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-27 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="doc-meta">2026/10/27 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">「トヨタの牙城」に迫る中国メガメーカー、ハイブリッドの刺客襲来！ EVではオートバックスと組む「日中連携」の勝算――世界販売12位の奇瑞が仕掛ける二本立て戦略</div>
-              <p class="doc-excerpt">中国・奇瑞汽車は2027年後半、日本で自社ブランド「OMODA＆JAECOO」を展開し、HVを投入する計画だ。別の柱として、オートバックスセブンなどとの連携で横浜に開発・販売会社EMTを設立し、日本発のEVブランド「EMTA」を立ち上げる。EMTAは2027年に初のEVを納車し、2029年までに4車種をそろえる予定で、当初は中国で生産して日本へ輸出し、2030年以降の国内生産も検討する。奇瑞は水平分業とアセットライト経営を活用し、日本市</p>
+              <p class="doc-excerpt">中国・奇瑞汽車は2027年後半、日本で自社ブランド「OMODA＆JAECOO」を展開し、HVを投入する計画だ。別の柱として、オートバックスセブンなどとの連携で横浜に開発・販売会社EMTを設立し、日本発のEVブランド「EMTA」を立ち上げる。EMTAは2027年に初のEVを納車し、2029年までに4車種をそろえる予定で、当初は中国で生産して日本へ輸出し、2030年以降の国内生産も検討する。奇瑞は…</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/a056eb01f7db275fd52a26606f7d8c17b178bdf2" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-04 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="doc-meta">2026/11/04 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">EMTA、「東京オートサロン2027」でブランド第一弾モデルの軽EVを世界初公開</div>
               <p class="doc-excerpt">EMTは、2027年1月15～17日に幕張メッセで開催される「東京オートサロン2027」に、日本市場向けブランド「EMTA」として出展する。2027年発売予定のブランド第一弾となる軽自動車規格のEVを世界初公開し、デザインや日々の暮らしを便利で楽しくする機能を紹介する。</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/d0755d79df490b82dbd89af27272f7e033c6e774" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-06 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="doc-meta">2026/11/29 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">EV新興のEMT、軽EV初披露へ</div>
-              <p class="doc-excerpt">EMTは、日本市場向けブランド「EMTA」の第1弾となる軽EVを、2027年1月15日に東京オートサロンで初披露する。日本のOEM出身技術者らが国内で開発し、中国工場で生産して輸入、2027年中の発売を目指す。奇瑞汽車やアネスト岩田、オートバックスセブンなど日中5社が出資し、2029年までに登録車を含む4車種を開発して国内外に展開する。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/f950a977145f90dc43c1816b120d0baceb1f3e0a" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">【日本車なのか中国車なのか？】オートバックスとチェリーが組む新興ブランド「EMTA」はなぜ激戦の軽EV市場に挑むのか</div>
+              <p class="doc-excerpt">株式会社EMTは、オートバックスセブンや中国のCHERYなど日中5社が参画し、2025年に横浜市で設立した自動車会社で、新ブランド「EMTA」を日本のブランドと位置づける。EMTAは2026年11月、東京オートサロン2027で第一弾となる軽EVを世界初公開する予定だ。開発は横浜を拠点に日本側主導で行い、中国のYueda傘下の工場を自社工場として運営する。日本側の品質管理で、日本車と競える品質を…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/bed02186ffabeabf5b7f34ffe1ad9999c302f217" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-04 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="doc-meta">2026/11/20 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">新型軽EVを世界初公開へ、「EMTA」第一弾モデル…東京オートサロン2027</div>
-              <p class="doc-excerpt">EMTは、2027年1月15～17日に幕張メッセで開催される東京オートサロン2027で、日本市場向けブランド「EMTA」の第一弾となる軽EVを世界初公開する。2027年発売予定のこのモデルは、日常の移動に「ちょうどいい」「楽」「Wow」な体験を届けるというブランドプロミス「Daily Magic」を体現する。2025年設立のEMTは、4つのコア技術を基盤に、2029年までに計4車種を投入する計画だ。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/b71d0e919f8d4c30ab791b54dd40d95d2204dce8" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">軽EV「EMTA」、公道走行テスト開始…東京オートサロン2027で世界初公開へ</div>
+              <p class="doc-excerpt">横浜市に本社を置くEMTは、2027年発売予定のブランド「EMTA」初の軽EV試作車で、公道走行によるユーザビリティ評価を開始した。操作性や視認性、通信性などを実際の交通環境で検証し、利用者の視点を車両開発に反映する。2026年7月には横浜市港北区に「EMT R＆Dセンター」を開所。第一弾モデルは東京オートサロン2027で世界初公開予定で、EMTAは2029年までに計4車種を展開する計画だ。</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/73611def8821cf286ca0b6c0bbee01dde287630b" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-04 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="doc-meta">2026/12/22 · オリコン ORICON NEWS · リーチ 37,566,893</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">新興自動車ブランド「EMTA（エムタ）」は第一弾モデルを「東京オートサロン2027」で世界初公開すると発表</div>
-              <p class="doc-excerpt">新興自動車ブランドEMTAを展開する株式会社EMTは、第一弾となる軽EVを東京オートサロン2027で世界初公開すると発表した。2025年設立の同社はオートバックスセブン、奇瑞汽車、国軒高科などが出資し、日本の販売・品質ノウハウと中国のEV開発力を組み合わせる。新型車は日本の軽規格に収まる専用設計で、CHAdeMO急速充電やV2H・V2Lに対応する予定だが、価格や詳細スペックは未公表。EMTAはエンジン車並みの価格を目指し、2029年まで</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/a6115185bde55c7bef0f9f062f536f03e09ac381" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">EMTA、2027年の第一弾モデル発売に向けEMTA 販売店調印式を開催</div>
+              <p class="doc-excerpt">株式会社EMT（本社：神奈川県横浜市、以下EMT）は、2027年に発売を予定している日本市場向け自動車ブランド「EMTA（エムタ）」の第一弾モデルの販売開始に向け、2026年11月27日（金）、神奈川県横浜市にて「EMTA 販売店調印式」を開催しました。 今回の調印式では、EMTAブランドの創設期を共に支える初期販売店パートナー各社と、販売店契約の締結に向けた調印を行いまし…</p>
+              <a class="doc-link" href="https://beauty.oricon.co.jp/pressrelease/3145917/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +480,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-10-26 週（134 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/10/26週（134 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,20 +488,21 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 579 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 580 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）（総数 579 件）</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:2.2%;background:var(--pos)" title="ポジティブ 2.2%"></span>
-          <span style="width:96.0%;background:var(--neu)" title="ニュートラル 96.0%"></span>
+          <span style="width:95.9%;background:var(--neu)" title="ニュートラル 95.9%"></span>
           <span style="width:1.9%;background:var(--neg)" title="ネガティブ 1.9%"></span>
         </div>
         <div class="legend">
           <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 2.2%（13件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 96.0%（556件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 95.9%（556件）</span>
           <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 1.9%（11件）</span>
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">東京オートサロン2027での軽EV「EMTA」第一弾モデル初公開や中国・塩城工場の公開報道が直近12月に急伸しており、発表直後の期待感と「中国製EV・品質・価格」に対する生活者の本音をリアルタイムに分離把握することが、初動のブランド信頼形成に直結します。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 579 件。最多は 2026/10/26週の 134 件で、「EMTAの新型軽自動車のデザイン判明」（10/29）と、YouTubeの「EMTA軽EVがラッコ・e Skyに挑戦」「スーパーハイト×スライドドアで2027年発売へ」といった競合比較動画が拡散した週です。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">頻出キーワードは「初公開」「軽ev」「東京オートサロン」「国内公道走行確認」「合弁会社」。12月には塩城工場公開の報道共有も見られ、ブランドマーケ部門はオートサロンでの実車公開時に「デザイン」「スライドドア」「航続距離・価格」への反応を分けて把握し、販売店開拓部門は「中国製」への懸念コメントを初期FAQに反映するのが有効です。</p>
       </div>
     </div>
 
@@ -527,7 +532,7 @@ html, body {
           <div class="hbar-val">23 件 (4.0%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">5 件 (0.9%)</div>
         </div>
@@ -545,10 +550,10 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">初公開</span>
-<span class="tag">軽ev</span>
+<span class="tag">軽EV</span>
 <span class="tag">ブランド</span>
 <span class="tag">モデル</span>
 <span class="tag">発売予定</span>
@@ -558,7 +563,6 @@ html, body {
 <span class="tag">擬装姿</span>
 <span class="tag">新ブランド</span>
 <span class="tag">国軒高</span>
-<span class="tag">お願い</span>
         </div>
       </div>
     </div>
@@ -571,48 +575,44 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-29 · X（旧Twitter） · 一般ユーザー · ENG 406</span>
+                <span class="doc-meta">2026/10/29 · X（旧Twitter） · 一般ユーザー · ENG 406</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
               <p class="doc-excerpt">NEWCARは、株式会社EMT（EMTA）が新型軽自動車を来年発売予定で、デザインが判明したと投稿。EMTAはチェリー（奇瑞）やオートバックスセブンなどの合弁会社で、発売当初は中国で生産される。新型車はEVの可能性がある。</p>
               <a class="doc-link" href="https://x.com/NEWCARinjapan/status/2115606786963394701" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-20 · X（旧Twitter） · 一般ユーザー · ENG 362</span>
+                <span class="doc-meta">2026/11/20 · X（旧Twitter） · 一般ユーザー · ENG 362</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
               <p class="doc-excerpt">株式会社EMT（EMTA）は、新型軽EVの国内公道走行確認を実施した。エムタブランド第1弾モデルは、東京オートサロン2027で世界初公開される予定。</p>
               <a class="doc-link" href="https://x.com/car_watch/status/2123617858844594371" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-22 · X（旧Twitter） · 一般ユーザー · ENG 273</span>
+                <span class="doc-meta">2026/12/22 · X（旧Twitter） · 一般ユーザー · ENG 273</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
               <p class="doc-excerpt">Car Watchは、株式会社EMTが中国・塩城工場を初公開し、「EMTA」ブランド車両を生産していると報じた。工場では、2027年発売予定の新型軽EVが擬装姿で公開された。 #EMTA #軽EV #東京オートサロン</p>
               <a class="doc-link" href="https://x.com/car_watch/status/2135465434619273559" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-14 · X（旧Twitter） · 一般ユーザー · ENG 213</span>
+                <span class="doc-meta">2026/10/29 · YouTube · 一般ユーザー · ENG 208</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">投稿は、BYDがトヨタの部品入札で受注した報道を、同社の品質とコスト競争力の表れと捉えています。BYD「ラッコ」は214万5,000円からで、2027年参入予定のEMTAなど国内メーカーには、価格競争力のある乗用軽BEVが問われると指摘。軽BEVの普及期には、OEMや協業を通じて中国メーカーの競争力を活用する戦略も選択肢だと論じています。イタリアでは中国ブランドが4年で市場シェア15％に達し、ステランティスがその成長を収益機会に変えてい</p>
-              <a class="doc-link" href="https://x.com/karasu_EV/status/2132310861494804752" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-29 · YouTube · 一般ユーザー · ENG 208</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              
+              <div class="doc-title">【BYDラッコ戦々恐々か】EMTA新型軽EVの意匠判明、スーパーハイト×スライドドアで2027年発売へ／航続300km超・実質200万円級でe Sky&amp;ラッコと直接対決</div>
               <p class="doc-excerpt">EVネイティブは、株式会社EMT（EMTA）が2027年に発売予定の新型軽EVを紹介。スーパーハイト型の車体とスライドドアを採用し、航続距離300km超、実質200万円級を目指すとされ、スズキe SkyやBYDラッコと競合する見込みです。</p>
               <a class="doc-link" href="https://www.youtube.com/watch?v=QixtbaNogmw" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/04 · X（旧Twitter） · 一般ユーザー · ENG 171</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <p class="doc-excerpt">株式会社EMT（EMTA）は「東京オートサロン2027」で、ブランド第一弾となる軽EVを世界初公開すると発表した。</p>
+              <a class="doc-link" href="https://x.com/car_watch/status/2117808820751938046" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
     </div>
@@ -626,41 +626,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="東京オートサロン2027でのEMTA軽EV初公開前後で、国内メディアとX（旧Twitter）の論調はどう変化したか？価格・航続距離・生産拠点（塩城工場）ごとの反応を比較して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【広報・PR部向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="東京オートサロン2027でのEMTA軽EV初公開に向けて、2026年12月の販売店調印式・塩城工場公開に関する国内報道の論調を、ポジティブ・中立・懸念の観点で整理し、主要見出しを挙げて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">東京オートサロン2027でのEMTA軽EV初公開前後で、国内メディアとX（旧Twitter）の論調はどう変化したか？価格・航続距離・生産拠点（塩城工場）ごとの反応を比較して。</p>
+          <p class="prompt-text">東京オートサロン2027でのEMTA軽EV初公開に向けて、2026年12月の販売店調印式・塩城工場公開に関する国内報道の論調を、ポジティブ・中立・懸念の観点で整理し、主要見出しを挙げて。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="EMTAと国内軽EV競合（日産サクラ、ホンダN-ONE e:、BYD軽EV）に対するSNS上の購買検討理由と懸念点を、ポジティブ・ネガティブ別に整理して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【ブランドマーケ向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="EMTAの新型軽EVと、BYDラッコ・スズキ eスカイ・日産サクラなど軽EV競合を比較したSNS投稿を抽出し、デザイン・価格・航続距離・スライドドアのどの点が評価または懸念されているか教えて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">EMTAと国内軽EV競合（日産サクラ、ホンダN-ONE e:、BYD軽EV）に対するSNS上の購買検討理由と懸念点を、ポジティブ・ネガティブ別に整理して。</p>
+          <p class="prompt-text">EMTAの新型軽EVと、BYDラッコ・スズキ eスカイ・日産サクラなど軽EV競合を比較したSNS投稿を抽出し、デザイン・価格・航続距離・スライドドアのどの点が評価または懸念されているか教えて。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="オートバックスとの連携やアフターサービス網に関する報道・口コミのうち、消費者の安心感につながっている表現と疑問が残っている論点を抽出して。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【販売店開拓・リスク管理向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="EMTAやEMTについて「中国製」「合弁」「品質」に触れた国内SNS投稿・報道を過去90日間から抽出し、販売店向け説明で先回りすべき懸念点を優先度順にまとめて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">オートバックスとの連携やアフターサービス網に関する報道・口コミのうち、消費者の安心感につながっている表現と疑問が残っている論点を抽出して。</p>
+          <p class="prompt-text">EMTAやEMTについて「中国製」「合弁」「品質」に触れた国内SNS投稿・報道を過去90日間から抽出し、販売店向け説明で先回りすべき懸念点を優先度順にまとめて。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">EV・新興モビリティの直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">広報・PR部門</div>
+          <p>東京オートサロン2027（1/15〜17）での第一弾モデル初公開を軸に、販売店調印式・塩城工場公開の報道がどの媒体へ波及したかを追い、「日本市場向け」「日本品質」のメッセージがどう受け止められたかを検証する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">ブランドマーケティング部門</div>
+          <p>SNS上の「BYDラッコ」「スズキ eスカイ」など軽EV競合との比較投稿を定点観測し、デザイン・価格・航続距離のどの軸で比較されているかを整理してローンチ訴求に反映する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">販売店開拓・リスク管理部門</div>
+          <p>「中国製EV」「合弁会社」に関する懸念コメントや誤情報の初動を検知し、販売店パートナー向けの説明資料・想定問答を事前に整備する。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>東京オートサロン2027（1月）出展に伴うメディア報道ピークと、発表後1〜2週間のSNS反応の定着度</li>
-<li>中国・塩城工場での生産体制や安全基準に関する生活者の懸念トピックの早期検知とFAQ反映</li>
-<li>競合の軽EV（日産サクラ・BYDラッコ等）との比較文脈における価格・デザイン評価の推移</li>
-        </ul>
+          <li>東京オートサロン2027（1月）での第一弾モデル初公開後1〜2週間の報道量と、SNSでのデザイン・価格への反応</li>
+<li>来春発売に向けた予約・販売店情報の公開時に出る「中国製」「品質」への懸念コメントの推移</li>
+<li>競合の軽EV（BYDラッコ、スズキ eスカイ、日産サクラ等）の価格改定・新型投入と比較文脈の変化</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>(&quot;株式会社EMT&quot; OR &quot;EMTA&quot; AND (&quot;自動車&quot; OR &quot;EV&quot; OR &quot;エムタ&quot; OR &quot;モビリティ&quot; OR &quot;車&quot;)) OR (&quot;株式会社EMT&quot;)</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -689,7 +708,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "株式会社EMT", "company_en": "EMT Inc. / EMTA", "palette": {"primary": "#007A87", "secondary": "#111827", "accent": "#06B6D4", "tint": "#ECFEFF"}, "media_series": [{"date": "2026-09-21", "count": 1}, {"date": "2026-09-28", "count": 2}, {"date": "2026-10-05", "count": 5}, {"date": "2026-10-12", "count": 8}, {"date": "2026-10-19", "count": 3}, {"date": "2026-10-26", "count": 7}, {"date": "2026-11-02", "count": 51}, {"date": "2026-11-09", "count": 2}, {"date": "2026-11-16", "count": 53}, {"date": "2026-11-23", "count": 8}, {"date": "2026-11-30", "count": 17}, {"date": "2026-12-07", "count": 30}, {"date": "2026-12-14", "count": 12}, {"date": "2026-12-21", "count": 81}], "social_series": [{"date": "2026-09-21", "count": 0}, {"date": "2026-09-28", "count": 4}, {"date": "2026-10-05", "count": 7}, {"date": "2026-10-12", "count": 6}, {"date": "2026-10-19", "count": 4}, {"date": "2026-10-26", "count": 134}, {"date": "2026-11-02", "count": 114}, {"date": "2026-11-09", "count": 10}, {"date": "2026-11-16", "count": 99}, {"date": "2026-11-23", "count": 19}, {"date": "2026-11-30", "count": 22}, {"date": "2026-12-07", "count": 22}, {"date": "2026-12-14", "count": 45}, {"date": "2026-12-21", "count": 93}], "media_peak": {"date": "2026-12-21", "count": 81}, "social_peak": {"date": "2026-10-26", "count": 134}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 280 件（14週平均 20 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "(\"株式会社EMT\" OR \"EMTA\" AND (\"自動車\" OR \"EV\" OR \"エムタ\" OR \"モビリティ\" OR \"車\")) OR (\"株式会社EMT\")"}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 579 件（X（旧Twitter）構成比 85.5%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "(\"株式会社EMT\" OR \"EMTA\" AND (\"自動車\" OR \"EV\" OR \"エムタ\" OR \"モビリティ\" OR \"車\")) OR (\"株式会社EMT\")"}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（13 件） ÷ SNS総投稿数（579 件） × 100 = 2.2%（参考：ネガティブ 1.9% / 11 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "(\"株式会社EMT\" OR \"EMTA\" AND (\"自動車\" OR \"EV\" OR \"エムタ\" OR \"モビリティ\" OR \"車\")) OR (\"株式会社EMT\")"}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（280 件・32.6%） + SNS投稿（579 件・67.4%） = 合計 859 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "(\"株式会社EMT\" OR \"EMTA\" AND (\"自動車\" OR \"EV\" OR \"エムタ\" OR \"モビリティ\" OR \"車\")) OR (\"株式会社EMT\")"}}};
+  var DATA = {"company_ja": "株式会社EMT", "company_en": "EMT Inc. / EMTA", "palette": {"primary": "#007A87", "secondary": "#111827", "accent": "#06B6D4", "tint": "#ECFEFF"}, "media_series": [{"date": "2026-09-21", "count": 1}, {"date": "2026-09-28", "count": 2}, {"date": "2026-10-05", "count": 5}, {"date": "2026-10-12", "count": 8}, {"date": "2026-10-19", "count": 3}, {"date": "2026-10-26", "count": 7}, {"date": "2026-11-02", "count": 51}, {"date": "2026-11-09", "count": 2}, {"date": "2026-11-16", "count": 53}, {"date": "2026-11-23", "count": 8}, {"date": "2026-11-30", "count": 17}, {"date": "2026-12-07", "count": 30}, {"date": "2026-12-14", "count": 12}, {"date": "2026-12-21", "count": 81}], "social_series": [{"date": "2026-09-21", "count": 0}, {"date": "2026-09-28", "count": 4}, {"date": "2026-10-05", "count": 7}, {"date": "2026-10-12", "count": 6}, {"date": "2026-10-19", "count": 4}, {"date": "2026-10-26", "count": 134}, {"date": "2026-11-02", "count": 114}, {"date": "2026-11-09", "count": 10}, {"date": "2026-11-16", "count": 99}, {"date": "2026-11-23", "count": 19}, {"date": "2026-11-30", "count": 22}, {"date": "2026-12-07", "count": 22}, {"date": "2026-12-14", "count": 45}, {"date": "2026-12-21", "count": 93}], "media_peak": {"date": "2026-12-21", "count": 81}, "social_peak": {"date": "2026-10-26", "count": 134}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 280 件（14週平均 20 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "(\"株式会社EMT\" OR \"EMTA\" AND (\"自動車\" OR \"EV\" OR \"エムタ\" OR \"モビリティ\" OR \"車\")) OR (\"株式会社EMT\")"}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 579 件（X（旧Twitter）構成比 85.5%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "(\"株式会社EMT\" OR \"EMTA\" AND (\"自動車\" OR \"EV\" OR \"エムタ\" OR \"モビリティ\" OR \"車\")) OR (\"株式会社EMT\")"}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（13 件） ÷ センチメント判定済みSNS投稿数（580 件 ＝ ポジティブ 13 ＋ ニュートラル 556 ＋ ネガティブ 11） × 100 = 2.2%（参考：ネガティブ 11 件 ÷ 580 件 = 1.9%。SNS総投稿数は 579 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "(\"株式会社EMT\" OR \"EMTA\" AND (\"自動車\" OR \"EV\" OR \"エムタ\" OR \"モビリティ\" OR \"車\")) OR (\"株式会社EMT\")"}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（280 件・32.6%） + SNS投稿（579 件・67.4%） = 合計 859 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "(\"株式会社EMT\" OR \"EMTA\" AND (\"自動車\" OR \"EV\" OR \"エムタ\" OR \"モビリティ\" OR \"車\")) OR (\"株式会社EMT\")"}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -828,7 +847,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -846,7 +865,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

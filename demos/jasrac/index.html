@@ -22,7 +22,8 @@
     --radius: 14px;
     --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
   }
-  * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
   a { color: var(--brand); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -155,6 +156,17 @@
     .kpi-grid { grid-template-columns: 1fr; }
     .topbar-inner { flex-wrap: wrap; }
   }
+
+
+  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
+  .dept-name { font-size: 0.86rem; font-weight: 800; color: var(--brand-dark); margin-bottom: 6px; }
+  .dept-text { margin: 0; font-size: 0.86rem; color: #334155; }
+  .dept-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--brand-dark); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+  .hero-pill-dept { background: rgba(255,255,255,0.26); }
+  .note-small { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
+  @media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -177,20 +189,18 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-meta">
-      <span class="hero-pill">業界：著作権管理団体</span>
+      <span class="hero-pill hero-pill-dept">音楽著作権管理団体｜広報・企画／権利者サービス／法務・渉外部門向け</span>
       <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（直近90日間）</span>
       <span class="hero-pill">データ：Meltwater MCP</span>
     </div>
     <h1>一般社団法人日本音楽著作権協会（JASRAC） メディア＆ソーシャル動向レポート</h1>
-    <p class="hero-lead">SNS言及はメディアの44倍超（6.57万件・104万エンゲージメント）。「MUSIC AWARDS JAPAN 2027」や「KENDRIX」等ポジティブ報道の一方、SNS世論の継続監視が不可欠。</p>
+    <p class="hero-lead">メディア報道 1,477件（最大 12/14週 250件）・SNS言及 65,709件（最大 11/16週 10,799件）。SNS好意度 6.0%、SNS言及の中心はX（旧Twitter）（63,131件）。</p>
   </div>
 </section>
 
 <main class="wrap">
-  
   <div class="section-title">要点（直近90日間の主要KPI・各カードの ⓘ で算出式を表示）</div>
   <section class="kpi-grid" aria-label="主要KPI">
-    
         <article class="kpi-card">
           <div class="kpi-head">
             <span class="kpi-label">メディア報道件数</span>
@@ -198,9 +208,9 @@
           </div>
           <div class="kpi-value">1,477件</div>
           <div class="kpi-sub">推定リーチ 174.9億</div>
-          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出詳細" hidden>
+          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出根拠" hidden>
             <div class="pop-title">メディア報道件数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のオンラインニュース・印刷・放送（news / broadcast）で検索条件に一致した記事・番組の総件数（doc count）。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（17,485,592,831）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のニュース・放送で検索条件に一致した記事・番組の総件数（doc count）＝1,477件。週次バケット14週の合計（1,477件）と一致。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（17,485,592,831）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -210,9 +220,9 @@
           </div>
           <div class="kpi-value">65,709件</div>
           <div class="kpi-sub">総エンゲージメント 1,039,900</div>
-          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出詳細" hidden>
+          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出根拠" hidden>
             <div class="pop-title">ソーシャル言及数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（1,039,900件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数＝65,709件。週次バケット14週の合計（65,709件）と一致。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（1,039,900件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -221,10 +231,10 @@
             <button type="button" class="info-btn" aria-label="ソーシャル好意度の算出方法" aria-expanded="false" data-info-target="pop-2">ⓘ</button>
           </div>
           <div class="kpi-value">6.0%</div>
-          <div class="kpi-sub">ポジ 3,963 / ネガ 8.3%</div>
-          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出詳細" hidden>
+          <div class="kpi-sub">ポジ 3,963件 / ネガ 8.3%</div>
+          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出根拠" hidden>
             <div class="pop-title">ソーシャル好意度の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ投稿数（3,963件）÷ センチメント判定総数（65,709件）× 100 ＝ 6.0%。<br><strong>内訳：</strong>ポジティブ 6.0%（3,963件）／ニュートラル 85.7%（56,310件）／ネガティブ 8.3%（5,435件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
+            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ3,963件 ÷ センチメント判定済み件数（ポジ3,963＋ニュートラル56,310＋ネガ5,435＝65,708件）× 100 ＝ 6.0%。<br><strong>内訳：</strong>ポジティブ 6.0%（3,963件）／ニュートラル 85.7%（56,310件）／ネガティブ 8.3%（5,435件）。<br><strong>判定対象外：</strong>センチメント判定なし（unknown）1件は分母から除外。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -232,11 +242,11 @@
             <span class="kpi-label">最大話題ピーク週</span>
             <button type="button" class="info-btn" aria-label="最大話題ピーク週の算出方法" aria-expanded="false" data-info-target="pop-3">ⓘ</button>
           </div>
-          <div class="kpi-value">09:00週</div>
-          <div class="kpi-sub">SNS 10,799件（メディア最大：09:00週 250件）</div>
-          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出詳細" hidden>
+          <div class="kpi-value">11/16週</div>
+          <div class="kpi-sub">SNS 10,799件（メディア最大：12/14週 250件）</div>
+          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出根拠" hidden>
             <div class="pop-title">最大話題ピーク週の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）からソーシャル言及数が最大となった週を抽出。最大週は 0:00+09:00週（10,799件、SNS全体の16.4%）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。</div>
+            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）のうち、ソーシャル言及数が最大の週を抽出。最大は 2026/11/16週（10,799件、SNS全体 65,709件の16.4%）。メディア報道の最大週は 2026/12/14週（250件）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。</div>
           </div>
         </article>
   </section>
@@ -247,29 +257,27 @@
     <button type="button" class="tab-btn" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">3. MCP活用＆年明けアクション</button>
   </nav>
 
-  <!-- TAB 1: MEDIA -->
   <section class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media">
     <div class="card">
       <h2>週次メディア報道推移（ニュース・放送）</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/12/14週 250件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-media-trend" role="img" aria-label="週次メディア報道推移チャート"></svg>
         <div class="chart-tooltip" id="tip-media"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>メディア論調（センチメント構成）</h2>
-        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳</p>
+        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳（判定済み 1,472件）</p>
         <div class="sent-bar" aria-label="メディアセンチメント比率">
           <div class="sent-seg-pos" style="width:7.3%"></div>
-          <div class="sent-seg-neu" style="width:91.7%"></div>
+          <div class="sent-seg-neu" style="width:92.0%"></div>
           <div class="sent-seg-neg" style="width:0.7%"></div>
         </div>
         <div class="sent-legend">
           <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>7.3%</strong>（108件）</span>
-          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>91.7%</strong>（1,354件）</span>
+          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>92.0%</strong>（1,354件）</span>
           <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>0.7%</strong>（10件）</span>
         </div>
         <div style="margin-top:16px">
@@ -277,17 +285,15 @@
           <div class="chips" id="media-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>主要掲載媒体ランキング</h2>
-        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体</p>
+        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体（配信元表記を統一して合算）</p>
         <div class="rank-list" id="media-sources"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>メディア分析の主要インサイト</h2>
-      <ul class="takeaways"><li>12月14日週にメディア250件のピーク。「MUSIC AWARDS JAPAN 2027」NHK総合生放送決定や、クリエイター向け楽曲情報管理システム「KENDRIX」のアップデートなど、音楽文化振興・DXの好意的報道（108件）が目立った。</li><li>メディア報道1,477件のうちネガティブは10件（0.7%）に留まり、公式リリースや業界連携ニュースはYahoo!ニュース・Note等で冷静かつ前向きに受け止められている。</li><li>クリエイター支援・権利保護の透明性向上といったメッセージがメディア文脈では着実に浸透しつつある。</li></ul>
+      <h2>メディア分析の主要インサイト（広報・企画／権利者サービス／法務・渉外部門向け）</h2>
+      <ul class="takeaways"><li>メディア報道は90日間で1,477件、最大ピークは2026/12/14週の250件（報道全体の16.9%）。SNS言及の最大ピークは2026/11/16週の10,799件。</li><li>根拠欄には、KENDRIXのAI楽曲検知機能、サブスク使用料規程の改定、作詞者に届く著作権使用料の解説、K-POPと音楽著作権料の国際比較、MUSIC AWARDS JAPAN 2027関連記事がある。</li><li>報道センチメントはポジティブ 7.3%（108件）／ニュートラル 92.0%（1,354件）／ネガティブ 0.7%（10件）。最も掲載が多かった媒体は「Note」（80件）。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-media-ev" aria-expanded="false" aria-controls="media-ev-panel">
           <span>根拠と事例を見る（実記事 5件）</span>
@@ -298,17 +304,15 @@
     </div>
   </section>
 
-  <!-- TAB 2: SOCIAL -->
   <section class="tab-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
     <div class="card">
       <h2>週次ソーシャル言及推移</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/11/16週 10,799件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-social-trend" role="img" aria-label="週次ソーシャル言及推移チャート"></svg>
         <div class="chart-tooltip" id="tip-social"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>ソーシャルセンチメント構成</h2>
@@ -328,17 +332,15 @@
           <div class="chips" id="social-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>プラットフォーム別シェア</h2>
         <p class="card-sub">言及数・エンゲージメントの多い主要SNSプラットフォーム</p>
         <div class="rank-list" id="social-platforms"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>広報・マーケティングへの示唆</h2>
-      <ul class="takeaways"><li>SNSは65,709件・104.0万エンゲージメント（11月16日週に10,799件ピーク）。YouTube・Xを中心に楽曲利用・配信・カバー動画の権利運用に関する日常的な言及が極めて多い。</li><li>SNSのネガティブ比率は8.3%（5,435件）とメディア（0.7%）とのギャップが大きい。誤解に基づく批判と制度上の正当な要望を分類し、分かりやすいガイド発信やリスク早期検知に繋げることが最大の価値。</li></ul>
+      <h2>想定活用部門への示唆（広報・企画／権利者サービス／法務・渉外部門向け）</h2>
+      <ul class="takeaways"><li>SNS言及は90日間で65,709件、最大ピークは2026/11/16週の10,799件（SNS全体の16.4%）。X（旧Twitter）が63,131件（96.1%）で最多。</li><li>SNS事例には、分配額の発表、KENDRIXアップデート、SCHOOL OF LOCK!のJASRAC協賛企画、音楽教室と著作権をめぐる番組紹介、作詞・作曲者への還元に関する投稿がある。概要欄のBGMクレジットとしてのみ団体名が出る動画は除外した。</li><li>SNSセンチメントはポジティブ 6.0%（3,963件）／ニュートラル 85.7%（56,310件）／ネガティブ 8.3%（5,435件）。想定活用部門：広報・企画／権利者サービス／法務・渉外部門。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-social-ev" aria-expanded="false" aria-controls="social-ev-panel">
           <span>根拠と事例を見る（実投稿 5件・個人名は匿名化済）</span>
@@ -349,26 +351,34 @@
     </div>
   </section>
 
-  <!-- TAB 3: MCP & ACTION -->
   <section class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
     <div class="card">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">音楽著作権管理団体｜広報・企画／権利者サービス／法務・渉外部門向け　｜　直近90日間の実データ（メディア最大 2026/12/14週・SNS最大 2026/11/16週）に基づく部門別の活用ポイント</p>
+      <div class="dept-grid">
+        <div class="dept-card"><div class="dept-name">広報・企画部門</div><p class="dept-text">メディア報道は12/14週に最大250件。12月は楽曲情報管理システム「KENDRIX」のAI楽曲検知機能βテスト開始、サブスク使用料規程の改定（2027年1月適用）、MUSIC AWARDS JAPAN 2027の主催団体としての言及などが報じられた。</p></div>
+        <div class="dept-card"><div class="dept-name">権利者サービス部門</div><p class="dept-text">SNS言及は90日間で65,709件、11/16週に最大10,799件。SNS上位語は「著作権」「使用料」「著作者」。12月分配期の分配額（390億円余）の投稿も見られる。権利者向け情報の届き方を確認する。</p></div>
+        <div class="dept-card"><div class="dept-name">法務・渉外部門</div><p class="dept-text">SNSでは、X上での演奏・歌ってみた動画投稿とJASRACへの個別申請をめぐる議論や、著作権に関するトラブルの投稿が見られる。SNSのネガティブ比率は8.3%。誤解されやすい論点を把握し、FAQや発信に活かす。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
       <h2>Meltwater MCP × 生成AI（Claude / ChatGPT）実践プロンプト例</h2>
-      <p class="card-sub">Meltwater MCPを接続したAIにそのまま聞くだけで、最新データに基づく分析・レポート化を数分で実行できます</p>
+      <p class="card-sub">部門別に、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです</p>
       <div class="prompt-grid">
-        
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 1</div>
-        <p class="prompt-text" id="mcp-p-0">直近90日間のJASRACに関するSNSネガティブ投稿（5,435件）の主要テーマを「誤解・事実誤認」「手続きの煩雑さ」「生成AI・配信利用」等に分類し、優先対応すべき論点TOP5をまとめて。</p>
+        <div><span class="dept-tag">【広報・企画部門向け】</span><div class="prompt-num">MCP活用例 1</div></div>
+        <p class="prompt-text" id="mcp-p-0">直近90日間のJASRACに関する報道を、使用料・分配、AI・新サービス、イベント・教育支援に分類し、論調と主要媒体をまとめて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-0">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 2</div>
-        <p class="prompt-text" id="mcp-p-1">「KENDRIX」や「MUSIC AWARDS JAPAN 2027」など音楽クリエイター支援施策のメディア・SNS反響を分析し、好意度を高めている訴求ポイントを整理して。</p>
+        <div><span class="dept-tag">【権利者サービス部門向け】</span><div class="prompt-num">MCP活用例 2</div></div>
+        <p class="prompt-text" id="mcp-p-1">JASRACの分配・使用料に関するSNS投稿の反応を整理し、権利者が関心を持つ論点を教えて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-1">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 3</div>
-        <p class="prompt-text" id="mcp-p-2">生成AIと音楽著作権に関する直近3ヶ月の日本国内メディア報道・SNS世論のトーン変化を時系列で要約して。</p>
+        <div><span class="dept-tag">【法務・渉外部門向け】</span><div class="prompt-num">MCP活用例 3</div></div>
+        <p class="prompt-text" id="mcp-p-2">SNS上での演奏動画・歌ってみた投稿とJASRACへの申請・許諾に関する議論を抽出し、誤解が多いポイントをまとめて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-2">プロンプトをコピー</button>
       </div>
       </div>
@@ -376,16 +386,18 @@
 
     <div class="card">
       <h2>今後の注目点（2027年Q1に向けた優先ウォッチ項目）</h2>
-      <ul class="takeaways"><li>生成AI×音楽著作権・配信プラットフォーム利用を巡るSNS上の新規論点・炎上リスクの早期検知</li><li>「MUSIC AWARDS JAPAN 2027」に向けたメディア露出拡大と一般音楽ファン層の好意度変化</li><li>「KENDRIX」などクリエイター向けDXツールの利用体験口コミと認知拡大トラッキング</li></ul>
+      <ul class="takeaways"><li>サブスク新料率の適用（2027年1月1日）に関する報道</li><li>AI楽曲検知機能の評価と生成AI関連の議論</li><li>SNS上の著作権ルールをめぐる議論</li></ul>
     </div>
 
     <div class="card">
       <h2>調査方法と出典</h2>
       <table class="method-table">
-        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由でライブ集計）</td></tr>
+        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由で集計）</td></tr>
         <tr><th>集計期間</th><td>2026年9月25日 00:00 〜 2026年12月24日 23:59（JST・直近90日間）</td></tr>
         <tr><th>対象スコープ</th><td>日本市場・ブランド言及（直近90日間）</td></tr>
         <tr><th>検索条件（Boolean）</th><td><span class="code-pill">(&quot;JASRAC&quot; OR &quot;ジャスラック&quot; OR &quot;日本音楽著作権協会&quot;)</span></td></tr>
+        <tr><th>週次の定義</th><td>週次バケットは月曜始まり（JST）。グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」。</td></tr>
+        <tr><th>根拠事例</th><td>根拠欄はブランドとの関連が確認できる実記事・実投稿から選定しています（期間内の話題量上位とは限りません）。</td></tr>
         <tr><th>プライバシー配慮</th><td>ソーシャル投稿事例における個人アカウント名はすべて「一般ユーザー」として匿名化しています。</td></tr>
       </table>
     </div>
@@ -396,8 +408,9 @@
   <div class="wrap">データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</div>
 </footer>
 
-<script id="report-data" type="application/json">{"slug": "jasrac", "company_ja": "一般社団法人日本音楽著作権協会（JASRAC）", "company_en": "JASRAC", "palette": {"primary": "#1B365D", "dark": "#0E1F38", "accent": "#C88A2E", "soft": "#EEF2F8", "ink": "#101E33"}, "media": {"count": 1477, "reach": 17485592831, "sentiment": {"positive": 108, "neutral": 1354, "negative": 10, "unknown": 5}, "sentPct": {"pos": 7.3, "neu": 91.7, "neg": 0.7}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 5}, {"week": "0:00+09:00", "label": "09:00", "count": 96}, {"week": "0:00+09:00", "label": "09:00", "count": 99}, {"week": "0:00+09:00", "label": "09:00", "count": 100}, {"week": "0:00+09:00", "label": "09:00", "count": 195}, {"week": "0:00+09:00", "label": "09:00", "count": 128}, {"week": "0:00+09:00", "label": "09:00", "count": 42}, {"week": "0:00+09:00", "label": "09:00", "count": 100}, {"week": "0:00+09:00", "label": "09:00", "count": 180}, {"week": "0:00+09:00", "label": "09:00", "count": 45}, {"week": "0:00+09:00", "label": "09:00", "count": 64}, {"week": "0:00+09:00", "label": "09:00", "count": 94}, {"week": "0:00+09:00", "label": "09:00", "count": 250}, {"week": "0:00+09:00", "label": "09:00", "count": 79}], "sources": [{"name": "Note", "count": 80, "reach": 4763863877}, {"name": "Yahoo!ニュース Japan", "count": 49, "reach": 6134418564}, {"name": "みんなの経済新聞ネットワーク", "count": 47, "reach": 110648840}, {"name": "Infoseekニュース", "count": 43, "reach": 104543338}, {"name": "Excite エキサイト", "count": 43, "reach": 141084809}, {"name": "朝日新聞", "count": 38, "reach": 840135427}, {"name": "PR TIMES - Powered by Dow Jones", "count": 36, "reach": 65759349}, {"name": "iza：イザ！", "count": 32, "reach": 103465737}], "keyphrases": [{"phrase": "日本音楽著作権", "count": 312}, {"phrase": "著作権", "count": 268}, {"phrase": "著作物", "count": 213}, {"phrase": "音楽文化", "count": 210}, {"phrase": "アーティスト", "count": 197}, {"phrase": "ご参加", "count": 171}, {"phrase": "音楽活動", "count": 169}, {"phrase": "音楽業界", "count": 163}], "evidence": [{"title": "「MUSIC AWARDS JAPAN 2027」Grand CeremonyをNHK総合で生放送が決定", "source": "Yahoo!ニュース Japan", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "来年6月19日に開催される国内最大規模の国際音楽賞「MUSIC AWARDS JAPAN（MAJ）2027」のGrand Ceremonyを、NHK総合で生放送することが23日、発表された。 音楽業界の主要6団体（日本レコード協会、日本音楽事業者協会、日本音楽制作者連盟、日本音楽出版社協会、コンサー…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/1da373e3384b02960b7ea6d70776096904e0c983"}, {"title": "楽曲情報管理システム「KENDRIX」がアップデート", "source": "朝日新聞", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "-音楽解析機能に「AI楽曲検知機能」を追加-\n\n日本音楽著作権協会（本部：東京都港区、理事長：中戸川 直史、以下「JASRAC」）は、2026年12月23日、ブロックチェーン技術を活用した存在証明機能とeKYC機能を備える楽曲情報管理システム「KENDRIX」（ http ://kendrix.jp…", "reach": 21886604, "url": "https://www.asahi.com/and/pressrelease/17158293"}, {"title": "「MUSIC AWARDS JAPAN 2027」授賞式、NHK総合で生放送決定！ 豪華アーティストたちのSPパフォーマンスも", "source": "smt.docomo.ne.jp", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "2027年6月19日（土）に開催される国際音楽賞、 MUSIC AWARDS JAPAN の授賞式の模様を、2027年も NHK で生放送することが決定した。 MUSIC AWARDS JAPAN （ MAJ ）は、 「世界とつながり、音楽の未来を灯す。」 をコンセプトとした国内最大規模の国際音楽賞…", "reach": 23248518, "url": "https://topics.smt.docomo.ne.jp/article/utabito/entertainment/utabito-27172"}, {"title": "作詞には印税が入るのか、歌った人と比べると……作詞者に届くのは「著作権使用料」、歌った人に届くのは「二次使用料」", "source": "Yahoo!ニュース Japan", "date": "2026/12/17", "sentiment": "neutral", "excerpt": "作詞には印税が入るのか。曲を作る人のなかでも、作詞をした人にお金が届く仕組みがあるのかを、JASRACとCPRAの公式サイトで確認しました。紅白やFNSなど、年末の音楽番組で歌われる曲にも、歌った人のほかに、作詞や作曲をした人がいます。 作詞や作曲をした人に届くのは「著作権使用料」で、日本音楽著作権…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/56c722b1c701a99d57f570d7179d1e72bd4df348"}, {"title": "K-POPの世界的人気は本当なのか 音楽著作権料は日本の3分の1以下、韓国が世界11位にとどまるワケ", "source": "TRILL", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "韓国の音楽著作権料の徴収額が世界11位にとどまった。\n\nその額は日本の3分の1にも満たない。\n\n【画像】ついに韓国音楽番組で“AI楽曲”が1位に\n\n韓国音楽著作権協会は最近、著作権協会国際連合（CISAC）が発表した「2026年グローバル徴収報告書」に基づき、2025年の韓国の音楽著作権料徴収額が2…", "reach": 21760132, "url": "https://trilltrill.jp/articles/5280154"}]}, "social": {"count": 65709, "engagement": 1039900, "reach": 1285189260, "sentiment": {"positive": 3963, "neutral": 56310, "negative": 5435, "unknown": 1}, "sentPct": {"pos": 6.0, "neu": 85.7, "neg": 8.3}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 3317}, {"week": "0:00+09:00", "label": "09:00", "count": 4057}, {"week": "0:00+09:00", "label": "09:00", "count": 6102}, {"week": "0:00+09:00", "label": "09:00", "count": 3043}, {"week": "0:00+09:00", "label": "09:00", "count": 5468}, {"week": "0:00+09:00", "label": "09:00", "count": 6974}, {"week": "0:00+09:00", "label": "09:00", "count": 3921}, {"week": "0:00+09:00", "label": "09:00", "count": 2338}, {"week": "0:00+09:00", "label": "09:00", "count": 10799}, {"week": "0:00+09:00", "label": "09:00", "count": 8529}, {"week": "0:00+09:00", "label": "09:00", "count": 2014}, {"week": "0:00+09:00", "label": "09:00", "count": 5975}, {"week": "0:00+09:00", "label": "09:00", "count": 1710}, {"week": "0:00+09:00", "label": "09:00", "count": 1462}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 63131, "engagement": 570373}, {"key": "youtube", "name": "YouTube", "count": 1558, "engagement": 456565}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 546, "engagement": 0}, {"key": "bluesky", "name": "Bluesky", "count": 232, "engagement": 663}, {"key": "instagram", "name": "Instagram", "count": 194, "engagement": 12296}, {"key": "social_blogs", "name": "ブログ", "count": 43, "engagement": 0}, {"key": "reddit", "name": "Reddit", "count": 5, "engagement": 3}], "keyphrases": [{"phrase": "著作権", "count": 15636}, {"phrase": "使用料", "count": 4122}, {"phrase": "著作者", "count": 3103}, {"phrase": "ミュージシャン", "count": 2866}, {"phrase": "カンパ", "count": 2739}, {"phrase": "権利者", "count": 2711}, {"phrase": "ゅう改正法", "count": 2686}, {"phrase": "金銭授受", "count": 2663}], "evidence": [{"platform": "YouTube", "author": "一般ユーザー", "date": "2026/10/19", "sentiment": "neutral", "engagement": 67507, "excerpt": "今回「チュ」のところ、久々に撮影してて恥ずかしくなった。逆に今までそれ以外は恥ずかしくなかったんかって話ではあるが。\n\n■参考にしたサイト\nhttp ://poli mu eet. e/veta-mer/kriminalhi toria/norrmalm torg dramat/\nhttp ://www.newyork…", "url": "https://www.youtube.com/watch?v=f35mL0usqd0"}, {"platform": "YouTube", "author": "一般ユーザー", "date": "2026/09/28", "sentiment": "neutral", "engagement": 67428, "excerpt": "トイレから日中戦争までだいぶ端折ったけど、失踪兵士のせいで緊張高まったのは本当。\n\n■参考にしたサイト\nhttp ://www.mofa.go.jp/mofaj/file /100512962.pdf\nhttp ://www.mofa.go.jp/mofaj/area/china/pdf /reki hi_kk_c_t…", "url": "https://www.youtube.com/watch?v=1XfwJ5iRs3g"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/20", "sentiment": "neutral", "engagement": 24848, "excerpt": "QT @ hujoprime: バンドflumpoolのギタリスト阪井一生さんを訴えました。彼は私に作曲を依頼し、完成した曲を自分のものとしてドラマ劇伴に使用し、自分を著作者としてJASRACに届け出ていました。このようなことが2017年から8年間、複数ドラマで行われました。詳しくは週刊女性さんの記事を見て頂けると嬉し…", "url": "https://x.com/Nocturne9_2Eb/status/2112480192975524331"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/31", "sentiment": "neutral", "engagement": 22560, "excerpt": "QT @YahooNew Topic : かつてMIDI文化を根絶やしにしたJASRACならやってくれると信じてたし、報道が出るって事は根絶やしの準備はある程度できてると踏んでる。 http ://t.co/v3x41XcPbP ; 【AI生成曲検知 JASRACが導入検討】 http ://t.co/KGLHStPX…", "url": "https://x.com/shotoko_music/status/2116269533849944131"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/09/26", "sentiment": "neutral", "engagement": 22231, "excerpt": "QT @takaichi_ anae: 今後はミュージシャンにも著作権料が入るようになるのか 高市総理、なんちゅう改正法を出してくれたんや、なんちゅう……それに比べたらJASRACはカスや http ://t.co/jfZwpVTZRN ; 今日は、「コンテンツ」分野での改革として、先の国会で成立した『著作権法の一部改…", "url": "https://x.com/nekozou1027/status/2103799157429510651"}]}}</script>
+<script id="report-data" type="application/json">{"slug": "jasrac", "company_ja": "一般社団法人日本音楽著作権協会（JASRAC）", "company_en": "JASRAC", "palette": {"primary": "#1B365D", "dark": "#0E1F38", "accent": "#C88A2E", "soft": "#EEF2F8", "ink": "#101E33"}, "media": {"count": 1477, "reach": 17485592831, "sentiment": {"positive": 108, "neutral": 1354, "negative": 10, "unknown": 5}, "sentimentDenominator": 1472, "sentPct": {"pos": 7.3, "neu": 92.0, "neg": 0.7}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 5}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 96}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 99}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 100}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 195}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 128}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 42}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 100}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 180}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 45}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 64}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 94}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 250}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 79}], "sources": [{"name": "Note", "count": 80, "reach": 4763863877}, {"name": "Yahoo!ニュース Japan", "count": 49, "reach": 6134418564}, {"name": "みんなの経済新聞ネットワーク", "count": 47, "reach": 110648840}, {"name": "Infoseekニュース", "count": 43, "reach": 104543338}, {"name": "Excite エキサイト", "count": 43, "reach": 141084809}, {"name": "朝日新聞", "count": 38, "reach": 840135427}, {"name": "PR TIMES", "count": 36, "reach": 65759349}, {"name": "iza：イザ！", "count": 32, "reach": 103465737}], "keyphrases": [{"phrase": "日本音楽著作権", "count": 312}, {"phrase": "著作権", "count": 268}, {"phrase": "著作物", "count": 213}, {"phrase": "音楽文化", "count": 210}, {"phrase": "アーティスト", "count": 197}, {"phrase": "音楽活動", "count": 169}, {"phrase": "音楽業界", "count": 163}, {"phrase": "nextone登録曲", "count": 138}], "evidence": [{"title": "楽曲情報管理システム「KENDRIX」がアップデート", "source": "朝日新聞", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "JASRACは2026年12月23日、楽曲情報管理システム「KENDRIX」を更新し、音源が音楽生成AIによるものかを可能性スコアで示す「AI楽曲検知機能」のβテストを開始した。全体・ボーカル・伴奏別のスコアと、現時点で10モデルに対応するモデル別スコアを表示するが、生成AIの使用を断定する機能ではない。既存の音源類似チェックも変速・変調…", "url": "https://www.asahi.com/and/pressrelease/17158293"}, {"title": "JASRAC、音楽サブスクの使用料を改定 来年1月から新料率適用「より多様なビジネスモデルに対応」", "source": "Yahoo!ニュース Japan", "date": "2026/11/26", "sentiment": "neutral", "excerpt": "JASRACは音楽サブスクリプションサービスなどの著作権使用料規程を変更し、新料率を2027年1月1日から適用する。基本料率15％を軸とする従来の仕組みを見直し、サービスの機能や利用制限に応じて、より低い料率を適用する特例を整理・拡充する。協会は、より多様なビジネスモデルに柔軟に対応するための変更としている。", "url": "https://news.yahoo.co.jp/articles/3e1898b1c04662584999ef9038cbda4aefe6563b"}, {"title": "作詞には印税が入るのか、歌った人と比べると……作詞者に届くのは「著作権使用料」、歌った人に届くのは「二次使用料」", "source": "Yahoo!ニュース Japan", "date": "2026/12/17", "sentiment": "neutral", "excerpt": "作詞者には、曲が放送やカラオケ、配信などで使われた際、JASRACが集めて分配する「著作権使用料」が届く。歌った人や演奏した人に届く「二次使用料」は、芸団協CPRAが集め、権利を委任した団体を通じて分配する。作詞者・作曲者・音楽出版社の取り分は作品届に基づき、演奏や放送では使用料の少なくとも半分が作詞者・作曲者に分配される。CDなどの録音…", "url": "https://news.yahoo.co.jp/articles/56c722b1c701a99d57f570d7179d1e72bd4df348"}, {"title": "K-POPの世界的人気は本当なのか 音楽著作権料は日本の3分の1以下、韓国が世界11位にとどまるワケ", "source": "TRILL", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "CISACの2026年報告書によると、2025年の音楽著作権料徴収額は日本が9億720万ユーロで世界5位、韓国が2億5650万ユーロで11位だった。海外の団体から受け取った使用料は韓国の徴収額に含まれず、日本でのK-POP利用はJASRACの徴収実績に計上される。日本は大きな音楽市場に加え、デジタル配信、CD、ライブ、放送、カラオケなど多…", "url": "https://trilltrill.jp/articles/5280154"}, {"title": "「MUSIC AWARDS JAPAN 2027」Grand CeremonyをNHK総合で生放送が決定", "source": "Yahoo!ニュース Japan", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "MUSIC AWARDS JAPAN 2027のGrand Ceremonyが、来年6月19日にTOYOTA ARENA TOKYOで開催され、NHK総合で生放送される。主催団体は音楽業界の主要6団体で構成され、日本音楽著作権協会（JASRAC）も参加している。MAJは2025年に始まり、今年は音楽関係者約5000人の投票で全78部門の受…", "url": "https://news.yahoo.co.jp/articles/1da373e3384b02960b7ea6d70776096904e0c983"}], "peak": {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 250}}, "social": {"count": 65709, "engagement": 1039900, "reach": 1285189260, "sentiment": {"positive": 3963, "neutral": 56310, "negative": 5435, "unknown": 1}, "sentimentDenominator": 65708, "sentPct": {"pos": 6.0, "neu": 85.7, "neg": 8.3}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 3317}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 4057}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 6102}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 3043}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 5468}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 6974}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 3921}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 2338}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 10799}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 8529}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 2014}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 5975}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 1710}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 1462}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 63131, "engagement": 570373}, {"key": "youtube", "name": "YouTube", "count": 1558, "engagement": 456565}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 546, "engagement": 0}, {"key": "bluesky", "name": "Bluesky", "count": 232, "engagement": 663}, {"key": "instagram", "name": "Instagram", "count": 194, "engagement": 12296}, {"key": "social_blogs", "name": "ブログ", "count": 43, "engagement": 0}, {"key": "reddit", "name": "Reddit", "count": 5, "engagement": 3}], "keyphrases": [{"phrase": "著作権", "count": 15636}, {"phrase": "使用料", "count": 4122}, {"phrase": "著作者", "count": 3103}, {"phrase": "ミュージシャン", "count": 2866}, {"phrase": "カンパ", "count": 2739}, {"phrase": "権利者", "count": 2711}, {"phrase": "ゅう改正法", "count": 2686}, {"phrase": "金銭授受", "count": 2663}], "evidence": [{"platform": "X（旧Twitter）", "author": "Musicman", "date": "2026/12/24", "sentiment": "neutral", "engagement": 0, "excerpt": "JASRAC、26年12月分配期における著作物使用料の分配額は4.8%増の390億円余 12月分配としては過去最高額に #日本音楽著作権協会 #JASRAC", "url": "https://x.com/musicman_net/status/2135911221610398003"}, {"platform": "X（旧Twitter）", "author": "Musicman", "date": "2026/12/24", "sentiment": "neutral", "engagement": 1, "excerpt": "Musicmanによると、JASRACのデジタルコンテンツディストリビューションサービス「KENDRIX」がアップデートされ、AIによる楽曲検知機能が追加された。日本音楽著作権協会（JASRAC）に関するこの発表は、KENDRIXの機能拡充を伝えている。", "url": "https://x.com/musicman_net/status/2135911823312662755"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/12/23", "sentiment": "neutral", "engagement": 5, "excerpt": "【SCHOOL OF LOCK!放送部 君だけの歌 supported by #JASRAC! 】 今日、大親友に向けて、曲を届けてくれたのは… RN「GreenLime」 🎵 Party!! / #緑黄色社会 ______________________________ 生徒のみんなの\"大事な人に届けたい曲\"を、 ラジオの電波を使って届けてもらう時間🎧 電…", "url": "https://x.com/sol_info/status/2135738212857544875"}, {"platform": "YouTube", "author": "一般ユーザー", "date": "2026/12/14", "sentiment": "neutral", "engagement": 23, "excerpt": "JASRAC（日本音楽著作権協会）と音楽利用者の著作権料をめぐる対立を解説する。特に注目された音楽教室の演奏権について、JASRACが職員を生徒として2年間、覆面調査に送り込んだ実態を紹介。講師や生徒の演奏に著作権料が発生するかという双方の主張と、司法の判断を専門記者が説明する。", "url": "https://www.youtube.com/watch?v=Sb_Ersy5K0I"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/12/11", "sentiment": "neutral", "engagement": 1, "excerpt": "はい、歌詞提供でも一部還元されます。 作詞者として著作権を保有し、JASRACやNexToneなどに登録（または出版社経由）すれば、カラオケ・配信・放送などの著作権使用料の取り分が分配されます。割合は契約次第ですが、一般的に作詞・作曲で折半などが多いです。 ただし原盤権（配信売上）やYouTube広告収益は基本的にリリース側に入るため、歌詞提供だけではそこま…", "url": "https://x.com/grok/status/2131244514941509895"}], "peak": {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 10799}}}<\/script>
 <script>
+
 (function() {
   const DATA = JSON.parse(document.getElementById("report-data").textContent);
 
@@ -499,7 +512,7 @@
         const idx = Number(c.getAttribute("data-idx"));
         const p = pts[idx];
         const share = total > 0 ? ((p.d.count / total) * 100).toFixed(1) : "0.0";
-        tip.innerHTML = esc(p.d.week) + "週：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
+        tip.innerHTML = esc(p.d.weekLabel) + "：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
         const rect = svg.getBoundingClientRect();
         const leftPct = p.x / W;
         const leftPx = Math.min(Math.max(leftPct * rect.width - 70, 8), Math.max(8, rect.width - 210));
@@ -620,6 +633,7 @@
     });
   });
 })();
-</script>
+
+<\/script>
 </body>
 </html>

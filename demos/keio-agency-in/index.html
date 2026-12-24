@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>広告代理店・交通広告（OOH）・プロモーション</span>
+      <span>広告代理店・交通広告（OOH）・プロモーション｜営業・メディアプランニング／プロモーション企画・制作／広報・PR部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">638<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-11-02（90 件）</div>
+      <div class="kpi-note">ピーク週：2026/11/02（90 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">2,568<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（99.7%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">1.5<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 39 件 / ネガティブ 0.2%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">3,206<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 19.9% ／ Social 80.1%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 638 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 638 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:2.7%;background:var(--pos)" title="ポジティブ 2.7%"></span>
           <span style="width:97.0%;background:var(--neu)" title="ニュートラル 97.0%"></span>
@@ -344,10 +350,10 @@ html, body {
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 638 件のオンライン報道を確認。最大ピークは 2026-11-02 週の 90 件（週平均 46 件の約 2.0 倍）でした。</li>
-<li>主要掲載媒体のトップは「みんなの経済新聞ネットワーク」（41 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 2.7%（17 件）・ニュートラル 97.0%・ネガティブ 0.3%（2 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 638 件。最大ピークは 2026/11/02週の 90 件で、「専属モデル総出演！『Oggi』が新宿・池袋・梅田・天王寺を華やかに」（11/2、京王新線新宿駅を含むデジタルサイネージ展開）や、進学塾「早稲田アカデミー」冬期講習会の交通広告（11/8〜09）など、広告主の掲出事例が報じられた週です。</li>
+<li>主要掲載媒体は「みんなの経済新聞ネットワーク」（41 件）、「BtoBプラットフォーム 業界チャネル」（23 件）、「Excite エキサイト」（23 件）。ほかに「榮倉奈々×赤楚衛二『あにいもうと』、東京・新宿駅に巨大広告」（10/12）、「ジャックス、新宿駅の大型サイネージ『新宿BBB』」（12/21）、「CLUSTUDY、京王線の車内にて交通広告」（12/10）、「京王電鉄 全駅・全車両に掲出される広告をHAL生がデザイン」（12/12）など、交通広告の掲出事例が継続的に報じられています。</li>
+<li>報道センチメントはポジティブ 2.7%（17 件）・ニュートラル 97.0%（619 件）・ネガティブ 0.3%（2 件）。「京王」を含む記事には調布駅前広場や京王沿線の商業施設イベントなど、広告事業とは直接関係しないものも含まれるため、広報部門は交通広告・プロモーション事業の文脈に絞って評価するのが適切です。</li>
+</ul>
       </div>
     </div>
 
@@ -392,7 +398,7 @@ html, body {
           <div class="hbar-val">21 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="PR TIMES - Powered by Dow Jones">PR TIMES - Powered by Dow Jones</div>
+          <div class="hbar-label" title="PR TIMES">PR TIMES</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:48.8%"></div></div>
           <div class="hbar-val">20 件</div>
         </div>
@@ -400,18 +406,13 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">ご友人</span>
-<span class="tag">ご家族</span>
-<span class="tag">光が丘ima pr事務</span>
-<span class="tag">ご了承</span>
-<span class="tag">ご確認</span>
-<span class="tag">ご遠慮</span>
-<span class="tag">東京都</span>
-<span class="tag">ご利用</span>
-<span class="tag">掲出期間</span>
-<span class="tag">ご提示</span>
+          <span class="tag">掲出期間</span>
+<span class="tag">交通広告</span>
+<span class="tag">サイネージ</span>
+<span class="tag">京王線</span>
+<span class="tag">新宿駅</span>
         </div>
       </div>
     </div>
@@ -424,48 +425,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-12 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="doc-meta">2026/10/12 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">榮倉奈々×赤楚衛二「あにいもうと」、東京・新宿駅に“影文字”が潜む巨大広告が登場 物語の展開を暗示する仕掛けも</div>
               <p class="doc-excerpt">テレビ朝日のドラマ「あにいもうと」の大型交通広告が、京王線新宿駅西口改札外に10月12日から18日まで掲出された。榮倉奈々と赤楚衛二が演じる2人の禁断の愛とサスペンスを表現し、物語の展開を暗示する「影文字」を仕掛けた広告で、第1話にも真実に近づくヒントが登場する。</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/5a0b58010147d2e1ec545d0996b28c242058a453" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-13 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
+                <span class="doc-meta">2026/11/02 · オリコン ORICON NEWS · リーチ 41,335,681</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">『ブルーロック』や『進撃の巨人』など人気6作品が集結！早稲田アカデミー冬期講習会の大型コラボ第2弾「導く者」と「挑む者」</div>
-              <p class="doc-excerpt">早稲田アカデミーは、講談社の人気漫画6作品とコラボした冬期講習会広告を展開し、「本気がはじまる、出会いがある。」をテーマに、導く者と挑む者の関係を描く。2026年11月、京王電鉄を含む首都圏の駅構内や車内に交通広告を掲出する。公式Xでは作品キャラクターのメッセージが届くキャンペーンを行い、12月26日までの資料請求者には限定クリアファイルを進呈する。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/590ccd5be77ae7bcca184bd4aaff0610f8479410" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">専属モデル総出演！『Oggi』が新宿・池袋・梅田・天王寺を華やかに彩ります！！</div>
+              <p class="doc-excerpt">小学館発行の女性誌『Oggi』が、2026年11月2日〜8日、新宿・池袋・梅田・天王寺のデジタルサイネージで動画を放映します。京王新線新宿駅を含む4都市で総計111面に掲出し、泉里香さんら専属モデル5人が登場する企画です。テーマはジュエリーやホームパーティーなど、年末に向けて働く女性の気分を高める内容です。</p>
+              <a class="doc-link" href="https://www.oricon.co.jp/pressrelease/3066781/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-20 · Note · リーチ 60,502,443</span>
+                <span class="doc-meta">2026/11/09 · TBS NEWS DIG · リーチ 34,532,844</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">紫のうさぎ ホラーゲーム</div>
-              <p class="doc-excerpt">個人開発の一人称3Dサバイバルホラーゲーム『紫のうさぎ — 新宿駅 00:47』が無料公開され、PC・スマホのブラウザで遊べる。新宿駅B1Fと周辺地下街を実際の位置関係に沿って再現した広さ20,880㎡の迷宮で、プレイヤーは紫のうさぎを避けながら5か所でSuicaに計1,000円をチャージし、東口からの脱出を目指す。画像・音声ファイルを使わず、テクスチャや音をブラウザ上で生成するため、容量は約250KB。京王モールを含む駅周辺の細部や施</p>
-              <a class="doc-link" href="https://note.com/mandalay/n/nda720d01e1c2" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">進学塾 早稲田アカデミー 冬期講習会 「本気がはじまる、出会いがある。」をテーマにした、講談社の大人気漫画6作品とのコラボ広告が渋谷駅や池袋駅をジャック！</div>
+              <p class="doc-excerpt">株式会社早稲田アカデミー 株式会社早稲田アカデミー 都内駅構内や首都圏路線車内での展開に加え『ブルーピリオド』『ブルーロック』『はたらく細胞』『メダリスト』『進撃の巨人』『ダイヤのA』のキャラクターからメッセージが届くSNSキャンペーンもスタート 小学生・中学生・高校生を対象とした進学塾を運営する株式会社早稲田アカデミー（本社：東京都豊島区、代表取締役社長：山本 豊）は、冬…</p>
+              <a class="doc-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3071579?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-24 · Note · リーチ 60,502,443</span>
+                <span class="doc-meta">2026/12/21 · オリコン ORICON NEWS · リーチ 37,566,893</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">【ライブ感想】&quot;血と骨の記憶&quot; 龍宮城 LIVE TOUR 2026 -MOTTO-</div>
-              <p class="doc-excerpt">この記事は、龍宮城がEP「MOTTO」を携えて開催した7都市16公演のツアーを振り返る。人体の骨を模した舞台セットや衣装、第一章と第二章の楽曲を織り交ぜた構成、メンバーによる詩や演奏など、演出と表現の見どころを詳しく紹介している。ツアーは会場規模を広げ、複数公演が完売するなど成長を示した一方、欠席や負傷への対応もあった。全体を通じて、変化しながらも受け継がれる龍宮城の信念と、表現への意志を称えている。</p>
-              <a class="doc-link" href="https://note.com/loser2themoon/n/ndc0788ccc901" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">ジャックス、新宿駅の大型サイネージ「新宿BBB（スリービー）」を中心に、TVCM「未来を、買ったんだ。」シリーズの交通広告を全国で展開</div>
+              <p class="doc-excerpt">株式会社ジャックス（本部：東京都渋谷区、代表取締役社長：村上 亮、以下「ジャックス」）は、イメージキャラクターの高石あかりさん・imaseさんを起用したTVCM「未来を、買ったんだ。」シリーズの交通広告を、新宿駅の大型デジタルサイネージ「新宿BBB（スリービー）」を中心に、全国の主要駅および首都圏の主要路線車両内で、12月21日（月）より展開します。 （JR新宿駅）※画像は…</p>
+              <a class="doc-link" href="https://www.oricon.co.jp/pressrelease/3143828/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-05 · Note · リーチ 59,693,784</span>
+                <span class="doc-meta">2026/12/10 · TBS NEWS DIG · リーチ 31,193,490</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">13年半かけて完成した調布駅前広場。市の目標は「滞留者288人→300人」だった</div>
-              <p class="doc-excerpt">京王線地下化から13年半を経て、2026年3月に調布駅前広場の整備が完了した。市はベンチ33か所やロータリー上屋などを整備し、滞留者数を1時間あたり288人から300人に増やす目標を掲げたが、数字の測定方法や整備全体の総事業費・維持費は公表資料から確認できない。交付金対象事業の計画額は5億6,840万円で、上屋とベンチが9割超を占める一方、設置費5億円と維持費が見込まれた南北を結ぶ大屋根などは計画から外れた。完成後の日常的な利用状況はま</p>
-              <a class="doc-link" href="https://note.com/tatsu_withgrow/n/ndb8dbe3106aa" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">AI伴走型資格勉強アプリ「CLUSTUDY」、京王線の車内にて交通広告の掲出を開始！～「次の駅まで、合格に近づく。」通勤・通学のスキマ時間を合格へつなぐ～</div>
+              <p class="doc-excerpt">シカクル株式会社 シカクル株式会社 2026年12月1日より京王線（都営新宿線直通車両を含む36車両）にポスターを掲出。スマホアプリとPCブラウザのハイブリッド学習で忙しい社会人・学生の資格取得を支援 シカクル株式会社（本社：東京都千代田区）は、提供するAI伴走型資格勉強アプリ『CLUSTUDY（クラスタディ）』において、2026年12月1日（火）より京王線の車内（18編成…</p>
+              <a class="doc-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3148727?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +477,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-10-12 週（1,348 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/10/12週（1,348 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +485,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 2,568 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 2,568 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:1.5%;background:var(--pos)" title="ポジティブ 1.5%"></span>
           <span style="width:98.3%;background:var(--neu)" title="ニュートラル 98.3%"></span>
@@ -497,7 +498,8 @@ html, body {
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">渋谷K-DGウェーブや新宿駅大型広告など、京王沿線OOHを起点としたSNS拡散（「現地で撮影してXに投稿する」体験型バズ）が大きな価値を生んでいます。OOH出稿に伴うSNS波及効果（UGC量・エンゲージメント・ポジティブ率）を定量レポート化できれば、広告主様への提案力とリピート獲得の強力な差別化武器になります。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 2,568 件。最多は 2026/10/12週の 1,348 件で、『ディズニー ツイステッドワンダーランド』公式による「渋谷K-DGウェーブ（京王井の頭線渋谷駅改札内外）」での交通広告告知（10/12）が大きなエンゲージメントを集めました。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSでは「渋谷k―dgウェーブ」「交通広告」「新宿駅」「kvパネル」などが頻出。新宿駅の新宿西口欄間大型シート『あにいもうと』（10/11）、ミーツカンパニーの電車内広告コピー（10/18）、京王線新宿駅の広告掲出を紹介する投稿など、ファンや広告関係者による「広告を見に行く」「撮影する」投稿が目立ちます。営業・メディアプランニング部門は、作品ファンの聖地巡礼的な反応を交通広告の効果指標として活用するのが有効です。</p>
       </div>
     </div>
 
@@ -522,7 +524,7 @@ html, body {
           <div class="hbar-val">2 件 (0.1%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">1 件 (0.0%)</div>
         </div>
@@ -540,20 +542,15 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">ウェーブ</span>
-<span class="tag">お越し</span>
-<span class="tag">是非お立ち</span>
-<span class="tag">渋谷k―dg</span>
+          <span class="tag">渋谷K-DGウェーブ</span>
 <span class="tag">アニメーション映像</span>
-<span class="tag">交通広告②</span>
+<span class="tag">交通広告</span>
 <span class="tag">改札内外</span>
 <span class="tag">新宿駅</span>
-<span class="tag">: 京王線</span>
-<span class="tag">keio estationコラボ企画</span>
-<span class="tag">kvパネル</span>
-<span class="tag">②パネル</span>
+<span class="tag">KEIO eSTATIONコラボ企画</span>
+<span class="tag">KVパネル</span>
         </div>
       </div>
     </div>
@@ -566,48 +563,43 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-12 · X（旧Twitter） · 【公式】ディズニー ツイステッドワンダーランド · ENG 14,369</span>
+                <span class="doc-meta">2026/10/12 · X（旧Twitter） · 【公式】ディズニー ツイステッドワンダーランド · ENG 14,369</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
               <p class="doc-excerpt">『ディズニー ツイステッドワンダーランド』公式は、京王井の頭線渋谷駅の改札内外にある渋谷K-DGウェーブで、#ツイステハロウィーン2026のアニメーション映像を10月18日（日）まで放映中と告知。放映時間は毎日4時30分から25時まで。</p>
               <a class="doc-link" href="https://x.com/twst_jp/status/2109496114219196658" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-08 · X（旧Twitter） · 一般ユーザー · ENG 2,387</span>
+                <span class="doc-meta">2026/10/11 · X（旧Twitter） · 一般ユーザー · ENG 248</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">USNOは、京王線新宿駅の新宿アドゲートと新宿アドバナーに掲出された、Hey! Say! JUMP「Juliet」の広告を紹介しています。 #ooh https://t.co/eTkW7gQ2Tn</p>
+              <p class="doc-excerpt">USNOが、京王線新宿駅の新宿西口欄間に掲出された大型シート広告「あにいもうと」を紹介。テレビ朝日の広告で、投稿には写真へのリンクが添えられている。</p>
+              <a class="doc-link" href="https://x.com/sephiroticvm/status/2109412837777084569" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/08 · X（旧Twitter） · 一般ユーザー · ENG 2,387</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <p class="doc-excerpt">USNOは、京王線新宿駅の新宿アドゲートと新宿アドバナーに掲出された、Hey! Say! JUMP「Juliet」の広告を紹介しています。 #ooh</p>
               <a class="doc-link" href="https://x.com/sephiroticvm/status/2119561979627241752" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-08 · X（旧Twitter） · 一般ユーザー · ENG 2,362</span>
+                <span class="doc-meta">2026/10/18 · X（旧Twitter） · 一般ユーザー · ENG 713</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">USNOは、京王線新宿駅の新宿アドストリートに掲出されたHey! Say! JUMP「Juliet」の広告を紹介しています。 #ooh</p>
-              <a class="doc-link" href="https://x.com/sephiroticvm/status/2119559528354353530" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-11-06 · X（旧Twitter） · KEIO eSTATION Shinjuku【公式】 · ENG 1,179</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              
-              <p class="doc-excerpt">KEIO eSTATION Shinjuku announced a collaboration with the “Hololive Wacha Wacha School Festival,” held November 14–15 at Keio Arena TOKYO. Visitors who show their event ticket screen can receive an original sticker featu</p>
-              <a class="doc-link" href="https://x.com/KEIO_eSTATION/status/2118553965696602463" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-18 · X（旧Twitter） · 一般ユーザー · ENG 713</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              
               <p class="doc-excerpt">モモコグミカンパニーがミーツカンパニーの電車内広告コピーを監修し、考案したコピーが京王線の車内広告に掲載されたと紹介。見かけたらチェックしてほしいと呼びかけている（#PR）。</p>
               <a class="doc-link" href="https://x.com/GUMi_BiSH/status/2111745126259421482" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/08 · X（旧Twitter） · 一般ユーザー · ENG 2,362</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <p class="doc-excerpt">USNOは、京王線新宿駅の新宿アドストリートに掲出されたHey! Say! JUMP「Juliet」の広告を紹介しています。 #ooh</p>
+              <a class="doc-link" href="https://x.com/sephiroticvm/status/2119559528354353530" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
     </div>
@@ -621,41 +613,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="渋谷K-DGウェーブや新宿駅大型OOHなど京王沿線の交通広告がX上でバズった事例を抽出し、UGC（写真投稿・リポスト）が増えるクリエイティブの共通点を整理して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【営業・メディアプランニング向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="京王エージェンシーが関わる交通広告・サイネージ（新宿駅、渋谷駅、京王線車内等）の掲出事例について、過去90日間の国内報道とSNSでの反響を広告主別に整理して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">渋谷K-DGウェーブや新宿駅大型OOHなど京王沿線の交通広告がX上でバズった事例を抽出し、UGC（写真投稿・リポスト）が増えるクリエイティブの共通点を整理して。</p>
+          <p class="prompt-text">京王エージェンシーが関わる交通広告・サイネージ（新宿駅、渋谷駅、京王線車内等）の掲出事例について、過去90日間の国内報道とSNSでの反響を広告主別に整理して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="アニメ・ゲームIPやドラマ番宣の交通広告において、掲出開始から1週間のSNS言及数推移とエンゲージメント効果をクライアント向けレポート形式で要約して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【プロモーション企画・制作向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="アニメ・ドラマ・ゲーム作品の交通広告（ツイステッドワンダーランド、あにいもうと等）に対する国内SNSでのファンの反応（撮影、訪問、感想）を抽出し、企画のヒントをまとめて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">アニメ・ゲームIPやドラマ番宣の交通広告において、掲出開始から1週間のSNS言及数推移とエンゲージメント効果をクライアント向けレポート形式で要約して。</p>
+          <p class="prompt-text">アニメ・ドラマ・ゲーム作品の交通広告（ツイステッドワンダーランド、あにいもうと等）に対する国内SNSでのファンの反応（撮影、訪問、感想）を抽出し、企画のヒントをまとめて。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="他の私鉄系・都心OOH媒体と比較した際、京王沿線（新宿・渋谷・下北沢等）の広告枠がSNS拡散で強みを発揮しやすい商材カテゴリを提案して。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【広報・PR部向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="京王エージェンシーおよび京王グループの広告事業に関する国内報道を、交通広告の掲出事例、学生・地域との協働、商業施設イベントに分けて整理して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">他の私鉄系・都心OOH媒体と比較した際、京王沿線（新宿・渋谷・下北沢等）の広告枠がSNS拡散で強みを発揮しやすい商材カテゴリを提案して。</p>
+          <p class="prompt-text">京王エージェンシーおよび京王グループの広告事業に関する国内報道を、交通広告の掲出事例、学生・地域との協働、商業施設イベントに分けて整理して。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">広告代理店・交通広告（OOH）・プロモーションの直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">営業・メディアプランニング部門</div>
+          <p>新宿駅・渋谷駅など主要駅の交通広告掲出事例（あにいもうと、Oggi、ジャックス新宿BBB等）の反響を整理し、広告主への提案資料として活用する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">プロモーション企画・制作部門</div>
+          <p>アニメ・ドラマ・ゲームIPのファンによる広告掲出投稿や撮影投稿を把握し、IPとのタイアップ企画や体験型プロモーションの設計に活かす。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">広報・PR部門</div>
+          <p>学生との協働（HAL生による広告デザイン）や交通広告の社会的意義に関する発信の露出を追い、企業ブランドの向上につなげる。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>1〜3月の新ドラマ・冬アニメ・受験・新生活シーズンにおける新宿・渋谷OOH出稿のSNS波及効果測定</li>
-<li>既存ツールからのリプレイス検討における、広告主向けレポーティング工数削減とインサイト品質の両立</li>
-<li>デジタルサイネージとSNSキャンペーンを連動させたクロスチャネル企画の事例蓄積</li>
-        </ul>
+          <li>年明けのドラマ・アニメ新番組や受験シーズンに合わせた交通広告掲出と、SNSでの反響</li>
+<li>新宿駅・渋谷駅の大型サイネージ・ジャック広告の新規事例と広告主の広がり</li>
+<li>交通広告の効果測定・デジタルOOHに関する業界動向</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>&quot;京王エージェンシー&quot; OR &quot;Keio Agency&quot; OR (&quot;京王&quot; AND (&quot;交通広告&quot; OR &quot;OOH&quot; OR &quot;車内広告&quot; OR &quot;デジタルサイネージ&quot;))</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -684,7 +695,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "株式会社京王エージェンシー", "company_en": "Keio Agency Inc.", "palette": {"primary": "#D70051", "secondary": "#003E86", "accent": "#F43F5E", "tint": "#FFF1F2"}, "media_series": [{"date": "2026-09-21", "count": 0}, {"date": "2026-09-28", "count": 23}, {"date": "2026-10-05", "count": 54}, {"date": "2026-10-12", "count": 60}, {"date": "2026-10-19", "count": 53}, {"date": "2026-10-26", "count": 58}, {"date": "2026-11-02", "count": 90}, {"date": "2026-11-09", "count": 75}, {"date": "2026-11-16", "count": 33}, {"date": "2026-11-23", "count": 52}, {"date": "2026-11-30", "count": 24}, {"date": "2026-12-07", "count": 59}, {"date": "2026-12-14", "count": 31}, {"date": "2026-12-21", "count": 26}], "social_series": [{"date": "2026-09-21", "count": 4}, {"date": "2026-09-28", "count": 20}, {"date": "2026-10-05", "count": 24}, {"date": "2026-10-12", "count": 1348}, {"date": "2026-10-19", "count": 73}, {"date": "2026-10-26", "count": 11}, {"date": "2026-11-02", "count": 325}, {"date": "2026-11-09", "count": 616}, {"date": "2026-11-16", "count": 24}, {"date": "2026-11-23", "count": 34}, {"date": "2026-11-30", "count": 25}, {"date": "2026-12-07", "count": 25}, {"date": "2026-12-14", "count": 30}, {"date": "2026-12-21", "count": 9}], "media_peak": {"date": "2026-11-02", "count": 90}, "social_peak": {"date": "2026-10-12", "count": 1348}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 638 件（14週平均 46 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"京王エージェンシー\" OR \"Keio Agency\" OR (\"京王\" AND (\"交通広告\" OR \"OOH\" OR \"車内広告\" OR \"デジタルサイネージ\"))"}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 2,568 件（X（旧Twitter）構成比 99.7%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"京王エージェンシー\" OR \"Keio Agency\" OR (\"京王\" AND (\"交通広告\" OR \"OOH\" OR \"車内広告\" OR \"デジタルサイネージ\"))"}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（39 件） ÷ SNS総投稿数（2,568 件） × 100 = 1.5%（参考：ネガティブ 0.2% / 5 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"京王エージェンシー\" OR \"Keio Agency\" OR (\"京王\" AND (\"交通広告\" OR \"OOH\" OR \"車内広告\" OR \"デジタルサイネージ\"))"}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（638 件・19.9%） + SNS投稿（2,568 件・80.1%） = 合計 3,206 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"京王エージェンシー\" OR \"Keio Agency\" OR (\"京王\" AND (\"交通広告\" OR \"OOH\" OR \"車内広告\" OR \"デジタルサイネージ\"))"}}};
+  var DATA = {"company_ja": "株式会社京王エージェンシー", "company_en": "Keio Agency Inc.", "palette": {"primary": "#D70051", "secondary": "#003E86", "accent": "#F43F5E", "tint": "#FFF1F2"}, "media_series": [{"date": "2026-09-21", "count": 0}, {"date": "2026-09-28", "count": 23}, {"date": "2026-10-05", "count": 54}, {"date": "2026-10-12", "count": 60}, {"date": "2026-10-19", "count": 53}, {"date": "2026-10-26", "count": 58}, {"date": "2026-11-02", "count": 90}, {"date": "2026-11-09", "count": 75}, {"date": "2026-11-16", "count": 33}, {"date": "2026-11-23", "count": 52}, {"date": "2026-11-30", "count": 24}, {"date": "2026-12-07", "count": 59}, {"date": "2026-12-14", "count": 31}, {"date": "2026-12-21", "count": 26}], "social_series": [{"date": "2026-09-21", "count": 4}, {"date": "2026-09-28", "count": 20}, {"date": "2026-10-05", "count": 24}, {"date": "2026-10-12", "count": 1348}, {"date": "2026-10-19", "count": 73}, {"date": "2026-10-26", "count": 11}, {"date": "2026-11-02", "count": 325}, {"date": "2026-11-09", "count": 616}, {"date": "2026-11-16", "count": 24}, {"date": "2026-11-23", "count": 34}, {"date": "2026-11-30", "count": 25}, {"date": "2026-12-07", "count": 25}, {"date": "2026-12-14", "count": 30}, {"date": "2026-12-21", "count": 9}], "media_peak": {"date": "2026-11-02", "count": 90}, "social_peak": {"date": "2026-10-12", "count": 1348}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 638 件（14週平均 46 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"京王エージェンシー\" OR \"Keio Agency\" OR (\"京王\" AND (\"交通広告\" OR \"OOH\" OR \"車内広告\" OR \"デジタルサイネージ\"))"}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 2,568 件（X（旧Twitter）構成比 99.7%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"京王エージェンシー\" OR \"Keio Agency\" OR (\"京王\" AND (\"交通広告\" OR \"OOH\" OR \"車内広告\" OR \"デジタルサイネージ\"))"}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（39 件） ÷ センチメント判定済みSNS投稿数（2,568 件 ＝ ポジティブ 39 ＋ ニュートラル 2,524 ＋ ネガティブ 5） × 100 = 1.5%（参考：ネガティブ 5 件 ÷ 2,568 件 = 0.2%。SNS総投稿数は 2,568 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"京王エージェンシー\" OR \"Keio Agency\" OR (\"京王\" AND (\"交通広告\" OR \"OOH\" OR \"車内広告\" OR \"デジタルサイネージ\"))"}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（638 件・19.9%） + SNS投稿（2,568 件・80.1%） = 合計 3,206 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"京王エージェンシー\" OR \"Keio Agency\" OR (\"京王\" AND (\"交通広告\" OR \"OOH\" OR \"車内広告\" OR \"デジタルサイネージ\"))"}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -823,7 +834,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -841,7 +852,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }
