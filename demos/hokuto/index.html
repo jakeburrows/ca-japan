@@ -1,618 +1,900 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>ホクト株式会社 | メディア＆ソーシャル動向レポート（Meltwater MCP）</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ホクト（HOKTO／1379）特別分析レポート｜直近90日の会話構造</title>
+<meta name="claude:search" content="ホクト株式会社（東証プライム1379、きのこ事業）の直近90日（2026年9月25日〜12月24日）の言及を、懸賞由来・株式IR・オーガニックに分けて読むダッシュボード。会話カテゴリ別シェア、ニュースの株式IR対非株式比率、雪国まいたけとの比較、Q1に向けた需要の季節性、Meltwaterで使えるプロンプトを収録。フードサイエンス調のフォレストグリーン基調。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap">
 <style>
-:root {
-  --brand: #2E7D32;
-  --brand-deep: #1B4332;
-  --accent: #D4882A;
-  --soft: #F1F8F2;
-  --tint: #DCEFE0;
-  --ink: #0F172A;
-  --muted: #475569;
-  --line: #E2E8F0;
-  --bg: #F8FAFC;
-  --card: #FFFFFF;
-  --pos: #15803D;
-  --pos-bg: #DCFCE7;
-  --neu: #475569;
-  --neu-bg: #F1F5F9;
-  --neg: #B91C1C;
-  --neg-bg: #FEE2E2;
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+  --bg:#F1EADB;
+  --surface:#FAF6EC;
+  --surface2:#EDE4D0;
+  --ink:#1B2B21;
+  --muted:#5A675C;
+  --line:rgba(22,55,42,.20);
+  --forest:#16372A;
+  --forest2:#1F4A38;
+  --moss:#3E7A58;
+  --sage:#86A88F;
+  --beige:#E4D6B8;
+  --ochre:#C39A52;
+  --bark:#6B5544;
+  --terra:#B4532F;
+  --terra-soft:#E9B49B;
+  --hero-ink:#F3ECDD;
+  --pop-bg:#16372A;
+  --pop-ink:#F3ECDD;
+  --c1:#2F7A55;
+  --c2:#B4532F;
+  --c3:#C39A52;
+  --c4:#6B5544;
+  --c5:#7FA38A;
+  --band:rgba(195,154,82,.16);
+  --band2:rgba(62,122,88,.10);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0E1A13;
+    --surface:#14251B;
+    --surface2:#1B3024;
+    --ink:#EDE6D4;
+    --muted:#A6B3A5;
+    --line:rgba(233,223,203,.20);
+    --forest:#0A1510;
+    --forest2:#13291E;
+    --moss:#5FA37B;
+    --sage:#86A88F;
+    --beige:#CDBE9C;
+    --ochre:#D2AC66;
+    --bark:#B49880;
+    --terra:#E08A62;
+    --terra-soft:#7A3A22;
+    --hero-ink:#F3ECDD;
+    --pop-bg:#EDE6D4;
+    --pop-ink:#16241B;
+    --c1:#5FB587;
+    --c2:#E08A62;
+    --c3:#D2AC66;
+    --c4:#B49880;
+    --c5:#8DB89A;
+    --band:rgba(210,172,102,.16);
+    --band2:rgba(95,163,123,.14);
+  }
 }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-.topbar {
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  backdrop-filter: blur(8px);
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0E1A13;--surface:#14251B;--surface2:#1B3024;--ink:#EDE6D4;--muted:#A6B3A5;--line:rgba(233,223,203,.20);
+  --forest:#0A1510;--forest2:#13291E;--moss:#5FA37B;--sage:#86A88F;--beige:#CDBE9C;--ochre:#D2AC66;--bark:#B49880;
+  --terra:#E08A62;--terra-soft:#7A3A22;--hero-ink:#F3ECDD;--pop-bg:#EDE6D4;--pop-ink:#16241B;
+  --c1:#5FB587;--c2:#E08A62;--c3:#D2AC66;--c4:#B49880;--c5:#8DB89A;--band:rgba(210,172,102,.16);--band2:rgba(95,163,123,.14);
 }
-.topbar-in {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 64px;
-  gap: 12px;
-  padding: 10px 0;
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif;
+  font-size:14px;line-height:1.8;
 }
-.co-brand { display: flex; align-items: center; gap: 12px; }
-.co-dot {
-  width: 12px; height: 34px; border-radius: 6px;
-  background: linear-gradient(180deg, var(--brand), var(--accent));
-  flex-shrink: 0;
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--forest);z-index:60}
+h1,h2,h3{font-family:'Shippori Mincho','Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-weight:700;line-height:1.45;margin:0}
+a{color:var(--moss);text-underline-offset:3px}
+a:hover{color:var(--terra)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--forest);color:var(--hero-ink);padding:28px 20px 26px;border-bottom:6px solid var(--terra)}
+.hero-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
+.hero h1{font-size:26px;letter-spacing:.02em}
+.hero p{margin:8px 0 0;font-size:13px;opacity:.88;max-width:46em}
+.hero .meta{margin-top:12px;font-size:12px;opacity:.8}
+.hero svg{width:104px;height:auto;opacity:.95}
+@media (max-width:640px){.hero-in{grid-template-columns:1fr}.hero svg{display:none}.hero h1{font-size:21px}}
+
+/* layout */
+.shell{max-width:1120px;margin:0 auto;padding:18px 20px 60px;display:grid;grid-template-columns:196px minmax(0,1fr);gap:28px}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);align-self:start}
+.rail ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.rail button{all:unset;display:block;box-sizing:border-box;width:100%;cursor:pointer;padding:9px 14px;font-size:13.5px;color:var(--muted);border-left:4px solid transparent;margin-left:-2px}
+.rail button:hover{color:var(--ink)}
+.rail button[aria-selected="true"]{color:var(--ink);font-weight:700;border-left-color:var(--terra);background:var(--surface2)}
+.rail button:focus-visible{outline:3px solid var(--ochre);outline-offset:-3px}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;gap:14px;padding-top:0}
+  .rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);margin:0 -20px;padding:8px 20px;border-bottom:1px solid var(--line)}
+  .rail ul{display:flex;overflow-x:auto;border-left:0;gap:6px;-webkit-overflow-scrolling:touch}
+  .rail button{white-space:nowrap;border:1px solid var(--line);border-radius:999px;margin:0;padding:6px 14px;width:auto}
+  .rail button[aria-selected="true"]{background:var(--forest);color:var(--hero-ink);border-color:var(--forest)}
 }
-.co-ja { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
-.co-en { font-size: 11.5px; color: var(--muted); font-weight: 500; }
-.top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.sample-badge {
-  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-  background: var(--soft); color: var(--brand); border: 1px solid var(--tint);
+.panel{display:none}
+.panel.on{display:block}
+.panel>h2{font-size:23px;margin:6px 0 6px}
+.lead{margin:0 0 16px;max-width:46em;color:var(--muted)}
+.sec{margin:30px 0 0}
+.sec>h3{font-size:18px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sec p{margin:0 0 10px;max-width:48em}
+
+/* tags */
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:2px;margin-right:6px;vertical-align:1px;line-height:1.6}
+.tag.m{background:var(--forest2);color:var(--hero-ink)}
+.tag.i{border:1px solid var(--terra);color:var(--terra)}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 0}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--forest2);padding:12px 14px 12px;border-radius:2px 2px 10px 2px}
+.kpi.t{border-top-color:var(--terra)}
+.kpi .l{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
+.kpi .v{font-family:'Shippori Mincho','Noto Serif JP',serif;font-size:28px;font-weight:700;line-height:1.25;margin:4px 0 2px}
+.kpi .s{font-size:12px;color:var(--muted);line-height:1.6}
+.ib{all:unset;cursor:pointer;flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--muted);color:var(--muted);font-size:12px;line-height:18px;text-align:center;font-family:'Noto Sans JP',sans-serif}
+.ib:hover,.ib[aria-expanded="true"]{background:var(--terra);border-color:var(--terra);color:#fff}
+.ib:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.h3ib{display:inline-flex;vertical-align:middle;margin-left:8px}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);padding:14px 16px;border-radius:2px 2px 10px 2px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.callout{border-left:5px solid var(--terra);background:var(--surface2);padding:12px 16px;margin:16px 0;max-width:52em}
+.callout b{font-weight:700}
+.find{list-style:none;margin:0;padding:0;max-width:52em}
+.find li{padding:12px 0;border-bottom:1px solid var(--line)}
+.find li:last-child{border-bottom:0}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);background:var(--surface);border-radius:2px 2px 10px 2px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700;font-size:12.5px;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td:first-child{min-width:210px}
+.tw table{min-width:760px}
+tr:last-child td{border-bottom:0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
+
+/* charts */
+.chart{background:var(--surface);border:1px solid var(--line);padding:12px;border-radius:2px 2px 10px 2px}
+.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;margin:8px 2px 0}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;background:var(--sw,#999)}
+.src{font-size:11.5px;color:var(--muted);margin-top:10px;max-width:60em}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:0 0 10px}
+.seg button{all:unset;cursor:pointer;padding:5px 16px;font-size:12.5px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--forest2);color:var(--hero-ink)}
+.seg button:focus-visible{outline:3px solid var(--ochre);outline-offset:-3px}
+.cepwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
+@media (max-width:900px){.cepwrap{grid-template-columns:1fr}}
+.cepleg{list-style:none;margin:0;padding:0}
+.cepleg li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.cepleg li b{font-variant-numeric:tabular-nums}
+
+/* lists */
+.hl{list-style:none;margin:0;padding:0}
+.hl li{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.7}
+.hl li:last-child{border-bottom:0}
+.hl small{display:block;color:var(--muted);font-size:11.5px}
+.kv{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;font-size:13px;align-items:center}
+.bar{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--moss)}
+.bar.t i{background:var(--terra)}
+
+/* prompts */
+.prompt{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--moss);padding:14px 16px;margin:0 0 14px;border-radius:2px 2px 10px 2px}
+.prompt h3{font-size:16px;margin-bottom:8px}
+.prompt pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:13px;line-height:1.85;background:var(--surface2);padding:12px 14px;margin:8px 0;border-radius:2px}
+.btn{all:unset;cursor:pointer;display:inline-block;background:var(--forest2);color:var(--hero-ink);padding:6px 16px;border-radius:2px;font-size:12.5px;font-weight:700}
+.btn:hover{background:var(--terra)}
+.btn:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+details{background:var(--surface);border:1px solid var(--line);padding:10px 14px;margin:0 0 10px;border-radius:2px 2px 10px 2px}
+summary{cursor:pointer;font-weight:700}
+details pre{white-space:pre-wrap;word-break:break-all;font:inherit;font-size:12px;line-height:1.7;margin:8px 0 0;color:var(--muted)}
+
+
+/* evidence cards */
+.evgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.evgrid{grid-template-columns:1fr}}
+.ev{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--moss);padding:12px 14px;border-radius:2px 2px 10px 2px;display:flex;gap:12px}
+.ev.c{border-left-color:var(--terra)}
+.ev img{flex:none;width:96px;height:96px;object-fit:cover;border:1px solid var(--line);background:var(--surface2)}
+.ev .b{min-width:0}
+.ev .k{font-size:11.5px;color:var(--muted)}
+.ev .t{font-weight:700;margin:2px 0 4px;line-height:1.55}
+.ev .m{font-size:12.5px;color:var(--muted);line-height:1.6}
+.ev a.go{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700}
+
+/* popover */
+#pop{position:fixed;z-index:80;max-width:330px;background:var(--pop-bg);color:var(--pop-ink);padding:12px 14px;border-radius:2px 2px 10px 2px;font-size:12.5px;line-height:1.75;box-shadow:0 0 0 1px var(--line);display:none}
+#pop b{display:block;margin-bottom:4px;font-size:13px}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);max-width:60em}
+@media print{
+  .rail,.hero svg,#pop,.btn,.ib{display:none!important}
+  .shell{display:block}
+  .panel{display:block!important;break-inside:avoid-page;margin-bottom:24px}
+  body::before{display:none}
 }
-.mw-mark {
-  font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: #111827;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.mw-mark::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%; background: #28BBBB; display: inline-block;
-}
-.hero {
-  background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand) 68%, var(--accent) 140%);
-  color: #FFFFFF;
-  padding: 34px 0 38px;
-}
-.hero-meta {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px;
-}
-.hero-pill {
-  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
-  padding: 3px 10px; border-radius: 999px; color: #FFFFFF; font-weight: 600;
-}
-.hero h1 {
-  font-size: clamp(22px, 3.2vw, 31px); font-weight: 800; line-height: 1.3; margin-bottom: 10px; letter-spacing: -0.02em;
-}
-.hero-sub {
-  font-size: 14.5px; color: rgba(255,255,255,0.9); max-width: 780px;
-}
-.kpi-section { margin-top: -22px; position: relative; z-index: 10; }
-.section-eyebrow {
-  font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--brand);
-  text-transform: uppercase; margin-bottom: 10px;
-}
-.kpi-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-}
-.kpi-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 18px 18px 16px; box-shadow: 0 6px 20px rgba(15,23,42,0.05);
-  position: relative;
-}
-.kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
-.kpi-label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-.info-btn {
-  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line);
-  background: var(--soft); color: var(--brand); font-size: 12px; font-weight: 800;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  transition: all 0.15s ease; flex-shrink: 0;
-}
-.info-btn:hover, .info-btn[aria-expanded="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
-.kpi-val { font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; }
-.kpi-val small { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 3px; }
-.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
-.popover {
-  display: none; position: absolute; left: 12px; right: 12px; top: 44px; z-index: 40;
-  background: #0F172A; color: #F8FAFC; border-radius: 10px; padding: 12px 13px;
-  font-size: 11.8px; line-height: 1.55; box-shadow: 0 12px 28px rgba(15,23,42,0.28);
-}
-.popover.open { display: block; }
-.popover strong { color: #7DD3FC; display: block; margin-bottom: 3px; }
-.pop-close {
-  position: absolute; top: 6px; right: 8px; background: none; border: none;
-  color: #94A3B8; font-size: 14px; cursor: pointer;
-}
-.tabs-wrap { margin-top: 26px; }
-.tab-bar {
-  display: flex; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 0; overflow-x: auto;
-}
-.tab-btn {
-  appearance: none; border: none; background: transparent; cursor: pointer;
-  padding: 12px 18px; font-size: 14px; font-weight: 700; color: var(--muted);
-  border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
-  transition: color 0.15s, border-color 0.15s;
-}
-.tab-btn:hover { color: var(--ink); }
-.tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); }
-.tab-panel { display: none; padding: 24px 0 40px; }
-.tab-panel.active { display: block; }
-.grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
-.card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 20px 22px; box-shadow: 0 2px 10px rgba(15,23,42,0.03);
-}
-.card + .card { margin-top: 18px; }
-.card-title {
-  font-size: 15.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-}
-.card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
-.chart-box { position: relative; }
-.trend-svg { width: 100%; height: auto; display: block; }
-.chart-tip {
-  position: absolute; pointer-events: none; background: #0F172A; color: #fff;
-  font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 6px;
-  opacity: 0; transition: opacity 0.12s; transform: translate(-50%, -120%); white-space: nowrap;
-}
-.sent-bar {
-  display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 10px 0 10px;
-}
-.sent-pos { background: #16A34A; }
-.sent-neu { background: #94A3B8; }
-.sent-neg { background: #DC2626; }
-.sent-legend {
-  display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted);
-}
-.sent-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.bar-row { margin-bottom: 11px; }
-.bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; gap: 8px; }
-.bar-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bar-val { font-weight: 700; color: var(--muted); flex-shrink: 0; }
-.bar-track { height: 8px; background: #F1F5F9; border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; background: var(--brand); border-radius: 999px; }
-.bar-fill.accent { background: var(--accent); }
-.takeaways { list-style: none; display: grid; gap: 10px; margin-top: 8px; }
-.takeaways li {
-  background: var(--soft); border-left: 4px solid var(--brand);
-  padding: 11px 14px; border-radius: 0 10px 10px 0; font-size: 13.5px; color: var(--ink);
-}
-.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-.chip {
-  background: var(--soft); color: var(--brand-deep); border: 1px solid var(--tint);
-  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-}
-.chip small { opacity: 0.72; margin-left: 3px; }
-.ev-toggle {
-  margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
-  background: var(--brand); color: #FFFFFF; border: none; border-radius: 10px;
-  padding: 10px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-  transition: opacity 0.15s;
-}
-.ev-toggle:hover { opacity: 0.92; }
-.ev-drawer { display: none; margin-top: 16px; }
-.ev-drawer.open { display: block; }
-.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-.ev-card {
-  border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; background: #FFFFFF;
-  display: flex; flex-direction: column; gap: 7px;
-}
-.ev-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
-.ev-src { font-weight: 700; color: var(--brand); }
-.ev-date { color: var(--muted); }
-.pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: auto; }
-.pill.pos { background: var(--pos-bg); color: var(--pos); }
-.pill.neu { background: var(--neu-bg); color: var(--neu); }
-.pill.neg { background: var(--neg-bg); color: var(--neg); }
-.ev-title { font-size: 13.5px; font-weight: 700; line-height: 1.45; color: var(--ink); }
-.ev-excerpt { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
-.ev-link { font-size: 12px; font-weight: 700; color: var(--brand); text-decoration: none; margin-top: auto; }
-.ev-link:hover { text-decoration: underline; }
-.mcp-grid { display: grid; gap: 12px; margin-top: 10px; }
-.mcp-card {
-  display: flex; gap: 14px; align-items: flex-start;
-  background: var(--soft); border: 1px solid var(--tint); border-radius: 12px; padding: 15px 16px;
-}
-.mcp-num {
-  width: 34px; height: 34px; border-radius: 10px; background: var(--brand); color: #fff;
-  font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.mcp-body { flex: 1; }
-.mcp-q { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
-.copy-btn {
-  background: #FFFFFF; color: var(--brand); border: 1px solid var(--brand);
-  border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
-}
-.copy-btn:hover { background: var(--brand); color: #FFFFFF; }
-.watch-list { padding-left: 20px; display: grid; gap: 8px; font-size: 13.8px; color: var(--ink); margin-top: 8px; }
-.method-box {
-  background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
-  font-size: 12.5px; color: var(--muted); margin-top: 14px;
-}
-.method-box code {
-  display: block; margin-top: 6px; padding: 8px 10px; background: #FFFFFF;
-  border: 1px solid var(--line); border-radius: 8px; color: var(--ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; word-break: break-all;
-}
-footer {
-  border-top: 1px solid var(--line); background: #FFFFFF; padding: 20px 0;
-  font-size: 12px; color: var(--muted);
-}
-.foot-in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 860px) {
-  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  .grid-2 { grid-template-columns: 1fr; }
-}
-@media (max-width: 520px) {
-  .kpi-grid { grid-template-columns: 1fr; }
-  .topbar-in { flex-direction: column; align-items: flex-start; }
-}
-</style>
-<style>
-  .hero-pill-dept { background: rgba(255,255,255,0.24); font-weight: 800; }
-  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
-  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
-  .dept-name { font-size: 0.9rem; font-weight: 800; color: var(--brand-deep); margin-bottom: 6px; }
-  .dept-text { margin: 0; font-size: 13px; color: #334155; line-height: 1.65; }
-  .dept-tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--brand-deep); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 8px; }
-  .note-small { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
-  .chip-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-  @media (max-width: 860px) { .dept-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <div class="co-brand">
-      <div class="co-dot"></div>
-      <div>
-        <div class="co-ja">ホクト株式会社</div>
-        <div class="co-en">Hokuto Corporation</div>
-      </div>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>ホクト株式会社（HOKTO／東証プライム1379）<br>特別分析レポート：直近90日の会話構造</h1>
+      <p>懸賞・キャンペーン由来とIR由来の「ノイズ」を切り分け、生活者との会話がどのカテゴリで生まれているかを読み解きます。マーケティング部・広報IRご担当者様向けです。</p>
+      <div class="meta">対象期間：2026年9月25日〜12月24日（12月24日は途中集計）／日本語／データ：Meltwater／作成日：2026年12月24日</div>
     </div>
-    <div class="top-right">
-      <span class="sample-badge">サンプル</span>
-      <span class="mw-mark">Meltwater</span>
-    </div>
+    <svg viewBox="0 0 120 120" role="img" aria-label="きのこをかたどったマーク">
+      <path d="M12 66C12 36 34 14 60 14s48 22 48 52c0 4-3 6-7 6H19c-4 0-7-2-7-6z" fill="#B4532F"/>
+      <circle cx="38" cy="44" r="7" fill="#F3ECDD" opacity=".9"/><circle cx="68" cy="34" r="5" fill="#F3ECDD" opacity=".9"/><circle cx="86" cy="56" r="6" fill="#F3ECDD" opacity=".9"/>
+      <path d="M44 72h32v26c0 8-6 12-16 12s-16-4-16-12z" fill="#E4D6B8"/>
+      <path d="M22 72h76" stroke="#E4D6B8" stroke-width="3" stroke-dasharray="2 5"/>
+    </svg>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-meta">
-      <span class="hero-pill hero-pill-dept">食品・きのこ（アグリビジネス）｜広報・宣伝／マーケティング・商品開発／経営企画・IR部門向け</span>
-      <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（90日間）</span>
-      <span class="hero-pill">対象市場：日本市場（JP）</span>
+<div class="shell">
+  <nav class="rail" aria-label="レポートの章">
+    <ul role="tablist">
+      <li><button role="tab" id="tab-summary" data-tab="summary" aria-selected="true" aria-controls="panel-summary">サマリー</button></li>
+      <li><button role="tab" id="tab-cep" data-tab="cep" aria-selected="false" aria-controls="panel-cep" tabindex="-1">会話カテゴリ別SOV</button></li>
+      <li><button role="tab" id="tab-ir" data-tab="ir" aria-selected="false" aria-controls="panel-ir" tabindex="-1">株式IR対非株式</button></li>
+      <li><button role="tab" id="tab-contest" data-tab="contest" aria-selected="false" aria-controls="panel-contest" tabindex="-1">懸賞とオーガニック</button></li>
+      <li><button role="tab" id="tab-compete" data-tab="compete" aria-selected="false" aria-controls="panel-compete" tabindex="-1">競合比較とQ1転換</button></li>
+      <li><button role="tab" id="tab-prompts" data-tab="prompts" aria-selected="false" aria-controls="panel-prompts" tabindex="-1">プロンプトと算出方法</button></li>
+    </ul>
+  </nav>
+
+  <main>
+  <!-- ============ SUMMARY ============ -->
+  <section class="panel on" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary">
+    <h2>90日間のホクト言及は、三つに分けて読む</h2>
+    <p class="lead">総言及は61,001件です。内訳は、懸賞リポストが62.6%、株式・IR関連が4.2%、残りのオーガニックが33.3%です。経営層への報告では、オーガニックと非IRニュースを「真のブランド露出」として別枠で扱うことをご提案します。</p>
+
+    <div class="chart">
+      <svg id="svgCompo" viewBox="0 0 820 150" role="img" aria-label="総言及とエンゲージメントの構成比。懸賞由来、株式IR、オーガニックの三分割"></svg>
+      <div class="legend"><span style="--sw:var(--c2)">懸賞・キャンペーン由来</span><span style="--sw:var(--c4)">株式・IR関連</span><span style="--sw:var(--c1)">オーガニック</span></div>
+      <div class="src">Source: Meltwater／ホクト検索式（詳細は「プロンプトと算出方法」）／2026/09/25〜12/24／日本語／n = 61,001／構成比は小数第2位で四捨五入のため合計が100%を超える場合があります。懸賞語と株式IR語の両方を含む50件は両側に計上されています。</div>
     </div>
-    <h1>ホクト株式会社様<br>直近90日間 メディア・SNS動向インサイト</h1>
-    <p class="hero-sub">Meltwaterのリアルタイムデータ（MCP連携）をもとに、ホクト株式会社様に関する国内ニュース報道・SNS発話トレンド、論調構成、および広報・宣伝／マーケティング・商品開発／経営企画・IRに向けた2027年Q1の活用テーマをまとめました。</p>
-  </div>
-</section>
 
-<main class="wrap">
-  <section class="kpi-section" aria-label="要点KPI">
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点① ニュース報道件数</span>
-          <button type="button" class="info-btn" data-pop="pop1" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="media">818<small>件</small></div>
-        <div class="kpi-sub">全体の1.4% ・ 最大 2026/12/14週（153件）</div>
-        <div class="popover" id="pop1">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ニュース報道件数）</strong>
-          2026/09/25〜2026/12/24（JST）の90日間に、Meltwaterの日本国内ニュース・放送・RSS・ブログ等（メディア区分）で検索条件に一致した記事件数（doc count）＝818件。週次バケット14週の合計（818件）と一致。全体比＝818 ÷ 59,294 × 100 ＝ 1.4%。
-        </div>
-      </div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">総言及<button class="ib" data-f="total" aria-label="算出式を表示" aria-expanded="false">ⓘ</button></div><div class="v">61,001</div><div class="s">件（90日・日本語）</div></div>
+      <div class="kpi t"><div class="l">懸賞由来の比率<button class="ib" data-f="contest" aria-label="算出式を表示" aria-expanded="false">ⓘ</button></div><div class="v">62.6%</div><div class="s">38,185件。エンゲージメントでは17.1%</div></div>
+      <div class="kpi"><div class="l">オーガニック言及<button class="ib" data-f="org" aria-label="算出式を表示" aria-expanded="false">ⓘ</button></div><div class="v">20,297</div><div class="s">件（総言及の33.3%）</div></div>
+      <div class="kpi"><div class="l">オーガニックのエンゲージメント<button class="ib" data-f="eng" aria-label="算出式を表示" aria-expanded="false">ⓘ</button></div><div class="v">254,722</div><div class="s">全体の75.8%</div></div>
+      <div class="kpi"><div class="l">オーガニックのネットセンチメント<button class="ib" data-f="ns" aria-label="算出式を表示" aria-expanded="false">ⓘ</button></div><div class="v">+87.5</div><div class="s">雪国まいたけ（同条件）は+19.4</div></div>
+      <div class="kpi"><div class="l">オーガニックのユニーク投稿者<button class="ib" data-f="authors" aria-label="算出式を表示" aria-expanded="false">ⓘ</button></div><div class="v">16,646</div><div class="s">人（概数）</div></div>
+      <div class="kpi"><div class="l">ニュースの非IR比率<button class="ib" data-f="nonir" aria-label="算出式を表示" aria-expanded="false">ⓘ</button></div><div class="v">46.3%</div><div class="s">418件／ニュース903件</div></div>
+      <div class="kpi t"><div class="l">雪国まいたけ比のオーガニック声量<button class="ib" data-f="sov" aria-label="算出式を表示" aria-expanded="false">ⓘ</button></div><div class="v">89.8%</div><div class="s">約8.8倍（20,297件対2,299件）</div></div>
+    </div>
 
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点② ソーシャル言及件数</span>
-          <button type="button" class="info-btn" data-pop="pop2" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="social">58,476<small>件</small></div>
-        <div class="kpi-sub">全体の98.6% ・ 主力 X (旧Twitter)（99.7%）</div>
-        <div class="popover" id="pop2">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ソーシャル言及件数）</strong>
-          同90日間に、日本国内の主要SNS（X・Instagram・YouTube・TikTok・ブログ・掲示板/Q&amp;A等）で検索条件に一致した公開投稿件数＝58,476件。週次バケット14週の合計（58,476件）と一致。主力プラットフォーム比率＝58,275 ÷ 58,476 × 100 ＝ 99.7%。
-        </div>
+    <div class="sec">
+      <h3>このレポートの主な発見</h3>
+      <ul class="find">
+        <li><span class="tag m">実測</span><b>声量の6割超は懸賞リポストです。</b>懸賞由来は言及の62.6%を占めますが、エンゲージメントは17.1%にとどまります。一方、オーガニックは言及の33.3%で、エンゲージメントの75.8%を生んでいます。</li>
+        <li><span class="tag m">実測</span><b>オーガニックの会話は「新規事業・海外」と「きのこ組・店頭体験」が牽引しています。</b>延べシェアは新規事業・海外（ポルチーニ）37.8%、きのこ組・CM・店頭体験34.9%です。鍋・レシピは件数18.9%ながら、エンゲージメントは最大の29.8%です。健康・菌活は7.7%、価格・特売は0.7%と小さな会話にとどまっています。</li>
+        <li><span class="tag m">実測</span><b>ニュースは株式・IRが53.7%、非株式が46.3%です。</b>非株式は124媒体に広がり、株式・IR側の57媒体の約2.2倍です。IR側のリーチは多銘柄まとめ記事で膨らむため、リーチだけで比較しないことをお勧めします。</li>
+        <li><span class="tag m">実測</span><b>競合の雪国まいたけに対し、オーガニック声量は約8.8倍です。</b>ただし「価格・特売・物価高コスパ」では件数シェアが38.6%にとどまり、競合が上回っています。</li>
+        <li><span class="tag i">解釈</span><b>Q1（1〜3月）は「花粉症」「ダイエット」「腸活・菌活」の空白を埋める好機です。</b>きのこ関連の会話全体でQ1はQ4に対し、花粉症が9.6倍、ダイエットが1.4倍、腸活・菌活が3.0倍です。ホクトの直近90日のオーガニックでは、花粉症が0件、腸活が36件、菌活が234件にとどまっています。</li>
+      </ul>
+    </div>
+    <div class="sec">
+      <h3>注目投稿・記事のエビデンスカード</h3>
+      <p>レポートで取り上げた主な投稿・記事です。リンクはいずれもMeltwaterが返した実際のURLで、新しいタブで開きます。サムネイルは、Meltwaterが画像URLを返した記事のみ表示しています。</p>
+      <div class="evgrid">
+        <div class="ev "><div class="b"><div class="k">投稿　X／2026/10/21／@Fraw_DMC</div><div class="t">ポルチーニの試験栽培に成功と驚く投稿</div><div class="m">エンゲージメント66,168（リポスト約1.0万、いいね約5.3万）／表示回数約188万</div><a class="go" href="https://x.com/Fraw_DMC/status/2112736840168140939" target="_blank" rel="noopener">元の投稿を開く</a></div></div>
+        <div class="ev "><div class="b"><div class="k">投稿　X／2026/12/16／@ore825</div><div class="t">エリンギをフライドチキン風に揚げたレシピ（ホクトのきのこバカセ発）</div><div class="m">エンゲージメント27,323／表示回数約334万</div><a class="go" href="https://x.com/ore825/status/2133166859587575944" target="_blank" rel="noopener">元の投稿を開く</a></div></div>
+        <div class="ev "><div class="b"><div class="k">投稿　X／2026/11/28／@8810hayatot</div><div class="t">栽培プランターのままきのこを売り、その場でもぎ取れる</div><div class="m">エンゲージメント25,188／表示回数約75万</div><a class="go" href="https://x.com/8810hayatot/status/2126549394678063441" target="_blank" rel="noopener">元の投稿を開く</a></div></div>
+        <div class="ev "><div class="b"><div class="k">投稿　X／2026/11/24／@dama_webma</div><div class="t">決算説明資料の要約（米国展開など）。株式・IR側に分類</div><div class="m">エンゲージメント8,743／表示回数約77万</div><a class="go" href="https://x.com/dama_webma/status/2125153565341839767" target="_blank" rel="noopener">元の投稿を開く</a></div></div>
+        <div class="ev "><div class="b"><div class="k">投稿　YouTube／2026/12/16／料理研究家リュウジのバズレシピ</div><div class="t">フライドチキン買わなくなんぞこれ（#PR #ホクト）</div><div class="m">エンゲージメント7,636／表示回数約78万</div><a class="go" href="https://www.youtube.com/watch?v=h8LYBFSo_jM" target="_blank" rel="noopener">元の投稿を開く</a></div></div>
+        <div class="ev "><img src="https://prtimes.jp/img/88575/26/thumb/d88575-26-a7e864a9951606881e29-0.png" alt="" loading="lazy" onerror="this.style.display='none'"><div class="b"><div class="k">記事　オリコン／2026/11/13</div><div class="t">【ユニクロ長野南店限定企画】『UTme！』にホクトオリジナルキャラクターきのこ組のスタンプを公開！</div><div class="m">媒体リーチ約4,006万（潜在到達。エンゲージメントとは別指標）</div><a class="go" href="https://www.oricon.co.jp/pressrelease/3085238/" target="_blank" rel="noopener">元の記事を開く</a></div></div>
+        <div class="ev "><img src="https://prtimes.jp/img/73440/66/thumb/d73440-66-5eeedeb9321cc9f53bfc-3.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><div class="b"><div class="k">記事　オリコン／2026/12/15</div><div class="t">ホクトの「規格外」きのこがフリーズドライでスナックに変身！食物繊維8.74g・油で揚げずにサクサク食感</div><div class="m">媒体リーチ約3,757万（潜在到達）。2027/1/15発売</div><a class="go" href="https://beauty.oricon.co.jp/pressrelease/3134107/" target="_blank" rel="noopener">元の記事を開く</a></div></div>
+        <div class="ev "><div class="b"><div class="k">記事　ANN（テレビ朝日系）／2026/12/15</div><div class="t">スーパーにキノコ生えてる“もぎ取る人”続出…これ何？</div><div class="m">媒体リーチ約6.5万（潜在到達）</div><a class="go" href="https://www.asahi.co.jp/webnews/pages/ann_000555408.html" target="_blank" rel="noopener">元の記事を開く</a></div></div>
+        <div class="ev c"><div class="b"><div class="k">投稿　X／2026/12/9／ホクト公式（懸賞）</div><div class="t">ホクト X'masキャンペーン（懸賞告知・比較用）</div><div class="m">エンゲージメント9,370（リポスト6,756）。懸賞由来のため、オーガニックとは区別</div><a class="go" href="https://x.com/hokto_official/status/2130452378088276195" target="_blank" rel="noopener">元の投稿を開く</a></div></div>
+        <div class="ev c"><div class="b"><div class="k">投稿　Instagram／2026/12/3／丸亀製麺（競合関連）</div><div class="t">期間限定「雪国まいたけ天」を含む天ぷら4種の紹介</div><div class="m">エンゲージメント2,887</div><a class="go" href="https://www.instagram.com/p/DgfFGRPw5nK/" target="_blank" rel="noopener">元の投稿を開く</a></div></div>
       </div>
+      <div class="src">Source: Meltwater／2026/09/25〜12/24。投稿には画像URLが含まれていなかったため、サムネイルは表示していません。画像を読み込めない環境では、サムネイルは自動的に非表示になります。</div>
+    </div>
+    <div class="callout"><b>ご利用上のお願い：</b>本レポートはMeltwaterの実データを集計した下書きです。社内外で共有・実装される前に、必ず担当者様による確認をお願いいたします。「解釈」と表示した記述は実測値ではなく、分析上の推論や提案です。</div>
+  </section>
 
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点③ 総合センチメント</span>
-          <button type="button" class="info-btn" data-pop="pop3" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="pos">44.6<small>% ポジティブ</small></div>
-        <div class="kpi-sub">中立 55.3% ／ ネガティブ 0.2%</div>
-        <div class="popover" id="pop3">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（総合センチメント比率）</strong>
-          ニュース＋SNSのセンチメント判定済み件数（ポジティブ26,429＋ニュートラル32,762＋ネガティブ89＝59,280件）を分母とします。<br>
-          ポジティブ＝26,429 ÷ 59,280 × 100 ＝ 44.6%<br>
-          ニュートラル＝32,762 ÷ 59,280 × 100 ＝ 55.3%<br>
-          ネガティブ＝89 ÷ 59,280 × 100 ＝ 0.2%<br>判定なし（unknown）14件は分母から除外。
-        </div>
-      </div>
+  <!-- ============ CEP ============ -->
+  <section class="panel" id="panel-cep" role="tabpanel" aria-labelledby="tab-cep">
+    <h2>会話カテゴリ（CEP）別シェア</h2>
+    <p class="lead">懸賞・キャンペーン由来と株式IRを除いた、オーガニック20,297件の会話を、生活者が「どんな場面でホクトを思い出すか」で切り分けました。ご指定の4カテゴリに加え、データから目立った「新規事業・海外（ポルチーニ）」を5つ目として追加しています。</p>
 
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点④ 最大話題ピーク週</span>
-          <button type="button" class="info-btn" data-pop="pop4" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="peak">11/23<small>週</small></div>
-        <div class="kpi-sub">合計 9,970件（90日総計 59,294件）</div>
-        <div class="popover" id="pop4">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（最大話題ピーク週）</strong>
-          週次バケット（月曜始まり・JST）ごとにニュース件数＋SNS件数を合算し、最大の週を抽出。最大は2026/11/23週（9,970件、90日総計59,294件の16.8%）。ニュース単独の最大は2026/12/14週（153件）、SNS単独の最大は2026/11/23週（9,945件）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。
-        </div>
+    <div class="seg" role="group" aria-label="集計の基準">
+      <button type="button" id="bCount" aria-pressed="true">件数</button>
+      <button type="button" id="bEng" aria-pressed="false">エンゲージメント</button>
+    </div>
+    <div class="cepwrap">
+      <div class="chart"><svg id="svgCap" viewBox="0 0 420 262" role="img" aria-label="会話カテゴリ別シェアをきのこの傘に見立てた半円グラフで表示"></svg></div>
+      <ul class="cepleg" id="cepLeg"></ul>
+    </div>
+    <div class="src">Source: Meltwater／ホクトのオーガニック（懸賞語・株式IR語を除外）／2026/09/25〜12/24／日本語／n = 20,297／延べ合計は1件が複数カテゴリに該当するため文書数を上回ります。CEP非該当は1,997件（9.8%）で、カバー率は90.2%です。</div>
+
+    <div class="sec">
+      <h3>カテゴリ別の実測値<button class="ib h3ib" data-f="cepshare" aria-label="算出式を表示" aria-expanded="false">ⓘ</button></h3>
+      <div class="tw"><table>
+        <thead><tr><th>会話カテゴリ</th><th class="n">件数（延べ）</th><th class="n">延べシェア</th><th class="n">エンゲージメント<button class="ib" data-f="cepeng" aria-label="算出式を表示" aria-expanded="false" style="display:inline-block;margin-left:4px;vertical-align:middle">ⓘ</button></th><th class="n">エンゲージメント・シェア</th><th class="n">ユニーク投稿者</th><th class="n">ネットセンチメント<button class="ib" data-f="cepns" aria-label="算出式を表示" aria-expanded="false" style="display:inline-block;margin-left:4px;vertical-align:middle">ⓘ</button></th></tr></thead>
+        <tbody>
+          <tr><td><span class="dot" style="background:var(--c1)"></span>① 健康・菌活・腸活・ダイエット</td><td class="n">1,760</td><td class="n">7.7%</td><td class="n">46,078</td><td class="n">13.7%</td><td class="n">1,216</td><td class="n">+61.7</td></tr>
+          <tr><td><span class="dot" style="background:var(--c2)"></span>② 鍋・秋冬レシピ・時短</td><td class="n">4,325</td><td class="n">18.9%</td><td class="n">100,292</td><td class="n">29.8%</td><td class="n">3,464</td><td class="n">+82.2</td></tr>
+          <tr><td><span class="dot" style="background:var(--c3)"></span>③ きのこ組・CM・店頭体験</td><td class="n">7,957</td><td class="n">34.9%</td><td class="n">87,750</td><td class="n">26.1%</td><td class="n">6,974</td><td class="n">+91.6</td></tr>
+          <tr><td><span class="dot" style="background:var(--c4)"></span>④ 価格・特売・物価高コスパ</td><td class="n">161</td><td class="n">0.7%</td><td class="n">7,134</td><td class="n">2.1%</td><td class="n">93</td><td class="n">+25.5</td></tr>
+          <tr><td><span class="dot" style="background:var(--c5)"></span>⑤ 新規事業・海外・ポルチーニ（追加）</td><td class="n">8,621</td><td class="n">37.8%</td><td class="n">95,095</td><td class="n">28.3%</td><td class="n">8,282</td><td class="n">+98.2</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sec">
+      <h3>各カテゴリで実際に起きていたこと</h3>
+      <div class="grid2">
+        <div class="card"><b>① 健康・菌活・腸活・ダイエット</b><p style="margin:6px 0 0"><span class="tag m">実測</span>件数は小さく、上位投稿はPRと広告主側の発信です。料理研究家リュウジ氏の「超痩せ蒸し」（#PR #ホクト、<a href="https://x.com/ore825/status/2119699468602020200" target="_blank" rel="noopener">投稿</a>）は約5,100のエンゲージメントでした。生活者の語彙としては、菌活が234件、腸活が36件にとどまっています。<br><span class="tag i">解釈</span>菌活・腸活は、生活者の言葉としてまだ定着していない可能性があります。</p></div>
+        <div class="card"><b>② 鍋・秋冬レシピ・時短</b><p style="margin:6px 0 0"><span class="tag m">実測</span>エンゲージメントは最大の100,292です。「フライドチキン風エリンギ」（<a href="https://x.com/ore825/status/2133166859587575944" target="_blank" rel="noopener">リュウジ氏の投稿</a>、27,323）の後、実食報告（<a href="https://x.com/maniay/status/2134081076469674253" target="_blank" rel="noopener">例</a>）が続きました。当該レシピはホクトの「きのこバカセ」発のもので、リュウジ氏自身も12月16日の投稿でそう説明しています。</p></div>
+        <div class="card"><b>③ きのこ組・CM・店頭体験</b><p style="margin:6px 0 0"><span class="tag m">実測</span>11月28日、スーパーの「もぎ取り」体験の投稿（<a href="https://x.com/8810hayatot/status/2126549394678063441" target="_blank" rel="noopener">25,188</a>）が拡散し、12月15日にはANNなどテレビ報道へ波及しました（<a href="https://www.asahi.co.jp/webnews/pages/ann_000555408.html" target="_blank" rel="noopener">報道</a>）。SNSからテレビへ広がった時系列が確認できます。</p></div>
+        <div class="card"><b>④ 価格・特売・物価高コスパ</b><p style="margin:6px 0 0"><span class="tag m">実測</span>161件と小さな会話です。具体的な価格の話題は、コストコ富谷倉庫店の購入品紹介に見られます。「HOKTOきのこセット998円」（<a href="https://www.instagram.com/p/Dgv4wB6CbCZ/" target="_blank" rel="noopener">12月10日</a>）や「きのこ盛り合わせ998円」の新商品紹介（<a href="https://www.instagram.com/p/DgGeLjUAoFV/" target="_blank" rel="noopener">11月24日</a>）です。ハッシュタグ「#節約レシピ」を付けたPRレシピ（<a href="https://www.instagram.com/reel/DeglnyGDJCo/" target="_blank" rel="noopener">4,206</a>）も、価格そのものの議論ではありません。</p></div>
+        <div class="card" style="grid-column:1/-1"><b>⑤ 新規事業・海外・ポルチーニ（追加カテゴリ）</b><p style="margin:6px 0 0"><span class="tag m">実測</span>10月21日、エリンギで知られるホクトがポルチーニの試験栽培に成功していたという投稿（<a href="https://x.com/Fraw_DMC/status/2112736840168140939" target="_blank" rel="noopener">66,168</a>、表示回数約188万）が拡散しました。ポルチーニを含む言及は8,205件で、オーガニック全体の約4割に相当します（概算）。肯定的な反応が中心で、ネットセンチメントは+98.2です。</p></div>
       </div>
+    </div>
+
+    <div class="sec">
+      <h3>主要キーワード別の量</h3>
+      <div class="tw"><table>
+        <thead><tr><th>キーワード</th><th class="n">件数</th><th class="n">エンゲージメント</th><th class="n">ユニーク投稿者</th></tr></thead>
+        <tbody>
+          <tr><td>ポルチーニ</td><td class="n">8,205</td><td class="n">94,944</td><td class="n">8,147</td></tr>
+          <tr><td>もぎ取り・プランター</td><td class="n">3,847</td><td class="n">26,730</td><td class="n">3,639</td></tr>
+          <tr><td>きのこ組</td><td class="n">768</td><td class="n">5,258</td><td class="n">553</td></tr>
+          <tr><td>鍋</td><td class="n">522</td><td class="n">26,409</td><td class="n">465</td></tr>
+          <tr><td>ダイエット・痩せ</td><td class="n">337</td><td class="n">24,367</td><td class="n">324</td></tr>
+          <tr><td>菌活</td><td class="n">234</td><td class="n">2,001</td><td class="n">130</td></tr>
+          <tr><td>腸活</td><td class="n">36</td><td class="n">183</td><td class="n">28</td></tr>
+          <tr><td>花粉症</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+        </tbody>
+      </table></div>
+      <div class="src">きのこ組の件数が少ないのは、アイラップ関連の懸賞リポスト（2,588件）を懸賞側へ再分類した結果です。</div>
     </div>
   </section>
 
-  <section class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" data-tab="media" aria-selected="true">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="social" aria-selected="false">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="mcp" aria-selected="false">3. MCP活用＆年明けアクション</button>
+  <!-- ============ IR ============ -->
+  <section class="panel" id="panel-ir" role="tabpanel" aria-labelledby="tab-ir">
+    <h2>ニュース報道：株式・IR関連と非株式の比率</h2>
+    <p class="lead">国内ニュース903件を、株価・決算・株主優待などの株式・IR関連と、ブランド・商品・PR・農業・食育などの非株式に分けました。IRノイズを除いたPR露出を、経営層にご説明いただける形にしています。</p>
+
+    <div class="chart"><svg id="svgIR" viewBox="0 0 820 190" role="img" aria-label="ニュースの株式IR関連と非株式の件数比率と媒体数"></svg>
+      <div class="legend"><span style="--sw:var(--c4)">株式・IR関連</span><span style="--sw:var(--c1)">非株式（ブランド・商品・PR等）</span></div>
+      <div class="src">Source: Meltwater／ニュース（オンライン・紙面・アプリ）／2026/09/25〜12/24／日本語／n = 903／媒体数は概数。</div>
     </div>
 
-    <div class="tab-panel active" id="tab-media">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">ニュース露出 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/12/14週 153件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-media" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2E7D32" stop-opacity="0.24"/><stop offset="100%" stop-color="#2E7D32" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">43</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">86</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">129</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">172</text><path d="M44.0,163.5 L91.5,144.7 L139.1,95.4 L186.6,113.3 L234.2,125.9 L281.7,135.7 L329.2,157.2 L376.8,70.3 L424.3,125.9 L471.8,153.6 L519.4,155.4 L566.9,116.9 L614.5,39.0 L662.0,134.8 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-media)"/><path d="M44.0,163.5 L91.5,144.7 L139.1,95.4 L186.6,113.3 L234.2,125.9 L281.7,135.7 L329.2,157.2 L376.8,70.3 L424.3,125.9 L471.8,153.6 L519.4,155.4 L566.9,116.9 L614.5,39.0 L662.0,134.8" fill="none" stroke="#2E7D32" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="163.5" r="4.5" fill="#fff" stroke="#2E7D32" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="14件"/><circle class="pt" cx="91.5" cy="144.7" r="4.5" fill="#fff" stroke="#2E7D32" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="35件"/><circle class="pt" cx="139.1" cy="95.4" r="4.5" fill="#fff" stroke="#2E7D32" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="90件"/><circle class="pt" cx="186.6" cy="113.3" r="4.5" fill="#fff" stroke="#2E7D32" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="70件"/><circle class="pt" cx="234.2" cy="125.9" r="4.5" fill="#fff" stroke="#2E7D32" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="56件"/><circle class="pt" cx="281.7" cy="135.7" r="4.5" fill="#fff" stroke="#2E7D32" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="45件"/><circle class="pt" cx="329.2" cy="157.2" r="4.5" fill="#fff" stroke="#2E7D32" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="21件"/><circle class="pt" cx="376.8" cy="70.3" r="4.5" fill="#fff" stroke="#2E7D32" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="118件"/><circle class="pt" cx="424.3" cy="125.9" r="4.5" fill="#fff" stroke="#2E7D32" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="56件"/><circle class="pt" cx="471.8" cy="153.6" r="4.5" fill="#fff" stroke="#2E7D32" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="25件"/><circle class="pt" cx="519.4" cy="155.4" r="4.5" fill="#fff" stroke="#2E7D32" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="23件"/><circle class="pt" cx="566.9" cy="116.9" r="4.5" fill="#fff" stroke="#2E7D32" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="66件"/><circle class="pt" cx="614.5" cy="39.0" r="4.5" fill="#fff" stroke="#2E7D32" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="153件"/><circle class="pt" cx="662.0" cy="134.8" r="4.5" fill="#fff" stroke="#2E7D32" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="46件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道センチメント構成（判定済み 804件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:3.6%"></div>
-              <div class="sent-neu" style="width:96.3%"></div>
-              <div class="sent-neg" style="width:0.1%"></div>
-            </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 3.6%（29件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 96.3%（774件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 0.1%（1件）</span>
-            </div><div class="chip-note">センチメント判定なし（unknown）14件は分母から除外</div>
-          </div>
-        </div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">株式・IR関連<button class="ib" data-f="nonir" aria-label="算出式を表示" aria-expanded="false">ⓘ</button></div><div class="v">485件</div><div class="s">53.7%／57媒体／ネットセンチメント+2.7</div></div>
+      <div class="kpi"><div class="l">非株式<button class="ib" data-f="nonir" aria-label="算出式を表示" aria-expanded="false">ⓘ</button></div><div class="v">418件</div><div class="s">46.3%／124媒体／ネットセンチメント+3.6</div></div>
+      <div class="kpi"><div class="l">リーチ（株式・IR）<button class="ib" data-f="newsreach" aria-label="算出式を表示" aria-expanded="false">ⓘ</button></div><div class="v">約91.8億</div><div class="s">潜在到達。エンゲージメントとは別指標</div></div>
+      <div class="kpi"><div class="l">リーチ（非株式）<button class="ib" data-f="newsreach" aria-label="算出式を表示" aria-expanded="false">ⓘ</button></div><div class="v">約38.8億</div><div class="s">潜在到達。エンゲージメントとは別指標</div></div>
+    </div>
 
-        <div class="card">
-          <div class="card-title">主要掲載メディア Top 6</div>
-          <div class="card-sub">直近90日間で露出の多かった掲載元（配信元表記の違いを統一して合算）</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">Yahoo!ファイナンス</span><span class="bar-val">111件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Kabutan.jp</span><span class="bar-val">74件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:67%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Note</span><span class="bar-val">38件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:34%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">みんなの経済新聞ネットワーク</span><span class="bar-val">33件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:30%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">BtoBプラットフォーム 業界チャネル</span><span class="bar-val">20件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:18%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Excite エキサイト</span><span class="bar-val">20件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:18%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道の主なキーワード</div>
-            <div class="chips"><span class="chip">有意なキーワードなし</span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
-      </div>
+    <div class="callout"><span class="tag i">解釈</span><b>IR側のリーチは過大に見えます。</b>株式・IR関連のうちnoteが114件（IR側の23.5%）あり、多銘柄を並べたランキング記事は1件あたり約6,000万のリーチが計上されています。単純計算で約69億に相当し、IR側のリーチ約91.8億の約4分の3です（概算）。経営層にはリーチではなく、件数と媒体数、見出しの中身でご説明ください。</div>
 
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">メディア分析の主要インサイト（広報・宣伝／マーケティング・商品開発／経営企画・IR向け）</div>
-        <ul class="takeaways"><li>ニュース報道は90日間で<strong>818件</strong>、最大週は<strong>2026/12/14週（153件）</strong>。報道センチメントはポジティブ 3.6%（29件）／ニュートラル 96.3%（774件）／ネガティブ 0.1%（1件）（判定済み804件が分母）。</li><li>ニュース露出のピークは<strong>12/14週（153件）</strong>。規格外のブナシメジ・マイタケを使ったフリーズドライスナック「わけありきのこのサクサクスナック」（アスザックフーズとのコラボ、2027年1月15日発売）の発表が中心で、店頭でキノコを“もぎ取る”体験販売の紹介（12/15）も話題になりました。</li><li>主要掲載元の最多は<strong>Yahoo!ファイナンス（111件）</strong>で、株価・市況記事での銘柄掲載が含まれます。ほかに、きのこを食べた社員の腸内環境に関する学会発表（11/10）や「#わたしの菌活」など、健康・腸活テーマの発信も見られます。</li><li>広報・宣伝部門にとっては、商品コラボと体験型販売、腸活という3つの切り口が報道を作っています。年明けは1月15日発売のスナックの二次報道と、鍋シーズン後の需要期の切り替えに合わせた発信評価が有効です。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-media" aria-expanded="false">根拠と事例を見る（実記事 5件）</button>
-        <div class="ev-drawer" id="ev-media"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">オリコン - ORICON NEWS</span><span class="ev-date">2026/12/15</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">ホクトの「規格外」きのこがフリーズドライでスナックに変身! 食物繊維8.74g・油で揚げずにサクサク食感</div>
-          <p class="ev-excerpt">きのこ生産量全国1位の長野県が誇る専門メーカー2社がコラボ。高校の同級生が結んだ縁！ 『わけありきのこのサクサクスナック～きのこの事情～』2027年1月15日（金）発売 フリーズドライおよびエアドライなど乾燥食品の開発・製造を手がけるアスザックフーズ株式会社（…</p>
-          <a class="ev-link" href="https://beauty.oricon.co.jp/pressrelease/3134107/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">オリコン - ORICON NEWS</span><span class="ev-date">2026/11/10</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">ホクトがきのこを食べた社員の腸内環境などの変化について学会発表</div>
-          <p class="ev-excerpt">—研究と日々の食卓をつなぐ- ホクト株式会社（本社：長野県長野市、代表取締役：水野雅義）は、健康経営の一環として、社員を対象に、日常の食事にきのこを取り入れる4週間の取り組みを実施し、腸内代謝物質および健康関連指標の変化を評価しました。 その結果、試験開始前か…</p>
-          <a class="ev-link" href="https://beauty.oricon.co.jp/pressrelease/3078054/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">オリコン - ORICON NEWS</span><span class="ev-date">2026/11/13</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">【ユニクロ長野南店限定企画】 『UTme！』にホクトオリジナルキャラクターきのこ組のスタンプを公開！</div>
-          <p class="ev-excerpt">ホクト株式会社（所在地：長野県長野市、代表取締役社長 水野雅義）は、ユニクロのオリジナルTシャツやトートバッグが簡単につくれるサービス「UTme！」に、ホクトオリジナルキャラクター『きのこ組』のスタンプを、ユニクロ長野南店限定で公開いたします。 きのこ組のキャ…</p>
-          <a class="ev-link" href="https://www.oricon.co.jp/pressrelease/3085238/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">TRILL</span><span class="ev-date">2026/11/11</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">エリンギは裂くと歯ごたえ、輪切りはホタテ食感 ホクトに聞いた切り方の使い分け</div>
-          <p class="ev-excerpt">エリンギを調理する時、包丁で切ることもあれば、手で裂くこともありますよね。 同じエリンギでも、切り方によって加熱後の食感は変わるのでしょうか。 そこで、キノコメーカーのホクト株式会社（以下、ホクト）に、エリンギの切り方による食感の違いや、ソテー、炊き込みご飯、…</p>
-          <a class="ev-link" href="https://trilltrill.jp/articles/5175931" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">株式会社サードイノベーション</span><span class="ev-date">2026/12/22</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">ホクト、社内版生成AI「Brain」で人事データを活用した戦略推進</div>
-          <p class="ev-excerpt">ホクトが挑む新時代の人事戦略 ホクト株式会社は、昨今のデジタル化の波に乗り、社内用の生成AI「Brain」を導入しました。このAI技術の活用により、人事部門が抱える課題に挑むこととなりました。従来の業務プロセスを見直し、効率的かつ戦略的な人事施策を実現するため…</p>
-          <a class="ev-link" href="https://news.3rd-in.co.jp/article/7841b386-fdb6-11f1-b34e-9ca3ba09c411" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div></div></div>
+    <div class="sec">
+      <h3>主な配信媒体（件数）</h3>
+      <div class="grid2">
+        <div class="card"><b>株式・IR関連</b>
+          <ul class="hl" style="margin-top:6px">
+            <li>Yahoo!ファイナンス：126</li><li>note：114</li><li>Kabutan.jp：86／株探ニュース：8</li><li>フィスコ日本株ストラテジー：42</li><li>日本経済新聞：13</li><li>ライブドアニュース：10</li>
+          </ul></div>
+        <div class="card"><b>非株式</b>
+          <ul class="hl" style="margin-top:6px">
+            <li>Excite：15</li><li>BtoBプラットフォーム 業界チャネル：13／note：13</li><li>Infoseekニュース：12／産経新聞：12／PR TIMES（Dow Jones配信）：12</li><li>NEWSRELEA.SE：11／iza：11</li><li>PR TIMES：10／東洋経済オンライン：10／時事ドットコム：10</li>
+          </ul></div>
       </div>
     </div>
 
-    <div class="tab-panel" id="tab-social">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">SNS言及 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/11/23週 9,945件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-social" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D4882A" stop-opacity="0.24"/><stop offset="100%" stop-color="#D4882A" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">2,859</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">5,718</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">8,577</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">11,436</text><path d="M44.0,54.7 L91.5,55.7 L139.1,149.4 L186.6,110.3 L234.2,50.8 L281.7,161.1 L329.2,168.8 L376.8,170.8 L424.3,173.1 L471.8,42.1 L519.4,153.4 L566.9,95.8 L614.5,121.0 L662.0,169.8 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-social)"/><path d="M44.0,54.7 L91.5,55.7 L139.1,149.4 L186.6,110.3 L234.2,50.8 L281.7,161.1 L329.2,168.8 L376.8,170.8 L424.3,173.1 L471.8,42.1 L519.4,153.4 L566.9,95.8 L614.5,121.0 L662.0,169.8" fill="none" stroke="#D4882A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="54.7" r="4.5" fill="#fff" stroke="#D4882A" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="9,007件"/><circle class="pt" cx="91.5" cy="55.7" r="4.5" fill="#fff" stroke="#D4882A" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="8,935件"/><circle class="pt" cx="139.1" cy="149.4" r="4.5" fill="#fff" stroke="#D4882A" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="1,979件"/><circle class="pt" cx="186.6" cy="110.3" r="4.5" fill="#fff" stroke="#D4882A" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="4,880件"/><circle class="pt" cx="234.2" cy="50.8" r="4.5" fill="#fff" stroke="#D4882A" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="9,300件"/><circle class="pt" cx="281.7" cy="161.1" r="4.5" fill="#fff" stroke="#D4882A" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="1,110件"/><circle class="pt" cx="329.2" cy="168.8" r="4.5" fill="#fff" stroke="#D4882A" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="531件"/><circle class="pt" cx="376.8" cy="170.8" r="4.5" fill="#fff" stroke="#D4882A" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="389件"/><circle class="pt" cx="424.3" cy="173.1" r="4.5" fill="#fff" stroke="#D4882A" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="219件"/><circle class="pt" cx="471.8" cy="42.1" r="4.5" fill="#fff" stroke="#D4882A" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="9,945件"/><circle class="pt" cx="519.4" cy="153.4" r="4.5" fill="#fff" stroke="#D4882A" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="1,681件"/><circle class="pt" cx="566.9" cy="95.8" r="4.5" fill="#fff" stroke="#D4882A" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="5,958件"/><circle class="pt" cx="614.5" cy="121.0" r="4.5" fill="#fff" stroke="#D4882A" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="4,081件"/><circle class="pt" cx="662.0" cy="169.8" r="4.5" fill="#fff" stroke="#D4882A" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="461件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNSセンチメント構成（判定済み 58,476件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:45.1%"></div>
-              <div class="sent-neu" style="width:54.7%"></div>
-              <div class="sent-neg" style="width:0.2%"></div>
-            </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 45.1%（26,400件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 54.7%（31,988件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 0.2%（88件）</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">プラットフォーム別シェア</div>
-          <div class="card-sub">直近90日間のSNS言及のプラットフォーム内訳</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">X (旧Twitter)</span><span class="bar-val">58,275件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Instagram</span><span class="bar-val">70件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">掲示板・Q&amp;A</span><span class="bar-val">54件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">ブログ</span><span class="bar-val">38件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Bluesky</span><span class="bar-val">24件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">YouTube</span><span class="bar-val">15件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNS上の主な話題キーワード</div>
-            <div class="chips"><span class="chip">ホクト <small>29,444</small></span><span class="chip">＃豆腐 <small>8,690</small></span><span class="chip">マヨうどん <small>8,562</small></span><span class="chip">高級キノコ <small>8,005</small></span><span class="chip">エリンギ普及 <small>7,988</small></span><span class="chip">とり野菜みそスパウトパック <small>5,535</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">ソーシャル分析の主要インサイト（広報・宣伝／マーケティング・商品開発／経営企画・IR向け）</div>
-        <ul class="takeaways"><li>SNS言及は90日間で<strong>58,476件</strong>、最大週は<strong>2026/11/23週（9,945件）</strong>。X (旧Twitter)が58,275件（99.7%）で最多。SNSセンチメントはポジティブ 45.1%（26,400件）／ニュートラル 54.7%（31,988件）／ネガティブ 0.2%（88件）。</li><li>SNS言及のピークは<strong>11/23週（9,945件）</strong>。公式の「きのこととり野菜みそで冬鍋」キャンペーン、店頭でもぎ取る体験販売への驚きの投稿、米国での日本産シメジの話題などが重なりました。</li><li>プラットフォームは<strong>X (旧Twitter)が99.7%</strong>。12月中旬以降は「きのこバカセ」監修のフライドチキン風エリンギのレシピ投稿とクリスマスキャンペーンへの応募投稿が広がっています。SNSポジティブ比率は45.1%と高めです。</li><li>マーケティング・商品開発部門では、公式レシピが生活者の再現投稿を生む流れが確認できます。Q1は鍋シーズン終了後も続く“簡単レシピ”需要に合わせ、レシピ×キャンペーンの組み合わせ効果を検証できます。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-social" aria-expanded="false">根拠と事例を見る（実投稿 5件・個人名は匿名化済）</button>
-        <div class="ev-drawer" id="ev-social"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">ブログ</span><span>一般ユーザー</span><span class="ev-date">2026/12/08</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">ホクト(1379)から隠れ優待（端株優待）が到着｜1株で最大2,000円相当の水野美術館 無料入館券</div><p class="ev-excerpt">今回は、エリンギやマイタケなどのきのこ栽培でおなじみのホクト（1379）から届いた隠れ優待（端株優待）を紹介します。 隠れ優待が到着した会社 コード 会社名 権利確定日 1379 ホクト 3月末、9月末 会社ＨＰの優待情報 隠れ優待の贈呈基準 ホクトでは、毎年3月末・9月末の権利確定日に以下の内容の…</p>
-          <a class="ev-link" href="https://downshifters.net/archives/121887" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/13</span><span>Eng 187</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">QT @hokto_official: 🎄🎁 ホクト X’masキャンペーン開催中！🍄 チャンスは 12月16日(水)23:59まで！ 今回はなんと合計100名様に当たります🎉 まだ応募していない方も、ぜひこの機会にご参加ください！クリスマスの運試しにいかがですか？🎅✨ 応募は引用元の投稿から！ #…</p>
-          <a class="ev-link" href="https://x.com/hokto_official/status/2131911982198702398" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/14</span><span>Eng 4</span><span class="pill pos">ポジティブ</span></div>
-          <p class="ev-excerpt">QT @hokto_official: 希望サイズ：【 L 】 いつも食卓でホクトのきのこに お世話になっています🍄✨ きのこ組のTシャツ、可愛すぎて ぜひ着たいです🥹💕 素敵なクリスマスプレゼント企画 ありがとうございます🎅🎄 嬉しいご縁がありますように🌈  ; 🎄🎁 ホクト X’masキャンペー…</p>
-          <a class="ev-link" href="https://x.com/sachi12617/status/2132489239539654814" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">ブログ</span><span>一般ユーザー</span><span class="ev-date">2026/11/06</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">ホクト(1379)から株主優待が到着｜100株で1,400円相当のきのこ・レトルトセット</div><p class="ev-excerpt">今回は、エリンギやマイタケなどのきのこ栽培でおなじみのホクト（1379）から届いた株主優待を紹介します。 株主優待が到着した会社 コード 会社名 権利確定日 1379 ホクト 3月末 会社ＨＰの優待情報 優待基準 ホクトでは、毎年3月末の権利確定日に以下の内容の優待がもらえます。 同社の株主優待は、…</p>
-          <a class="ev-link" href="https://downshifters.net/archives/119467" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/11/28</span><span>Eng 25,197</span><span class="pill pos">ポジティブ</span></div>
-          <p class="ev-excerpt">すごい！ホクトが栽培プランターのままキノコ売ってて、その場でもぎってくれる！！</p>
-          <a class="ev-link" href="https://x.com/8810hayatot/status/2126549394678063441" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div></div></div>
-      </div>
+    <div class="sec">
+      <h3>非株式（真のPR露出）の主な見出し</h3>
+      <ul class="hl">
+        <li>2026/12/15　ホクトの「規格外」きのこがフリーズドライでスナックに変身！食物繊維8.74g・油で揚げずにサクサク食感<small>朝日新聞（<a href="https://www.asahi.com/and/pressrelease/17133823" target="_blank" rel="noopener">記事</a>）リーチ約2,189万／時事ドットコム（<a href="https://www.jiji.com/jc/article?g=prt&amp;k=000000066.000073440" target="_blank" rel="noopener">記事</a>）リーチ約669万。12/16には「アスザックフーズとコラボ、来年1月15日発売」と報じられています。</small></li>
+        <li>2026/12/15　スーパーにキノコ“生えてる”「もぎ取る人」続出…これ何？<small>ANN（<a href="https://www.asahi.co.jp/webnews/pages/ann_000555408.html" target="_blank" rel="noopener">記事</a>）。MSN転載のリーチは約95万。12/20の週間ニュースまとめでは「もぎ取り1株105円」とも伝えられました。</small></li>
+        <li>2026/11/13　ホクト『きのこ組』全35種のUTme！スタンプがユニクロ長野南店限定で公開<small>GENIC PRESS（<a href="https://genicpress.com/2353138/" target="_blank" rel="noopener">記事</a>）。PR TIMES配信でも同日に掲載されています。</small></li>
+        <li>2026/11/10　ホクトがきのこを食べた社員の腸内環境などの変化について学会発表<small>PR TIMES配信。10/15には社員対象の「#わたしの菌活」実施も配信されています。</small></li>
+        <li>2026/10/09　BEB5軽井沢の本物そっくり「きのこパフェ」。ホクトコラボ「夜中の罪なき きのこナイト」<small>aumo（<a href="https://aumo.jp/articles/5587487" target="_blank" rel="noopener">記事</a>）リーチ約62万。</small></li>
+        <li>2026/12/24　きのこ組25周年「きのこ組ぷくぷくシール」が必ずもらえるキャンペーンを開催<small>PR TIMES配信。</small></li>
+      </ul>
     </div>
 
-    <div class="tab-panel" id="tab-mcp">
-      <div class="card">
-        <div class="card-title">想定活用部門別・Q1活用ポイント</div>
-        <div class="card-sub">食品・きのこ（アグリビジネス）｜広報・宣伝／マーケティング・商品開発／経営企画・IR部門向け　｜　直近90日間の実データ（ニュース最大 2026/12/14週・SNS最大 2026/11/23週）に基づく部門別の活用ポイント</div>
-        <div class="dept-grid"><div class="dept-card"><div class="dept-name">広報・宣伝部門</div><p class="dept-text">スーパーの“もぎ取り”体験販売、規格外きのこのフリーズドライスナック（アスザックフーズとのコラボ）、「きのこ組」キャラクターなど、体験・コラボ型の話題の報道到達を確認する。</p></div><div class="dept-card"><div class="dept-name">マーケティング・商品開発部門</div><p class="dept-text">「きのこバカセ」のフライドチキン風エリンギ、とり野菜みそ×鍋など公式レシピ投稿への反応を分析し、冬の鍋・年末年始需要に向けたレシピ発信の企画に活かす。</p></div><div class="dept-card"><div class="dept-name">経営企画・IR部門</div><p class="dept-text">株主優待の到着報告（ブログ）や株価ランキングでの銘柄掲載など、投資家層の言及を分けて把握する。</p></div></div>
-      </div>
+    <div class="sec">
+      <h3>株式・IR関連の主な見出し</h3>
+      <ul class="hl">
+        <li>2026/11/13　2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）／業績予想修正<small>開示情報として複数媒体に収録されています。</small></li>
+        <li>2026/11/20　ホクト株式会社 2027年3月期第2四半期決算説明会<small>開示資料。</small></li>
+        <li>2026/11/26　ホクト、国内きのこの単価上昇で上期は大幅増益、売上高・営業益は計画超え 米大手スーパーに配荷開始、販路拡大へ<small>ニュース配信。</small></li>
+        <li>2026/11/11　【株主優待#92】ホクト(1379)優待到着：きのこのレトルトセット<small>note（<a href="https://note.com/anpanda_44075/n/n36193972fee8" target="_blank" rel="noopener">記事</a>）。個人投資家による発信です。</small></li>
+        <li>2026/10/02ほか　2026年 高値更新回数ランキング<small>note（<a href="https://note.com/f_white/n/n17c557a914d5" target="_blank" rel="noopener">例</a>）。多銘柄を並べたまとめ記事で、ホクト固有の報道ではありません。</small></li>
+      </ul>
+      <div class="callout" style="margin-top:14px"><span class="tag i">解釈</span><b>経営層へのメッセージ案：</b>ニュースの約半数（53.7%）は開示や個人投資家の発信といった株式文脈です。ブランドとして届いた露出は、非株式の418件、124媒体です。きのこ組のコラボ、規格外きのこの商品化、スーパーでの体験といった「生活者に近い話題」が、朝日・時事・ANNなど一般媒体に載っていました。</div>
+      <div class="src">分類はキーワード判定です。たとえば日本橋髙島屋S.C.の「きのこde菌活メニューフェア」（10/20、<a href="https://prtimes.jp/main/html/rd/p/000000086.000160791.html" target="_blank" rel="noopener">PR TIMES</a>）のように、PR記事がIR側に入る例を確認しています。実際の非株式比率は、上記よりやや高い可能性があります。</div>
+    </div>
+  </section>
 
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">Meltwater MCP × 生成AI 部門別プロンプト例</div>
-        <div class="card-sub">部門ごとに、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです（ホクト株式会社の直近90日間の話題に基づく）</div>
-        <div class="mcp-grid"><div class="mcp-card">
-          <div class="mcp-num">Q1</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【広報・宣伝部門向け】</span>
-            <p class="mcp-q">直近90日のホクトに関するニュース記事を、商品コラボ・体験販売・腸活/健康・IR/株価のテーマに分類し、テーマごとの件数と主要媒体を出して</p>
-            <button type="button" class="copy-btn" data-copy="直近90日のホクトに関するニュース記事を、商品コラボ・体験販売・腸活/健康・IR/株価のテーマに分類し、テーマごとの件数と主要媒体を出して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q2</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【マーケティング・商品開発部門向け】</span>
-            <p class="mcp-q">ホクト公式のきのこレシピ（きのこバカセ、フライドチキン風エリンギ、とり野菜みそ鍋）に関するSNS投稿の反応と、生活者の再現・感想投稿を要約して</p>
-            <button type="button" class="copy-btn" data-copy="ホクト公式のきのこレシピ（きのこバカセ、フライドチキン風エリンギ、とり野菜みそ鍋）に関するSNS投稿の反応と、生活者の再現・感想投稿を要約して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q3</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【経営企画・IR部門向け】</span>
-            <p class="mcp-q">ホクトの株主優待・配当・株価に言及した投稿やブログ記事を抽出し、投資家層の関心事と論調を整理して</p>
-            <button type="button" class="copy-btn" data-copy="ホクトの株主優待・配当・株価に言及した投稿やブログ記事を抽出し、投資家層の関心事と論調を整理して">プロンプトをコピー</button>
-          </div>
-        </div></div>
-      </div>
+  <!-- ============ CONTEST ============ -->
+  <section class="panel" id="panel-contest" role="tabpanel" aria-labelledby="tab-contest">
+    <h2>懸賞スパイクとオーガニックを分離して読む</h2>
+    <p class="lead">週次の推移で、声量の山が懸賞によるものか、生活者の自発的な話題によるものかを見分けます。購買や調理につながる行動の兆しは、オーガニックの方がはるかに強く出ています。</p>
 
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">今後の注目点（2027年Q1に向けた部門別ウォッチ項目）</div>
-        <ul class="watch-list"><li>広報・宣伝部門：スーパーの“もぎ取り”体験販売、規格外きのこのフリーズドライスナック（アスザックフーズとのコラボ）、「きのこ組」キャラクターなど、体験・コラボ型の話題の報道到達を確認する。</li><li>マーケティング・商品開発部門：「きのこバカセ」のフライドチキン風エリンギ、とり野菜みそ×鍋など公式レシピ投稿への反応を分析し、冬の鍋・年末年始需要に向けたレシピ発信の企画に活かす。</li><li>経営企画・IR部門：株主優待の到着報告（ブログ）や株価ランキングでの銘柄掲載など、投資家層の言及を分けて把握する。</li></ul>
-        <div class="method-box">
-          <strong>調査方法と出典</strong><br>
-          Meltwaterのリアルタイムデータ（MCP経由）を用いて集計しています。対象期間：2026年9月25日〜2026年12月24日（JST）／対象市場：日本市場（JP）。週次バケットは月曜始まり（JST）で、グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」です。根拠欄は対象企業との関連が確認できる実記事・実投稿から選定しています。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。
-          <code>検索クエリ：((&quot;ホクト&quot; AND (&quot;きのこ&quot; OR &quot;エリンギ&quot; OR &quot;ブナシメジ&quot; OR &quot;マイタケ&quot; OR &quot;キノコ&quot; OR &quot;CM&quot; OR &quot;株価&quot;)) OR &quot;ホクト株式会社&quot;)</code>
-        </div>
+    <div class="chart"><svg id="svgWeek" viewBox="0 0 860 340" role="img" aria-label="週次の言及推移。懸賞由来、オーガニック、株式IRの積み上げ棒グラフ"></svg>
+      <div class="legend"><span style="--sw:var(--c1)">オーガニック</span><span style="--sw:var(--c2)">懸賞・キャンペーン由来</span><span style="--sw:var(--c4)">株式・IR関連</span></div>
+      <div class="src">Source: Meltwater／2026/09/25〜12/24／日本語／n = 61,001／週は月曜始まり。最初の週は9/25〜9/27、最後の週は12/21〜12/24の途中集計です。</div>
+    </div>
+    <div class="sec">
+      <h3>グラフ上の出来事</h3>
+      <ul class="hl" id="evList"></ul>
+    </div>
+
+    <div class="sec">
+      <h3>懸賞キャンペーンの規模</h3>
+      <div class="tw"><table>
+        <thead><tr><th>キャンペーン</th><th>期間の目安</th><th class="n">告知投稿のエンゲージメント</th><th class="n">うちリポスト数</th><th class="n">期間内の懸賞語件数</th></tr></thead>
+        <tbody>
+          <tr><td>きのこ組×アイラップ（霜降りひらたけマヨうどん）<br><a href="https://x.com/hokto_official/status/2103273274511589416" target="_blank" rel="noopener">告知投稿</a></td><td>9/25〜10/1</td><td class="n">12,724</td><td class="n">7,884</td><td class="n">8,134<br><small>関連語のみの2,588件を加えると約10,700</small></td></tr>
+          <tr><td>豆腐の日×タカノフーズ第2弾<br><a href="https://x.com/sugoinatto_cp/status/2105802452645839151" target="_blank" rel="noopener">告知投稿</a>（先方公式）</td><td>10/2〜10/8</td><td class="n">11,732</td><td class="n">8,694</td><td class="n">8,964</td></tr>
+          <tr><td>ナガノトマト 信州 秋の味覚<br><a href="https://x.com/hokto_official/status/2109781156946174294" target="_blank" rel="noopener">告知投稿</a></td><td>10/13〜10/19</td><td class="n">5,422</td><td class="n">3,949</td><td class="n">4,535</td></tr>
+          <tr><td>冬鍋×まつや（とり野菜みそ）<br><a href="https://x.com/hokto_official/status/2125008998705590312" target="_blank" rel="noopener">告知投稿</a></td><td>11/24〜12/1</td><td class="n">7,781</td><td class="n">5,574</td><td class="n">5,646</td></tr>
+          <tr><td>X'masキャンペーン（きのこ組ユニクロTシャツ）<br><a href="https://x.com/hokto_official/status/2130452378088276195" target="_blank" rel="noopener">告知投稿</a></td><td>12/9〜12/16</td><td class="n">9,370</td><td class="n">6,756</td><td class="n">7,092</td></tr>
+        </tbody>
+      </table></div>
+      <div class="src">期間内の懸賞語件数は、日別実測の合算です（懸賞語ベースの判定。アイラップは関連語のみの追加分を別掲）。懸賞語と株式IR語の両方を含む件数を含みます。</div>
+    </div>
+
+    <div class="sec">
+      <h3>購買・調理・保存の「行動シグナル」比較<button class="ib h3ib" data-f="action" aria-label="算出式を表示" aria-expanded="false">ⓘ</button></h3>
+      <div class="tw"><table>
+        <thead><tr><th>行動を示す語を含む率</th><th class="n">オーガニック（n = 20,297）</th><th class="n">懸賞由来（n = 38,185）</th><th class="n">倍率</th></tr></thead>
+        <tbody>
+          <tr><td>調理：作った・作ってみた・レシピ通り　等</td><td class="n">4.77%（968件）</td><td class="n">0.28%（107件）</td><td class="n">約17倍</td></tr>
+          <tr><td>購入：買った・買ってきた・スーパーで　等</td><td class="n">2.79%（566件）</td><td class="n">0.40%（152件）</td><td class="n">約7倍</td></tr>
+          <tr><td>保存：保存・ブックマーク　等</td><td class="n">0.46%（94件）</td><td class="n">0.01%（4件）</td><td class="n">約44倍</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout" style="margin-top:14px"><span class="tag i">解釈</span><b>懸賞は短期の声量を作りますが、調理・購入・保存の行動シグナルはオーガニックの数十分の一から数分の一です。</b>応募条件を「リポスト」だけでなく「作ってみた投稿」に近づけると、懸賞の声量を、レシピ保存や実食の声に変えられる可能性があります。当選報告の投稿の一部は懸賞語を含まず、オーガニックに分類されている点にもご留意ください。</div>
+    </div>
+
+    <div class="sec">
+      <h3>本当に反応を生んだオーガニックの投稿</h3>
+      <div class="tw"><table>
+        <thead><tr><th>日付</th><th>投稿</th><th class="n">エンゲージメント</th><th class="n">表示回数</th></tr></thead>
+        <tbody>
+          <tr><td>10/21</td><td>ポルチーニの試験栽培に成功と驚く投稿（<a href="https://x.com/Fraw_DMC/status/2112736840168140939" target="_blank" rel="noopener">投稿</a>）。当日のオーガニックは6,710件</td><td class="n">66,168</td><td class="n">約188万</td></tr>
+          <tr><td>12/16</td><td>フライドチキン風エリンギのレシピ紹介（<a href="https://x.com/ore825/status/2133166859587575944" target="_blank" rel="noopener">投稿</a>。#PR #ホクトの動画あり）</td><td class="n">27,323</td><td class="n">約334万</td></tr>
+          <tr><td>11/28</td><td>栽培プランターのままきのこを売り、その場でもぎ取れる様子（<a href="https://x.com/8810hayatot/status/2126549394678063441" target="_blank" rel="noopener">投稿</a>）。当日のオーガニックは2,563件</td><td class="n">25,188</td><td class="n">約75万</td></tr>
+          <tr><td>11/24</td><td>決算説明資料の要約（<a href="https://x.com/dama_webma/status/2125153565341839767" target="_blank" rel="noopener">投稿</a>）。米国展開などを紹介。株式・IR側に分類</td><td class="n">8,743</td><td class="n">約77万</td></tr>
+        </tbody>
+      </table></div>
+      <div class="src">エンゲージメントと表示回数は別指標です。表示回数はプラットフォーム報告値に推計を含みます。</div>
+    </div>
+  </section>
+
+  <!-- ============ COMPETE ============ -->
+  <section class="panel" id="panel-compete" role="tabpanel" aria-labelledby="tab-compete">
+    <h2>競合（雪国まいたけ）との比較と、Q1への転換</h2>
+    <p class="lead">ホクトと雪国まいたけを同じ基準（懸賞・株式IRを除外、同一のCEP定義）で並べ、カテゴリごとの声量シェアを見ます。続いて、秋冬から1〜3月に向けた需要の季節性を確認します。</p>
+
+    <div class="seg" role="group" aria-label="比較の基準">
+      <button type="button" id="cCount" aria-pressed="true">件数</button>
+      <button type="button" id="cEng" aria-pressed="false">エンゲージメント</button>
+    </div>
+    <div class="chart"><svg id="svgSov" viewBox="0 0 820 300" role="img" aria-label="会話カテゴリ別の、ホクトと雪国まいたけの声量シェア"></svg>
+      <div class="legend"><span style="--sw:var(--c1)">ホクト</span><span style="--sw:var(--c2)">雪国まいたけ</span></div>
+      <div class="src">Source: Meltwater／各ブランドのオーガニック（ホクト n = 20,297／雪国まいたけ n = 2,299）／2026/09/25〜12/24／日本語／ブランド・シェアの算出式は<button class="ib" data-f="sovcep" aria-label="算出式を表示" aria-expanded="false" style="display:inline-block;vertical-align:middle">ⓘ</button></div>
+    </div>
+
+    <div class="sec">
+      <h3>二社の母集団</h3>
+      <div class="tw"><table>
+        <thead><tr><th>指標</th><th class="n">ホクト</th><th class="n">雪国まいたけ</th></tr></thead>
+        <tbody>
+          <tr><td>総言及</td><td class="n">61,001</td><td class="n">3,060</td></tr>
+          <tr><td>懸賞由来の比率</td><td class="n">62.6%</td><td class="n">8.6%（262件）</td></tr>
+          <tr><td>株式・IR関連の比率</td><td class="n">4.2%</td><td class="n">16.7%（510件）</td></tr>
+          <tr><td>オーガニック</td><td class="n">20,297（33.3%）</td><td class="n">2,299（75.1%）</td></tr>
+          <tr><td>オーガニックのネットセンチメント</td><td class="n">+87.5</td><td class="n">+19.4</td></tr>
+        </tbody>
+      </table></div>
+      <div class="src">雪国まいたけの検索式：雪国まいたけ／ユキグニファクトリー／雪国舞茸／ゆきぐにまいたけ。株式IR語の「1379」は「1375」に置き換えて判定しています。</div>
+    </div>
+
+    <div class="sec">
+      <h3>競合が声量を作っている場面</h3>
+      <div class="grid3">
+        <div class="card"><b>外食チェーンとの商品コラボ</b><p style="margin:6px 0 0"><span class="tag m">実測</span>丸亀製麺の「雪国まいたけ天」（<a href="https://www.instagram.com/p/DgfFGRPw5nK/" target="_blank" rel="noopener">12/3、2,887</a>）、ドムドムハンバーガー「今夜はまいたけバーガー」（<a href="https://www.instagram.com/p/Dg8zxBaBd6e/" target="_blank" rel="noopener">12/15、2,781</a>）が上位です。</p></div>
+        <div class="card"><b>芸能人起用のCM</b><p style="margin:6px 0 0"><span class="tag m">実測</span>10月16日の人気CMランキングで、亀梨和也さん出演のCMが2位でした（<a href="https://x.com/jfifdecoder/status/2110835604657496401" target="_blank" rel="noopener">投稿</a>）。</p></div>
+        <div class="card"><b>調理の自分ごと化</b><p style="margin:6px 0 0"><span class="tag m">実測</span>公式レシピ「バカのオーブン焼き」に挑戦するという投稿が2,479のエンゲージメントを得ています（<a href="https://x.com/kikokinokko/status/2131266181218832728" target="_blank" rel="noopener">投稿</a>）。</p></div>
+      </div>
+      <div class="callout" style="margin-top:14px"><span class="tag i">解釈</span><b>競合は「外食・店頭チェーンの限定メニュー」、ホクトは「生活者発の拡散とキャラクター」で声量を作る構図です。</b>価格・特売の場面（件数シェア38.6%）は競合が優位で、ホクトの価格言及はコストコなど量販チャネルの購入品紹介に偏っています。</div>
+    </div>
+
+    <div class="sec">
+      <h3>Q1転換の根拠：きのこ関連の会話は、1〜3月に何が増えるか<button class="ib h3ib" data-f="qratio" aria-label="算出式を表示" aria-expanded="false">ⓘ</button></h3>
+      <p>きのこ関連語を含む日本語の会話全体（ブランドを問わない）の月次件数です。帯は1〜3月（Q1）と10〜12月（Q4）です。</p>
+      <div class="chart"><div id="miniGrid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"></div>
+      <div class="src">Source: Meltwater／きのこ・キノコ・しめじ・エリンギ・まいたけ・舞茸・えのき を含む日本語ドキュメント／2026/01/01〜12/24／12月は途中集計。腸活・菌活の1月と5月の山は、単発の大型投稿やキャンペーンの影響が考えられますが、要因は未検証です。</div></div>
+      <style>@media (max-width:900px){#miniGrid{grid-template-columns:1fr!important}}</style>
+      <div class="tw" style="margin-top:14px"><table>
+        <thead><tr><th>テーマ</th><th class="n">ホクトのオーガニック（直近90日）</th><th class="n">会話全体 Q1（1〜3月）</th><th class="n">会話全体 Q4（10〜12月）</th><th class="n">Q1／Q4</th></tr></thead>
+        <tbody>
+          <tr><td>花粉症</td><td class="n">0件</td><td class="n">2,720</td><td class="n">282</td><td class="n">9.6倍</td></tr>
+          <tr><td>腸活・菌活</td><td class="n">菌活234／腸活36</td><td class="n">32,102</td><td class="n">10,797</td><td class="n">3.0倍</td></tr>
+          <tr><td>ダイエット・痩せ</td><td class="n">337件</td><td class="n">27,213</td><td class="n">18,966</td><td class="n">1.4倍</td></tr>
+          <tr><td>新生活・お弁当</td><td class="n">未計測</td><td class="n">33,199</td><td class="n">33,849</td><td class="n">1.0倍</td></tr>
+          <tr><td>免疫・風邪</td><td class="n">未計測</td><td class="n">10,373</td><td class="n">10,170</td><td class="n">1.0倍</td></tr>
+          <tr><td>鍋</td><td class="n">522件</td><td class="n">78,207</td><td class="n">100,692</td><td class="n">0.8倍</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sec">
+      <h3>秋冬からQ1への転換案<span class="tag i" style="margin-left:8px">解釈</span></h3>
+      <div class="grid3">
+        <div class="card"><b>12月下旬〜1月上旬：鍋の「出口」を作る</b><p style="margin:6px 0 0">鍋は秋冬のピークを越えると下降に入ります（Q1／Q4は0.8倍）。鍋レシピの投稿に「〆」「翌朝」の腸活的な使い方を足し、菌活という言葉を生活者の語彙へつなげます。</p></div>
+        <div class="card"><b>1月中旬〜2月：ダイエットと新生活へ</b><p style="margin:6px 0 0">ダイエット・痩せはQ1がQ4の1.4倍です。「超痩せ蒸し」のようなクリエイターPR（約5,100）を、新生活のお弁当・時短レシピの文脈に展開します。ホクトの「爆速きのこメシ」とも相性が良いと考えられます。</p></div>
+        <div class="card"><b>2月上旬〜3月：花粉症の空白を埋める</b><p style="margin:6px 0 0">花粉症はQ1にだけ立ち上がり、ホクトのオーガニックは0件です。11月に配信された腸内環境の学会発表のような根拠を、花粉シーズン前の2月上旬に再訴求することをご検討ください。表現は薬機法・景品表示法に沿った確認が必要です。</p></div>
+      </div>
+      <div class="callout" style="margin-top:14px"><b>懸賞の設計もQ1から見直せます。</b>効果測定は常に「懸賞」と「オーガニック」を分けて報告し、応募条件には実食・レシピ保存を促す要素を加える案があります。</div>
+    </div>
+  </section>
+
+  <!-- ============ PROMPTS ============ -->
+  <section class="panel" id="panel-prompts" role="tabpanel" aria-labelledby="tab-prompts">
+    <h2>明日から使えるMeltwaterプロンプト3選と算出方法</h2>
+    <p class="lead">そのままコピーして、Meltwaterの対話機能に貼り付けてお使いいただけます。いずれも、ソースタイプ別シェアは出さず、会話カテゴリ別で分析する設計です。</p>
+
+    <div class="prompt">
+      <h3>① 毎週月曜：懸賞・IRを除いたオーガニック定点観測</h3>
+      <pre id="p1">ホクト（ホクト株式会社、HOKTO、1379。北斗の拳・北斗七星・ホクト文化ホールは除外）について、直近7日間の日本語ドキュメントを次の手順で集計してください。
+1. 全言及の件数を取得します。
+2. 「リポスト」「リツイート」「抽選」「当たる」「プレゼント」「応募」「当選」「キャンペーン」「懸賞」「アイラップ」を含むものを懸賞由来として分離します。
+3. 「株価」「決算」「株主優待」「配当」「1379」「東証」などを含むものを株式・IR関連として分離します。
+4. 残りをオーガニックとし、次の4カテゴリごとに、件数・エンゲージメント・ネットセンチメントを前週比つきの表で示してください。
+ (a) 菌活・腸活・免疫・ダイエット、(b) 鍋・レシピ・時短、(c) きのこ組・CM・店頭体験、(d) 価格・特売・物価高
+5. エンゲージメント上位3投稿をリンクつきで示し、新しい拡散の兆しがあれば1行で要約してください。
+ソースタイプ別のシェアは出さないでください。</pre>
+      <button class="btn" type="button" data-copy="p1">コピーする</button>
+    </div>
+
+    <div class="prompt">
+      <h3>② 毎月：IRノイズを除いた「真のPR露出」レポート</h3>
+      <pre id="p2">ホクト（1379）の国内ニュース（オンライン・紙面）を、直近30日と前30日で比較してください。
+1. 株価・決算・株主優待・配当・業績予想・投資家向け記事を「株式・IR関連」、それ以外を「非株式（ブランド・商品・食育・農業・コラボ）」として分け、件数・比率・掲載媒体数を示してください。
+2. 非株式について、リーチ上位の見出しを10本、媒体名・日付・リンクつきで示してください。
+3. note等の多銘柄まとめ記事は別枠に分けてください。
+4. 経営層向けに、非株式の露出が前月からどう変化したかを3行で要約してください。</pre>
+      <button class="btn" type="button" data-copy="p2">コピーする</button>
+    </div>
+
+    <div class="prompt">
+      <h3>③ Q1の先取り：花粉症・新生活・ダイエット×きのこ</h3>
+      <pre id="p3">きのこ関連語（きのこ、しめじ、エリンギ、まいたけ、えのき）を含む日本語の会話について、2026年1〜3月と直近の10〜12月を比較してください。
+1. 「花粉症」「ダイエット・痩せ」「腸活・菌活」「新生活・お弁当」「免疫・風邪」の月次件数を示してください。
+2. 同じテーマで、ホクトと雪国まいたけ（ユキグニファクトリー）の言及件数とエンゲージメントを、懸賞を除いたうえで比較してください。
+3. 競合が出遅れているテーマ、ホクトが空白のテーマを各3つ挙げ、2月上旬までに打てる施策案を提案してください。</pre>
+      <button class="btn" type="button" data-copy="p3">コピーする</button>
+    </div>
+
+    <div class="sec">
+      <h3>検索範囲と分類ルール</h3>
+      <details><summary>ホクトの検索式（総言及61,001件）</summary><pre>("ホクト株式会社" OR "ホクト" OR "HOKTO") AND ("きのこ" OR "キノコ" OR "ブナシメジ" OR "ぶなしめじ" OR "エリンギ" OR "マイタケ" OR "まいたけ" OR "霜降りひらたけ" OR "ひらたけ" OR "きのこ組" OR "1379" OR "株価" OR "決算" OR "株主優待" OR "東証") NOT ("北斗の拳" OR "北斗七星" OR "蒼天の拳" OR "ラオウ" OR "ケンシロウ" OR "南斗" OR "Big Dipper" OR "hokuto no ken" OR "ホクト文化ホール")</pre></details>
+      <details><summary>懸賞語・株式IR語（分類ルール）</summary><pre>懸賞語：リポスト／リツイート／抽選／当たる／プレゼント／応募／当選／キャンペーン／懸賞／アイラップ
+株式IR語：株価／決算／株主優待／配当／増配／1379／東証／ストップ高／ストップ安／年初来高値／年初来安値／目標株価／業績予想／中期経営計画／月次／有価証券報告書／投資家／銘柄／時価総額／上方修正／下方修正／自社株買い／ファイナンス
+オーガニック：総言及から上記の両方を除いたもの</pre></details>
+      <details><summary>会話カテゴリ（CEP）の定義語</summary><pre>① 菌活／腸活／免疫／ダイエット／痩せ／ヘルシー／低カロリー／食物繊維／健康／美容／ビタミンD／βグルカン／整腸／血糖／糖質／栄養／花粉症／ローカロリー
+② 鍋／レシピ／炊き込み／きのこ汁／豚汁／味噌汁／アヒージョ／ホイル／時短／レンジ／簡単／作り置き／スープ／グラタン／パスタ／炒め／うどん／ご飯
+③ きのこ組／CM／もぎ取り／もぎとり／プランター／店頭／試食／ポップアップ／キャラ／コラボ／ユニクロ／アイラップ／バカセ／新商品／新発売
+④ 価格／値段／安い／特売／値上げ／物価高／コスパ／節約／高騰／お得／激安／セール／半額／安く
+⑤（追加）ポルチーニ／北米／アメリカ／米国／トレーダージョーズ／エレウォン／海外／輸出／新工場／量産</pre></details>
+      <div class="foot">
+        <p><b>集計の前提：</b>期間は2026/09/25〜12/24（12/24は途中集計）、言語は日本語です。国属性は日本が98.9%で、国が不明な動画等も含みます。検索式は都度指定で、Meltwaterの保存検索は作成していません。精緻化前の検索式（71,612件）から、施設名「ホクト文化ホール」の公演告知などを除外し、61,001件に確定しました。</p>
+        <p><b>留意点：</b>分類はキーワードによる簡易判定で、誤分類を含みます（例：懸賞語を含まない当選報告はオーガニック側に残ります）。センチメントはMeltwaterの自動判定です。リーチ（潜在到達）とエンゲージメント（反応）は別指標として扱い、合算していません。CEPは重複を許す延べ集計です。</p>
+        <p>Source: Meltwater。本レポートは、実施者による確認を前提とした下書きです。</p>
       </div>
     </div>
   </section>
-</main>
+  </main>
+</div>
 
-<footer>
-  <div class="wrap foot-in">
-    <span>データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</span>
-    <span>ホクト株式会社</span>
-  </div>
-</footer>
+<div id="pop" role="dialog" aria-live="polite"></div>
 
 <script>
-(function() {
-  var tabBtns = document.querySelectorAll('.tab-btn');
-  var tabPanels = document.querySelectorAll('.tab-panel');
-  tabBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var target = btn.getAttribute('data-tab');
-      tabBtns.forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-      tabPanels.forEach(function(p) { p.classList.remove('active'); });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      var panel = document.getElementById('tab-' + target);
-      if (panel) panel.classList.add('active');
-    });
-  });
-  function closeAllPops() {
-    document.querySelectorAll('.popover.open').forEach(function(el) { el.classList.remove('open'); });
-    document.querySelectorAll('.info-btn').forEach(function(b) { b.setAttribute('aria-expanded', 'false'); });
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,text){var e=document.createElementNS(NS,tag);for(var k in attrs){e.setAttribute(k,attrs[k])}if(text!=null){e.textContent=text}return e}
+  function fmt(n){return n.toLocaleString('ja-JP')}
+
+  /* ---------- formulas (popover) ---------- */
+  var F={
+    total:{t:'総言及',b:'検索式に一致した日本語ドキュメントの件数です（2026/09/25〜12/24、12/24は途中集計）。検索式は「(ホクト株式会社／ホクト／HOKTO) かつ (きのこ関連語・株式IR語のいずれか)」で、北斗の拳等の同名語とホクト文化ホールを除外しています。= 61,001件'},
+    contest:{t:'懸賞由来の比率',b:'懸賞語（リポスト／リツイート／抽選／当たる／プレゼント／応募／当選／キャンペーン／懸賞／アイラップ）を含む件数 38,185 ÷ 総言及 61,001 × 100 = 62.6%。エンゲージメント比は 57,504 ÷ 336,198 × 100 = 17.1%。'},
+    org:{t:'オーガニック言及',b:'総言及から、懸賞語または株式IR語（株価／決算／株主優待／配当／増配／1379／東証／ストップ高・安／年初来高値・安値／目標株価／業績予想／中期経営計画／月次／有価証券報告書／投資家／銘柄／時価総額／上方修正・下方修正／自社株買い／ファイナンス）を含むものを除いた件数 = 20,297件。総言及に占める割合は 20,297 ÷ 61,001 × 100 = 33.3%。'},
+    eng:{t:'エンゲージメント',b:'該当ドキュメントに付いた反応（いいね・返信・リポスト等）の合計です。オーガニック 254,722 ÷ 全体 336,198 × 100 = 75.8%。リーチ（潜在到達）とは別の指標で、合算していません。'},
+    ns:{t:'ネットセンチメント',b:'(ポジティブ件数 − ネガティブ件数) ÷ 全件数 × 100（−100〜+100）。Meltwaterの自動判定です。ホクトのオーガニックは +87.5、雪国まいたけ（同条件）は +19.4。'},
+    authors:{t:'ユニーク投稿者',b:'オーガニック言及を発信した投稿者の概数です（Meltwaterの近似集計）。= 16,646'},
+    nonir:{t:'ニュースの株式・IR対非株式',b:'ニュース（オンライン・紙面・アプリ、日本語）903件を、株式IR語を含むもの（485件）と含まないもの（418件）に分割。非株式比率 = 418 ÷ 903 × 100 = 46.3%。'},
+    sov:{t:'雪国まいたけ比のオーガニック声量',b:'ホクトのオーガニック 20,297 ÷ (20,297 + 雪国まいたけのオーガニック 2,299) × 100 = 89.8%。雪国まいたけの検索式は「雪国まいたけ／ユキグニファクトリー／雪国舞茸／ゆきぐにまいたけ」で、懸賞語・株式IR語は同じ基準で除外しています。'},
+    cepshare:{t:'延べシェア',b:'各カテゴリの件数 ÷ 5カテゴリの延べ合計 22,824 × 100。1件が複数カテゴリに該当し得るため、延べ合計はオーガニック件数（20,297）を上回ります。カテゴリ非該当は 1,997件（9.8%）です。'},
+    cepeng:{t:'エンゲージメント・シェア',b:'各カテゴリのエンゲージメント ÷ 5カテゴリの延べ合計 336,349 × 100。'},
+    cepns:{t:'ネットセンチメント（カテゴリ別）',b:'(ポジティブ − ネガティブ) ÷ 全件数 × 100。各カテゴリに該当するオーガニック言及で算出しています。'},
+    newsreach:{t:'リーチ（ニュース）',b:'媒体の想定到達数（潜在到達）です。note等の多銘柄まとめ記事は1件あたり約6,000万が計上されるため、株式・IR側は過大になりやすいと考えられます（解釈）。エンゲージメントとは別指標です。'},
+    action:{t:'行動シグナル率',b:'該当語を含む件数 ÷ 母集団 × 100。調理＝作った／作ってみた／作りました／レシピ通り／作りたい／作ってみる、購入＝買った／買ってきた／買いました／購入／買ってみた／スーパーで、保存＝保存／ブックマーク／ブクマ。語による簡易指標で、母集団はオーガニック20,297件、懸賞由来38,185件です。'},
+    sovcep:{t:'カテゴリ別のブランド・シェア',b:'ホクト件数 ÷ (ホクト件数 + 雪国まいたけ件数) × 100。両ブランドともオーガニック（懸賞語・株式IR語を除外）で、同一のCEP定義を適用。エンゲージメント版も同じ式です。'},
+    qratio:{t:'Q1／Q4比',b:'2026年1〜3月の月次件数の合計 ÷ 2026年10〜12月（12/24まで）の合計。きのこ関連語を含む日本語ドキュメント全体（ブランド非限定）が対象です。'}
+  };
+  var pop=$('#pop'),curBtn=null;
+  function closePop(){pop.style.display='none';if(curBtn){curBtn.setAttribute('aria-expanded','false');curBtn=null}}
+  function openPop(btn){
+    var d=F[btn.getAttribute('data-f')];if(!d)return;
+    if(curBtn===btn){closePop();return}
+    closePop();
+    pop.textContent='';
+    var b=document.createElement('b');b.textContent='算出式：'+d.t;pop.appendChild(b);
+    pop.appendChild(document.createTextNode(d.b));
+    pop.style.display='block';
+    var r=btn.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+    var x=Math.min(Math.max(8,r.left+r.width/2-pw/2),window.innerWidth-pw-8);
+    var y=r.bottom+8;if(y+ph>window.innerHeight-8){y=Math.max(8,r.top-ph-8)}
+    pop.style.left=x+'px';pop.style.top=y+'px';
+    btn.setAttribute('aria-expanded','true');curBtn=btn;
   }
-  document.querySelectorAll('.info-btn').forEach(function(btn) {
-    btn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      var pop = document.getElementById(btn.getAttribute('data-pop'));
-      var wasOpen = pop && pop.classList.contains('open');
-      closeAllPops();
-      if (pop && !wasOpen) { pop.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('.ib'):null;
+    if(t){e.preventDefault();openPop(t);return}
+    if(!pop.contains(e.target)){closePop()}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=curBtn;closePop();if(b)b.focus()}});
+  window.addEventListener('resize',closePop);
+  window.addEventListener('scroll',closePop,{passive:true});
+
+  /* ---------- tabs ---------- */
+  var tabs=$$('[role="tab"]');
+  var ids=tabs.map(function(t){return t.getAttribute('data-tab')});
+  function show(id,focus){
+    if(ids.indexOf(id)<0)id='summary';
+    tabs.forEach(function(t){var on=t.getAttribute('data-tab')===id;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
+    $$('.panel').forEach(function(p){p.classList.toggle('on',p.id==='panel-'+id)});
+    closePop();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){var id=t.getAttribute('data-tab');try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id}show(id)});
+    t.addEventListener('keydown',function(e){
+      var n=-1;if(e.key==='ArrowDown'||e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+      if(n>=0){e.preventDefault();var id=ids[n];try{history.replaceState(null,'','#'+id)}catch(x){location.hash=id}show(id,true)}
     });
   });
-  document.querySelectorAll('.pop-close').forEach(function(btn) {
-    btn.addEventListener('click', function(e) { e.stopPropagation(); closeAllPops(); });
-  });
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('.popover') && !e.target.closest('.info-btn')) closeAllPops();
-  });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAllPops(); });
-  document.querySelectorAll('.ev-toggle').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var el = document.getElementById(btn.getAttribute('data-drawer'));
-      if (!el) return;
-      var open = el.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  window.addEventListener('hashchange',function(){show(location.hash.replace('#',''))});
+  show(location.hash.replace('#',''));
+
+  /* ---------- composition bars ---------- */
+  (function(){
+    var svg=$('#svgCompo');
+    var rows=[{l:'言及件数',v:[62.6,4.2,33.3],n:['38,185件','2,570件','20,297件']},{l:'エンゲージメント',v:[17.1,7.2,75.8],n:['57,504','24,040','254,722']}];
+    var cols=['var(--c2)','var(--c4)','var(--c1)'];
+    var x0=130,w=670;
+    rows.forEach(function(r,i){
+      var y=18+i*62;
+      svg.appendChild(el('text',{x:0,y:y+22,fill:'var(--ink)','font-size':14,'font-weight':700},r.l));
+      var tot=r.v[0]+r.v[1]+r.v[2],x=x0;
+      r.v.forEach(function(v,k){
+        var ww=w*v/tot;
+        var rect=el('rect',{x:x,y:y,width:ww,height:36,fill:cols[k]});
+        var t=el('title',{},r.n[k]);rect.appendChild(t);svg.appendChild(rect);
+        if(ww>46){svg.appendChild(el('text',{x:x+ww/2,y:y+23,'text-anchor':'middle',fill:'#fff','font-size':13,'font-weight':700},v.toFixed(1)+'%'))}
+        x+=ww;
+      });
+      svg.appendChild(el('text',{x:x0,y:y+54,fill:'var(--muted)','font-size':11.5},'懸賞 '+r.n[0]+'／株式・IR '+r.n[1]+'／オーガニック '+r.n[2]));
     });
-  });
-  document.querySelectorAll('.chart-box').forEach(function(box) {
-    var tip = box.querySelector('.chart-tip');
-    var svg = box.querySelector('svg');
-    if (!tip || !svg) return;
-    svg.querySelectorAll('.pt').forEach(function(pt) {
-      function show() {
-        var rect = pt.getBoundingClientRect();
-        var brect = box.getBoundingClientRect();
-        tip.textContent = pt.getAttribute('data-label') + '：' + pt.getAttribute('data-val');
-        tip.style.left = (rect.left - brect.left + rect.width / 2) + 'px';
-        tip.style.top = (rect.top - brect.top) + 'px';
-        tip.style.opacity = '1';
+  })();
+
+  /* ---------- CEP cap chart ---------- */
+  var CEP=[
+    {k:'① 健康・菌活・腸活・ダイエット',c:'var(--c1)',n:1760,e:46078},
+    {k:'② 鍋・秋冬レシピ・時短',c:'var(--c2)',n:4325,e:100292},
+    {k:'③ きのこ組・CM・店頭体験',c:'var(--c3)',n:7957,e:87750},
+    {k:'④ 価格・特売・物価高コスパ',c:'var(--c4)',n:161,e:7134},
+    {k:'⑤ 新規事業・海外・ポルチーニ',c:'var(--c5)',n:8621,e:95095}
+  ];
+  function pol(cx,cy,r,a){return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+  function arc(cx,cy,r0,r1,a0,a1){
+    var p0=pol(cx,cy,r1,a0),p1=pol(cx,cy,r1,a1),p2=pol(cx,cy,r0,a1),p3=pol(cx,cy,r0,a0),lg=(a1-a0)>Math.PI?1:0;
+    return 'M'+p0[0]+' '+p0[1]+' A'+r1+' '+r1+' 0 '+lg+' 1 '+p1[0]+' '+p1[1]+' L'+p2[0]+' '+p2[1]+' A'+r0+' '+r0+' 0 '+lg+' 0 '+p3[0]+' '+p3[1]+' Z';
+  }
+  function drawCap(mode){
+    var svg=$('#svgCap');svg.textContent='';
+    var key=mode==='eng'?'e':'n';
+    var tot=CEP.reduce(function(s,c){return s+c[key]},0);
+    var cx=210,cy=214,a=Math.PI;
+    svg.appendChild(el('rect',{x:186,y:cy-2,width:48,height:34,rx:6,fill:'var(--beige)'}));
+    svg.appendChild(el('path',{d:'M186 '+(cy+30)+'h48',stroke:'var(--bark)','stroke-width':2,opacity:.5}));
+    CEP.forEach(function(c){
+      var sh=c[key]/tot,a1=a+sh*Math.PI;
+      var p=el('path',{d:arc(cx,cy,104,196,a,a1-0.006),fill:c.c});
+      p.appendChild(el('title',{},c.k+'：'+fmt(c[key])+'（'+(sh*100).toFixed(1)+'%）'));
+      svg.appendChild(p);
+      if(sh>0.07){var m=pol(cx,cy,150,(a+a1)/2);svg.appendChild(el('text',{x:m[0],y:m[1]+5,'text-anchor':'middle',fill:'#fff','font-size':13,'font-weight':700},(sh*100).toFixed(1)+'%'))}
+      a=a1;
+    });
+    svg.appendChild(el('text',{x:cx,y:cy-34,'text-anchor':'middle',fill:'var(--ink)','font-size':12},mode==='eng'?'エンゲージメント延べ':'件数 延べ'));
+    svg.appendChild(el('text',{x:cx,y:cy-10,'text-anchor':'middle',fill:'var(--ink)','font-size':22,'font-weight':700,'font-family':'Shippori Mincho,serif'},fmt(tot)));
+    var ul=$('#cepLeg');ul.textContent='';
+    CEP.forEach(function(c){
+      var li=document.createElement('li');
+      var s=document.createElement('span');var d=document.createElement('span');d.className='dot';d.style.background=c.c;s.appendChild(d);s.appendChild(document.createTextNode(c.k));
+      var b=document.createElement('b');b.textContent=fmt(c[key])+'（'+(c[key]/tot*100).toFixed(1)+'%）';
+      li.appendChild(s);li.appendChild(b);ul.appendChild(li);
+    });
+  }
+  function seg(a,b,fn){
+    var A=$(a),B=$(b);
+    A.addEventListener('click',function(){A.setAttribute('aria-pressed','true');B.setAttribute('aria-pressed','false');fn('n')});
+    B.addEventListener('click',function(){B.setAttribute('aria-pressed','true');A.setAttribute('aria-pressed','false');fn('eng')});
+  }
+  drawCap('n');seg('#bCount','#bEng',drawCap);
+
+  /* ---------- IR vs non-IR ---------- */
+  (function(){
+    var svg=$('#svgIR');
+    var rows=[{l:'件数',a:485,b:418,fa:'485件（53.7%）',fb:'418件（46.3%）'},{l:'媒体数（概数）',a:57,b:124,fa:'57媒体',fb:'124媒体'}];
+    rows.forEach(function(r,i){
+      var y=14+i*84,tot=r.a+r.b,x0=130,w=670;
+      svg.appendChild(el('text',{x:0,y:y+30,fill:'var(--ink)','font-size':14,'font-weight':700},r.l));
+      var wa=w*r.a/tot,wb=w*r.b/tot;
+      var ra=el('rect',{x:x0,y:y,width:wa,height:42,fill:'var(--c4)'});ra.appendChild(el('title',{},'株式・IR関連 '+r.fa));svg.appendChild(ra);
+      var rb=el('rect',{x:x0+wa,y:y,width:wb,height:42,fill:'var(--c1)'});rb.appendChild(el('title',{},'非株式 '+r.fb));svg.appendChild(rb);
+      svg.appendChild(el('text',{x:x0+wa/2,y:y+27,'text-anchor':'middle',fill:'#fff','font-size':13,'font-weight':700},r.fa));
+      svg.appendChild(el('text',{x:x0+wa+wb/2,y:y+27,'text-anchor':'middle',fill:'#fff','font-size':13,'font-weight':700},r.fb));
+    });
+  })();
+
+  /* ---------- weekly stacked chart ---------- */
+  var WK=[
+    {s:'9/25',c:8920,o:153,i:16,ev:'A'},
+    {s:'9/28',c:8809,o:217,i:54,ev:'B'},
+    {s:'10/5',c:1818,o:202,i:143},
+    {s:'10/12',c:3894,o:1092,i:47,ev:'C'},
+    {s:'10/19',c:915,o:8573,i:99,ev:'D'},
+    {s:'10/26',c:313,o:787,i:145},
+    {s:'11/2',c:213,o:275,i:171},
+    {s:'11/9',c:179,o:615,i:142,ev:'E'},
+    {s:'11/16',c:105,o:151,i:66},
+    {s:'11/23',c:4314,o:4397,i:1488,ev:'F'},
+    {s:'11/30',c:1417,o:285,i:56},
+    {s:'12/7',c:5846,o:198,i:46,ev:'G'},
+    {s:'12/14',c:1325,o:2943,i:86,ev:'H'},
+    {s:'12/21',c:118,o:409,i:11}
+  ];
+  var EV=[
+    ['A','9/25','きのこ組×アイラップのキャンペーンが始まりました。週の懸賞語件数が約8,900件に達しています。'],
+    ['B','10/2','豆腐の日にタカノフーズとの第2弾コラボが始まりました。'],
+    ['C','10/13〜10/15','ナガノトマトとのキャンペーン（10/13）と、「きのこの日」（10/15）の発信が重なりました。'],
+    ['D','10/21','ポルチーニの試験栽培に関する投稿が拡散しました。当日のオーガニックは6,710件で、この週のオーガニックは8,573件です。'],
+    ['E','11/13','きのこ組のUTme！スタンプ公開と、中間期の決算発表が重なった週です。'],
+    ['F','11/24〜11/28','冬鍋キャンペーン（11/24）、決算説明資料の要約投稿、スーパーでのもぎ取り投稿（11/28）が重なりました。'],
+    ['G','12/9','X\'masキャンペーンが始まりました。週の懸賞語件数は約5,800件です。'],
+    ['H','12/15〜12/17','もぎ取りがテレビで報道され（12/15）、フライドチキン風エリンギが拡散しました（12/16〜17）。']
+  ];
+  (function(){
+    var svg=$('#svgWeek');
+    var W=860,H=340,m={l:56,r:14,t:30,b:50},iw=W-m.l-m.r,ih=H-m.t-m.b,max=12000;
+    function Y(v){return m.t+ih-ih*v/max}
+    [0,3000,6000,9000,12000].forEach(function(g){
+      svg.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:Y(g),y2:Y(g),stroke:'var(--line)','stroke-width':1}));
+      svg.appendChild(el('text',{x:m.l-8,y:Y(g)+4,'text-anchor':'end',fill:'var(--muted)','font-size':11},fmt(g)));
+    });
+    var step=iw/WK.length,bw=step*0.62;
+    WK.forEach(function(w,i){
+      var x=m.l+step*i+(step-bw)/2,y=Y(0),h;
+      var parts=[['o',w.o,'var(--c1)','オーガニック'],['c',w.c,'var(--c2)','懸賞由来'],['i',w.i,'var(--c4)','株式・IR']];
+      var tot=w.o+w.c+w.i;
+      parts.forEach(function(p){
+        h=ih*p[1]/max;y-=h;
+        var r=el('rect',{x:x,y:y,width:bw,height:Math.max(h,0.5),fill:p[2]});
+        r.appendChild(el('title',{},w.s+'の週　'+p[3]+'：'+fmt(p[1])+'件'));
+        svg.appendChild(r);
+      });
+      svg.appendChild(el('text',{x:x+bw/2,y:H-m.b+16,'text-anchor':'middle',fill:'var(--muted)','font-size':10.5},w.s));
+      if(w.ev){
+        var cy=y-14;
+        svg.appendChild(el('circle',{cx:x+bw/2,cy:cy,r:9,fill:'var(--ink)'}));
+        svg.appendChild(el('text',{x:x+bw/2,y:cy+4,'text-anchor':'middle',fill:'var(--bg)','font-size':11,'font-weight':700},w.ev));
       }
-      pt.addEventListener('mouseenter', show);
-      pt.addEventListener('click', show);
-      pt.addEventListener('mouseleave', function() { tip.style.opacity = '0'; });
+      if(i===WK.length-1){svg.appendChild(el('text',{x:x+bw/2,y:H-m.b+30,'text-anchor':'middle',fill:'var(--terra)','font-size':10},'途中集計'))}
+    });
+    svg.appendChild(el('text',{x:m.l,y:16,fill:'var(--muted)','font-size':11},'件数（週の始まりの日付）'));
+    var ul=$('#evList');
+    EV.forEach(function(e){
+      var li=document.createElement('li');
+      var b=document.createElement('b');b.textContent=e[0]+'　'+e[1]+'　';li.appendChild(b);
+      li.appendChild(document.createTextNode(e[2]));ul.appendChild(li);
+    });
+  })();
+
+  /* ---------- brand SOV by CEP ---------- */
+  var SOV=[
+    {k:'① 健康・菌活・腸活・ダイエット',h:[1760,46078],c:[133,1060]},
+    {k:'② 鍋・秋冬レシピ・時短',h:[4325,100292],c:[486,6713]},
+    {k:'③ きのこ組・CM・店頭体験',h:[7957,87750],c:[885,4148]},
+    {k:'④ 価格・特売・物価高コスパ',h:[161,7134],c:[256,940]},
+    {k:'⑤ 新規事業・海外・ポルチーニ',h:[8621,95095],c:[72,36]}
+  ];
+  function drawSov(mode){
+    var svg=$('#svgSov');svg.textContent='';
+    var i=mode==='eng'?1:0;
+    SOV.forEach(function(r,n){
+      var y=12+n*56,hv=r.h[i],cv=r.c[i],tot=hv+cv,x0=250,w=560,wh=w*hv/tot;
+      svg.appendChild(el('text',{x:0,y:y+24,fill:'var(--ink)','font-size':13,'font-weight':700},r.k));
+      var a=el('rect',{x:x0,y:y,width:wh,height:34,fill:'var(--c1)'});a.appendChild(el('title',{},'ホクト '+fmt(hv)));svg.appendChild(a);
+      var b=el('rect',{x:x0+wh,y:y,width:w-wh,height:34,fill:'var(--c2)'});b.appendChild(el('title',{},'雪国まいたけ '+fmt(cv)));svg.appendChild(b);
+      svg.appendChild(el('text',{x:x0+8,y:y+22,fill:'#fff','font-size':12.5,'font-weight':700},'ホクト '+(hv/tot*100).toFixed(1)+'%（'+fmt(hv)+'）'));
+      var ct=el('text',{x:x0+w-8,y:y+22,'text-anchor':'end',fill:'#fff','font-size':12.5,'font-weight':700},(w-wh>150?('雪国 '+(cv/tot*100).toFixed(1)+'%（'+fmt(cv)+'）'):''));
+      svg.appendChild(ct);
+      if(w-wh<=150){svg.appendChild(el('text',{x:x0+w,y:y+48,'text-anchor':'end',fill:'var(--muted)','font-size':11},'雪国 '+(cv/tot*100).toFixed(1)+'%（'+fmt(cv)+'）'))}
+    });
+  }
+  drawSov('n');seg('#cCount','#cEng',drawSov);
+
+  /* ---------- Q1 mini charts ---------- */
+  var Q=[
+    {t:'花粉症',d:[585,652,1483,355,156,217,65,81,235,210,46,26],c:'var(--c2)'},
+    {t:'ダイエット・痩せ',d:[9850,7342,10021,6794,9185,7524,6468,5522,7630,6669,5675,6622],c:'var(--c3)'},
+    {t:'腸活・菌活',d:[25239,3804,3059,2831,37955,16216,4000,3639,6511,4008,2936,3853],c:'var(--c1)'},
+    {t:'新生活・お弁当',d:[12461,8810,11928,12340,9134,9311,7531,6775,10677,15187,10741,7921],c:'var(--c5)'},
+    {t:'免疫・風邪',d:[4402,3190,2781,2475,2452,2265,1808,2115,3493,4053,3501,2616],c:'var(--c4)'},
+    {t:'鍋',d:[35585,25815,16807,9207,9389,8333,8883,11502,19756,35785,39838,25069],c:'var(--c2)'}
+  ];
+  (function(){
+    var g=$('#miniGrid');
+    Q.forEach(function(q){
+      var wrap=document.createElement('div');
+      var svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 280 140');svg.setAttribute('role','img');svg.setAttribute('aria-label',q.t+'の月次件数（1〜12月）');
+      var W=280,H=140,m={l:8,r:8,t:22,b:22},iw=W-m.l-m.r,ih=H-m.t-m.b;
+      var max=Math.max.apply(null,q.d)*1.1,sx=iw/11;
+      svg.appendChild(el('rect',{x:m.l-sx/2+0,y:m.t,width:sx*3,height:ih,fill:'var(--band)'}));
+      svg.appendChild(el('rect',{x:m.l+sx*9-sx/2,y:m.t,width:sx*3,height:ih,fill:'var(--band2)'}));
+      var pts=q.d.map(function(v,i){return (m.l+sx*i)+','+(m.t+ih-ih*v/max)}).join(' ');
+      svg.appendChild(el('polyline',{points:pts,fill:'none',stroke:q.c,'stroke-width':2.5,'stroke-linejoin':'round'}));
+      q.d.forEach(function(v,i){var c=el('circle',{cx:m.l+sx*i,cy:m.t+ih-ih*v/max,r:3,fill:q.c});c.appendChild(el('title',{},(i+1)+'月：'+fmt(v)+'件'));svg.appendChild(c)});
+      svg.appendChild(el('text',{x:m.l,y:14,fill:'var(--ink)','font-size':12.5,'font-weight':700},q.t));
+      svg.appendChild(el('text',{x:W-m.r,y:14,'text-anchor':'end',fill:'var(--muted)','font-size':10.5},'最大 '+fmt(Math.max.apply(null,q.d))));
+      [0,2,5,8,11].forEach(function(i){svg.appendChild(el('text',{x:m.l+sx*i,y:H-6,'text-anchor':'middle',fill:'var(--muted)','font-size':10},(i+1)+'月'))});
+      var q1=q.d[0]+q.d[1]+q.d[2],q4=q.d[9]+q.d[10]+q.d[11];
+      wrap.appendChild(svg);
+      var p=document.createElement('div');p.style.cssText='font-size:12px;color:var(--muted);margin-top:2px';
+      p.textContent='Q1 '+fmt(q1)+'／Q4 '+fmt(q4)+'（Q1/Q4 '+(q1/q4).toFixed(1)+'倍）';
+      wrap.appendChild(p);g.appendChild(wrap);
+    });
+    var lg=document.createElement('div');lg.className='legend';lg.style.gridColumn='1/-1';
+    lg.innerHTML='<span style="--sw:var(--band)">1〜3月（Q1）</span><span style="--sw:var(--band2)">10〜12月（Q4）</span>';
+    g.appendChild(lg);
+  })();
+
+  /* ---------- copy buttons ---------- */
+  $$('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=$('#'+b.getAttribute('data-copy')).textContent;
+      function done(){var o=b.textContent;b.textContent='コピーしました';setTimeout(function(){b.textContent=o},1600)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t,done)})}else{fallback(t,done)}
     });
   });
-  document.querySelectorAll('.copy-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var txt = btn.getAttribute('data-copy') || '';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          var orig = btn.textContent;
-          btn.textContent = 'コピーしました ✓';
-          setTimeout(function() { btn.textContent = orig; }, 1500);
-        });
-      }
-    });
-  });
+  function fallback(t,done){
+    try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){}
+  }
 })();
 </script>
 </body>
