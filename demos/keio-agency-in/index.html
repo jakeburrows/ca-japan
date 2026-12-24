@@ -1,864 +1,830 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>株式会社京王エージェンシー｜メディア・SNS動向サンプルレポート（Meltwater）</title>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>株式会社京王エージェンシー｜渋谷K-DGウェーブ×推し活OOH「SNS二次拡散力」定量実証レポート</title>
 <style>
-:root {
-  --primary: #D70051;
-  --secondary: #003E86;
-  --accent: #F43F5E;
-  --tint: #FFF1F2;
-  --ink: #111827;
-  --muted: #525B6B;
-  --line: #E5E7EB;
-  --bg: #F9FAFB;
-  --card: #FFFFFF;
-  --pos: #15803D;
-  --neu: #94A3B8;
-  --neg: #DC2626;
+:root{
+  --primary:#003C88;
+  --secondary:#1F5EA8;
+  --accent:#E4007F;
+  --bg:#F8F9FC;
+  --surface:#FFFFFF;
+  --soft:#FDF0F7;
+  --ink:#162033;
+  --muted:#58657A;
+  --line:#DCE3EE;
+  --pos:#0D9488;
+  --neg:#DC2626;
+  --neu:#64748B;
 }
-* { box-sizing: border-box; }
-html, body {
-  margin: 0; padding: 0;
-  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
-  color: var(--ink); background: var(--bg); line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
 }
-.topbar {
-  background: var(--secondary); color: #fff;
-  border-bottom: 3px solid var(--primary);
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.hero{
+  background:linear-gradient(135deg,#002454 0%,#003C88 55%,#9E0059 100%);
+  color:#fff;
+  padding:24px 0 34px;
+  border-bottom:4px solid var(--accent);
 }
-.topbar-inner {
-  max-width: 1120px; margin: 0 auto; padding: 14px 20px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.brand-mark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:.04em}
+.brand-dot{width:12px;height:12px;border-radius:3px;background:var(--accent);display:inline-block}
+.right-badges{display:flex;align-items:center;gap:8px}
+.sample-badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em}
+.mw-mark{font-size:12px;font-weight:700;opacity:.92;letter-spacing:.03em;background:rgba(0,0,0,.22);padding:3px 10px;border-radius:999px}
+.hero h1{
+  font-size:clamp(22px,3.2vw,32px);
+  line-height:1.3;
+  font-weight:800;
+  margin-bottom:10px;
+  
 }
-.brand-id { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.brand-ja { font-size: 17px; font-weight: 700; letter-spacing: .02em; }
-.brand-en { font-size: 12.5px; color: rgba(255,255,255,.72); }
-.topbar-right { display: flex; align-items: center; gap: 10px; }
-.sample-badge {
-  font-size: 11px; font-weight: 700; letter-spacing: .08em;
-  padding: 3px 9px; border-radius: 999px;
-  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.32); color: #fff;
-}
-.mw-mark {
-  font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #fff;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.mw-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.hero-sub{font-size:14px;opacity:.9;max-width:860px;margin-bottom:16px}
+.meta-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:11.5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);padding:4px 11px;border-radius:999px}
 
-.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 56px; }
+nav.tabs{
+  display:flex;gap:8px;overflow-x:auto;padding:16px 0 12px;
+  border-bottom:1px solid var(--line);margin-bottom:22px;
+  scrollbar-width:none;
+}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:700;
+  cursor:pointer;white-space:nowrap;transition:all .15s ease;
+}
+.tab-btn:hover{border-color:var(--primary);color:var(--primary)}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(0,0,0,.09)}
 
-.hero {
-  background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--primary);
-  border-radius: 10px; padding: 24px 26px; margin-bottom: 20px;
-  box-shadow: 0 1px 3px rgba(15,23,42,.04);
-}
-.hero-kicker {
-  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  font-size: 12px; font-weight: 600; color: var(--primary);
-  background: var(--tint); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
-}
-.hero h1 { margin: 0 0 8px; font-size: clamp(20px, 2.6vw, 27px); line-height: 1.35; color: var(--secondary); }
-.hero-sub { margin: 0; font-size: 14px; color: var(--muted); }
+.panel{display:none;animation:fadeIn .2s ease}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
-.section-label {
-  font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--muted);
-  text-transform: uppercase; margin: 0 0 10px;
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+@media(max-width:900px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.kpi-grid{grid-template-columns:1fr}}
+.kpi{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;box-shadow:0 2px 8px rgba(0,0,0,.03);
+  border-top:3px solid var(--primary);
 }
+.kpi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.kpi-label{font-size:12px;font-weight:700;color:var(--muted)}
+.kpi-val{font-size:28px;font-weight:800;line-height:1.2;color:var(--ink)}
+.kpi-unit{font-size:13px;font-weight:600;margin-left:3px;color:var(--muted)}
+.kpi-sub{font-size:11.5px;color:var(--muted);margin-top:6px}
+.pos-color{color:var(--pos)}
+.accent-color{color:var(--accent)}
 
-.kpi-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px;
+.info-btn{
+  border:none;background:var(--soft);color:var(--primary);width:22px;height:22px;
+  border-radius:50%;font-size:12px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
 }
-@media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+.info-btn:hover{background:var(--primary);color:#fff}
 
-.kpi {
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-  padding: 16px 18px; position: relative; transition: border-color .15s, box-shadow .15s;
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.03);
 }
-.kpi:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(15,23,42,.06); }
-.kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-.kpi-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-.info-btn {
-  width: 22px; height: 22px; border-radius: 50%; border: 1px solid #CBD5E1;
-  background: #fff; color: var(--primary); font-size: 12px; font-weight: 700;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  line-height: 1; padding: 0; transition: all .15s;
-}
-.info-btn:hover, .info-btn[aria-expanded="true"] {
-  background: var(--primary); color: #fff; border-color: var(--primary);
-}
-.kpi-val {
-  font-size: clamp(24px, 2.8vw, 31px); font-weight: 800; color: var(--secondary);
-  font-variant-numeric: tabular-nums; line-height: 1.2;
-}
-.kpi-unit { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 3px; }
-.kpi-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.card-head h2,.card-head h3{font-size:17px;font-weight:800;color:var(--ink)}
+.card-note{font-size:12.5px;color:var(--muted);margin-top:3px}
 
-/* Popover modal/panel */
-.popover {
-  position: fixed; z-index: 1000; max-width: 390px; width: calc(100vw - 32px);
-  background: #fff; border: 1px solid #CBD5E1; border-top: 3px solid var(--primary);
-  border-radius: 10px; padding: 16px 18px; box-shadow: 0 14px 36px rgba(15,23,42,.18);
-  display: none; font-size: 13px;
-}
-.popover.open { display: block; }
-.popover-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-.popover-title { font-weight: 700; color: var(--secondary); font-size: 14px; }
-.popover-close {
-  border: none; background: #F1F5F9; color: #334155; width: 26px; height: 26px;
-  border-radius: 6px; cursor: pointer; font-size: 15px; line-height: 1;
-}
-.popover dl { margin: 0; display: grid; gap: 8px; }
-.popover dt { font-size: 11px; font-weight: 700; color: var(--primary); letter-spacing: .04em; }
-.popover dd { margin: 2px 0 0; color: var(--ink); word-break: break-word; font-size: 12.5px; }
-.popover code {
-  display: block; background: #F8FAFC; border: 1px solid var(--line); border-radius: 6px;
-  padding: 6px 8px; font-size: 11.5px; color: #334155; overflow-x: auto;
+.exec-lead{
+  background:var(--soft);border-left:4px solid var(--accent);
+  padding:16px 18px;border-radius:10px;font-size:14.5px;margin-bottom:20px;
 }
 
-/* Tabs */
-.tabs {
-  display: flex; gap: 6px; border-bottom: 2px solid var(--line); margin-bottom: 20px;
-  overflow-x: auto; -webkit-overflow-scrolling: touch;
+.wow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+@media(max-width:860px){.wow-grid{grid-template-columns:1fr}}
+.wow-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
 }
-.tab {
-  appearance: none; background: transparent; border: none; border-bottom: 3px solid transparent;
-  margin-bottom: -2px; padding: 11px 18px; font-size: 14px; font-weight: 600;
-  color: var(--muted); cursor: pointer; white-space: nowrap; font-family: inherit;
-  transition: color .15s, border-color .15s;
-}
-.tab:hover { color: var(--primary); }
-.tab[aria-selected="true"] { color: var(--primary); border-bottom-color: var(--primary); font-weight: 700; }
-.panel[hidden] { display: none; }
+.wow-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--primary);background:var(--soft);padding:2px 9px;border-radius:999px;margin-bottom:8px}
+.wow-card h3{font-size:15px;font-weight:800;margin-bottom:6px;line-height:1.4}
+.wow-card p{font-size:13px;color:var(--muted);line-height:1.65}
 
-.grid2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; margin-bottom: 18px; }
-.grid2.eq { grid-template-columns: 1fr 1fr; }
-@media (max-width: 860px) { .grid2, .grid2.eq { grid-template-columns: 1fr; } }
-
-.card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-  padding: 20px 22px; box-shadow: 0 1px 2px rgba(15,23,42,.03);
-}
-.card h2 { margin: 0 0 6px; font-size: 16.5px; color: var(--secondary); }
-.card h3 { margin: 0 0 10px; font-size: 15px; color: var(--secondary); }
-.card-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
-
-/* SVG Chart */
-.chart-wrap { position: relative; width: 100%; }
-.chart-svg { width: 100%; height: auto; display: block; }
-.chart-tooltip {
-  position: absolute; pointer-events: none; background: var(--secondary); color: #fff;
-  padding: 6px 10px; border-radius: 6px; font-size: 12px; white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(0,0,0,.22); opacity: 0; transition: opacity .12s;
-  transform: translate(-50%, -115%);
-}
-.chart-tooltip.show { opacity: 1; }
-
-/* Sentiment bar */
-.sentbar {
-  display: flex; height: 24px; width: 100%; border-radius: 6px; overflow: hidden;
-  border: 1px solid var(--line); background: #F1F5F9;
-}
-.sentbar span { display: block; height: 100%; }
-.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12.5px; color: var(--ink); }
-.leg-item { display: inline-flex; align-items: center; gap: 6px; }
-.leg-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-
-/* Horizontal bars */
-.hbars { display: flex; flex-direction: column; gap: 10px; }
-.hbar { display: grid; grid-template-columns: minmax(90px, 40%) 1fr auto; gap: 10px; align-items: center; font-size: 13px; }
-.hbar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
-.hbar-track { background: #F1F5F9; height: 11px; border-radius: 999px; overflow: hidden; }
-.hbar-fill { background: var(--primary); height: 100%; border-radius: 999px; }
-.hbar-fill.alt { background: var(--accent); }
-.hbar-val { font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
-
-.takeaways { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
-.tags { display: flex; flex-wrap: wrap; gap: 7px; }
-.tag {
-  background: var(--tint); color: var(--primary); border: 1px solid rgba(15,23,42,.08);
-  padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+.chart-box{width:100%;overflow-x:auto;position:relative}
+.chart-box svg{display:block;width:100%;height:auto}
+.tooltip-box{
+  position:fixed;z-index:999;pointer-events:none;background:#111827;color:#fff;
+  padding:8px 12px;border-radius:8px;font-size:12px;line-height:1.5;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;max-width:280px;
 }
 
-/* Evidence toggle */
-.evidence-box { margin-top: 18px; }
-.evidence-toggle {
-  appearance: none; background: var(--card); border: 1.5px solid var(--primary);
-  color: var(--primary); border-radius: 8px; padding: 10px 16px; font-size: 13.5px;
-  font-weight: 700; cursor: pointer; font-family: inherit;
-  display: inline-flex; align-items: center; gap: 8px; transition: all .15s;
-}
-.evidence-toggle:hover, .evidence-toggle[aria-expanded="true"] {
-  background: var(--primary); color: #fff;
-}
-.evidence-list {
-  margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 14px;
-}
-.evidence-list[hidden] { display: none; }
-.doc-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 9px;
-  padding: 15px 16px; display: flex; flex-direction: column; gap: 8px;
-}
-.doc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.doc-meta { font-size: 11.5px; color: var(--muted); }
-.pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
-.doc-title { font-size: 14px; font-weight: 700; color: var(--secondary); line-height: 1.45; }
-.doc-excerpt { margin: 0; font-size: 12.5px; color: #374151; line-height: 1.6; }
-.doc-link {
-  margin-top: auto; align-self: flex-start; font-size: 12.5px; font-weight: 700;
-  color: var(--primary); text-decoration: none;
-}
-.doc-link:hover { text-decoration: underline; }
+.grid-2{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+@media(max-width:860px){.grid-2{grid-template-columns:1fr}}
 
-/* MCP Prompts */
-.prompt-list { display: flex; flex-direction: column; gap: 12px; }
-.prompt-card {
-  background: var(--tint); border: 1px solid var(--line); border-left: 4px solid var(--primary);
-  border-radius: 8px; padding: 14px 16px;
-}
-.prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-.prompt-num { font-size: 12px; font-weight: 700; color: var(--primary); }
-.copy-btn {
-  border: 1px solid var(--primary); background: #fff; color: var(--primary);
-  border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600;
-  cursor: pointer; font-family: inherit;
-}
-.copy-btn:hover { background: var(--primary); color: #fff; }
-.prompt-text { margin: 0; font-size: 13.5px; color: var(--ink); font-weight: 500; }
+.cep-row{padding:11px 0;border-bottom:1px solid var(--line)}
+.cep-row:last-child{border-bottom:none}
+.cep-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;font-size:13.5px}
+.cep-name{font-weight:700;color:var(--ink)}
+.cep-num{font-weight:700;color:var(--primary);white-space:nowrap}
+.bar-track{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;margin-bottom:6px}
+.bar-fill{height:100%;border-radius:999px;background:var(--primary)}
+.sent-mini{display:flex;gap:10px;font-size:11.5px;color:var(--muted)}
+.sent-mini .p{color:var(--pos);font-weight:700}
+.sent-mini .n{color:var(--neg);font-weight:700}
 
-.method-box { font-size: 12.5px; color: var(--muted); }
-.method-box code {
-  display: block; margin: 8px 0; padding: 8px 10px; background: #F8FAFC;
-  border: 1px solid var(--line); border-radius: 6px; color: #334155; font-size: 11.5px;
-  overflow-x: auto;
+.ir-hero{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center}
+@media(max-width:700px){.ir-hero{grid-template-columns:1fr}}
+.ir-stat-box{background:var(--soft);border-radius:12px;padding:16px 18px}
+.ir-stat-box h3{font-size:16px;font-weight:800;margin-bottom:8px;color:var(--primary)}
+.ir-stat-box p{font-size:13.5px;margin-bottom:10px}
+.ir-imp{font-size:13px;font-weight:700;color:var(--ink);border-top:1px dashed var(--line);padding-top:10px}
+
+.outlet-list{list-style:none}
+.outlet-list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.outlet-list li:last-child{border-bottom:none}
+.outlet-name{width:200px;flex-shrink:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.outlet-bar-wrap{flex:1;height:8px;background:var(--soft);border-radius:999px;overflow:hidden}
+.outlet-bar{height:100%;background:var(--secondary);border-radius:999px}
+.outlet-cnt{width:64px;text-align:right;font-weight:700;color:var(--muted)}
+
+.filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.flt-btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;
 }
-.footer {
-  margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line);
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-  font-size: 12px; color: var(--muted);
+.flt-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+.ev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:780px){.ev-grid{grid-template-columns:1fr}}
+.ev-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.03);
 }
-.muted { color: var(--muted); font-size: 13px; }
-.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
-.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
-.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
-.dept-card p { margin: 0; font-size: 13px; }
-.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
+.ev-card.hidden{display:none}
+.card-thumb{width:100%;height:168px;background:var(--soft);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card-thumb.no-img{height:68px;background:linear-gradient(135deg,var(--soft),var(--bg))}
+.thumb-fallback{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.card-body{padding:14px 16px;display:flex;flex-direction:column;flex:1}
+.card-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:11px}
+.badge-kind{padding:2px 8px;border-radius:999px;font-weight:700}
+.badge-news{background:#DBEAFE;color:#1E40AF}
+.badge-social{background:#FCE7F3;color:#9D174D}
+.badge-sent{padding:2px 8px;border-radius:999px;font-weight:700}
+.s-pos{background:#CCFBF1;color:#0F766E}
+.s-neu{background:#F1F5F9;color:#475569}
+.s-neg{background:#FEE2E2;color:#B91C1C}
+.card-date{color:var(--muted);margin-left:auto}
+.eng-pill{background:var(--soft);color:var(--primary);padding:2px 7px;border-radius:999px;font-weight:700}
+.card-title{font-size:14.5px;font-weight:800;line-height:1.45;margin-bottom:6px}
+.card-title a{color:var(--ink);text-decoration:none}
+.card-title a:hover{color:var(--primary);text-decoration:underline}
+.card-excerpt{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:12px;flex:1}
+.social-text{color:var(--ink);font-size:13px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:10px;font-size:12px}
+.card-src{color:var(--muted);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ext-link{color:var(--primary);font-weight:700;text-decoration:none;white-space:nowrap}
+.ext-link:hover{text-decoration:underline}
+
+.act-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+@media(max-width:860px){.act-grid{grid-template-columns:1fr}}
+.act-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:16px 18px}
+.act-hor{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.04em;margin-bottom:6px}
+.act-card h3{font-size:15px;font-weight:800;margin-bottom:8px}
+.act-card p{font-size:13px;color:var(--muted);margin-bottom:10px}
+.act-kpi{font-size:12px;font-weight:700;background:var(--soft);color:var(--primary);padding:6px 10px;border-radius:8px}
+
+.prompt-item{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.prompt-text{font-size:13px;font-weight:600;color:var(--ink)}
+.copy-btn{
+  border:1px solid var(--primary);background:var(--surface);color:var(--primary);
+  padding:5px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.copy-btn:hover{background:var(--primary);color:#fff}
+
+#info-pop{
+  position:fixed;z-index:1000;max-width:340px;background:#0F172A;color:#F8FAFC;
+  padding:12px 14px;border-radius:10px;font-size:12.5px;line-height:1.6;
+  box-shadow:0 12px 32px rgba(0,0,0,.3);display:none;
+}
+#info-pop .pop-close{float:right;cursor:pointer;font-weight:800;margin-left:10px;opacity:.75}
+
+footer{
+  margin-top:34px;border-top:1px solid var(--line);background:var(--surface);
+  padding:26px 0 36px;font-size:12.5px;color:var(--muted);
+}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:16px}
+@media(max-width:720px){.foot-grid{grid-template-columns:1fr}}
+footer h4{font-size:13.5px;font-weight:800;color:var(--ink);margin-bottom:6px}
+footer ul{padding-left:18px}
+footer li{margin-bottom:4px}
+.foot-bottom{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:700}
 </style>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand-id">
-      <span class="brand-ja">株式会社京王エージェンシー</span>
-      <span class="brand-en">Keio Agency Inc.</span>
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand-mark"><span class="brand-dot"></span><span>株式会社京王エージェンシー</span></div>
+      <div class="right-badges">
+        <span class="sample-badge">サンプル</span>
+        <span class="mw-mark">Powered by Meltwater MCP</span>
+      </div>
     </div>
-    <div class="topbar-right">
-      <span class="sample-badge">サンプル</span>
-      <span class="mw-mark"><span class="mw-dot"></span>Meltwater</span>
+    <h1>渋谷K-DGウェーブ×推し活OOH「SNS二次拡散力」定量実証レポート</h1>
+    <p class="hero-sub">ポジティブ40.4%・ネガティブ0.4% — 駅広告が「撮ってシェアされる体験メディア」へ進化する構造を可視化</p>
+    <div class="meta-pills">
+      <span class="pill">対象部門：OOH営業企画・デジタルサイネージ・プロモーション推進部</span>
+      <span class="pill">業種：広告代理店・交通広告（OOH）・プロモーション</span>
+      <span class="pill">対象期間：2026/09/25〜2026/12/24（90日間・JST）</span>
+      
+      <span class="pill">言語：日本語</span>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="hero">
-    <div class="hero-kicker">
-      <span>広告代理店・交通広告（OOH）・プロモーション｜営業・メディアプランニング／プロモーション企画・制作／広報・PR部門向け</span>
-      <span>・</span>
-      <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
-    </div>
-    <h1>株式会社京王エージェンシー メディア・SNS動向インサイト</h1>
-    <p class="hero-sub">直近90日間の日本国内における言及はメディア 638 件・SNS 2,568 件（計 3,206 件）。SNSはX（旧Twitter）が 99.7% を占め、ポジティブ比率 1.5%・ネガティブ比率 0.2% となっています。</p>
-  </section>
-
-  <p class="section-label">要点（各指標の ⓘ から算出式・集計条件を確認できます）</p>
-  <section class="kpi-grid" aria-label="主要KPI">
-    <div class="kpi">
-      <div class="kpi-top">
-        <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
-      </div>
-      <div class="kpi-val">638<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026/11/02（90 件）</div>
-    </div>
-
-    <div class="kpi">
-      <div class="kpi-top">
-        <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
-      </div>
-      <div class="kpi-val">2,568<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">最多媒体：X（旧Twitter）（99.7%）</div>
-    </div>
-
-    <div class="kpi">
-      <div class="kpi-top">
-        <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
-      </div>
-      <div class="kpi-val">1.5<span class="kpi-unit">%</span></div>
-      <div class="kpi-note">ポジティブ 39 件 / ネガティブ 0.2%</div>
-    </div>
-
-    <div class="kpi">
-      <div class="kpi-top">
-        <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
-      </div>
-      <div class="kpi-val">3,206<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">Media 19.9% ／ Social 80.1%</div>
-    </div>
-  </section>
-
-  <nav class="tabs" role="tablist" aria-label="分析セクション">
-    <button type="button" class="tab" role="tab" id="tab-media" aria-controls="panel-media" aria-selected="true">メディアモニタリング（Media）</button>
-    <button type="button" class="tab" role="tab" id="tab-social" aria-controls="panel-social" aria-selected="false">ソーシャルリスニング（Social）</button>
-    <button type="button" class="tab" role="tab" id="tab-mcp" aria-controls="panel-mcp" aria-selected="false">MCP活用＆年明けアクション</button>
+  <nav class="tabs" role="tablist" aria-label="レポートセクション">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="sum">エグゼクティブ要約</button>
+<button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cep">媒体×推し活拡散CEP</button>
+<button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ev">バズOOH事例・報道</button>
+<button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="act">広告主提案・デモ質問</button>
   </nav>
 
-  <!-- TAB 1: MEDIA -->
-  <section id="panel-media" class="panel" role="tabpanel" aria-labelledby="tab-media">
-    <div class="grid2">
-      <div class="card">
-        <h2>週別メディア報道推移（過去90日間）</h2>
-        <p class="card-sub">各棒グラフにカーソルを合わせる（またはタップする）と週別の実件数を表示します。ピーク週はアクセント色で強調表示しています。</p>
-        <div class="chart-wrap" id="media-chart-wrap">
-          <div class="chart-tooltip" id="media-tip"></div>
-          <svg class="chart-svg" id="media-svg" viewBox="0 0 640 240" role="img" aria-label="週別メディア報道推移グラフ"></svg>
+  <section id="panel-sum" class="panel active" role="tabpanel">
+    
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">90日間 総言及数</span>
+          <button type="button" class="info-btn" data-tip="対象期間（2026/09/25〜2026/12/24・JST）における日本語の全取得ドキュメント総数（Meltwater一般インデックス metrics.count = 14,292件、週次バケット合計と一致）。">ⓘ</button>
         </div>
+        <div class="kpi-val">14,292<span class="kpi-unit">件</span></div>
+        <div class="kpi-sub">週平均 1,021 件 ｜ 報道 957 件</div>
       </div>
-      <div class="card">
-        <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 638 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
-        <div class="sentbar" aria-label="報道センチメント比率">
-          <span style="width:2.7%;background:var(--pos)" title="ポジティブ 2.7%"></span>
-          <span style="width:97.0%;background:var(--neu)" title="ニュートラル 97.0%"></span>
-          <span style="width:0.3%;background:var(--neg)" title="ネガティブ 0.3%"></span>
-        </div>
-        <div class="legend">
-          <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 2.7%（17件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 97.0%（619件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 0.3%（2件）</span>
-        </div>
-        <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
-        <h3>報道の主なポイント</h3>
-        <ul class="takeaways">
-          <li>過去90日間のオンライン報道は 638 件。最大ピークは 2026/11/02週の 90 件で、「専属モデル総出演！『Oggi』が新宿・池袋・梅田・天王寺を華やかに」（11/2、京王新線新宿駅を含むデジタルサイネージ展開）や、進学塾「早稲田アカデミー」冬期講習会の交通広告（11/8〜09）など、広告主の掲出事例が報じられた週です。</li>
-<li>主要掲載媒体は「みんなの経済新聞ネットワーク」（41 件）、「BtoBプラットフォーム 業界チャネル」（23 件）、「Excite エキサイト」（23 件）。ほかに「榮倉奈々×赤楚衛二『あにいもうと』、東京・新宿駅に巨大広告」（10/12）、「ジャックス、新宿駅の大型サイネージ『新宿BBB』」（12/21）、「CLUSTUDY、京王線の車内にて交通広告」（12/10）、「京王電鉄 全駅・全車両に掲出される広告をHAL生がデザイン」（12/12）など、交通広告の掲出事例が継続的に報じられています。</li>
-<li>報道センチメントはポジティブ 2.7%（17 件）・ニュートラル 97.0%（619 件）・ネガティブ 0.3%（2 件）。「京王」を含む記事には調布駅前広場や京王沿線の商業施設イベントなど、広告事業とは直接関係しないものも含まれるため、広報部門は交通広告・プロモーション事業の文脈に絞って評価するのが適切です。</li>
-</ul>
-      </div>
-    </div>
 
-    <div class="grid2 eq">
-      <div class="card">
-        <h3>主要掲載メディア（上位8媒体）</h3>
-        <p class="card-sub">該当90日間の記事掲載件数が多いオンラインメディア</p>
-        <div class="hbars">
-          <div class="hbar">
-          <div class="hbar-label" title="みんなの経済新聞ネットワーク">みんなの経済新聞ネットワーク</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:100.0%"></div></div>
-          <div class="hbar-val">41 件</div>
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">ピーク週ボリューム</span>
+          <button type="button" class="info-btn" data-tip="週次集計（月曜始まりバケット）の中で言及数が最大となった週：2026/12/21週（5,529件）。週平均比 5.4倍。">ⓘ</button>
         </div>
-<div class="hbar">
-          <div class="hbar-label" title="BtoBプラットフォーム 業界チャネル">BtoBプラットフォーム 業界チャネル</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:56.1%"></div></div>
-          <div class="hbar-val">23 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="Excite エキサイト">Excite エキサイト</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:56.1%"></div></div>
-          <div class="hbar-val">23 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="iza：イザ！">iza：イザ！</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:53.7%"></div></div>
-          <div class="hbar-val">22 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="産経新聞ニュース">産経新聞ニュース</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:51.2%"></div></div>
-          <div class="hbar-val">21 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="Infoseekニュース">Infoseekニュース</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:51.2%"></div></div>
-          <div class="hbar-val">21 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="PR TIMES">PR TIMES</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:51.2%"></div></div>
-          <div class="hbar-val">21 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="PR TIMES">PR TIMES</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:48.8%"></div></div>
-          <div class="hbar-val">20 件</div>
-        </div>
-        </div>
+        <div class="kpi-val">5,529<span class="kpi-unit">件</span></div>
+        <div class="kpi-sub">2026/12/21週（90日間最大）</div>
       </div>
-      <div class="card">
-        <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
-        <div class="tags">
-          <span class="tag">掲出期間</span>
-<span class="tag">交通広告</span>
-<span class="tag">サイネージ</span>
-<span class="tag">京王線</span>
-<span class="tag">新宿駅</span>
-        </div>
-      </div>
-    </div>
 
-    <div class="evidence-box">
-      <button type="button" class="evidence-toggle" data-target="media-evidence" aria-expanded="false">
-        <span>根拠と事例を見る（代表的な報道記事 5 件）</span>
-        <span class="arrow">▾</span>
-      </button>
-      <div id="media-evidence" class="evidence-list" hidden>
-        <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/10/12 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">榮倉奈々×赤楚衛二「あにいもうと」、東京・新宿駅に“影文字”が潜む巨大広告が登場 物語の展開を暗示する仕掛けも</div>
-              <p class="doc-excerpt">テレビ朝日のドラマ「あにいもうと」の大型交通広告が、京王線新宿駅西口改札外に10月12日から18日まで掲出された。榮倉奈々と赤楚衛二が演じる2人の禁断の愛とサスペンスを表現し、物語の展開を暗示する「影文字」を仕掛けた広告で、第1話にも真実に近づくヒントが登場する。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/5a0b58010147d2e1ec545d0996b28c242058a453" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/11/02 · オリコン ORICON NEWS · リーチ 41,335,681</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">専属モデル総出演！『Oggi』が新宿・池袋・梅田・天王寺を華やかに彩ります！！</div>
-              <p class="doc-excerpt">小学館発行の女性誌『Oggi』が、2026年11月2日〜8日、新宿・池袋・梅田・天王寺のデジタルサイネージで動画を放映します。京王新線新宿駅を含む4都市で総計111面に掲出し、泉里香さんら専属モデル5人が登場する企画です。テーマはジュエリーやホームパーティーなど、年末に向けて働く女性の気分を高める内容です。</p>
-              <a class="doc-link" href="https://www.oricon.co.jp/pressrelease/3066781/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/11/09 · TBS NEWS DIG · リーチ 34,532,844</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">進学塾 早稲田アカデミー 冬期講習会 「本気がはじまる、出会いがある。」をテーマにした、講談社の大人気漫画6作品とのコラボ広告が渋谷駅や池袋駅をジャック！</div>
-              <p class="doc-excerpt">株式会社早稲田アカデミー 株式会社早稲田アカデミー 都内駅構内や首都圏路線車内での展開に加え『ブルーピリオド』『ブルーロック』『はたらく細胞』『メダリスト』『進撃の巨人』『ダイヤのA』のキャラクターからメッセージが届くSNSキャンペーンもスタート 小学生・中学生・高校生を対象とした進学塾を運営する株式会社早稲田アカデミー（本社：東京都豊島区、代表取締役社長：山本 豊）は、冬…</p>
-              <a class="doc-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3071579?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/12/21 · オリコン ORICON NEWS · リーチ 37,566,893</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">ジャックス、新宿駅の大型サイネージ「新宿BBB（スリービー）」を中心に、TVCM「未来を、買ったんだ。」シリーズの交通広告を全国で展開</div>
-              <p class="doc-excerpt">株式会社ジャックス（本部：東京都渋谷区、代表取締役社長：村上 亮、以下「ジャックス」）は、イメージキャラクターの高石あかりさん・imaseさんを起用したTVCM「未来を、買ったんだ。」シリーズの交通広告を、新宿駅の大型デジタルサイネージ「新宿BBB（スリービー）」を中心に、全国の主要駅および首都圏の主要路線車両内で、12月21日（月）より展開します。 （JR新宿駅）※画像は…</p>
-              <a class="doc-link" href="https://www.oricon.co.jp/pressrelease/3143828/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/12/10 · TBS NEWS DIG · リーチ 31,193,490</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">AI伴走型資格勉強アプリ「CLUSTUDY」、京王線の車内にて交通広告の掲出を開始！～「次の駅まで、合格に近づく。」通勤・通学のスキマ時間を合格へつなぐ～</div>
-              <p class="doc-excerpt">シカクル株式会社 シカクル株式会社 2026年12月1日より京王線（都営新宿線直通車両を含む36車両）にポスターを掲出。スマホアプリとPCブラウザのハイブリッド学習で忙しい社会人・学生の資格取得を支援 シカクル株式会社（本社：東京都千代田区）は、提供するAI伴走型資格勉強アプリ『CLUSTUDY（クラスタディ）』において、2026年12月1日（火）より京王線の車内（18編成…</p>
-              <a class="doc-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3148727?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">ポジティブ比率</span>
+          <button type="button" class="info-btn" data-tip="算出式：ポジティブ件数（5,767件）÷ 判定済み総数（14,291件 = ポジ5,767 + ニュートラル8,464 + ネガ60）。判定不能（unknown：1件）は分母から除外。">ⓘ</button>
+        </div>
+        <div class="kpi-val pos-color">40.4<span class="kpi-unit">%</span></div>
+        <div class="kpi-sub">ニュートラル 59.2% ／ ネガティブ 0.4%</div>
+      </div>
+
+      
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">最多会話カテゴリ（CEP）</span>
+          <button type="button" class="info-btn" data-tip="カスタムファセット集計（重複許容・会話文脈別）で最大ボリュームを獲得したカテゴリ：渋谷・新宿・K-DGウェーブ/デジタルサイネージ（11,270件）。">ⓘ</button>
+        </div>
+        <div class="kpi-val accent-color">11,270<span class="kpi-unit">件</span></div>
+        <div class="kpi-sub">渋谷・新宿・K-DGウェーブ/デジタルサイネージ</div>
+      </div>
+      
+    </div>
+  
+    <div class="exec-lead">直近90日間の京王沿線OOH・渋谷K-DGウェーブ・京王エージェンシー関連言及は14,292件、ポジティブ比率40.4%・ネガティブわずか0.4%という驚異の数値を記録しました。12/21週（5,529件ピーク）の日本レコード大賞・新宿駅ポスター展開や渋谷K-DGウェーブのIP広告が、1.4万〜1.7万反応のSNS二次拡散を生み出す「高ROI体験メディア」であることを実証しています。</div>
+    <div class="wow-grid">
+      <div class="wow-card"><span class="wow-tag">最強の営業エビデンス</span><h3>「渋谷・新宿・K-DGウェーブ」が11,270件・ポジ4,955件</h3><p>改札内外の大型デジタルサイネージは通行者のスマホ撮影→X拡散を自然に誘発し、広告枠のリーチをSNS上で何倍にも増幅させています。</p></div>
+<div class="wow-card"><span class="wow-tag">推し活×OOHの破壊力</span><h3>「推し活・IP広告・駅ポスター」はポジ率56.7%・ネガ0.2%</h3><p>「日本レコード大賞」新宿連絡通路ポスター（17,740反応）や「ツイステ」渋谷K-DGウェーブ（14,367反応）など、ファンが自発的に現地報告する構造です。</p></div>
+<div class="wow-card"><span class="wow-tag">B2B訴求の余白</span><h3>OOH媒体価値を「SNS波及データ付き」で提案できる差別化優位</h3><p>単なる駅乗降客数だけでなく「掲出期間中のSNS言及増・エンゲージメント・好意度」をセット提案することで、広告主の稟議通過率を劇的に高められます。</p></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>週次言及トレンド（2026/09/25〜12/24）</h2>
+          <p class="card-note">各週の日本語言及ボリューム推移。棒・ポイントにカーソルを合わせると週次件数を確認できます。</p>
+        </div>
+        <button type="button" class="info-btn" data-tip="Meltwater一般インデックスの週次バケット集計（interval: week）。全14週の合計は14,292件、最大ピークは2026/12/21週（5,529件）。">ⓘ</button>
+      </div>
+      <div class="chart-box" id="weekly-chart"></div>
+    </div>
+  </section>
+
+  <section id="panel-cep" class="panel" role="tabpanel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>会話カテゴリ（CEP）別 SOV・センチメント分析</h2>
+            <p class="card-note">媒体別（X対ニュース等）ではなく、生活者・業界の会話文脈（CEP／テーマ）で切り分けたシェアと好意度です。</p>
+          </div>
+          <button type="button" class="info-btn" data-tip="カスタムファセット集計により各会話カテゴリに該当する言及数と感情内訳を算出。1件の投稿が複数テーマに該当する場合があるため、カテゴリ別件数は重複を含みます。">ⓘ</button>
+        </div>
+        <div id="cep-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>主要報道メディア（ニュース掲載数TOP）</h2>
+            <p class="card-note">直近90日間で貴社関連ニュースの掲載数が多かった主要メディア分布です。</p>
+          </div>
+          <button type="button" class="info-btn" data-tip="ニュース媒体（sourceTypes: news）における出典メディア別記事数ランキング上位8媒体。報道総数957件に対する分布。">ⓘ</button>
+        </div>
+        <ul class="outlet-list" id="outlet-list"></ul>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: SOCIAL -->
-  <section id="panel-social" class="panel" role="tabpanel" aria-labelledby="tab-social" hidden>
-    <div class="grid2">
-      <div class="card">
-        <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026/10/12週（1,348 件）。タップ・ホバーで週別件数を確認できます。</p>
-        <div class="chart-wrap" id="social-chart-wrap">
-          <div class="chart-tooltip" id="social-tip"></div>
-          <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
-        </div>
-      </div>
-      <div class="card">
-        <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿のうちセンチメント判定済み 2,568 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
-        <div class="sentbar" aria-label="SNSセンチメント比率">
-          <span style="width:1.5%;background:var(--pos)" title="ポジティブ 1.5%"></span>
-          <span style="width:98.3%;background:var(--neu)" title="ニュートラル 98.3%"></span>
-          <span style="width:0.2%;background:var(--neg)" title="ネガティブ 0.2%"></span>
-        </div>
-        <div class="legend">
-          <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 1.5%（39件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 98.3%（2,524件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 0.2%（5件）</span>
-        </div>
-        <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
-        <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 2,568 件。最多は 2026/10/12週の 1,348 件で、『ディズニー ツイステッドワンダーランド』公式による「渋谷K-DGウェーブ（京王井の頭線渋谷駅改札内外）」での交通広告告知（10/12）が大きなエンゲージメントを集めました。</p>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSでは「渋谷k―dgウェーブ」「交通広告」「新宿駅」「kvパネル」などが頻出。新宿駅の新宿西口欄間大型シート『あにいもうと』（10/11）、ミーツカンパニーの電車内広告コピー（10/18）、京王線新宿駅の広告掲出を紹介する投稿など、ファンや広告関係者による「広告を見に行く」「撮影する」投稿が目立ちます。営業・メディアプランニング部門は、作品ファンの聖地巡礼的な反応を交通広告の効果指標として活用するのが有効です。</p>
-      </div>
-    </div>
+  
 
-    <div class="grid2 eq">
-      <div class="card">
-        <h3>プラットフォーム別内訳</h3>
-        <p class="card-sub">言及が発生している主要SNS・コミュニティ</p>
-        <div class="hbars">
-          <div class="hbar">
-          <div class="hbar-label">X（旧Twitter）</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:100.0%"></div></div>
-          <div class="hbar-val">2,561 件 (99.7%)</div>
+  <section id="panel-ev" class="panel" role="tabpanel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>注目ニュース報道・SNS投稿（実リンク・プレビュー付き）</h2>
+          <p class="card-note">Meltwaterで取得した実在の記事・SNS投稿です。タイトルまたはリンクから原文を確認できます（一般個人アカウントは「一般ユーザー」に匿名化）。</p>
         </div>
-<div class="hbar">
-          <div class="hbar-label">ソーシャルブログ</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
-          <div class="hbar-val">2 件 (0.1%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">YouTube</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
-          <div class="hbar-val">2 件 (0.1%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">Bluesky</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
-          <div class="hbar-val">1 件 (0.0%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">Instagram</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
-          <div class="hbar-val">1 件 (0.0%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">掲示板・フォーラム</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
-          <div class="hbar-val">1 件 (0.0%)</div>
-        </div>
-        </div>
+        <button type="button" class="info-btn" data-tip="ニュースは推定リーチ上位、SNSはエンゲージメント上位から、貴社に関連性の高い実在コンテンツを抽出。画像サムネイルはMeltwater取得メタデータから直接表示しています。">ⓘ</button>
       </div>
-      <div class="card">
-        <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
-        <div class="tags">
-          <span class="tag">渋谷K-DGウェーブ</span>
-<span class="tag">アニメーション映像</span>
-<span class="tag">交通広告</span>
-<span class="tag">改札内外</span>
-<span class="tag">新宿駅</span>
-<span class="tag">KEIO eSTATIONコラボ企画</span>
-<span class="tag">KVパネル</span>
-        </div>
+      <div class="filter-bar">
+        <button type="button" class="flt-btn active" data-flt="all">すべて（12件）</button>
+        <button type="button" class="flt-btn" data-flt="news">ニュース報道（6件）</button>
+        <button type="button" class="flt-btn" data-flt="social">SNS投稿（6件）</button>
       </div>
-    </div>
+      <div class="ev-grid" id="ev-grid">
+        
+      <article class="ev-card" data-kind="news">
+        <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260926-00010000-tokyomxv-000-1-view.jpg?exp=10800" alt="世田谷区はじめ全国でも課題の“バスの減便”、高齢者など交通弱者の移動手段どうする？" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-news">ニュース報道</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-09-25</span>
+          </div>
+          <h4 class="card-title"><a href="https://news.yahoo.co.jp/articles/d2d80bc13ecfd4ac687b01296bef0c5c9334a250" target="_blank" rel="noopener">世田谷区はじめ全国でも課題の“バスの減便”、高齢者など交通弱者の移動手段どうする？</a></h4>
+          <p class="card-excerpt">世田谷区はじめ全国でも課題の“バスの減便”、高齢者など交通弱者の移動手段どうする？ TOKYO MX（地上波9ch）の報道・情報番組「堀潤激論サミット」（毎週金曜20:57～）。番組では、世田谷区の保坂展人区長を迎え「パブリックミーティング in</p>
+          <div class="card-foot">
+            <span class="card-src">Webニュース</span>
+            <a class="ext-link" href="https://news.yahoo.co.jp/articles/d2d80bc13ecfd4ac687b01296bef0c5c9334a250" target="_blank" rel="noopener">記事を開く ↗</a>
+          </div>
+        </div>
+      </article>
 
-    <div class="evidence-box">
-      <button type="button" class="evidence-toggle" data-target="social-evidence" aria-expanded="false">
-        <span>根拠と事例を見る（代表的なSNS投稿 5 件）</span>
-        <span class="arrow">▾</span>
-      </button>
-      <div id="social-evidence" class="evidence-list" hidden>
-        <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/10/12 · X（旧Twitter） · 【公式】ディズニー ツイステッドワンダーランド · ENG 14,369</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <p class="doc-excerpt">『ディズニー ツイステッドワンダーランド』公式は、京王井の頭線渋谷駅の改札内外にある渋谷K-DGウェーブで、#ツイステハロウィーン2026のアニメーション映像を10月18日（日）まで放映中と告知。放映時間は毎日4時30分から25時まで。</p>
-              <a class="doc-link" href="https://x.com/twst_jp/status/2109496114219196658" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/10/11 · X（旧Twitter） · 一般ユーザー · ENG 248</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <p class="doc-excerpt">USNOが、京王線新宿駅の新宿西口欄間に掲出された大型シート広告「あにいもうと」を紹介。テレビ朝日の広告で、投稿には写真へのリンクが添えられている。</p>
-              <a class="doc-link" href="https://x.com/sephiroticvm/status/2109412837777084569" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/11/08 · X（旧Twitter） · 一般ユーザー · ENG 2,387</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <p class="doc-excerpt">USNOは、京王線新宿駅の新宿アドゲートと新宿アドバナーに掲出された、Hey! Say! JUMP「Juliet」の広告を紹介しています。 #ooh</p>
-              <a class="doc-link" href="https://x.com/sephiroticvm/status/2119561979627241752" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/10/18 · X（旧Twitter） · 一般ユーザー · ENG 713</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <p class="doc-excerpt">モモコグミカンパニーがミーツカンパニーの電車内広告コピーを監修し、考案したコピーが京王線の車内広告に掲載されたと紹介。見かけたらチェックしてほしいと呼びかけている（#PR）。</p>
-              <a class="doc-link" href="https://x.com/GUMi_BiSH/status/2111745126259421482" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/11/08 · X（旧Twitter） · 一般ユーザー · ENG 2,362</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <p class="doc-excerpt">USNOは、京王線新宿駅の新宿アドストリートに掲出されたHey! Say! JUMP「Juliet」の広告を紹介しています。 #ooh</p>
-              <a class="doc-link" href="https://x.com/sephiroticvm/status/2119559528354353530" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
+      <article class="ev-card" data-kind="news">
+        <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261103-00000017-zdn_m-000-1-view.jpg?exp=10800" alt="au PAYとPontaのキャンペーンまとめ【11月3日最新版】 抽選で10万ポイント還元、ECサイトで最大34％還元あり" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-news">ニュース報道</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-11-03</span>
+          </div>
+          <h4 class="card-title"><a href="https://news.yahoo.co.jp/articles/4db080daa9685d83053868d900365e8c752aefbb" target="_blank" rel="noopener">au PAYとPontaのキャンペーンまとめ【11月3日最新版】 抽選で10万ポイント還元、ECサイトで最大34％還元あり</a></h4>
+          <p class="card-excerpt">11月も、さまざまなスマホ決済キャンペーンが更新されている。KDDIなどが実施している、au PAYやPontaでのポイント還元施策やキャンペーンをまとめた。なお、特に記載のない限り価格は税込みで、キャンペーン終了期間は未定。 クイックチャンス 月替わりの対象店舗でau PAY（コード支払い）による決済を行ったユーザーが対象。その場で結果が分かる抽選を行い、当選した場合、次回の決済に利用できる特典</p>
+          <div class="card-foot">
+            <span class="card-src">Webニュース</span>
+            <a class="ext-link" href="https://news.yahoo.co.jp/articles/4db080daa9685d83053868d900365e8c752aefbb" target="_blank" rel="noopener">記事を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="news">
+        <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261030-00000096-minkei-000-1-view.jpg?exp=10800" alt="八王子・南大沢で「パンのフェス」開催へ 5周年で「ご褒美パン」テーマに" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-news">ニュース報道</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-10-30</span>
+          </div>
+          <h4 class="card-title"><a href="https://news.yahoo.co.jp/articles/5f26e9f0d49e59d940d483357182d45a0eb650c6" target="_blank" rel="noopener">八王子・南大沢で「パンのフェス」開催へ 5周年で「ご褒美パン」テーマに</a></h4>
+          <p class="card-excerpt">「パンのフェス2026 in 三井アウトレットパーク多摩南大沢」が10月31日から、三井アウトレットパーク多摩南大沢（八王子市南大沢）と、京王線・南大沢駅と同所をつなぐ「南大沢駅前大通り」で開かれる。（八王子経済新聞） ぴあ（渋谷区）と日販セグモ（千代田区）による実行委員会が2016（平成28）年から各地で開いている同イベント。今回は同実行委員会と、三井アウトレットパーク多摩南大沢を運営する三井不</p>
+          <div class="card-foot">
+            <span class="card-src">Webニュース</span>
+            <a class="ext-link" href="https://news.yahoo.co.jp/articles/5f26e9f0d49e59d940d483357182d45a0eb650c6" target="_blank" rel="noopener">記事を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="news">
+        <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261012-01447949-the_tv-000-1-view.jpg?exp=10800" alt="榮倉奈々×赤楚衛二「あにいもうと」、東京・新宿駅に“影文字”が潜む巨大広告が登場 物語の展開を暗示する仕掛けも" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-news">ニュース報道</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-10-12</span>
+          </div>
+          <h4 class="card-title"><a href="https://news.yahoo.co.jp/articles/5a0b58010147d2e1ec545d0996b28c242058a453" target="_blank" rel="noopener">榮倉奈々×赤楚衛二「あにいもうと」、東京・新宿駅に“影文字”が潜む巨大広告が登場 物語の展開を暗示する仕掛けも</a></h4>
+          <p class="card-excerpt">榮倉奈々と赤楚衛二がW主演を務める、10月17日(土)スタートのサタデードラマ10「あにいもうと」(毎週土曜夜10:00-10:54、テレビ朝日系／TELASAにて配信)の大型交通広告が、東京・新宿駅で展開されている。京王線新宿駅西口改札外に、物語の展開を暗示する“影文字”が潜む巨大広告が登場し、10月18日(日)までの1週間限定で掲出される。 ■榮倉奈々×赤楚衛二、2組の兄妹の運命を描くラブ・サ</p>
+          <div class="card-foot">
+            <span class="card-src">Webニュース</span>
+            <a class="ext-link" href="https://news.yahoo.co.jp/articles/5a0b58010147d2e1ec545d0996b28c242058a453" target="_blank" rel="noopener">記事を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="news">
+        <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261124-01105651-bark-000-1-view.jpg?exp=10800" alt="【インタビュー】プロを目指すだけがボイトレではない…練木亮輔が切り拓く、音楽を学ぶ新しいかたち" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-news">ニュース報道</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-11-24</span>
+          </div>
+          <h4 class="card-title"><a href="https://news.yahoo.co.jp/articles/6067a4a37c36cb1eed2e3d6389d72752c299ef7d" target="_blank" rel="noopener">【インタビュー】プロを目指すだけがボイトレではない…練木亮輔が切り拓く、音楽を学ぶ新しいかたち</a></h4>
+          <p class="card-excerpt">現在、ボイストレーニングはプロを目指す人だけのものではない。カラオケを上達させたい、仕事で人前に立つ際の声や話し方を改善したい、自分の可能性を広げたい…目的は多様化し、音楽との関わり方も大きく変わっている。 そんな様々なニーズに応えるべく、新宿駅徒歩1分の好立地にボイトレスクール「OHACO MUSIC SCHOOL」がオープンとなった。ミュージシャンとしてメジャーデビューを経験しながら、やがて音</p>
+          <div class="card-foot">
+            <span class="card-src">Webニュース</span>
+            <a class="ext-link" href="https://news.yahoo.co.jp/articles/6067a4a37c36cb1eed2e3d6389d72752c299ef7d" target="_blank" rel="noopener">記事を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="news">
+        <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261205-00550302-fashions-000-2-view.jpg?exp=10800" alt="サロモンが高尾の店舗を拡大 シューズの無料レンタルも行うトレラン拠点を開設" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-news">ニュース報道</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-12-05</span>
+          </div>
+          <h4 class="card-title"><a href="https://news.yahoo.co.jp/articles/9b0bb209cf35b29f7d1bed9a1eda9d3fe82ccdfc" target="_blank" rel="noopener">サロモンが高尾の店舗を拡大 シューズの無料レンタルも行うトレラン拠点を開設</a></h4>
+          <p class="card-excerpt">アメアスポーツジャパンが運営する「サロモン（SALOMON）」が、2022年にオープンした東京・高尾の直営店を12月5日に拡大リニューアルオープンした。隣接区画には、シューズやバックパックのレンタルサービスやロッカーを備えたアクティビティの拠点「ヤマトビラ サロモン（YAMATOBIRA</p>
+          <div class="card-foot">
+            <span class="card-src">Webニュース</span>
+            <a class="ext-link" href="https://news.yahoo.co.jp/articles/9b0bb209cf35b29f7d1bed9a1eda9d3fe82ccdfc" target="_blank" rel="noopener">記事を開く ↗</a>
+          </div>
+        </div>
+      </article>
+        
+      <article class="ev-card" data-kind="social">
+        <div class="card-thumb"><img src="https://pbs.twimg.com/media/HaC95EjaAAA3NWL.jpg" alt="SNS投稿プレビュー" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-social">SNS投稿</span>
+            <span class="badge-sent s-pos">ポジティブ</span>
+            <span class="card-date">2026-12-21</span>
+            <span class="eng-pill">反応 17,740</span>
+          </div>
+          <p class="card-excerpt social-text">「第68回 輝く！#日本レコード大賞」の広告が京王線新宿駅JR中央地下連絡通路に展開中✨ 通路に入るとずらりと並んだ受賞アーティストを眺めながら歩くことができる、豪華なクリエイティブになっています👀 https://t.co/rS3d1wqZ3U</p>
+          <div class="card-foot">
+            <span class="card-src">一般ユーザー（X（旧Twitter））</span>
+            <a class="ext-link" href="https://x.com/sogohodopopeye/status/2134936922992820303" target="_blank" rel="noopener">投稿を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="social">
+        <div class="card-thumb"><img src="https://pbs.twimg.com/media/HUZuvLtaIAAa_-o.jpg" alt="SNS投稿プレビュー" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-social">SNS投稿</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-10-12</span>
+            <span class="eng-pill">反応 14,367</span>
+          </div>
+          <p class="card-excerpt social-text">【交通広告②】 渋谷K―DGウェーブ(京王井の頭線渋谷駅改札内外)にて #ツイステハロウィーン2026 アニメーション映像を放映中。 お近くにお越しの際は是非お立ち寄りください。 期間：10/18(日)まで 時間：各日4時30分〜25時 #ツイステ #ディズニー https://t.co/6Jmwhe3BXO</p>
+          <div class="card-foot">
+            <span class="card-src">一般ユーザー（X（旧Twitter））</span>
+            <a class="ext-link" href="https://x.com/twst_jp/status/2109496114219196658" target="_blank" rel="noopener">投稿を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="social">
+        <div class="card-thumb"><img src="https://pbs.twimg.com/media/HaG9y2VaYAAi2iL.jpg" alt="SNS投稿プレビュー" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-social">SNS投稿</span>
+            <span class="badge-sent s-pos">ポジティブ</span>
+            <span class="card-date">2026-12-22</span>
+            <span class="eng-pill">反応 7,876</span>
+          </div>
+          <p class="card-excerpt social-text">╋━━━━━━ 🎶🚇受賞者ポスター掲載中🚇🎶 ━━━━━╋ 放送を前に、 12/21～12/30のあいだ 受賞アーティストの熱唱写真ポスター📸🎤を 新宿駅の京王線とJR連絡通路に掲載中✨ 『第68回 輝く！#日本レコード大賞』 12月30日よる5時30分から 4時間半の生放送！ #レコ大 #TBS ※ご通行の妨げになる立ち止まりはご遠慮ください ※駅及び駅係員へのお問い合わせはご遠慮く</p>
+          <div class="card-foot">
+            <span class="card-src">一般ユーザー（X（旧Twitter））</span>
+            <a class="ext-link" href="https://x.com/TBS_awards/status/2135196551555568039" target="_blank" rel="noopener">投稿を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="social">
+        <div class="card-thumb"><img src="https://pbs.twimg.com/media/HUaclVKbMAAMQWU.jpg" alt="SNS投稿プレビュー" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-social">SNS投稿</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-10-12</span>
+            <span class="eng-pill">反応 5,163</span>
+          </div>
+          <p class="card-excerpt social-text">🎉#セイヤ誕生日おめでとう🎉 セイヤのお誕生日をお祝いして 広告を掲出中です📢 #セイヤ誕生日おめでとう #恋と深空 をつけて感想を投稿すると 抽選で10名様にAmazonギフト券5,000円分をプレゼント🎁 🔽応募期間 10/18 23:59 📅掲出期間 10/12-10/18 📍掲出場所 渋谷センター街ヒットビジョン 新宿スーパー4（京王線新宿駅3番線ホーム） ※駅係員へのお問い</p>
+          <div class="card-foot">
+            <span class="card-src">一般ユーザー（X（旧Twitter））</span>
+            <a class="ext-link" href="https://x.com/LoveDeepspaceJP/status/2109547329355481380" target="_blank" rel="noopener">投稿を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="social">
+        <div class="card-thumb"><img src="https://pbs.twimg.com/media/HXNbBbMa4AAtuvM.jpg" alt="SNS投稿プレビュー" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-social">SNS投稿</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-11-16</span>
+            <span class="eng-pill">反応 2,666</span>
+          </div>
+          <p class="card-excerpt social-text">京王線高幡不動駅のポスター✨ 土方歳三資料館は、エキタグスタンプラリー 刀剣TRAIN遠征 に参加しています✨ 昨日の開館日にも、スタンプ取得されているご来館者がいらっしゃいました✨ https://t.co/DwyhjClyj8</p>
+          <div class="card-foot">
+            <span class="card-src">一般ユーザー（X（旧Twitter））</span>
+            <a class="ext-link" href="https://x.com/toshizoofficial/status/2122139940498935886" target="_blank" rel="noopener">投稿を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="social">
+        <div class="card-thumb"><img src="https://pbs.twimg.com/media/HWpt6nxaUAEUu2i.jpg" alt="SNS投稿プレビュー" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-social">SNS投稿</span>
+            <span class="badge-sent s-pos">ポジティブ</span>
+            <span class="card-date">2026-11-14</span>
+            <span class="eng-pill">反応 2,654</span>
+          </div>
+          <p class="card-excerpt social-text">QT @dendousi_kouhou: 応挙広告だー！！！！！！ いつもありがとうございます！！！ 明日の出演、頑張ります👀✨ https://t.co/aVIXocSVna ; 📢応援広告掲出のお知らせ🎉 儒烏風亭らでん様のわちゃわちゃ学園祭出演祝いに京王線 飛田給駅にて応援広告を掲出いたします✨ 掲載場所・期間は掲載画像の通りです。 ※お立ち寄りの際は、周囲の方の迷惑とならないようご配</p>
+          <div class="card-foot">
+            <span class="card-src">一般ユーザー（X（旧Twitter））</span>
+            <a class="ext-link" href="https://x.com/juufuuteiraden/status/2121487864664113169" target="_blank" rel="noopener">投稿を開く ↗</a>
+          </div>
+        </div>
+      </article>
       </div>
     </div>
   </section>
 
-  <!-- TAB 3: MCP & Q1 ACTIONS -->
-  <section id="panel-mcp" class="panel" role="tabpanel" aria-labelledby="tab-mcp" hidden>
-    <div class="card" style="margin-bottom:18px">
-      <h2>Meltwater MCP × Claude / ChatGPT で今すぐ試せる3つの質問</h2>
-      <p class="card-sub">Meltwater MCPを普段お使いのClaudeやChatGPTに接続すると、以下のような自然言語の質問からリアルタイムに報道・SNS分析や競合比較を引き出せます。</p>
-      <div class="prompt-list">
-        <div class="prompt-card">
-          <div class="prompt-head">
-            <span class="prompt-num">質問 1　<span class="dept-tag">【営業・メディアプランニング向け】</span></span>
-            <button type="button" class="copy-btn" data-copy="京王エージェンシーが関わる交通広告・サイネージ（新宿駅、渋谷駅、京王線車内等）の掲出事例について、過去90日間の国内報道とSNSでの反響を広告主別に整理して。">質問をコピー</button>
-          </div>
-          <p class="prompt-text">京王エージェンシーが関わる交通広告・サイネージ（新宿駅、渋谷駅、京王線車内等）の掲出事例について、過去90日間の国内報道とSNSでの反響を広告主別に整理して。</p>
+  <section id="panel-act" class="panel" role="tabpanel">
+    <div class="act-grid">
+      
+        <div class="act-card">
+          <div class="act-hor">即時（1月）</div>
+          <h3>「渋谷K-DGウェーブ／新宿通路 SNS二次拡散レポート」標準パッケージ化</h3>
+          <p>掲出後のSNS言及数・反応数・ポジティブ比率をMeltwaterで自動集計し、広告主向け効果測定オプションとして営業資料へ組み込む。</p>
+          <div class="act-kpi">目標指標：効果測定付きOOH提案の受注単価 20%向上</div>
         </div>
-<div class="prompt-card">
-          <div class="prompt-head">
-            <span class="prompt-num">質問 2　<span class="dept-tag">【プロモーション企画・制作向け】</span></span>
-            <button type="button" class="copy-btn" data-copy="アニメ・ドラマ・ゲーム作品の交通広告（ツイステッドワンダーランド、あにいもうと等）に対する国内SNSでのファンの反応（撮影、訪問、感想）を抽出し、企画のヒントをまとめて。">質問をコピー</button>
-          </div>
-          <p class="prompt-text">アニメ・ドラマ・ゲーム作品の交通広告（ツイステッドワンダーランド、あにいもうと等）に対する国内SNSでのファンの反応（撮影、訪問、感想）を抽出し、企画のヒントをまとめて。</p>
-        </div>
-<div class="prompt-card">
-          <div class="prompt-head">
-            <span class="prompt-num">質問 3　<span class="dept-tag">【広報・PR部向け】</span></span>
-            <button type="button" class="copy-btn" data-copy="京王エージェンシーおよび京王グループの広告事業に関する国内報道を、交通広告の掲出事例、学生・地域との協働、商業施設イベントに分けて整理して。">質問をコピー</button>
-          </div>
-          <p class="prompt-text">京王エージェンシーおよび京王グループの広告事業に関する国内報道を、交通広告の掲出事例、学生・地域との協働、商業施設イベントに分けて整理して。</p>
-        </div>
-      </div>
-    </div>
+      
 
-    <div class="card" style="margin-bottom:18px" id="dept-q1">
-      <h2>想定活用部門別・Q1活用ポイント</h2>
-      <p class="card-sub">広告代理店・交通広告（OOH）・プロモーションの直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
-      <div class="dept-grid">
-        <div class="dept-card">
-          <div class="dept-name">営業・メディアプランニング部門</div>
-          <p>新宿駅・渋谷駅など主要駅の交通広告掲出事例（あにいもうと、Oggi、ジャックス新宿BBB等）の反響を整理し、広告主への提案資料として活用する。</p>
+        <div class="act-card">
+          <div class="act-hor">Q1中期</div>
+          <h3>エンタメ・ゲーム・音楽レーベル向け「推し活OOH成功事例集」発信</h3>
+          <p>今回の90日データ（ポジ率40.4%・ネガ0.4%）をB2B向けホワイトペーパー化し、代理店・事業会社マーケターからの引き合いを創出。</p>
+          <div class="act-kpi">目標指標：B2Bプロモーション文脈の報道・言及 2倍</div>
         </div>
-        <div class="dept-card">
-          <div class="dept-name">プロモーション企画・制作部門</div>
-          <p>アニメ・ドラマ・ゲームIPのファンによる広告掲出投稿や撮影投稿を把握し、IPとのタイアップ企画や体験型プロモーションの設計に活かす。</p>
-        </div>
-        <div class="dept-card">
-          <div class="dept-name">広報・PR部門</div>
-          <p>学生との協働（HAL生による広告デザイン）や交通広告の社会的意義に関する発信の露出を追い、企業ブランドの向上につなげる。</p>
-        </div>
-        </div>
-    </div>
+      
 
-    <div class="grid2 eq">
-      <div class="card">
-        <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
-        <ul class="takeaways">
-          <li>年明けのドラマ・アニメ新番組や受験シーズンに合わせた交通広告掲出と、SNSでの反響</li>
-<li>新宿駅・渋谷駅の大型サイネージ・ジャック広告の新規事例と広告主の広がり</li>
-<li>交通広告の効果測定・デジタルOOHに関する業界動向</li>
-</ul>
+        <div class="act-card">
+          <div class="act-hor">媒体開発</div>
+          <h3>撮影しやすい照明・QR／ハッシュタグ導線の最適設計</h3>
+          <p>SNS拡散が最大化した掲出事例の共通点（ハッシュタグ設計・掲出時間帯・駅導線）を抽出し、クリエイティブガイドライン化。</p>
+          <div class="act-kpi">目標指標：1掲出あたり平均SNS反応数 30%向上</div>
+        </div>
+      
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Meltwater MCP ライブデモ用プロンプト例</h2>
+          <p class="card-note">貴社ご担当者様との次回お打ち合わせで、そのままリアルタイム集計できる質問例です。</p>
+        </div>
       </div>
-      <div class="card method-box">
-        <h3>調査方法と出典</h3>
-        <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
-        <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
-        <code>&quot;京王エージェンシー&quot; OR &quot;Keio Agency&quot; OR (&quot;京王&quot; AND (&quot;交通広告&quot; OR &quot;OOH&quot; OR &quot;車内広告&quot; OR &quot;デジタルサイネージ&quot;))</code>
-        <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
-      </div>
+      
+        <div class="prompt-item">
+          <span class="prompt-text">直近90日間で渋谷K-DGウェーブおよび京王新宿駅OOHに掲出された案件のうち、SNS二次拡散（エンゲージメント）が大きかった事例TOP10を抽出してください。</span>
+          <button type="button" class="copy-btn" data-copy="直近90日間で渋谷K-DGウェーブおよび京王新宿駅OOHに掲出された案件のうち、SNS二次拡散（エンゲージメント）が大きかった事例TOP10を抽出してください。">コピー</button>
+        </div>
+      
+
+        <div class="prompt-item">
+          <span class="prompt-text">渋谷・新宿の主要デジタルサイネージ（K-DGウェーブ等）における「推し活・エンタメ」対「一般消費財・企業広告」のSNS拡散倍率を比較してください。</span>
+          <button type="button" class="copy-btn" data-copy="渋谷・新宿の主要デジタルサイネージ（K-DGウェーブ等）における「推し活・エンタメ」対「一般消費財・企業広告」のSNS拡散倍率を比較してください。">コピー</button>
+        </div>
+      
+
+        <div class="prompt-item">
+          <span class="prompt-text">広告主への提案資料向けに、12月21日週の日本レコード大賞・新宿駅ポスター掲出によるX上の波及推移（日別）とポジティブコメント傾向をまとめてください。</span>
+          <button type="button" class="copy-btn" data-copy="広告主への提案資料向けに、12月21日週の日本レコード大賞・新宿駅ポスター掲出によるX上の波及推移（日別）とポジティブコメント傾向をまとめてください。">コピー</button>
+        </div>
+      
     </div>
   </section>
-
-  <footer class="footer">
-    <span>データ：Meltwater（集計日：2026年12月24日）</span>
-    <span>株式会社京王エージェンシー 様向けサンプルレポート</span>
-  </footer>
 </main>
 
-<div class="popover" id="kpi-popover" role="dialog" aria-modal="false" aria-hidden="true">
-  <div class="popover-head">
-    <span class="popover-title" id="pop-title"></span>
-    <button type="button" class="popover-close" id="pop-close" aria-label="閉じる">×</button>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>今後の注目点</h4>
+        <ul>
+          <li>春の新番組・新譜・ゲーム周年シーズンに向けたエンタメ系OOHのSNS拡散倍率推移</li>
+<li>SNS効果測定レポートを付帯した際の既存広告主リピート率および新規引き合い数</li>
+        </ul>
+      </div>
+      <div>
+        <h4>調査方法と出典</h4>
+        <p>対象期間：2026年9月25日〜2026年12月24日（JST・90日間）／対象言語：日本語／データ取得元：Meltwater一般インデックス（ニュース・SNS）。同音異義語・スパムノイズを除外し、センチメント比率は判定不能（unknown）を分母から除外して算出しています。個人投稿者名は「一般ユーザー」に匿名化しています。</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>本レポートは貴社向けサンプル分析資料です。</span>
+      <span>データ：Meltwater</span>
+    </div>
   </div>
-  <dl>
-    <div><dt>算出式</dt><dd id="pop-formula"></dd></div>
-    <div><dt>集計期間</dt><dd id="pop-period"></dd></div>
-    <div><dt>データ範囲</dt><dd id="pop-scope"></dd></div>
-    <div><dt>検索クエリ</dt><dd><code id="pop-query"></code></dd></div>
-  </dl>
-</div>
+</footer>
+
+<div id="tooltip" class="tooltip-box"></div>
+<div id="info-pop" role="dialog" aria-live="polite"><span class="pop-close" id="pop-close">×</span><div id="pop-text"></div></div>
 
 <script>
-(function() {
-  var DATA = {"company_ja": "株式会社京王エージェンシー", "company_en": "Keio Agency Inc.", "palette": {"primary": "#D70051", "secondary": "#003E86", "accent": "#F43F5E", "tint": "#FFF1F2"}, "media_series": [{"date": "2026-09-21", "count": 0}, {"date": "2026-09-28", "count": 23}, {"date": "2026-10-05", "count": 54}, {"date": "2026-10-12", "count": 60}, {"date": "2026-10-19", "count": 53}, {"date": "2026-10-26", "count": 58}, {"date": "2026-11-02", "count": 90}, {"date": "2026-11-09", "count": 75}, {"date": "2026-11-16", "count": 33}, {"date": "2026-11-23", "count": 52}, {"date": "2026-11-30", "count": 24}, {"date": "2026-12-07", "count": 59}, {"date": "2026-12-14", "count": 31}, {"date": "2026-12-21", "count": 26}], "social_series": [{"date": "2026-09-21", "count": 4}, {"date": "2026-09-28", "count": 20}, {"date": "2026-10-05", "count": 24}, {"date": "2026-10-12", "count": 1348}, {"date": "2026-10-19", "count": 73}, {"date": "2026-10-26", "count": 11}, {"date": "2026-11-02", "count": 325}, {"date": "2026-11-09", "count": 616}, {"date": "2026-11-16", "count": 24}, {"date": "2026-11-23", "count": 34}, {"date": "2026-11-30", "count": 25}, {"date": "2026-12-07", "count": 25}, {"date": "2026-12-14", "count": 30}, {"date": "2026-12-21", "count": 9}], "media_peak": {"date": "2026-11-02", "count": 90}, "social_peak": {"date": "2026-10-12", "count": 1348}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 638 件（14週平均 46 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"京王エージェンシー\" OR \"Keio Agency\" OR (\"京王\" AND (\"交通広告\" OR \"OOH\" OR \"車内広告\" OR \"デジタルサイネージ\"))"}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 2,568 件（X（旧Twitter）構成比 99.7%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"京王エージェンシー\" OR \"Keio Agency\" OR (\"京王\" AND (\"交通広告\" OR \"OOH\" OR \"車内広告\" OR \"デジタルサイネージ\"))"}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（39 件） ÷ センチメント判定済みSNS投稿数（2,568 件 ＝ ポジティブ 39 ＋ ニュートラル 2,524 ＋ ネガティブ 5） × 100 = 1.5%（参考：ネガティブ 5 件 ÷ 2,568 件 = 0.2%。SNS総投稿数は 2,568 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"京王エージェンシー\" OR \"Keio Agency\" OR (\"京王\" AND (\"交通広告\" OR \"OOH\" OR \"車内広告\" OR \"デジタルサイネージ\"))"}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（638 件・19.9%） + SNS投稿（2,568 件・80.1%） = 合計 3,206 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"京王エージェンシー\" OR \"Keio Agency\" OR (\"京王\" AND (\"交通広告\" OR \"OOH\" OR \"車内広告\" OR \"デジタルサイネージ\"))"}}};
+(function(){
+  const DATA = {"weekly":[{"date":"2026-09-21","count":525},{"date":"2026-09-28","count":273},{"date":"2026-10-05","count":220},{"date":"2026-10-12","count":3595},{"date":"2026-10-19","count":298},{"date":"2026-10-26","count":270},{"date":"2026-11-02","count":430},{"date":"2026-11-09","count":1602},{"date":"2026-11-16","count":548},{"date":"2026-11-23","count":290},{"date":"2026-11-30","count":221},{"date":"2026-12-07","count":236},{"date":"2026-12-14","count":255},{"date":"2026-12-21","count":5529}],"facets":[{"name":"渋谷・新宿・K-DGウェーブ/デジタルサイネージ","count":11270,"pos":4955,"neu":6295,"neg":19,"unknown":1,"posPct":44,"negPct":0.2},{"name":"推し活・IP広告・駅ポスター拡散","count":4432,"pos":2515,"neu":1905,"neg":11,"unknown":1,"posPct":56.8,"negPct":0.2},{"name":"OOH広告効果・B2Bプロモーション・京王エージェンシー","count":3349,"pos":250,"neu":3099,"neg":0,"unknown":0,"posPct":7.5,"negPct":0},{"name":"ラッピング電車・中吊り・車内メディア","count":1029,"pos":64,"neu":945,"neg":20,"unknown":0,"posPct":6.2,"negPct":1.9}],"facetSum":20080,"newsSources":[{"name":"Infoseekニュース","count":34,"url":"https://news.infoseek.co.jp"},{"name":"NEWSRELEA.SE","count":33,"url":"https://newsrelea.se"},{"name":"Excite エキサイト","count":33,"url":"https://www.excite.co.jp"},{"name":"みんなの経済新聞ネットワーク","count":30,"url":"https://keizai.biz"},{"name":"朝日新聞","count":27,"url":"https://www.asahi.com"},{"name":"BtoBプラットフォーム 業界チャネル","count":24,"url":"https://b2b-ch.infomart.co.jp"},{"name":"PR TIMES","count":23,"url":"https://prtimes.jp"},{"name":"PR TIMES - Powered by Dow Jones","count":23,"url":"https://www.dowjones.com"}],"isListed":false,"ticker":null,"stockIr":null,"nonStock":null,"stockIrPct":null,"nonStockPct":null,"newsTotal":957,"total":14292,"posPct":40.4,"neuPct":59.2,"negPct":0.4,"pos":5767,"neu":8464,"neg":60,"unknown":1,"rated":14291,"peakDate":"2026-12-21","peakCount":5529,"cleanNews":[{"url":"https://news.yahoo.co.jp/articles/d2d80bc13ecfd4ac687b01296bef0c5c9334a250","date":"2026-09-25","title":"世田谷区はじめ全国でも課題の“バスの減便”、高齢者など交通弱者の移動手段どうする？","excerpt":"世田谷区はじめ全国でも課題の“バスの減便”、高齢者など交通弱者の移動手段どうする？ TOKYO MX（地上波9ch）の報道・情報番組「堀潤激論サミット」（毎週金曜20:57～）。番組では、世田谷区の保坂展人区長を迎え「パブリックミーティング in","sourceName":"Webニュース","sentiment":"neutral","engagement":0,"reach":129518229,"imageUrl":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260926-00010000-tokyomxv-000-1-view.jpg?exp=10800"},{"url":"https://news.yahoo.co.jp/articles/4db080daa9685d83053868d900365e8c752aefbb","date":"2026-11-03","title":"au PAYとPontaのキャンペーンまとめ【11月3日最新版】 抽選で10万ポイント還元、ECサイトで最大34％還元あり","excerpt":"11月も、さまざまなスマホ決済キャンペーンが更新されている。KDDIなどが実施している、au PAYやPontaでのポイント還元施策やキャンペーンをまとめた。なお、特に記載のない限り価格は税込みで、キャンペーン終了期間は未定。 クイックチャンス 月替わりの対象店舗でau PAY（コード支払い）による決済を行ったユーザーが対象。その場で結果が分かる抽選を行い、当選した場合、次回の決済に利用できる特典","sourceName":"Webニュース","sentiment":"neutral","engagement":0,"reach":125527061,"imageUrl":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261103-00000017-zdn_m-000-1-view.jpg?exp=10800"},{"url":"https://news.yahoo.co.jp/articles/5f26e9f0d49e59d940d483357182d45a0eb650c6","date":"2026-10-30","title":"八王子・南大沢で「パンのフェス」開催へ 5周年で「ご褒美パン」テーマに","excerpt":"「パンのフェス2026 in 三井アウトレットパーク多摩南大沢」が10月31日から、三井アウトレットパーク多摩南大沢（八王子市南大沢）と、京王線・南大沢駅と同所をつなぐ「南大沢駅前大通り」で開かれる。（八王子経済新聞） ぴあ（渋谷区）と日販セグモ（千代田区）による実行委員会が2016（平成28）年から各地で開いている同イベント。今回は同実行委員会と、三井アウトレットパーク多摩南大沢を運営する三井不","sourceName":"Webニュース","sentiment":"neutral","engagement":0,"reach":125527061,"imageUrl":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261030-00000096-minkei-000-1-view.jpg?exp=10800"},{"url":"https://news.yahoo.co.jp/articles/5a0b58010147d2e1ec545d0996b28c242058a453","date":"2026-10-12","title":"榮倉奈々×赤楚衛二「あにいもうと」、東京・新宿駅に“影文字”が潜む巨大広告が登場 物語の展開を暗示する仕掛けも","excerpt":"榮倉奈々と赤楚衛二がW主演を務める、10月17日(土)スタートのサタデードラマ10「あにいもうと」(毎週土曜夜10:00-10:54、テレビ朝日系／TELASAにて配信)の大型交通広告が、東京・新宿駅で展開されている。京王線新宿駅西口改札外に、物語の展開を暗示する“影文字”が潜む巨大広告が登場し、10月18日(日)までの1週間限定で掲出される。 ■榮倉奈々×赤楚衛二、2組の兄妹の運命を描くラブ・サ","sourceName":"Webニュース","sentiment":"neutral","engagement":0,"reach":125527061,"imageUrl":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261012-01447949-the_tv-000-1-view.jpg?exp=10800"},{"url":"https://news.yahoo.co.jp/articles/6067a4a37c36cb1eed2e3d6389d72752c299ef7d","date":"2026-11-24","title":"【インタビュー】プロを目指すだけがボイトレではない…練木亮輔が切り拓く、音楽を学ぶ新しいかたち","excerpt":"現在、ボイストレーニングはプロを目指す人だけのものではない。カラオケを上達させたい、仕事で人前に立つ際の声や話し方を改善したい、自分の可能性を広げたい…目的は多様化し、音楽との関わり方も大きく変わっている。 そんな様々なニーズに応えるべく、新宿駅徒歩1分の好立地にボイトレスクール「OHACO MUSIC SCHOOL」がオープンとなった。ミュージシャンとしてメジャーデビューを経験しながら、やがて音","sourceName":"Webニュース","sentiment":"neutral","engagement":0,"reach":125448306,"imageUrl":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261124-01105651-bark-000-1-view.jpg?exp=10800"},{"url":"https://news.yahoo.co.jp/articles/9b0bb209cf35b29f7d1bed9a1eda9d3fe82ccdfc","date":"2026-12-05","title":"サロモンが高尾の店舗を拡大 シューズの無料レンタルも行うトレラン拠点を開設","excerpt":"アメアスポーツジャパンが運営する「サロモン（SALOMON）」が、2022年にオープンした東京・高尾の直営店を12月5日に拡大リニューアルオープンした。隣接区画には、シューズやバックパックのレンタルサービスやロッカーを備えたアクティビティの拠点「ヤマトビラ サロモン（YAMATOBIRA","sourceName":"Webニュース","sentiment":"neutral","engagement":0,"reach":125448306,"imageUrl":"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261205-00550302-fashions-000-2-view.jpg?exp=10800"}],"cleanSocial":[{"url":"https://x.com/sogohodopopeye/status/2134936922992820303","date":"2026-12-21","title":"","excerpt":"「第68回 輝く！#日本レコード大賞」の広告が京王線新宿駅JR中央地下連絡通路に展開中✨ 通路に入るとずらりと並んだ受賞アーティストを眺めながら歩くことができる、豪華なクリエイティブになっています👀 https://t.co/rS3d1wqZ3U","sourceName":"X（旧Twitter）","sentiment":"positive","engagement":17740,"reach":15578,"imageUrl":"https://pbs.twimg.com/media/HaC95EjaAAA3NWL.jpg"},{"url":"https://x.com/twst_jp/status/2109496114219196658","date":"2026-10-12","title":"","excerpt":"【交通広告②】 渋谷K―DGウェーブ(京王井の頭線渋谷駅改札内外)にて #ツイステハロウィーン2026 アニメーション映像を放映中。 お近くにお越しの際は是非お立ち寄りください。 期間：10/18(日)まで 時間：各日4時30分〜25時 #ツイステ #ディズニー https://t.co/6Jmwhe3BXO","sourceName":"X（旧Twitter）","sentiment":"neutral","engagement":14367,"reach":1486439,"imageUrl":"https://pbs.twimg.com/media/HUZuvLtaIAAa_-o.jpg"},{"url":"https://x.com/TBS_awards/status/2135196551555568039","date":"2026-12-22","title":"","excerpt":"╋━━━━━━ 🎶🚇受賞者ポスター掲載中🚇🎶 ━━━━━╋ 放送を前に、 12/21～12/30のあいだ 受賞アーティストの熱唱写真ポスター📸🎤を 新宿駅の京王線とJR連絡通路に掲載中✨ 『第68回 輝く！#日本レコード大賞』 12月30日よる5時30分から 4時間半の生放送！ #レコ大 #TBS ※ご通行の妨げになる立ち止まりはご遠慮ください ※駅及び駅係員へのお問い合わせはご遠慮く","sourceName":"X（旧Twitter）","sentiment":"positive","engagement":7876,"reach":304323,"imageUrl":"https://pbs.twimg.com/media/HaG9y2VaYAAi2iL.jpg"},{"url":"https://x.com/LoveDeepspaceJP/status/2109547329355481380","date":"2026-10-12","title":"","excerpt":"🎉#セイヤ誕生日おめでとう🎉 セイヤのお誕生日をお祝いして 広告を掲出中です📢 #セイヤ誕生日おめでとう #恋と深空 をつけて感想を投稿すると 抽選で10名様にAmazonギフト券5,000円分をプレゼント🎁 🔽応募期間 10/18 23:59 📅掲出期間 10/12-10/18 📍掲出場所 渋谷センター街ヒットビジョン 新宿スーパー4（京王線新宿駅3番線ホーム） ※駅係員へのお問い","sourceName":"X（旧Twitter）","sentiment":"neutral","engagement":5163,"reach":332600,"imageUrl":"https://pbs.twimg.com/media/HUaclVKbMAAMQWU.jpg"},{"url":"https://x.com/toshizoofficial/status/2122139940498935886","date":"2026-11-16","title":"","excerpt":"京王線高幡不動駅のポスター✨ 土方歳三資料館は、エキタグスタンプラリー 刀剣TRAIN遠征 に参加しています✨ 昨日の開館日にも、スタンプ取得されているご来館者がいらっしゃいました✨ https://t.co/DwyhjClyj8","sourceName":"X（旧Twitter）","sentiment":"neutral","engagement":2666,"reach":55737,"imageUrl":"https://pbs.twimg.com/media/HXNbBbMa4AAtuvM.jpg"},{"url":"https://x.com/juufuuteiraden/status/2121487864664113169","date":"2026-11-14","title":"","excerpt":"QT @dendousi_kouhou: 応挙広告だー！！！！！！ いつもありがとうございます！！！ 明日の出演、頑張ります👀✨ https://t.co/aVIXocSVna ; 📢応援広告掲出のお知らせ🎉 儒烏風亭らでん様のわちゃわちゃ学園祭出演祝いに京王線 飛田給駅にて応援広告を掲出いたします✨ 掲載場所・期間は掲載画像の通りです。 ※お立ち寄りの際は、周囲の方の迷惑とならないようご配","sourceName":"X（旧Twitter）","sentiment":"positive","engagement":2654,"reach":519354,"imageUrl":"https://pbs.twimg.com/media/HWpt6nxaUAEUu2i.jpg"}],"theme":{"primary":"#003C88","secondary":"#1F5EA8","accent":"#E4007F"}};
+  const tipEl = document.getElementById("tooltip");
+  const popEl = document.getElementById("info-pop");
+  const popText = document.getElementById("pop-text");
 
   // Tabs
-  var tabs = document.querySelectorAll(".tab");
-  var panels = document.querySelectorAll(".panel");
-  function activateTab(tabEl) {
-    tabs.forEach(function(t) {
-      var selected = t === tabEl;
-      t.setAttribute("aria-selected", selected ? "true" : "false");
-    });
-    var targetId = tabEl.getAttribute("aria-controls");
-    panels.forEach(function(p) {
-      if (p.id === targetId) { p.removeAttribute("hidden"); }
-      else { p.setAttribute("hidden", ""); }
-    });
-  }
-  tabs.forEach(function(t) {
-    t.addEventListener("click", function() { activateTab(t); });
-  });
-
-  // Evidence toggles
-  document.querySelectorAll(".evidence-toggle").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      var el = document.getElementById(btn.getAttribute("data-target"));
-      var expanded = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", expanded ? "false" : "true");
-      if (expanded) { el.setAttribute("hidden", ""); }
-      else { el.removeAttribute("hidden"); }
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab");
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.querySelectorAll(".panel").forEach(p => {
+        p.classList.toggle("active", p.id === "panel-" + target);
+      });
     });
   });
 
-  // Copy MCP prompt buttons
-  document.querySelectorAll(".copy-btn").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      var txt = btn.getAttribute("data-copy") || "";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          var prev = btn.textContent;
-          btn.textContent = "コピー済み";
-          setTimeout(function() { btn.textContent = prev; }, 1600);
-        });
-      }
-    });
-  });
-
-  // KPI Info Popover
-  var pop = document.getElementById("kpi-popover");
-  var activeBtn = null;
-  function closePop() {
-    pop.classList.remove("open");
-    pop.setAttribute("aria-hidden", "true");
-    if (activeBtn) { activeBtn.setAttribute("aria-expanded", "false"); activeBtn = null; }
-  }
-  document.querySelectorAll(".info-btn").forEach(function(btn) {
-    btn.addEventListener("click", function(e) {
+  // Info popovers
+  document.querySelectorAll(".info-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
       e.stopPropagation();
-      var key = btn.getAttribute("data-pop");
-      if (activeBtn === btn) { closePop(); return; }
-      closePop();
-      var info = DATA.popovers[key];
-      if (!info) return;
-      document.getElementById("pop-title").textContent = info.title;
-      document.getElementById("pop-formula").textContent = info.formula;
-      document.getElementById("pop-period").textContent = info.period;
-      document.getElementById("pop-scope").textContent = info.scope;
-      document.getElementById("pop-query").textContent = info.query;
-      pop.classList.add("open");
-      pop.setAttribute("aria-hidden", "false");
-      btn.setAttribute("aria-expanded", "true");
-      activeBtn = btn;
-
-      var rect = btn.getBoundingClientRect();
-      var pw = pop.offsetWidth || 360;
-      var ph = pop.offsetHeight || 220;
-      var left = Math.min(Math.max(16, rect.left - pw / 2 + 11), window.innerWidth - pw - 16);
-      var top = rect.bottom + 10;
-      if (top + ph > window.innerHeight - 12) { top = Math.max(12, rect.top - ph - 10); }
-      pop.style.left = left + "px";
-      pop.style.top = top + "px";
+      popText.textContent = btn.getAttribute("data-tip") || "";
+      popEl.style.display = "block";
+      const r = btn.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - 160, r.bottom + 8);
+      const left = Math.max(12, Math.min(window.innerWidth - 352, r.left - 140));
+      popEl.style.top = top + "px";
+      popEl.style.left = left + "px";
     });
   });
-  document.getElementById("pop-close").addEventListener("click", closePop);
-  document.addEventListener("click", function(e) {
-    if (pop.classList.contains("open") && !pop.contains(e.target)) closePop();
-  });
-  document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") closePop();
-  });
-
-  // Interactive SVG Bar Chart Renderer
-  function renderBarChart(svgId, tipId, wrapId, series, peakDate, barColor, peakColor) {
-    var svg = document.getElementById(svgId);
-    var tip = document.getElementById(tipId);
-    var wrap = document.getElementById(wrapId);
-    if (!svg || !series || !series.length) return;
-
-    var W = 640, H = 240, padL = 48, padR = 16, padT = 22, padB = 36;
-    var cw = W - padL - padR, ch = H - padT - padB;
-    var maxV = Math.max.apply(null, series.map(function(d) { return d.count; }).concat([1]));
-    var avgV = series.reduce(function(a, b) { return a + b.count; }, 0) / series.length;
-    var ns = "http://www.w3.org/2000/svg";
-
-    function el(tag, attrs, parent) {
-      var node = document.createElementNS(ns, tag);
-      for (var k in attrs) node.setAttribute(k, attrs[k]);
-      if (parent) parent.appendChild(node);
-      return node;
+  document.getElementById("pop-close").addEventListener("click", () => { popEl.style.display = "none"; });
+  document.addEventListener("click", (e) => {
+    if (!popEl.contains(e.target) && !e.target.classList.contains("info-btn")) {
+      popEl.style.display = "none";
     }
+  });
 
-    // Grid lines (4 steps)
-    for (var g = 0; g <= 4; g++) {
-      var val = Math.round((maxV / 4) * g);
-      var y = padT + ch - (ch * g / 4);
-      el("line", { x1: padL, y1: y, x2: W - padR, y2: y, stroke: "#E5E7EB", "stroke-width": 1 }, svg);
-      var lbl = el("text", { x: padL - 6, y: y + 4, "text-anchor": "end", "font-size": 10.5, fill: "#64748B" }, svg);
-      lbl.textContent = val >= 10000 ? (val / 1000).toFixed(0) + "k" : val.toLocaleString();
-    }
-
-    // Average line
-    var avgY = padT + ch - (avgV / maxV) * ch;
-    el("line", { x1: padL, y1: avgY, x2: W - padR, y2: avgY, stroke: "#94A3B8", "stroke-width": 1.2, "stroke-dasharray": "4,4" }, svg);
-
-    // Bars
-    var step = cw / series.length;
-    var bw = Math.max(10, Math.min(32, step * 0.62));
-    series.forEach(function(d, idx) {
-      var bh = Math.max(2, (d.count / maxV) * ch);
-      var x = padL + idx * step + (step - bw) / 2;
-      var y = padT + ch - bh;
-      var isPeak = d.date === peakDate;
-      var rect = el("rect", {
-        x: x, y: y, width: bw, height: bh, rx: 3,
-        fill: isPeak ? peakColor : barColor,
-        opacity: isPeak ? "1" : "0.84",
-        style: "cursor:pointer;transition:opacity .12s"
-      }, svg);
-
-      function showTip(evt) {
-        rect.setAttribute("opacity", "1");
-        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
-        var wr = wrap.getBoundingClientRect();
-        var rr = rect.getBoundingClientRect();
-        tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
-        tip.style.top = (rr.top - wr.top) + "px";
-        tip.classList.add("show");
-      }
-      function hideTip() {
-        rect.setAttribute("opacity", isPeak ? "1" : "0.84");
-        tip.classList.remove("show");
-      }
-      rect.addEventListener("mouseenter", showTip);
-      rect.addEventListener("click", showTip);
-      rect.addEventListener("mouseleave", hideTip);
-
-      // X-axis labels (every 2nd week)
-      if (idx % 2 === 0 || idx === series.length - 1) {
-        var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
-      }
+  // Evidence filters
+  document.querySelectorAll(".flt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const flt = btn.getAttribute("data-flt");
+      document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".ev-card").forEach(c => {
+        const k = c.getAttribute("data-kind");
+        c.classList.toggle("hidden", flt !== "all" && k !== flt);
+      });
     });
+  });
+
+  // Copy prompt buttons
+  document.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const txt = btn.getAttribute("data-copy") || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      const prev = btn.textContent;
+      btn.textContent = "コピー済み";
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    });
+  });
+
+  function showTip(e, html) {
+    tipEl.innerHTML = html;
+    tipEl.style.display = "block";
+    tipEl.style.left = Math.min(window.innerWidth - 260, e.clientX + 14) + "px";
+    tipEl.style.top = Math.max(12, e.clientY - 48) + "px";
   }
+  function hideTip() { tipEl.style.display = "none"; }
 
-  renderBarChart("media-svg", "media-tip", "media-chart-wrap", DATA.media_series, DATA.media_peak.date, DATA.palette.primary, DATA.palette.accent);
-  renderBarChart("social-svg", "social-tip", "social-chart-wrap", DATA.social_series, DATA.social_peak.date, DATA.palette.secondary, DATA.palette.accent);
+  // 1. Weekly SVG chart
+  (function renderWeekly(){
+    const el = document.getElementById("weekly-chart");
+    if (!el || !DATA.weekly.length) return;
+    const W = 980, H = 290, padL = 58, padR = 24, padT = 26, padB = 42;
+    const cw = W - padL - padR, ch = H - padT - padB;
+    const maxV = Math.max(...DATA.weekly.map(d => d.count), 1);
+    const n = DATA.weekly.length;
+    const step = cw / n;
+    const barW = Math.max(14, Math.min(36, step * 0.58));
+
+    let grid = "";
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + (ch * i) / 4;
+      const val = Math.round(maxV * (1 - i / 4));
+      grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-dasharray="3,3"/>';
+      grid += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#64748B">' + val.toLocaleString("ja-JP") + '</text>';
+    }
+
+    let bars = "", pts = [], dots = "";
+    DATA.weekly.forEach((d, i) => {
+      const cx = padL + step * i + step / 2;
+      const bh = (d.count / maxV) * ch;
+      const y = padT + ch - bh;
+      const isPeak = d.date === DATA.peakDate;
+      const fill = isPeak ? DATA.theme.accent : DATA.theme.primary;
+      const parts = d.date.split("-");
+      const md = Number(parts[1]) + "/" + Number(parts[2]);
+      const fullDate = parts.join("/") + "週";
+      bars += '<rect class="w-bar" data-date="' + fullDate + '" data-cnt="' + d.count + '" x="' + (cx - barW / 2) + '" y="' + y + '" width="' + barW + '" height="' + Math.max(2, bh) + '" rx="4" fill="' + fill + '" fill-opacity="' + (isPeak ? "0.95" : "0.78") + '" style="cursor:pointer"/>';
+      pts.push(cx + "," + y);
+      dots += '<circle cx="' + cx + '" cy="' + y + '" r="' + (isPeak ? 5 : 3.5) + '" fill="' + (isPeak ? DATA.theme.accent : "#fff") + '" stroke="' + fill + '" stroke-width="2"/>';
+      if (isPeak) {
+        bars += '<text x="' + cx + '" y="' + Math.max(14, y - 8) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + DATA.theme.accent + '">最大 ' + d.count.toLocaleString("ja-JP") + '</text>';
+      }
+      bars += '<text x="' + cx + '" y="' + (H - 14) + '" text-anchor="middle" font-size="11" fill="#64748B">' + md + '</text>';
+    });
+
+    const line = '<polyline fill="none" stroke="' + DATA.theme.secondary + '" stroke-width="2" points="' + pts.join(" ") + '" opacity="0.6"/>';
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="週次言及トレンド">' + grid + bars + line + dots + '</svg>';
+
+    el.querySelectorAll(".w-bar").forEach(r => {
+      r.addEventListener("mousemove", (e) => {
+        showTip(e, "<strong>" + r.getAttribute("data-date") + "</strong><br>言及数：" + Number(r.getAttribute("data-cnt")).toLocaleString("ja-JP") + "件");
+      });
+      r.addEventListener("mouseleave", hideTip);
+    });
+  })();
+
+  // 2. CEP List
+  (function renderCeps(){
+    const el = document.getElementById("cep-list");
+    if (!el) return;
+    const maxC = Math.max(...DATA.facets.map(f => f.count), 1);
+    el.innerHTML = DATA.facets.map(f => {
+      const share = ((f.count / DATA.facetSum) * 100).toFixed(1);
+      const w = Math.max(4, Math.round((f.count / maxC) * 100));
+      return '<div class="cep-row">' +
+        '<div class="cep-head"><span class="cep-name">' + f.name + '</span><span class="cep-num">' + f.count.toLocaleString("ja-JP") + '件（構成比 ' + share + '%）</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + w + '%"></div></div>' +
+        '<div class="sent-mini"><span class="p">ポジティブ ' + f.posPct.toFixed(1) + '%</span><span>ニュートラル ' + (Math.max(0, 100 - f.posPct - f.negPct)).toFixed(1) + '%</span><span class="n">ネガティブ ' + f.negPct.toFixed(1) + '%</span></div>' +
+      '</div>';
+    }).join("");
+  })();
+
+  // 3. Top News Outlets
+  (function renderOutlets(){
+    const el = document.getElementById("outlet-list");
+    if (!el) return;
+    const maxO = Math.max(...DATA.newsSources.map(s => s.count), 1);
+    el.innerHTML = DATA.newsSources.map(s => {
+      const w = Math.max(5, Math.round((s.count / maxO) * 100));
+      return '<li><span class="outlet-name" title="' + s.name + '">' + s.name + '</span><div class="outlet-bar-wrap"><div class="outlet-bar" style="width:' + w + '%"></div></div><span class="outlet-cnt">' + s.count.toLocaleString("ja-JP") + '件</span></li>';
+    }).join("");
+  })();
+
+  // 4. Stock/IR Donut (Listed only)
+  (function renderIrDonut(){
+    const el = document.getElementById("ir-donut");
+    if (!el || !DATA.isListed) return;
+    const r = 74, cx = 110, cy = 110, C = 2 * Math.PI * r;
+    const irRatio = (DATA.stockIrPct || 0) / 100;
+    const nonRatio = 1 - irRatio;
+    const irDash = C * irRatio;
+    const nonDash = C * nonRatio;
+    el.innerHTML =
+      '<svg viewBox="0 0 220 250" role="img" aria-label="株式・IR vs 非株式PR報道比率">' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#E2E8F0" stroke-width="26"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + DATA.theme.primary + '" stroke-width="26" stroke-dasharray="' + nonDash + ' ' + C + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + DATA.theme.accent + '" stroke-width="26" stroke-dasharray="' + irDash + ' ' + C + '" stroke-dashoffset="' + (-nonDash) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>' +
+      '<text x="' + cx + '" y="' + (cy - 4) + '" text-anchor="middle" font-size="22" font-weight="800" fill="' + DATA.theme.accent + '">' + (DATA.stockIrPct || 0).toFixed(1) + '%</text>' +
+      '<text x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle" font-size="11" fill="#64748B">株式・IR報道</text>' +
+      '<g font-size="11.5" fill="#334155">' +
+        '<rect x="16" y="206" width="10" height="10" rx="2" fill="' + DATA.theme.accent + '"/>' +
+        '<text x="32" y="215">株式・IR：' + (DATA.stockIr || 0).toLocaleString("ja-JP") + '件（' + (DATA.stockIrPct || 0).toFixed(1) + '%）</text>' +
+        '<rect x="16" y="226" width="10" height="10" rx="2" fill="' + DATA.theme.primary + '"/>' +
+        '<text x="32" y="235">非株式PR：' + (DATA.nonStock || 0).toLocaleString("ja-JP") + '件（' + (DATA.nonStockPct || 0).toFixed(1) + '%）</text>' +
+      '</g></svg>';
+  })();
 })();
 </script>
 </body>

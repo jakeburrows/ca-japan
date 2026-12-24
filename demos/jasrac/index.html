@@ -1,639 +1,813 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>一般社団法人日本音楽著作権協会（JASRAC） | メディア＆ソーシャル分析サンプル（Meltwater MCP）</title>
+<title>一般社団法人日本音楽著作権協会（JASRAC）｜Meltwater メディア・SNSインテリジェンスレポート</title>
 <style>
-  :root {
-    --brand: #1B365D;
-    --brand-dark: #0E1F38;
-    --brand-accent: #C88A2E;
-    --brand-soft: #EEF2F8;
-    --ink: #101E33;
-    --muted: #556070;
-    --line: #E2E8F0;
-    --bg: #F7F9FC;
-    --card: #FFFFFF;
-    --pos: #15803D;
-    --neu: #64748B;
-    --neg: #B91C1C;
-    --radius: 14px;
-    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
-  }
-
-    * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  a { color: var(--brand); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-
-  /* Top bar */
-  .topbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 10px 0; }
-  .brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .brand-dot { width: 12px; height: 34px; border-radius: 6px; background: linear-gradient(180deg, var(--brand), var(--brand-accent)); flex-shrink: 0; }
-  .brand-ja { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .brand-en { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
-  .top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-  .badge-sample { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: var(--brand-soft); color: var(--brand-dark); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent); }
-  .mw-mark { font-size: 0.88rem; font-weight: 800; letter-spacing: 0.02em; color: #0B192C; display: inline-flex; align-items: center; gap: 6px; }
-  .mw-mark::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #00B5B8; display: inline-block; }
-
-  /* Hero */
-  .hero { background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%); color: #FFFFFF; padding: 36px 0 32px; position: relative; overflow: hidden; }
-  .hero::after { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%); pointer-events: none; }
-  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 0.8rem; opacity: 0.92; margin-bottom: 10px; }
-  .hero-pill { background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
-  .hero h1 { margin: 0 0 10px; font-size: clamp(1.4rem, 2.8vw, 1.95rem); font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
-  .hero-lead { margin: 0; max-width: 820px; font-size: 0.96rem; opacity: 0.95; }
-
-  .scope-banner { margin: 18px 0 0; padding: 12px 16px; border-radius: 10px; background: #FFFBEB; border: 1px solid #F59E0B; color: #78350F; font-size: 0.86rem; }
-
-  /* Section & KPIs */
-  .section-title { font-size: 0.84rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); margin: 26px 0 12px; display: flex; align-items: center; gap: 8px; }
-  .section-title::before { content: ""; width: 18px; height: 3px; border-radius: 2px; background: var(--brand-accent); }
-  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .kpi-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px; box-shadow: var(--shadow); transition: transform .15s ease, border-color .15s ease; }
-  .kpi-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); }
-  .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  .kpi-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
-  .info-btn { appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--brand); width: 24px; height: 24px; border-radius: 50%; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1; transition: all .15s ease; }
-  .info-btn:hover, .info-btn[aria-expanded="true"] { background: var(--brand); color: #FFF; border-color: var(--brand); }
-  .kpi-value { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.2; }
-  .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
-  .info-popover { position: absolute; left: 12px; right: 12px; top: 52px; z-index: 30; background: #0F172A; color: #F8FAFC; border-radius: 12px; padding: 14px 15px; font-size: 0.79rem; line-height: 1.55; box-shadow: 0 14px 32px rgba(15,23,42,0.28); }
-  .pop-title { font-weight: 800; color: #7DD3FC; margin-bottom: 6px; font-size: 0.82rem; }
-  .pop-body strong { color: #FFFFFF; }
-
-  /* Tabs */
-  .tabs-nav { margin: 28px 0 18px; border-bottom: 2px solid var(--line); display: flex; gap: 6px; overflow-x: auto; }
-  .tab-btn { appearance: none; border: none; background: transparent; padding: 12px 18px; font-size: 0.92rem; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: color .15s ease, border-color .15s ease; }
-  .tab-btn:hover { color: var(--ink); }
-  .tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); }
-  .tab-panel[hidden] { display: none; }
-
-  /* Grid & Cards */
-  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
-  .grid-2 .card { margin-bottom: 0; }
-  .card h2 { margin: 0 0 4px; font-size: 1.04rem; font-weight: 800; color: var(--ink); }
-  .card-sub { margin: 0 0 14px; font-size: 0.82rem; color: var(--muted); }
-
-  /* Charts */
-  .chart-wrap { position: relative; width: 100%; overflow: hidden; }
-  .chart-svg { width: 100%; height: 220px; display: block; }
-  .chart-tooltip { position: absolute; pointer-events: none; background: #0F172A; color: #FFF; padding: 7px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; box-shadow: 0 8px 20px rgba(15,23,42,0.22); opacity: 0; transition: opacity .12s ease; white-space: nowrap; z-index: 10; }
-
-  /* Sentiment bar */
-  .sent-bar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 12px 0; }
-  .sent-seg-pos { background: var(--pos); }
-  .sent-seg-neu { background: var(--neu); }
-  .sent-seg-neg { background: var(--neg); }
-  .sent-legend { display: flex; flex-wrap: wrap; gap: 12px 20px; font-size: 0.82rem; }
-  .sent-item { display: inline-flex; align-items: center; gap: 6px; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .dot-pos { background: var(--pos); }
-  .dot-neu { background: var(--neu); }
-  .dot-neg { background: var(--neg); }
-
-  /* Ranking bars */
-  .rank-list { display: flex; flex-direction: column; gap: 10px; }
-  .rank-row { display: grid; grid-template-columns: minmax(110px, 1.3fr) 2fr auto; align-items: center; gap: 10px; font-size: 0.83rem; }
-  .rank-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rank-track { height: 10px; border-radius: 999px; background: var(--brand-soft); overflow: hidden; }
-  .rank-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), var(--brand-accent)); }
-  .rank-val { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-  /* Chips */
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-dark); font-size: 0.8rem; font-weight: 600; }
-  .chip small { opacity: 0.72; font-weight: 700; }
-
-  /* Takeaways */
-  .takeaways { margin: 0; padding-left: 20px; }
-  .takeaways li { margin-bottom: 10px; font-size: 0.9rem; }
-  .takeaways li:last-child { margin-bottom: 0; }
-
-  /* Evidence toggle & list */
-  .ev-toggle { appearance: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--brand); background: var(--brand-soft); color: var(--brand-dark); font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all .15s ease; }
-  .ev-toggle:hover { background: var(--brand); color: #FFF; }
-  .ev-panel { margin-top: 16px; display: grid; gap: 12px; }
-  .ev-panel[hidden] { display: none; }
-  .ev-item { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #FAFBFD; }
-  .ev-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.77rem; color: var(--muted); margin-bottom: 6px; }
-  .ev-src { font-weight: 700; color: var(--brand-dark); }
-  .ev-sent { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; }
-  .ev-sent-positive { background: #DCFCE7; color: #166534; }
-  .ev-sent-neutral { background: #E2E8F0; color: #334155; }
-  .ev-sent-negative { background: #FEE2E2; color: #991B1B; }
-  .ev-title { font-size: 0.93rem; font-weight: 700; margin: 0 0 6px; color: var(--ink); }
-  .ev-excerpt { font-size: 0.84rem; color: #334155; margin: 0 0 8px; }
-  .ev-link { font-size: 0.8rem; font-weight: 700; }
-
-  /* MCP Prompts */
-  .prompt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .prompt-card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--brand-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-  .prompt-num { font-size: 0.75rem; font-weight: 800; color: var(--brand); letter-spacing: 0.05em; }
-  .prompt-text { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
-  .copy-btn { align-self: flex-start; appearance: none; border: 1px solid var(--brand); background: #FFF; color: var(--brand-dark); border-radius: 8px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all .15s ease; }
-  .copy-btn:hover { background: var(--brand); color: #FFF; }
-
-  /* Method & Footer */
-  .method-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-  .method-table th, .method-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  .method-table th { width: 160px; color: var(--muted); font-weight: 700; }
-  .code-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; background: #F1F5F9; padding: 3px 7px; border-radius: 6px; word-break: break-all; display: inline-block; }
-  footer { margin: 36px 0 42px; text-align: center; font-size: 0.8rem; color: var(--muted); }
-
-  @media (max-width: 900px) {
-    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-2 { grid-template-columns: 1fr; }
-    .prompt-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 520px) {
-    .kpi-grid { grid-template-columns: 1fr; }
-    .topbar-inner { flex-wrap: wrap; }
-  }
-
-
-  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
-  .dept-name { font-size: 0.86rem; font-weight: 800; color: var(--brand-dark); margin-bottom: 6px; }
-  .dept-text { margin: 0; font-size: 0.86rem; color: #334155; }
-  .dept-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--brand-dark); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
-  .hero-pill-dept { background: rgba(255,255,255,0.26); }
-  .note-small { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
-  @media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
-
+:root {
+  --primary: #1E3A8A;
+  --secondary: #0F172A;
+  --accent: #0D9488;
+  --bg-tint: #F4F6FB;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --card: #ffffff;
+  --pos: #0d9488;
+  --neg: #dc2626;
+  --neu: #64748b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  color: var(--ink);
+  background: var(--bg-tint);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.brand-mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: var(--primary); }
+.brand-dot { width: 12px; height: 12px; border-radius: 3px; background: var(--primary); display: inline-block; }
+.top-right { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.sample-badge { background: #fef3c7; color: #92400e; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid #fde68a; }
+.mw-mark { font-weight: 800; color: #0b2545; letter-spacing: 0.04em; font-size: 13px; }
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1E3A8A 100%);
+  color: #fff;
+  padding: 36px 24px 30px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px; }
+.hero-pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); padding: 4px 11px; border-radius: 999px; backdrop-filter: blur(4px); }
+.hero h1 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 31px); line-height: 1.3; font-weight: 800; }
+.hero p { margin: 0; opacity: 0.92; font-size: 14.5px; max-width: 820px; }
+.scope-banner { margin-top: 14px; background: rgba(255,255,255,0.14); border-left: 3px solid #fde047; padding: 8px 12px; font-size: 12.5px; border-radius: 0 6px 6px 0; }
+.tabs {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 0 24px;
+  overflow-x: auto;
+}
+.tabs-inner { max-width: 1120px; margin: 0 auto; display: flex; gap: 6px; }
+.tab-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+main { max-width: 1120px; margin: 22px auto 48px; padding: 0 20px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+}
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.kpi-value { font-size: 27px; font-weight: 800; color: var(--ink); margin: 6px 0 4px; letter-spacing: -0.02em; }
+.kpi-sub { font-size: 12px; color: var(--muted); }
+.info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  vertical-align: middle;
+  transition: all 0.15s;
+}
+.info-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.section-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+}
+.sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.section-card h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink); }
+.section-card h3 { margin: 16px 0 8px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.pill-tag { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--bg-tint); color: var(--primary); border: 1px solid var(--line); }
+.lead { font-size: 14px; color: #334155; margin: 0 0 16px; }
+.summary-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; }
+.svg-wrap { position: relative; width: 100%; overflow-x: auto; }
+.svg-chart { width: 100%; height: auto; display: block; }
+.chart-bar { cursor: pointer; }
+.chart-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: #0f172a;
+  color: #fff;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  z-index: 90;
+  display: none;
+  max-width: 320px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+}
+.sent-bar { display: flex; height: 28px; border-radius: 8px; overflow: hidden; margin: 10px 0 10px; font-size: 12px; font-weight: 700; color: #fff; }
+.sent-pos { background: var(--pos); display: flex; align-items: center; justify-content: center; }
+.sent-neu { background: #94a3b8; display: flex; align-items: center; justify-content: center; }
+.sent-neg { background: var(--neg); display: flex; align-items: center; justify-content: center; }
+.sent-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--muted); }
+.pos { color: var(--pos); }
+.neg { color: var(--neg); }
+.cep-list { display: grid; gap: 14px; }
+.cep-row { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fcfcfd; }
+.cep-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 14px; }
+.cep-rank { background: var(--primary); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+.cep-name { font-weight: 800; flex: 1; }
+.cep-val { font-size: 13px; color: #334155; }
+.cep-bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 7px; }
+.cep-bar-fill { height: 100%; border-radius: 999px; }
+.cep-sub { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.kw-chip, .ht-chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: #1e293b; border: 1px solid #e2e8f0; }
+.ht-chip { background: #eff6ff; color: #1d4ed8; border-color: #dbeafe; }
+.kw-chip em, .ht-chip em { font-style: normal; color: #64748b; margin-left: 4px; font-size: 11px; }
+.ir-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.ir-box { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: #f8fafc; }
+.ir-box-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ir-box-head h3 { margin: 0 0 10px; font-size: 14px; }
+.split-bar { display: flex; height: 32px; border-radius: 8px; overflow: hidden; font-size: 12px; font-weight: 700; color: #fff; margin: 8px 0 12px; }
+.split-ir { background: #f59e0b; display: flex; align-items: center; justify-content: center; white-space: nowrap; padding: 0 6px; }
+.split-brand { display: flex; align-items: center; justify-content: center; white-space: nowrap; padding: 0 6px; }
+.ir-stats { display: grid; gap: 6px; font-size: 13px; }
+.ir-stats .lbl { color: var(--muted); margin-right: 8px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filter-btn { border: 1px solid var(--line); background: #fff; color: var(--muted); padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.ev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+.ev-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.card-thumb { height: 158px; background: #f1f5f9; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-thumb-fallback { height: 76px; background: linear-gradient(135deg, var(--bg-tint), #e2e8f0); color: var(--primary); font-weight: 800; font-size: 12px; letter-spacing: 0.1em; }
+.ev-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+.ev-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px; margin-bottom: 8px; }
+.ev-kind { font-weight: 800; padding: 2px 7px; border-radius: 5px; }
+.kind-news { background: #e0f2fe; color: #0369a1; }
+.kind-soc { background: #f3e8ff; color: #7e22ce; }
+.ev-outlet { color: #334155; font-weight: 700; }
+.ev-date { color: #64748b; }
+.ev-sent { margin-left: auto; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+.badge-pos { background: #ccfbf1; color: #0f766e; }
+.badge-neg { background: #fee2e2; color: #b91c1c; }
+.badge-neu { background: #f1f5f9; color: #475569; }
+.ev-title { margin: 0 0 8px; font-size: 14px; line-height: 1.45; }
+.ev-title a { color: var(--ink); font-weight: 700; }
+.ev-title a:hover { color: var(--primary); }
+.ev-snippet { margin: 0 0 12px; font-size: 12.5px; color: #475569; flex: 1; }
+.ev-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; border-top: 1px solid #f1f5f9; padding-top: 10px; }
+.ev-metric { color: #64748b; font-weight: 600; }
+.ev-link { font-weight: 700; color: var(--primary); }
+.action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.action-card { border: 1px solid var(--line); border-top: 4px solid var(--primary); border-radius: 12px; padding: 16px; background: #fff; }
+.action-num { font-size: 11px; font-weight: 800; color: var(--primary); letter-spacing: 0.08em; }
+.action-timing { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+.action-card h4 { margin: 0 0 8px; font-size: 15px; }
+.action-card p { margin: 0 0 10px; font-size: 13px; color: #334155; }
+.action-kpi { font-size: 12px; font-weight: 700; color: #0f766e; background: #f0fdfa; padding: 6px 10px; border-radius: 8px; }
+.prompt-grid { display: grid; gap: 12px; margin-top: 12px; }
+.prompt-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #f8fafc; }
+.prompt-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.prompt-badge { font-size: 11.5px; font-weight: 700; color: var(--primary); background: #fff; border: 1px solid var(--line); padding: 2px 9px; border-radius: 999px; }
+.copy-btn { border: 1px solid var(--primary); background: #fff; color: var(--primary); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 7px; cursor: pointer; font-family: inherit; }
+.copy-btn:hover { background: var(--primary); color: #fff; }
+.prompt-card h4 { margin: 0 0 6px; font-size: 14px; }
+.prompt-text { margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 13px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; color: #1e293b; }
+footer { max-width: 1120px; margin: 0 auto 48px; padding: 0 20px; }
+.footer-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; font-size: 12.5px; color: var(--muted); }
+.footer-card h3 { margin: 0 0 8px; font-size: 14px; color: var(--ink); }
+.footer-card ul { margin: 0 0 14px; padding-left: 18px; }
+.query-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; background: #f8fafc; border: 1px solid var(--line); padding: 8px 10px; border-radius: 8px; word-break: break-all; margin: 8px 0 12px; color: #334155; }
+.popover-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.4); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+.popover-backdrop.open { display: flex; }
+.popover-box { background: #fff; border-radius: 14px; max-width: 460px; width: 100%; padding: 20px 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.22); }
+.popover-box h4 { margin: 0 0 8px; font-size: 15px; color: var(--primary); }
+.popover-box p { margin: 0 0 14px; font-size: 13.5px; color: #334155; line-height: 1.6; }
+.popover-close { border: none; background: var(--primary); color: #fff; font-weight: 700; padding: 7px 16px; border-radius: 8px; cursor: pointer; font-family: inherit; }
+@media (max-width: 640px) {
+  .topbar { padding: 10px 14px; }
+  .hero { padding: 24px 16px; }
+  .section-card { padding: 16px; }
+}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="wrap topbar-inner">
-    <div class="brand-lockup">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <div style="min-width:0">
-        <div class="brand-ja">一般社団法人日本音楽著作権協会（JASRAC）</div>
-        <div class="brand-en">JASRAC</div>
-      </div>
-    </div>
-    <div class="top-right">
-      <span class="badge-sample">サンプル</span>
-      <span class="mw-mark">Meltwater</span>
-    </div>
-  </div>
+  <div class="brand-mark"><span class="brand-dot"></span><span>一般社団法人日本音楽著作権協会（JASRAC）</span></div>
+  <div class="top-right"><span class="sample-badge">サンプル</span><span class="mw-mark">Meltwater</span></div>
 </header>
 
 <section class="hero">
   <div class="wrap">
     <div class="hero-meta">
-      <span class="hero-pill hero-pill-dept">音楽著作権管理団体｜広報・企画／権利者サービス／法務・渉外部門向け</span>
-      <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（直近90日間）</span>
-      <span class="hero-pill">データ：Meltwater MCP</span>
+      <span class="hero-pill">著作権管理団体</span>
+      <span class="hero-pill">想定部門：広報部・コーポレートコミュニケーション室</span>
+      <span class="hero-pill">レピュテーション＆議論構造分析</span>
+      <span class="hero-pill">2026/09/21 〜 2026/12/24（過去90日間）</span>
+      
     </div>
-    <h1>一般社団法人日本音楽著作権協会（JASRAC） メディア＆ソーシャル動向レポート</h1>
-    <p class="hero-lead">メディア報道 1,477件（最大 12/14週 250件）・SNS言及 65,709件（最大 11/16週 10,799件）。SNS好意度 6.0%、SNS言及の中心はX（旧Twitter）（63,131件）。</p>
+    <h1>生成AI・配信時代の音楽著作権議論＆レピュテーション要因分解レポート</h1>
+    <p>過去90日間の7万件超・366万エンゲージメントに及ぶ言及を精査し、生成AI・SNS配信・ライブ演奏・クリエイター還元における世論の論点と広報の打ち手を可視化しました。</p>
+    
   </div>
 </section>
 
-<main class="wrap">
-  <div class="section-title">要点（直近90日間の主要KPI・各カードの ⓘ で算出式を表示）</div>
-  <section class="kpi-grid" aria-label="主要KPI">
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">メディア報道件数</span>
-            <button type="button" class="info-btn" aria-label="メディア報道件数の算出方法" aria-expanded="false" data-info-target="pop-0">ⓘ</button>
-          </div>
-          <div class="kpi-value">1,477件</div>
-          <div class="kpi-sub">推定リーチ 174.9億</div>
-          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出根拠" hidden>
-            <div class="pop-title">メディア報道件数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のニュース・放送で検索条件に一致した記事・番組の総件数（doc count）＝1,477件。週次バケット14週の合計（1,477件）と一致。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（17,485,592,831）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
-          </div>
-        </article>
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">ソーシャル言及数</span>
-            <button type="button" class="info-btn" aria-label="ソーシャル言及数の算出方法" aria-expanded="false" data-info-target="pop-1">ⓘ</button>
-          </div>
-          <div class="kpi-value">65,709件</div>
-          <div class="kpi-sub">総エンゲージメント 1,039,900</div>
-          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出根拠" hidden>
-            <div class="pop-title">ソーシャル言及数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数＝65,709件。週次バケット14週の合計（65,709件）と一致。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（1,039,900件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
-          </div>
-        </article>
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">ソーシャル好意度</span>
-            <button type="button" class="info-btn" aria-label="ソーシャル好意度の算出方法" aria-expanded="false" data-info-target="pop-2">ⓘ</button>
-          </div>
-          <div class="kpi-value">6.0%</div>
-          <div class="kpi-sub">ポジ 3,963件 / ネガ 8.3%</div>
-          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出根拠" hidden>
-            <div class="pop-title">ソーシャル好意度の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ3,963件 ÷ センチメント判定済み件数（ポジ3,963＋ニュートラル56,310＋ネガ5,435＝65,708件）× 100 ＝ 6.0%。<br><strong>内訳：</strong>ポジティブ 6.0%（3,963件）／ニュートラル 85.7%（56,310件）／ネガティブ 8.3%（5,435件）。<br><strong>判定対象外：</strong>センチメント判定なし（unknown）1件は分母から除外。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
-          </div>
-        </article>
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">最大話題ピーク週</span>
-            <button type="button" class="info-btn" aria-label="最大話題ピーク週の算出方法" aria-expanded="false" data-info-target="pop-3">ⓘ</button>
-          </div>
-          <div class="kpi-value">11/16週</div>
-          <div class="kpi-sub">SNS 10,799件（メディア最大：12/14週 250件）</div>
-          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出根拠" hidden>
-            <div class="pop-title">最大話題ピーク週の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）のうち、ソーシャル言及数が最大の週を抽出。最大は 2026/11/16週（10,799件、SNS全体 65,709件の16.4%）。メディア報道の最大週は 2026/12/14週（250件）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。</div>
-          </div>
-        </article>
-  </section>
+<nav class="tabs" role="tablist">
+  <div class="tabs-inner">
+    <button type="button" class="tab-btn active" data-tab="tab-exec" role="tab" aria-selected="true">エグゼクティブ・サマリー</button>
+    <button type="button" class="tab-btn" data-tab="tab-cep" role="tab" aria-selected="false">CEP・会話カテゴリ別SOV</button>
+    
+    <button type="button" class="tab-btn" data-tab="tab-ev" role="tab" aria-selected="false">注目記事・SNS投稿（12件）</button>
+    <button type="button" class="tab-btn" data-tab="tab-act" role="tab" aria-selected="false">Q1アクション＆MCPプロンプト</button>
+  </div>
+</nav>
 
-  <nav class="tabs-nav" role="tablist" aria-label="分析タブ">
-    <button type="button" class="tab-btn active" role="tab" id="tab-media" aria-selected="true" aria-controls="panel-media">1. メディアモニタリング（Media）</button>
-    <button type="button" class="tab-btn" role="tab" id="tab-social" aria-selected="false" aria-controls="panel-social">2. ソーシャルリスニング（Social）</button>
-    <button type="button" class="tab-btn" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">3. MCP活用＆年明けアクション</button>
-  </nav>
-
-  <section class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media">
-    <div class="card">
-      <h2>週次メディア報道推移（ニュース・放送）</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/12/14週 250件。点にカーソルを合わせると件数と構成比を表示</p>
-      <div class="chart-wrap">
-        <svg class="chart-svg" id="svg-media-trend" role="img" aria-label="週次メディア報道推移チャート"></svg>
-        <div class="chart-tooltip" id="tip-media"></div>
+<main>
+  <section id="tab-exec" class="tab-panel active" role="tabpanel">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label"><span>総言及数（90日間）</span><button type="button" class="info-btn" aria-label="総言及数の算出方法" data-info-title="総言及数" data-info-body="算出式：対象クエリに一致した過去90日間（2026/09/21 〜 2026/12/24（過去90日間））の日本語全ドキュメント数（Meltwater metrics.count）＝ 71,186件。週次合計 71,186件と完全一致。">ⓘ</button></div>
+        <div class="kpi-value">71,186<span style="font-size:14px;font-weight:600;margin-left:3px;">件</span></div>
+        <div class="kpi-sub">うち従来ニュース報道：1,478件</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>総エンゲージメント</span><button type="button" class="info-btn" aria-label="総エンゲージメントの算出方法" data-info-title="総エンゲージメント" data-info-body="算出式：対象期間内のSNSリアクション・シェア・コメント等の総和（Meltwater metrics.engagement）＝ 3,666,685。1件あたり平均 51.5。">ⓘ</button></div>
+        <div class="kpi-value">366.7万</div>
+        <div class="kpi-sub">実数値：3,666,685</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>ピーク週（最大言及）</span><button type="button" class="info-btn" aria-label="ピーク週の特定の算出方法" data-info-title="ピーク週の特定" data-info-body="算出式：週次バケット（全14週）のうち言及数が最大となった週を抽出。2026/11/16週の 11,317件（全体の 15.9%）。">ⓘ</button></div>
+        <div class="kpi-value">11/16週</div>
+        <div class="kpi-sub">11,317件（2026/11/16〜）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>ネットセンチメント</span><button type="button" class="info-btn" aria-label="ネットセンチメントおよび感情比率の算出方法" data-info-title="ネットセンチメントおよび感情比率" data-info-body="算出式：感情判定済み 71,185件（未判定 1件を分母から除外）に対し、ポジティブ 4,287件（6%）− ネガティブ 5,608件（7.9%）＝ -1.9pt。ニュートラルは 61,290件（86.1%）。">ⓘ</button></div>
+        <div class="kpi-value neg">-1.9<span style="font-size:14px;font-weight:600;margin-left:2px;">pt</span></div>
+        <div class="kpi-sub">Pos 6% / Neu 86.1% / Neg 7.9%</div>
       </div>
     </div>
-    <div class="grid-2">
-      <div class="card">
-        <h2>メディア論調（センチメント構成）</h2>
-        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳（判定済み 1,472件）</p>
-        <div class="sent-bar" aria-label="メディアセンチメント比率">
-          <div class="sent-seg-pos" style="width:7.3%"></div>
-          <div class="sent-seg-neu" style="width:92.0%"></div>
-          <div class="sent-seg-neg" style="width:0.7%"></div>
-        </div>
-        <div class="sent-legend">
-          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>7.3%</strong>（108件）</span>
-          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>92.0%</strong>（1,354件）</span>
-          <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>0.7%</strong>（10件）</span>
-        </div>
-        <div style="margin-top:16px">
-          <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:6px">報道の頻出キーワード</div>
-          <div class="chips" id="media-kps"></div>
-        </div>
+
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>広報・レピュテーション管理ユースケース：主要インサイト</h2>
+        <span class="pill-tag">So What + Now What</span>
       </div>
-      <div class="card">
-        <h2>主要掲載媒体ランキング</h2>
-        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体（配信元表記を統一して合算）</p>
-        <div class="rank-list" id="media-sources"></div>
-      </div>
+      <ul class="summary-list"><li>過去90日間で総言及数<strong>71,186件</strong>（ニュース<strong>1,478件</strong>）に対し、<strong>総エンゲージメントは3,666,685</strong>（1件あたり平均51.5）と極めて議論の拡散力が高い領域です。</li><li>センチメントは<strong>ポジティブ6%・ニュートラル86.1%・ネガティブ7.9%</strong>（ネットセンチメント<strong>-1.9pt</strong>）。制度や利用許諾に関する「誤解・疑問」がネガティブ拡散の主因となっており、丁寧な事実発信が鍵を握ります。</li><li>最大CEPは<strong>「生成AI・配信・UGC・SNS著作権議論」（35.1%）</strong>、ピーク週は<strong>2026/11/16週（11,317件）</strong>。生成AIと音楽クリエイター保護の文脈は、むしろJASRACの本来の存在意義（権利者への分配・保護）への理解を深める好機でもあります。</li></ul>
     </div>
-    <div class="card">
-      <h2>メディア分析の主要インサイト（広報・企画／権利者サービス／法務・渉外部門向け）</h2>
-      <ul class="takeaways"><li>メディア報道は90日間で1,477件、最大ピークは2026/12/14週の250件（報道全体の16.9%）。SNS言及の最大ピークは2026/11/16週の10,799件。</li><li>根拠欄には、KENDRIXのAI楽曲検知機能、サブスク使用料規程の改定、作詞者に届く著作権使用料の解説、K-POPと音楽著作権料の国際比較、MUSIC AWARDS JAPAN 2027関連記事がある。</li><li>報道センチメントはポジティブ 7.3%（108件）／ニュートラル 92.0%（1,354件）／ネガティブ 0.7%（10件）。最も掲載が多かった媒体は「Note」（80件）。</li></ul>
-      <div style="margin-top:18px">
-        <button type="button" class="ev-toggle" id="btn-media-ev" aria-expanded="false" aria-controls="media-ev-panel">
-          <span>根拠と事例を見る（実記事 5件）</span>
-          <span class="ev-arrow">▼</span>
-        </button>
-        <div class="ev-panel" id="media-ev-panel" hidden></div>
+
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>週次言及数トレンド</h2>
+        <button type="button" class="info-btn" aria-label="週次トレンドの集計定義の算出方法" data-info-title="週次トレンドの集計定義" data-info-body="算出式：Meltwater date aggregation（interval=week、JST基準）。各週の棒にマウスを合わせると正確な週開始日（YYYY/MM/DD週）、言及数、エンゲージメント、ネットセンチメントが表示されます。">ⓘ</button>
+      </div>
+      <div class="svg-wrap"><svg viewBox="0 0 760 260" class="svg-chart" role="img" aria-label="週次言及数トレンド"><line x1="56" y1="218.0" x2="736" y2="218.0" stroke="#e2e8f0" stroke-dasharray="none"/><text x="48" y="222.0" text-anchor="end" font-size="11" fill="#64748b">0</text><line x1="56" y1="170.0" x2="736" y2="170.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="48" y="174.0" text-anchor="end" font-size="11" fill="#64748b">2,829</text><line x1="56" y1="122.0" x2="736" y2="122.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="48" y="126.0" text-anchor="end" font-size="11" fill="#64748b">5,659</text><line x1="56" y1="74.0" x2="736" y2="74.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="48" y="78.0" text-anchor="end" font-size="11" fill="#64748b">8,488</text><line x1="56" y1="26.0" x2="736" y2="26.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="48" y="30.0" text-anchor="end" font-size="11" fill="#64748b">1.1万</text><g class="chart-bar" data-tip="2026/09/21週｜言及数 3,290件｜EG 44,153｜ネットセンチメント +1.2pt"><rect x="41.9" y="162.2" width="28.2" height="55.8" rx="4" fill="#1E3A8A" opacity="0.82"/><text x="56.0" y="244" text-anchor="middle" font-size="10.5" fill="#475569">9/21</text></g><g class="chart-bar" data-tip="2026/09/28週｜言及数 4,418件｜EG 240,731｜ネットセンチメント +1.6pt"><rect x="94.2" y="143.0" width="28.2" height="75.0" rx="4" fill="#1E3A8A" opacity="0.82"/><text x="108.3" y="244" text-anchor="middle" font-size="10.5" fill="#475569">9/28</text></g><g class="chart-bar" data-tip="2026/10/05週｜言及数 6,468件｜EG 315,467｜ネットセンチメント -18.8pt"><rect x="146.5" y="108.3" width="28.2" height="109.7" rx="4" fill="#1E3A8A" opacity="0.82"/><text x="160.6" y="244" text-anchor="middle" font-size="10.5" fill="#475569">10/5</text></g><g class="chart-bar" data-tip="2026/10/12週｜言及数 3,476件｜EG 112,693｜ネットセンチメント -0.7pt"><rect x="198.8" y="159.0" width="28.2" height="59.0" rx="4" fill="#1E3A8A" opacity="0.82"/><text x="212.9" y="244" text-anchor="middle" font-size="10.5" fill="#475569">10/12</text></g><g class="chart-bar" data-tip="2026/10/19週｜言及数 6,041件｜EG 240,606｜ネットセンチメント +1pt"><rect x="251.1" y="115.5" width="28.2" height="102.5" rx="4" fill="#1E3A8A" opacity="0.82"/><text x="265.2" y="244" text-anchor="middle" font-size="10.5" fill="#475569">10/19</text></g><g class="chart-bar" data-tip="2026/10/26週｜言及数 7,538件｜EG 304,876｜ネットセンチメント -2.3pt"><rect x="303.5" y="90.1" width="28.2" height="127.9" rx="4" fill="#1E3A8A" opacity="0.82"/><text x="317.5" y="244" text-anchor="middle" font-size="10.5" fill="#475569">10/26</text></g><g class="chart-bar" data-tip="2026/11/02週｜言及数 4,264件｜EG 254,690｜ネットセンチメント -1.9pt"><rect x="355.8" y="145.7" width="28.2" height="72.3" rx="4" fill="#1E3A8A" opacity="0.82"/><text x="369.8" y="244" text-anchor="middle" font-size="10.5" fill="#475569">11/2</text></g><g class="chart-bar" data-tip="2026/11/09週｜言及数 2,663件｜EG 217,402｜ネットセンチメント +3.2pt"><rect x="408.1" y="172.8" width="28.2" height="45.2" rx="4" fill="#1E3A8A" opacity="0.82"/><text x="422.2" y="244" text-anchor="middle" font-size="10.5" fill="#475569">11/9</text></g><g class="chart-bar" data-tip="2026/11/16週｜言及数 11,317件｜EG 249,640｜ネットセンチメント +4.2pt"><rect x="460.4" y="26.0" width="28.2" height="192.0" rx="4" fill="#0D9488" opacity="1"/><text x="474.5" y="19.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0D9488">PEAK 1.1万</text><text x="474.5" y="244" text-anchor="middle" font-size="10.5" fill="#475569">11/16</text></g><g class="chart-bar" data-tip="2026/11/23週｜言及数 8,981件｜EG 512,652｜ネットセンチメント -10.2pt"><rect x="512.7" y="65.6" width="28.2" height="152.4" rx="4" fill="#1E3A8A" opacity="0.82"/><text x="526.8" y="244" text-anchor="middle" font-size="10.5" fill="#475569">11/23</text></g><g class="chart-bar" data-tip="2026/11/30週｜言及数 2,319件｜EG 458,374｜ネットセンチメント -0.7pt"><rect x="565.0" y="178.7" width="28.2" height="39.3" rx="4" fill="#1E3A8A" opacity="0.82"/><text x="579.1" y="244" text-anchor="middle" font-size="10.5" fill="#475569">11/30</text></g><g class="chart-bar" data-tip="2026/12/07週｜言及数 6,394件｜EG 402,499｜ネットセンチメント +1.5pt"><rect x="617.3" y="109.5" width="28.2" height="108.5" rx="4" fill="#1E3A8A" opacity="0.82"/><text x="631.4" y="244" text-anchor="middle" font-size="10.5" fill="#475569">12/7</text></g><g class="chart-bar" data-tip="2026/12/14週｜言及数 2,236件｜EG 284,957｜ネットセンチメント +10.9pt"><rect x="669.6" y="180.1" width="28.2" height="37.9" rx="4" fill="#1E3A8A" opacity="0.82"/><text x="683.7" y="244" text-anchor="middle" font-size="10.5" fill="#475569">12/14</text></g><g class="chart-bar" data-tip="2026/12/21週｜言及数 1,781件｜EG 27,945｜ネットセンチメント +2.5pt"><rect x="721.9" y="187.8" width="28.2" height="30.2" rx="4" fill="#1E3A8A" opacity="0.82"/><text x="736.0" y="244" text-anchor="middle" font-size="10.5" fill="#475569">12/21</text></g></svg></div>
+
+      <h3>週次ネットセンチメント推移</h3>
+      <div class="svg-wrap"><svg viewBox="0 0 760 190" class="svg-chart" role="img" aria-label="週次ネットセンチメント推移">
+    <line x1="56" y1="87.0" x2="736" y2="87.0" stroke="#94a3b8" stroke-dasharray="4,3"/>
+    <text x="48" y="91.0" text-anchor="end" font-size="11" fill="#64748b">0pt</text>
+    <text x="48" y="24.0" text-anchor="end" font-size="11" fill="#64748b">+20pt</text>
+    <text x="48" y="158.0" text-anchor="end" font-size="11" fill="#64748b">-20pt</text>
+    <polyline fill="none" stroke="#0F172A" stroke-width="2.5" points="56.0,83.0 108.3,81.6 160.6,150.0 212.9,89.3 265.2,83.7 317.5,94.7 369.8,93.4 422.2,76.3 474.5,72.9 526.8,121.2 579.1,89.3 631.4,82.0 683.7,50.5 736.0,78.6"/>
+    <g class="chart-bar" data-tip="2026/09/21週｜ネットセンチメント +1.2pt（Pos 77 / Neu 3,174 / Neg 39）"><circle cx="56.0" cy="83.0" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="56.0" y="178" text-anchor="middle" font-size="10.5" fill="#475569">9/21</text></g><g class="chart-bar" data-tip="2026/09/28週｜ネットセンチメント +1.6pt（Pos 256 / Neu 3,978 / Neg 184）"><circle cx="108.3" cy="81.6" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="108.3" y="178" text-anchor="middle" font-size="10.5" fill="#475569">9/28</text></g><g class="chart-bar" data-tip="2026/10/05週｜ネットセンチメント -18.8pt（Pos 199 / Neu 4,853 / Neg 1,416）"><circle cx="160.6" cy="150.0" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><text x="160.6" y="178" text-anchor="middle" font-size="10.5" fill="#475569">10/5</text></g><g class="chart-bar" data-tip="2026/10/12週｜ネットセンチメント -0.7pt（Pos 187 / Neu 3,076 / Neg 213）"><circle cx="212.9" cy="89.3" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><text x="212.9" y="178" text-anchor="middle" font-size="10.5" fill="#475569">10/12</text></g><g class="chart-bar" data-tip="2026/10/19週｜ネットセンチメント +1pt（Pos 266 / Neu 5,567 / Neg 208）"><circle cx="265.2" cy="83.7" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="265.2" y="178" text-anchor="middle" font-size="10.5" fill="#475569">10/19</text></g><g class="chart-bar" data-tip="2026/10/26週｜ネットセンチメント -2.3pt（Pos 243 / Neu 6,879 / Neg 415）"><circle cx="317.5" cy="94.7" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><text x="317.5" y="178" text-anchor="middle" font-size="10.5" fill="#475569">10/26</text></g><g class="chart-bar" data-tip="2026/11/02週｜ネットセンチメント -1.9pt（Pos 303 / Neu 3,576 / Neg 385）"><circle cx="369.8" cy="93.4" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><text x="369.8" y="178" text-anchor="middle" font-size="10.5" fill="#475569">11/2</text></g><g class="chart-bar" data-tip="2026/11/09週｜ネットセンチメント +3.2pt（Pos 224 / Neu 2,301 / Neg 138）"><circle cx="422.2" cy="76.3" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="422.2" y="178" text-anchor="middle" font-size="10.5" fill="#475569">11/9</text></g><g class="chart-bar" data-tip="2026/11/16週｜ネットセンチメント +4.2pt（Pos 1,145 / Neu 9,497 / Neg 675）"><circle cx="474.5" cy="72.9" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="474.5" y="178" text-anchor="middle" font-size="10.5" fill="#475569">11/16</text></g><g class="chart-bar" data-tip="2026/11/23週｜ネットセンチメント -10.2pt（Pos 264 / Neu 7,538 / Neg 1,179）"><circle cx="526.8" cy="121.2" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><text x="526.8" y="178" text-anchor="middle" font-size="10.5" fill="#475569">11/23</text></g><g class="chart-bar" data-tip="2026/11/30週｜ネットセンチメント -0.7pt（Pos 181 / Neu 1,940 / Neg 198）"><circle cx="579.1" cy="89.3" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><text x="579.1" y="178" text-anchor="middle" font-size="10.5" fill="#475569">11/30</text></g><g class="chart-bar" data-tip="2026/12/07週｜ネットセンチメント +1.5pt（Pos 413 / Neu 5,665 / Neg 316）"><circle cx="631.4" cy="82.0" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="631.4" y="178" text-anchor="middle" font-size="10.5" fill="#475569">12/7</text></g><g class="chart-bar" data-tip="2026/12/14週｜ネットセンチメント +10.9pt（Pos 373 / Neu 1,733 / Neg 130）"><circle cx="683.7" cy="50.5" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="683.7" y="178" text-anchor="middle" font-size="10.5" fill="#475569">12/14</text></g><g class="chart-bar" data-tip="2026/12/21週｜ネットセンチメント +2.5pt（Pos 156 / Neu 1,513 / Neg 112）"><circle cx="736.0" cy="78.6" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="736.0" y="178" text-anchor="middle" font-size="10.5" fill="#475569">12/21</text></g>
+  </svg></div>
+
+      <h3>全体センチメント構成 <button type="button" class="info-btn" aria-label="センチメント比率の計算の算出方法" data-info-title="センチメント比率の計算" data-info-body="分母＝判定済みドキュメント 71,185件（未判定 1件を除外）。Pos 4,287件(6%) ＋ Neu 61,290件(86.1%) ＋ Neg 5,608件(7.9%) ＝ 100.0%。">ⓘ</button></h3>
+      <div class="sent-bar">
+        <div class="sent-pos" style="width:6%">Pos 6%</div>
+        <div class="sent-neu" style="width:86.1%">Neu 86.1%</div>
+        <div class="sent-neg" style="width:7.9%">Neg 7.9%</div>
+      </div>
+      <div class="sent-legend">
+        <span><b class="pos">ポジティブ</b>：4,287件（6%）</span>
+        <span><b>ニュートラル</b>：61,290件（86.1%）</span>
+        <span><b class="neg">ネガティブ</b>：5,608件（7.9%）</span>
+        <span>判定除外（未判定）：1件</span>
       </div>
     </div>
   </section>
 
-  <section class="tab-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
-    <div class="card">
-      <h2>週次ソーシャル言及推移</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/11/16週 10,799件。点にカーソルを合わせると件数と構成比を表示</p>
-      <div class="chart-wrap">
-        <svg class="chart-svg" id="svg-social-trend" role="img" aria-label="週次ソーシャル言及推移チャート"></svg>
-        <div class="chart-tooltip" id="tip-social"></div>
+  <section id="tab-cep" class="tab-panel" role="tabpanel">
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>会話カテゴリ（CEP）別 Share of Voice</h2>
+        <button type="button" class="info-btn" aria-label="CEP別SOVの算出方法の算出方法" data-info-title="CEP別SOVの算出方法" data-info-body="媒体別シェア（X vs ニュース等）ではなく、生活者・業界が想起する5つの会話カテゴリ（Category Entry Points）で言及を分類しました。各CEPシェア＝該当CEP言及数 ÷ 5CEP延べ合計（79,591件）× 100。1投稿が複数CEPに該当する場合は両方にカウントされます。">ⓘ</button>
       </div>
+      <p class="lead">5大テーマのうち「生成AI・配信・UGC・SNS著作権議論」（35.1%）と「ライブ・演奏・音楽教室・店舗利用」（28.5%）が会話の大半を占めます。注目点は「クリエイター還元・分配・JASRAC賞」CEPの好意度が相対的に高いことであり、「徴収」だけでなく「クリエイターを守る・還元する」ストーリーの比重を高めることで世論バランスを改善できます。</p>
+      <div class="cep-list"><div class="cep-row">
+      <div class="cep-head">
+        <span class="cep-rank">#1</span>
+        <span class="cep-name">生成AI・配信・UGC・SNS著作権議論</span>
+        <span class="cep-val">27,967件 <strong>(35.1%)</strong>
+          <button type="button" class="info-btn" aria-label="生成AI・配信・UGC・SNS著作権議論 のCEP内シェアの算出方法" data-info-title="生成AI・配信・UGC・SNS著作権議論 のCEP内シェア" data-info-body="算出式：該当CEP言及数 27,967件 ÷ 5CEP延べ合計 79,591件 × 100 ＝ 35.1%（全体 71,186件に対する重複許容カバー率は 39.3%）">ⓘ</button>
+        </span>
+      </div>
+      <div class="cep-bar-track">
+        <div class="cep-bar-fill" style="width:35.1%;background:#1E3A8A;"></div>
+      </div>
+      <div class="cep-sub">
+        <span>エンゲージメント：2,932,297</span>
+        <span>センチメント：<b class="pos">Pos 5.5%</b> / Neu 86.3% / <b class="neg">Neg 8.2%</b>（ネット -2.7pt）</span>
+      </div>
+    </div><div class="cep-row">
+      <div class="cep-head">
+        <span class="cep-rank">#2</span>
+        <span class="cep-name">ライブ・演奏・音楽教室・店舗利用</span>
+        <span class="cep-val">22,680件 <strong>(28.5%)</strong>
+          <button type="button" class="info-btn" aria-label="ライブ・演奏・音楽教室・店舗利用 のCEP内シェアの算出方法" data-info-title="ライブ・演奏・音楽教室・店舗利用 のCEP内シェア" data-info-body="算出式：該当CEP言及数 22,680件 ÷ 5CEP延べ合計 79,591件 × 100 ＝ 28.5%（全体 71,186件に対する重複許容カバー率は 31.9%）">ⓘ</button>
+        </span>
+      </div>
+      <div class="cep-bar-track">
+        <div class="cep-bar-fill" style="width:28.5%;background:#0F172A;"></div>
+      </div>
+      <div class="cep-sub">
+        <span>エンゲージメント：3,060,224</span>
+        <span>センチメント：<b class="pos">Pos 7.7%</b> / Neu 88.2% / <b class="neg">Neg 4.2%</b>（ネット +3.5pt）</span>
+      </div>
+    </div><div class="cep-row">
+      <div class="cep-head">
+        <span class="cep-rank">#3</span>
+        <span class="cep-name">クリエイター還元・分配・JASRAC賞</span>
+        <span class="cep-val">17,017件 <strong>(21.4%)</strong>
+          <button type="button" class="info-btn" aria-label="クリエイター還元・分配・JASRAC賞 のCEP内シェアの算出方法" data-info-title="クリエイター還元・分配・JASRAC賞 のCEP内シェア" data-info-body="算出式：該当CEP言及数 17,017件 ÷ 5CEP延べ合計 79,591件 × 100 ＝ 21.4%（全体 71,186件に対する重複許容カバー率は 23.9%）">ⓘ</button>
+        </span>
+      </div>
+      <div class="cep-bar-track">
+        <div class="cep-bar-fill" style="width:21.4%;background:#0D9488;"></div>
+      </div>
+      <div class="cep-sub">
+        <span>エンゲージメント：1,757,180</span>
+        <span>センチメント：<b class="pos">Pos 4.9%</b> / Neu 87.6% / <b class="neg">Neg 7.5%</b>（ネット -2.6pt）</span>
+      </div>
+    </div><div class="cep-row">
+      <div class="cep-head">
+        <span class="cep-rank">#4</span>
+        <span class="cep-name">法改正・制度・訴訟・規制動向</span>
+        <span class="cep-val">9,634件 <strong>(12.1%)</strong>
+          <button type="button" class="info-btn" aria-label="法改正・制度・訴訟・規制動向 のCEP内シェアの算出方法" data-info-title="法改正・制度・訴訟・規制動向 のCEP内シェア" data-info-body="算出式：該当CEP言及数 9,634件 ÷ 5CEP延べ合計 79,591件 × 100 ＝ 12.1%（全体 71,186件に対する重複許容カバー率は 13.5%）">ⓘ</button>
+        </span>
+      </div>
+      <div class="cep-bar-track">
+        <div class="cep-bar-fill" style="width:12.1%;background:#475569;"></div>
+      </div>
+      <div class="cep-sub">
+        <span>エンゲージメント：1,494,459</span>
+        <span>センチメント：<b class="pos">Pos 0.7%</b> / Neu 90.6% / <b class="neg">Neg 8.7%</b>（ネット -8pt）</span>
+      </div>
+    </div><div class="cep-row">
+      <div class="cep-head">
+        <span class="cep-rank">#5</span>
+        <span class="cep-name">イベント・文化振興・教育・広報活動</span>
+        <span class="cep-val">2,293件 <strong>(2.9%)</strong>
+          <button type="button" class="info-btn" aria-label="イベント・文化振興・教育・広報活動 のCEP内シェアの算出方法" data-info-title="イベント・文化振興・教育・広報活動 のCEP内シェア" data-info-body="算出式：該当CEP言及数 2,293件 ÷ 5CEP延べ合計 79,591件 × 100 ＝ 2.9%（全体 71,186件に対する重複許容カバー率は 3.2%）">ⓘ</button>
+        </span>
+      </div>
+      <div class="cep-bar-track">
+        <div class="cep-bar-fill" style="width:3%;background:#475569;"></div>
+      </div>
+      <div class="cep-sub">
+        <span>エンゲージメント：49,320</span>
+        <span>センチメント：<b class="pos">Pos 11%</b> / Neu 86.6% / <b class="neg">Neg 2.4%</b>（ネット +8.6pt）</span>
+      </div>
+    </div></div>
     </div>
-    <div class="grid-2">
-      <div class="card">
-        <h2>ソーシャルセンチメント構成</h2>
-        <p class="card-sub">生活者・ユーザー投稿の感情トーン内訳（総エンゲージメント 1,039,900）</p>
-        <div class="sent-bar" aria-label="ソーシャルセンチメント比率">
-          <div class="sent-seg-pos" style="width:6.0%"></div>
-          <div class="sent-seg-neu" style="width:85.7%"></div>
-          <div class="sent-seg-neg" style="width:8.3%"></div>
-        </div>
-        <div class="sent-legend">
-          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>6.0%</strong>（3,963件）</span>
-          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>85.7%</strong>（56,310件）</span>
-          <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>8.3%</strong>（5,435件）</span>
-        </div>
-        <div style="margin-top:16px">
-          <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:6px">SNS上の主な話題キーワード</div>
-          <div class="chips" id="social-kps"></div>
-        </div>
-      </div>
-      <div class="card">
-        <h2>プラットフォーム別シェア</h2>
-        <p class="card-sub">言及数・エンゲージメントの多い主要SNSプラットフォーム</p>
-        <div class="rank-list" id="social-platforms"></div>
-      </div>
+
+    <div class="section-card">
+      <h2>頻出キーフレーズ・ハッシュタグ</h2>
+      <p class="lead">過去90日間の日本語言及から自動抽出された主要文脈キーワードです（懸賞・定型ノイズを除外）。</p>
+      <h3>主要キーフレーズ</h3>
+      <div class="chip-wrap"><span class="kw-chip">著作権 <em>16,606</em></span><span class="kw-chip">使用料 <em>4,446</em></span><span class="kw-chip">著作者 <em>3,327</em></span><span class="kw-chip">権利者 <em>3,025</em></span><span class="kw-chip">ミュージシャン <em>2,931</em></span><span class="kw-chip">カンパ <em>2,793</em></span><span class="kw-chip">ゅう改正法 <em>2,731</em></span><span class="kw-chip">金銭授受 <em>2,720</em></span><span class="kw-chip">midi文化 <em>2,560</em></span><span class="kw-chip">アーティスト <em>2,391</em></span></div>
+      <h3>主要ハッシュタグ</h3><div class="chip-wrap"><span class="ht-chip">#kaito問題 <em>909</em></span><span class="ht-chip">#jasrac <em>640</em></span><span class="ht-chip">#アメリカ横断ウルトラクイズ <em>593</em></span><span class="ht-chip">#歌枠 <em>407</em></span><span class="ht-chip">#shorts <em>397</em></span><span class="ht-chip">#オンガクが生まれつづけるセカイを <em>378</em></span><span class="ht-chip">#1年目の音に贈るファンレター <em>330</em></span><span class="ht-chip">#弾いてみた <em>278</em></span></div>
     </div>
-    <div class="card">
-      <h2>想定活用部門への示唆（広報・企画／権利者サービス／法務・渉外部門向け）</h2>
-      <ul class="takeaways"><li>SNS言及は90日間で65,709件、最大ピークは2026/11/16週の10,799件（SNS全体の16.4%）。X（旧Twitter）が63,131件（96.1%）で最多。</li><li>SNS事例には、分配額の発表、KENDRIXアップデート、SCHOOL OF LOCK!のJASRAC協賛企画、音楽教室と著作権をめぐる番組紹介、作詞・作曲者への還元に関する投稿がある。概要欄のBGMクレジットとしてのみ団体名が出る動画は除外した。</li><li>SNSセンチメントはポジティブ 6.0%（3,963件）／ニュートラル 85.7%（56,310件）／ネガティブ 8.3%（5,435件）。想定活用部門：広報・企画／権利者サービス／法務・渉外部門。</li></ul>
-      <div style="margin-top:18px">
-        <button type="button" class="ev-toggle" id="btn-social-ev" aria-expanded="false" aria-controls="social-ev-panel">
-          <span>根拠と事例を見る（実投稿 5件・個人名は匿名化済）</span>
-          <span class="ev-arrow">▼</span>
-        </button>
-        <div class="ev-panel" id="social-ev-panel" hidden></div>
+  </section>
+
+  
+
+  <section id="tab-ev" class="tab-panel" role="tabpanel">
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>注目ニュース記事・SNS投稿（実リンク＆プレビュー）</h2>
+        <span class="pill-tag">クリックで元ページを表示</span>
+      </div>
+      <p class="lead">Meltwaterで取得した過去90日間の高リーチ記事・高エンゲージメントSNS投稿です。タイトルまたは「元の記事／投稿を開く」から実ページを確認できます（個人アカウントは「一般ユーザー」表記で匿名化）。</p>
+      <div class="filter-row">
+        <button type="button" class="filter-btn active" data-filter="all">すべて（12）</button>
+        <button type="button" class="filter-btn" data-filter="news">ニュース記事（6）</button>
+        <button type="button" class="filter-btn" data-filter="social">SNS投稿（6）</button>
+      </div>
+      <div class="ev-grid">
+        <article class="ev-card" data-kind="news">
+      <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260928-00000003-moneypost-000-1-view.jpg?exp=10800" alt="【法律相談】「人気歌手の名前や曲名を飲食店の店名に使いたい」著作権・商標等で注意" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/28</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/682558892485ca850b4942941b73ed01da8f05ef" target="_blank" rel="noopener">【法律相談】「人気歌手の名前や曲名を飲食店の店名に使いたい」著作権・商標等で注意すべき点はどこか？弁護士が解説</a></h4>
+        <p class="ev-snippet">弁護士の竹下正己氏は、飲食店でレコードをBGMとして流す場合、不特定の客に聞かせるため著作権者の許可が必要で、JASRACに利用を相談するよう解説する。著作者の死後70年が経過した曲は著作権が消滅する。歌手名が商標登録されていれば指定商品・サービスなどでの使用に注意が必要で、創作</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/682558892485ca850b4942941b73ed01da8f05ef" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="news">
+      <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261002-00000006-impgmw-000-1-view.jpg?exp=10800" alt="「IRIS OUT」や「怪獣」も。「カラオケJOYSOUND for Ninte" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/02</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/348f73ec5b6288a9f731beba90faa666b455e16b" target="_blank" rel="noopener">「IRIS OUT」や「怪獣」も。「カラオケJOYSOUND for Nintendo Switch」10日間無料キャンペーン開催</a></h4>
+        <p class="ev-snippet">任天堂は、Nintendo Switch向け「カラオケJOYSOUND for Nintendo Switch」で、10月2日10時から12日9時59分まで「アニメソング大集合 10日間無料キャンペーン」を開催。対象のアニメソング全30曲を、1日99回まで無料で歌える。「愛・スク</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/348f73ec5b6288a9f731beba90faa666b455e16b" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="news">
+      <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/iwiz-yn/rpr/kuriharakiyoshi/02730437/title-1790559763415.jpeg?exp=10800" alt="高市主張自ら発表の著作権法改正について" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/28</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/expert/articles/1ef6694e32c93c2ad62c4de978b056400b5b2aac" target="_blank" rel="noopener">高市主張自ら発表の著作権法改正について</a></h4>
+        <p class="ev-snippet">著作権法改正により、店舗などで商業用レコードを再生した際、実演家とレコード製作者にも報酬を請求する権利が加わり、公布から3年以内に施行される。海外との制度差を埋め、日本の音楽関係者への還元を促す一方、徴収・分配の仕組みや小規模店舗への配慮は今後の課題だ。文化庁は国内の潜在市場を約</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/expert/articles/1ef6694e32c93c2ad62c4de978b056400b5b2aac" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="news">
+      <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261103-00000031-natalien-000-1-view.jpg?exp=10800" alt="再発作品はどうやって世に出る？ 知られざる過程を紹介" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/11/03</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/182e24b2b40c0f1f966c4fc4c53fce629e564cd6" target="_blank" rel="noopener">再発作品はどうやって世に出る？ 知られざる過程を紹介</a></h4>
+        <p class="ev-snippet">ソニー・ミュージックのアナログ専門レーベル「GREAT TRACKS」は、旧譜の再発や新作を手がけ、周年や音楽関係者の推薦などを参考に作品を選ぶ。再発には権利者の調査と許諾、マスター音源の確認、カッティングやテストプレスが必要で、企画から発売まで約1年かかることもある。JASRA</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/182e24b2b40c0f1f966c4fc4c53fce629e564cd6" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="news">
+      <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261024-00000018-flash-000-1-view.jpg?exp=10800" alt="flumpoolに“ゴースト疑惑”騒動『対岸の家事』劇中曲めぐり損害賠償請求訴訟" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/24</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/68ae17b537691f6974db734837bc0cc902e7415f" target="_blank" rel="noopener">flumpoolに“ゴースト疑惑”騒動『対岸の家事』劇中曲めぐり損害賠償請求訴訟にネット衝撃、双方に聞いた主張</a></h4>
+        <p class="ev-snippet">flumpoolの阪井一生が、ドラマ『対岸の家事』劇中曲「声にならない想い」の著作者表記をめぐり、作曲家の大浦史記氏から損害賠償などを求めて提訴された。大浦氏はメロディー、コード進行、構成を自ら作り、阪井がJASRACに単独名義で届け出たと主張し、100万円の賠償と公開謝罪を求め</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/68ae17b537691f6974db734837bc0cc902e7415f" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="news">
+      <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261008-00000001-asahi-000-1-view.jpg?exp=10800" alt="「バンドスコア」を模倣し無断公開、賠償責任は？ 最高裁で9日判決" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/07</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/0dac7fa626f911a4d2bbfdaa526d59e8bd2b4909" target="_blank" rel="noopener">「バンドスコア」を模倣し無断公開、賠償責任は？ 最高裁で9日判決</a></h4>
+        <p class="ev-snippet">楽譜出版社フェアリーが制作したバンドスコアを模倣し、579曲を無断で公開して広告収入を得たウェブ制作会社に、賠償責任があるかを最高裁が判断する。フェアリーはJASRACに使用料を払い、楽曲を耳コピしてスコアを制作していた。著作権の保護対象外とされるスコアへの「ただ乗り」が争点で、</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/0dac7fa626f911a4d2bbfdaa526d59e8bd2b4909" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article>
+        <article class="ev-card" data-kind="social">
+      <div class="card-thumb"><img src="https://i.ytimg.com/vi/_uKPIrFkKIY/default.jpg" alt="息子が初めて婚約者を連れて帰省…ゴールデンの熱烈な歓迎に家族みんなが大爆笑😂 " loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/12/01</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://www.youtube.com/watch?v=_uKPIrFkKIY" target="_blank" rel="noopener">息子が初めて婚約者を連れて帰省…ゴールデンの熱烈な歓迎に家族みんなが大爆笑😂 #ゴールデンレトリバー #大型犬 #犬 #犬のいる暮らし #面白い犬</a></h4>
+        <p class="ev-snippet">息子が初めて婚約者を連れて帰省し、ゴールデンレトリバーのテンちゃんが熱烈に出迎えました。犬のおかげで家族の緊張がほぐれ、みんなが大笑いした出来事です。元動画は飼い主のInstagram（https://www.instagram.com/jitianmika3766?fqnt=M</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：91,805</span>
+          <a class="ev-link" href="https://www.youtube.com/watch?v=_uKPIrFkKIY" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="social">
+      <div class="card-thumb"><img src="https://i3.ytimg.com/vi/RYyucAfe8n8/hqdefault.jpg" alt="【Among Us】521日間監禁されていた少女がオンラインゲームで助けを求め救" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/11/21</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://www.youtube.com/watch?v=RYyucAfe8n8" target="_blank" rel="noopener">【Among Us】521日間監禁されていた少女がオンラインゲームで助けを求め救出された事件#Shorts</a></h4>
+        <p class="ev-snippet">動画は、少女がオンラインゲームで助けを求め、救出された事件を扱い、参考にしたニュース記事のURLを掲載しています。概要欄には、使用BGMとしてJASRAC信託曲「クリティウスの牙」「封印されし奇跡」「熱き決闘者たち」と、それぞれの音源・配布先URLを記載しています。</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：86,160</span>
+          <a class="ev-link" href="https://www.youtube.com/watch?v=RYyucAfe8n8" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="social">
+      <div class="card-thumb"><img src="https://i1.ytimg.com/vi/dqHrrYKEp44/hqdefault.jpg" alt="著者本人が間違えた国語の入試問題 #Shorts" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/12/07</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://www.youtube.com/watch?v=dqHrrYKEp44" target="_blank" rel="noopener">著者本人が間違えた国語の入試問題 #Shorts</a></h4>
+        <p class="ev-snippet">「著者本人が間違えた国語の入試問題」を扱うショート動画。説明欄には関連する参考記事や著者情報へのリンクが掲載されています。使用BGMは光宗信吉作曲の「クリティウスの牙」「封印されし奇跡」「熱き決闘者たち」で、JASRAC信託楽曲のダウンロード案内も記載。チャンネルは情報の参考元を</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：85,567</span>
+          <a class="ev-link" href="https://www.youtube.com/watch?v=dqHrrYKEp44" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="social">
+      <div class="card-thumb"><img src="https://i4.ytimg.com/vi/c3BjBQMqX1o/hqdefault.jpg" alt="【実話】15年間実の父親から強◯され続けた娘の人生【栃木実父殺人事件】#Shor" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/10/31</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://www.youtube.com/watch?v=c3BjBQMqX1o" target="_blank" rel="noopener">【実話】15年間実の父親から強◯され続けた娘の人生【栃木実父殺人事件】#Shorts</a></h4>
+        <p class="ev-snippet">チェリー東大／あきぴでのShortsは、栃木実父殺人事件を題材に、実父から15年間にわたり性的暴行を受けた娘の人生を紹介しており、フル版は関連動画で視聴できます。投稿では、JASRAC信託楽曲「クリティウスの牙」「封印されし奇跡」「熱き決闘者たち」の使用音源と配布先URLを案内し</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：83,036</span>
+          <a class="ev-link" href="https://www.youtube.com/watch?v=c3BjBQMqX1o" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="social">
+      <div class="card-thumb"><img src="https://i.ytimg.com/vi/aPl7g30x1f4/default.jpg" alt="地裁が泣いた、京都伏見介護殺人事件#Shorts" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/10/10</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://www.youtube.com/watch?v=aPl7g30x1f4" target="_blank" rel="noopener">地裁が泣いた、京都伏見介護殺人事件#Shorts</a></h4>
+        <p class="ev-snippet">動画は京都伏見介護殺人事件を題材に、介護問題の難しさを取り上げています。参考資料として書籍や当時の新聞記事、関連サイトを挙げています。概要欄にはSNSなどの連絡先と、JASRAC信託曲「クリティウスの牙」「封印されし奇跡」「熱き決闘者たち」の音源・配布先を掲載しています。</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：81,248</span>
+          <a class="ev-link" href="https://www.youtube.com/watch?v=aPl7g30x1f4" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="social">
+      <div class="card-thumb"><img src="https://i1.ytimg.com/vi/LEdWNgh1S3c/hqdefault.jpg" alt="期末試験を全員でサボって全員満点を取った大学生たち#Shorts" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/12/12</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://www.youtube.com/watch?v=LEdWNgh1S3c" target="_blank" rel="noopener">期末試験を全員でサボって全員満点を取った大学生たち#Shorts</a></h4>
+        <p class="ev-snippet">東大生のチェリー東大／あきぴでが、米大学で学生全員が期末試験をボイコットし、教授の採点方針に挑んで全員満点を得た出来事を紹介するShorts動画です。参考記事として『The Johns Hopkins News-Letter』『Inside Higher Ed』、Freakono</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：80,401</span>
+          <a class="ev-link" href="https://www.youtube.com/watch?v=LEdWNgh1S3c" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article>
       </div>
     </div>
   </section>
 
-  <section class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
-    <div class="card">
-      <h2>想定活用部門別・Q1活用ポイント</h2>
-      <p class="card-sub">音楽著作権管理団体｜広報・企画／権利者サービス／法務・渉外部門向け　｜　直近90日間の実データ（メディア最大 2026/12/14週・SNS最大 2026/11/16週）に基づく部門別の活用ポイント</p>
-      <div class="dept-grid">
-        <div class="dept-card"><div class="dept-name">広報・企画部門</div><p class="dept-text">メディア報道は12/14週に最大250件。12月は楽曲情報管理システム「KENDRIX」のAI楽曲検知機能βテスト開始、サブスク使用料規程の改定（2027年1月適用）、MUSIC AWARDS JAPAN 2027の主催団体としての言及などが報じられた。</p></div>
-        <div class="dept-card"><div class="dept-name">権利者サービス部門</div><p class="dept-text">SNS言及は90日間で65,709件、11/16週に最大10,799件。SNS上位語は「著作権」「使用料」「著作者」。12月分配期の分配額（390億円余）の投稿も見られる。権利者向け情報の届き方を確認する。</p></div>
-        <div class="dept-card"><div class="dept-name">法務・渉外部門</div><p class="dept-text">SNSでは、X上での演奏・歌ってみた動画投稿とJASRACへの個別申請をめぐる議論や、著作権に関するトラブルの投稿が見られる。SNSのネガティブ比率は8.3%。誤解されやすい論点を把握し、FAQや発信に活かす。</p></div>
+  <section id="tab-act" class="tab-panel" role="tabpanel">
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>広報部・コーポレートコミュニケーション室向け Q1実行アクション</h2>
+        <span class="pill-tag">明日から動ける打ち手</span>
       </div>
+      <div class="action-grid">
+    <div class="action-card">
+      <div class="action-num">ACTION 01</div>
+      <div class="action-timing">1月〜Q1</div>
+      <h4>「生成AI時代のクリエイター保護」を軸にしたポジティブ・ナラティブ発信</h4>
+      <p>最多CEPである生成AI・配信議論において、作詞・作曲家への適正な対価還元やAI学習・権利保護の国際動向をわかりやすく解説する公式コンテンツ・識者対談を展開します。</p>
+      <div class="action-kpi">想定KPI：生成AI CEP内のポジティブ・中立理解比率向上</div>
+    </div>
+  
+    <div class="action-card">
+      <div class="action-num">ACTION 02</div>
+      <div class="action-timing">即時〜常時運用</div>
+      <h4>SNS上で繰り返される「よくある誤解（店舗BGM・演奏・YouTubeカバー）」の即応FAQ図解</h4>
+      <p>高エンゲージメントの誤解投稿が発生した際、数時間以内に検知し、公式X・Webで中立かつ親しみやすい1枚図解（「実はこうなっています」）を継続発信して事実ベースの理解を広げます。</p>
+      <div class="action-kpi">想定KPI：誤解起点のネガティブ連鎖の沈静化時間短縮</div>
+    </div>
+  
+    <div class="action-card">
+      <div class="action-num">ACTION 03</div>
+      <div class="action-timing">Q1〜JASRAC賞前</div>
+      <h4>クリエイター・音楽教育・地域文化への還元実績（分配・寄附講座）の可視化PR</h4>
+      <p>ポジティブ評価が集まりやすい「分配・クリエイター支援・文化振興」CEPを、具体的な数字と若手クリエイターの声でストーリー化し、Webメディア・音楽専門媒体へ発信します。</p>
+      <div class="action-kpi">想定KPI：クリエイター還元CEPシェア +5pt</div>
+    </div>
+  </div>
     </div>
 
-    <div class="card">
-      <h2>Meltwater MCP × 生成AI（Claude / ChatGPT）実践プロンプト例</h2>
-      <p class="card-sub">部門別に、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです</p>
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>Meltwater MCP ライブデモ用プロンプト 3選</h2>
+        <span class="pill-tag">ワンクリックコピー</span>
+      </div>
+      <p class="lead">以下のプロンプトをそのままMeltwater MCPに投入することで、週次レポーティングや競合・キャンペーン深掘りを即座に再現できます。</p>
       <div class="prompt-grid">
-      <div class="prompt-card">
-        <div><span class="dept-tag">【広報・企画部門向け】</span><div class="prompt-num">MCP活用例 1</div></div>
-        <p class="prompt-text" id="mcp-p-0">直近90日間のJASRACに関する報道を、使用料・分配、AI・新サービス、イベント・教育支援に分類し、論調と主要媒体をまとめて。</p>
-        <button type="button" class="copy-btn" data-copy-target="mcp-p-0">プロンプトをコピー</button>
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-badge">広報部</span>
+        <button type="button" class="copy-btn" data-copy-idx="0">プロンプトをコピー</button>
       </div>
-      <div class="prompt-card">
-        <div><span class="dept-tag">【権利者サービス部門向け】</span><div class="prompt-num">MCP活用例 2</div></div>
-        <p class="prompt-text" id="mcp-p-1">JASRACの分配・使用料に関するSNS投稿の反応を整理し、権利者が関心を持つ論点を教えて。</p>
-        <button type="button" class="copy-btn" data-copy-target="mcp-p-1">プロンプトをコピー</button>
-      </div>
-      <div class="prompt-card">
-        <div><span class="dept-tag">【法務・渉外部門向け】</span><div class="prompt-num">MCP活用例 3</div></div>
-        <p class="prompt-text" id="mcp-p-2">SNS上での演奏動画・歌ってみた投稿とJASRACへの申請・許諾に関する議論を抽出し、誤解が多いポイントをまとめて。</p>
-        <button type="button" class="copy-btn" data-copy-target="mcp-p-2">プロンプトをコピー</button>
-      </div>
-      </div>
+      <h4>過去90日間のネガティブ拡散投稿トップ10と「誤解 vs 制度論点」分類</h4>
+      <pre class="prompt-text" id="prompt-0">過去90日間のJASRACに関する高エンゲージメントのネガティブ投稿トップ10を抽出し、「事実誤認・誤解に基づくもの」「利用手続きへの不満」「法制度・生成AIに関する議論」の3区分に整理してください。</pre>
     </div>
-
-    <div class="card">
-      <h2>今後の注目点（2027年Q1に向けた優先ウォッチ項目）</h2>
-      <ul class="takeaways"><li>サブスク新料率の適用（2027年1月1日）に関する報道</li><li>AI楽曲検知機能の評価と生成AI関連の議論</li><li>SNS上の著作権ルールをめぐる議論</li></ul>
+  
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-badge">コーポレート企画</span>
+        <button type="button" class="copy-btn" data-copy-idx="1">プロンプトをコピー</button>
+      </div>
+      <h4>生成AI×音楽著作権に関する国内ニュース・SNSの世論マップ作成</h4>
+      <pre class="prompt-text" id="prompt-1">過去90日間の「生成AI」と「音楽著作権／JASRAC」が共起するニュース・SNS言及を分析し、クリエイター側・リスナー側・プラットフォーム側それぞれの主な主張と温度感をまとめてください。</pre>
     </div>
-
-    <div class="card">
-      <h2>調査方法と出典</h2>
-      <table class="method-table">
-        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由で集計）</td></tr>
-        <tr><th>集計期間</th><td>2026年9月25日 00:00 〜 2026年12月24日 23:59（JST・直近90日間）</td></tr>
-        <tr><th>対象スコープ</th><td>日本市場・ブランド言及（直近90日間）</td></tr>
-        <tr><th>検索条件（Boolean）</th><td><span class="code-pill">(&quot;JASRAC&quot; OR &quot;ジャスラック&quot; OR &quot;日本音楽著作権協会&quot;)</span></td></tr>
-        <tr><th>週次の定義</th><td>週次バケットは月曜始まり（JST）。グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」。</td></tr>
-        <tr><th>根拠事例</th><td>根拠欄はブランドとの関連が確認できる実記事・実投稿から選定しています（期間内の話題量上位とは限りません）。</td></tr>
-        <tr><th>プライバシー配慮</th><td>ソーシャル投稿事例における個人アカウント名はすべて「一般ユーザー」として匿名化しています。</td></tr>
-      </table>
+  
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-badge">広報・デジタル</span>
+        <button type="button" class="copy-btn" data-copy-idx="2">プロンプトをコピー</button>
+      </div>
+      <h4>「クリエイター還元・分配」への好意的反応を生んだ記事・投稿の共通点</h4>
+      <pre class="prompt-text" id="prompt-2">過去90日間でJASRACに対してポジティブまたは感謝・納得の反応が集まった投稿・記事を抽出し、理解促進に最も効果的だった表現・テーマを3点特定してください。</pre>
+    </div>
+  </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</div>
+  <div class="footer-card">
+    <h3>今後の注目点</h3>
+    <ul><li>生成AIによる楽曲生成・カバー動画に関する国内外の法整備・プラットフォーム規約変更に伴うSNS議論の急増。</li><li>春の卒業式・学園祭・新生活シーズンにおける楽曲利用・動画投稿に関する疑問・誤解の早期検知。</li></ul>
+    <h3>調査方法と出典</h3>
+    <p>対象期間：2026/09/21 〜 2026/12/24（過去90日間）／対象言語：日本語／集計ソース：Meltwater General Index（ニュース・SNS・ブログ等）。すべての数値・ピーク週・感情比率・記事URLはMeltwater MCPのリアルタイム集計結果から直接生成しています。</p>
+    <div class="query-box">クエリ定義：(&quot;JASRAC&quot; OR &quot;日本音楽著作権協会&quot; OR &quot;ジャスラック&quot;)</div>
+    <p style="margin:0;font-weight:700;color:#0b2545;">データ：Meltwater</p>
+  </div>
 </footer>
 
-<script id="report-data" type="application/json">{"slug": "jasrac", "company_ja": "一般社団法人日本音楽著作権協会（JASRAC）", "company_en": "JASRAC", "palette": {"primary": "#1B365D", "dark": "#0E1F38", "accent": "#C88A2E", "soft": "#EEF2F8", "ink": "#101E33"}, "media": {"count": 1477, "reach": 17485592831, "sentiment": {"positive": 108, "neutral": 1354, "negative": 10, "unknown": 5}, "sentimentDenominator": 1472, "sentPct": {"pos": 7.3, "neu": 92.0, "neg": 0.7}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 5}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 96}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 99}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 100}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 195}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 128}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 42}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 100}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 180}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 45}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 64}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 94}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 250}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 79}], "sources": [{"name": "Note", "count": 80, "reach": 4763863877}, {"name": "Yahoo!ニュース Japan", "count": 49, "reach": 6134418564}, {"name": "みんなの経済新聞ネットワーク", "count": 47, "reach": 110648840}, {"name": "Infoseekニュース", "count": 43, "reach": 104543338}, {"name": "Excite エキサイト", "count": 43, "reach": 141084809}, {"name": "朝日新聞", "count": 38, "reach": 840135427}, {"name": "PR TIMES", "count": 36, "reach": 65759349}, {"name": "iza：イザ！", "count": 32, "reach": 103465737}], "keyphrases": [{"phrase": "日本音楽著作権", "count": 312}, {"phrase": "著作権", "count": 268}, {"phrase": "著作物", "count": 213}, {"phrase": "音楽文化", "count": 210}, {"phrase": "アーティスト", "count": 197}, {"phrase": "音楽活動", "count": 169}, {"phrase": "音楽業界", "count": 163}, {"phrase": "nextone登録曲", "count": 138}], "evidence": [{"title": "楽曲情報管理システム「KENDRIX」がアップデート", "source": "朝日新聞", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "JASRACは2026年12月23日、楽曲情報管理システム「KENDRIX」を更新し、音源が音楽生成AIによるものかを可能性スコアで示す「AI楽曲検知機能」のβテストを開始した。全体・ボーカル・伴奏別のスコアと、現時点で10モデルに対応するモデル別スコアを表示するが、生成AIの使用を断定する機能ではない。既存の音源類似チェックも変速・変調…", "url": "https://www.asahi.com/and/pressrelease/17158293"}, {"title": "JASRAC、音楽サブスクの使用料を改定 来年1月から新料率適用「より多様なビジネスモデルに対応」", "source": "Yahoo!ニュース Japan", "date": "2026/11/26", "sentiment": "neutral", "excerpt": "JASRACは音楽サブスクリプションサービスなどの著作権使用料規程を変更し、新料率を2027年1月1日から適用する。基本料率15％を軸とする従来の仕組みを見直し、サービスの機能や利用制限に応じて、より低い料率を適用する特例を整理・拡充する。協会は、より多様なビジネスモデルに柔軟に対応するための変更としている。", "url": "https://news.yahoo.co.jp/articles/3e1898b1c04662584999ef9038cbda4aefe6563b"}, {"title": "作詞には印税が入るのか、歌った人と比べると……作詞者に届くのは「著作権使用料」、歌った人に届くのは「二次使用料」", "source": "Yahoo!ニュース Japan", "date": "2026/12/17", "sentiment": "neutral", "excerpt": "作詞者には、曲が放送やカラオケ、配信などで使われた際、JASRACが集めて分配する「著作権使用料」が届く。歌った人や演奏した人に届く「二次使用料」は、芸団協CPRAが集め、権利を委任した団体を通じて分配する。作詞者・作曲者・音楽出版社の取り分は作品届に基づき、演奏や放送では使用料の少なくとも半分が作詞者・作曲者に分配される。CDなどの録音…", "url": "https://news.yahoo.co.jp/articles/56c722b1c701a99d57f570d7179d1e72bd4df348"}, {"title": "K-POPの世界的人気は本当なのか 音楽著作権料は日本の3分の1以下、韓国が世界11位にとどまるワケ", "source": "TRILL", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "CISACの2026年報告書によると、2025年の音楽著作権料徴収額は日本が9億720万ユーロで世界5位、韓国が2億5650万ユーロで11位だった。海外の団体から受け取った使用料は韓国の徴収額に含まれず、日本でのK-POP利用はJASRACの徴収実績に計上される。日本は大きな音楽市場に加え、デジタル配信、CD、ライブ、放送、カラオケなど多…", "url": "https://trilltrill.jp/articles/5280154"}, {"title": "「MUSIC AWARDS JAPAN 2027」Grand CeremonyをNHK総合で生放送が決定", "source": "Yahoo!ニュース Japan", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "MUSIC AWARDS JAPAN 2027のGrand Ceremonyが、来年6月19日にTOYOTA ARENA TOKYOで開催され、NHK総合で生放送される。主催団体は音楽業界の主要6団体で構成され、日本音楽著作権協会（JASRAC）も参加している。MAJは2025年に始まり、今年は音楽関係者約5000人の投票で全78部門の受…", "url": "https://news.yahoo.co.jp/articles/1da373e3384b02960b7ea6d70776096904e0c983"}], "peak": {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 250}}, "social": {"count": 65709, "engagement": 1039900, "reach": 1285189260, "sentiment": {"positive": 3963, "neutral": 56310, "negative": 5435, "unknown": 1}, "sentimentDenominator": 65708, "sentPct": {"pos": 6.0, "neu": 85.7, "neg": 8.3}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 3317}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 4057}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 6102}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 3043}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 5468}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 6974}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 3921}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 2338}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 10799}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 8529}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 2014}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 5975}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 1710}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 1462}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 63131, "engagement": 570373}, {"key": "youtube", "name": "YouTube", "count": 1558, "engagement": 456565}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 546, "engagement": 0}, {"key": "bluesky", "name": "Bluesky", "count": 232, "engagement": 663}, {"key": "instagram", "name": "Instagram", "count": 194, "engagement": 12296}, {"key": "social_blogs", "name": "ブログ", "count": 43, "engagement": 0}, {"key": "reddit", "name": "Reddit", "count": 5, "engagement": 3}], "keyphrases": [{"phrase": "著作権", "count": 15636}, {"phrase": "使用料", "count": 4122}, {"phrase": "著作者", "count": 3103}, {"phrase": "ミュージシャン", "count": 2866}, {"phrase": "カンパ", "count": 2739}, {"phrase": "権利者", "count": 2711}, {"phrase": "ゅう改正法", "count": 2686}, {"phrase": "金銭授受", "count": 2663}], "evidence": [{"platform": "X（旧Twitter）", "author": "Musicman", "date": "2026/12/24", "sentiment": "neutral", "engagement": 0, "excerpt": "JASRAC、26年12月分配期における著作物使用料の分配額は4.8%増の390億円余 12月分配としては過去最高額に #日本音楽著作権協会 #JASRAC", "url": "https://x.com/musicman_net/status/2135911221610398003"}, {"platform": "X（旧Twitter）", "author": "Musicman", "date": "2026/12/24", "sentiment": "neutral", "engagement": 1, "excerpt": "Musicmanによると、JASRACのデジタルコンテンツディストリビューションサービス「KENDRIX」がアップデートされ、AIによる楽曲検知機能が追加された。日本音楽著作権協会（JASRAC）に関するこの発表は、KENDRIXの機能拡充を伝えている。", "url": "https://x.com/musicman_net/status/2135911823312662755"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/12/23", "sentiment": "neutral", "engagement": 5, "excerpt": "【SCHOOL OF LOCK!放送部 君だけの歌 supported by #JASRAC! 】 今日、大親友に向けて、曲を届けてくれたのは… RN「GreenLime」 🎵 Party!! / #緑黄色社会 ______________________________ 生徒のみんなの\"大事な人に届けたい曲\"を、 ラジオの電波を使って届けてもらう時間🎧 電…", "url": "https://x.com/sol_info/status/2135738212857544875"}, {"platform": "YouTube", "author": "一般ユーザー", "date": "2026/12/14", "sentiment": "neutral", "engagement": 23, "excerpt": "JASRAC（日本音楽著作権協会）と音楽利用者の著作権料をめぐる対立を解説する。特に注目された音楽教室の演奏権について、JASRACが職員を生徒として2年間、覆面調査に送り込んだ実態を紹介。講師や生徒の演奏に著作権料が発生するかという双方の主張と、司法の判断を専門記者が説明する。", "url": "https://www.youtube.com/watch?v=Sb_Ersy5K0I"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/12/11", "sentiment": "neutral", "engagement": 1, "excerpt": "はい、歌詞提供でも一部還元されます。 作詞者として著作権を保有し、JASRACやNexToneなどに登録（または出版社経由）すれば、カラオケ・配信・放送などの著作権使用料の取り分が分配されます。割合は契約次第ですが、一般的に作詞・作曲で折半などが多いです。 ただし原盤権（配信売上）やYouTube広告収益は基本的にリリース側に入るため、歌詞提供だけではそこま…", "url": "https://x.com/grok/status/2131244514941509895"}], "peak": {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 10799}}}</script>
+<div class="chart-tooltip" id="chartTooltip"></div>
+
+<div class="popover-backdrop" id="infoPopover" role="dialog" aria-modal="true">
+  <div class="popover-box">
+    <h4 id="infoTitle">算出方法</h4>
+    <p id="infoBody"></p>
+    <button type="button" class="popover-close" id="infoClose">閉じる</button>
+  </div>
+</div>
+
 <script>
-
 (function() {
-  const DATA = JSON.parse(document.getElementById("report-data").textContent);
-
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function fmt(n) { return Number(n || 0).toLocaleString("ja-JP"); }
-
-  // 1. KPI Info Popovers
-  const infoBtns = Array.from(document.querySelectorAll(".info-btn"));
-  function closeAllPopovers() {
-    infoBtns.forEach(function(b) {
-      b.setAttribute("aria-expanded", "false");
-      const pop = document.getElementById(b.getAttribute("data-info-target"));
-      if (pop) pop.hidden = true;
+  // Tabs
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = btn.getAttribute('data-tab');
+      tabBtns.forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      panels.forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      var el = document.getElementById(target);
+      if (el) el.classList.add('active');
     });
-  }
-  infoBtns.forEach(function(btn) {
-    btn.addEventListener("click", function(e) {
+  });
+
+  // Evidence filter
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('.ev-card');
+  filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var f = btn.getAttribute('data-filter');
+      filterBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      cards.forEach(function(c) {
+        c.style.display = (f === 'all' || c.getAttribute('data-kind') === f) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // Info popovers
+  var pop = document.getElementById('infoPopover');
+  var popTitle = document.getElementById('infoTitle');
+  var popBody = document.getElementById('infoBody');
+  var popClose = document.getElementById('infoClose');
+  document.querySelectorAll('.info-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
       e.stopPropagation();
-      const target = document.getElementById(btn.getAttribute("data-info-target"));
-      const willOpen = target ? target.hidden : false;
-      closeAllPopovers();
-      if (target && willOpen) {
-        target.hidden = false;
-        btn.setAttribute("aria-expanded", "true");
-      }
+      popTitle.textContent = btn.getAttribute('data-info-title') || '算出方法';
+      popBody.textContent = btn.getAttribute('data-info-body') || '';
+      pop.classList.add('open');
     });
   });
-  document.addEventListener("click", function(e) {
-    if (!e.target.closest(".info-popover") && !e.target.closest(".info-btn")) closeAllPopovers();
-  });
-  document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") closeAllPopovers();
-  });
+  function closePop() { pop.classList.remove('open'); }
+  popClose.addEventListener('click', closePop);
+  pop.addEventListener('click', function(e) { if (e.target === pop) closePop(); });
 
-  // 2. Tabs
-  const tabs = Array.from(document.querySelectorAll(".tab-btn"));
-  const panels = Array.from(document.querySelectorAll(".tab-panel"));
-  tabs.forEach(function(t) {
-    t.addEventListener("click", function() {
-      tabs.forEach(function(x) { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
-      panels.forEach(function(p) { p.hidden = true; });
-      t.classList.add("active");
-      t.setAttribute("aria-selected", "true");
-      const panel = document.getElementById(t.getAttribute("aria-controls"));
-      if (panel) panel.hidden = false;
+  // SVG hover tooltips
+  var tip = document.getElementById('chartTooltip');
+  document.querySelectorAll('.chart-bar').forEach(function(g) {
+    g.addEventListener('mouseenter', function() {
+      tip.textContent = g.getAttribute('data-tip') || '';
+      tip.style.display = 'block';
     });
+    g.addEventListener('mousemove', function(e) {
+      tip.style.left = Math.min(window.innerWidth - 330, e.clientX + 14) + 'px';
+      tip.style.top = Math.max(10, e.clientY - 38) + 'px';
+    });
+    g.addEventListener('mouseleave', function() { tip.style.display = 'none'; });
   });
 
-  // 3. Interactive SVG Trend Chart
-  function renderTrend(svgId, tipId, series, total, color) {
-    const svg = document.getElementById(svgId);
-    const tip = document.getElementById(tipId);
-    if (!svg || !series || !series.length) return;
-    const W = 960, H = 220, padL = 52, padR = 24, padT = 22, padB = 34;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
-    const maxV = Math.max(1, ...series.map(function(d) { return d.count; }));
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-
-    let out = "";
-    // Horizontal grid lines
-    for (let i = 0; i <= 4; i++) {
-      const y = padT + (plotH * i / 4);
-      const v = Math.round(maxV * (4 - i) / 4);
-      out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-dasharray="3 3"/>';
-      out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#64748B">' + fmt(v) + '</text>';
-    }
-
-    const pts = series.map(function(d, i) {
-      const x = padL + (series.length === 1 ? plotW / 2 : (plotW * i / (series.length - 1)));
-      const y = padT + plotH - (d.count / maxV) * plotH;
-      return { x: x, y: y, d: d };
-    });
-
-    // Area fill
-    const areaD = "M " + pts[0].x + " " + (padT + plotH) + " " +
-      pts.map(function(p) { return "L " + p.x.toFixed(1) + " " + p.y.toFixed(1); }).join(" ") +
-      " L " + pts[pts.length - 1].x.toFixed(1) + " " + (padT + plotH) + " Z";
-    out += '<path d="' + areaD + '" fill="' + color + '" fill-opacity="0.12"/>';
-
-    // Line
-    const lineD = pts.map(function(p, i) { return (i === 0 ? "M " : "L ") + p.x.toFixed(1) + " " + p.y.toFixed(1); }).join(" ");
-    out += '<path d="' + lineD + '" fill="none" stroke="' + color + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';
-
-    // Points & X labels
-    pts.forEach(function(p, i) {
-      if (i % 2 === 0 || i === pts.length - 1) {
-        out += '<text x="' + p.x.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="#64748B">' + esc(p.d.label) + '</text>';
-      }
-      out += '<circle class="pt" data-idx="' + i + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="5" fill="#FFFFFF" stroke="' + color + '" stroke-width="2.5" style="cursor:pointer"/>';
-    });
-    svg.innerHTML = out;
-
-    svg.querySelectorAll(".pt").forEach(function(c) {
-      function showTip() {
-        const idx = Number(c.getAttribute("data-idx"));
-        const p = pts[idx];
-        const share = total > 0 ? ((p.d.count / total) * 100).toFixed(1) : "0.0";
-        tip.innerHTML = esc(p.d.weekLabel) + "：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
-        const rect = svg.getBoundingClientRect();
-        const leftPct = p.x / W;
-        const leftPx = Math.min(Math.max(leftPct * rect.width - 70, 8), Math.max(8, rect.width - 210));
-        const topPx = Math.max(6, (p.y / H) * rect.height - 42);
-        tip.style.left = leftPx + "px";
-        tip.style.top = topPx + "px";
-        tip.style.opacity = "1";
-        c.setAttribute("r", "7");
-      }
-      function hideTip() {
-        tip.style.opacity = "0";
-        c.setAttribute("r", "5");
-      }
-      c.addEventListener("mouseenter", showTip);
-      c.addEventListener("click", showTip);
-      c.addEventListener("mouseleave", hideTip);
-    });
-  }
-
-  renderTrend("svg-media-trend", "tip-media", DATA.media.weekly, DATA.media.count, DATA.palette.primary);
-  renderTrend("svg-social-trend", "tip-social", DATA.social.weekly, DATA.social.count, DATA.palette.accent);
-
-  // 4. Rankings & Chips
-  function renderRank(elId, rows, suffix) {
-    const el = document.getElementById(elId);
-    if (!el) return;
-    if (!rows || !rows.length) {
-      el.innerHTML = '<div style="font-size:0.84rem;color:var(--muted)">対象期間内の集計データなし</div>';
-      return;
-    }
-    const maxV = Math.max(1, ...rows.map(function(r) { return r.count; }));
-    el.innerHTML = rows.map(function(r) {
-      const pct = Math.max(4, Math.round((r.count / maxV) * 100));
-      const extra = r.engagement ? " / Eng " + fmt(r.engagement) : "";
-      return '<div class="rank-row">' +
-        '<div class="rank-name" title="' + esc(r.name) + '">' + esc(r.name) + '</div>' +
-        '<div class="rank-track"><div class="rank-fill" style="width:' + pct + '%"></div></div>' +
-        '<div class="rank-val">' + fmt(r.count) + suffix + extra + '</div>' +
-      '</div>';
-    }).join("");
-  }
-  renderRank("media-sources", DATA.media.sources, "件");
-  renderRank("social-platforms", DATA.social.platforms, "件");
-
-  function renderChips(elId, rows) {
-    const el = document.getElementById(elId);
-    if (!el) return;
-    if (!rows || !rows.length) {
-      el.innerHTML = '<span class="chip">関連キーワード集計中</span>';
-      return;
-    }
-    el.innerHTML = rows.map(function(r) {
-      return '<span class="chip">' + esc(r.phrase) + ' <small>' + fmt(r.count) + '</small></span>';
-    }).join("");
-  }
-  renderChips("media-kps", DATA.media.keyphrases);
-  renderChips("social-kps", DATA.social.keyphrases);
-
-  // 5. Evidence panels
-  const sentLabel = { positive: "ポジティブ", neutral: "ニュートラル", negative: "ネガティブ" };
-  function renderMediaEv() {
-    const el = document.getElementById("media-ev-panel");
-    if (!el) return;
-    el.innerHTML = DATA.media.evidence.map(function(item) {
-      const s = item.sentiment in sentLabel ? item.sentiment : "neutral";
-      return '<article class="ev-item">' +
-        '<div class="ev-meta"><span class="ev-src">' + esc(item.source) + '</span><span>' + esc(item.date) + '</span>' +
-        '<span class="ev-sent ev-sent-' + s + '">' + sentLabel[s] + '</span></div>' +
-        '<h3 class="ev-title">' + esc(item.title) + '</h3>' +
-        '<p class="ev-excerpt">' + esc(item.excerpt) + '</p>' +
-        '<a class="ev-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">記事リンクを開く ↗</a>' +
-      '</article>';
-    }).join("");
-  }
-  function renderSocialEv() {
-    const el = document.getElementById("social-ev-panel");
-    if (!el) return;
-    el.innerHTML = DATA.social.evidence.map(function(item) {
-      const s = item.sentiment in sentLabel ? item.sentiment : "neutral";
-      return '<article class="ev-item">' +
-        '<div class="ev-meta"><span class="ev-src">' + esc(item.platform) + '</span><span>' + esc(item.author) + '</span><span>' + esc(item.date) + '</span>' +
-        '<span>Eng ' + fmt(item.engagement) + '</span>' +
-        '<span class="ev-sent ev-sent-' + s + '">' + sentLabel[s] + '</span></div>' +
-        '<p class="ev-excerpt">' + esc(item.excerpt) + '</p>' +
-        '<a class="ev-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">投稿リンクを開く ↗</a>' +
-      '</article>';
-    }).join("");
-  }
-  renderMediaEv();
-  renderSocialEv();
-
-  [["btn-media-ev", "media-ev-panel"], ["btn-social-ev", "social-ev-panel"]].forEach(function(pair) {
-    const btn = document.getElementById(pair[0]);
-    const panel = document.getElementById(pair[1]);
-    if (!btn || !panel) return;
-    btn.addEventListener("click", function() {
-      const open = panel.hidden;
-      panel.hidden = !open;
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      const arrow = btn.querySelector(".ev-arrow");
-      if (arrow) arrow.textContent = open ? "▲" : "▼";
-    });
-  });
-
-  // 6. Copy MCP prompt
-  document.querySelectorAll(".copy-btn").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      const el = document.getElementById(btn.getAttribute("data-copy-target"));
-      if (!el) return;
-      const text = el.textContent.trim();
+  // Prompt copy
+  document.querySelectorAll('.copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var idx = btn.getAttribute('data-copy-idx');
+      var pre = document.getElementById('prompt-' + idx);
+      if (!pre) return;
+      var text = pre.textContent || '';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function() {
-          const orig = btn.textContent;
-          btn.textContent = "コピーしました ✓";
-          setTimeout(function() { btn.textContent = orig; }, 1600);
+          btn.textContent = 'コピーしました ✓';
+          setTimeout(function() { btn.textContent = 'プロンプトをコピー'; }, 1800);
         });
       }
     });
   });
 })();
-
 </script>
 </body>
 </html>

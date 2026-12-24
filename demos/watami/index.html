@@ -1,251 +1,809 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>ワタミ株式会社 | Meltwater MCP メディア＆ソーシャル分析サンプル</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ワタミ 事業別ブランド露出＆コーポレート評判ギャップ分析｜ワタミ株式会社</title>
 <style>
-:root { --primary:#D6001C; --secondary:#2C1E1A; --accent:#E85D04; --tint:#FDF4F2; --hero-ink:#FFFFFF; --ink:#1B1F24; --mid:#5A6572; --line:#E2E7ED; --bg:#F8FAFC; --white:#FFFFFF; --pos:#15803D; --neu:#64748B; --neg:#C81E1E; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; -webkit-font-smoothing:antialiased; }
-.container { max-width:1080px; margin:0 auto; padding:0 20px; }
-.topbar { background:var(--white); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-.topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:62px; padding:10px 0; }
-.brand-block { display:flex; align-items:center; gap:12px; min-width:0; }
-.brand-dot { width:14px; height:34px; border-radius:3px; background:linear-gradient(180deg,var(--primary) 0%,var(--accent) 100%); flex:none; }
-.brand-ja { font-size:16px; font-weight:700; color:var(--ink); line-height:1.25; }
-.brand-en { font-size:11px; color:var(--mid); letter-spacing:.04em; }
-.topright { display:flex; align-items:center; gap:12px; flex:none; }
-.badge-sample { border:1px solid var(--ink); padding:2px 10px; font-size:11px; font-weight:600; letter-spacing:.12em; border-radius:2px; }
-.mw-mark { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#1B365D; }
-.mw-mark svg { width:16px; height:16px; }
-.hero { background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%); color:var(--hero-ink); padding:36px 0 32px; }
-.hero-eyebrow { font-size:12px; opacity:.88; letter-spacing:.06em; margin:0 0 8px; }
-.hero h1 { font-size:26px; line-height:1.4; margin:0 0 10px; font-weight:700; }
-.hero-sub { font-size:14px; opacity:.92; margin:0; }
-.hero-meta { display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.22); font-size:12px; opacity:.9; }
-section.summary-sec { padding:26px 0 12px; }
-.sec-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
-.sec-head h2 { font-size:18px; margin:0; font-weight:700; }
-.sec-head .muted { font-size:12px; color:var(--mid); }
-.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-.kpi { background:var(--white); border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:6px; padding:16px; position:relative; transition:box-shadow .15s; }
-.kpi:hover { box-shadow:0 4px 14px rgba(0,0,0,0.06); }
-.kpi-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-.kpi-lbl { font-size:12px; font-weight:600; color:var(--mid); }
-.info-btn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; border:1px solid var(--mid); background:transparent; color:var(--mid); font-size:12px; line-height:1; cursor:pointer; padding:0; flex:none; transition:all .15s; }
-.info-btn:hover,.info-btn:focus-visible { background:var(--primary); border-color:var(--primary); color:var(--hero-ink); outline:none; }
-.kpi-val { font-size:28px; font-weight:700; margin:6px 0 4px; color:var(--ink); line-height:1.2; }
-.kpi-val small { font-size:13px; font-weight:500; margin-left:2px; color:var(--mid); }
-.kpi-note { font-size:12px; color:var(--mid); }
-.tabs-wrap { margin-top:18px; }
-.tab-bar { display:flex; gap:6px; border-bottom:2px solid var(--line); overflow-x:auto; }
-.tab-btn { appearance:none; border:none; background:transparent; padding:12px 18px; font-size:14px; font-weight:600; color:var(--mid); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; white-space:nowrap; font-family:inherit; }
-.tab-btn:hover { color:var(--ink); }
-.tab-btn.active { color:var(--primary); border-bottom-color:var(--primary); }
-.tab-panel { display:none; padding:24px 0 40px; }
-.tab-panel.active { display:block; }
-.grid-2 { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; margin-bottom:18px; }
-.card { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:20px; }
-.card h3 { font-size:15px; margin:0 0 12px; font-weight:700; }
-.chart-box { position:relative; width:100%; }
-.chart-svg { width:100%; height:220px; display:block; }
-.chart-tip { position:absolute; pointer-events:none; display:none; background:rgba(27,31,36,0.94); color:#fff; font-size:12px; padding:6px 10px; border-radius:4px; white-space:nowrap; z-index:10; }
-.sent-bar { display:flex; height:14px; border-radius:7px; overflow:hidden; background:#E2E8F0; margin:10px 0 12px; }
-.sent-seg-pos { background:var(--pos); } .sent-seg-neu { background:var(--neu); } .sent-seg-neg { background:var(--neg); }
-.sent-legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; }
-.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
-.bar-row { display:grid; grid-template-columns:minmax(110px,1.3fr) 1.5fr auto; align-items:center; gap:10px; margin-bottom:9px; font-size:12.5px; }
-.bar-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.bar-track { height:10px; background:#EDF2F7; border-radius:5px; overflow:hidden; }
-.bar-fill { height:100%; background:var(--primary); border-radius:5px; }
-.bar-fill-sec { background:var(--accent); }
-.bar-val { font-variant-numeric:tabular-nums; color:var(--mid); font-size:12px; text-align:right; }
-.takeaways { margin:0; padding-left:18px; } .takeaways li { margin-bottom:10px; font-size:13.5px; }
-.evidence-toggle { margin-top:14px; background:var(--tint); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-.evidence-toggle summary { cursor:pointer; padding:14px 18px; font-weight:700; font-size:14px; list-style:none; display:flex; align-items:center; justify-content:space-between; }
-.evidence-toggle summary::-webkit-details-marker { display:none; }
-.evidence-toggle summary::after { content:"＋ 開く"; font-size:12px; color:var(--primary); font-weight:600; }
-.evidence-toggle[open] summary::after { content:"− 閉じる"; }
-.ev-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px; padding:0 18px 18px; }
-.ev-card { background:var(--white); border:1px solid var(--line); border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:6px; }
-.ev-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:11px; color:var(--mid); }
-.ev-title { margin:0; font-size:13.5px; line-height:1.45; font-weight:700; }
-.ev-excerpt { margin:0; font-size:12.5px; color:#374151; line-height:1.55; }
-.ev-link { margin-top:auto; font-size:12px; font-weight:600; color:var(--primary); text-decoration:none; }
-.ev-link:hover { text-decoration:underline; }
-.sent-pill { padding:1px 7px; border-radius:10px; font-size:10.5px; font-weight:600; }
-.sent-pos { background:#DCFCE7; color:#166534; } .sent-neu { background:#F1F5F9; color:#475569; } .sent-neg { background:#FEE2E2; color:#991B1B; }
-.mcp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
-.mcp-card { background:var(--white); border:1px solid var(--line); border-left:4px solid var(--primary); border-radius:6px; padding:16px; display:flex; flex-direction:column; gap:10px; }
-.mcp-num { font-size:11px; font-weight:700; color:var(--primary); letter-spacing:.06em; }
-.mcp-text { margin:0; font-size:13.5px; line-height:1.55; flex:1; }
-.copy-btn { align-self:flex-start; border:1px solid var(--line); background:var(--tint); color:var(--ink); font-size:12px; font-weight:600; padding:5px 12px; border-radius:4px; cursor:pointer; font-family:inherit; }
-.copy-btn:hover { border-color:var(--primary); color:var(--primary); }
-.method-box { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:18px 20px; font-size:12.5px; color:var(--mid); margin-top:18px; }
-.method-box code { background:#F1F5F9; padding:2px 6px; border-radius:3px; color:var(--ink); font-family:ui-monospace,Menlo,monospace; font-size:11.5px; word-break:break-all; }
-.popover-backdrop { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.42); z-index:100; align-items:center; justify-content:center; padding:16px; }
-.popover-backdrop.open { display:flex; }
-.popover-card { background:var(--white); max-width:500px; width:100%; border-radius:10px; padding:20px 22px; box-shadow:0 18px 40px rgba(0,0,0,0.2); border-top:4px solid var(--primary); }
-.popover-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
-.popover-head h4 { margin:0; font-size:15px; }
-.popover-close { border:none; background:#F1F5F9; width:28px; height:28px; border-radius:50%; cursor:pointer; font-size:16px; color:var(--ink); }
-.popover-body { font-size:13px; color:#334155; white-space:pre-line; line-height:1.65; }
-footer { border-top:1px solid var(--line); background:var(--white); padding:18px 0; font-size:12px; color:var(--mid); }
-.foot-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-@media (max-width:860px) { .kpis { grid-template-columns:repeat(2,1fr); } .grid-2,.mcp-grid { grid-template-columns:1fr; } .hero h1 { font-size:21px; } }
-@media (max-width:520px) { .kpis { grid-template-columns:1fr; } }
-
-.dept-pill { display:inline-flex; align-items:center; gap:6px; margin-top:14px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.35); color:var(--hero-ink); font-size:12.5px; font-weight:600; letter-spacing:0.01em; }
-.dept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
-.dept-card { border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:10px; padding:14px 16px; background:var(--white); }
-.dept-name { font-size:13.5px; font-weight:700; color:var(--primary); margin-bottom:6px; }
-.dept-card p { margin:0; font-size:13px; line-height:1.7; color:var(--ink); }
-.mcp-dept { display:inline-block; font-size:11.5px; font-weight:700; color:var(--primary); background:var(--tint); border-radius:6px; padding:2px 8px; margin-bottom:8px; }
-.peak-note { font-size:12px; color:var(--mid); margin-top:8px; }
-.sent-note { font-size:12px; color:var(--mid); margin-top:8px; }
+:root{
+  --primary:#007A3D;
+  --secondary:#E07A16;
+  --accent:#059669;
+  --soft:#ECFDF5;
+  --bg:#FAFBF9;
+  --ink:#14241B;
+  --muted:#526071;
+  --line:#E2E8F0;
+  --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 20px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
+.brand-mark{display:flex;align-items:center;gap:10px}
+.brand-dot{width:14px;height:14px;border-radius:4px;background:var(--primary);display:inline-block}
+.brand-word{font-weight:800;font-size:1.05rem;letter-spacing:.03em;color:var(--ink)}
+.brand-sub{font-size:.78rem;color:var(--muted);padding-left:8px;border-left:1px solid var(--line)}
+.top-right{display:flex;align-items:center;gap:10px}
+.sample-badge{background:var(--soft);color:var(--primary);border:1px solid var(--primary);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.mw-mark{font-size:.75rem;color:#475569;font-weight:700;letter-spacing:.04em}
+.hero{background:linear-gradient(135deg,#0B3B24 0%,#007A3D 65%,#15803D 100%);color:#FFFFFF;margin-bottom:22px}
+.dept-chip{display:inline-block;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);color:#FFFFFF;border:1px solid rgba(255,255,255,.28);font-size:.76rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.hero h1{margin:0 0 10px;font-size:clamp(1.38rem,2.7vw,2rem);line-height:1.3;font-weight:800}
+.hero-sub{margin:0 0 16px;font-size:.94rem;opacity:.92;max-width:820px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;opacity:.88}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi-card{background:var(--card);border:1px solid var(--line);padding:16px 18px;box-shadow:0 2px 10px rgba(15,23,42,.04);position:relative}
+.kpi-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.kpi-label{font-size:.78rem;color:var(--muted);font-weight:700}
+.kpi-val{font-size:1.62rem;font-weight:800;color:var(--ink);line-height:1.2}
+.kpi-note{font-size:.76rem;color:var(--muted);margin-top:4px}
+.info-btn{background:var(--soft);color:var(--primary);border:1px solid rgba(0,0,0,.08);width:22px;height:22px;border-radius:50%;font-size:.76rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s}
+.info-btn:hover{transform:scale(1.1);background:var(--primary);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.tab-btn{background:#fff;border:1px solid var(--line);color:var(--muted);font-size:.86rem;font-weight:700;padding:9px 16px;border-radius:10px;cursor:pointer;transition:all .15s}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.card h3{margin:0;font-size:1.08rem;font-weight:800;color:var(--ink)}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--primary);margin-bottom:6px}
+.pill-listed{background:#EEF2FF;color:#1E3A8A}
+.exec-box{background:var(--soft);border-left:4px solid var(--primary);padding:16px 18px;border-radius:10px;margin-bottom:18px}
+.exec-box h4{margin:0 0 6px;font-size:.96rem;color:var(--primary)}
+.exec-box p{margin:0;font-size:.9rem;color:var(--ink)}
+.chart-wrap{position:relative;width:100%;overflow-x:auto}
+.chart-svg{width:100%;height:auto;display:block;min-width:520px}
+.trend-tooltip{position:absolute;pointer-events:none;background:#0F172A;color:#fff;padding:7px 11px;border-radius:8px;font-size:.78rem;font-weight:700;display:none;z-index:20;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.sent-bar{display:flex;height:18px;border-radius:999px;overflow:hidden;margin:12px 0 10px;background:#E2E8F0}
+.sent-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.cep-list{display:flex;flex-direction:column;gap:12px}
+.cep-row{display:grid;grid-template-columns:230px 1fr 126px;gap:12px;align-items:center}
+.cep-name{font-size:.86rem;font-weight:700;color:var(--ink)}
+.bar-track{height:14px;background:#EEF2F6;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .4s ease}
+.cep-val{font-size:.82rem;font-weight:700;color:var(--muted);text-align:right;white-space:nowrap}
+.two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.tag-wall{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag-chip{background:var(--soft);color:var(--primary);padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:700}
+.outlet-list{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.outlet-list li{display:flex;justify-content:space-between;font-size:.85rem;padding:7px 10px;background:#F8FAFC;border-radius:8px}
+.ir-split-grid{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+.donut-svg{width:176px;height:176px;display:block;margin:0 auto}
+.ir-row{margin-bottom:12px}
+.ir-row-head{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;margin-bottom:5px;gap:8px;flex-wrap:wrap}
+.ir-insight{margin:10px 0 0;font-size:.88rem;color:var(--ink);background:#F8FAFC;padding:12px 14px;border-radius:10px;border-left:3px solid var(--primary)}
+.sowhat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sowhat-card{background:#F8FAFC;border:1px solid var(--line);border-radius:14px;padding:16px}
+.sowhat-card h4{margin:6px 0 8px;font-size:.95rem;color:var(--ink)}
+.sowhat-card p{margin:0 0 10px;font-size:.84rem;color:var(--muted)}
+.now-what{background:#fff;border-left:3px solid var(--accent);padding:8px 10px;border-radius:6px;font-size:.81rem;color:var(--ink);font-weight:600}
+.ev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ev-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.ev-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08)}
+.ev-thumb-wrap{position:relative;height:156px;background:linear-gradient(135deg,var(--soft),#F1F5F9);overflow:hidden}
+.ev-thumb{width:100%;height:100%;object-fit:cover;display:block}
+.ev-thumb-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.12em;color:var(--primary);opacity:.55;font-size:.95rem}
+.ev-badge{position:absolute;top:10px;left:10px;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff}
+.sent-pos{background:#16A34A}.sent-neg{background:#DC2626}.sent-neu{background:#475569}
+.ev-body{padding:14px 16px;display:flex;flex-direction:column;flex:1}
+.ev-meta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:6px}
+.ev-title{margin:0 0 6px;font-size:.92rem;line-height:1.45;color:var(--ink)}
+.ev-excerpt{margin:0 0 10px;font-size:.8rem;color:var(--muted);line-height:1.5}
+.ev-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #F1F5F9;font-size:.78rem}
+.ev-metric{color:var(--muted);font-weight:700}
+.ev-link{color:var(--primary);font-weight:800;text-decoration:none}
+.ev-link:hover{text-decoration:underline}
+.action-list{display:flex;flex-direction:column;gap:12px}
+.action-item{display:grid;grid-template-columns:86px 1fr;gap:14px;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.prio{background:var(--primary);color:#fff;font-size:.74rem;font-weight:800;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;height:fit-content}
+.action-item h4{margin:0 0 4px;font-size:.94rem}
+.action-item p{margin:0 0 6px;font-size:.84rem;color:var(--muted)}
+.action-kpi{font-size:.78rem;color:var(--primary);font-weight:700}
+.prompt-card{background:#0F172A;color:#F8FAFC;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.prompt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.prompt-label{font-size:.78rem;font-weight:700;color:#93C5FD}
+.copy-btn{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:5px 12px;font-size:.76rem;font-weight:700;cursor:pointer}
+.copy-btn:hover{opacity:.9}
+.prompt-text{margin:0 0 8px;font-size:.86rem;line-height:1.6;color:#F1F5F9;font-family:inherit;white-space:pre-wrap}
+.prompt-why{margin:0;font-size:.76rem;color:#94A3B8}
+.popover-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.38);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.popover-backdrop.open{display:flex}
+.popover-box{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:20px 22px;box-shadow:0 20px 50px rgba(15,23,42,.25);border-top:4px solid var(--primary)}
+.popover-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.popover-head strong{font-size:.95rem;color:var(--ink)}
+.popover-close{background:#F1F5F9;border:none;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700}
+.popover-body{font-size:.86rem;color:#334155;line-height:1.68;margin:0}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:22px;font-size:.82rem;color:var(--muted)}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px}
+.footer-grid h4{margin:0 0 8px;font-size:.88rem;color:var(--ink)}
+.footer-grid ul{margin:0;padding-left:18px}
+.footer-grid li{margin-bottom:4px}
+.footer-credit{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.hero{border-radius:14px;padding:30px 34px;border-left:6px solid #059669}.kpi-card{border-left:4px solid #007A3D;border-radius:12px}
+@media(max-width:860px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .sowhat-grid,.two-col,.ev-grid,.footer-grid,.ir-split-grid{grid-template-columns:1fr}
+  .cep-row{grid-template-columns:1fr;gap:5px}
+  .cep-val{text-align:left}
+}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="container topbar-inner">
-  <div class="brand-block"><div class="brand-dot" aria-hidden="true"></div><div><div class="brand-ja">ワタミ株式会社</div><div class="brand-en">Watami Co., Ltd.</div></div></div>
-  <div class="topright"><span class="badge-sample">サンプル</span><span class="mw-mark" aria-label="Meltwater">Meltwater</span></div>
-</div></header>
-<div class="hero"><div class="container">
-  <p class="hero-eyebrow">MELTWATER MCP LIVE INTELLIGENCE REPORT</p>
-  <h1>ワタミ株式会社｜過去90日間のメディア＆ソーシャル分析</h1>
-  <p class="hero-sub">外食・サブウェイ・非上場化をめぐる90日間メディア＆SNS論調分析</p>
-  <div class="hero-meta"><span>分析期間：2026年9月25日〜2026年12月24日（過去90日間）</span><span>対象市場：日本国内（JP）</span><span>総言及数：109,166件（報道 5,023件 ＋ SNS 104,143件）</span></div>
-  <div class="dept-pill">業界 × 想定活用部門：外食・宅食・アグリ事業｜コーポレート広報・人事／サブウェイ・外食ブランドマーケ／ワタミの宅食・地域連携部門向け</div>
-</div></div>
-<main class="container">
-  <section class="summary-sec" aria-label="要点">
-    <div class="sec-head"><h2>要点（90日間ヘッドラインKPI）</h2><span class="muted">各カードの ⓘ をクリックすると算出式・検索条件を表示します</span></div>
-    <div class="kpis">
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">メディア報道総数</span><button type="button" class="info-btn" data-info="media" aria-label="メディア報道総数の算出方法">ⓘ</button></div><div class="kpi-val">5,023<small>件</small></div><div class="kpi-note">週次ピーク：2026/11/16週（882件）</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">ソーシャル投稿総数</span><button type="button" class="info-btn" data-info="social" aria-label="ソーシャル投稿総数の算出方法">ⓘ</button></div><div class="kpi-val">104,143<small>件</small></div><div class="kpi-note">週次ピーク：2026/10/19週（17,154件）</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">報道センチメント</span><button type="button" class="info-btn" data-info="msent" aria-label="報道センチメントの算出方法">ⓘ</button></div><div class="kpi-val">8.5<small>% ポジティブ</small></div><div class="kpi-note">中立 91.0% ／ ネガティブ 0.5%</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">SNSセンチメント</span><button type="button" class="info-btn" data-info="ssent" aria-label="SNSセンチメントの算出方法">ⓘ</button></div><div class="kpi-val">18.2<small>% ポジティブ</small></div><div class="kpi-note">中立 59.2% ／ ネガティブ 22.6%</div></div>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-mark">
+      <span class="brand-dot"></span>
+      <span class="brand-word">WATAMI</span>
+      <span class="brand-sub">ワタミ株式会社</span>
     </div>
-    <p class="peak-note">週次グラフは月曜始まりの週単位で集計しています（最初の週 2026/09/21 は分析開始日 9/25 より前の 9/21 から始まるため一部期間のみ、最終週 2026/12/21 は 12/24 までの集計）。</p>
+    <div class="top-right">
+      <span class="sample-badge">サンプル</span>
+      <span class="mw-mark">Meltwater MCP Intelligence</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="dept-chip">広報・ブランド戦略・外食／宅食マーケティング部門向け</span>
+    <h1>ワタミ 事業別ブランド露出＆コーポレート評判ギャップ分析</h1>
+    <p class="hero-sub">同音異義語ノイズを除外した純粋6.2万件の分析から、外食・宅食・サブウェイの事業価値とSNS上の評判課題を峻別し、Q1のPR転換策を示します。</p>
+    <div class="hero-meta">
+      <span>分析期間：2026年9月25日〜12月24日（90日間）</span>
+      <span>対象言語：日本語（国内報道・SNS）</span>
+      <span>業界：外食・宅食・アグリ事業</span>
+      <span>区分：東証プライム 7522</span>
+    </div>
   </section>
-  <div class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="media">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="social">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcp">3. MCP活用＆年明けアクション</button>
+
+  <section class="kpi-grid" aria-label="主要KPI">
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">90日間 総言及数</span>
+        <button type="button" class="info-btn" data-info="【総言及数の算出根拠】Meltwater一般インデックスにて2026年9月25日〜12月24日（90日間）・日本語（ja）で貴社関連クエリに一致した全ドキュメント件数。metrics.count = 62,882件（週次バケット合計：62,882件）。" aria-label="総言及数の算出根拠">ⓘ</button>
+      </div>
+      <div class="kpi-val">62,882<span style="font-size:.9rem;font-weight:600"> 件</span></div>
+      <div class="kpi-note">週平均 4,492件（全14週）</div>
     </div>
-    <section id="tab-media" class="tab-panel active" role="tabpanel">
-      <div class="grid-2">
-        <div class="card"><h3>週次報道ボリューム推移（90日間）</h3><div class="chart-box"><svg id="media-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次報道ボリューム推移"></svg><div id="media-tip" class="chart-tip"></div></div></div>
-        <div class="card"><h3>報道センチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:8.5%"></div><div class="sent-seg-neu" style="width:91.0%"></div><div class="sent-seg-neg" style="width:0.5%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 8.5%（425件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 91.0%（4,554件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 0.5%（23件）</span></div><div class="sent-note">構成比は感情判定済み5,002件を分母に算出（判定なし unknown 21件は分母から除外）。</div><h3 style="margin-top:20px">主要掲載メディア（上位）</h3><div class="bar-row"><div class="bar-label" title="みんなの経済新聞ネットワーク">みんなの経済新聞ネットワーク</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">407件</div></div><div class="bar-row"><div class="bar-label" title="Note">Note</div><div class="bar-track"><div class="bar-fill" style="width:38.6%"></div></div><div class="bar-val">157件</div></div><div class="bar-row"><div class="bar-label" title="PR TIMES">PR TIMES</div><div class="bar-track"><div class="bar-fill" style="width:35.4%"></div></div><div class="bar-val">144件</div></div><div class="bar-row"><div class="bar-label" title="Infoseekニュース">Infoseekニュース</div><div class="bar-track"><div class="bar-fill" style="width:30.7%"></div></div><div class="bar-val">125件</div></div><div class="bar-row"><div class="bar-label" title="BtoBプラットフォーム 業界チャネル">BtoBプラットフォーム 業界チャネル</div><div class="bar-track"><div class="bar-fill" style="width:29.7%"></div></div><div class="bar-val">121件</div></div><div class="bar-row"><div class="bar-label" title="Excite エキサイト">Excite エキサイト</div><div class="bar-track"><div class="bar-fill" style="width:28.0%"></div></div><div class="bar-val">114件</div></div><div class="bar-row"><div class="bar-label" title="iza：イザ！">iza：イザ！</div><div class="bar-track"><div class="bar-fill" style="width:26.8%"></div></div><div class="bar-val">109件</div></div></div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">最大ピーク週</span>
+        <button type="button" class="info-btn" data-info="【ピーク週の算出根拠】90日間の週次推移バケット（全14週）のうち最大件数を記録した週。2026/10/19週＝14,253件（週平均 4,492件に対し約3.2倍）。" aria-label="最大ピーク週の算出根拠">ⓘ</button>
       </div>
-      <div class="card" style="margin-top:18px"><h3>メディア報道の主要インサイト（業界・企業トピック・活用部門の視点）</h3><ul class="takeaways"><li>報道は90日間で5,023件。週次ピークは11/16週の882件でした。12月下旬には『ワタミが「脱居酒屋」最終章へ、MBOで非上場化 サブウェイ拡大とアメリカ展開で狙う&quot;第2の創業&quot;』（東洋経済オンライン）が拡散し、『居酒屋業界で分かれた明暗。「ワタミの非上場化」が象徴する”停滞した市場”だが…』といった業界分析記事も掲載されています。</li><li>『ロッテリアはゼッテリアになり、サブウェイはワタミ傘下に…買収ラッシュのバーガー業界』（12月23日）や『コロワイド・鳥貴族・串カツ田中は絶好調、居酒屋6社は失速』（12月22日）など、業界再編の文脈での言及が目立ちます。グループ業態では、かみむら牧場のクリスマス・お正月限定食べ放題の告知も配信されました。</li><li>報道センチメントはポジティブ8.5%・中立91.0%・ネガティブ0.5%（判定済み5,002件ベース）。掲載上位はみんなの経済新聞ネットワーク（407件）、Note（157件）、PR TIMES（144件）です。</li></ul></div>
-      <details class="evidence-toggle"><summary>根拠と事例を見る（対象企業に関する実収録ニュース記事 5件）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">ロッテリアはゼッテリアになり、サブウェイはワタミ傘下に…買収ラッシュのバーガー業界で黒字を出し続ける「ドムドム」が選んだ“まさかの経営判断”</h4><p class="ev-excerpt">ゼンショー傘下で「ゼッテリア」へ看板を替えたロッテリアや、ワタミが買収し3000店構想を掲げたサブウェイなど、ハンバーガー、サンドイッチ業界の裏側では、持ち主の入れ替わりが相次いでいる。そんな買収の波に、あえて乗らない道を選んだ“老舗チェーン”がドムドムハンバーガーだ。同社の思い描く成長戦略とは。リサーチャーのコムギ氏…</p><a href="https://news.yahoo.co.jp/articles/dc656bf42764584ce7f68bd6d5c9030643577eb5" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">smt.docomo.ne.jp</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">居酒屋業界で分かれた明暗。「ワタミの非上場化」が象徴する”停滞した市場”だが…好調を保つチェーンも</h4><p class="ev-excerpt">居酒屋チェーン大手のワタミが2026年11月13日にMBO（経営陣による自社買収）を発表、TOB（公開買い付け）が成立すれば非上場化となる見込みです。 ワタミは非上場化後にサブウェイの出店加速や、北米での本格的な事業展開など、国内居酒屋事業以外での成長戦略を強く打ち出しています。 ワタミの非上場化は、居酒屋市場の停滞感…</p><a href="https://topics.smt.docomo.ne.jp/article/nikkan_spa/trend/nikkan_spa-2199607" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-22</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">コロワイド・鳥貴族・串カツ田中は絶好調、居酒屋6社は失速…明暗分けた“ある一手”</h4><p class="ev-excerpt">居酒屋チェーンの明暗がはっきり分かれてきた。居酒屋から出発したコロワイドは売上高3,000億円規模に達し、鳥貴族を運営するエターナルホスピタリティグループや串カツ田中を運営するユニシアホールディングスも、売上をコロナ前から大きく伸ばしている。一方、「庄や」の大庄や「はなの舞」のチムニーなど6社は、売上数百億円で失速した…</p><a href="https://news.yahoo.co.jp/articles/50e683c222464fd6a4600592527e79bf21e5418d" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">ORICON NEWS</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">【かみむら牧場】お正月3日間・10,000食限定！黒毛和牛の受賞牛食べ放題第29回 南九州黒牛枝肉共励会の受賞牛を提供</h4><p class="ev-excerpt">～2027年1月1日（金・祝）～3日（日）の3日間、和牛マニアコース限定～ ワタミ株式会社（東京都大田区、以下ワタミ）と国内有数の和牛生産者であるカミチクグループ（鹿児島県鹿児島市）との合弁会社、ワタミカミチク株式会社（東京都大田区、以下ワタミカミチク）が展開する「かみむら牧場」は、2027年1月1日（金・祝）から3日…</p><a href="https://beauty.oricon.co.jp/pressrelease/3148412/" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-20</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">外食大手ワタミ元社長が南阿蘇村の「宝」の課題を素早く解決「皆さんは、どういうそばを目指しますか」</h4><p class="ev-excerpt">ソバやあか牛など特産品の新商品開発やブランド化を目指す熊本県南阿蘇村。その実現に向け、村から登用されたのが、外食大手ワタミの元社長・桑原豊さん（６８）だ。自ら現場に足を運んで課題を把握し、素早く解決策を示す姿に、村内から期待の声が高まっている。 平日も多くの観光客でにぎわう道の駅「あそ望の郷（さと）くぎの」。敷地内の「…</p><a href="https://news.yahoo.co.jp/articles/ef478c85efcbda3415cd897af9e0fbf522c65396" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article></div></details>
-    </section>
-    <section id="tab-social" class="tab-panel" role="tabpanel">
-      <div class="grid-2">
-        <div class="card"><h3>週次ソーシャル投稿推移（90日間）</h3><div class="chart-box"><svg id="social-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次ソーシャル投稿推移"></svg><div id="social-tip" class="chart-tip"></div></div></div>
-        <div class="card"><h3>ソーシャルセンチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:18.2%"></div><div class="sent-seg-neu" style="width:59.2%"></div><div class="sent-seg-neg" style="width:22.6%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 18.2%（18,943件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 59.2%（61,662件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 22.6%（23,538件）</span></div><div class="sent-note">構成比は感情判定済み104,143件を分母に算出。</div><h3 style="margin-top:20px">プラットフォーム別内訳</h3><div class="bar-row"><div class="bar-label" title="X（旧Twitter）">X（旧Twitter）</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:100.0%"></div></div><div class="bar-val">101,168件（97.1%）</div></div><div class="bar-row"><div class="bar-label" title="掲示板・Q&amp;A">掲示板・Q&amp;A</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:2.0%"></div></div><div class="bar-val">1,979件（1.9%）</div></div><div class="bar-row"><div class="bar-label" title="YouTube">YouTube</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.5%"></div></div><div class="bar-val">474件（0.5%）</div></div><div class="bar-row"><div class="bar-label" title="Bluesky">Bluesky</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.2%"></div></div><div class="bar-val">182件（0.2%）</div></div><div class="bar-row"><div class="bar-label" title="Instagram">Instagram</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.2%"></div></div><div class="bar-val">174件（0.2%）</div></div><div class="bar-row"><div class="bar-label" title="ブログ">ブログ</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.1%"></div></div><div class="bar-val">142件（0.1%）</div></div><div class="bar-row"><div class="bar-label" title="Reddit">Reddit</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.0%"></div></div><div class="bar-val">17件（0.0%）</div></div></div>
+      <div class="kpi-val">10/19<span style="font-size:.9rem;font-weight:600"> 週</span></div>
+      <div class="kpi-note">14,253件（週平均の約3.2倍）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">ポジティブ比率</span>
+        <button type="button" class="info-btn" data-info="【ポジティブ比率の算出根拠】センチメント判定済みドキュメント 62,868件を分母（未判定 14件を除外）として算出。ポジティブ 8,391件 ÷ 62,868件 ＝ 13.3%（ニュートラル 67.7%／ネガティブ 19%、合計100.0%）。" aria-label="ポジティブ比率の算出根拠">ⓘ</button>
       </div>
-      <div class="card" style="margin-top:18px"><h3>ソーシャルリスニングの主要インサイト（業界・企業トピック・活用部門の視点）</h3><ul class="takeaways"><li>ソーシャルは90日間で104,143件、X（旧Twitter）が97.1%を占めます。週次ピークは10/19週の17,154件でした。</li><li>センチメントはポジティブ18.2%・中立59.2%・ネガティブ22.6%で、報道（ネガティブ0.5%）に比べSNSのネガティブ比率が高いのが特徴です。掲示板では『電通とワタミの事件でブラック企業は減りましたか？』のように過去の労務問題に触れる質問が今も見られます。</li><li>一方で、ワタミと神奈川県住宅供給公社の『一般賃貸住宅孤立死等対策に関する協定』（食事の宅配を通じた見守り）、宅配弁当の好意的な感想、大阪の『焼肉の和民』食べ放題の紹介など、宅食・外食の利用体験に関する投稿もあります。サブウェイ・外食ブランドマーケ部門では、メニューや食べ放題など利用体験の投稿を店舗・ブランド別に追い、販促施策の反応確認に使えます。</li></ul></div>
-      <details class="evidence-toggle"><summary>根拠と事例を見る（対象企業に関する実収録ソーシャル投稿 5件・個人は匿名化済）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-21</span><span class="ev-src">X（旧Twitter） / メディア公式アカウント</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">■新規公開中の記事■ 【ワタミが｢脱居酒屋｣最終章へ､MBOで非上場化 サブウェイ拡大とアメリカ展開で狙う&quot;第2の創業&quot;】 #東洋経済オンライン</p><a href="https://x.com/Toyokeizai/status/2134884406338912443" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-24</span><span class="ev-src">X（旧Twitter） / メディア公式アカウント</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">ワタミ株式会社と神奈川県住宅供給公社が「一般賃貸住宅孤立死等対策に関する協定」を締結 ～食事の宅配を通じた見...</p><a href="https://x.com/PRTIMES_GOURMET/status/2135920773697315133" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">X（旧Twitter） / 一般ユーザー</span><span class="sent-pill sent-pos">ポジティブ</span></div><p class="ev-excerpt">@一般ユーザー ワタミの宅配弁当、鶏肉の甘酢ソースとさつまいものサラダ、おいしそうですね。いただきます🍱</p><a href="https://x.com/ksu0512/status/2135725021062713779" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">Instagram / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">他の大阪グルメはココから tomo_tomo_tomo123 【焼肉の和民】 大阪メトロ御堂筋線 梅田駅徒歩5分 マジで安すぎ焼肉食べ放題！ ランチ食べ放題がなんと… 税込2780円！ タッチパネルで注文簡単！ みんなも行ってみて！ -————— お仕事依頼はDMから！ tomo_tomo_tomo123</p><a href="https://www.instagram.com/reel/DhRnxROSFAz/" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-11</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neg">ネガティブ</span></div><p class="ev-excerpt">電通とワタミの事件でブラック企業は減りましたか？\n</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11333397661" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article></div></details>
+      <div class="kpi-val" style="color:#15803D">13.3%</div>
+      <div class="kpi-note">8,391件（判定済 62,868件中）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">ネガティブ比率</span>
+        <button type="button" class="info-btn" data-info="【ネガティブ比率の算出根拠】判定済み 62,868件を分母（未判定 14件を除外）。ネガティブ 11,918件 ÷ 62,868件 ＝ 19%。リスク・CX摩擦の早期検知指標として活用します。" aria-label="ネガティブ比率の算出根拠">ⓘ</button>
+      </div>
+      <div class="kpi-val" style="color:#B91C1C">19%</div>
+      <div class="kpi-note">11,918件（ニュートラル 67.7%）</div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-0">経営・広報リスク要約</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-1">事業別CEP＆上場報道</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-2">注目報道＆生活者SNS</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-3">Q1施策＆MCPプロンプト</button>
+  </nav>
+
+  <!-- TAB 0: Overview & Trend -->
+  <div id="tab-0" class="tab-panel active" role="tabpanel">
+    <div class="exec-box">
+      <h4>エグゼクティブ要約：報道の86.6%は事業・社会連携PRだが、SNSではネガティブ19.0%がポジティブ13.3%を上回る構造</h4>
+      <p>同音異義語（大和民族・人名等）を厳密除外した純粋なワタミ関連言及は90日間で62,882件でした。伝統メディア報道4,572件のうち86.6%（3,959件）は『ワタミの宅食』と神奈川県住宅供給公社の見守り協定、サブウェイ展開、焼肉の和民などの非株式事業PRです。一方SNSではコーポレート・時事文脈の議論が10月19日週（14,253件）に集中し、ネガティブ比率が19.0%と高止まりしています。事業別の好意的ニュースをSNS生活者へ届ける「事業主語PR」への転換が最大の好機です。</p>
+    </div>
+
+    
+    <section class="card ir-split-card">
+      <div class="card-head">
+        <div>
+          <span class="pill pill-listed">上場企業分析｜東証プライム 7522</span>
+          <h3>伝統メディア報道内訳：株式・IR報道 vs. 非株式ブランド／PR報道</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【上場企業 報道内訳の算出根拠】対象：ワタミ株式会社（東証プライム 7522）の日本語伝統メディア報道（Webニュース等）合計 4,572件（2026/09/25〜2026/12/24）。うち株式・IR関連キーワード（株価・決算・配当・証券・業績・投資家・適時開示等）を含む報道 613件（13.4%）、非株式（事業・商品・ブランド・PR）報道 3,959件（86.6%）。合計100.0%。" aria-label="株式・IR報道の算出根拠">ⓘ</button>
+      </div>
+      <div class="ir-split-grid">
+        <div class="ir-donut-wrap">
+          <svg viewBox="0 0 180 180" class="donut-svg" role="img" aria-label="株式IR対非株式ブランド報道比率">
+            <circle cx="90" cy="90" r="64" fill="none" stroke="#007A3D" stroke-width="24"
+              stroke-dasharray="348.2 402.1" transform="rotate(-90 90 90)"/>
+            <circle cx="90" cy="90" r="64" fill="none" stroke="#94A3B8" stroke-width="24"
+              stroke-dasharray="53.9 402.1" stroke-dashoffset="-348.2" transform="rotate(-90 90 90)"/>
+            <text x="90" y="84" text-anchor="middle" font-size="11" fill="#64748B">非株式PR比率</text>
+            <text x="90" y="108" text-anchor="middle" font-size="23" font-weight="800" fill="#007A3D">86.6%</text>
+          </svg>
+        </div>
+        <div class="ir-metrics">
+          <div class="ir-row">
+            <div class="ir-row-head"><span class="dot" style="background:#007A3D"></span><strong>非株式：事業・商品・ブランド／PR報道</strong><span>3,959件（86.6%）</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:86.6%;background:#007A3D"></div></div>
+          </div>
+          <div class="ir-row">
+            <div class="ir-row-head"><span class="dot" style="background:#94A3B8"></span><strong>株式・IR報道（株価・決算・配当・証券ニュース）</strong><span>613件（13.4%）</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:13.4%;background:#94A3B8"></div></div>
+          </div>
+          <p class="ir-insight">ワタミ（東証プライム7522）の伝統メディア報道4,572件のうち、株式・IR報道は13.4%（613件）、非株式の事業・社会連携・外食報道は86.6%（3,959件）です。宅食の見守り協定やサブウェイ・外食改革など社会的意義の高い事業報道が豊富にある一方、SNS上の議論は企業名一般の過去イメージ・時事議論に引きずられやすい乖離がデータで明確になっています。</p>
+        </div>
+      </div>
     </section>
-    <section id="tab-mcp" class="tab-panel" role="tabpanel">
-      <div class="card" style="margin-bottom:18px"><h3>想定活用部門別・Q1活用ポイント</h3><div class="dept-grid"><div class="dept-card"><div class="dept-name">コーポレート広報・人事</div><p>MBOによる非上場化報道の論調と、過去の労務問題に触れるSNS投稿の残存状況を把握し、企業ブランドの刷新効果を測る。</p></div><div class="dept-card"><div class="dept-name">サブウェイ・外食ブランドマーケ</div><p>サブウェイ傘下化やバーガー業界再編、かみむら牧場などの業態別の露出と反応を比較する。</p></div><div class="dept-card"><div class="dept-name">ワタミの宅食・地域連携</div><p>孤立死等対策協定や宅配弁当に関する投稿を追い、宅食事業の社会的価値の伝わり方を確認する。</p></div></div></div>
-      <div class="card" style="margin-bottom:18px"><h3>Claude / ChatGPT × Meltwater MCP でそのまま聞ける部門別の質問</h3><p style="margin:0 0 16px;font-size:13px;color:var(--mid)">Meltwater MCP を連携すると、以下のような自然言語の質問に対して、最新の報道・SNS実データに基づいた根拠付きレポートを数秒で生成できます。部門ごとの関心に合わせてご利用ください。</p><div class="mcp-grid"><div class="mcp-card"><div class="mcp-dept">【コーポレート広報・人事向け】</div><div class="mcp-num">活用プロンプト 1</div><p class="mcp-text" id="mcp-q-1">ワタミのMBOによる非上場化に関する報道とSNS投稿の論調を整理し、過去の労務問題への言及がどの程度含まれるか教えて</p><button type="button" class="copy-btn" data-copy="mcp-q-1">コピー</button></div><div class="mcp-card"><div class="mcp-dept">【サブウェイ・外食ブランドマーケ向け】</div><div class="mcp-num">活用プロンプト 2</div><p class="mcp-text" id="mcp-q-2">過去90日のワタミグループのサブウェイ、かみむら焼肉、和民などの業態別の報道・SNS露出を比較して</p><button type="button" class="copy-btn" data-copy="mcp-q-2">コピー</button></div><div class="mcp-card"><div class="mcp-dept">【ワタミの宅食・地域連携向け】</div><div class="mcp-num">活用プロンプト 3</div><p class="mcp-text" id="mcp-q-3">ワタミの宅食に関する報道とSNS投稿から、地域連携・見守り・商品評価に関する声を抽出して</p><button type="button" class="copy-btn" data-copy="mcp-q-3">コピー</button></div></div></div>
-      <div class="card"><h3>今後の注目点（2027年Q1に向けたモニタリング指針）</h3><ul class="takeaways"><li>非上場化に関する報道の論調と過去イメージへの言及</li><li>サブウェイ・業態転換の露出と反応</li><li>宅食・地域連携施策の好意的な言及の広がり</li></ul></div>
-      <div class="method-box"><strong style="color:var(--ink)">調査方法と出典</strong><br>データ：Meltwater（Meltwater MCP 経由で取得・集計）<br>対象期間：2026年9月25日〜2026年12月24日（過去90日間） ／ 対象エリア：日本国内（JP）<br>検索クエリ：<code>(&quot;ワタミ&quot; OR &quot;和民&quot; OR &quot;Watami&quot;)</code><br>センチメント構成比は感情判定済み件数を分母としています。根拠事例は、対象企業・ブランドを主題とする記事・投稿を選定しています。<br>※本ページは公開メディア記事および公開ソーシャル投稿をもとに集計したサンプルレポートです。個人アカウントは「一般ユーザー」として匿名化しています。</div>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">週次ボリューム推移</span>
+          <h3>90日間の話題量トレンドとスパイク要因</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【ピーク週の算出根拠】90日間の週次推移バケット（全14週）のうち最大件数を記録した週。2026/10/19週＝14,253件（週平均 4,492件に対し約3.2倍）。" aria-label="週次推移の算出根拠">ⓘ</button>
+      </div>
+      <div class="chart-wrap">
+        <div class="trend-tooltip" id="trendTip"></div>
+        
+<svg viewBox="0 0 760 260" class="chart-svg" role="img" aria-label="週次言及推移グラフ">
+  <defs>
+    <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#007A3D" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#007A3D" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <line x1="56" y1="218" x2="736" y2="218" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="222" text-anchor="end" font-size="10.5" fill="#64748B">0</text><line x1="56" y1="170.5" x2="736" y2="170.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="174.5" text-anchor="end" font-size="10.5" fill="#64748B">3,563</text><line x1="56" y1="123" x2="736" y2="123" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="127" text-anchor="end" font-size="10.5" fill="#64748B">7,127</text><line x1="56" y1="75.5" x2="736" y2="75.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="79.5" text-anchor="end" font-size="10.5" fill="#64748B">10,690</text><line x1="56" y1="28" x2="736" y2="28" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="32" text-anchor="end" font-size="10.5" fill="#64748B">14,253</text>
+  <path d="M56,208.1 L108.3,191 L160.6,73.3 L212.9,181.5 L265.2,28 L317.5,148.5 L369.8,118.7 L422.2,156.2 L474.5,174.2 L526.8,176.8 L579.1,182.6 L631.4,192.5 L683.7,183.2 L736,199.1 L736,218 L56,218 Z" fill="url(#trendGrad)"/>
+  <path d="M56,208.1 L108.3,191 L160.6,73.3 L212.9,181.5 L265.2,28 L317.5,148.5 L369.8,118.7 L422.2,156.2 L474.5,174.2 L526.8,176.8 L579.1,182.6 L631.4,192.5 L683.7,183.2 L736,199.1" fill="none" stroke="#007A3D" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  
+    <g class="trend-pt" data-week="2026/09/21週" data-count="745">
+      <circle cx="56" cy="208.1" r="4" fill="#007A3D" stroke="#fff" stroke-width="2"/>
+      
+      <text x="56" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">9/21</text>
+    </g>
+    <g class="trend-pt" data-week="2026/09/28週" data-count="2,024">
+      <circle cx="108.3" cy="191" r="4" fill="#007A3D" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/10/05週" data-count="10,852">
+      <circle cx="160.6" cy="73.3" r="4" fill="#007A3D" stroke="#fff" stroke-width="2"/>
+      
+      <text x="160.6" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">10/5</text>
+    </g>
+    <g class="trend-pt" data-week="2026/10/12週" data-count="2,737">
+      <circle cx="212.9" cy="181.5" r="4" fill="#007A3D" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/10/19週" data-count="14,253">
+      <circle cx="265.2" cy="28" r="6" fill="#059669" stroke="#fff" stroke-width="2"/>
+      <rect x="213.2" y="4" width="108" height="22" rx="6" fill="#14241B"/>
+      <text x="267.2" y="19" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">ピーク 14,253件</text>
+      <text x="265.2" y="246" text-anchor="middle" font-size="10.5" fill="#007A3D" font-weight="700">10/19</text>
+    </g>
+    <g class="trend-pt" data-week="2026/10/26週" data-count="5,211">
+      <circle cx="317.5" cy="148.5" r="4" fill="#007A3D" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/02週" data-count="7,452">
+      <circle cx="369.8" cy="118.7" r="4" fill="#007A3D" stroke="#fff" stroke-width="2"/>
+      
+      <text x="369.8" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/2</text>
+    </g>
+    <g class="trend-pt" data-week="2026/11/09週" data-count="4,635">
+      <circle cx="422.2" cy="156.2" r="4" fill="#007A3D" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/16週" data-count="3,283">
+      <circle cx="474.5" cy="174.2" r="4" fill="#007A3D" stroke="#fff" stroke-width="2"/>
+      
+      <text x="474.5" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/16</text>
+    </g>
+    <g class="trend-pt" data-week="2026/11/23週" data-count="3,091">
+      <circle cx="526.8" cy="176.8" r="4" fill="#007A3D" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/30週" data-count="2,657">
+      <circle cx="579.1" cy="182.6" r="4" fill="#007A3D" stroke="#fff" stroke-width="2"/>
+      
+      <text x="579.1" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/30</text>
+    </g>
+    <g class="trend-pt" data-week="2026/12/07週" data-count="1,914">
+      <circle cx="631.4" cy="192.5" r="4" fill="#007A3D" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/12/14週" data-count="2,607">
+      <circle cx="683.7" cy="183.2" r="4" fill="#007A3D" stroke="#fff" stroke-width="2"/>
+      
+      <text x="683.7" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">12/14</text>
+    </g>
+    <g class="trend-pt" data-week="2026/12/21週" data-count="1,421">
+      <circle cx="736" cy="199.1" r="4" fill="#007A3D" stroke="#fff" stroke-width="2"/>
+      
+      <text x="736" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">12/21</text>
+    </g>
+</svg>
+      </div>
+      <div style="margin-top:16px">
+        <div class="card-head" style="margin-bottom:4px">
+          <strong style="font-size:.88rem">センチメント構成（判定済 62,868件／未判定 14件除外）</strong>
+          <button type="button" class="info-btn" data-info="【ポジティブ比率の算出根拠】センチメント判定済みドキュメント 62,868件を分母（未判定 14件を除外）として算出。ポジティブ 8,391件 ÷ 62,868件 ＝ 13.3%（ニュートラル 67.7%／ネガティブ 19%、合計100.0%）。" aria-label="センチメント構成の算出根拠">ⓘ</button>
+        </div>
+        <div class="sent-bar" aria-label="センチメント比率バー">
+          <div style="width:13.3%;background:#16A34A" title="ポジティブ 13.3%"></div>
+          <div style="width:67.7%;background:#94A3B8" title="ニュートラル 67.7%"></div>
+          <div style="width:19%;background:#DC2626" title="ネガティブ 19%"></div>
+        </div>
+        <div class="sent-legend">
+          <span><span class="dot" style="background:#16A34A"></span>ポジティブ 13.3%（8,391件）</span>
+          <span><span class="dot" style="background:#94A3B8"></span>ニュートラル 67.7%（42,559件）</span>
+          <span><span class="dot" style="background:#DC2626"></span>ネガティブ 19%（11,918件）</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">So What + Now What</span>
+          <h3>データから浮かび上がる3つの戦略インサイト</h3>
+        </div>
+      </div>
+      <div class="sowhat-grid">
+        
+          <div class="sowhat-card">
+            <span class="pill">評判ギャップ</span>
+            <h4>事業PRの好材料（宅食・見守り・学割焼肉）がSNS総量に埋没</h4>
+            <p>「焼肉の和民」の一人焼肉・学割投稿（9,820エンゲージメント）や神奈川県住宅供給公社との見守り協定は高評価ですが、企業名全体のネガティブ19.0%に覆われています。</p>
+            <div class="now-what">次の一手：企業名主語ではなく「焼肉の和民」「ワタミの宅食」「サブウェイ」各ブランド主語でのSNS生活者UGCキャンペーンを分離強化。</div>
+          </div>
+          <div class="sowhat-card">
+            <span class="pill">成長柱の可視化</span>
+            <h4>宅食（5,261件）とサブウェイ（2,865件）が新規関心の二大エンジン</h4>
+            <p>外食ブランド（7,284件）に次ぎ、ワタミの宅食（5,261件）とサブウェイ関連（2,865件）が安定した言及を獲得。2027年新献立やバーガー業界再編記事でも注目度が高まっています。</p>
+            <div class="now-what">次の一手：宅食の有機野菜・見守り価値とサブウェイの新規出店ニュースを、生活者・ファミリー系メディア＆YouTubeレビューへ積極展開。</div>
+          </div>
+          <div class="sowhat-card">
+            <span class="pill">リスク監視</span>
+            <h4>コーポレート時事スパイクの早期検知と事業広報の防波堤設計</h4>
+            <p>10月19日週（14,253件）のように、事業外の議論で急激にSNSネガティブが跳ねるパターンが存在します。</p>
+            <div class="now-what">次の一手：Meltwaterで「コーポレート時事」と「店舗・宅食CX」を別アラートで監視し、店舗現場や加盟店への風評波及を未然に評価。</div>
+          </div>
+      </div>
     </section>
   </div>
-</main>
-<div id="popover-backdrop" class="popover-backdrop" role="dialog" aria-modal="true" aria-labelledby="popover-title"><div class="popover-card"><div class="popover-head"><h4 id="popover-title">指標の算出方法</h4><button type="button" class="popover-close" id="popover-close" aria-label="閉じる">×</button></div><div class="popover-body" id="popover-body"></div></div></div>
-<footer><div class="container foot-inner"><span>データ：Meltwater（2026年9月25日〜2026年12月24日（過去90日間））</span><span>ワタミ株式会社 向けサンプルレポート</span></div></footer>
-<script>var REPORT_DATA = {"mediaDates": [{"date": "2026-09-21", "count": 259}, {"date": "2026-09-28", "count": 338}, {"date": "2026-10-05", "count": 350}, {"date": "2026-10-12", "count": 193}, {"date": "2026-10-19", "count": 281}, {"date": "2026-10-26", "count": 237}, {"date": "2026-11-02", "count": 231}, {"date": "2026-11-09", "count": 841}, {"date": "2026-11-16", "count": 882}, {"date": "2026-11-23", "count": 157}, {"date": "2026-11-30", "count": 454}, {"date": "2026-12-07", "count": 288}, {"date": "2026-12-14", "count": 438}, {"date": "2026-12-21", "count": 74}], "socialDates": [{"date": "2026-09-21", "count": 1533}, {"date": "2026-09-28", "count": 2479}, {"date": "2026-10-05", "count": 13247}, {"date": "2026-10-12", "count": 3714}, {"date": "2026-10-19", "count": 17154}, {"date": "2026-10-26", "count": 8390}, {"date": "2026-11-02", "count": 13224}, {"date": "2026-11-09", "count": 5474}, {"date": "2026-11-16", "count": 6433}, {"date": "2026-11-23", "count": 7621}, {"date": "2026-11-30", "count": 10573}, {"date": "2026-12-07", "count": 6498}, {"date": "2026-12-14", "count": 4556}, {"date": "2026-12-21", "count": 3247}], "primary": "#D6001C", "accent": "#E85D04", "infos": {"media": "算出方法：Meltwater ニュース・メディア収録記事のうち、対象クエリに一致する90日間の記事総数（doc count）＝ 5,023件。\n週次の合計 5,023件と一致。\n週次ピーク：2026/11/16週 882件（週次バケットの最大値）\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"ワタミ\" OR \"和民\" OR \"Watami\")", "social": "算出方法：X（旧Twitter）・Instagram・YouTube・掲示板・ブログ・口コミ等ソーシャル媒体における90日間の投稿総数（doc count）＝ 104,143件。\n週次の合計 104,143件と一致。\n週次ピーク：2026/10/19週 17,154件（週次バケットの最大値）\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"ワタミ\" OR \"和民\" OR \"Watami\")", "msent": "算出方法：ニュース記事に対するMeltwater AI感情判定の構成比。\nポジティブ 425件 ÷ 5,002件 ＝ 8.5%\n中立 4,554件 ÷ 5,002件 ＝ 91.0%\nネガティブ 23件 ÷ 5,002件 ＝ 0.5%\n分母：感情判定済み件数 5,002件 ＝ 総数 5,023件 − 判定なし（unknown）21件\n式：各感情件数 ÷ 感情判定済み件数 × 100（小数第2位を四捨五入。合計が100.0%になるよう最大剰余法で調整）", "ssent": "算出方法：ソーシャル投稿に対するMeltwater AI感情判定の構成比。\nポジティブ 18,943件 ÷ 104,143件 ＝ 18.2%\n中立 61,662件 ÷ 104,143件 ＝ 59.2%\nネガティブ 23,538件 ÷ 104,143件 ＝ 22.6%\n分母：感情判定済み件数 104,143件 ＝ 総数 104,143件\n式：各感情件数 ÷ 感情判定済み件数 × 100（小数第2位を四捨五入。合計が100.0%になるよう最大剰余法で調整）"}};
-function mdLabel(iso) { var p = String(iso).slice(0, 10).split('-'); return String(Number(p[1])) + '/' + String(Number(p[2])); }
-function weekLabel(iso) { return String(iso).slice(0, 10).replace(/-/g, '/') + '週'; }
-function renderChart(svgId, tipId, series, color) {
-  var svg = document.getElementById(svgId);
-  var tip = document.getElementById(tipId);
-  if (!svg || !series || !series.length) return;
-  var W = 600, H = 220, padL = 48, padR = 16, padT = 20, padB = 36;
-  var plotW = W - padL - padR, plotH = H - padT - padB;
-  var maxVal = Math.max.apply(null, series.map(function(d){ return d.count; }).concat([1]));
-  var stepX = series.length > 1 ? plotW / (series.length - 1) : plotW;
-  var out = '';
-  for (var i = 0; i <= 4; i++) {
-    var y = padT + (plotH * i) / 4;
-    var v = Math.round(maxVal * (1 - i / 4));
-    out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-width="1"/>';
-    out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748B">' + v.toLocaleString() + '</text>';
-  }
-  var pts = series.map(function(d, idx) {
-    return { x: padL + idx * stepX, y: padT + plotH - (d.count / maxVal) * plotH, date: d.date, count: d.count };
+
+  <!-- TAB 1: CEP / Category SOV & Stock/IR -->
+  <div id="tab-1" class="tab-panel" role="tabpanel">
+    
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">CEP・会話カテゴリ別 Share of Voice</span>
+          <h3>どの文脈・購買起点（CEP）で語られているか</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【CEP・会話カテゴリSOVの算出根拠】全体コーパス（62,882件）に対し、貴社・業界特有の6つの会話テーマ（Category Entry Points）をカスタムファセットで集計。複数テーマにまたがる投稿は各テーマで重複計上されるため、棒グラフ上の構成比は6カテゴリ延べ件数（24,623件）に対するシェア、カッコ内は全体比を示しています。媒体種別（X対ニュース等）のSOVは除外しています。" aria-label="CEP別SOVの算出根拠">ⓘ</button>
+      </div>
+      <div class="cep-list">
+        
+          <div class="cep-row">
+            <div class="cep-name">外食ブランド（焼肉の和民・鳥メロ等）</div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#007A3D"></div></div>
+            <div class="cep-val">7,284件（29.6%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">ワタミの宅食・冷凍弁当CX</div>
+            <div class="bar-track"><div class="bar-fill" style="width:72%;background:#E07A16"></div></div>
+            <div class="cep-val">5,261件（21.4%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">農業・環境・サステナビリティ</div>
+            <div class="bar-track"><div class="bar-fill" style="width:45%;background:#059669"></div></div>
+            <div class="cep-val">3,304件（13.4%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">株価・決算・IR</div>
+            <div class="bar-track"><div class="bar-fill" style="width:41%;background:#64748B"></div></div>
+            <div class="cep-val">2,987件（12.1%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">価格・キャンペーン・店舗体験</div>
+            <div class="bar-track"><div class="bar-fill" style="width:40%;background:#64748B"></div></div>
+            <div class="cep-val">2,922件（11.9%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">サブウェイ・新規業態展開</div>
+            <div class="bar-track"><div class="bar-fill" style="width:39%;background:#64748B"></div></div>
+            <div class="cep-val">2,865件（11.6%）</div>
+          </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill">注目ハッシュタグ</span>
+            <h3>SNS上で拡散を牽引した主要タグ</h3>
+          </div>
+        </div>
+        <div class="tag-wall">
+          <span class="tag-chip">#ワタミ <small>(1,164)</small></span><span class="tag-chip">#ニコニコ動画 <small>(178)</small></span><span class="tag-chip">#ワタミの宅食 <small>(177)</small></span><span class="tag-chip">#sm21927319 <small>(176)</small></span><span class="tag-chip">#令和民に伝えたい昭和の技 <small>(159)</small></span><span class="tag-chip">#鳥メロ <small>(147)</small></span><span class="tag-chip">#pr <small>(145)</small></span><span class="tag-chip">#日本株 <small>(134)</small></span>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill">主要掲載メディア</span>
+            <h3>露出を牽引した上位ニュース媒体</h3>
+          </div>
+        </div>
+        <ul class="outlet-list">
+          <li><span>みんなの経済新聞ネットワーク</span><strong>407件</strong></li><li><span>Note</span><strong>149件</strong></li><li><span>産経新聞ニュース</span><strong>110件</strong></li><li><span>Infoseekニュース</span><strong>110件</strong></li><li><span>BtoBプラットフォーム 業界チャネル</span><strong>109件</strong></li><li><span>iza：イザ！</span><strong>109件</strong></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- TAB 2: Featured News & Social Evidence -->
+  <div id="tab-2" class="tab-panel" role="tabpanel">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">主要Web報道（クリックで原典記事へ）</span>
+          <h3>期間中の注目ニュース・メディア掲載</h3>
+        </div>
+      </div>
+      <div class="ev-grid">
+        
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://prtimes.jp/img/9215/2015/thumb/d9215-2015-ab37fa7ca69df2b81d04-0.png" alt="【ワタミの宅食】2027年は、ワタミこだわりの献立でスタート！有機野菜を使用した" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">beauty.oricon.co.jp</span>
+          <span class="ev-date">2026/12/16</span>
+        </div>
+        <h4 class="ev-title">【ワタミの宅食】2027年は、ワタミこだわりの献立でスタート！有機野菜を使用した献立や、「焼肉の和民」とのコラボ献立が登場！</h4>
+        <p class="ev-excerpt">ワタミ株式会社（本社：東京都大田区、代表取締役会長 兼 社長CEO：渡邉 美樹、以下「ワタミ」）が運営する食事宅配サービス「ワタミの宅食」は、2027年のお届け初めとなる1月4日週の献立として、ワタミファームの有機野菜を使用した献立や、「焼肉の和民」とコラボし…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://beauty.oricon.co.jp/pressrelease/3136470/" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://prtimes.jp/img/9215/2025/origin/d9215-2025-f041c11b138e36676061-0.png" alt="ワタミ株式会社と神奈川県住宅供給公社が「一般賃貸住宅孤立死等対策に関する協定」を" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">president.jp</span>
+          <span class="ev-date">2026/12/24</span>
+        </div>
+        <h4 class="ev-title">ワタミ株式会社と神奈川県住宅供給公社が「一般賃貸住宅孤立死等対策に関する協定」を締結 ～食事の宅配を通じた見守り活動により、入居者の安否確認を強化～</h4>
+        <p class="ev-excerpt">ワタミ株式会社 ワタミ株式会社（本社：東京都大田区羽田1丁目1番3号、代表取締役：渡邉 美樹。以下「ワタミ」）と神奈川県住宅供給公社（所在地：神奈川県横浜市中区日本大通33番地、代表者理事長：高澤 幸夫。以下「公社」）は、2026年12月23日（令和8年12月…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://president.jp/ud/pressrelease/6b2c9d3e7079c8fb97000060" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261224-00094406-bunshun-000-1-view.jpg?exp=10800" alt="ロッテリアはゼッテリアになり、サブウェイはワタミ傘下に…買収ラッシュのバーガー業" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/12/23</span>
+        </div>
+        <h4 class="ev-title">ロッテリアはゼッテリアになり、サブウェイはワタミ傘下に…買収ラッシュのバーガー業界で黒字を出し続ける「ドムドム」が選んだ“まさかの経営判断”</h4>
+        <p class="ev-excerpt">ゼンショー傘下で「ゼッテリア」へ看板を替えたロッテリアや、ワタミが買収し3000店構想を掲げたサブウェイなど、ハンバーガー、サンドイッチ業界の裏側では、持ち主の入れ替わりが相次いでいる。そんな買収の波に、あえて乗らない道を選んだ“老舗チェーン”がドムドムハンバ…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/dc656bf42764584ce7f68bd6d5c9030643577eb5" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <div class="ev-thumb-fallback">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース（特集）</span>
+          <span class="ev-date">2026/09/24</span>
+        </div>
+        <h4 class="ev-title">【焼肉の和民】9月の「肉の日」は値段そのまま上カルビ増量。29日限定の特別セールも。</h4>
+        <p class="ev-excerpt">焼肉の和民は、2026年9月24日から30日まで、「肉の日」にちなんだお得なキャンペーンを開催しています。 ご飯のお替りも無料！？ 平日ランチタイム限定 期間中、平日のランチタイム（開店から16時まで）限定で、「ワタミ上カルビランチ」が値段そのまま、ワタミ上カ…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://article.yahoo.co.jp/detail/0f9ed6e594bdc0d08464390757eda9f475a34578" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">主要SNS反響（クリックで原典投稿へ）</span>
+          <h3>高エンゲージメント投稿・生活者のリアルな声</h3>
+        </div>
+      </div>
+      <div class="ev-grid">
+        
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <div class="ev-thumb-fallback">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/12/04</span>
+        </div>
+        <h4 class="ev-title">学生さんで一人焼肉したことあるひと！🙋 #焼肉の和民 #焼肉 #学割 #一人焼肉</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 9,820</span>
+          <a href="https://www.instagram.com/reel/Dgh1I9nT9e9/" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://scontent-lhr6-2.cdninstagram.com/v/t51.82787-15/958124955_18112018076572446_2532214702884976318_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=a7JM90SS9fsQ7kNvwHUHs1x&amp;_nc_oc=AdqPZ56S89DgKEQK4hn15dfkX7j0SoZZP7OUrfigKeiIq1u8_li4oXhywGREDyRLg30&amp;_nc_zt=23&amp;_nc_ht=scontent-lhr6-2.cdninstagram.com&amp;edm=AJ-jyNUEAAAA&amp;_nc_gid=b5J3zxC-DBhEsF-AaG2XEA&amp;_nc_tpa=Q5bMBQK7_TwniMckbB7ao5uT2lLVYMmp0xjPcYmd0kc2Zy5xHikvFYa_ncpSSnxw5GPt5Mubz96aKYNkqw&amp;_nc_ct=FQQ1Ciw8FQoVDgAAAA&amp;oh=00_AQWY1yFkLxU1h0L19FrP7WF2FrfOWtFWYoywyGEWAZnpUQ&amp;oe=6B240B4A" alt="いろんなことがあっても一人焼肉は裏切らない！ #焼肉の和民 #一人焼肉 #焼肉 " class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/12/11</span>
+        </div>
+        <h4 class="ev-title">いろんなことがあっても一人焼肉は裏切らない！ #焼肉の和民 #一人焼肉 #焼肉 #学生</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 5,712</span>
+          <a href="https://www.instagram.com/reel/DgzXEM4zdpO/" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://pbs.twimg.com/media/HYODmeHaoAA58ct.png" alt="誤字のせいで和民のアプリいれてる人になってしまった https://t.co/D" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/11/28</span>
+        </div>
+        <h4 class="ev-title">誤字のせいで和民のアプリいれてる人になってしまった https://t.co/DpxYb2tfSe</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 8,166</span>
+          <a href="https://x.com/makkiguusou/status/2126688215889576131" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://pbs.twimg.com/media/HVSj055bUAA9Ex-.jpg" alt="村上龍さんといえば、ワタミ会長とのインタビューが壮絶だった https://t." class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/10/23</span>
+        </div>
+        <h4 class="ev-title">村上龍さんといえば、ワタミ会長とのインタビューが壮絶だった https://t.co/9oD4NH9sZ1</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 49,220</span>
+          <a href="https://x.com/ddkun_/status/2113494259932582145" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 3: Q1 Playbook & Meltwater MCP Prompts -->
+  <div id="tab-3" class="tab-panel" role="tabpanel">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">Q1 実行ロードマップ</span>
+          <h3>明日から動ける部門別アクションプラン</h3>
+        </div>
+      </div>
+      <div class="action-list">
+        
+          <div class="action-item">
+            <div class="prio">最優先</div>
+            <div>
+              <h4>「ワタミの宅食」見守り協定×有機野菜の社会的価値PR拡大 <small style="color:var(--muted);font-weight:600">（担当：ブランド広報・SNS）</small></h4>
+              <p>12月24日発表の神奈川県住宅供給公社との見守り協定を起点に、自治体連携・高齢者支援の好事例を全国メディア・SNS動画で継続発信します。</p>
+              <div class="action-kpi">目標KPI：宅食・サステナビリティCEP言及 前期比+35%</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="prio">高</div>
+            <div>
+              <h4>「焼肉の和民」一人焼肉・学割UGCの定期キャンペーン化 <small style="color:var(--muted);font-weight:600">（担当：外食マーケティング）</small></h4>
+              <p>自然発生的に高エンゲージメントを生んでいる学生・一人焼肉文脈を活かし、毎月29日「肉の日」連動のTikTok/X投稿企画を展開します。</p>
+              <div class="action-kpi">目標KPI：外食ブランドポジティブ比率 +5pt改善</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="prio">中</div>
+            <div>
+              <h4>サブウェイ事業の新規出店・メニュー刷新ストーリー発信 <small style="color:var(--muted);font-weight:600">（担当：経営企画・広報）</small></h4>
+              <p>外食業界の注目が集まるサブウェイ傘下展開について、店舗体験改善・フランチャイズ成長の定量進捗をビジネス誌向けに継続発信します。</p>
+              <div class="action-kpi">目標KPI：サブウェイ関連好意報道 月間30件以上</div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">Meltwater MCP ライブデモ用プロンプト</span>
+          <h3>Claude・ChatGPTからそのまま聞ける業務プロンプト</h3>
+        </div>
+      </div>
+      
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 1｜事業別センチメント分離</span>
+            <button type="button" class="copy-btn" data-copy="過去90日間のワタミ関連言及から、「コーポレート・経営全般」と「個別事業（焼肉の和民・鳥メロ・ワタミの宅食・サブウェイ）」を分離し、それぞれの言及数とポジティブ／ネガティブ比率を比較表にしてください。">コピー</button>
+          </div>
+          <p class="prompt-text">過去90日間のワタミ関連言及から、「コーポレート・経営全般」と「個別事業（焼肉の和民・鳥メロ・ワタミの宅食・サブウェイ）」を分離し、それぞれの言及数とポジティブ／ネガティブ比率を比較表にしてください。</p>
+          <p class="prompt-why">活用意図：企業イメージと個別ブランドの顧客満足度を混同せず、事業ごとの正しい打ち手を判断するため。</p>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 2｜宅食CXの改善ポイント抽出</span>
+            <button type="button" class="copy-btn" data-copy="ワタミの宅食・宅食ダイレクトについて言及している生活者SNS投稿から、評価されている点（味・栄養・見守り・利便性）と不満点（量・価格・配送・メニュー）をそれぞれ上位5項目で整理してください。">コピー</button>
+          </div>
+          <p class="prompt-text">ワタミの宅食・宅食ダイレクトについて言及している生活者SNS投稿から、評価されている点（味・栄養・見守り・利便性）と不満点（量・価格・配送・メニュー）をそれぞれ上位5項目で整理してください。</p>
+          <p class="prompt-why">活用意図：2027年新献立の訴求強化と解約防止策に顧客の生の声を反映するため。</p>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 3｜サブウェイ買収後の評価推移</span>
+            <button type="button" class="copy-btn" data-copy="「サブウェイ」と「ワタミ」が共起している過去90日間のニュース・SNS投稿を分析し、消費者の期待（店舗数拡大・メニュー復活）と懸念（価格・品質変化）を要約してください。">コピー</button>
+          </div>
+          <p class="prompt-text">「サブウェイ」と「ワタミ」が共起している過去90日間のニュース・SNS投稿を分析し、消費者の期待（店舗数拡大・メニュー復活）と懸念（価格・品質変化）を要約してください。</p>
+          <p class="prompt-why">活用意図：Q1以降のサブウェイ出店・プロモーションのメッセージ設計を最適化するため。</p>
+        </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>今後の注目点</h4>
+        <ul><li>1月開始の『ワタミの宅食』2027年新献立（有機野菜・焼肉の和民コラボ）に対する購入者レビュー推移</li><li>サブウェイ新規出店・メニュー施策に関する外食専門メディアおよびSNSの期待度変化</li><li>コーポレート関連の突発的SNSネガティブ急増を事業別指標と切り分けて監視する体制構築</li></ul>
+      </div>
+      <div>
+        <h4>調査方法と出典</h4>
+        <ul>
+          <li>対象期間：2026年9月25日〜2026年12月24日（90日間・日本時間）</li>
+          <li>対象範囲：国内日本語Webニュース・SNS（同音異義語・無関係ノイズを除外した独自クエリ集計）</li>
+          <li>センチメント比率は未判定（unknown）を分母から除外し、ポジティブ・ニュートラル・ネガティブの合計を100%として算出</li>
+          <li>個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」と表記</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-credit">
+      <span>ワタミ株式会社 向けサンプルレポート</span>
+      <span>データ：Meltwater</span>
+    </div>
+  </footer>
+</div>
+
+<div class="popover-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="popover-box">
+    <div class="popover-head">
+      <strong id="infoTitle">指標の算出ロジック</strong>
+      <button type="button" class="popover-close" id="infoClose">閉じる</button>
+    </div>
+    <p class="popover-body" id="infoBody"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Tabs
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-tab');
+      tabBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      panels.forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      var target = document.getElementById(id);
+      if(target) target.classList.add('active');
+    });
   });
-  var areaPath = 'M ' + pts[0].x + ' ' + (padT + plotH) + ' ' + pts.map(function(p){ return 'L ' + p.x + ' ' + p.y; }).join(' ') + ' L ' + pts[pts.length - 1].x + ' ' + (padT + plotH) + ' Z';
-  var linePath = pts.map(function(p, idx){ return (idx === 0 ? 'M ' : 'L ') + p.x + ' ' + p.y; }).join(' ');
-  out += '<path d="' + areaPath + '" fill="' + color + '" fill-opacity="0.12"/>';
-  out += '<path d="' + linePath + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round"/>';
-  pts.forEach(function(p, idx) {
-    if (idx % 2 === 0 || idx === pts.length - 1) {
-      out += '<text x="' + p.x + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="#64748B">' + mdLabel(p.date) + '</text>';
-    }
-    out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="' + color + '" stroke="#fff" stroke-width="1.5" class="pt-dot" data-date="' + p.date + '" data-count="' + p.count + '"/>';
+
+  // Info popovers (clickable ⓘ)
+  var modal = document.getElementById('infoModal');
+  var infoBody = document.getElementById('infoBody');
+  var infoClose = document.getElementById('infoClose');
+  document.querySelectorAll('.info-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      infoBody.textContent = btn.getAttribute('data-info') || '';
+      modal.classList.add('open');
+    });
   });
-  svg.innerHTML = out;
-  svg.querySelectorAll('.pt-dot').forEach(function(dot) {
-    dot.addEventListener('mouseenter', function(e) {
-      var d = dot.getAttribute('data-date');
-      var c = Number(dot.getAttribute('data-count')).toLocaleString();
-      tip.textContent = weekLabel(d) + '：' + c + '件';
+  function closeModal(){ modal.classList.remove('open'); }
+  infoClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  // Trend chart hover tooltip
+  var tip = document.getElementById('trendTip');
+  var chartWrap = document.querySelector('.chart-wrap');
+  document.querySelectorAll('.trend-pt').forEach(function(pt){
+    pt.style.cursor = 'pointer';
+    pt.addEventListener('mouseenter', function(e){
+      if(!tip || !chartWrap) return;
+      tip.textContent = pt.getAttribute('data-week') + '：' + pt.getAttribute('data-count') + '件';
       tip.style.display = 'block';
-      var rect = svg.getBoundingClientRect();
-      tip.style.left = Math.min(rect.width - 130, Math.max(8, e.clientX - rect.left - 45)) + 'px';
-      tip.style.top = Math.max(4, e.clientY - rect.top - 36) + 'px';
     });
-    dot.addEventListener('mouseleave', function() { tip.style.display = 'none'; });
-  });
-}
-document.querySelectorAll('.tab-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var target = btn.getAttribute('data-tab');
-    document.querySelectorAll('.tab-btn').forEach(function(b) {
-      b.classList.toggle('active', b === btn);
-      b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+    pt.addEventListener('mousemove', function(e){
+      if(!tip || !chartWrap) return;
+      var rect = chartWrap.getBoundingClientRect();
+      tip.style.left = Math.min(Math.max(e.clientX - rect.left + 12, 8), rect.width - 180) + 'px';
+      tip.style.top = Math.max(e.clientY - rect.top - 36, 4) + 'px';
     });
-    document.querySelectorAll('.tab-panel').forEach(function(p) {
-      p.classList.toggle('active', p.id === 'tab-' + target);
+    pt.addEventListener('mouseleave', function(){ if(tip) tip.style.display = 'none'; });
+  });
+
+  // Copy MCP prompts
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy') || '';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          var orig = btn.textContent;
+          btn.textContent = 'コピー済み ✓';
+          setTimeout(function(){ btn.textContent = orig; }, 1600);
+        });
+      }
     });
   });
-});
-var backdrop = document.getElementById('popover-backdrop');
-var popBody = document.getElementById('popover-body');
-var popTitle = document.getElementById('popover-title');
-var titleMap = { media: 'メディア報道総数の算出方法', social: 'ソーシャル投稿総数の算出方法', msent: '報道センチメントの算出方法', ssent: 'SNSセンチメントの算出方法' };
-document.querySelectorAll('.info-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var key = btn.getAttribute('data-info');
-    popTitle.textContent = titleMap[key] || '算出方法';
-    popBody.textContent = REPORT_DATA.infos[key] || '';
-    backdrop.classList.add('open');
-  });
-});
-document.getElementById('popover-close').addEventListener('click', function() { backdrop.classList.remove('open'); });
-backdrop.addEventListener('click', function(e) { if (e.target === backdrop) backdrop.classList.remove('open'); });
-document.querySelectorAll('.copy-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var id = btn.getAttribute('data-copy');
-    var el = document.getElementById(id);
-    if (!el || !navigator.clipboard) return;
-    navigator.clipboard.writeText(el.textContent || '').then(function() {
-      var old = btn.textContent;
-      btn.textContent = 'コピーしました';
-      setTimeout(function() { btn.textContent = old; }, 1500);
-    }).catch(function(){});
-  });
-});
-renderChart('media-chart', 'media-tip', REPORT_DATA.mediaDates, REPORT_DATA.primary);
-renderChart('social-chart', 'social-tip', REPORT_DATA.socialDates, REPORT_DATA.accent);
+})();
 </script>
-</body></html>
+</body>
+</html>

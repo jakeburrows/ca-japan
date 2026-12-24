@@ -2,615 +2,975 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>高知大学 | メディア＆ソーシャル動向レポート（Meltwater MCP）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>高知大学｜Meltwater MCP メディア・SNSインテリジェンスレポート</title>
 <style>
 :root {
-  --brand: #006D77;
-  --brand-deep: #143642;
-  --accent: #E29578;
-  --soft: #EDF7F8;
-  --tint: #D4ECEE;
-  --ink: #0F172A;
+  --primary: #005B3C;
+  --secondary: #007A87;
+  --accent: #D99B00;
+  --soft: #ecfdf5;
+  --ink: #0f172a;
   --muted: #475569;
-  --line: #E2E8F0;
-  --bg: #F8FAFC;
-  --card: #FFFFFF;
-  --pos: #15803D;
-  --pos-bg: #DCFCE7;
-  --neu: #475569;
-  --neu-bg: #F1F5F9;
-  --neg: #B91C1C;
-  --neg-bg: #FEE2E2;
+  --line: #e2e8f0;
+  --bg: #f8fafc;
+  --card: #ffffff;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; }
 body {
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
   color: var(--ink);
+  background: var(--bg);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 .topbar {
-  background: #FFFFFF;
+  background: #ffffff;
   border-bottom: 1px solid var(--line);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   position: sticky;
   top: 0;
   z-index: 50;
-  backdrop-filter: blur(8px);
 }
-.topbar-in {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 64px;
-  gap: 12px;
-  padding: 10px 0;
-}
-.co-brand { display: flex; align-items: center; gap: 12px; }
-.co-dot {
-  width: 12px; height: 34px; border-radius: 6px;
-  background: linear-gradient(180deg, var(--brand), var(--accent));
-  flex-shrink: 0;
-}
-.co-ja { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
-.co-en { font-size: 11.5px; color: var(--muted); font-weight: 500; }
-.top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.sample-badge {
-  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-  background: var(--soft); color: var(--brand); border: 1px solid var(--tint);
-}
-.mw-mark {
-  font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: #111827;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.mw-mark::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%; background: #28BBBB; display: inline-block;
-}
+.brand-mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15.5px; color: var(--primary); }
+.brand-swatch { width: 14px; height: 14px; border-radius: 4px; background: var(--primary); border: 2px solid var(--accent); display: inline-block; flex-shrink: 0; }
+.top-right { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.sample-badge { background: #fef3c7; color: #92400e; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid #fde68a; }
+.mw-mark { font-weight: 800; color: #0b2545; letter-spacing: 0.04em; font-size: 13px; }
 .hero {
-  background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand) 68%, var(--accent) 140%);
-  color: #FFFFFF;
-  padding: 34px 0 38px;
+  background: linear-gradient(125deg, #003D29 0%, #005B3C 55%, #007A87 100%);
+  color: #ffffff;
+  padding: 36px 24px 30px;
 }
-.hero-meta {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px;
-}
-.hero-pill {
-  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
-  padding: 3px 10px; border-radius: 999px; color: #FFFFFF; font-weight: 600;
-}
-.hero h1 {
-  font-size: clamp(22px, 3.2vw, 31px); font-weight: 800; line-height: 1.3; margin-bottom: 10px; letter-spacing: -0.02em;
-}
-.hero-sub {
-  font-size: 14.5px; color: rgba(255,255,255,0.9); max-width: 780px;
-}
-.kpi-section { margin-top: -22px; position: relative; z-index: 10; }
-.section-eyebrow {
-  font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--brand);
-  text-transform: uppercase; margin-bottom: 10px;
-}
-.kpi-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-}
-.kpi-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 18px 18px 16px; box-shadow: 0 6px 20px rgba(15,23,42,0.05);
-  position: relative;
-}
-.kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
-.kpi-label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-.info-btn {
-  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line);
-  background: var(--soft); color: var(--brand); font-size: 12px; font-weight: 800;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  transition: all 0.15s ease; flex-shrink: 0;
-}
-.info-btn:hover, .info-btn[aria-expanded="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
-.kpi-val { font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; }
-.kpi-val small { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 3px; }
-.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
-.popover {
-  display: none; position: absolute; left: 12px; right: 12px; top: 44px; z-index: 40;
-  background: #0F172A; color: #F8FAFC; border-radius: 10px; padding: 12px 13px;
-  font-size: 11.8px; line-height: 1.55; box-shadow: 0 12px 28px rgba(15,23,42,0.28);
-}
-.popover.open { display: block; }
-.popover strong { color: #7DD3FC; display: block; margin-bottom: 3px; }
-.pop-close {
-  position: absolute; top: 6px; right: 8px; background: none; border: none;
-  color: #94A3B8; font-size: 14px; cursor: pointer;
-}
-.tabs-wrap { margin-top: 26px; }
-.tab-bar {
-  display: flex; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 0; overflow-x: auto;
-}
+.wrap { max-width: 1120px; margin: 0 auto; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px; }
+.hero-pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.30); padding: 4px 11px; border-radius: 999px; font-weight: 600; }
+.hero h1 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 31px); line-height: 1.32; font-weight: 800; }
+.hero p { margin: 0; opacity: 0.94; font-size: 14.5px; max-width: 860px; }
+.scope-banner { margin-top: 14px; background: rgba(255,255,255,0.16); border-left: 3px solid var(--accent); padding: 8px 12px; font-size: 12.5px; border-radius: 0 6px 6px 0; }
+.tabs { background: #fff; border-bottom: 1px solid var(--line); padding: 0 24px; overflow-x: auto; }
+.tabs-inner { max-width: 1120px; margin: 0 auto; display: flex; gap: 4px; }
 .tab-btn {
-  appearance: none; border: none; background: transparent; cursor: pointer;
-  padding: 12px 18px; font-size: 14px; font-weight: 700; color: var(--muted);
-  border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
+  appearance: none; border: none; background: transparent; padding: 14px 16px;
+  font-size: 13.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+  border-bottom: 3px solid transparent; white-space: nowrap; font-family: inherit;
   transition: color 0.15s, border-color 0.15s;
 }
-.tab-btn:hover { color: var(--ink); }
-.tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); }
-.tab-panel { display: none; padding: 24px 0 40px; }
+.tab-btn:hover { color: var(--primary); }
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+main { padding: 26px 24px 56px; }
+.tab-panel { display: none; }
 .tab-panel.active { display: block; }
-.grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
+.section-head { margin-bottom: 18px; }
+.section-head h2 { margin: 0 0 6px; font-size: 20px; font-weight: 800; color: var(--ink); }
+.section-head p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.kpi-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+  box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+}
+.kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.kpi-val { font-size: 28px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+.kpi-unit { font-size: 14px; font-weight: 700; margin-left: 3px; color: var(--muted); }
+.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.info-btn {
+  appearance: none; border: 1px solid #cbd5e1; background: #f8fafc; color: var(--primary);
+  width: 20px; height: 20px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  vertical-align: middle; flex-shrink: 0; font-family: inherit;
+}
+.info-btn:hover { background: var(--soft); border-color: var(--primary); }
 .card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 20px 22px; box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.03);
 }
-.card + .card { margin-top: 18px; }
-.card-title {
-  font-size: 15.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+.card h3 { margin: 0 0 12px; font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.pill-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--soft); color: var(--primary); }
+.body-p { margin: 0; font-size: 13.5px; color: #334155; }
+.metric-hint { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12px; font-weight: 700; color: var(--secondary); }
+.chart-box { position: relative; width: 100%; overflow-x: auto; }
+.chart-svg { width: 100%; height: auto; display: block; min-width: 480px; }
+.pt-dot { cursor: pointer; transition: opacity 0.15s; }
+.pt-dot:hover { opacity: 1; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.25)); }
+.sent-bar { display: flex; height: 22px; border-radius: 999px; overflow: hidden; background: #e2e8f0; margin: 10px 0 12px; }
+.sent-pos { background: #10b981; }
+.sent-neu { background: #94a3b8; }
+.sent-neg { background: #ef4444; }
+.sent-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); }
+.sent-legend i, .split-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+.cep-row { margin-bottom: 14px; }
+.cep-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13.5px; margin-bottom: 5px; }
+.cep-name { font-weight: 700; color: var(--ink); }
+.cep-nums { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.cep-track { height: 14px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
+.cep-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+.cep-meta { display: flex; gap: 12px; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.split-bar { display: flex; height: 34px; border-radius: 10px; overflow: hidden; background: #e2e8f0; margin-bottom: 12px; }
+.split-seg { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12.5px; font-weight: 700; white-space: nowrap; padding: 0 8px; }
+.split-legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--muted); }
+.callout { background: var(--soft); border-left: 4px solid var(--primary); padding: 14px 16px; border-radius: 0 10px 10px 0; }
+.accent-callout { background: #fffbeb; border-left-color: var(--accent); }
+.callout-tag { font-size: 11.5px; font-weight: 800; color: var(--primary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.03em; }
+.accent-callout .callout-tag { color: #92400e; }
+.callout p { margin: 0; font-size: 13.5px; color: #1e293b; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.filter-btn {
+  appearance: none; border: 1px solid var(--line); background: #fff; color: var(--muted);
+  padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
 }
-.card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
-.chart-box { position: relative; }
-.trend-svg { width: 100%; height: auto; display: block; }
-.chart-tip {
-  position: absolute; pointer-events: none; background: #0F172A; color: #fff;
-  font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 6px;
-  opacity: 0; transition: opacity 0.12s; transform: translate(-50%, -120%); white-space: nowrap;
-}
-.sent-bar {
-  display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 10px 0 10px;
-}
-.sent-pos { background: #16A34A; }
-.sent-neu { background: #94A3B8; }
-.sent-neg { background: #DC2626; }
-.sent-legend {
-  display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted);
-}
-.sent-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.bar-row { margin-bottom: 11px; }
-.bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; gap: 8px; }
-.bar-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bar-val { font-weight: 700; color: var(--muted); flex-shrink: 0; }
-.bar-track { height: 8px; background: #F1F5F9; border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; background: var(--brand); border-radius: 999px; }
-.bar-fill.accent { background: var(--accent); }
-.takeaways { list-style: none; display: grid; gap: 10px; margin-top: 8px; }
-.takeaways li {
-  background: var(--soft); border-left: 4px solid var(--brand);
-  padding: 11px 14px; border-radius: 0 10px 10px 0; font-size: 13.5px; color: var(--ink);
-}
-.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-.chip {
-  background: var(--soft); color: var(--brand-deep); border: 1px solid var(--tint);
-  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-}
-.chip small { opacity: 0.72; margin-left: 3px; }
-.ev-toggle {
-  margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
-  background: var(--brand); color: #FFFFFF; border: none; border-radius: 10px;
-  padding: 10px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-  transition: opacity 0.15s;
-}
-.ev-toggle:hover { opacity: 0.92; }
-.ev-drawer { display: none; margin-top: 16px; }
-.ev-drawer.open { display: block; }
-.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
 .ev-card {
-  border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; background: #FFFFFF;
-  display: flex; flex-direction: column; gap: 7px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  display: flex; flex-direction: column; transition: transform 0.15s, box-shadow 0.15s;
 }
-.ev-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
-.ev-src { font-weight: 700; color: var(--brand); }
-.ev-date { color: var(--muted); }
-.pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: auto; }
-.pill.pos { background: var(--pos-bg); color: var(--pos); }
-.pill.neu { background: var(--neu-bg); color: var(--neu); }
-.pill.neg { background: var(--neg-bg); color: var(--neg); }
-.ev-title { font-size: 13.5px; font-weight: 700; line-height: 1.45; color: var(--ink); }
-.ev-excerpt { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
-.ev-link { font-size: 12px; font-weight: 700; color: var(--brand); text-decoration: none; margin-top: auto; }
+.ev-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(15,23,42,0.07); }
+.ev-thumb { width: 100%; height: 170px; object-fit: cover; background: #f1f5f9; display: block; border-bottom: 1px solid var(--line); }
+.ev-body { padding: 14px 16px; display: flex; flex-direction: column; flex: 1; }
+.ev-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+.ev-kind { font-weight: 800; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
+.kind-news { background: #e0f2fe; color: #0369a1; }
+.kind-soc { background: #f3e8ff; color: #7e22ce; }
+.ev-sent { font-weight: 700; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; }
+.badge-pos { background: #dcfce7; color: #15803d; }
+.badge-neu { background: #f1f5f9; color: #475569; }
+.badge-neg { background: #fee2e2; color: #b91c1c; }
+.ev-title { margin: 0 0 8px; font-size: 14px; font-weight: 800; line-height: 1.45; }
+.ev-title a { color: var(--ink); text-decoration: none; }
+.ev-title a:hover { color: var(--primary); text-decoration: underline; }
+.ev-snippet { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); flex: 1; }
+.ev-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; }
+.ev-metric { color: var(--muted); font-weight: 600; }
+.ev-link { color: var(--primary); font-weight: 800; text-decoration: none; }
 .ev-link:hover { text-decoration: underline; }
-.mcp-grid { display: grid; gap: 12px; margin-top: 10px; }
-.mcp-card {
-  display: flex; gap: 14px; align-items: flex-start;
-  background: var(--soft); border: 1px solid var(--tint); border-radius: 12px; padding: 15px 16px;
-}
-.mcp-num {
-  width: 34px; height: 34px; border-radius: 10px; background: var(--brand); color: #fff;
-  font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.mcp-body { flex: 1; }
-.mcp-q { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.action-card { border-left: 4px solid var(--primary); }
+.action-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.prompt-box { background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 14px 16px; font-size: 13px; position: relative; margin-top: 8px; }
+.prompt-text { white-space: pre-wrap; margin: 0 0 10px; font-family: inherit; }
 .copy-btn {
-  background: #FFFFFF; color: var(--brand); border: 1px solid var(--brand);
-  border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+  appearance: none; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff;
+  padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
 }
-.copy-btn:hover { background: var(--brand); color: #FFFFFF; }
-.watch-list { padding-left: 20px; display: grid; gap: 8px; font-size: 13.8px; color: var(--ink); margin-top: 8px; }
-.method-box {
-  background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
-  font-size: 12.5px; color: var(--muted); margin-top: 14px;
-}
-.method-box code {
-  display: block; margin-top: 6px; padding: 8px 10px; background: #FFFFFF;
-  border: 1px solid var(--line); border-radius: 8px; color: var(--ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; word-break: break-all;
-}
+.copy-btn:hover { background: rgba(255,255,255,0.22); }
+.kp-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.kp-chip { background: var(--soft); color: var(--primary); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 footer {
-  border-top: 1px solid var(--line); background: #FFFFFF; padding: 20px 0;
-  font-size: 12px; color: var(--muted);
+  background: #ffffff; border-top: 1px solid var(--line); padding: 28px 24px 40px; font-size: 12.5px; color: var(--muted);
 }
-.foot-in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 860px) {
-  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  .grid-2 { grid-template-columns: 1fr; }
+.footer-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+footer h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--ink); }
+footer ul { margin: 0; padding-left: 18px; }
+footer li { margin-bottom: 4px; }
+.popover {
+  position: fixed; z-index: 200; max-width: 340px; background: #0f172a; color: #f8fafc;
+  padding: 12px 14px; border-radius: 10px; font-size: 12.5px; line-height: 1.55;
+  box-shadow: 0 12px 30px rgba(15,23,42,0.28); display: none;
 }
-@media (max-width: 520px) {
-  .kpi-grid { grid-template-columns: 1fr; }
-  .topbar-in { flex-direction: column; align-items: flex-start; }
+.popover.show { display: block; }
+.chart-tip {
+  position: fixed; z-index: 180; pointer-events: none; background: #0f172a; color: #fff;
+  padding: 7px 11px; border-radius: 7px; font-size: 12px; font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22); display: none; max-width: 320px;
 }
-</style>
-<style>
-  .hero-pill-dept { background: rgba(255,255,255,0.24); font-weight: 800; }
-  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
-  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
-  .dept-name { font-size: 0.9rem; font-weight: 800; color: var(--brand-deep); margin-bottom: 6px; }
-  .dept-text { margin: 0; font-size: 13px; color: #334155; line-height: 1.65; }
-  .dept-tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--brand-deep); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 8px; }
-  .note-small { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
-  .chip-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-  @media (max-width: 860px) { .dept-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .topbar { padding: 10px 14px; }
+  .hero { padding: 26px 14px 22px; }
+  main { padding: 18px 14px 44px; }
+  .tabs { padding: 0 10px; }
+  .tab-btn { padding: 12px 12px; font-size: 12.5px; }
+}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="wrap topbar-in">
-    <div class="co-brand">
-      <div class="co-dot"></div>
-      <div>
-        <div class="co-ja">高知大学</div>
-        <div class="co-en">Kochi University</div>
-      </div>
-    </div>
-    <div class="top-right">
-      <span class="sample-badge">サンプル</span>
-      <span class="mw-mark">Meltwater</span>
-    </div>
+  <div class="brand-mark">
+    <span class="brand-swatch"></span>
+    <span>高知大学</span>
+  </div>
+  <div class="top-right">
+    <span class="sample-badge">サンプル</span>
+    <span class="mw-mark">Meltwater</span>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap">
     <div class="hero-meta">
-      <span class="hero-pill hero-pill-dept">国立大学・高等教育／地域連携｜広報課／入試企画・学生募集／地域連携・研究広報部門向け</span>
-      <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（90日間）</span>
-      <span class="hero-pill">対象市場：日本市場（JP）</span>
+      <span class="hero-pill">国立大学・高等教育・地域研究</span>
+      <span class="hero-pill">想定部門：広報・入試・地域連携室</span>
+      <span class="hero-pill">対象期間：2026/09/26〜2026/12/24（直近90日間）</span>
     </div>
-    <h1>高知大学様<br>直近90日間 メディア・SNS動向インサイト</h1>
-    <p class="hero-sub">Meltwaterのリアルタイムデータ（MCP連携）をもとに、高知大学様に関する国内ニュース報道・SNS発話トレンド、論調構成、および広報課／入試企画・学生募集／地域連携・研究広報に向けた2027年Q1の活用テーマをまとめました。</p>
+    <h1>「先端研究の全国発信」と「志願者・地域共創」をつなぐ大学ブランド分析</h1>
+    <p>直近90日間の国内21,383件の言及から、火星の水環境解明などの先端研究ニュースが全国的な話題ピーク（10/5週：5,344件）を生む構造と、入試・受験層（4,774件）および高知県地域連携（3,595件）への波及を可視化しました。</p>
+    <div class="scope-banner">本レポートは国立大学法人 高知大学の広報・入試・地域連携部門向けに、研究成果の社会発信力向上と18歳人口減少下での志願者ブランディングをテーマに設計しています。</div>
   </div>
 </section>
 
+<nav class="tabs" role="tablist" aria-label="レポートセクション">
+  <div class="tabs-inner">
+    <button type="button" class="tab-btn active" data-tab="summary" role="tab" aria-selected="true">エグゼクティブ・サマリー</button>
+    <button type="button" class="tab-btn" data-tab="cep" role="tab" aria-selected="false">CEP・会話カテゴリ別SOV</button>
+    <button type="button" class="tab-btn" data-tab="special" role="tab" aria-selected="false">研究インパクト＆地域共創マップ</button>
+    <button type="button" class="tab-btn" data-tab="evidence" role="tab" aria-selected="false">注目記事・SNS投稿（12件）</button>
+    <button type="button" class="tab-btn" data-tab="actions" role="tab" aria-selected="false">Q1アクション＆MCPプロンプト</button>
+  </div>
+</nav>
+
 <main class="wrap">
-  <section class="kpi-section" aria-label="要点KPI">
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="section-head">
+      <h2>広報・入試・地域連携室向け エグゼクティブ・サマリー</h2>
+      <p>直近90日間の国内オンラインニュース・SNS全量データから、週次波及・論調構造・最優先インサイトを整理しました。</p>
+    </div>
+
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点① ニュース報道件数</span>
-          <button type="button" class="info-btn" data-pop="pop1" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
+        <div class="kpi-top">
+          <span class="kpi-label">90日間 総言及数</span>
+          <button type="button" class="info-btn" data-info="計算根拠：2026/09/26〜2026/12/24の日本語全量ドキュメント数（Meltwater content_aggregate metrics.count = 21,383件、14週次バケット合計 = 21,383件）。">ⓘ</button>
         </div>
-        <div class="kpi-val" data-kpi="media">1,267<small>件</small></div>
-        <div class="kpi-sub">全体の14.8% ・ 最大 2026/10/19週（187件）</div>
-        <div class="popover" id="pop1">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ニュース報道件数）</strong>
-          2026/09/25〜2026/12/24（JST）の90日間に、Meltwaterの日本国内ニュース・放送・RSS・ブログ等（メディア区分）で検索条件に一致した記事件数（doc count）＝1,267件。週次バケット14週の合計（1,267件）と一致。全体比＝1,267 ÷ 8,549 × 100 ＝ 14.8%。
-        </div>
+        <div class="kpi-val">21,383<span class="kpi-unit">件</span></div>
+        <div class="kpi-sub">週平均 1,527件（14週間）</div>
       </div>
 
       <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点② ソーシャル言及件数</span>
-          <button type="button" class="info-btn" data-pop="pop2" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
+        <div class="kpi-top">
+          <span class="kpi-label">最大話題ピーク週</span>
+          <button type="button" class="info-btn" data-info="計算根拠：週次バケット（月曜始まり）のうち最大件数を記録した週。2026/10/05週の 5,344件 ÷ 週平均 1,527件 = 平常比 3.5倍。">ⓘ</button>
         </div>
-        <div class="kpi-val" data-kpi="social">7,282<small>件</small></div>
-        <div class="kpi-sub">全体の85.2% ・ 主力 X (旧Twitter)（92.1%）</div>
-        <div class="popover" id="pop2">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ソーシャル言及件数）</strong>
-          同90日間に、日本国内の主要SNS（X・Instagram・YouTube・TikTok・ブログ・掲示板/Q&amp;A等）で検索条件に一致した公開投稿件数＝7,282件。週次バケット14週の合計（7,282件）と一致。主力プラットフォーム比率＝6,710 ÷ 7,282 × 100 ＝ 92.1%。
-        </div>
+        <div class="kpi-val">10/5<span class="kpi-unit">週</span></div>
+        <div class="kpi-sub">5,344件（週平均比 3.5倍）</div>
       </div>
 
       <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点③ 総合センチメント</span>
-          <button type="button" class="info-btn" data-pop="pop3" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
+        <div class="kpi-top">
+          <span class="kpi-label">ポジティブ比率</span>
+          <button type="button" class="info-btn" data-info="計算式：ポジティブ 4,540件 ÷ 評価済み総数 21,383件（Pos 4,540 + Neu 15,581 + Neg 1,262）× 100 = 21.2%。※未評価（unknown）0件は分母から除外。">ⓘ</button>
         </div>
-        <div class="kpi-val" data-kpi="pos">10.8<small>% ポジティブ</small></div>
-        <div class="kpi-sub">中立 80.3% ／ ネガティブ 8.9%</div>
-        <div class="popover" id="pop3">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（総合センチメント比率）</strong>
-          ニュース＋SNSのセンチメント判定済み件数（ポジティブ920＋ニュートラル6,869＋ネガティブ760＝8,549件）を分母とします。<br>
-          ポジティブ＝920 ÷ 8,549 × 100 ＝ 10.8%<br>
-          ニュートラル＝6,869 ÷ 8,549 × 100 ＝ 80.3%<br>
-          ネガティブ＝760 ÷ 8,549 × 100 ＝ 8.9%
-        </div>
+        <div class="kpi-val" style="color:#059669">21.2<span class="kpi-unit">%</span></div>
+        <div class="kpi-sub">ネガティブ 5.9%・ネットセンチメント +15.3%</div>
       </div>
 
       <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点④ 最大話題ピーク週</span>
-          <button type="button" class="info-btn" data-pop="pop4" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
+        <div class="kpi-top">
+          <span class="kpi-label">最大CEP・会話カテゴリ</span>
+          <button type="button" class="info-btn" data-info="計算根拠：Meltwater customFaceting により定義した5個の会話カテゴリ（CEP）のうち最多言及カテゴリ。「先端研究・産学官連携・防災」は 6,434件（ポジティブ 8.5% / ネガティブ 12%）。">ⓘ</button>
         </div>
-        <div class="kpi-val" data-kpi="peak">11/16<small>週</small></div>
-        <div class="kpi-sub">合計 1,709件（90日総計 8,549件）</div>
-        <div class="popover" id="pop4">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（最大話題ピーク週）</strong>
-          週次バケット（月曜始まり・JST）ごとにニュース件数＋SNS件数を合算し、最大の週を抽出。最大は2026/11/16週（1,709件、90日総計8,549件の20.0%）。ニュース単独の最大は2026/10/19週（187件）、SNS単独の最大は2026/11/16週（1,604件）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。
+        <div class="kpi-val" style="font-size:19px;padding-top:4px">先端研究・産学官連携・防災</div>
+        <div class="kpi-sub">6,434件（Pos 8.5% / Net -3.5%）</div>
+      </div>
+    </div>
+
+    <div class="insight-grid">
+      
+        <div class="card">
+          <span class="pill-tag">研究発信力</span>
+          <h3 style="margin-top:10px">「先端研究・産学官連携・防災」が6,434件で最大カテゴリ</h3>
+          <p class="body-p">火星・海洋・医療・防災など高知大学ならではのユニークな研究発表が全国メディアに採用され、10/5週に週平均の3.5倍となる5,344件の話題ピークを生み出しました。</p>
         </div>
+        <div class="card">
+          <span class="pill-tag">高好意度 21.2%</span>
+          <h3 style="margin-top:10px">ポジティブ比率21.2%・ネガティブ5.9%の健全な大学ブランド</h3>
+          <p class="body-p">評価済み21,383件においてポジティブがネガティブの3.6倍（ネット+15.3%）。研究への称賛や学生・地域イベントへの温かい反応がブランド評価を押し上げています。</p>
+        </div>
+        <div class="card">
+          <span class="pill-tag">入試期の機会</span>
+          <h3 style="margin-top:10px">「入試・受験」4,774件と「研究発信」のクロス設計が伸びしろ</h3>
+          <p class="body-p">研究ニュースで全国的にバズった際、その研究が「どの学部・研究室で学べるか」を受験生向けに同時発信することで、全国からの志願者獲得へ直結させることが可能です。</p>
+        </div>
+    </div>
+
+    <div class="card">
+      <h3>週次言及数トレンド（2026/09/26〜2026/12/24） <button type="button" class="info-btn" data-info="Meltwater content_aggregate date(interval=week) による週次ドキュメント件数。各ポイントにカーソルを合わせると該当週の件数とセンチメント内訳を表示します。">ⓘ</button></h3>
+      <div class="chart-box">
+    <svg class="chart-svg" viewBox="0 0 680 240" role="img" aria-label="週次言及数トレンド">
+      <defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#005B3C" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#005B3C" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      <line x1="54" y1="202" x2="660" y2="202" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+                  <text x="46" y="206" text-anchor="end" font-size="10.5" fill="#64748b">0</text><line x1="54" y1="157" x2="660" y2="157" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+                  <text x="46" y="161" text-anchor="end" font-size="10.5" fill="#64748b">1,336</text><line x1="54" y1="112" x2="660" y2="112" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+                  <text x="46" y="116" text-anchor="end" font-size="10.5" fill="#64748b">2,672</text><line x1="54" y1="67" x2="660" y2="67" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+                  <text x="46" y="71" text-anchor="end" font-size="10.5" fill="#64748b">4,008</text><line x1="54" y1="22" x2="660" y2="22" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+                  <text x="46" y="26" text-anchor="end" font-size="10.5" fill="#64748b">5,344</text>
+      <path d="M54,184.3 L100.6,167.7 L147.2,22 L193.8,165.2 L240.5,169.5 L287.1,157.6 L333.7,179.9 L380.3,158.5 L426.9,95.5 L473.5,171 L520.2,139.8 L566.8,136.6 L613.4,176.9 L660,183.3 L660,202 L54,202 Z" fill="url(#areaGrad)"/>
+      <path d="M54,184.3 L100.6,167.7 L147.2,22 L193.8,165.2 L240.5,169.5 L287.1,157.6 L333.7,179.9 L380.3,158.5 L426.9,95.5 L473.5,171 L520.2,139.8 L566.8,136.6 L613.4,176.9 L660,183.3" fill="none" stroke="#005B3C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      
+            <circle class="pt-dot" cx="54" cy="184.3" r="3.8" fill="#005B3C" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/09/21週：525件（Pos 123 / Neu 390 / Neg 12・Net 21.1%）"/>
+            <text x="54" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">9/21</text>
+          
+            <circle class="pt-dot" cx="100.6" cy="167.7" r="3.8" fill="#005B3C" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/09/28週：1,019件（Pos 278 / Neu 686 / Neg 55・Net 21.9%）"/>
+            
+          
+            <circle class="pt-dot" cx="147.2" cy="22" r="5.5" fill="#D99B00" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/10/05週：5,344件（Pos 661 / Neu 4,636 / Neg 47・Net 11.5%）"/>
+            <text x="147.2" y="228" text-anchor="middle" font-size="10" fill="#005B3C" font-weight="700">10/5</text>
+          
+            <circle class="pt-dot" cx="193.8" cy="165.2" r="3.8" fill="#005B3C" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/10/12週：1,093件（Pos 277 / Neu 762 / Neg 54・Net 20.4%）"/>
+            
+          
+            <circle class="pt-dot" cx="240.5" cy="169.5" r="3.8" fill="#005B3C" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/10/19週：966件（Pos 191 / Neu 746 / Neg 29・Net 16.8%）"/>
+            <text x="240.5" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">10/19</text>
+          
+            <circle class="pt-dot" cx="287.1" cy="157.6" r="3.8" fill="#005B3C" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/10/26週：1,317件（Pos 307 / Neu 979 / Neg 31・Net 21.0%）"/>
+            
+          
+            <circle class="pt-dot" cx="333.7" cy="179.9" r="3.8" fill="#005B3C" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/11/02週：657件（Pos 122 / Neu 488 / Neg 47・Net 11.4%）"/>
+            <text x="333.7" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">11/2</text>
+          
+            <circle class="pt-dot" cx="380.3" cy="158.5" r="3.8" fill="#005B3C" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/11/09週：1,291件（Pos 656 / Neu 585 / Neg 50・Net 46.9%）"/>
+            
+          
+            <circle class="pt-dot" cx="426.9" cy="95.5" r="3.8" fill="#005B3C" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/11/16週：3,163件（Pos 748 / Neu 2,177 / Neg 238・Net 16.1%）"/>
+            <text x="426.9" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">11/16</text>
+          
+            <circle class="pt-dot" cx="473.5" cy="171" r="3.8" fill="#005B3C" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/11/23週：919件（Pos 310 / Neu 560 / Neg 49・Net 28.4%）"/>
+            
+          
+            <circle class="pt-dot" cx="520.2" cy="139.8" r="3.8" fill="#005B3C" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/11/30週：1,847件（Pos 456 / Neu 1,357 / Neg 34・Net 22.8%）"/>
+            <text x="520.2" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">11/30</text>
+          
+            <circle class="pt-dot" cx="566.8" cy="136.6" r="3.8" fill="#005B3C" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/12/07週：1,943件（Pos 209 / Neu 1,262 / Neg 472・Net -13.5%）"/>
+            
+          
+            <circle class="pt-dot" cx="613.4" cy="176.9" r="3.8" fill="#005B3C" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/12/14週：744件（Pos 121 / Neu 562 / Neg 61・Net 8.1%）"/>
+            <text x="613.4" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">12/14</text>
+          
+            <circle class="pt-dot" cx="660" cy="183.3" r="3.8" fill="#005B3C" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/12/21週：555件（Pos 81 / Neu 391 / Neg 83・Net -0.4%）"/>
+            <text x="660" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">12/21</text>
+          
+    </svg></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>週次ネットセンチメント推移 <button type="button" class="info-btn" data-info="計算式：各週の (ポジティブ件数 − ネガティブ件数) ÷ 各週の評価済み総数 × 100。緑がプラス圏、赤がマイナス圏を示します。">ⓘ</button></h3>
+        <div class="chart-box">
+    <svg class="chart-svg" viewBox="0 0 680 200" role="img" aria-label="週次ネットセンチメント推移">
+      <line x1="48" y1="93" x2="664" y2="93" stroke="#94a3b8" stroke-width="1.2"/>
+      <text x="42" y="24" text-anchor="end" font-size="10" fill="#64748b">+47%</text>
+      <text x="42" y="96" text-anchor="end" font-size="10" fill="#64748b">0%</text>
+      <text x="42" y="169" text-anchor="end" font-size="10" fill="#64748b">-47%</text>
+      
+            <rect class="pt-dot" x="56.4" y="60.2" width="27.3" height="32.8" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/09/21週：Net +21.1%（評価済525件中 Pos 123 / Neg 12）"/>
+            <text x="70.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">9/21</text>
+          
+            <rect class="pt-dot" x="100.4" y="58.9" width="27.3" height="34.1" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/09/28週：Net +21.9%（評価済1,019件中 Pos 278 / Neg 55）"/>
+            
+          
+            <rect class="pt-dot" x="144.4" y="75.1" width="27.3" height="17.9" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/10/05週：Net +11.5%（評価済5,344件中 Pos 661 / Neg 47）"/>
+            <text x="158.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">10/5</text>
+          
+            <rect class="pt-dot" x="188.4" y="61.2" width="27.3" height="31.8" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/10/12週：Net +20.4%（評価済1,093件中 Pos 277 / Neg 54）"/>
+            
+          
+            <rect class="pt-dot" x="232.4" y="66.9" width="27.3" height="26.1" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/10/19週：Net +16.8%（評価済966件中 Pos 191 / Neg 29）"/>
+            <text x="246.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">10/19</text>
+          
+            <rect class="pt-dot" x="276.4" y="60.3" width="27.3" height="32.7" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/10/26週：Net +21%（評価済1,317件中 Pos 307 / Neg 31）"/>
+            
+          
+            <rect class="pt-dot" x="320.4" y="75.3" width="27.3" height="17.7" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/11/02週：Net +11.4%（評価済657件中 Pos 122 / Neg 47）"/>
+            <text x="334.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">11/2</text>
+          
+            <rect class="pt-dot" x="364.4" y="20.0" width="27.3" height="73.0" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/11/09週：Net +46.9%（評価済1,291件中 Pos 656 / Neg 50）"/>
+            
+          
+            <rect class="pt-dot" x="408.4" y="67.9" width="27.3" height="25.1" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/11/16週：Net +16.1%（評価済3,163件中 Pos 748 / Neg 238）"/>
+            <text x="422.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">11/16</text>
+          
+            <rect class="pt-dot" x="452.4" y="48.8" width="27.3" height="44.2" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/11/23週：Net +28.4%（評価済919件中 Pos 310 / Neg 49）"/>
+            
+          
+            <rect class="pt-dot" x="496.4" y="57.5" width="27.3" height="35.5" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/11/30週：Net +22.8%（評価済1,847件中 Pos 456 / Neg 34）"/>
+            <text x="510.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">11/30</text>
+          
+            <rect class="pt-dot" x="540.4" y="93.0" width="27.3" height="21.0" rx="3" fill="#ef4444" opacity="0.88"
+              data-tip="2026/12/07週：Net -13.5%（評価済1,943件中 Pos 209 / Neg 472）"/>
+            
+          
+            <rect class="pt-dot" x="584.4" y="80.4" width="27.3" height="12.6" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/12/14週：Net +8.1%（評価済744件中 Pos 121 / Neg 61）"/>
+            <text x="598.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">12/14</text>
+          
+            <rect class="pt-dot" x="628.4" y="93.0" width="27.3" height="2.0" rx="3" fill="#ef4444" opacity="0.88"
+              data-tip="2026/12/21週：Net -0.4%（評価済555件中 Pos 81 / Neg 83）"/>
+            <text x="642.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">12/21</text>
+          
+    </svg></div>
+      </div>
+      <div class="card">
+        <h3>全体センチメント構成 <button type="button" class="info-btn" data-info="評価済み 21,383件（未評価 0件を除外）に対する構成比。ポジティブ 4,540件（21.2%）・ニュートラル 15,581件（72.9%）・ネガティブ 1,262件（5.9%）。合計 100.0%。">ⓘ</button></h3>
+        <div class="sent-bar">
+          <div class="sent-pos" style="width:21.2%"></div>
+          <div class="sent-neu" style="width:72.9%"></div>
+          <div class="sent-neg" style="width:5.9%"></div>
+        </div>
+        <div class="sent-legend">
+          <span><i style="background:#10b981"></i>ポジティブ：<strong>21.2%</strong>（4,540件）</span>
+          <span><i style="background:#94a3b8"></i>ニュートラル：<strong>72.9%</strong>（15,581件）</span>
+          <span><i style="background:#ef4444"></i>ネガティブ：<strong>5.9%</strong>（1,262件）</span>
+        </div>
+        <h3 style="margin-top:20px;font-size:14px">頻出キーフレーズ（Meltwater抽出）</h3>
+               <div class="kp-list"><span class="kp-chip">新映像（2,245）</span><span class="kp-chip">大公開（2,170）</span><span class="kp-chip">高知大会（1,911）</span><span class="kp-chip">特別映像（1,789）</span><span class="kp-chip">: ￣￣￣￣￣￣￣￣￣￣￣￣￣（1,686）</span><span class="kp-chip">医療人材育成研修（1,271）</span><span class="kp-chip">途上国（1,264）</span><span class="kp-chip">高知県（1,065）</span><span class="kp-chip">大捜査線（880）</span><span class="kp-chip">膵臓がん（771）</span></div>
       </div>
     </div>
   </section>
 
-  <section class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" data-tab="media" aria-selected="true">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="social" aria-selected="false">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="mcp" aria-selected="false">3. MCP活用＆年明けアクション</button>
+  <!-- TAB 2: CEP / CATEGORY SOV -->
+  <section id="tab-cep" class="tab-panel">
+    <div class="section-head">
+      <h2>会話カテゴリ（CEP）別 Share of Voice ＆ 論調マトリクス</h2>
+      <p>媒体種別（X対ニュース等）ではなく、生活者・ステークホルダーが「どの文脈・購買/検討シーン（Category Entry Point）」で言及しているかでシェアを分解しています。</p>
     </div>
 
-    <div class="tab-panel active" id="tab-media">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">ニュース露出 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/10/19週 187件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-media" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#006D77" stop-opacity="0.24"/><stop offset="100%" stop-color="#006D77" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">53</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">106</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">159</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">212</text><path d="M44.0,168.0 L91.5,116.4 L139.1,75.8 L186.6,90.3 L234.2,40.2 L281.7,131.7 L329.2,139.7 L376.8,115.0 L424.3,99.7 L471.8,152.0 L519.4,116.4 L566.9,108.4 L614.5,99.7 L662.0,90.3 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-media)"/><path d="M44.0,168.0 L91.5,116.4 L139.1,75.8 L186.6,90.3 L234.2,40.2 L281.7,131.7 L329.2,139.7 L376.8,115.0 L424.3,99.7 L471.8,152.0 L519.4,116.4 L566.9,108.4 L614.5,99.7 L662.0,90.3" fill="none" stroke="#006D77" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="168.0" r="4.5" fill="#fff" stroke="#006D77" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="11件"/><circle class="pt" cx="91.5" cy="116.4" r="4.5" fill="#fff" stroke="#006D77" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="82件"/><circle class="pt" cx="139.1" cy="75.8" r="4.5" fill="#fff" stroke="#006D77" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="138件"/><circle class="pt" cx="186.6" cy="90.3" r="4.5" fill="#fff" stroke="#006D77" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="118件"/><circle class="pt" cx="234.2" cy="40.2" r="4.5" fill="#fff" stroke="#006D77" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="187件"/><circle class="pt" cx="281.7" cy="131.7" r="4.5" fill="#fff" stroke="#006D77" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="61件"/><circle class="pt" cx="329.2" cy="139.7" r="4.5" fill="#fff" stroke="#006D77" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="50件"/><circle class="pt" cx="376.8" cy="115.0" r="4.5" fill="#fff" stroke="#006D77" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="84件"/><circle class="pt" cx="424.3" cy="99.7" r="4.5" fill="#fff" stroke="#006D77" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="105件"/><circle class="pt" cx="471.8" cy="152.0" r="4.5" fill="#fff" stroke="#006D77" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="33件"/><circle class="pt" cx="519.4" cy="116.4" r="4.5" fill="#fff" stroke="#006D77" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="82件"/><circle class="pt" cx="566.9" cy="108.4" r="4.5" fill="#fff" stroke="#006D77" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="93件"/><circle class="pt" cx="614.5" cy="99.7" r="4.5" fill="#fff" stroke="#006D77" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="105件"/><circle class="pt" cx="662.0" cy="90.3" r="4.5" fill="#fff" stroke="#006D77" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="118件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道センチメント構成（判定済み 1,267件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:2.4%"></div>
-              <div class="sent-neu" style="width:96.1%"></div>
-              <div class="sent-neg" style="width:1.5%"></div>
+    <div class="card">
+      <h3>カテゴリ（CEP）別 言及ボリューム ＆ センチメント比較 <button type="button" class="info-btn" data-info="計算方法：Meltwater customFaceting により各CEPを独立ブール条件で集計。1件の投稿が複数CEPに該当する場合があるため、シェア（%）は各CEP件数 ÷ 全CEP該当延べ件数（19,317件）で算出しています。">ⓘ</button></h3>
+      
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">先端研究・産学官連携・防災</span>
+                <span class="cep-nums"><strong>6,434件</strong>（カテゴリ内SOV 33.3%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:100%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>8.5%</strong></span>
+                <span>ネガティブ：<strong>12%</strong></span>
+                <span>ネットセンチメント：<strong>-3.5%</strong></span>
+              </div>
             </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 2.4%（30件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 96.1%（1,218件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 1.5%（19件）</span>
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">入試・受験・オープンキャンパス</span>
+                <span class="cep-nums"><strong>4,774件</strong>（カテゴリ内SOV 24.7%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:74.2%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>4.9%</strong></span>
+                <span>ネガティブ：<strong>12.8%</strong></span>
+                <span>ネットセンチメント：<strong>-7.9%</strong></span>
+              </div>
             </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">主要掲載メディア Top 6</div>
-          <div class="card-sub">直近90日間で露出の多かった掲載元（配信元表記の違いを統一して合算）</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">Yahoo!ニュース Japan</span><span class="bar-val">72件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">smt.docomo.ne.jp</span><span class="bar-val">46件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:64%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Excite エキサイト</span><span class="bar-val">43件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:60%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Infoseekニュース</span><span class="bar-val">41件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:57%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">BtoBプラットフォーム 業界チャネル</span><span class="bar-val">36件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:50%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">PR TIMES</span><span class="bar-val">35件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:49%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道の主なキーワード</div>
-            <div class="chips"><span class="chip">大学基金 <small>123</small></span><span class="chip">課外活動 <small>89</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">メディア分析の主要インサイト（広報課／入試企画・学生募集／地域連携・研究広報向け）</div>
-        <ul class="takeaways"><li>ニュース報道は90日間で<strong>1,267件</strong>、最大週は<strong>2026/10/19週（187件）</strong>。報道センチメントはポジティブ 2.4%（30件）／ニュートラル 96.1%（1,218件）／ネガティブ 1.5%（19件）（判定済み1,267件が分母）。</li><li>ニュース露出のピークは<strong>10/19週（187件）</strong>。同週には、高知の漁港で大学生が発見した日本初のウツボ（新発見の幼魚に「タンカンウツボ」と命名、10/20）や、土佐経済同友会による「高知大学に《航空学部》新設を」などの提言（10/21）が報じられました。12月には「あなたも《火星探査員》に！高知大学×市民の“地形調査”CFスタート」（12/10）など、研究のクラウドファンディングも報じられています。</li><li>主要掲載元の最多は<strong>Yahoo!ニュース Japan（72件）</strong>。11/16には高知大学医学部でのJICA連携による途上国の医療人材育成研修（6か国9人が参加）が地元メディアで報じられ、【大学受験】国立大だけの進学説明会の記事にも高知大学が参加校として挙がっています。</li><li>広報課・研究広報部門にとっては、研究プロジェクトの資金調達や国際協力、地域連携が報道の柱です。地元メディアと全国メディアでの扱われ方を分けて評価できます。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-media" aria-expanded="false">根拠と事例を見る（実記事 5件）</button>
-        <div class="ev-drawer" id="ev-media"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">Yahoo!ニュース Japan</span><span class="ev-date">2026/12/10</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">あなたも《火星探査員》に！高知大学×市民の“地形調査”CFスタート NASAの画像から新発見も？</div>
-          <p class="ev-excerpt">高知大学の研究チームが、市民と一緒に火星の地形を調べるためのクラウドファンディングを始めました。市民が火星探査員となり新たな発見につながるかもしれません。 JAXAは日本初の火星への着陸・探査に向けた検討を進めています。このプロジェクトに高知大学理工学部・長谷…</p>
-          <a class="ev-link" href="https://news.yahoo.co.jp/articles/10e870d8199684f5a6b952f0f453d4b1e7850094" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">Yahoo!ニュース Japan</span><span class="ev-date">2026/11/16</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">高知大学医学部で途上国の医療人材育成研修 6か国9人が参加【高知】</div>
-          <p class="ev-excerpt">太平洋諸島やアフリカの開発途上国の保健・医療関係者が高知県内の医療の取り組みを学ぶ研修会が、高知大学医学部で始まりました。 高知大学医学部での研修に参加しているのは、ミクロネシアやモーリシャスなど開発の途上にある6か国の医療従事者や保健行政の関係者あわせて9人…</p>
-          <a class="ev-link" href="https://news.yahoo.co.jp/articles/35ec5d479401fd7c3bc35e68369c109321846e7d" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">PR TIMES</span><span class="ev-date">2026/11/10</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">海洋研究を新規事業へ。高知大学が「海洋版MOT」を始動、企業と大学をつなぐ全国向けセミナーを12月16日に開催</div>
-          <p class="ev-excerpt">高知大学は2026年12月16日、企業・自治体・研究機関関係者を対象に「第1回海洋版MOTセミナー」を東京都港区（北陸先端科学技術大学院大学東京サテライト）およびオンラインで開催します。 本セミナーでは、海洋を新たなイノベーション創出のフロンティアと位置づけ、…</p>
-          <a class="ev-link" href="https://prtimes.jp/main/html/rd/p/000000009.000161967.html" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">Yahoo!ニュース Japan</span><span class="ev-date">2026/12/09</span><span class="pill pos">ポジティブ</span></div>
-          <div class="ev-title">《入院中の子どもたちに笑顔届ける》高知大学医学部附属病院の小児病棟に『クリニクラウン』【高知】</div>
-          <p class="ev-excerpt">入院中の子どもたちに笑顔を届けようと12月9日、遊びやコミュニケーションで心を癒す道化師「クリニクラウン」が高知県南国市の病院を訪問しました。 12月9日、高知大学医学部附属病院の小児病棟を訪れたのは、臨床道化師（クリニクラウン）の2人です。 クリニクラウンは…</p>
-          <a class="ev-link" href="https://news.yahoo.co.jp/articles/6090f6afb7b788d700bf6e3ccb874e0a49a79afe" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">TBS NEWS DIG</span><span class="ev-date">2026/12/23</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">高知の「おいしい」を、未来へ-「高知美食学ラボ」がオープンしました。高知の食を研究し、学び、料理し、新しい地域価値につなげる実践拠点が誕生！</div>
-          <p class="ev-excerpt">高知信用金庫 高知信用金庫 高知信用金庫(理事長 山崎久留美)は、高知の食材・料理・食文化の魅力を磨き、地域産業の振興につなげる「高知美食学プロジェクト」の新たな拠点として、「高知美食学ラボ」を開設しました。 高知美食学ラボは、 高知の食を「研究する」「学ぶ」…</p>
-          <a class="ev-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3177984?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div></div></div>
-      </div>
-    </div>
-
-    <div class="tab-panel" id="tab-social">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">SNS言及 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/11/16週 1,604件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-social" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E29578" stop-opacity="0.24"/><stop offset="100%" stop-color="#E29578" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">461</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">922</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">1,383</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">1,844</text><path d="M44.0,169.2 L91.5,148.4 L139.1,86.7 L186.6,156.0 L234.2,139.7 L281.7,137.2 L329.2,145.8 L376.8,165.3 L424.3,42.0 L471.8,146.2 L519.4,150.6 L566.9,64.3 L614.5,144.3 L662.0,160.2 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-social)"/><path d="M44.0,169.2 L91.5,148.4 L139.1,86.7 L186.6,156.0 L234.2,139.7 L281.7,137.2 L329.2,145.8 L376.8,165.3 L424.3,42.0 L471.8,146.2 L519.4,150.6 L566.9,64.3 L614.5,144.3 L662.0,160.2" fill="none" stroke="#E29578" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="169.2" r="4.5" fill="#fff" stroke="#E29578" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="81件"/><circle class="pt" cx="91.5" cy="148.4" r="4.5" fill="#fff" stroke="#E29578" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="331件"/><circle class="pt" cx="139.1" cy="86.7" r="4.5" fill="#fff" stroke="#E29578" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="1,069件"/><circle class="pt" cx="186.6" cy="156.0" r="4.5" fill="#fff" stroke="#E29578" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="240件"/><circle class="pt" cx="234.2" cy="139.7" r="4.5" fill="#fff" stroke="#E29578" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="435件"/><circle class="pt" cx="281.7" cy="137.2" r="4.5" fill="#fff" stroke="#E29578" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="464件"/><circle class="pt" cx="329.2" cy="145.8" r="4.5" fill="#fff" stroke="#E29578" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="362件"/><circle class="pt" cx="376.8" cy="165.3" r="4.5" fill="#fff" stroke="#E29578" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="128件"/><circle class="pt" cx="424.3" cy="42.0" r="4.5" fill="#fff" stroke="#E29578" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="1,604件"/><circle class="pt" cx="471.8" cy="146.2" r="4.5" fill="#fff" stroke="#E29578" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="357件"/><circle class="pt" cx="519.4" cy="150.6" r="4.5" fill="#fff" stroke="#E29578" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="304件"/><circle class="pt" cx="566.9" cy="64.3" r="4.5" fill="#fff" stroke="#E29578" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="1,338件"/><circle class="pt" cx="614.5" cy="144.3" r="4.5" fill="#fff" stroke="#E29578" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="380件"/><circle class="pt" cx="662.0" cy="160.2" r="4.5" fill="#fff" stroke="#E29578" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="189件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNSセンチメント構成（判定済み 7,282件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:12.2%"></div>
-              <div class="sent-neu" style="width:77.6%"></div>
-              <div class="sent-neg" style="width:10.2%"></div>
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">地域創生・高知県連携・自治体</span>
+                <span class="cep-nums"><strong>3,595件</strong>（カテゴリ内SOV 18.6%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:55.9%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>22.2%</strong></span>
+                <span>ネガティブ：<strong>1.1%</strong></span>
+                <span>ネットセンチメント：<strong>+21.1%</strong></span>
+              </div>
             </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 12.2%（890件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 77.6%（5,651件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 10.2%（741件）</span>
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">学生生活・サークル・スポーツ</span>
+                <span class="cep-nums"><strong>2,970件</strong>（カテゴリ内SOV 15.4%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:46.2%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>11.9%</strong></span>
+                <span>ネガティブ：<strong>1.6%</strong></span>
+                <span>ネットセンチメント：<strong>+10.3%</strong></span>
+              </div>
             </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">プラットフォーム別シェア</div>
-          <div class="card-sub">直近90日間のSNS言及のプラットフォーム内訳</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">X (旧Twitter)</span><span class="bar-val">6,710件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Instagram</span><span class="bar-val">256件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:4%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">YouTube</span><span class="bar-val">173件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">掲示板・Q&amp;A</span><span class="bar-val">75件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Bluesky</span><span class="bar-val">42件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">ブログ</span><span class="bar-val">26件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNS上の主な話題キーワード</div>
-            <div class="chips"><span class="chip">医療人材育成研修 <small>1,258</small></span><span class="chip">四足歩行ロボ <small>712</small></span><span class="chip">ロボットアーム <small>703</small></span><span class="chip">高知大学医学部皮膚科学 <small>447</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">ソーシャル分析の主要インサイト（広報課／入試企画・学生募集／地域連携・研究広報向け）</div>
-        <ul class="takeaways"><li>SNS言及は90日間で<strong>7,282件</strong>、最大週は<strong>2026/11/16週（1,604件）</strong>。X (旧Twitter)が6,710件（92.1%）で最多。SNSセンチメントはポジティブ 12.2%（890件）／ニュートラル 77.6%（5,651件）／ネガティブ 10.2%（741件）。</li><li>SNS言及のピークは<strong>11/16週（1,604件）</strong>。医学部でのJICA連携研修を報じたニュースの共有に対し、JICAへの批判的な投稿が重なりました。</li><li>プラットフォームは<strong>X (旧Twitter)が92.1%</strong>。SNSのネガティブ比率は10.2%です。学生広報スタッフによる学園祭「黒潮祭」の紹介など、大学公式の発信も見られます。</li><li>地域連携・研究広報部門では、国際協力の取り組みが外部の議論に巻き込まれるケースを想定し、論調を把握しておくことが重要です。入試企画では、学生目線の発信が受験生にどう届くかを確認できます。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-social" aria-expanded="false">根拠と事例を見る（実投稿 5件・個人名は匿名化済）</button>
-        <div class="ev-drawer" id="ev-social"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">Instagram</span><span>一般ユーザー</span><span class="ev-date">2026/12/23</span><span>Eng 27</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">切り抜き！Monthly高知大学 高知大学の学びや取り組み、最新情報をお届けするラジオ「Monthly高知大学」📻 今月は、高知大学教育学部附属特別支援学校内にあるドイツ菓子屋さん「hocco sweets」を紹介！ 高等部３年の常光香帆さんと、井上幸先生が出演🥨 テーマは、クリスマス×生徒×お菓子…</p>
-          <a class="ev-link" href="https://www.instagram.com/reel/DhSJwsjT99D/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">YouTube</span><span>一般ユーザー</span><span class="ev-date">2026/12/10</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">あなたも《火星探査員》に！高知大学×市民の“地形調査”CFスタート NASAの画像から新発見も？ (26/12/10 19:17)</div><p class="ev-excerpt">高知大学の研究チームが、市民と一緒に火星の地形を調べるためのクラウドファンディングを始めました。市民が火星探査員となり新たな発見につながるかもしれません。 JAXAは日本初の火星への着陸・探査に向けた検討を進めています。このプロジェクトに高知大学理工学部・長谷川精准教授も参加し、最適な火星探査の場所…</p>
-          <a class="ev-link" href="https://www.youtube.com/watch?v=7bSt6gNFugw" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">YouTube</span><span>一般ユーザー</span><span class="ev-date">2026/11/16</span><span>Eng 2</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">「国全体の医療費削減に」アフリカなど6カ国の医療従事者が来日 高知大学でJICA連携の研修スタート (26/11/16 19:11)</div><p class="ev-excerpt">開発途上国で保健医療に携わる人たちが研修のため来日し、11月16日に高知大学で開講式が行われました。 研修のため来日したのは、ツバルやセーシェル、ミクロネシアといったオセアニアやアフリカにある6カ国の合わせて9人です。 9人は日頃保健行政や患者の診察に携わる医師や看護師などで、高知大学がJICA国際…</p>
-          <a class="ev-link" href="https://www.youtube.com/watch?v=-vtnrabjCUw" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">Instagram</span><span>一般ユーザー</span><span class="ev-date">2026/12/21</span><span>Eng 185</span><span class="pill pos">ポジティブ</span></div>
-          <p class="ev-excerpt">【クリニクラウン訪問🏥】 高知大学医学部附属病院さんのInstagramに クリニクラウンの&quot;ゆうゆ&quot;と&quot;かねごん&quot;を発見っ‼️ 素敵なお写真と共に、訪問の様子をご紹介いただき ありがとございます🔴 病棟のスタッフの皆さまもみーんな一緒に、こどもたちと楽しいんでいるのが伝わってきて、嬉し気持ちになり…</p>
-          <a class="ev-link" href="https://www.instagram.com/p/DhNSzk7EwDa/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/19</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">RT @mars_explorer_k: 高知大学の長谷川精です。 火星研究のクラウドファンディングを始めました🚀 高知県西部竜串海岸で行う予定の野外観察会の説明動画です。 火星に似た地層を見てみませんか？ #宇宙 #JAXA #火星 #MMX #高知大学 #研究 #大学 #クラウドファンディング…</p>
-          <a class="ev-link" href="https://x.com/pantheo27705718/status/2134021878042001794" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div></div></div>
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">イベント・公開講座・表彰</span>
+                <span class="cep-nums"><strong>1,544件</strong>（カテゴリ内SOV 8%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:24%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>35.8%</strong></span>
+                <span>ネガティブ：<strong>0.4%</strong></span>
+                <span>ネットセンチメント：<strong>+35.4%</strong></span>
+              </div>
+            </div>
+      <div class="callout" style="margin-top:18px">
+        <div class="callout-tag">CEP戦略インサイト</div>
+        <p>「先端研究・産学官連携・防災」（6,434件）と「入試・受験・オープンキャンパス」（4,774件）が二大柱であり、「地域創生・高知県連携」（3,595件）、「学生生活・スポーツ」（2,970件）、「公開講座・表彰」（1,544件）が続きます。研究プレスリリースを単発の報道実績で終わらせず、受験生向けSNS・進学説明会コンテンツへ横展開する「研究×入試」連動広報が最大のレバレッジポイントです。</p>
       </div>
     </div>
+  </section>
 
-    <div class="tab-panel" id="tab-mcp">
+  <!-- TAB 3: SPECIALIZED (STOCK/IR FOR LISTED OR DEPT MODULE FOR UNLISTED) -->
+  <section id="tab-special" class="tab-panel">
+    
+      <div class="section-head">
+        <h2>国立大学ブランド3軸分析：先端研究 × 入試・受験 × 地域創生</h2>
+        <p>地方国立大学が全国から選ばれるために不可欠な「研究力の全国報道」「受験生からの想起」「地元自治体・産業界との共創」の3軸を定量評価しました。</p>
+      </div>
+      <div class="insight-grid">
+        
+          <div class="card">
+            <span class="pill-tag">全国波及の起爆剤</span>
+            <h3 style="margin-top:10px">先端研究・産学官連携・防災（6,434件）</h3>
+            <p class="body-p">全カテゴリで最多の6,434件を記録。特に10月の「火星の海が消失したタイミングを特定」等の基礎・海洋・防災研究プレスリリースが全国WebニュースとXで爆発的に拡散し、10/5週に5,344件の巨大ピークを創出しました。</p>
+            <div class="metric-hint">研究成果は全国認知を一気に引き上げる最大の無形資産</div>
+          </div>
+          <div class="card">
+            <span class="pill-tag">志願者ファネル</span>
+            <h3 style="margin-top:10px">入試・受験・オープンキャンパス（4,774件）</h3>
+            <p class="body-p">「国立大だけの進学説明会」や共通テスト・医学部・農林海洋科学部など、受験生・保護者による具体的な進路検討が4,774件発生。研究ニュースで興味を持った高校生を学部情報へ導く導線が重要です。</p>
+            <div class="metric-hint">共通テスト（1月）〜2次試験期に向け12〜2月が最重要局面</div>
+          </div>
+          <div class="card">
+            <span class="pill-tag">地域プレゼンス</span>
+            <h3 style="margin-top:10px">地域創生・高知県連携（3,595件）＋学生生活（2,970件）</h3>
+            <p class="body-p">高知県・自治体との連携、一次産業（農林水産）、南海トラフ防災、さらに学生のリアルなキャンパス発信が高いポジティブ率（全体21.2%）を支えています。</p>
+            <div class="metric-hint">「研究の尖り」と「地域の温かさ」の両立が差別化軸</div>
+          </div>
+      </div>
+    
+  </section>
+
+  <!-- TAB 4: EVIDENCE CARDS -->
+  <section id="tab-evidence" class="tab-panel">
+    <div class="section-head">
+      <h2>注目ニュース記事・SNS投稿（実リンク・画像プレビュー付き）</h2>
+      <p>Meltwater MCPから抽出した直近90日間の主要報道・高エンゲージメント投稿（計12件・画像プレビュー12件）です。各カードから実際の公開記事・投稿を直接開けます。※一般個人のSNSアカウント名は「一般ユーザー」として匿名化しています。</p>
+    </div>
+
+    <div class="filter-bar">
+      <button type="button" class="filter-btn active" data-evfilter="all">すべて（12）</button>
+      <button type="button" class="filter-btn" data-evfilter="news">ニュース記事（6）</button>
+      <button type="button" class="filter-btn" data-evfilter="social">SNS投稿（6）</button>
+    </div>
+
+    <div class="ev-grid">
+      
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261001-22981891-rsk-000-1-view.jpg?exp=10800" alt="【火星の海が消失したタイミングを特定】水槽実験でデルタ地形を再現し「32億年前の水環境の大転換」を解" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/10/01</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/ef23a00e62031a4628f8699776731db0d1f2c695" target="_blank" rel="noopener">【火星の海が消失したタイミングを特定】水槽実験でデルタ地形を再現し「32億年前の水環境の大転換」を解明</a></h4>
+                <p class="ev-snippet">高知大学・岡山大学・長崎大学の共同研究グループは、火星表面に見られるデルタ地形を水槽実験で再現することに成功し、その形成条件を明らかにしました。 さらに、NASAの衛星探査画像を用いたデルタ地形の分布調査と年代測定を組み合わせることで、火星北半球に存在した広大な海が約32億年前に消失したことを実証しました。 …</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：129,518,229</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/ef23a00e62031a4628f8699776731db0d1f2c695" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260928-05915818-rkckochi-000-1-thumb.jpg?exp=10800" alt="《華麗な技に拍手と声援！》高知大道芸フェス大盛況【高知】" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/09/28</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/f1e884e96ed5306a1c71f526179da9895ce8d385" target="_blank" rel="noopener">《華麗な技に拍手と声援！》高知大道芸フェス大盛況【高知】</a></h4>
+                <p class="ev-snippet">RKC高知放送 15組の大道芸人が高知市の中心商店街でパフォーマンスを披露する「高知大道芸フェス」27日までの2日間、開かれました。 華麗な技を一挙にご紹介します。 26年で9回目を迎えた高知大道芸フェス。 高知市中心商店街に設けられた7つの会場に、初登場の5組を含めた総勢15組のパフォーマーが集結し会場は笑…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：129,518,229</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/f1e884e96ed5306a1c71f526179da9895ce8d385" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://s.yimg.jp/images/news-web/versions/20260930-23f19ce/all/images/ogp_default.png" alt="巨人の代木大和投手が手術や育成契約の苦しい時期を乗り越えプロ初勝利…恩師の明徳義塾・馬淵史郎監督は「" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/10/01</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/0c5494d155a59de4f5904318e02ab11673b19005" target="_blank" rel="noopener">巨人の代木大和投手が手術や育成契約の苦しい時期を乗り越えプロ初勝利…恩師の明徳義塾・馬淵史郎監督は「直球の力強さが増し、投球に幅も出た」とエール</a></h4>
+                <p class="ev-snippet">明徳義塾高出身で読売巨人軍に入団した代木大和投手（２３）が８月、手術や育成契約などの苦しい時期を乗り越え、プロ初勝利を挙げた。その後も優勝争いを繰り広げる中、中継ぎとしてチームに貢献。同高時代の監督やチームメートからも活躍を喜ぶ声が上がっている。（前田真翔、木山七海）</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：129,518,229</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/0c5494d155a59de4f5904318e02ab11673b19005" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260929-02022617-fullcount-000-1-view.jpg?exp=10800" alt="スカウトにブチギレ「どこにも行きません」 プロ“お断り”決意…強烈に拒んだ1球団" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/09/28</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/c1b0c2882161b7ea0fff3b1bc9596f6c23ed68b5" target="_blank" rel="noopener">スカウトにブチギレ「どこにも行きません」 プロ“お断り”決意…強烈に拒んだ1球団</a></h4>
+                <p class="ev-snippet">選抜準優勝右腕の山沖之彦氏には12球団が興味を示した 思わず口にしてしまった。1977年、高知県立中村高3年の山沖之彦氏（元阪急・オリックス、阪神投手）は春の選抜準優勝右腕となってブレークし、プロからも逸材としてマークされた。「12球団全部が来てくれました」。進路は早い段階から大学1本に決めており、すべて断っ…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：129,518,229</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/c1b0c2882161b7ea0fff3b1bc9596f6c23ed68b5" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260930-00010004-koukousei-000-1-view.jpg?exp=10800" alt="世界大学ランキング2027 日本から国公私立112校がランクイン 一覧掲載" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/09/30</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/b8bc5201b92d9a16fcb2c49a5906e9cea79f0202" target="_blank" rel="noopener">世界大学ランキング2027 日本から国公私立112校がランクイン 一覧掲載</a></h4>
+                <p class="ev-snippet">英国の教育専門誌タイムズ・ハイヤー・エデュケーション（THE）は2026年9月30日、世界の大学のうち118カ国・地域の2297校を研究力や国際性などの基準で順位付けした「世界大学ランキング」の2027年版を発表した。日本からは112校がランクインした。 日本のトップは27位の東大 日本の最上位は東京大学の2…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：129,518,229</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/b8bc5201b92d9a16fcb2c49a5906e9cea79f0202" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261006-22993946-kutvv-000-1-thumb.jpg?exp=10800" alt="「事故を起こした人がお見舞いに来た時、親は『許さん』、僕は『許す』と言いました」“車いすの防災士”桑" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/10/06</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/996f554677c89ea53036864597681bb3a0351901" target="_blank" rel="noopener">「事故を起こした人がお見舞いに来た時、親は『許さん』、僕は『許す』と言いました」“車いすの防災士”桑名秀輔さん 小学校で講演「共助」の大切さ語る</a></h4>
+                <p class="ev-snippet">“車いすの防災士”として活動を続ける高知市の男性が小学校で講演し、「共助」の大切さについて語りました。 “車いすの防災士”桑名秀輔さん。土佐中学1年の時に事故にあい、車いすの生活を送っています。先週土曜、高知市の初月小学校に講師として招かれ、人権や防災について、自動音声を使って講演しました。 （車いすの防災士…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：129,518,229</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/996f554677c89ea53036864597681bb3a0351901" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://video.twimg.com/amplify_video/2075498231354851328/vid/avc1/1280x720/w9s0JEmA9w48rzPw.mp4" alt="QT @eiga_taroman: タローマン、幻の高知エピソードのフルバージョンがYouTubeで" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / X（旧Twitter）</span>
+                  <span>2026/10/09</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://x.com/ryofujii2000/status/2108420024327459195" target="_blank" rel="noopener">QT @eiga_taroman: タローマン、幻の高知エピソードのフルバージョンがYouTubeで公開されました！ https://t…</a></h4>
+                <p class="ev-snippet">QT @eiga_taroman: タローマン、幻の高知エピソードのフルバージョンがYouTubeで公開されました！ https://t.co/DCOt0Nt3uw https://t.co/pw0QGgQEAH ; ￣￣￣￣￣￣￣￣￣￣￣￣￣ #タローマン高知大万博 高知特別新映像 大公開！ ＿＿＿＿＿＿＿…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：8,444</span>
+                  <a class="ev-link" href="https://x.com/ryofujii2000/status/2108420024327459195" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://pbs.twimg.com/media/HZGjdnaa8AABgma.jpg" alt="QT @47news_official: 61歳で警察署長の役をつかんで初めて全国に顔と名前を知られ" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / X（旧Twitter）</span>
+                  <span>2026/12/09</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://x.com/mozzi_79/status/2130664463896658333" target="_blank" rel="noopener">QT @47news_official: 61歳で警察署長の役をつかんで初めて全国に顔と名前を知られ、74歳で肝臓がんが見つかったことを…</a></h4>
+                <p class="ev-snippet">QT @47news_official: 61歳で警察署長の役をつかんで初めて全国に顔と名前を知られ、74歳で肝臓がんが見つかったことを隠して映画の撮影に入り、81歳で生まれて初めて舞台を演出し、 前立腺、喉頭、膵臓とがんが続いても、90歳の夏まで撮影現場に立ち続けた。 彼の名前は北村総一朗。「踊る大捜査線」…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：4,214</span>
+                  <a class="ev-link" href="https://x.com/mozzi_79/status/2130664463896658333" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://pbs.twimg.com/media/HYtFQsKbcAAErec.jpg" alt="QT @z1t5u: 俺も医学部再受験が不本意な結果に終わり、母校に入学して鬱々としていた時期がある" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / X（旧Twitter）</span>
+                  <span>2026/12/05</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://x.com/tomo4nagashima/status/2129272878969348460" target="_blank" rel="noopener">QT @z1t5u: 俺も医学部再受験が不本意な結果に終わり、母校に入学して鬱々としていた時期があるな。 そんな時、高知大医学部長に 「…</a></h4>
+                <p class="ev-snippet">QT @z1t5u: 俺も医学部再受験が不本意な結果に終わり、母校に入学して鬱々としていた時期があるな。 そんな時、高知大医学部長に 「学歴や年収という仮初の指標に拘るのは、3流以下の所業。歴史に名を残す偉人達は、時代や国家などの大いなる意志との対話を通して意思決定をしてきた。 おまえはどっち側の人間なんだ？…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：2,801</span>
+                  <a class="ev-link" href="https://x.com/tomo4nagashima/status/2129272878969348460" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://scontent-lhr11-1.cdninstagram.com/v/t51.82787-15/941358279_18449593957176017_7530949510707894281_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=110&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=BnlNb5CAu9sQ7kNvwF5-0kQ&amp;_nc_oc=Adrf8mxgrTMB-A4AXnLpeYLwFRpPwk6SVGgJE0rUKKuD-jbP_aGmW5BCtXTKhamIAuc&amp;_nc_zt=23&amp;_nc_ht=scontent-lhr11-1.cdninstagram.com&amp;edm=AJ-jyNUEAAAA&amp;_nc_gid=uoWs9vVP9D58hLpQMQreAA&amp;_nc_tpa=Q5bMBQJSBt6DMQjVU6rZzU7aXsKwtt05bCp27NGNIKPtyBR1kHzzCj4YArn2kZbiwVKz_fFBxCWRnvN0sw&amp;_nc_ct=FQQ1Ciw8FQoVBAAAAA&amp;oh=00_AQVM4kye8WGQi5qy6XGjbTuYFi9XJILjdG5AuhzLRGLvSw&amp;oe=6B187735" alt="🏆WORLD TAG LEAGUE 2026💪高知大会‼️ ウルフ🆚コブ、異種オリンピアン対決" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / Instagram</span>
+                  <span>2026/12/04</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://www.instagram.com/reel/DghgS3wq40d/" target="_blank" rel="noopener">🏆WORLD TAG LEAGUE 2026💪高知大会‼️ ウルフ🆚コブ、異種オリンピアン対決💥 🆚 新日本本隊🦁 × Un…</a></h4>
+                <p class="ev-snippet">🏆WORLD TAG LEAGUE 2026💪高知大会‼️ ウルフ🆚コブ、異種オリンピアン対決💥 🆚 新日本本隊🦁 × Unbound Co.⛓️ 視聴＆登録⏩「NJPW WORLD」で検索 #njpwworld #njwtl</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：2,792</span>
+                  <a class="ev-link" href="https://www.instagram.com/reel/DghgS3wq40d/" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://pbs.twimg.com/media/HT9DHf3aQAA2l5Y.jpg" alt="【四足歩行ロボで栗拾い実証】 高知工科大学と高知大学は６日、４足歩行ロボット「Ｓｐｏｔ」で栗を収穫す" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / X（旧Twitter）</span>
+                  <span>2026/10/06</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://x.com/jagrinews/status/2107611862577860735" target="_blank" rel="noopener">【四足歩行ロボで栗拾い実証】 高知工科大学と高知大学は６日、４足歩行ロボット「Ｓｐｏｔ」で栗を収穫する実験を高知県四万十町で行った。ロボ…</a></h4>
+                <p class="ev-snippet">【四足歩行ロボで栗拾い実証】 高知工科大学と高知大学は６日、４足歩行ロボット「Ｓｐｏｔ」で栗を収穫する実験を高知県四万十町で行った。ロボットアームやカメラを備えたＳｐｏｔが、１０秒以内に１個の速さで栗を拾う様子が披露された。２年後の実用化を目指す。 https://t.co/u3ekgu1Gf1 https:…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：2,370</span>
+                  <a class="ev-link" href="https://x.com/jagrinews/status/2107611862577860735" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://video.twimg.com/amplify_video/2114174417521754112/vid/avc1/664x402/t9MTutvbnklm-r1R.mp4" alt="高知大学農学部を借りてるのか https://t.co/I668BcQ4vr…" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / X（旧Twitter）</span>
+                  <span>2026/10/25</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://x.com/haru1217yori519/status/2114174435343425604" target="_blank" rel="noopener">高知大学農学部を借りてるのか https://t.co/I668BcQ4vr…</a></h4>
+                <p class="ev-snippet">高知大学農学部を借りてるのか https://t.co/I668BcQ4vr</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：2,288</span>
+                  <a class="ev-link" href="https://x.com/haru1217yori519/status/2114174435343425604" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+    </div>
+  </section>
+
+  <!-- TAB 5: ACTIONS & MCP PROMPTS -->
+  <section id="tab-actions" class="tab-panel">
+    <div class="section-head">
+      <h2>2027年Q1 アクションプラン ＆ Meltwater MCP ライブデモ用プロンプト</h2>
+      <p>本データから導かれる広報・入試・地域連携室向けの具体施策と、社内AI（Claude / ChatGPT等）＋Meltwater MCPですぐ再現できるプロンプト例です。</p>
+    </div>
+
+    
+      <div class="card action-card">
+        <div class="action-meta">
+          <span class="pill-tag">最優先施策 ①</span>
+          <span class="pill-tag" style="background:#f1f5f9;color:#334155">担当想定：広報室・入試課</span>
+        </div>
+        <h3>全国報道された先端研究の「高校生向け30秒解説」同時発信</h3>
+        <p class="body-p"><strong>根拠（So What）：</strong>研究ニュースが5,344件規模の全国ピークを生む一方、受験生層（4,774件）が該当学部・入試方式に結びつけにくい。</p>
+        <p class="body-p" style="margin-top:8px"><strong>次の一手（Now What）：</strong>プレスリリース配信と同時に、担当教員・学生による「この研究はどの学部で学べるか」ショート動画・Xスレッドを公開し、特設入試ページへ誘導する。</p>
+      </div>
+      <div class="card action-card">
+        <div class="action-meta">
+          <span class="pill-tag">重要施策 ②</span>
+          <span class="pill-tag" style="background:#f1f5f9;color:#334155">担当想定：地域連携室・広報室</span>
+        </div>
+        <h3>南海トラフ防災・海洋・農林水産の「高知モデル」シリーズ発信</h3>
+        <p class="body-p"><strong>根拠（So What）：</strong>地域創生・自治体連携（3,595件）と海洋・防災研究は他国立大学にない独自ポジション。</p>
+        <p class="body-p" style="margin-top:8px"><strong>次の一手（Now What）：</strong>県外メディア・文部科学省/自治体関係者向けに、四半期ごとの『高知大学 地域×先端研究インパクトレポート』をMeltwaterデータ付きで発信する。</p>
+      </div>
+      <div class="card action-card">
+        <div class="action-meta">
+          <span class="pill-tag">体制構築 ③</span>
+          <span class="pill-tag" style="background:#f1f5f9;color:#334155">担当想定：広報・危機管理担当</span>
+        </div>
+        <h3>共通テスト〜合格発表期の受験生SNSセンチメント週次監視</h3>
+        <p class="body-p"><strong>根拠（So What）：</strong>1〜3月は入試制度・出願・試験会場・学生生活に関する質問や不安が急増する時期。</p>
+        <p class="body-p" style="margin-top:8px"><strong>次の一手（Now What）：</strong>Meltwater MCPで毎週『高知大学＋入試/受験/出願』の疑問・ネガティブ兆候を自動抽出し、FAQ更新や公式Xでの丁寧な案内に即反映する。</p>
+      </div>
+
+    <div class="section-head" style="margin-top:26px">
+      <h2>そのまま使える Meltwater MCP プロンプト（3選）</h2>
+      <p>コピーしてMeltwater MCP接続済みAIに貼り付けることで、週次・月次の自動レポートや競合比較を即座に実行できます。</p>
+    </div>
+
+    
       <div class="card">
-        <div class="card-title">想定活用部門別・Q1活用ポイント</div>
-        <div class="card-sub">国立大学・高等教育／地域連携｜広報課／入試企画・学生募集／地域連携・研究広報部門向け　｜　直近90日間の実データ（ニュース最大 2026/10/19週・SNS最大 2026/11/16週）に基づく部門別の活用ポイント</div>
-        <div class="dept-grid"><div class="dept-card"><div class="dept-name">広報課</div><p class="dept-text">火星研究のクラウドファンディング、学生広報スタッフによる発信、「Monthly高知大学」など、大学の取り組みがどう伝えられているかを確認する。</p></div><div class="dept-card"><div class="dept-name">入試企画・学生募集部門</div><p class="dept-text">「国立大だけの進学説明会」など進学情報や、受験生の大学選びに関する投稿を把握する。</p></div><div class="dept-card"><div class="dept-name">地域連携・研究広報部門</div><p class="dept-text">JICA連携の医療人材育成研修、高知美食学ラボなど地域連携の報道と、それに対するSNS上の反応を分けて把握する。</p></div></div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">Meltwater MCP × 生成AI 部門別プロンプト例</div>
-        <div class="card-sub">部門ごとに、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです（高知大学の直近90日間の話題に基づく）</div>
-        <div class="mcp-grid"><div class="mcp-card">
-          <div class="mcp-num">Q1</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【広報課向け】</span>
-            <p class="mcp-q">直近90日の高知大学に関するニュース記事を、研究・地域連携・医療/国際協力・入試/教育・学生活動に分類し、分類ごとの件数と主要媒体を出して</p>
-            <button type="button" class="copy-btn" data-copy="直近90日の高知大学に関するニュース記事を、研究・地域連携・医療/国際協力・入試/教育・学生活動に分類し、分類ごとの件数と主要媒体を出して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q2</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【入試企画・学生募集部門向け】</span>
-            <p class="mcp-q">高知大学の受験・進学に関する投稿や記事を抽出し、受験生や保護者の関心事を要約して</p>
-            <button type="button" class="copy-btn" data-copy="高知大学の受験・進学に関する投稿や記事を抽出し、受験生や保護者の関心事を要約して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q3</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【地域連携・研究広報部門向け】</span>
-            <p class="mcp-q">高知大学医学部のJICA連携研修に関するSNS投稿の推移と論調を整理し、批判的な投稿の主な論点を要約して</p>
-            <button type="button" class="copy-btn" data-copy="高知大学医学部のJICA連携研修に関するSNS投稿の推移と論調を整理し、批判的な投稿の主な論点を要約して">プロンプトをコピー</button>
-          </div>
-        </div></div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">今後の注目点（2027年Q1に向けた部門別ウォッチ項目）</div>
-        <ul class="watch-list"><li>広報課：火星研究のクラウドファンディング、学生広報スタッフによる発信、「Monthly高知大学」など、大学の取り組みがどう伝えられているかを確認する。</li><li>入試企画・学生募集部門：「国立大だけの進学説明会」など進学情報や、受験生の大学選びに関する投稿を把握する。</li><li>地域連携・研究広報部門：JICA連携の医療人材育成研修、高知美食学ラボなど地域連携の報道と、それに対するSNS上の反応を分けて把握する。</li></ul>
-        <div class="method-box">
-          <strong>調査方法と出典</strong><br>
-          Meltwaterのリアルタイムデータ（MCP経由）を用いて集計しています。対象期間：2026年9月25日〜2026年12月24日（JST）／対象市場：日本市場（JP）。週次バケットは月曜始まり（JST）で、グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」です。根拠欄は対象企業との関連が確認できる実記事・実投稿から選定しています。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。
-          <code>検索クエリ：(&quot;高知大学&quot; OR &quot;Kochi University&quot;)</code>
+        <span class="pill-tag">MCPプロンプト 1：研究広報の効果可視化</span>
+        <h3 style="margin-top:8px">大学研究プレスリリースの全国メディア波及・SNS反響レポート</h3>
+        <div class="prompt-box">
+          <pre class="prompt-text" id="prompt-0">直近30日間で高知大学の研究成果・論文発表を取り上げたニュース記事とSNS投稿を抽出し、最もリーチが大きかった研究テーマトップ3と、一般読者・専門家からの反応をURL付きでまとめてください。</pre>
+          <button type="button" class="copy-btn" data-copy="prompt-0">プロンプトをコピー</button>
         </div>
       </div>
-    </div>
+      <div class="card">
+        <span class="pill-tag">MCPプロンプト 2：入試広報・志願者獲得</span>
+        <h3 style="margin-top:8px">受験生・保護者のリアルな声（志望動機・不安点）週次モニター</h3>
+        <div class="prompt-box">
+          <pre class="prompt-text" id="prompt-1">直近14日間のX（旧Twitter）および掲示板・ブログで『高知大学』と『入試・受験・学部・共通テスト・一人暮らし』が共起する投稿を分析し、受験生が評価している点と不安に感じている点を整理してください。</pre>
+          <button type="button" class="copy-btn" data-copy="prompt-1">プロンプトをコピー</button>
+        </div>
+      </div>
+      <div class="card">
+        <span class="pill-tag">MCPプロンプト 3：ベンチマーク</span>
+        <h3 style="margin-top:8px">中四国エリア国立大学（岡山大・広島大・愛媛大・香川大・徳島大）との広報比較</h3>
+        <div class="prompt-box">
+          <pre class="prompt-text" id="prompt-2">直近90日間の高知大学と四国・中国地方の主要国立大学について、『研究発信』『地域連携』『入試話題』の3軸でニュース掲載数とポジティブ比率を比較してください。</pre>
+          <button type="button" class="copy-btn" data-copy="prompt-2">プロンプトをコピー</button>
+        </div>
+      </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap foot-in">
-    <span>データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</span>
-    <span>高知大学</span>
+  <div class="footer-grid">
+    <div>
+      <h4>今後の注目点</h4>
+      <ul>
+        <li>1月共通テスト〜2月前期日程に向けた受験生・保護者からの質問・評判トレンド</li><li>海洋・宇宙・防災・医療分野の大型プレスリリース発表時の全国メディア転載率</li><li>オープンキャンパス・進学説明会（1/23オンライン等）後のSNS言及リフト</li>
+      </ul>
+    </div>
+    <div>
+      <h4>調査方法と出典</h4>
+      <p style="margin:0">対象期間：2026年9月26日〜2026年12月24日（直近90日間・日本語コンテンツ）。Meltwater MCPのアドホック検索・集計機能により、オンラインニュースおよび主要SNSの公開投稿を集計・分析しています。センチメント比率は未評価（unknown）を除いた評価済み件数を分母として算出しています。</p>
+    </div>
+    <div>
+      <h4>データ提供</h4>
+      <p style="margin:0;font-weight:700;color:var(--ink)">データ：Meltwater</p>
+      <p style="margin:6px 0 0">本ページはデモンストレーション用のサンプルレポートです。個人アカウント名は匿名化しています。</p>
+    </div>
   </div>
 </footer>
 
+<div id="infoPopover" class="popover" role="dialog" aria-live="polite"></div>
+<div id="chartTip" class="chart-tip"></div>
+
 <script>
 (function() {
+  // Tabs
   var tabBtns = document.querySelectorAll('.tab-btn');
-  var tabPanels = document.querySelectorAll('.tab-panel');
+  var panels = document.querySelectorAll('.tab-panel');
   tabBtns.forEach(function(btn) {
     btn.addEventListener('click', function() {
       var target = btn.getAttribute('data-tab');
-      tabBtns.forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-      tabPanels.forEach(function(p) { p.classList.remove('active'); });
+      tabBtns.forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      panels.forEach(function(p) { p.classList.remove('active'); });
       btn.classList.add('active');
       btn.setAttribute('aria-selected', 'true');
-      var panel = document.getElementById('tab-' + target);
-      if (panel) panel.classList.add('active');
+      var el = document.getElementById('tab-' + target);
+      if (el) el.classList.add('active');
+      hidePopover();
     });
   });
-  function closeAllPops() {
-    document.querySelectorAll('.popover.open').forEach(function(el) { el.classList.remove('open'); });
-    document.querySelectorAll('.info-btn').forEach(function(b) { b.setAttribute('aria-expanded', 'false'); });
+
+  // Evidence filters
+  var fBtns = document.querySelectorAll('.filter-btn');
+  var evCards = document.querySelectorAll('.ev-card');
+  fBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var f = btn.getAttribute('data-evfilter');
+      fBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      evCards.forEach(function(c) {
+        c.style.display = (f === 'all' || c.getAttribute('data-evkind') === f) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // Clickable info popovers
+  var pop = document.getElementById('infoPopover');
+  var activeBtn = null;
+  function hidePopover() {
+    if (pop) pop.classList.remove('show');
+    activeBtn = null;
   }
   document.querySelectorAll('.info-btn').forEach(function(btn) {
     btn.addEventListener('click', function(e) {
       e.stopPropagation();
-      var pop = document.getElementById(btn.getAttribute('data-pop'));
-      var wasOpen = pop && pop.classList.contains('open');
-      closeAllPops();
-      if (pop && !wasOpen) { pop.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+      if (activeBtn === btn && pop.classList.contains('show')) {
+        hidePopover();
+        return;
+      }
+      activeBtn = btn;
+      pop.textContent = btn.getAttribute('data-info') || '';
+      pop.classList.add('show');
+      var r = btn.getBoundingClientRect();
+      var pw = Math.min(340, window.innerWidth - 24);
+      var left = Math.max(12, Math.min(r.left, window.innerWidth - pw - 12));
+      var top = r.bottom + 8;
+      if (top + 120 > window.innerHeight) top = Math.max(12, r.top - 110);
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
     });
-  });
-  document.querySelectorAll('.pop-close').forEach(function(btn) {
-    btn.addEventListener('click', function(e) { e.stopPropagation(); closeAllPops(); });
   });
   document.addEventListener('click', function(e) {
-    if (!e.target.closest('.popover') && !e.target.closest('.info-btn')) closeAllPops();
+    if (pop && pop.classList.contains('show') && !pop.contains(e.target)) hidePopover();
   });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAllPops(); });
-  document.querySelectorAll('.ev-toggle').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var el = document.getElementById(btn.getAttribute('data-drawer'));
-      if (!el) return;
-      var open = el.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') hidePopover();
+  });
+
+  // SVG hover tooltips
+  var tip = document.getElementById('chartTip');
+  document.querySelectorAll('.pt-dot').forEach(function(dot) {
+    dot.addEventListener('mouseenter', function(e) {
+      tip.textContent = dot.getAttribute('data-tip') || '';
+      tip.style.display = 'block';
+    });
+    dot.addEventListener('mousemove', function(e) {
+      tip.style.left = Math.min(window.innerWidth - 330, e.clientX + 12) + 'px';
+      tip.style.top = Math.max(10, e.clientY - 38) + 'px';
+    });
+    dot.addEventListener('mouseleave', function() {
+      tip.style.display = 'none';
     });
   });
-  document.querySelectorAll('.chart-box').forEach(function(box) {
-    var tip = box.querySelector('.chart-tip');
-    var svg = box.querySelector('svg');
-    if (!tip || !svg) return;
-    svg.querySelectorAll('.pt').forEach(function(pt) {
-      function show() {
-        var rect = pt.getBoundingClientRect();
-        var brect = box.getBoundingClientRect();
-        tip.textContent = pt.getAttribute('data-label') + '：' + pt.getAttribute('data-val');
-        tip.style.left = (rect.left - brect.left + rect.width / 2) + 'px';
-        tip.style.top = (rect.top - brect.top) + 'px';
-        tip.style.opacity = '1';
-      }
-      pt.addEventListener('mouseenter', show);
-      pt.addEventListener('click', show);
-      pt.addEventListener('mouseleave', function() { tip.style.opacity = '0'; });
-    });
-  });
+
+  // Copy MCP prompt
   document.querySelectorAll('.copy-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
-      var txt = btn.getAttribute('data-copy') || '';
+      var id = btn.getAttribute('data-copy');
+      var pre = document.getElementById(id);
+      if (!pre) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          var orig = btn.textContent;
-          btn.textContent = 'コピーしました ✓';
-          setTimeout(function() { btn.textContent = orig; }, 1500);
-        });
+        navigator.clipboard.writeText(pre.textContent || '');
       }
+      var orig = btn.textContent;
+      btn.textContent = 'コピーしました ✓';
+      setTimeout(function() { btn.textContent = orig; }, 1600);
     });
   });
 })();

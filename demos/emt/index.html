@@ -3,875 +3,810 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>株式会社EMT｜メディア・SNS動向サンプルレポート（Meltwater）</title>
+<meta name="robots" content="noindex">
+<title>株式会社EMT｜Meltwater メディア・SNSインテリジェンスレポート</title>
 <style>
 :root {
-  --primary: #007A87;
-  --secondary: #111827;
+  --primary: #059669;
+  --secondary: #0F172A;
   --accent: #06B6D4;
-  --tint: #ECFEFF;
-  --ink: #111827;
-  --muted: #525B6B;
-  --line: #E5E7EB;
-  --bg: #F9FAFB;
-  --card: #FFFFFF;
-  --pos: #15803D;
-  --neu: #94A3B8;
-  --neg: #DC2626;
+  --bg-tint: #F2FBF8;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --card: #ffffff;
+  --pos: #0d9488;
+  --neg: #dc2626;
+  --neu: #64748b;
 }
 * { box-sizing: border-box; }
-html, body {
-  margin: 0; padding: 0;
-  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
-  color: var(--ink); background: var(--bg); line-height: 1.65;
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  color: var(--ink);
+  background: var(--bg-tint);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
 .topbar {
-  background: var(--secondary); color: #fff;
-  border-bottom: 3px solid var(--primary);
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 40;
 }
-.topbar-inner {
-  max-width: 1120px; margin: 0 auto; padding: 14px 20px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-}
-.brand-id { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.brand-ja { font-size: 17px; font-weight: 700; letter-spacing: .02em; }
-.brand-en { font-size: 12.5px; color: rgba(255,255,255,.72); }
-.topbar-right { display: flex; align-items: center; gap: 10px; }
-.sample-badge {
-  font-size: 11px; font-weight: 700; letter-spacing: .08em;
-  padding: 3px 9px; border-radius: 999px;
-  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.32); color: #fff;
-}
-.mw-mark {
-  font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #fff;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.mw-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
-
-.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 56px; }
-
+.brand-mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: var(--primary); }
+.brand-dot { width: 12px; height: 12px; border-radius: 3px; background: var(--primary); display: inline-block; }
+.top-right { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.sample-badge { background: #fef3c7; color: #92400e; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid #fde68a; }
+.mw-mark { font-weight: 800; color: #0b2545; letter-spacing: 0.04em; font-size: 13px; }
 .hero {
-  background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--primary);
-  border-radius: 10px; padding: 24px 26px; margin-bottom: 20px;
-  box-shadow: 0 1px 3px rgba(15,23,42,.04);
+  background: linear-gradient(135deg, #0f172a 0%, #059669 100%);
+  color: #fff;
+  padding: 36px 24px 30px;
 }
-.hero-kicker {
-  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  font-size: 12px; font-weight: 600; color: var(--primary);
-  background: var(--tint); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
-}
-.hero h1 { margin: 0 0 8px; font-size: clamp(20px, 2.6vw, 27px); line-height: 1.35; color: var(--secondary); }
-.hero-sub { margin: 0; font-size: 14px; color: var(--muted); }
-
-.section-label {
-  font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--muted);
-  text-transform: uppercase; margin: 0 0 10px;
-}
-
-.kpi-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px;
-}
-@media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
-
-.kpi {
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-  padding: 16px 18px; position: relative; transition: border-color .15s, box-shadow .15s;
-}
-.kpi:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(15,23,42,.06); }
-.kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-.kpi-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-.info-btn {
-  width: 22px; height: 22px; border-radius: 50%; border: 1px solid #CBD5E1;
-  background: #fff; color: var(--primary); font-size: 12px; font-weight: 700;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  line-height: 1; padding: 0; transition: all .15s;
-}
-.info-btn:hover, .info-btn[aria-expanded="true"] {
-  background: var(--primary); color: #fff; border-color: var(--primary);
-}
-.kpi-val {
-  font-size: clamp(24px, 2.8vw, 31px); font-weight: 800; color: var(--secondary);
-  font-variant-numeric: tabular-nums; line-height: 1.2;
-}
-.kpi-unit { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 3px; }
-.kpi-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
-
-/* Popover modal/panel */
-.popover {
-  position: fixed; z-index: 1000; max-width: 390px; width: calc(100vw - 32px);
-  background: #fff; border: 1px solid #CBD5E1; border-top: 3px solid var(--primary);
-  border-radius: 10px; padding: 16px 18px; box-shadow: 0 14px 36px rgba(15,23,42,.18);
-  display: none; font-size: 13px;
-}
-.popover.open { display: block; }
-.popover-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-.popover-title { font-weight: 700; color: var(--secondary); font-size: 14px; }
-.popover-close {
-  border: none; background: #F1F5F9; color: #334155; width: 26px; height: 26px;
-  border-radius: 6px; cursor: pointer; font-size: 15px; line-height: 1;
-}
-.popover dl { margin: 0; display: grid; gap: 8px; }
-.popover dt { font-size: 11px; font-weight: 700; color: var(--primary); letter-spacing: .04em; }
-.popover dd { margin: 2px 0 0; color: var(--ink); word-break: break-word; font-size: 12.5px; }
-.popover code {
-  display: block; background: #F8FAFC; border: 1px solid var(--line); border-radius: 6px;
-  padding: 6px 8px; font-size: 11.5px; color: #334155; overflow-x: auto;
-}
-
-/* Tabs */
+.wrap { max-width: 1120px; margin: 0 auto; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px; }
+.hero-pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); padding: 4px 11px; border-radius: 999px; backdrop-filter: blur(4px); }
+.hero h1 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 31px); line-height: 1.3; font-weight: 800; }
+.hero p { margin: 0; opacity: 0.92; font-size: 14.5px; max-width: 820px; }
+.scope-banner { margin-top: 14px; background: rgba(255,255,255,0.14); border-left: 3px solid #fde047; padding: 8px 12px; font-size: 12.5px; border-radius: 0 6px 6px 0; }
 .tabs {
-  display: flex; gap: 6px; border-bottom: 2px solid var(--line); margin-bottom: 20px;
-  overflow-x: auto; -webkit-overflow-scrolling: touch;
-}
-.tab {
-  appearance: none; background: transparent; border: none; border-bottom: 3px solid transparent;
-  margin-bottom: -2px; padding: 11px 18px; font-size: 14px; font-weight: 600;
-  color: var(--muted); cursor: pointer; white-space: nowrap; font-family: inherit;
-  transition: color .15s, border-color .15s;
-}
-.tab:hover { color: var(--primary); }
-.tab[aria-selected="true"] { color: var(--primary); border-bottom-color: var(--primary); font-weight: 700; }
-.panel[hidden] { display: none; }
-
-.grid2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; margin-bottom: 18px; }
-.grid2.eq { grid-template-columns: 1fr 1fr; }
-@media (max-width: 860px) { .grid2, .grid2.eq { grid-template-columns: 1fr; } }
-
-.card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-  padding: 20px 22px; box-shadow: 0 1px 2px rgba(15,23,42,.03);
-}
-.card h2 { margin: 0 0 6px; font-size: 16.5px; color: var(--secondary); }
-.card h3 { margin: 0 0 10px; font-size: 15px; color: var(--secondary); }
-.card-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
-
-/* SVG Chart */
-.chart-wrap { position: relative; width: 100%; }
-.chart-svg { width: 100%; height: auto; display: block; }
-.chart-tooltip {
-  position: absolute; pointer-events: none; background: var(--secondary); color: #fff;
-  padding: 6px 10px; border-radius: 6px; font-size: 12px; white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(0,0,0,.22); opacity: 0; transition: opacity .12s;
-  transform: translate(-50%, -115%);
-}
-.chart-tooltip.show { opacity: 1; }
-
-/* Sentiment bar */
-.sentbar {
-  display: flex; height: 24px; width: 100%; border-radius: 6px; overflow: hidden;
-  border: 1px solid var(--line); background: #F1F5F9;
-}
-.sentbar span { display: block; height: 100%; }
-.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12.5px; color: var(--ink); }
-.leg-item { display: inline-flex; align-items: center; gap: 6px; }
-.leg-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-
-/* Horizontal bars */
-.hbars { display: flex; flex-direction: column; gap: 10px; }
-.hbar { display: grid; grid-template-columns: minmax(90px, 40%) 1fr auto; gap: 10px; align-items: center; font-size: 13px; }
-.hbar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
-.hbar-track { background: #F1F5F9; height: 11px; border-radius: 999px; overflow: hidden; }
-.hbar-fill { background: var(--primary); height: 100%; border-radius: 999px; }
-.hbar-fill.alt { background: var(--accent); }
-.hbar-val { font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
-
-.takeaways { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
-.tags { display: flex; flex-wrap: wrap; gap: 7px; }
-.tag {
-  background: var(--tint); color: var(--primary); border: 1px solid rgba(15,23,42,.08);
-  padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-}
-
-/* Evidence toggle */
-.evidence-box { margin-top: 18px; }
-.evidence-toggle {
-  appearance: none; background: var(--card); border: 1.5px solid var(--primary);
-  color: var(--primary); border-radius: 8px; padding: 10px 16px; font-size: 13.5px;
-  font-weight: 700; cursor: pointer; font-family: inherit;
-  display: inline-flex; align-items: center; gap: 8px; transition: all .15s;
-}
-.evidence-toggle:hover, .evidence-toggle[aria-expanded="true"] {
-  background: var(--primary); color: #fff;
-}
-.evidence-list {
-  margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 14px;
-}
-.evidence-list[hidden] { display: none; }
-.doc-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 9px;
-  padding: 15px 16px; display: flex; flex-direction: column; gap: 8px;
-}
-.doc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.doc-meta { font-size: 11.5px; color: var(--muted); }
-.pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
-.doc-title { font-size: 14px; font-weight: 700; color: var(--secondary); line-height: 1.45; }
-.doc-excerpt { margin: 0; font-size: 12.5px; color: #374151; line-height: 1.6; }
-.doc-link {
-  margin-top: auto; align-self: flex-start; font-size: 12.5px; font-weight: 700;
-  color: var(--primary); text-decoration: none;
-}
-.doc-link:hover { text-decoration: underline; }
-
-/* MCP Prompts */
-.prompt-list { display: flex; flex-direction: column; gap: 12px; }
-.prompt-card {
-  background: var(--tint); border: 1px solid var(--line); border-left: 4px solid var(--primary);
-  border-radius: 8px; padding: 14px 16px;
-}
-.prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-.prompt-num { font-size: 12px; font-weight: 700; color: var(--primary); }
-.copy-btn {
-  border: 1px solid var(--primary); background: #fff; color: var(--primary);
-  border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600;
-  cursor: pointer; font-family: inherit;
-}
-.copy-btn:hover { background: var(--primary); color: #fff; }
-.prompt-text { margin: 0; font-size: 13.5px; color: var(--ink); font-weight: 500; }
-
-.method-box { font-size: 12.5px; color: var(--muted); }
-.method-box code {
-  display: block; margin: 8px 0; padding: 8px 10px; background: #F8FAFC;
-  border: 1px solid var(--line); border-radius: 6px; color: #334155; font-size: 11.5px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 0 24px;
   overflow-x: auto;
 }
-.footer {
-  margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line);
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-  font-size: 12px; color: var(--muted);
+.tabs-inner { max-width: 1120px; margin: 0 auto; display: flex; gap: 6px; }
+.tab-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  font-family: inherit;
 }
-.muted { color: var(--muted); font-size: 13px; }
-.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
-.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
-.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
-.dept-card p { margin: 0; font-size: 13px; }
-.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+main { max-width: 1120px; margin: 22px auto 48px; padding: 0 20px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+}
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.kpi-value { font-size: 27px; font-weight: 800; color: var(--ink); margin: 6px 0 4px; letter-spacing: -0.02em; }
+.kpi-sub { font-size: 12px; color: var(--muted); }
+.info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  vertical-align: middle;
+  transition: all 0.15s;
+}
+.info-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.section-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+}
+.sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.section-card h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink); }
+.section-card h3 { margin: 16px 0 8px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.pill-tag { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--bg-tint); color: var(--primary); border: 1px solid var(--line); }
+.lead { font-size: 14px; color: #334155; margin: 0 0 16px; }
+.summary-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; }
+.svg-wrap { position: relative; width: 100%; overflow-x: auto; }
+.svg-chart { width: 100%; height: auto; display: block; }
+.chart-bar { cursor: pointer; }
+.chart-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: #0f172a;
+  color: #fff;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  z-index: 90;
+  display: none;
+  max-width: 320px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+}
+.sent-bar { display: flex; height: 28px; border-radius: 8px; overflow: hidden; margin: 10px 0 10px; font-size: 12px; font-weight: 700; color: #fff; }
+.sent-pos { background: var(--pos); display: flex; align-items: center; justify-content: center; }
+.sent-neu { background: #94a3b8; display: flex; align-items: center; justify-content: center; }
+.sent-neg { background: var(--neg); display: flex; align-items: center; justify-content: center; }
+.sent-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--muted); }
+.pos { color: var(--pos); }
+.neg { color: var(--neg); }
+.cep-list { display: grid; gap: 14px; }
+.cep-row { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fcfcfd; }
+.cep-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 14px; }
+.cep-rank { background: var(--primary); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+.cep-name { font-weight: 800; flex: 1; }
+.cep-val { font-size: 13px; color: #334155; }
+.cep-bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 7px; }
+.cep-bar-fill { height: 100%; border-radius: 999px; }
+.cep-sub { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.kw-chip, .ht-chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: #1e293b; border: 1px solid #e2e8f0; }
+.ht-chip { background: #eff6ff; color: #1d4ed8; border-color: #dbeafe; }
+.kw-chip em, .ht-chip em { font-style: normal; color: #64748b; margin-left: 4px; font-size: 11px; }
+.ir-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.ir-box { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: #f8fafc; }
+.ir-box-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ir-box-head h3 { margin: 0 0 10px; font-size: 14px; }
+.split-bar { display: flex; height: 32px; border-radius: 8px; overflow: hidden; font-size: 12px; font-weight: 700; color: #fff; margin: 8px 0 12px; }
+.split-ir { background: #f59e0b; display: flex; align-items: center; justify-content: center; white-space: nowrap; padding: 0 6px; }
+.split-brand { display: flex; align-items: center; justify-content: center; white-space: nowrap; padding: 0 6px; }
+.ir-stats { display: grid; gap: 6px; font-size: 13px; }
+.ir-stats .lbl { color: var(--muted); margin-right: 8px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filter-btn { border: 1px solid var(--line); background: #fff; color: var(--muted); padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.ev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+.ev-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.card-thumb { height: 158px; background: #f1f5f9; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-thumb-fallback { height: 76px; background: linear-gradient(135deg, var(--bg-tint), #e2e8f0); color: var(--primary); font-weight: 800; font-size: 12px; letter-spacing: 0.1em; }
+.ev-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+.ev-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px; margin-bottom: 8px; }
+.ev-kind { font-weight: 800; padding: 2px 7px; border-radius: 5px; }
+.kind-news { background: #e0f2fe; color: #0369a1; }
+.kind-soc { background: #f3e8ff; color: #7e22ce; }
+.ev-outlet { color: #334155; font-weight: 700; }
+.ev-date { color: #64748b; }
+.ev-sent { margin-left: auto; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+.badge-pos { background: #ccfbf1; color: #0f766e; }
+.badge-neg { background: #fee2e2; color: #b91c1c; }
+.badge-neu { background: #f1f5f9; color: #475569; }
+.ev-title { margin: 0 0 8px; font-size: 14px; line-height: 1.45; }
+.ev-title a { color: var(--ink); font-weight: 700; }
+.ev-title a:hover { color: var(--primary); }
+.ev-snippet { margin: 0 0 12px; font-size: 12.5px; color: #475569; flex: 1; }
+.ev-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; border-top: 1px solid #f1f5f9; padding-top: 10px; }
+.ev-metric { color: #64748b; font-weight: 600; }
+.ev-link { font-weight: 700; color: var(--primary); }
+.action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.action-card { border: 1px solid var(--line); border-top: 4px solid var(--primary); border-radius: 12px; padding: 16px; background: #fff; }
+.action-num { font-size: 11px; font-weight: 800; color: var(--primary); letter-spacing: 0.08em; }
+.action-timing { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+.action-card h4 { margin: 0 0 8px; font-size: 15px; }
+.action-card p { margin: 0 0 10px; font-size: 13px; color: #334155; }
+.action-kpi { font-size: 12px; font-weight: 700; color: #0f766e; background: #f0fdfa; padding: 6px 10px; border-radius: 8px; }
+.prompt-grid { display: grid; gap: 12px; margin-top: 12px; }
+.prompt-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #f8fafc; }
+.prompt-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.prompt-badge { font-size: 11.5px; font-weight: 700; color: var(--primary); background: #fff; border: 1px solid var(--line); padding: 2px 9px; border-radius: 999px; }
+.copy-btn { border: 1px solid var(--primary); background: #fff; color: var(--primary); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 7px; cursor: pointer; font-family: inherit; }
+.copy-btn:hover { background: var(--primary); color: #fff; }
+.prompt-card h4 { margin: 0 0 6px; font-size: 14px; }
+.prompt-text { margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 13px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; color: #1e293b; }
+footer { max-width: 1120px; margin: 0 auto 48px; padding: 0 20px; }
+.footer-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; font-size: 12.5px; color: var(--muted); }
+.footer-card h3 { margin: 0 0 8px; font-size: 14px; color: var(--ink); }
+.footer-card ul { margin: 0 0 14px; padding-left: 18px; }
+.query-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; background: #f8fafc; border: 1px solid var(--line); padding: 8px 10px; border-radius: 8px; word-break: break-all; margin: 8px 0 12px; color: #334155; }
+.popover-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.4); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+.popover-backdrop.open { display: flex; }
+.popover-box { background: #fff; border-radius: 14px; max-width: 460px; width: 100%; padding: 20px 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.22); }
+.popover-box h4 { margin: 0 0 8px; font-size: 15px; color: var(--primary); }
+.popover-box p { margin: 0 0 14px; font-size: 13.5px; color: #334155; line-height: 1.6; }
+.popover-close { border: none; background: var(--primary); color: #fff; font-weight: 700; padding: 7px 16px; border-radius: 8px; cursor: pointer; font-family: inherit; }
+@media (max-width: 640px) {
+  .topbar { padding: 10px 14px; }
+  .hero { padding: 24px 16px; }
+  .section-card { padding: 16px; }
+}
 </style>
 </head>
 <body>
-
 <header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand-id">
-      <span class="brand-ja">株式会社EMT</span>
-      <span class="brand-en">EMT Inc. / EMTA</span>
-    </div>
-    <div class="topbar-right">
-      <span class="sample-badge">サンプル</span>
-      <span class="mw-mark"><span class="mw-dot"></span>Meltwater</span>
-    </div>
-  </div>
+  <div class="brand-mark"><span class="brand-dot"></span><span>株式会社EMT</span></div>
+  <div class="top-right"><span class="sample-badge">サンプル</span><span class="mw-mark">Meltwater</span></div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <div class="hero-kicker">
-      <span>EV・新興モビリティ｜広報・PR／ブランドマーケ／販売店開拓・リスク管理部門向け</span>
-      <span>・</span>
-      <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-meta">
+      <span class="hero-pill">自動車・EV（新興モビリティ）</span>
+      <span class="hero-pill">想定部門：マーケティング・事業開発部</span>
+      <span class="hero-pill">カテゴリ拡張分析（EV・電動モビリティ市場）</span>
+      <span class="hero-pill">2026/09/21 〜 2026/12/24（過去90日間）</span>
+      
     </div>
-    <h1>株式会社EMT メディア・SNS動向インサイト</h1>
-    <p class="hero-sub">直近90日間の日本国内における言及はメディア 280 件・SNS 579 件（計 859 件）。SNSはX（旧Twitter）が 85.5% を占め、ポジティブ比率 2.2%・ネガティブ比率 1.9% となっています。</p>
-  </section>
+    <h1>電動モビリティ・EV市場トレンドCEP＆政策・インフラ報道分析</h1>
+    <p>過去90日間の国内ニュース・SNSから、EV普及・充電インフラ・自動運転／新興モビリティ・補助金政策の話題構造と、事業開発・PRで狙うべき注目テーマを可視化しました。</p>
+    <div class="scope-banner">※社名単独の公開言及数が限定的なため、株式会社EMTの事業領域である「電動モビリティ・次世代モビリティ・EV（電気自動車）」市場全体の過去90日間トレンドを分析しています。</div>
+  </div>
+</section>
 
-  <p class="section-label">要点（各指標の ⓘ から算出式・集計条件を確認できます）</p>
-  <section class="kpi-grid" aria-label="主要KPI">
-    <div class="kpi">
-      <div class="kpi-top">
-        <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
+<nav class="tabs" role="tablist">
+  <div class="tabs-inner">
+    <button type="button" class="tab-btn active" data-tab="tab-exec" role="tab" aria-selected="true">エグゼクティブ・サマリー</button>
+    <button type="button" class="tab-btn" data-tab="tab-cep" role="tab" aria-selected="false">CEP・会話カテゴリ別SOV</button>
+    
+    <button type="button" class="tab-btn" data-tab="tab-ev" role="tab" aria-selected="false">注目記事・SNS投稿（12件）</button>
+    <button type="button" class="tab-btn" data-tab="tab-act" role="tab" aria-selected="false">Q1アクション＆MCPプロンプト</button>
+  </div>
+</nav>
+
+<main>
+  <section id="tab-exec" class="tab-panel active" role="tabpanel">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label"><span>総言及数（90日間）</span><button type="button" class="info-btn" aria-label="総言及数の算出方法" data-info-title="総言及数" data-info-body="算出式：対象クエリに一致した過去90日間（2026/09/21 〜 2026/12/24（過去90日間））の日本語全ドキュメント数（Meltwater metrics.count）＝ 21,515件。週次合計 21,515件と完全一致。">ⓘ</button></div>
+        <div class="kpi-value">21,515<span style="font-size:14px;font-weight:600;margin-left:3px;">件</span></div>
+        <div class="kpi-sub">うち従来ニュース報道：13,128件</div>
       </div>
-      <div class="kpi-val">280<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026/12/21（81 件）</div>
-    </div>
-
-    <div class="kpi">
-      <div class="kpi-top">
-        <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>総エンゲージメント</span><button type="button" class="info-btn" aria-label="総エンゲージメントの算出方法" data-info-title="総エンゲージメント" data-info-body="算出式：対象期間内のSNSリアクション・シェア・コメント等の総和（Meltwater metrics.engagement）＝ 119,957。1件あたり平均 5.6。">ⓘ</button></div>
+        <div class="kpi-value">12.0万</div>
+        <div class="kpi-sub">実数値：119,957</div>
       </div>
-      <div class="kpi-val">579<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">最多媒体：X（旧Twitter）（85.5%）</div>
-    </div>
-
-    <div class="kpi">
-      <div class="kpi-top">
-        <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>ピーク週（最大言及）</span><button type="button" class="info-btn" aria-label="ピーク週の特定の算出方法" data-info-title="ピーク週の特定" data-info-body="算出式：週次バケット（全14週）のうち言及数が最大となった週を抽出。2026/11/16週の 2,658件（全体の 12.4%）。">ⓘ</button></div>
+        <div class="kpi-value">11/16週</div>
+        <div class="kpi-sub">2,658件（2026/11/16〜）</div>
       </div>
-      <div class="kpi-val">2.2<span class="kpi-unit">%</span></div>
-      <div class="kpi-note">ポジティブ 13 件 / ネガティブ 1.9%</div>
-    </div>
-
-    <div class="kpi">
-      <div class="kpi-top">
-        <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
-      </div>
-      <div class="kpi-val">859<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">Media 32.6% ／ Social 67.4%</div>
-    </div>
-  </section>
-
-  <nav class="tabs" role="tablist" aria-label="分析セクション">
-    <button type="button" class="tab" role="tab" id="tab-media" aria-controls="panel-media" aria-selected="true">メディアモニタリング（Media）</button>
-    <button type="button" class="tab" role="tab" id="tab-social" aria-controls="panel-social" aria-selected="false">ソーシャルリスニング（Social）</button>
-    <button type="button" class="tab" role="tab" id="tab-mcp" aria-controls="panel-mcp" aria-selected="false">MCP活用＆年明けアクション</button>
-  </nav>
-
-  <!-- TAB 1: MEDIA -->
-  <section id="panel-media" class="panel" role="tabpanel" aria-labelledby="tab-media">
-    <div class="grid2">
-      <div class="card">
-        <h2>週別メディア報道推移（過去90日間）</h2>
-        <p class="card-sub">各棒グラフにカーソルを合わせる（またはタップする）と週別の実件数を表示します。ピーク週はアクセント色で強調表示しています。</p>
-        <div class="chart-wrap" id="media-chart-wrap">
-          <div class="chart-tooltip" id="media-tip"></div>
-          <svg class="chart-svg" id="media-svg" viewBox="0 0 640 240" role="img" aria-label="週別メディア報道推移グラフ"></svg>
-        </div>
-      </div>
-      <div class="card">
-        <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 280 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
-        <div class="sentbar" aria-label="報道センチメント比率">
-          <span style="width:4.6%;background:var(--pos)" title="ポジティブ 4.6%"></span>
-          <span style="width:95.4%;background:var(--neu)" title="ニュートラル 95.4%"></span>
-          <span style="width:0.0%;background:var(--neg)" title="ネガティブ 0.0%"></span>
-        </div>
-        <div class="legend">
-          <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 4.6%（13件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 95.4%（267件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 0.0%（0件）</span>
-        </div>
-        <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
-        <h3>報道の主なポイント</h3>
-        <ul class="takeaways">
-          <li>過去90日間のオンライン報道は 280 件。最大ピークは 2026/12/21週の 81 件（週平均 20 件の約4.0倍）で、「EMTA 販売店調印式」（12/22〜23）、「中国・江蘇省（塩城）の完成車工場」公開（12/22〜23）、「新型 軽スライドドアワゴン 東京オートサロン初公開へ」（12/23）、「第1弾EV、来春発売へ準備着々」が重なった週です。</li>
-<li>主要掲載媒体は「Yahoo!ニュース Japan」（18 件）、「レスポンス」（16 件）、「Carview!」（14 件）など自動車専門・ニュース系が中心。11月上旬の「東京オートサロン2027でブランド第一弾モデルの軽EVを世界初公開」発表（51 件）、11月中旬の「公道走行テスト開始」（53 件）でも山があり、発表→走行確認→販売店網→量産工場という段階的な情報発信が報道量を押し上げています。</li>
-<li>報道センチメントはポジティブ 4.6%（13 件）・ニュートラル 95.4%（267 件）・ネガティブ 0.0%（0 件）。一方で「日本車なのか中国車なのか？」（11/29）のように出自・生産国を問う論調もあり、広報・PR部門では「日本市場向け開発」「オートバックスとの協業」「販売店パートナー」を軸にした説明の準備が有効です。</li>
-</ul>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>ネットセンチメント</span><button type="button" class="info-btn" aria-label="ネットセンチメントおよび感情比率の算出方法" data-info-title="ネットセンチメントおよび感情比率" data-info-body="算出式：感情判定済み 21,513件（未判定 2件を分母から除外）に対し、ポジティブ 3,059件（14.2%）− ネガティブ 120件（0.6%）＝ +13.6pt。ニュートラルは 18,334件（85.2%）。">ⓘ</button></div>
+        <div class="kpi-value pos">+13.6<span style="font-size:14px;font-weight:600;margin-left:2px;">pt</span></div>
+        <div class="kpi-sub">Pos 14.2% / Neu 85.2% / Neg 0.6%</div>
       </div>
     </div>
 
-    <div class="grid2 eq">
-      <div class="card">
-        <h3>主要掲載メディア（上位8媒体）</h3>
-        <p class="card-sub">該当90日間の記事掲載件数が多いオンラインメディア</p>
-        <div class="hbars">
-          <div class="hbar">
-          <div class="hbar-label" title="Yahoo!ニュース Japan">Yahoo!ニュース Japan</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:100.0%"></div></div>
-          <div class="hbar-val">18 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="レスポンス">レスポンス</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:88.9%"></div></div>
-          <div class="hbar-val">16 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="Carview!">Carview!</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:77.8%"></div></div>
-          <div class="hbar-val">14 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="Infoseekニュース">Infoseekニュース</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:77.8%"></div></div>
-          <div class="hbar-val">14 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="時事ドットコム">時事ドットコム</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:38.9%"></div></div>
-          <div class="hbar-val">7 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="Excite エキサイト">Excite エキサイト</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:38.9%"></div></div>
-          <div class="hbar-val">7 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="転載ニュース（サードイノベーション）">転載ニュース（サードイノベーション）</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:38.9%"></div></div>
-          <div class="hbar-val">7 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="dメニューニュース">dメニューニュース</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:33.3%"></div></div>
-          <div class="hbar-val">6 件</div>
-        </div>
-        </div>
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>マーケティング・事業開発ユースケース：主要インサイト</h2>
+        <span class="pill-tag">So What + Now What</span>
       </div>
-      <div class="card">
-        <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
-        <div class="tags">
-          <span class="tag">自動車ブランド</span>
-<span class="tag">自動車開発</span>
-<span class="tag">自動車企業</span>
-<span class="tag">開発スピード</span>
-<span class="tag">自動車体験</span>
-<span class="tag">モデル</span>
-<span class="tag">移動社会</span>
-<span class="tag">EMTAブランド</span>
-        </div>
-      </div>
+      <ul class="summary-list"><li>電動モビリティ・EV市場領域全体で<strong>21,515件</strong>（うち従来ニュース報道<strong>13,128件・61.0%</strong>）、<strong>119,957</strong>エンゲージメントを記録しました。</li><li>センチメントは<strong>ポジティブ14.2%・ニュートラル85.2%・ネガティブわずか0.6%</strong>。業界報道・実証実験・技術開発ニュースが中心で、市場全体の期待感と実務的な関心が高い状態です。</li><li>ピーク週は<strong>2026/11/16週（2,658件）</strong>。CEP別では<strong>「自動運転・MaaS・新興モビリティ」（44.5%）</strong>が圧倒的ボリュームを占める一方、モペット規制や充電インフラ・安全基準への関心も急浮上しています。</li></ul>
     </div>
 
-    <div class="evidence-box">
-      <button type="button" class="evidence-toggle" data-target="media-evidence" aria-expanded="false">
-        <span>根拠と事例を見る（代表的な報道記事 5 件）</span>
-        <span class="arrow">▾</span>
-      </button>
-      <div id="media-evidence" class="evidence-list" hidden>
-        <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/10/27 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">「トヨタの牙城」に迫る中国メガメーカー、ハイブリッドの刺客襲来！ EVではオートバックスと組む「日中連携」の勝算――世界販売12位の奇瑞が仕掛ける二本立て戦略</div>
-              <p class="doc-excerpt">中国・奇瑞汽車は2027年後半、日本で自社ブランド「OMODA＆JAECOO」を展開し、HVを投入する計画だ。別の柱として、オートバックスセブンなどとの連携で横浜に開発・販売会社EMTを設立し、日本発のEVブランド「EMTA」を立ち上げる。EMTAは2027年に初のEVを納車し、2029年までに4車種をそろえる予定で、当初は中国で生産して日本へ輸出し、2030年以降の国内生産も検討する。奇瑞は…</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/a056eb01f7db275fd52a26606f7d8c17b178bdf2" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/11/04 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">EMTA、「東京オートサロン2027」でブランド第一弾モデルの軽EVを世界初公開</div>
-              <p class="doc-excerpt">EMTは、2027年1月15～17日に幕張メッセで開催される「東京オートサロン2027」に、日本市場向けブランド「EMTA」として出展する。2027年発売予定のブランド第一弾となる軽自動車規格のEVを世界初公開し、デザインや日々の暮らしを便利で楽しくする機能を紹介する。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/d0755d79df490b82dbd89af27272f7e033c6e774" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/11/29 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">【日本車なのか中国車なのか？】オートバックスとチェリーが組む新興ブランド「EMTA」はなぜ激戦の軽EV市場に挑むのか</div>
-              <p class="doc-excerpt">株式会社EMTは、オートバックスセブンや中国のCHERYなど日中5社が参画し、2025年に横浜市で設立した自動車会社で、新ブランド「EMTA」を日本のブランドと位置づける。EMTAは2026年11月、東京オートサロン2027で第一弾となる軽EVを世界初公開する予定だ。開発は横浜を拠点に日本側主導で行い、中国のYueda傘下の工場を自社工場として運営する。日本側の品質管理で、日本車と競える品質を…</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/bed02186ffabeabf5b7f34ffe1ad9999c302f217" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/11/20 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">軽EV「EMTA」、公道走行テスト開始…東京オートサロン2027で世界初公開へ</div>
-              <p class="doc-excerpt">横浜市に本社を置くEMTは、2027年発売予定のブランド「EMTA」初の軽EV試作車で、公道走行によるユーザビリティ評価を開始した。操作性や視認性、通信性などを実際の交通環境で検証し、利用者の視点を車両開発に反映する。2026年7月には横浜市港北区に「EMT R＆Dセンター」を開所。第一弾モデルは東京オートサロン2027で世界初公開予定で、EMTAは2029年までに計4車種を展開する計画だ。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/73611def8821cf286ca0b6c0bbee01dde287630b" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/12/22 · オリコン ORICON NEWS · リーチ 37,566,893</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">EMTA、2027年の第一弾モデル発売に向けEMTA 販売店調印式を開催</div>
-              <p class="doc-excerpt">株式会社EMT（本社：神奈川県横浜市、以下EMT）は、2027年に発売を予定している日本市場向け自動車ブランド「EMTA（エムタ）」の第一弾モデルの販売開始に向け、2026年11月27日（金）、神奈川県横浜市にて「EMTA 販売店調印式」を開催しました。 今回の調印式では、EMTAブランドの創設期を共に支える初期販売店パートナー各社と、販売店契約の締結に向けた調印を行いまし…</p>
-              <a class="doc-link" href="https://beauty.oricon.co.jp/pressrelease/3145917/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>週次言及数トレンド</h2>
+        <button type="button" class="info-btn" aria-label="週次トレンドの集計定義の算出方法" data-info-title="週次トレンドの集計定義" data-info-body="算出式：Meltwater date aggregation（interval=week、JST基準）。各週の棒にマウスを合わせると正確な週開始日（YYYY/MM/DD週）、言及数、エンゲージメント、ネットセンチメントが表示されます。">ⓘ</button>
+      </div>
+      <div class="svg-wrap"><svg viewBox="0 0 760 260" class="svg-chart" role="img" aria-label="週次言及数トレンド"><line x1="56" y1="218.0" x2="736" y2="218.0" stroke="#e2e8f0" stroke-dasharray="none"/><text x="48" y="222.0" text-anchor="end" font-size="11" fill="#64748b">0</text><line x1="56" y1="170.0" x2="736" y2="170.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="48" y="174.0" text-anchor="end" font-size="11" fill="#64748b">665</text><line x1="56" y1="122.0" x2="736" y2="122.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="48" y="126.0" text-anchor="end" font-size="11" fill="#64748b">1,329</text><line x1="56" y1="74.0" x2="736" y2="74.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="48" y="78.0" text-anchor="end" font-size="11" fill="#64748b">1,994</text><line x1="56" y1="26.0" x2="736" y2="26.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="48" y="30.0" text-anchor="end" font-size="11" fill="#64748b">2,658</text><g class="chart-bar" data-tip="2026/09/21週｜言及数 157件｜EG 911｜ネットセンチメント -0.6pt"><rect x="41.9" y="206.7" width="28.2" height="11.3" rx="4" fill="#059669" opacity="0.82"/><text x="56.0" y="244" text-anchor="middle" font-size="10.5" fill="#475569">9/21</text></g><g class="chart-bar" data-tip="2026/09/28週｜言及数 1,231件｜EG 7,609｜ネットセンチメント +6.3pt"><rect x="94.2" y="129.1" width="28.2" height="88.9" rx="4" fill="#059669" opacity="0.82"/><text x="108.3" y="244" text-anchor="middle" font-size="10.5" fill="#475569">9/28</text></g><g class="chart-bar" data-tip="2026/10/05週｜言及数 1,689件｜EG 7,205｜ネットセンチメント +4.5pt"><rect x="146.5" y="96.0" width="28.2" height="122.0" rx="4" fill="#059669" opacity="0.82"/><text x="160.6" y="244" text-anchor="middle" font-size="10.5" fill="#475569">10/5</text></g><g class="chart-bar" data-tip="2026/10/12週｜言及数 1,646件｜EG 5,749｜ネットセンチメント +5.1pt"><rect x="198.8" y="99.1" width="28.2" height="118.9" rx="4" fill="#059669" opacity="0.82"/><text x="212.9" y="244" text-anchor="middle" font-size="10.5" fill="#475569">10/12</text></g><g class="chart-bar" data-tip="2026/10/19週｜言及数 1,368件｜EG 7,782｜ネットセンチメント +9.5pt"><rect x="251.1" y="119.2" width="28.2" height="98.8" rx="4" fill="#059669" opacity="0.82"/><text x="265.2" y="244" text-anchor="middle" font-size="10.5" fill="#475569">10/19</text></g><g class="chart-bar" data-tip="2026/10/26週｜言及数 2,532件｜EG 22,392｜ネットセンチメント +4.6pt"><rect x="303.5" y="35.1" width="28.2" height="182.9" rx="4" fill="#059669" opacity="0.82"/><text x="317.5" y="244" text-anchor="middle" font-size="10.5" fill="#475569">10/26</text></g><g class="chart-bar" data-tip="2026/11/02週｜言及数 1,693件｜EG 7,220｜ネットセンチメント +8.7pt"><rect x="355.8" y="95.7" width="28.2" height="122.3" rx="4" fill="#059669" opacity="0.82"/><text x="369.8" y="244" text-anchor="middle" font-size="10.5" fill="#475569">11/2</text></g><g class="chart-bar" data-tip="2026/11/09週｜言及数 1,358件｜EG 4,842｜ネットセンチメント +7pt"><rect x="408.1" y="119.9" width="28.2" height="98.1" rx="4" fill="#059669" opacity="0.82"/><text x="422.2" y="244" text-anchor="middle" font-size="10.5" fill="#475569">11/9</text></g><g class="chart-bar" data-tip="2026/11/16週｜言及数 2,658件｜EG 20,032｜ネットセンチメント +44.6pt"><rect x="460.4" y="26.0" width="28.2" height="192.0" rx="4" fill="#06B6D4" opacity="1"/><text x="474.5" y="19.0" text-anchor="middle" font-size="11" font-weight="700" fill="#06B6D4">PEAK 2,658</text><text x="474.5" y="244" text-anchor="middle" font-size="10.5" fill="#475569">11/16</text></g><g class="chart-bar" data-tip="2026/11/23週｜言及数 1,766件｜EG 13,010｜ネットセンチメント +32.2pt"><rect x="512.7" y="90.4" width="28.2" height="127.6" rx="4" fill="#059669" opacity="0.82"/><text x="526.8" y="244" text-anchor="middle" font-size="10.5" fill="#475569">11/23</text></g><g class="chart-bar" data-tip="2026/11/30週｜言及数 1,780件｜EG 8,123｜ネットセンチメント +9.9pt"><rect x="565.0" y="89.4" width="28.2" height="128.6" rx="4" fill="#059669" opacity="0.82"/><text x="579.1" y="244" text-anchor="middle" font-size="10.5" fill="#475569">11/30</text></g><g class="chart-bar" data-tip="2026/12/07週｜言及数 1,137件｜EG 6,212｜ネットセンチメント +8.9pt"><rect x="617.3" y="135.9" width="28.2" height="82.1" rx="4" fill="#059669" opacity="0.82"/><text x="631.4" y="244" text-anchor="middle" font-size="10.5" fill="#475569">12/7</text></g><g class="chart-bar" data-tip="2026/12/14週｜言及数 1,300件｜EG 5,296｜ネットセンチメント +7.1pt"><rect x="669.6" y="124.1" width="28.2" height="93.9" rx="4" fill="#059669" opacity="0.82"/><text x="683.7" y="244" text-anchor="middle" font-size="10.5" fill="#475569">12/14</text></g><g class="chart-bar" data-tip="2026/12/21週｜言及数 1,200件｜EG 3,574｜ネットセンチメント +7.5pt"><rect x="721.9" y="131.3" width="28.2" height="86.7" rx="4" fill="#059669" opacity="0.82"/><text x="736.0" y="244" text-anchor="middle" font-size="10.5" fill="#475569">12/21</text></g></svg></div>
+
+      <h3>週次ネットセンチメント推移</h3>
+      <div class="svg-wrap"><svg viewBox="0 0 760 190" class="svg-chart" role="img" aria-label="週次ネットセンチメント推移">
+    <line x1="56" y1="131.7" x2="736" y2="131.7" stroke="#94a3b8" stroke-dasharray="4,3"/>
+    <text x="48" y="135.7" text-anchor="end" font-size="11" fill="#64748b">0pt</text>
+    <text x="48" y="24.0" text-anchor="end" font-size="11" fill="#64748b">+50pt</text>
+    <text x="48" y="158.0" text-anchor="end" font-size="11" fill="#64748b">-10pt</text>
+    <polyline fill="none" stroke="#0F172A" stroke-width="2.5" points="56.0,133.0 108.3,117.6 160.6,121.6 212.9,120.3 265.2,110.5 317.5,121.4 369.8,112.2 422.2,116.0 474.5,32.1 526.8,59.8 579.1,109.6 631.4,111.8 683.7,115.8 736.0,114.9"/>
+    <g class="chart-bar" data-tip="2026/09/21週｜ネットセンチメント -0.6pt（Pos 11 / Neu 134 / Neg 12）"><circle cx="56.0" cy="133.0" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><text x="56.0" y="178" text-anchor="middle" font-size="10.5" fill="#475569">9/21</text></g><g class="chart-bar" data-tip="2026/09/28週｜ネットセンチメント +6.3pt（Pos 87 / Neu 1,134 / Neg 10）"><circle cx="108.3" cy="117.6" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="108.3" y="178" text-anchor="middle" font-size="10.5" fill="#475569">9/28</text></g><g class="chart-bar" data-tip="2026/10/05週｜ネットセンチメント +4.5pt（Pos 81 / Neu 1,603 / Neg 5）"><circle cx="160.6" cy="121.6" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="160.6" y="178" text-anchor="middle" font-size="10.5" fill="#475569">10/5</text></g><g class="chart-bar" data-tip="2026/10/12週｜ネットセンチメント +5.1pt（Pos 88 / Neu 1,554 / Neg 4）"><circle cx="212.9" cy="120.3" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="212.9" y="178" text-anchor="middle" font-size="10.5" fill="#475569">10/12</text></g><g class="chart-bar" data-tip="2026/10/19週｜ネットセンチメント +9.5pt（Pos 141 / Neu 1,216 / Neg 11）"><circle cx="265.2" cy="110.5" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="265.2" y="178" text-anchor="middle" font-size="10.5" fill="#475569">10/19</text></g><g class="chart-bar" data-tip="2026/10/26週｜ネットセンチメント +4.6pt（Pos 121 / Neu 2,407 / Neg 4）"><circle cx="317.5" cy="121.4" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="317.5" y="178" text-anchor="middle" font-size="10.5" fill="#475569">10/26</text></g><g class="chart-bar" data-tip="2026/11/02週｜ネットセンチメント +8.7pt（Pos 155 / Neu 1,530 / Neg 8）"><circle cx="369.8" cy="112.2" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="369.8" y="178" text-anchor="middle" font-size="10.5" fill="#475569">11/2</text></g><g class="chart-bar" data-tip="2026/11/09週｜ネットセンチメント +7pt（Pos 98 / Neu 1,257 / Neg 3）"><circle cx="422.2" cy="116.0" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="422.2" y="178" text-anchor="middle" font-size="10.5" fill="#475569">11/9</text></g><g class="chart-bar" data-tip="2026/11/16週｜ネットセンチメント +44.6pt（Pos 1,194 / Neu 1,455 / Neg 9）"><circle cx="474.5" cy="32.1" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="474.5" y="178" text-anchor="middle" font-size="10.5" fill="#475569">11/16</text></g><g class="chart-bar" data-tip="2026/11/23週｜ネットセンチメント +32.2pt（Pos 571 / Neu 1,193 / Neg 2）"><circle cx="526.8" cy="59.8" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="526.8" y="178" text-anchor="middle" font-size="10.5" fill="#475569">11/23</text></g><g class="chart-bar" data-tip="2026/11/30週｜ネットセンチメント +9.9pt（Pos 187 / Neu 1,582 / Neg 10）"><circle cx="579.1" cy="109.6" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="579.1" y="178" text-anchor="middle" font-size="10.5" fill="#475569">11/30</text></g><g class="chart-bar" data-tip="2026/12/07週｜ネットセンチメント +8.9pt（Pos 111 / Neu 1,016 / Neg 10）"><circle cx="631.4" cy="111.8" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="631.4" y="178" text-anchor="middle" font-size="10.5" fill="#475569">12/7</text></g><g class="chart-bar" data-tip="2026/12/14週｜ネットセンチメント +7.1pt（Pos 120 / Neu 1,151 / Neg 28）"><circle cx="683.7" cy="115.8" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="683.7" y="178" text-anchor="middle" font-size="10.5" fill="#475569">12/14</text></g><g class="chart-bar" data-tip="2026/12/21週｜ネットセンチメント +7.5pt（Pos 94 / Neu 1,102 / Neg 4）"><circle cx="736.0" cy="114.9" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="736.0" y="178" text-anchor="middle" font-size="10.5" fill="#475569">12/21</text></g>
+  </svg></div>
+
+      <h3>全体センチメント構成 <button type="button" class="info-btn" aria-label="センチメント比率の計算の算出方法" data-info-title="センチメント比率の計算" data-info-body="分母＝判定済みドキュメント 21,513件（未判定 2件を除外）。Pos 3,059件(14.2%) ＋ Neu 18,334件(85.2%) ＋ Neg 120件(0.6%) ＝ 100.0%。">ⓘ</button></h3>
+      <div class="sent-bar">
+        <div class="sent-pos" style="width:14.2%">Pos 14.2%</div>
+        <div class="sent-neu" style="width:85.2%">Neu 85.2%</div>
+        <div class="sent-neg" style="width:1.5%"></div>
+      </div>
+      <div class="sent-legend">
+        <span><b class="pos">ポジティブ</b>：3,059件（14.2%）</span>
+        <span><b>ニュートラル</b>：18,334件（85.2%）</span>
+        <span><b class="neg">ネガティブ</b>：120件（0.6%）</span>
+        <span>判定除外（未判定）：2件</span>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: SOCIAL -->
-  <section id="panel-social" class="panel" role="tabpanel" aria-labelledby="tab-social" hidden>
-    <div class="grid2">
-      <div class="card">
-        <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026/10/26週（134 件）。タップ・ホバーで週別件数を確認できます。</p>
-        <div class="chart-wrap" id="social-chart-wrap">
-          <div class="chart-tooltip" id="social-tip"></div>
-          <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
-        </div>
+  <section id="tab-cep" class="tab-panel" role="tabpanel">
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>会話カテゴリ（CEP）別 Share of Voice</h2>
+        <button type="button" class="info-btn" aria-label="CEP別SOVの算出方法の算出方法" data-info-title="CEP別SOVの算出方法" data-info-body="媒体別シェア（X vs ニュース等）ではなく、生活者・業界が想起する5つの会話カテゴリ（Category Entry Points）で言及を分類しました。各CEPシェア＝該当CEP言及数 ÷ 5CEP延べ合計（46,569件）× 100。1投稿が複数CEPに該当する場合は両方にカウントされます。">ⓘ</button>
       </div>
-      <div class="card">
-        <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿のうちセンチメント判定済み 580 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）（総数 579 件）</p>
-        <div class="sentbar" aria-label="SNSセンチメント比率">
-          <span style="width:2.2%;background:var(--pos)" title="ポジティブ 2.2%"></span>
-          <span style="width:95.9%;background:var(--neu)" title="ニュートラル 95.9%"></span>
-          <span style="width:1.9%;background:var(--neg)" title="ネガティブ 1.9%"></span>
-        </div>
-        <div class="legend">
-          <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 2.2%（13件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 95.9%（556件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 1.9%（11件）</span>
-        </div>
-        <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
-        <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 579 件。最多は 2026/10/26週の 134 件で、「EMTAの新型軽自動車のデザイン判明」（10/29）と、YouTubeの「EMTA軽EVがラッコ・e Skyに挑戦」「スーパーハイト×スライドドアで2027年発売へ」といった競合比較動画が拡散した週です。</p>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">頻出キーワードは「初公開」「軽ev」「東京オートサロン」「国内公道走行確認」「合弁会社」。12月には塩城工場公開の報道共有も見られ、ブランドマーケ部門はオートサロンでの実車公開時に「デザイン」「スライドドア」「航続距離・価格」への反応を分けて把握し、販売店開拓部門は「中国製」への懸念コメントを初期FAQに反映するのが有効です。</p>
+      <p class="lead">5大CEPでは「自動運転・MaaS・新興モビリティ」（44.5%）が会話の中心軸です。同時にニュースでは「交通ルール・安全性（モペット取り締まり等）」や「充電インフラ・補助金」への注目が高く、新興モビリティ企業がメディアの信頼を獲得するには「安全性・法規準拠・実用コスト」の3点を明示するPR設計が極めて有効です。</p>
+      <div class="cep-list"><div class="cep-row">
+      <div class="cep-head">
+        <span class="cep-rank">#1</span>
+        <span class="cep-name">自動運転・MaaS・新興モビリティ</span>
+        <span class="cep-val">20,728件 <strong>(44.5%)</strong>
+          <button type="button" class="info-btn" aria-label="自動運転・MaaS・新興モビリティ のCEP内シェアの算出方法" data-info-title="自動運転・MaaS・新興モビリティ のCEP内シェア" data-info-body="算出式：該当CEP言及数 20,728件 ÷ 5CEP延べ合計 46,569件 × 100 ＝ 44.5%（全体 21,515件に対する重複許容カバー率は 96.3%）">ⓘ</button>
+        </span>
       </div>
+      <div class="cep-bar-track">
+        <div class="cep-bar-fill" style="width:44.5%;background:#059669;"></div>
+      </div>
+      <div class="cep-sub">
+        <span>エンゲージメント：103,204</span>
+        <span>センチメント：<b class="pos">Pos 14.6%</b> / Neu 84.8% / <b class="neg">Neg 0.6%</b>（ネット +14pt）</span>
+      </div>
+    </div><div class="cep-row">
+      <div class="cep-head">
+        <span class="cep-rank">#2</span>
+        <span class="cep-name">充電インフラ・バッテリー・エネルギー</span>
+        <span class="cep-val">8,575件 <strong>(18.4%)</strong>
+          <button type="button" class="info-btn" aria-label="充電インフラ・バッテリー・エネルギー のCEP内シェアの算出方法" data-info-title="充電インフラ・バッテリー・エネルギー のCEP内シェア" data-info-body="算出式：該当CEP言及数 8,575件 ÷ 5CEP延べ合計 46,569件 × 100 ＝ 18.4%（全体 21,515件に対する重複許容カバー率は 39.9%）">ⓘ</button>
+        </span>
+      </div>
+      <div class="cep-bar-track">
+        <div class="cep-bar-fill" style="width:18.4%;background:#0F172A;"></div>
+      </div>
+      <div class="cep-sub">
+        <span>エンゲージメント：49,920</span>
+        <span>センチメント：<b class="pos">Pos 15.4%</b> / Neu 84.5% / <b class="neg">Neg 0.1%</b>（ネット +15.3pt）</span>
+      </div>
+    </div><div class="cep-row">
+      <div class="cep-head">
+        <span class="cep-rank">#3</span>
+        <span class="cep-name">EV普及・電動車市場・新モデル</span>
+        <span class="cep-val">8,262件 <strong>(17.7%)</strong>
+          <button type="button" class="info-btn" aria-label="EV普及・電動車市場・新モデル のCEP内シェアの算出方法" data-info-title="EV普及・電動車市場・新モデル のCEP内シェア" data-info-body="算出式：該当CEP言及数 8,262件 ÷ 5CEP延べ合計 46,569件 × 100 ＝ 17.7%（全体 21,515件に対する重複許容カバー率は 38.4%）">ⓘ</button>
+        </span>
+      </div>
+      <div class="cep-bar-track">
+        <div class="cep-bar-fill" style="width:17.7%;background:#06B6D4;"></div>
+      </div>
+      <div class="cep-sub">
+        <span>エンゲージメント：38,980</span>
+        <span>センチメント：<b class="pos">Pos 5.9%</b> / Neu 93.8% / <b class="neg">Neg 0.3%</b>（ネット +5.6pt）</span>
+      </div>
+    </div><div class="cep-row">
+      <div class="cep-head">
+        <span class="cep-rank">#4</span>
+        <span class="cep-name">企業連携・実証実験・技術開発</span>
+        <span class="cep-val">4,910件 <strong>(10.5%)</strong>
+          <button type="button" class="info-btn" aria-label="企業連携・実証実験・技術開発 のCEP内シェアの算出方法" data-info-title="企業連携・実証実験・技術開発 のCEP内シェア" data-info-body="算出式：該当CEP言及数 4,910件 ÷ 5CEP延べ合計 46,569件 × 100 ＝ 10.5%（全体 21,515件に対する重複許容カバー率は 22.8%）">ⓘ</button>
+        </span>
+      </div>
+      <div class="cep-bar-track">
+        <div class="cep-bar-fill" style="width:10.5%;background:#475569;"></div>
+      </div>
+      <div class="cep-sub">
+        <span>エンゲージメント：28,258</span>
+        <span>センチメント：<b class="pos">Pos 3.6%</b> / Neu 96.1% / <b class="neg">Neg 0.2%</b>（ネット +3.4pt）</span>
+      </div>
+    </div><div class="cep-row">
+      <div class="cep-head">
+        <span class="cep-rank">#5</span>
+        <span class="cep-name">補助金・政策・脱炭素・GX</span>
+        <span class="cep-val">4,094件 <strong>(8.8%)</strong>
+          <button type="button" class="info-btn" aria-label="補助金・政策・脱炭素・GX のCEP内シェアの算出方法" data-info-title="補助金・政策・脱炭素・GX のCEP内シェア" data-info-body="算出式：該当CEP言及数 4,094件 ÷ 5CEP延べ合計 46,569件 × 100 ＝ 8.8%（全体 21,515件に対する重複許容カバー率は 19%）">ⓘ</button>
+        </span>
+      </div>
+      <div class="cep-bar-track">
+        <div class="cep-bar-fill" style="width:8.8%;background:#475569;"></div>
+      </div>
+      <div class="cep-sub">
+        <span>エンゲージメント：26,111</span>
+        <span>センチメント：<b class="pos">Pos 28.2%</b> / Neu 71.5% / <b class="neg">Neg 0.3%</b>（ネット +27.9pt）</span>
+      </div>
+    </div></div>
     </div>
 
-    <div class="grid2 eq">
-      <div class="card">
-        <h3>プラットフォーム別内訳</h3>
-        <p class="card-sub">言及が発生している主要SNS・コミュニティ</p>
-        <div class="hbars">
-          <div class="hbar">
-          <div class="hbar-label">X（旧Twitter）</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:100.0%"></div></div>
-          <div class="hbar-val">495 件 (85.5%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">Instagram</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:5.9%"></div></div>
-          <div class="hbar-val">29 件 (5.0%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">YouTube</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:5.1%"></div></div>
-          <div class="hbar-val">25 件 (4.3%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">掲示板・フォーラム</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:4.6%"></div></div>
-          <div class="hbar-val">23 件 (4.0%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">Bluesky</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
-          <div class="hbar-val">5 件 (0.9%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">Pinterest</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
-          <div class="hbar-val">1 件 (0.2%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">WeChat</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
-          <div class="hbar-val">1 件 (0.2%)</div>
-        </div>
-        </div>
-      </div>
-      <div class="card">
-        <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
-        <div class="tags">
-          <span class="tag">初公開</span>
-<span class="tag">軽EV</span>
-<span class="tag">ブランド</span>
-<span class="tag">モデル</span>
-<span class="tag">発売予定</span>
-<span class="tag">合弁会社</span>
-<span class="tag">東京オートサロン</span>
-<span class="tag">国内公道走行確認</span>
-<span class="tag">擬装姿</span>
-<span class="tag">新ブランド</span>
-<span class="tag">国軒高</span>
-        </div>
-      </div>
+    <div class="section-card">
+      <h2>頻出キーフレーズ・ハッシュタグ</h2>
+      <p class="lead">過去90日間の日本語言及から自動抽出された主要文脈キーワードです（懸賞・定型ノイズを除外）。</p>
+      <h3>主要キーフレーズ</h3>
+      <div class="chip-wrap"><span class="kw-chip">電動モビリティ <em>3,029</em></span><span class="kw-chip">連携強化 <em>2,449</em></span><span class="kw-chip">次世代モビリティ <em>2,229</em></span><span class="kw-chip">移動手段 <em>1,590</em></span><span class="kw-chip">各地域 <em>1,497</em></span><span class="kw-chip">成長分野 <em>1,388</em></span><span class="kw-chip">地域産業クラスター <em>1,376</em></span><span class="kw-chip">市町村 <em>1,369</em></span><span class="kw-chip">推進体制 <em>1,361</em></span><span class="kw-chip">関係企業 <em>1,361</em></span></div>
+      <h3>主要ハッシュタグ</h3><div class="chip-wrap"><span class="ht-chip">#電動モビリティ <em>514</em></span><span class="ht-chip">#ev <em>369</em></span><span class="ht-chip">#emt <em>199</em></span><span class="ht-chip">#特定小型原付 <em>171</em></span><span class="ht-chip">#emta <em>166</em></span><span class="ht-chip">#特定小型原動機付自転車 <em>166</em></span><span class="ht-chip">#byd <em>145</em></span><span class="ht-chip">#ロボット <em>133</em></span></div>
     </div>
+  </section>
 
-    <div class="evidence-box">
-      <button type="button" class="evidence-toggle" data-target="social-evidence" aria-expanded="false">
-        <span>根拠と事例を見る（代表的なSNS投稿 5 件）</span>
-        <span class="arrow">▾</span>
-      </button>
-      <div id="social-evidence" class="evidence-list" hidden>
-        <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/10/29 · X（旧Twitter） · 一般ユーザー · ENG 406</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <p class="doc-excerpt">NEWCARは、株式会社EMT（EMTA）が新型軽自動車を来年発売予定で、デザインが判明したと投稿。EMTAはチェリー（奇瑞）やオートバックスセブンなどの合弁会社で、発売当初は中国で生産される。新型車はEVの可能性がある。</p>
-              <a class="doc-link" href="https://x.com/NEWCARinjapan/status/2115606786963394701" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/11/20 · X（旧Twitter） · 一般ユーザー · ENG 362</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <p class="doc-excerpt">株式会社EMT（EMTA）は、新型軽EVの国内公道走行確認を実施した。エムタブランド第1弾モデルは、東京オートサロン2027で世界初公開される予定。</p>
-              <a class="doc-link" href="https://x.com/car_watch/status/2123617858844594371" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/12/22 · X（旧Twitter） · 一般ユーザー · ENG 273</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <p class="doc-excerpt">Car Watchは、株式会社EMTが中国・塩城工場を初公開し、「EMTA」ブランド車両を生産していると報じた。工場では、2027年発売予定の新型軽EVが擬装姿で公開された。 #EMTA #軽EV #東京オートサロン</p>
-              <a class="doc-link" href="https://x.com/car_watch/status/2135465434619273559" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/10/29 · YouTube · 一般ユーザー · ENG 208</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">【BYDラッコ戦々恐々か】EMTA新型軽EVの意匠判明、スーパーハイト×スライドドアで2027年発売へ／航続300km超・実質200万円級でe Sky&amp;ラッコと直接対決</div>
-              <p class="doc-excerpt">EVネイティブは、株式会社EMT（EMTA）が2027年に発売予定の新型軽EVを紹介。スーパーハイト型の車体とスライドドアを採用し、航続距離300km超、実質200万円級を目指すとされ、スズキe SkyやBYDラッコと競合する見込みです。</p>
-              <a class="doc-link" href="https://www.youtube.com/watch?v=QixtbaNogmw" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/11/04 · X（旧Twitter） · 一般ユーザー · ENG 171</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <p class="doc-excerpt">株式会社EMT（EMTA）は「東京オートサロン2027」で、ブランド第一弾となる軽EVを世界初公開すると発表した。</p>
-              <a class="doc-link" href="https://x.com/car_watch/status/2117808820751938046" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
+  
+
+  <section id="tab-ev" class="tab-panel" role="tabpanel">
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>注目ニュース記事・SNS投稿（実リンク＆プレビュー）</h2>
+        <span class="pill-tag">クリックで元ページを表示</span>
+      </div>
+      <p class="lead">Meltwaterで取得した過去90日間の高リーチ記事・高エンゲージメントSNS投稿です。タイトルまたは「元の記事／投稿を開く」から実ページを確認できます（個人アカウントは「一般ユーザー」表記で匿名化）。</p>
+      <div class="filter-row">
+        <button type="button" class="filter-btn active" data-filter="all">すべて（12）</button>
+        <button type="button" class="filter-btn" data-filter="news">ニュース記事（6）</button>
+        <button type="button" class="filter-btn" data-filter="social">SNS投稿（6）</button>
+      </div>
+      <div class="ev-grid">
+        <article class="ev-card" data-kind="news">
+      <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260926-10275240-abemav-000-1-view.jpg?exp=10800" alt="飲酒の“モペット”取り締まり 警視庁「交通ルールの徹底を」" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/26</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/3df9366ea627a008473e3b2e75d018ea81f9e2c8" target="_blank" rel="noopener">飲酒の“モペット”取り締まり 警視庁「交通ルールの徹底を」</a></h4>
+        <p class="ev-snippet">東京・豊島区で、警視庁が電動モビリティや自転車の取り締まりを実施しました。きのうからきょう未明にかけて、飲酒運転の自転車男性2人と、無免許でモペットを運転していた男性を取り締まりました。警視庁は、若者が夜間の飲酒後に事故を起こすケースが多いとして、交通ルールの徹底を呼びかけていま</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/3df9366ea627a008473e3b2e75d018ea81f9e2c8" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="news">
+      <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261005-00000016-rps-000-1-view.jpg?exp=10800" alt="変形電動モビリティ「BestShape Go」、日本ケアリフトサービスが参考出品" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/05</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/41d9498186fc24934e3e9b5256ae903f11d487f9" target="_blank" rel="noopener">変形電動モビリティ「BestShape Go」、日本ケアリフトサービスが参考出品へ…国際福祉機器展2026</a></h4>
+        <p class="ev-snippet">日本ケアリフトサービス（JCLS）は、2026年10月7～9日に東京ビッグサイトで開催される「H.C.R.2026」に出展する。浴室やトイレを想定した移乗体験エリアを新設し、介護リフトを使った移乗を試せる。変形電動モビリティ「BestShape Go」も参考出品し、車いすと歩行器</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/41d9498186fc24934e3e9b5256ae903f11d487f9" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="news">
+      <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261005-01642365-motorfan-000-1-view.jpg?exp=10800" alt="スズキの多目的電動台車「MITRA」が現場を変える!? 実機デモンストレーション" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/05</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/68d58a45bfc92a7f9fcb763517c9607af5922bdd" target="_blank" rel="noopener">スズキの多目的電動台車「MITRA」が現場を変える!? 実機デモンストレーションを『第3回ハマロボ展』でチェック！</a></h4>
+        <p class="ev-snippet">スズキは、2026年10月15日・16日に浜松市のアクトシティ浜松で開催される「第3回ハマロボ展2026」に出展する。ブースでは多目的電動台車「MITRA」の実機展示やデモ、パートナー企業の活用事例を紹介する。物流・農業・土木建設などの課題解決を目指すMITRAを通じ、ロボット開</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/68d58a45bfc92a7f9fcb763517c9607af5922bdd" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="news">
+      <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260928-00010000-parkblog-000-1-view.jpg?exp=10800" alt="日産、新型「ピクソ」発表！ ルノー・トゥインゴがベースの欧州向け小型EV、航続距" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/28</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/8392bdc623d3e5253c9e75d4dfad4cc88dd10833" target="_blank" rel="noopener">日産、新型「ピクソ」発表！ ルノー・トゥインゴがベースの欧州向け小型EV、航続距離は259km【新車ニュース】</a></h4>
+        <p class="ev-snippet">日産は欧州の都市向け小型EV「ピクソ」を発表した。全長3796mmの4人乗りで、60kWモーターと27.5kWh電池を搭載し、WLTP航続距離は最大259km（認証前の参考値）。急速充電は最大50kWで、15～80％を約28分で充電でき、V2Lにも対応する。ルノーとの協業で開発し</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/8392bdc623d3e5253c9e75d4dfad4cc88dd10833" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="news">
+      <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260930-00010007-wbikeplus-000-1-view.jpg?exp=10800" alt="CNチャレンジGSX-Rも！ スズキが10年先を見据えた「技術戦略2026」を発" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/30</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/9239183adbab9d75e3afd01b60f0a11cc7ced978" target="_blank" rel="noopener">CNチャレンジGSX-Rも！ スズキが10年先を見据えた「技術戦略2026」を発表</a></h4>
+        <p class="ev-snippet">スズキは2026年9月25日、鈴木社長と加藤副社長が登壇し、10年先を見据えた「技術戦略2026」を発表した。展示では「2026チームスズキCNチャレンジGSX-R1000R」やビクトリスのCNG・CBG仕様車のほか、シリーズハイブリッド、新型ハイブリッド、直噴ターボエンジンを公</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/9239183adbab9d75e3afd01b60f0a11cc7ced978" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="news">
+      <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261006-01121628-kurumans-000-1-view.jpg?exp=10800" alt="スズキ新型「eスカイ」発表 スズキ初の「軽乗用EV」212万円から" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/06</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/a7ada9cd5c416c48237f0f20f510dab58898ba9d" target="_blank" rel="noopener">スズキ新型「eスカイ」発表 スズキ初の「軽乗用EV」212万円から</a></h4>
+        <p class="ev-snippet">スズキは初の軽乗用EV「e SKY」を発表し、2026年11月16日に発売します。価格は212万円からで、月間販売目標は1000台です。EV専用プラットフォームを採用し、扱いやすい車体サイズと最小回転半径4.4mを実現。静粛性やスムーズな加速に加え、10.1インチディスプレイオー</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/a7ada9cd5c416c48237f0f20f510dab58898ba9d" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article>
+        <article class="ev-card" data-kind="social">
+      <div class="card-thumb"><img src="https://video.twimg.com/amplify_video/2122654073954746368/vid/avc1/1280x720/fz3KB8Jd_xGMud0h.mp4" alt="【お知らせ】 １１月１７日（現地時間）、高市総理は、ＡＺＥＣ首脳会合に出席しまし" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/11/17</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://x.com/kantei/status/2122657702262480896" target="_blank" rel="noopener">【お知らせ】 １１月１７日（現地時間）、高市総理は、ＡＺＥＣ首脳会合に出席しました。 ※冒頭発言要旨（速報版、仮訳） （高市総理）  ただいまから、第４回ＡＺＥＣ首脳会合を開催…</a></h4>
+        <p class="ev-snippet">【お知らせ】 １１月１７日（現地時間）、高市総理は、ＡＺＥＣ首脳会合に出席しました。 ※冒頭発言要旨（速報版、仮訳） （高市総理）  ただいまから、第４回ＡＺＥＣ首脳会合を開催いたします。  共同議長のマルコス大統領はじめ、御出席の各国首脳の皆様の御協力に感謝します。  東ティモール、インド、韓国の今次会合への参加を心</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：9,631</span>
+          <a class="ev-link" href="https://x.com/kantei/status/2122657702262480896" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="social">
+      <div class="card-thumb"><img src="https://pbs.twimg.com/media/HV3s_kUaIAIb9e_.jpg" alt="本日、第8回「地域未来戦略関係副大臣等会議」に出席し、『地域未来戦略』に関する報" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/10/30</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://x.com/takaichi_sanae/status/2116107994635338080" target="_blank" rel="noopener">本日、第8回「地域未来戦略関係副大臣等会議」に出席し、『地域未来戦略』に関する報告を受けました。 会議では、14人の知事や市町村長の皆様から、各地域の特色を活かした大変意欲的な…</a></h4>
+        <p class="ev-snippet">本日、第8回「地域未来戦略関係副大臣等会議」に出席し、『地域未来戦略』に関する報告を受けました。 会議では、14人の知事や市町村長の皆様から、各地域の特色を活かした大変意欲的な『地域産業クラスター計画』や『地場産業成長プラン』をご説明いただきました。 誠にありがとうございました。 ※今回ご説明いただいた、秋田県・福島県</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：8,769</span>
+          <a class="ev-link" href="https://x.com/takaichi_sanae/status/2116107994635338080" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="social">
+      <div class="card-thumb"><img src="https://video.twimg.com/amplify_video/2116124972464959489/vid/avc1/1280x720/ZmX8SWw1Zcmk4PpF.mp4" alt="【お知らせ】 本日（１０月３０日）、高市総理は、第８回地域未来戦略に関する関係副" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/10/30</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://x.com/kantei/status/2116125025204080864" target="_blank" rel="noopener">【お知らせ】 本日（１０月３０日）、高市総理は、第８回地域未来戦略に関する関係副大臣会議・地域未来戦略に関する総理報告に出席しました。 ※高市総理発言要旨（速報版）  本日は、…</a></h4>
+        <p class="ev-snippet">【お知らせ】 本日（１０月３０日）、高市総理は、第８回地域未来戦略に関する関係副大臣会議・地域未来戦略に関する総理報告に出席しました。 ※高市総理発言要旨（速報版）  本日は、知事、市町村長の皆様から、各地域の特色や強みを活かした、大変意欲的な『地域産業クラスター計画』や、また『地場産業成長プラン』をご説明をいただき、</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：5,019</span>
+          <a class="ev-link" href="https://x.com/kantei/status/2116125025204080864" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="social">
+      <div class="card-thumb"><img src="https://pbs.twimg.com/media/HX4BN3sXYAEQNZY.jpg" alt="「エルグランド」が2026-2027日本自動車殿堂で「カーオブザイヤー」を受賞�" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/11/24</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://x.com/NissanGlobal/status/2125137421557772321" target="_blank" rel="noopener">「エルグランド」が2026-2027日本自動車殿堂で「カーオブザイヤー」を受賞🎉 あわせて「日産リーフ」が「カーデザインオブザイヤー」、「日産スカイラインGT-R」（BNR3…</a></h4>
+        <p class="ev-snippet">「エルグランド」が2026-2027日本自動車殿堂で「カーオブザイヤー」を受賞🎉 あわせて「日産リーフ」が「カーデザインオブザイヤー」、「日産スカイラインGT-R」（BNR32型）が歴史遺産車に選定されました。 🏆「エルグランド」 第3世代「e-POWER」や電動駆動4輪制御技術「e-4ORCE」などが高く評価され</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：4,748</span>
+          <a class="ev-link" href="https://x.com/NissanGlobal/status/2125137421557772321" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="social">
+      <div class="card-thumb"><img src="https://pbs.twimg.com/media/HXVQe0Ja0AAVM6U.jpg" alt="QT @kantei: おるね https://t.co/2pg97FWqez " loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/11/17</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://x.com/ashitawawatashi/status/2122691294678155352" target="_blank" rel="noopener">QT @kantei: おるね https://t.co/2pg97FWqez https://t.co/pSEYdFQ8NQ ; 【お知らせ】 １１月１７日（現地時間）、高市…</a></h4>
+        <p class="ev-snippet">QT @kantei: おるね https://t.co/2pg97FWqez https://t.co/pSEYdFQ8NQ ; 【お知らせ】 １１月１７日（現地時間）、高市総理は、ＡＺＥＣ首脳会合に出席しました。 ※冒頭発言要旨（速報版、仮訳） （高市総理）  ただいまから、第４回ＡＺＥＣ首脳会合を開催いたします。</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：2,709</span>
+          <a class="ev-link" href="https://x.com/ashitawawatashi/status/2122691294678155352" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="social">
+      <div class="card-thumb"><img src="https://scontent-ams4-1.cdninstagram.com/v/t51.82787-15/861215668_1137112998770481_786434732075401374_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=107&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=H1HJUbhQd98Q7kNvwGaYJS6&amp;_nc_oc=AdqK10--gFhSKT41IaDFxv4-dFnQMGtMZ9_Ye4CXNFdjbsBtmzspgXn_3al-kWxYHiQ&amp;_nc_zt=23&amp;_nc_ht=scontent-ams4-1.cdninstagram.com&amp;edm=AL-3X8kEAAAA&amp;_nc_gid=_MVkcfjuecDb2KN1g3b-Eg&amp;_nc_tpa=Q5bMBQLRcjHKuNCJ6HPfuFeGjCX3MxqLlr2FQDGN1kWYQbdSygxQB3QQTVRb7qtDJqTLMPoaIII7PX8cDg&amp;oh=00_AQSbEtJ10dFDZbg8l4_wbxrHRKguM_D5TcYWGYNy1xamNw&amp;oe=6AEE24A8" alt="＼今まで泊まった中でNo.1✨オールインクルーシブ宿／ 行きたくなったら 「保存" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/11/01</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://www.instagram.com/reel/DfMVXzthAqv/" target="_blank" rel="noopener">＼今まで泊まった中でNo.1✨オールインクルーシブ宿／ 行きたくなったら 「保存」して「シェア」で教えてあげてね♡ 日本トップレベルの旅行情報を 発信しているショーマン夫婦です…</a></h4>
+        <p class="ev-snippet">＼今まで泊まった中でNo.1✨オールインクルーシブ宿／ 行きたくなったら 「保存」して「シェア」で教えてあげてね♡ 日本トップレベルの旅行情報を 発信しているショーマン夫婦です → shoman_realtabi 𓏸𓈒𓂃𓂃𓂃✈ 今回は記念日にピッタリな 全室スイート×オールインクルーシブ宿を紹介🌊 とにかく</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：2,121</span>
+          <a class="ev-link" href="https://www.instagram.com/reel/DfMVXzthAqv/" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article>
       </div>
     </div>
   </section>
 
-  <!-- TAB 3: MCP & Q1 ACTIONS -->
-  <section id="panel-mcp" class="panel" role="tabpanel" aria-labelledby="tab-mcp" hidden>
-    <div class="card" style="margin-bottom:18px">
-      <h2>Meltwater MCP × Claude / ChatGPT で今すぐ試せる3つの質問</h2>
-      <p class="card-sub">Meltwater MCPを普段お使いのClaudeやChatGPTに接続すると、以下のような自然言語の質問からリアルタイムに報道・SNS分析や競合比較を引き出せます。</p>
-      <div class="prompt-list">
-        <div class="prompt-card">
-          <div class="prompt-head">
-            <span class="prompt-num">質問 1　<span class="dept-tag">【広報・PR部向け】</span></span>
-            <button type="button" class="copy-btn" data-copy="東京オートサロン2027でのEMTA軽EV初公開に向けて、2026年12月の販売店調印式・塩城工場公開に関する国内報道の論調を、ポジティブ・中立・懸念の観点で整理し、主要見出しを挙げて。">質問をコピー</button>
-          </div>
-          <p class="prompt-text">東京オートサロン2027でのEMTA軽EV初公開に向けて、2026年12月の販売店調印式・塩城工場公開に関する国内報道の論調を、ポジティブ・中立・懸念の観点で整理し、主要見出しを挙げて。</p>
-        </div>
-<div class="prompt-card">
-          <div class="prompt-head">
-            <span class="prompt-num">質問 2　<span class="dept-tag">【ブランドマーケ向け】</span></span>
-            <button type="button" class="copy-btn" data-copy="EMTAの新型軽EVと、BYDラッコ・スズキ eスカイ・日産サクラなど軽EV競合を比較したSNS投稿を抽出し、デザイン・価格・航続距離・スライドドアのどの点が評価または懸念されているか教えて。">質問をコピー</button>
-          </div>
-          <p class="prompt-text">EMTAの新型軽EVと、BYDラッコ・スズキ eスカイ・日産サクラなど軽EV競合を比較したSNS投稿を抽出し、デザイン・価格・航続距離・スライドドアのどの点が評価または懸念されているか教えて。</p>
-        </div>
-<div class="prompt-card">
-          <div class="prompt-head">
-            <span class="prompt-num">質問 3　<span class="dept-tag">【販売店開拓・リスク管理向け】</span></span>
-            <button type="button" class="copy-btn" data-copy="EMTAやEMTについて「中国製」「合弁」「品質」に触れた国内SNS投稿・報道を過去90日間から抽出し、販売店向け説明で先回りすべき懸念点を優先度順にまとめて。">質問をコピー</button>
-          </div>
-          <p class="prompt-text">EMTAやEMTについて「中国製」「合弁」「品質」に触れた国内SNS投稿・報道を過去90日間から抽出し、販売店向け説明で先回りすべき懸念点を優先度順にまとめて。</p>
-        </div>
+  <section id="tab-act" class="tab-panel" role="tabpanel">
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>マーケティング・事業開発部向け Q1実行アクション</h2>
+        <span class="pill-tag">明日から動ける打ち手</span>
       </div>
+      <div class="action-grid">
+    <div class="action-card">
+      <div class="action-num">ACTION 01</div>
+      <div class="action-timing">1月〜Q1</div>
+      <h4>「法規準拠・安全性・実用コスト」を前面に出した信頼構築型PRリリース</h4>
+      <p>モペット取り締まり等の報道で消費者が安全面を注視する今こそ、車検・保険・安全装備・充電コスト試算を明確に打ち出した解説記事・プレスリリースで自動車／経済メディアの信頼を獲得します。</p>
+      <div class="action-kpi">想定KPI：自動車・経済専門メディア掲載数増加</div>
+    </div>
+  
+    <div class="action-card">
+      <div class="action-num">ACTION 02</div>
+      <div class="action-timing">Q1（新年度予算期）</div>
+      <h4>法人フリート・自治体向け「実証実験・脱炭素補助金」ホワイトペーパー展開</h4>
+      <p>自治体の新年度予算・企業のGX投資検討期に合わせ、充電インフラや商用EV導入のTCO（総保有コスト）比較データを発信し、B2Bリード獲得とパートナー提携を加速します。</p>
+      <div class="action-kpi">想定KPI：企業連携・実証実験CEPでの露出拡大</div>
+    </div>
+  
+    <div class="action-card">
+      <div class="action-num">ACTION 03</div>
+      <div class="action-timing">継続運用</div>
+      <h4>EV購入検討者の不安（航続距離・充電網）に答えるSNS実走検証コンテンツ</h4>
+      <p>SNS上で繰り返されるEVへの懸念（冬場の電費・充電待ち）に対し、実走行データとオーナー体験談を動画・記事で公開し、検討層の心理的ハードルを下げます。</p>
+      <div class="action-kpi">想定KPI：EV普及CEPのポジティブ比率 +5pt</div>
+    </div>
+  </div>
     </div>
 
-    <div class="card" style="margin-bottom:18px" id="dept-q1">
-      <h2>想定活用部門別・Q1活用ポイント</h2>
-      <p class="card-sub">EV・新興モビリティの直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
-      <div class="dept-grid">
-        <div class="dept-card">
-          <div class="dept-name">広報・PR部門</div>
-          <p>東京オートサロン2027（1/15〜17）での第一弾モデル初公開を軸に、販売店調印式・塩城工場公開の報道がどの媒体へ波及したかを追い、「日本市場向け」「日本品質」のメッセージがどう受け止められたかを検証する。</p>
-        </div>
-        <div class="dept-card">
-          <div class="dept-name">ブランドマーケティング部門</div>
-          <p>SNS上の「BYDラッコ」「スズキ eスカイ」など軽EV競合との比較投稿を定点観測し、デザイン・価格・航続距離のどの軸で比較されているかを整理してローンチ訴求に反映する。</p>
-        </div>
-        <div class="dept-card">
-          <div class="dept-name">販売店開拓・リスク管理部門</div>
-          <p>「中国製EV」「合弁会社」に関する懸念コメントや誤情報の初動を検知し、販売店パートナー向けの説明資料・想定問答を事前に整備する。</p>
-        </div>
-        </div>
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>Meltwater MCP ライブデモ用プロンプト 3選</h2>
+        <span class="pill-tag">ワンクリックコピー</span>
+      </div>
+      <p class="lead">以下のプロンプトをそのままMeltwater MCPに投入することで、週次レポーティングや競合・キャンペーン深掘りを即座に再現できます。</p>
+      <div class="prompt-grid">
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-badge">事業開発・PR</span>
+        <button type="button" class="copy-btn" data-copy-idx="0">プロンプトをコピー</button>
+      </div>
+      <h4>日本市場における小型EV・電動モビリティの最新ニュース＆規制動向まとめ</h4>
+      <pre class="prompt-text" id="prompt-0">過去90日間の国内ニュースから「電動モビリティ」「小型EV」「次世代モビリティ」「充電インフラ」に関する主要記事トップ10を抽出し、法規制・補助金・自治体実証の3観点で整理してください。</pre>
     </div>
-
-    <div class="grid2 eq">
-      <div class="card">
-        <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
-        <ul class="takeaways">
-          <li>東京オートサロン2027（1月）での第一弾モデル初公開後1〜2週間の報道量と、SNSでのデザイン・価格への反応</li>
-<li>来春発売に向けた予約・販売店情報の公開時に出る「中国製」「品質」への懸念コメントの推移</li>
-<li>競合の軽EV（BYDラッコ、スズキ eスカイ、日産サクラ等）の価格改定・新型投入と比較文脈の変化</li>
-</ul>
+  
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-badge">マーケティング</span>
+        <button type="button" class="copy-btn" data-copy-idx="1">プロンプトをコピー</button>
       </div>
-      <div class="card method-box">
-        <h3>調査方法と出典</h3>
-        <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
-        <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
-        <code>(&quot;株式会社EMT&quot; OR &quot;EMTA&quot; AND (&quot;自動車&quot; OR &quot;EV&quot; OR &quot;エムタ&quot; OR &quot;モビリティ&quot; OR &quot;車&quot;)) OR (&quot;株式会社EMT&quot;)</code>
-        <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
+      <h4>生活者がSNSで語る「EV・電動モビリティ購入をためらう理由」ランキング</h4>
+      <pre class="prompt-text" id="prompt-1">過去90日間の日本語SNSからEV・電動モビリティに関する懸念・疑問投稿を分析し、価格・充電インフラ・航続距離・安全性・リセールの各項目で不満比重を整理してください。</pre>
+    </div>
+  
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-badge">法人営業企画</span>
+        <button type="button" class="copy-btn" data-copy-idx="2">プロンプトをコピー</button>
       </div>
+      <h4>法人向け商用EV・ラストワンマイル導入事例のメディア掲載トレンド</h4>
+      <pre class="prompt-text" id="prompt-2">過去90日間のニュース記事から物流・自治体・企業による商用EV・電動モビリティ導入事例を抽出し、導入の決め手として報じられているキーワードを上位5つ挙げてください。</pre>
+    </div>
+  </div>
     </div>
   </section>
-
-  <footer class="footer">
-    <span>データ：Meltwater（集計日：2026年12月24日）</span>
-    <span>株式会社EMT 様向けサンプルレポート</span>
-  </footer>
 </main>
 
-<div class="popover" id="kpi-popover" role="dialog" aria-modal="false" aria-hidden="true">
-  <div class="popover-head">
-    <span class="popover-title" id="pop-title"></span>
-    <button type="button" class="popover-close" id="pop-close" aria-label="閉じる">×</button>
+<footer>
+  <div class="footer-card">
+    <h3>今後の注目点</h3>
+    <ul><li>2027年度（新年度）のCEV補助金・自治体EV導入支援策の発表タイミングと報道トーンの変化。</li><li>海外EVメーカー（BYD・テスラ等）および国内軽EVの新モデル投入に伴う市場センチメントの推移。</li></ul>
+    <h3>調査方法と出典</h3>
+    <p>対象期間：2026/09/21 〜 2026/12/24（過去90日間）／対象言語：日本語／集計ソース：Meltwater General Index（ニュース・SNS・ブログ等）。すべての数値・ピーク週・感情比率・記事URLはMeltwater MCPのリアルタイム集計結果から直接生成しています。</p>
+    <div class="query-box">クエリ定義：(&quot;株式会社EMT&quot; OR (&quot;EMT&quot; AND (&quot;EV&quot; OR &quot;電気自動車&quot; OR &quot;電動&quot; OR &quot;モビリティ&quot; OR &quot;自動運転&quot; OR &quot;充電&quot; OR &quot;バッテリー&quot; OR &quot;自動車&quot;)) OR &quot;電動モビリティ&quot; OR &quot;次世代モビリティ&quot;)</div>
+    <p style="margin:0;font-weight:700;color:#0b2545;">データ：Meltwater</p>
   </div>
-  <dl>
-    <div><dt>算出式</dt><dd id="pop-formula"></dd></div>
-    <div><dt>集計期間</dt><dd id="pop-period"></dd></div>
-    <div><dt>データ範囲</dt><dd id="pop-scope"></dd></div>
-    <div><dt>検索クエリ</dt><dd><code id="pop-query"></code></dd></div>
-  </dl>
+</footer>
+
+<div class="chart-tooltip" id="chartTooltip"></div>
+
+<div class="popover-backdrop" id="infoPopover" role="dialog" aria-modal="true">
+  <div class="popover-box">
+    <h4 id="infoTitle">算出方法</h4>
+    <p id="infoBody"></p>
+    <button type="button" class="popover-close" id="infoClose">閉じる</button>
+  </div>
 </div>
 
 <script>
 (function() {
-  var DATA = {"company_ja": "株式会社EMT", "company_en": "EMT Inc. / EMTA", "palette": {"primary": "#007A87", "secondary": "#111827", "accent": "#06B6D4", "tint": "#ECFEFF"}, "media_series": [{"date": "2026-09-21", "count": 1}, {"date": "2026-09-28", "count": 2}, {"date": "2026-10-05", "count": 5}, {"date": "2026-10-12", "count": 8}, {"date": "2026-10-19", "count": 3}, {"date": "2026-10-26", "count": 7}, {"date": "2026-11-02", "count": 51}, {"date": "2026-11-09", "count": 2}, {"date": "2026-11-16", "count": 53}, {"date": "2026-11-23", "count": 8}, {"date": "2026-11-30", "count": 17}, {"date": "2026-12-07", "count": 30}, {"date": "2026-12-14", "count": 12}, {"date": "2026-12-21", "count": 81}], "social_series": [{"date": "2026-09-21", "count": 0}, {"date": "2026-09-28", "count": 4}, {"date": "2026-10-05", "count": 7}, {"date": "2026-10-12", "count": 6}, {"date": "2026-10-19", "count": 4}, {"date": "2026-10-26", "count": 134}, {"date": "2026-11-02", "count": 114}, {"date": "2026-11-09", "count": 10}, {"date": "2026-11-16", "count": 99}, {"date": "2026-11-23", "count": 19}, {"date": "2026-11-30", "count": 22}, {"date": "2026-12-07", "count": 22}, {"date": "2026-12-14", "count": 45}, {"date": "2026-12-21", "count": 93}], "media_peak": {"date": "2026-12-21", "count": 81}, "social_peak": {"date": "2026-10-26", "count": 134}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 280 件（14週平均 20 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "(\"株式会社EMT\" OR \"EMTA\" AND (\"自動車\" OR \"EV\" OR \"エムタ\" OR \"モビリティ\" OR \"車\")) OR (\"株式会社EMT\")"}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 579 件（X（旧Twitter）構成比 85.5%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "(\"株式会社EMT\" OR \"EMTA\" AND (\"自動車\" OR \"EV\" OR \"エムタ\" OR \"モビリティ\" OR \"車\")) OR (\"株式会社EMT\")"}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（13 件） ÷ センチメント判定済みSNS投稿数（580 件 ＝ ポジティブ 13 ＋ ニュートラル 556 ＋ ネガティブ 11） × 100 = 2.2%（参考：ネガティブ 11 件 ÷ 580 件 = 1.9%。SNS総投稿数は 579 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "(\"株式会社EMT\" OR \"EMTA\" AND (\"自動車\" OR \"EV\" OR \"エムタ\" OR \"モビリティ\" OR \"車\")) OR (\"株式会社EMT\")"}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（280 件・32.6%） + SNS投稿（579 件・67.4%） = 合計 859 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "(\"株式会社EMT\" OR \"EMTA\" AND (\"自動車\" OR \"EV\" OR \"エムタ\" OR \"モビリティ\" OR \"車\")) OR (\"株式会社EMT\")"}}};
-
   // Tabs
-  var tabs = document.querySelectorAll(".tab");
-  var panels = document.querySelectorAll(".panel");
-  function activateTab(tabEl) {
-    tabs.forEach(function(t) {
-      var selected = t === tabEl;
-      t.setAttribute("aria-selected", selected ? "true" : "false");
-    });
-    var targetId = tabEl.getAttribute("aria-controls");
-    panels.forEach(function(p) {
-      if (p.id === targetId) { p.removeAttribute("hidden"); }
-      else { p.setAttribute("hidden", ""); }
-    });
-  }
-  tabs.forEach(function(t) {
-    t.addEventListener("click", function() { activateTab(t); });
-  });
-
-  // Evidence toggles
-  document.querySelectorAll(".evidence-toggle").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      var el = document.getElementById(btn.getAttribute("data-target"));
-      var expanded = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", expanded ? "false" : "true");
-      if (expanded) { el.setAttribute("hidden", ""); }
-      else { el.removeAttribute("hidden"); }
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = btn.getAttribute('data-tab');
+      tabBtns.forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      panels.forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      var el = document.getElementById(target);
+      if (el) el.classList.add('active');
     });
   });
 
-  // Copy MCP prompt buttons
-  document.querySelectorAll(".copy-btn").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      var txt = btn.getAttribute("data-copy") || "";
+  // Evidence filter
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('.ev-card');
+  filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var f = btn.getAttribute('data-filter');
+      filterBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      cards.forEach(function(c) {
+        c.style.display = (f === 'all' || c.getAttribute('data-kind') === f) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // Info popovers
+  var pop = document.getElementById('infoPopover');
+  var popTitle = document.getElementById('infoTitle');
+  var popBody = document.getElementById('infoBody');
+  var popClose = document.getElementById('infoClose');
+  document.querySelectorAll('.info-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      popTitle.textContent = btn.getAttribute('data-info-title') || '算出方法';
+      popBody.textContent = btn.getAttribute('data-info-body') || '';
+      pop.classList.add('open');
+    });
+  });
+  function closePop() { pop.classList.remove('open'); }
+  popClose.addEventListener('click', closePop);
+  pop.addEventListener('click', function(e) { if (e.target === pop) closePop(); });
+
+  // SVG hover tooltips
+  var tip = document.getElementById('chartTooltip');
+  document.querySelectorAll('.chart-bar').forEach(function(g) {
+    g.addEventListener('mouseenter', function() {
+      tip.textContent = g.getAttribute('data-tip') || '';
+      tip.style.display = 'block';
+    });
+    g.addEventListener('mousemove', function(e) {
+      tip.style.left = Math.min(window.innerWidth - 330, e.clientX + 14) + 'px';
+      tip.style.top = Math.max(10, e.clientY - 38) + 'px';
+    });
+    g.addEventListener('mouseleave', function() { tip.style.display = 'none'; });
+  });
+
+  // Prompt copy
+  document.querySelectorAll('.copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var idx = btn.getAttribute('data-copy-idx');
+      var pre = document.getElementById('prompt-' + idx);
+      if (!pre) return;
+      var text = pre.textContent || '';
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          var prev = btn.textContent;
-          btn.textContent = "コピー済み";
-          setTimeout(function() { btn.textContent = prev; }, 1600);
+        navigator.clipboard.writeText(text).then(function() {
+          btn.textContent = 'コピーしました ✓';
+          setTimeout(function() { btn.textContent = 'プロンプトをコピー'; }, 1800);
         });
       }
     });
   });
-
-  // KPI Info Popover
-  var pop = document.getElementById("kpi-popover");
-  var activeBtn = null;
-  function closePop() {
-    pop.classList.remove("open");
-    pop.setAttribute("aria-hidden", "true");
-    if (activeBtn) { activeBtn.setAttribute("aria-expanded", "false"); activeBtn = null; }
-  }
-  document.querySelectorAll(".info-btn").forEach(function(btn) {
-    btn.addEventListener("click", function(e) {
-      e.stopPropagation();
-      var key = btn.getAttribute("data-pop");
-      if (activeBtn === btn) { closePop(); return; }
-      closePop();
-      var info = DATA.popovers[key];
-      if (!info) return;
-      document.getElementById("pop-title").textContent = info.title;
-      document.getElementById("pop-formula").textContent = info.formula;
-      document.getElementById("pop-period").textContent = info.period;
-      document.getElementById("pop-scope").textContent = info.scope;
-      document.getElementById("pop-query").textContent = info.query;
-      pop.classList.add("open");
-      pop.setAttribute("aria-hidden", "false");
-      btn.setAttribute("aria-expanded", "true");
-      activeBtn = btn;
-
-      var rect = btn.getBoundingClientRect();
-      var pw = pop.offsetWidth || 360;
-      var ph = pop.offsetHeight || 220;
-      var left = Math.min(Math.max(16, rect.left - pw / 2 + 11), window.innerWidth - pw - 16);
-      var top = rect.bottom + 10;
-      if (top + ph > window.innerHeight - 12) { top = Math.max(12, rect.top - ph - 10); }
-      pop.style.left = left + "px";
-      pop.style.top = top + "px";
-    });
-  });
-  document.getElementById("pop-close").addEventListener("click", closePop);
-  document.addEventListener("click", function(e) {
-    if (pop.classList.contains("open") && !pop.contains(e.target)) closePop();
-  });
-  document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") closePop();
-  });
-
-  // Interactive SVG Bar Chart Renderer
-  function renderBarChart(svgId, tipId, wrapId, series, peakDate, barColor, peakColor) {
-    var svg = document.getElementById(svgId);
-    var tip = document.getElementById(tipId);
-    var wrap = document.getElementById(wrapId);
-    if (!svg || !series || !series.length) return;
-
-    var W = 640, H = 240, padL = 48, padR = 16, padT = 22, padB = 36;
-    var cw = W - padL - padR, ch = H - padT - padB;
-    var maxV = Math.max.apply(null, series.map(function(d) { return d.count; }).concat([1]));
-    var avgV = series.reduce(function(a, b) { return a + b.count; }, 0) / series.length;
-    var ns = "http://www.w3.org/2000/svg";
-
-    function el(tag, attrs, parent) {
-      var node = document.createElementNS(ns, tag);
-      for (var k in attrs) node.setAttribute(k, attrs[k]);
-      if (parent) parent.appendChild(node);
-      return node;
-    }
-
-    // Grid lines (4 steps)
-    for (var g = 0; g <= 4; g++) {
-      var val = Math.round((maxV / 4) * g);
-      var y = padT + ch - (ch * g / 4);
-      el("line", { x1: padL, y1: y, x2: W - padR, y2: y, stroke: "#E5E7EB", "stroke-width": 1 }, svg);
-      var lbl = el("text", { x: padL - 6, y: y + 4, "text-anchor": "end", "font-size": 10.5, fill: "#64748B" }, svg);
-      lbl.textContent = val >= 10000 ? (val / 1000).toFixed(0) + "k" : val.toLocaleString();
-    }
-
-    // Average line
-    var avgY = padT + ch - (avgV / maxV) * ch;
-    el("line", { x1: padL, y1: avgY, x2: W - padR, y2: avgY, stroke: "#94A3B8", "stroke-width": 1.2, "stroke-dasharray": "4,4" }, svg);
-
-    // Bars
-    var step = cw / series.length;
-    var bw = Math.max(10, Math.min(32, step * 0.62));
-    series.forEach(function(d, idx) {
-      var bh = Math.max(2, (d.count / maxV) * ch);
-      var x = padL + idx * step + (step - bw) / 2;
-      var y = padT + ch - bh;
-      var isPeak = d.date === peakDate;
-      var rect = el("rect", {
-        x: x, y: y, width: bw, height: bh, rx: 3,
-        fill: isPeak ? peakColor : barColor,
-        opacity: isPeak ? "1" : "0.84",
-        style: "cursor:pointer;transition:opacity .12s"
-      }, svg);
-
-      function showTip(evt) {
-        rect.setAttribute("opacity", "1");
-        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
-        var wr = wrap.getBoundingClientRect();
-        var rr = rect.getBoundingClientRect();
-        tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
-        tip.style.top = (rr.top - wr.top) + "px";
-        tip.classList.add("show");
-      }
-      function hideTip() {
-        rect.setAttribute("opacity", isPeak ? "1" : "0.84");
-        tip.classList.remove("show");
-      }
-      rect.addEventListener("mouseenter", showTip);
-      rect.addEventListener("click", showTip);
-      rect.addEventListener("mouseleave", hideTip);
-
-      // X-axis labels (every 2nd week)
-      if (idx % 2 === 0 || idx === series.length - 1) {
-        var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
-      }
-    });
-  }
-
-  renderBarChart("media-svg", "media-tip", "media-chart-wrap", DATA.media_series, DATA.media_peak.date, DATA.palette.primary, DATA.palette.accent);
-  renderBarChart("social-svg", "social-tip", "social-chart-wrap", DATA.social_series, DATA.social_peak.date, DATA.palette.secondary, DATA.palette.accent);
 })();
 </script>
 </body>

@@ -1,251 +1,777 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>株式会社メガネトップ（眼鏡市場） | Meltwater MCP メディア＆ソーシャル分析サンプル</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>眼鏡市場（メガネトップ）QRO×SixTONES爆発＆AIグラス・店舗CX分析｜株式会社メガネトップ（眼鏡市場）</title>
 <style>
-:root { --primary:#004B93; --secondary:#002F5D; --accent:#E60012; --tint:#F0F5FA; --hero-ink:#FFFFFF; --ink:#1B1F24; --mid:#5A6572; --line:#E2E7ED; --bg:#F8FAFC; --white:#FFFFFF; --pos:#15803D; --neu:#64748B; --neg:#C81E1E; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; -webkit-font-smoothing:antialiased; }
-.container { max-width:1080px; margin:0 auto; padding:0 20px; }
-.topbar { background:var(--white); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-.topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:62px; padding:10px 0; }
-.brand-block { display:flex; align-items:center; gap:12px; min-width:0; }
-.brand-dot { width:14px; height:34px; border-radius:3px; background:linear-gradient(180deg,var(--primary) 0%,var(--accent) 100%); flex:none; }
-.brand-ja { font-size:16px; font-weight:700; color:var(--ink); line-height:1.25; }
-.brand-en { font-size:11px; color:var(--mid); letter-spacing:.04em; }
-.topright { display:flex; align-items:center; gap:12px; flex:none; }
-.badge-sample { border:1px solid var(--ink); padding:2px 10px; font-size:11px; font-weight:600; letter-spacing:.12em; border-radius:2px; }
-.mw-mark { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#1B365D; }
-.mw-mark svg { width:16px; height:16px; }
-.hero { background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%); color:var(--hero-ink); padding:36px 0 32px; }
-.hero-eyebrow { font-size:12px; opacity:.88; letter-spacing:.06em; margin:0 0 8px; }
-.hero h1 { font-size:26px; line-height:1.4; margin:0 0 10px; font-weight:700; }
-.hero-sub { font-size:14px; opacity:.92; margin:0; }
-.hero-meta { display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.22); font-size:12px; opacity:.9; }
-section.summary-sec { padding:26px 0 12px; }
-.sec-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
-.sec-head h2 { font-size:18px; margin:0; font-weight:700; }
-.sec-head .muted { font-size:12px; color:var(--mid); }
-.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-.kpi { background:var(--white); border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:6px; padding:16px; position:relative; transition:box-shadow .15s; }
-.kpi:hover { box-shadow:0 4px 14px rgba(0,0,0,0.06); }
-.kpi-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-.kpi-lbl { font-size:12px; font-weight:600; color:var(--mid); }
-.info-btn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; border:1px solid var(--mid); background:transparent; color:var(--mid); font-size:12px; line-height:1; cursor:pointer; padding:0; flex:none; transition:all .15s; }
-.info-btn:hover,.info-btn:focus-visible { background:var(--primary); border-color:var(--primary); color:var(--hero-ink); outline:none; }
-.kpi-val { font-size:28px; font-weight:700; margin:6px 0 4px; color:var(--ink); line-height:1.2; }
-.kpi-val small { font-size:13px; font-weight:500; margin-left:2px; color:var(--mid); }
-.kpi-note { font-size:12px; color:var(--mid); }
-.tabs-wrap { margin-top:18px; }
-.tab-bar { display:flex; gap:6px; border-bottom:2px solid var(--line); overflow-x:auto; }
-.tab-btn { appearance:none; border:none; background:transparent; padding:12px 18px; font-size:14px; font-weight:600; color:var(--mid); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; white-space:nowrap; font-family:inherit; }
-.tab-btn:hover { color:var(--ink); }
-.tab-btn.active { color:var(--primary); border-bottom-color:var(--primary); }
-.tab-panel { display:none; padding:24px 0 40px; }
-.tab-panel.active { display:block; }
-.grid-2 { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; margin-bottom:18px; }
-.card { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:20px; }
-.card h3 { font-size:15px; margin:0 0 12px; font-weight:700; }
-.chart-box { position:relative; width:100%; }
-.chart-svg { width:100%; height:220px; display:block; }
-.chart-tip { position:absolute; pointer-events:none; display:none; background:rgba(27,31,36,0.94); color:#fff; font-size:12px; padding:6px 10px; border-radius:4px; white-space:nowrap; z-index:10; }
-.sent-bar { display:flex; height:14px; border-radius:7px; overflow:hidden; background:#E2E8F0; margin:10px 0 12px; }
-.sent-seg-pos { background:var(--pos); } .sent-seg-neu { background:var(--neu); } .sent-seg-neg { background:var(--neg); }
-.sent-legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; }
-.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
-.bar-row { display:grid; grid-template-columns:minmax(110px,1.3fr) 1.5fr auto; align-items:center; gap:10px; margin-bottom:9px; font-size:12.5px; }
-.bar-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.bar-track { height:10px; background:#EDF2F7; border-radius:5px; overflow:hidden; }
-.bar-fill { height:100%; background:var(--primary); border-radius:5px; }
-.bar-fill-sec { background:var(--accent); }
-.bar-val { font-variant-numeric:tabular-nums; color:var(--mid); font-size:12px; text-align:right; }
-.takeaways { margin:0; padding-left:18px; } .takeaways li { margin-bottom:10px; font-size:13.5px; }
-.evidence-toggle { margin-top:14px; background:var(--tint); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-.evidence-toggle summary { cursor:pointer; padding:14px 18px; font-weight:700; font-size:14px; list-style:none; display:flex; align-items:center; justify-content:space-between; }
-.evidence-toggle summary::-webkit-details-marker { display:none; }
-.evidence-toggle summary::after { content:"＋ 開く"; font-size:12px; color:var(--primary); font-weight:600; }
-.evidence-toggle[open] summary::after { content:"− 閉じる"; }
-.ev-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px; padding:0 18px 18px; }
-.ev-card { background:var(--white); border:1px solid var(--line); border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:6px; }
-.ev-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:11px; color:var(--mid); }
-.ev-title { margin:0; font-size:13.5px; line-height:1.45; font-weight:700; }
-.ev-excerpt { margin:0; font-size:12.5px; color:#374151; line-height:1.55; }
-.ev-link { margin-top:auto; font-size:12px; font-weight:600; color:var(--primary); text-decoration:none; }
-.ev-link:hover { text-decoration:underline; }
-.sent-pill { padding:1px 7px; border-radius:10px; font-size:10.5px; font-weight:600; }
-.sent-pos { background:#DCFCE7; color:#166534; } .sent-neu { background:#F1F5F9; color:#475569; } .sent-neg { background:#FEE2E2; color:#991B1B; }
-.mcp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
-.mcp-card { background:var(--white); border:1px solid var(--line); border-left:4px solid var(--primary); border-radius:6px; padding:16px; display:flex; flex-direction:column; gap:10px; }
-.mcp-num { font-size:11px; font-weight:700; color:var(--primary); letter-spacing:.06em; }
-.mcp-text { margin:0; font-size:13.5px; line-height:1.55; flex:1; }
-.copy-btn { align-self:flex-start; border:1px solid var(--line); background:var(--tint); color:var(--ink); font-size:12px; font-weight:600; padding:5px 12px; border-radius:4px; cursor:pointer; font-family:inherit; }
-.copy-btn:hover { border-color:var(--primary); color:var(--primary); }
-.method-box { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:18px 20px; font-size:12.5px; color:var(--mid); margin-top:18px; }
-.method-box code { background:#F1F5F9; padding:2px 6px; border-radius:3px; color:var(--ink); font-family:ui-monospace,Menlo,monospace; font-size:11.5px; word-break:break-all; }
-.popover-backdrop { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.42); z-index:100; align-items:center; justify-content:center; padding:16px; }
-.popover-backdrop.open { display:flex; }
-.popover-card { background:var(--white); max-width:500px; width:100%; border-radius:10px; padding:20px 22px; box-shadow:0 18px 40px rgba(0,0,0,0.2); border-top:4px solid var(--primary); }
-.popover-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
-.popover-head h4 { margin:0; font-size:15px; }
-.popover-close { border:none; background:#F1F5F9; width:28px; height:28px; border-radius:50%; cursor:pointer; font-size:16px; color:var(--ink); }
-.popover-body { font-size:13px; color:#334155; white-space:pre-line; line-height:1.65; }
-footer { border-top:1px solid var(--line); background:var(--white); padding:18px 0; font-size:12px; color:var(--mid); }
-.foot-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-@media (max-width:860px) { .kpis { grid-template-columns:repeat(2,1fr); } .grid-2,.mcp-grid { grid-template-columns:1fr; } .hero h1 { font-size:21px; } }
-@media (max-width:520px) { .kpis { grid-template-columns:1fr; } }
-
-.dept-pill { display:inline-flex; align-items:center; gap:6px; margin-top:14px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.35); color:var(--hero-ink); font-size:12.5px; font-weight:600; letter-spacing:0.01em; }
-.dept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
-.dept-card { border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:10px; padding:14px 16px; background:var(--white); }
-.dept-name { font-size:13.5px; font-weight:700; color:var(--primary); margin-bottom:6px; }
-.dept-card p { margin:0; font-size:13px; line-height:1.7; color:var(--ink); }
-.mcp-dept { display:inline-block; font-size:11.5px; font-weight:700; color:var(--primary); background:var(--tint); border-radius:6px; padding:2px 8px; margin-bottom:8px; }
-.peak-note { font-size:12px; color:var(--mid); margin-top:8px; }
-.sent-note { font-size:12px; color:var(--mid); margin-top:8px; }
+:root{
+  --primary:#0052A5;
+  --secondary:#F28C00;
+  --accent:#0284C7;
+  --soft:#EFF6FF;
+  --bg:#F8FAFC;
+  --ink:#0F172A;
+  --muted:#526071;
+  --line:#E2E8F0;
+  --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 20px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
+.brand-mark{display:flex;align-items:center;gap:10px}
+.brand-dot{width:14px;height:14px;border-radius:4px;background:var(--primary);display:inline-block}
+.brand-word{font-weight:800;font-size:1.05rem;letter-spacing:.03em;color:var(--ink)}
+.brand-sub{font-size:.78rem;color:var(--muted);padding-left:8px;border-left:1px solid var(--line)}
+.top-right{display:flex;align-items:center;gap:10px}
+.sample-badge{background:var(--soft);color:var(--primary);border:1px solid var(--primary);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.mw-mark{font-size:.75rem;color:#475569;font-weight:700;letter-spacing:.04em}
+.hero{background:linear-gradient(135deg,#002B5B 0%,#0052A5 65%,#0369A1 100%);color:#FFFFFF;margin-bottom:22px}
+.dept-chip{display:inline-block;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);color:#FFFFFF;border:1px solid rgba(255,255,255,.28);font-size:.76rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.hero h1{margin:0 0 10px;font-size:clamp(1.38rem,2.7vw,2rem);line-height:1.3;font-weight:800}
+.hero-sub{margin:0 0 16px;font-size:.94rem;opacity:.92;max-width:820px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;opacity:.88}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi-card{background:var(--card);border:1px solid var(--line);padding:16px 18px;box-shadow:0 2px 10px rgba(15,23,42,.04);position:relative}
+.kpi-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.kpi-label{font-size:.78rem;color:var(--muted);font-weight:700}
+.kpi-val{font-size:1.62rem;font-weight:800;color:var(--ink);line-height:1.2}
+.kpi-note{font-size:.76rem;color:var(--muted);margin-top:4px}
+.info-btn{background:var(--soft);color:var(--primary);border:1px solid rgba(0,0,0,.08);width:22px;height:22px;border-radius:50%;font-size:.76rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s}
+.info-btn:hover{transform:scale(1.1);background:var(--primary);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.tab-btn{background:#fff;border:1px solid var(--line);color:var(--muted);font-size:.86rem;font-weight:700;padding:9px 16px;border-radius:10px;cursor:pointer;transition:all .15s}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.card h3{margin:0;font-size:1.08rem;font-weight:800;color:var(--ink)}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--primary);margin-bottom:6px}
+.pill-listed{background:#EEF2FF;color:#1E3A8A}
+.exec-box{background:var(--soft);border-left:4px solid var(--primary);padding:16px 18px;border-radius:10px;margin-bottom:18px}
+.exec-box h4{margin:0 0 6px;font-size:.96rem;color:var(--primary)}
+.exec-box p{margin:0;font-size:.9rem;color:var(--ink)}
+.chart-wrap{position:relative;width:100%;overflow-x:auto}
+.chart-svg{width:100%;height:auto;display:block;min-width:520px}
+.trend-tooltip{position:absolute;pointer-events:none;background:#0F172A;color:#fff;padding:7px 11px;border-radius:8px;font-size:.78rem;font-weight:700;display:none;z-index:20;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.sent-bar{display:flex;height:18px;border-radius:999px;overflow:hidden;margin:12px 0 10px;background:#E2E8F0}
+.sent-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.cep-list{display:flex;flex-direction:column;gap:12px}
+.cep-row{display:grid;grid-template-columns:230px 1fr 126px;gap:12px;align-items:center}
+.cep-name{font-size:.86rem;font-weight:700;color:var(--ink)}
+.bar-track{height:14px;background:#EEF2F6;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .4s ease}
+.cep-val{font-size:.82rem;font-weight:700;color:var(--muted);text-align:right;white-space:nowrap}
+.two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.tag-wall{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag-chip{background:var(--soft);color:var(--primary);padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:700}
+.outlet-list{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.outlet-list li{display:flex;justify-content:space-between;font-size:.85rem;padding:7px 10px;background:#F8FAFC;border-radius:8px}
+.ir-split-grid{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+.donut-svg{width:176px;height:176px;display:block;margin:0 auto}
+.ir-row{margin-bottom:12px}
+.ir-row-head{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;margin-bottom:5px;gap:8px;flex-wrap:wrap}
+.ir-insight{margin:10px 0 0;font-size:.88rem;color:var(--ink);background:#F8FAFC;padding:12px 14px;border-radius:10px;border-left:3px solid var(--primary)}
+.sowhat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sowhat-card{background:#F8FAFC;border:1px solid var(--line);border-radius:14px;padding:16px}
+.sowhat-card h4{margin:6px 0 8px;font-size:.95rem;color:var(--ink)}
+.sowhat-card p{margin:0 0 10px;font-size:.84rem;color:var(--muted)}
+.now-what{background:#fff;border-left:3px solid var(--accent);padding:8px 10px;border-radius:6px;font-size:.81rem;color:var(--ink);font-weight:600}
+.ev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ev-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.ev-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08)}
+.ev-thumb-wrap{position:relative;height:156px;background:linear-gradient(135deg,var(--soft),#F1F5F9);overflow:hidden}
+.ev-thumb{width:100%;height:100%;object-fit:cover;display:block}
+.ev-thumb-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.12em;color:var(--primary);opacity:.55;font-size:.95rem}
+.ev-badge{position:absolute;top:10px;left:10px;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff}
+.sent-pos{background:#16A34A}.sent-neg{background:#DC2626}.sent-neu{background:#475569}
+.ev-body{padding:14px 16px;display:flex;flex-direction:column;flex:1}
+.ev-meta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:6px}
+.ev-title{margin:0 0 6px;font-size:.92rem;line-height:1.45;color:var(--ink)}
+.ev-excerpt{margin:0 0 10px;font-size:.8rem;color:var(--muted);line-height:1.5}
+.ev-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #F1F5F9;font-size:.78rem}
+.ev-metric{color:var(--muted);font-weight:700}
+.ev-link{color:var(--primary);font-weight:800;text-decoration:none}
+.ev-link:hover{text-decoration:underline}
+.action-list{display:flex;flex-direction:column;gap:12px}
+.action-item{display:grid;grid-template-columns:86px 1fr;gap:14px;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.prio{background:var(--primary);color:#fff;font-size:.74rem;font-weight:800;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;height:fit-content}
+.action-item h4{margin:0 0 4px;font-size:.94rem}
+.action-item p{margin:0 0 6px;font-size:.84rem;color:var(--muted)}
+.action-kpi{font-size:.78rem;color:var(--primary);font-weight:700}
+.prompt-card{background:#0F172A;color:#F8FAFC;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.prompt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.prompt-label{font-size:.78rem;font-weight:700;color:#93C5FD}
+.copy-btn{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:5px 12px;font-size:.76rem;font-weight:700;cursor:pointer}
+.copy-btn:hover{opacity:.9}
+.prompt-text{margin:0 0 8px;font-size:.86rem;line-height:1.6;color:#F1F5F9;font-family:inherit;white-space:pre-wrap}
+.prompt-why{margin:0;font-size:.76rem;color:#94A3B8}
+.popover-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.38);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.popover-backdrop.open{display:flex}
+.popover-box{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:20px 22px;box-shadow:0 20px 50px rgba(15,23,42,.25);border-top:4px solid var(--primary)}
+.popover-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.popover-head strong{font-size:.95rem;color:var(--ink)}
+.popover-close{background:#F1F5F9;border:none;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700}
+.popover-body{font-size:.86rem;color:#334155;line-height:1.68;margin:0}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:22px;font-size:.82rem;color:var(--muted)}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px}
+.footer-grid h4{margin:0 0 8px;font-size:.88rem;color:var(--ink)}
+.footer-grid ul{margin:0;padding-left:18px}
+.footer-grid li{margin-bottom:4px}
+.footer-credit{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.hero{border-radius:20px;padding:32px 36px;box-shadow:0 12px 32px rgba(15,23,42,.08)}.kpi-card{border-bottom:3px solid #0052A5;border-radius:16px}
+@media(max-width:860px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .sowhat-grid,.two-col,.ev-grid,.footer-grid,.ir-split-grid{grid-template-columns:1fr}
+  .cep-row{grid-template-columns:1fr;gap:5px}
+  .cep-val{text-align:left}
+}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="container topbar-inner">
-  <div class="brand-block"><div class="brand-dot" aria-hidden="true"></div><div><div class="brand-ja">株式会社メガネトップ（眼鏡市場）</div><div class="brand-en">Meganetop Co., Ltd. (Megane Ichiba)</div></div></div>
-  <div class="topright"><span class="badge-sample">サンプル</span><span class="mw-mark" aria-label="Meltwater">Meltwater</span></div>
-</div></header>
-<div class="hero"><div class="container">
-  <p class="hero-eyebrow">MELTWATER MCP LIVE INTELLIGENCE REPORT</p>
-  <h1>株式会社メガネトップ（眼鏡市場）｜過去90日間のメディア＆ソーシャル分析</h1>
-  <p class="hero-sub">眼鏡市場の90日間メディア露出＆生活者SNS反響分析</p>
-  <div class="hero-meta"><span>分析期間：2026年9月25日〜2026年12月24日（過去90日間）</span><span>対象市場：日本国内（JP）</span><span>総言及数：65,587件（報道 1,454件 ＋ SNS 64,133件）</span></div>
-  <div class="dept-pill">業界 × 想定活用部門：アイウェア小売（眼鏡市場）｜店舗運営・販売促進／商品企画（スマートグラス・コラボ）／お客さま相談・品質保証部門向け</div>
-</div></div>
-<main class="container">
-  <section class="summary-sec" aria-label="要点">
-    <div class="sec-head"><h2>要点（90日間ヘッドラインKPI）</h2><span class="muted">各カードの ⓘ をクリックすると算出式・検索条件を表示します</span></div>
-    <div class="kpis">
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">メディア報道総数</span><button type="button" class="info-btn" data-info="media" aria-label="メディア報道総数の算出方法">ⓘ</button></div><div class="kpi-val">1,454<small>件</small></div><div class="kpi-note">週次ピーク：2026/11/30週（310件）</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">ソーシャル投稿総数</span><button type="button" class="info-btn" data-info="social" aria-label="ソーシャル投稿総数の算出方法">ⓘ</button></div><div class="kpi-val">64,133<small>件</small></div><div class="kpi-note">週次ピーク：2026/11/30週（40,401件）</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">報道センチメント</span><button type="button" class="info-btn" data-info="msent" aria-label="報道センチメントの算出方法">ⓘ</button></div><div class="kpi-val">7.7<small>% ポジティブ</small></div><div class="kpi-note">中立 92.3% ／ ネガティブ 0.0%</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">SNSセンチメント</span><button type="button" class="info-btn" data-info="ssent" aria-label="SNSセンチメントの算出方法">ⓘ</button></div><div class="kpi-val">31.2<small>% ポジティブ</small></div><div class="kpi-note">中立 67.5% ／ ネガティブ 1.3%</div></div>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-mark">
+      <span class="brand-dot"></span>
+      <span class="brand-word">眼鏡市場</span>
+      <span class="brand-sub">株式会社メガネトップ（眼鏡市場）</span>
     </div>
-    <p class="peak-note">週次グラフは月曜始まりの週単位で集計しています（最初の週 2026/09/21 は分析開始日 9/25 より前の 9/21 から始まるため一部期間のみ、最終週 2026/12/21 は 12/24 までの集計）。</p>
+    <div class="top-right">
+      <span class="sample-badge">サンプル</span>
+      <span class="mw-mark">Meltwater MCP Intelligence</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="dept-chip">マーケティング・店舗CX・商品企画部門向け</span>
+    <h1>眼鏡市場（メガネトップ）QRO×SixTONES爆発＆AIグラス・店舗CX分析</h1>
+    <p class="hero-sub">6.7万件の言及を解剖。11月末のSixTONES起用スパイク（4.1万件）とAI搭載ARグラスの話題を、強みの「店舗接客・視力測定CX」へ繋ぐ戦略を示します。</p>
+    <div class="hero-meta">
+      <span>分析期間：2026年9月25日〜12月24日（90日間）</span>
+      <span>対象言語：日本語（国内報道・SNS）</span>
+      <span>業界：アイウェア小売（眼鏡市場）</span>
+      
+    </div>
   </section>
-  <div class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="media">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="social">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcp">3. MCP活用＆年明けアクション</button>
+
+  <section class="kpi-grid" aria-label="主要KPI">
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">90日間 総言及数</span>
+        <button type="button" class="info-btn" data-info="【総言及数の算出根拠】Meltwater一般インデックスにて2026年9月25日〜12月24日（90日間）・日本語（ja）で貴社関連クエリに一致した全ドキュメント件数。metrics.count = 67,555件（週次バケット合計：67,555件）。" aria-label="総言及数の算出根拠">ⓘ</button>
+      </div>
+      <div class="kpi-val">67,555<span style="font-size:.9rem;font-weight:600"> 件</span></div>
+      <div class="kpi-note">週平均 4,825件（全14週）</div>
     </div>
-    <section id="tab-media" class="tab-panel active" role="tabpanel">
-      <div class="grid-2">
-        <div class="card"><h3>週次報道ボリューム推移（90日間）</h3><div class="chart-box"><svg id="media-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次報道ボリューム推移"></svg><div id="media-tip" class="chart-tip"></div></div></div>
-        <div class="card"><h3>報道センチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:7.7%"></div><div class="sent-seg-neu" style="width:92.3%"></div><div class="sent-seg-neg" style="width:0.0%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 7.7%（112件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 92.3%（1,342件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 0.0%（0件）</span></div><div class="sent-note">構成比は感情判定済み1,454件を分母に算出。</div><h3 style="margin-top:20px">主要掲載メディア（上位）</h3><div class="bar-row"><div class="bar-label" title="みんなの経済新聞ネットワーク">みんなの経済新聞ネットワーク</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">98件</div></div><div class="bar-row"><div class="bar-label" title="Infoseekニュース">Infoseekニュース</div><div class="bar-track"><div class="bar-fill" style="width:49.0%"></div></div><div class="bar-val">48件</div></div><div class="bar-row"><div class="bar-label" title="Excite エキサイト">Excite エキサイト</div><div class="bar-track"><div class="bar-fill" style="width:48.0%"></div></div><div class="bar-val">47件</div></div><div class="bar-row"><div class="bar-label" title="PR TIMES">PR TIMES</div><div class="bar-track"><div class="bar-fill" style="width:35.7%"></div></div><div class="bar-val">35件</div></div><div class="bar-row"><div class="bar-label" title="iza：イザ！">iza：イザ！</div><div class="bar-track"><div class="bar-fill" style="width:32.7%"></div></div><div class="bar-val">32件</div></div><div class="bar-row"><div class="bar-label" title="産経新聞ニュース">産経新聞ニュース</div><div class="bar-track"><div class="bar-fill" style="width:32.7%"></div></div><div class="bar-val">32件</div></div><div class="bar-row"><div class="bar-label" title="Yahoo!ニュース Japan">Yahoo!ニュース Japan</div><div class="bar-track"><div class="bar-fill" style="width:32.7%"></div></div><div class="bar-val">32件</div></div></div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">最大ピーク週</span>
+        <button type="button" class="info-btn" data-info="【ピーク週の算出根拠】90日間の週次推移バケット（全14週）のうち最大件数を記録した週。2026/11/30週＝41,356件（週平均 4,825件に対し約8.6倍）。" aria-label="最大ピーク週の算出根拠">ⓘ</button>
       </div>
-      <div class="card" style="margin-top:18px"><h3>メディア報道の主要インサイト（業界・企業トピック・活用部門の視点）</h3><ul class="takeaways"><li>報道は90日間で1,454件。週次ピークは11/30週の310件でした。11月上旬には『眼鏡市場「福袋2027」』のひつじのショーンとのコラボ商品が複数媒体で報じられ、12月21日には『バイオハザード × 眼鏡市場 2027年春 コラボメガネ発売決定!』が発表されています。</li><li>商品・品質面では、12月15日に『眼鏡市場のスマートグラス「Linse-01」、充電ケースを自主回収・交換 PSEマークの表示に不備』が報じられました。生活情報では、SixTONES出演の黒眼鏡専門レーベル「QRO」のCM（12月11日）や、眼鏡市場に聞くメガネの正しい扱い方（12月12日）が取り上げられています。</li><li>報道センチメントはポジティブ7.7%・中立92.3%・ネガティブ0.0%。掲載上位はみんなの経済新聞ネットワーク（98件）、Infoseekニュース（48件）、エキサイト（47件）です。店舗運営・販売促進部門では、キャンペーンやコラボ商品の報道露出を追い、店舗販促の反応確認に活用できます。</li></ul></div>
-      <details class="evidence-toggle"><summary>根拠と事例を見る（対象企業に関する実収録ニュース記事 5件）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-21</span><span class="ev-src">Collaboration Cafe</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">バイオハザード × 眼鏡市場 2027年春 コラボメガネ発売決定!</h4><p class="ev-excerpt">サバイバルホラーゲーム「バイオハザード」シリーズと、眼鏡市場のコラボメガネが発売決定! 発売は2027年春の予定で、詳細は2月中旬ごろに公開されます。 バイオハザード × 眼鏡市場「コラボメガネ」の内容 眼鏡市場が事前に予告していたコラボの相手が、「バイオハザード」シリーズと発表! コラボメガネは2027年春に発売予定…</p><a href="https://collabo-cafe.com/events/collabo/biohazard-meganeichiba-collabo-2027-pre-info/" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-15</span><span class="ev-src">Au one ニュース</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">眼鏡市場のスマートグラス「Linse-01」、充電ケースを自主回収・交換 PSEマークの表示に不備</h4><p class="ev-excerpt">眼鏡市場のスマートグラス「Linse-01」、充電ケースを自主回収・交換 PSEマークの表示に不備 他の写真を見る メガネトップは12月14日、眼鏡市場で販売したスマートグラス「Linse-01」の専用充電ケースの一部を自主回収し、交換すると発表しました。電気用品安全法が定める「PSEマーク」の表示がない製品を販売して…</p><a href="https://article.auone.jp/d56ce68e-5c1d-4ff9-b7e8-ac1b9c3f0031" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-11-09</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">【最大2200円分お得】もこもこ可愛すぎ♡眼鏡市場×ひつじのショーン「2027年福袋」の中身を大公開！</h4><p class="ev-excerpt">眼鏡市場は、人気キャラクター『ひつじのショーン』とコラボした「福袋2027」を発売します。 応募期間は2026年11月2日12時から23日23時59分までで、応募が多い場合は抽選になります。結果は11月24日から25日に連絡がある予定です。 福袋の価格を上回るメガネ券でお得！ 今回登場する「福袋2027」は、2027年…</p><a href="https://article.yahoo.co.jp/detail/da7b27a866dcf896dcb6f8a7e17ca186f98e3818" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-11</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">SixTONES出演、黒眼鏡専門デザインレーベル｢QRO」のCMで流れる曲は？</h4><p class="ev-excerpt">全国に「眼鏡市場」を展開する株式会社メガネトップは、黒眼鏡専門デザインレーベル「QRO（クロ）」のラインアップをリニューアルし、12月4日から全国の眼鏡市場店舗、および眼鏡市場ウェブサイトにて発売。これに伴い、｢QRO｣の新たなブランドミューズとしてSixTONESを起用したTV-CM「6DOORS」篇を全国にてオンエ…</p><a href="https://news.yahoo.co.jp/articles/e6c4499c467f7ac3f33eb7324a98443de3bf7a29" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-12</span><span class="ev-src">smt.docomo.ne.jp</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">メガネは両手で外し左からたたむ 眼鏡市場に聞く正しい扱い方とNG行動</h4><p class="ev-excerpt">メガネは両手で外し左からたたむ 眼鏡市場に聞く正しい扱い方とNG行動 メガネを外す時、つい片手で外していませんか。 何気ない掛け外しが、フレームのゆがみにつながることもあります。 そこで、全国にメガネ店を展開する『眼鏡市場』に、フレームへの負担を抑える掛け外し方やたたみ方、外した後の扱い方、店舗に相談すべき目安について…</p><a href="https://topics.smt.docomo.ne.jp/article/grapee/trend/grapee-2382501" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article></div></details>
-    </section>
-    <section id="tab-social" class="tab-panel" role="tabpanel">
-      <div class="grid-2">
-        <div class="card"><h3>週次ソーシャル投稿推移（90日間）</h3><div class="chart-box"><svg id="social-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次ソーシャル投稿推移"></svg><div id="social-tip" class="chart-tip"></div></div></div>
-        <div class="card"><h3>ソーシャルセンチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:31.2%"></div><div class="sent-seg-neu" style="width:67.5%"></div><div class="sent-seg-neg" style="width:1.3%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 31.2%（20,020件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 67.5%（43,255件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 1.3%（857件）</span></div><div class="sent-note">構成比は感情判定済み64,132件を分母に算出（判定なし unknown 1件は分母から除外）。</div><h3 style="margin-top:20px">プラットフォーム別内訳</h3><div class="bar-row"><div class="bar-label" title="X（旧Twitter）">X（旧Twitter）</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:100.0%"></div></div><div class="bar-val">63,223件（98.6%）</div></div><div class="bar-row"><div class="bar-label" title="掲示板・Q&amp;A">掲示板・Q&amp;A</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.8%"></div></div><div class="bar-val">494件（0.8%）</div></div><div class="bar-row"><div class="bar-label" title="Instagram">Instagram</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.3%"></div></div><div class="bar-val">221件（0.3%）</div></div><div class="bar-row"><div class="bar-label" title="Bluesky">Bluesky</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.1%"></div></div><div class="bar-val">94件（0.1%）</div></div><div class="bar-row"><div class="bar-label" title="YouTube">YouTube</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.1%"></div></div><div class="bar-val">61件（0.1%）</div></div><div class="bar-row"><div class="bar-label" title="ブログ">ブログ</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.1%"></div></div><div class="bar-val">38件（0.1%）</div></div><div class="bar-row"><div class="bar-label" title="Reddit">Reddit</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.0%"></div></div><div class="bar-val">2件（0.0%）</div></div></div>
+      <div class="kpi-val">11/30<span style="font-size:.9rem;font-weight:600"> 週</span></div>
+      <div class="kpi-note">41,356件（週平均の約8.6倍）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">ポジティブ比率</span>
+        <button type="button" class="info-btn" data-info="【ポジティブ比率の算出根拠】センチメント判定済みドキュメント 67,555件を分母（未判定 0件を除外）として算出。ポジティブ 20,608件 ÷ 67,555件 ＝ 30.5%（ニュートラル 68.1%／ネガティブ 1.4%、合計100.0%）。" aria-label="ポジティブ比率の算出根拠">ⓘ</button>
       </div>
-      <div class="card" style="margin-top:18px"><h3>ソーシャルリスニングの主要インサイト（業界・企業トピック・活用部門の視点）</h3><ul class="takeaways"><li>ソーシャルは90日間で64,133件、X（旧Twitter）が98.6%を占めます。週次ピークは11/30週の40,401件で、報道と同じ週でした。</li><li>掲示板では、U-18保証の適用条件に関する質問や、Zoff・JINS・OWNDAYSと眼鏡市場を比較し『強度の薄型レンズや遠近両用・保証重視なら眼鏡市場』とする投稿が見られます。ブログでは眼鏡市場ライフ福崎店の2027年4月オープン予定も紹介されました。</li><li>眼鏡市場公式アカウントは、購入者の投稿に『スタッフの接客や説明にも温かいお言葉をいただき』などと返信しており、接客評価への応答が見られます。センチメントはポジティブ31.2%・中立67.5%・ネガティブ1.3%。</li></ul></div>
-      <details class="evidence-toggle"><summary>根拠と事例を見る（対象企業に関する実収録ソーシャル投稿 5件・個人は匿名化済）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-19</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">眼鏡市場 で購入した際の保証について\r\n\r\n今年の1月（その時点で18歳）にメガネを購入しU-18保証が着きました。\n左目のピントが合わなくなった為、見え方保証を使いたいと思ったのですが現時点で19歳です。\r\n購入時点で18歳であればその後19歳になっても1年以内であればU-18保証は利用可能なのでしょうか？</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12333570207" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">2026年時点の比較では、初期費用やPC用途ならZoff・JINS、強度の薄型レンズや遠近両用・保証重視なら眼鏡市場、価格の分かりやすさやシンプルさならOWNDAYS（オンデーズ）が軸になります。 ※各社のキャンペーンや度数条件で最終総額は変わるため、店頭で処方箋・度数ベースの最終見積もりを確認するのが確実です</p><a href="https://greta.5ch.io/test/read.cgi/poverty/1798007844" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">ブログ / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">兵庫県神崎郡福崎町のライフ福崎店1階に「眼鏡市場 ライフ福崎店」が2027年4月オープン予定（公式詳細日は未発表）。出店場所の所在地や、町内既存のパリミキ2店舗との立地・取扱品目の違いを整理します。</p><a href="https://harimap.com/meganeichiba-life-fukusaki-open-2027/" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">X（旧Twitter） / 公式・企業アカウント</span><span class="sent-pill sent-pos">ポジティブ</span></div><p class="ev-excerpt">@一般ユーザー こんにちは、眼鏡市場公式です。 メガネのご購入ありがとうございます。 スタッフの接客や説明にも温かいお言葉をいただき、大変嬉しく思います✨ 見え方やかけ心地はいかがでしょうか？</p><a href="https://x.com/meganeichiba_cp/status/2135538345954676743" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">X（旧Twitter） / 公式・企業アカウント</span><span class="sent-pill sent-pos">ポジティブ</span></div><p class="ev-excerpt">@一般ユーザー こんにちは、眼鏡市場公式です。 レンズ交換やメンテナンスをご利用いただきありがとうございました。 スタッフの対応をお褒めいただき、大変嬉しく思います✨ 新しいレンズの見え方など気になることがございましたらお気軽にご相談ください。</p><a href="https://x.com/meganeichiba_cp/status/2135538399608279233" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article></div></details>
+      <div class="kpi-val" style="color:#15803D">30.5%</div>
+      <div class="kpi-note">20,608件（判定済 67,555件中）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">ネガティブ比率</span>
+        <button type="button" class="info-btn" data-info="【ネガティブ比率の算出根拠】判定済み 67,555件を分母（未判定 0件を除外）。ネガティブ 932件 ÷ 67,555件 ＝ 1.4%。リスク・CX摩擦の早期検知指標として活用します。" aria-label="ネガティブ比率の算出根拠">ⓘ</button>
+      </div>
+      <div class="kpi-val" style="color:var(--ink)">1.4%</div>
+      <div class="kpi-note">932件（ニュートラル 68.1%）</div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-0">全体サマリー＆爆発推移</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-1">店舗CX・競合CEP別SOV</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-2">注目報道＆ファン反響</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-3">Q1施策＆MCPプロンプト</button>
+  </nav>
+
+  <!-- TAB 0: Overview & Trend -->
+  <div id="tab-0" class="tab-panel active" role="tabpanel">
+    <div class="exec-box">
+      <h4>エグゼクティブ要約：11月30日週に41,356件（全体の61%）の特大スパイク、ポジティブ30.5%・ネガティブ1.4%の圧勝</h4>
+      <p>90日間で67,555件の言及を獲得し、ポジティブ30.5%・ネガティブわずか1.4%という小売業界トップクラスの好感度を達成しました。11月30日週には黒眼鏡専門ライン『QRO』の新ミューズSixTONES就任発表で41,356件（週平均比8.6倍）の大爆発を記録（#qro 21,471件）。さらに9月末のAI搭載ARグラス『Linse Display』発表や『ひつじのショーン』2027年福袋も高評価を獲得しています。最大の武器は「接客・視力測定・店舗CX」（21,966件）がCEP首位である点にあり、認知爆発を実店舗の専門体験へ接続できる絶好期です。</p>
+    </div>
+
+    
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">週次ボリューム推移</span>
+          <h3>90日間の話題量トレンドとスパイク要因</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【ピーク週の算出根拠】90日間の週次推移バケット（全14週）のうち最大件数を記録した週。2026/11/30週＝41,356件（週平均 4,825件に対し約8.6倍）。" aria-label="週次推移の算出根拠">ⓘ</button>
+      </div>
+      <div class="chart-wrap">
+        <div class="trend-tooltip" id="trendTip"></div>
+        
+<svg viewBox="0 0 760 260" class="chart-svg" role="img" aria-label="週次言及推移グラフ">
+  <defs>
+    <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0052A5" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0052A5" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <line x1="56" y1="218" x2="736" y2="218" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="222" text-anchor="end" font-size="10.5" fill="#64748B">0</text><line x1="56" y1="170.5" x2="736" y2="170.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="174.5" text-anchor="end" font-size="10.5" fill="#64748B">10,339</text><line x1="56" y1="123" x2="736" y2="123" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="127" text-anchor="end" font-size="10.5" fill="#64748B">20,678</text><line x1="56" y1="75.5" x2="736" y2="75.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="79.5" text-anchor="end" font-size="10.5" fill="#64748B">31,017</text><line x1="56" y1="28" x2="736" y2="28" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="32" text-anchor="end" font-size="10.5" fill="#64748B">41,356</text>
+  <path d="M56,210.4 L108.3,192.3 L160.6,209.4 L212.9,210.5 L265.2,212.8 L317.5,214.1 L369.8,213.1 L422.2,214.3 L474.5,214 L526.8,214.7 L579.1,28 L631.4,194.8 L683.7,198.9 L736,214.2 L736,218 L56,218 Z" fill="url(#trendGrad)"/>
+  <path d="M56,210.4 L108.3,192.3 L160.6,209.4 L212.9,210.5 L265.2,212.8 L317.5,214.1 L369.8,213.1 L422.2,214.3 L474.5,214 L526.8,214.7 L579.1,28 L631.4,194.8 L683.7,198.9 L736,214.2" fill="none" stroke="#0052A5" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  
+    <g class="trend-pt" data-week="2026/09/21週" data-count="1,644">
+      <circle cx="56" cy="210.4" r="4" fill="#0052A5" stroke="#fff" stroke-width="2"/>
+      
+      <text x="56" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">9/21</text>
+    </g>
+    <g class="trend-pt" data-week="2026/09/28週" data-count="5,586">
+      <circle cx="108.3" cy="192.3" r="4" fill="#0052A5" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/10/05週" data-count="1,881">
+      <circle cx="160.6" cy="209.4" r="4" fill="#0052A5" stroke="#fff" stroke-width="2"/>
+      
+      <text x="160.6" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">10/5</text>
+    </g>
+    <g class="trend-pt" data-week="2026/10/12週" data-count="1,643">
+      <circle cx="212.9" cy="210.5" r="4" fill="#0052A5" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/10/19週" data-count="1,136">
+      <circle cx="265.2" cy="212.8" r="4" fill="#0052A5" stroke="#fff" stroke-width="2"/>
+      
+      <text x="265.2" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">10/19</text>
+    </g>
+    <g class="trend-pt" data-week="2026/10/26週" data-count="845">
+      <circle cx="317.5" cy="214.1" r="4" fill="#0052A5" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/02週" data-count="1,064">
+      <circle cx="369.8" cy="213.1" r="4" fill="#0052A5" stroke="#fff" stroke-width="2"/>
+      
+      <text x="369.8" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/2</text>
+    </g>
+    <g class="trend-pt" data-week="2026/11/09週" data-count="802">
+      <circle cx="422.2" cy="214.3" r="4" fill="#0052A5" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/16週" data-count="862">
+      <circle cx="474.5" cy="214" r="4" fill="#0052A5" stroke="#fff" stroke-width="2"/>
+      
+      <text x="474.5" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/16</text>
+    </g>
+    <g class="trend-pt" data-week="2026/11/23週" data-count="720">
+      <circle cx="526.8" cy="214.7" r="4" fill="#0052A5" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/30週" data-count="41,356">
+      <circle cx="579.1" cy="28" r="6" fill="#0284C7" stroke="#fff" stroke-width="2"/>
+      <rect x="527.1" y="4" width="108" height="22" rx="6" fill="#0F172A"/>
+      <text x="581.1" y="19" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">ピーク 41,356件</text>
+      <text x="579.1" y="246" text-anchor="middle" font-size="10.5" fill="#0052A5" font-weight="700">11/30</text>
+    </g>
+    <g class="trend-pt" data-week="2026/12/07週" data-count="5,047">
+      <circle cx="631.4" cy="194.8" r="4" fill="#0052A5" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/12/14週" data-count="4,150">
+      <circle cx="683.7" cy="198.9" r="4" fill="#0052A5" stroke="#fff" stroke-width="2"/>
+      
+      <text x="683.7" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">12/14</text>
+    </g>
+    <g class="trend-pt" data-week="2026/12/21週" data-count="819">
+      <circle cx="736" cy="214.2" r="4" fill="#0052A5" stroke="#fff" stroke-width="2"/>
+      
+      <text x="736" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">12/21</text>
+    </g>
+</svg>
+      </div>
+      <div style="margin-top:16px">
+        <div class="card-head" style="margin-bottom:4px">
+          <strong style="font-size:.88rem">センチメント構成（判定済 67,555件／未判定 0件除外）</strong>
+          <button type="button" class="info-btn" data-info="【ポジティブ比率の算出根拠】センチメント判定済みドキュメント 67,555件を分母（未判定 0件を除外）として算出。ポジティブ 20,608件 ÷ 67,555件 ＝ 30.5%（ニュートラル 68.1%／ネガティブ 1.4%、合計100.0%）。" aria-label="センチメント構成の算出根拠">ⓘ</button>
+        </div>
+        <div class="sent-bar" aria-label="センチメント比率バー">
+          <div style="width:30.5%;background:#16A34A" title="ポジティブ 30.5%"></div>
+          <div style="width:68.1%;background:#94A3B8" title="ニュートラル 68.1%"></div>
+          <div style="width:1.4%;background:#DC2626" title="ネガティブ 1.4%"></div>
+        </div>
+        <div class="sent-legend">
+          <span><span class="dot" style="background:#16A34A"></span>ポジティブ 30.5%（20,608件）</span>
+          <span><span class="dot" style="background:#94A3B8"></span>ニュートラル 68.1%（46,015件）</span>
+          <span><span class="dot" style="background:#DC2626"></span>ネガティブ 1.4%（932件）</span>
+        </div>
+      </div>
     </section>
-    <section id="tab-mcp" class="tab-panel" role="tabpanel">
-      <div class="card" style="margin-bottom:18px"><h3>想定活用部門別・Q1活用ポイント</h3><div class="dept-grid"><div class="dept-card"><div class="dept-name">店舗運営・販売促進</div><p>福袋、リニューアル・新規オープン、公式アカウントの返信など、店舗販促と接客評価に関する反応を把握する。</p></div><div class="dept-card"><div class="dept-name">商品企画（スマートグラス・コラボ）</div><p>バイオハザード、ひつじのショーン、QROなどコラボ商品と、スマートグラス関連の報道を追い、商品企画の訴求を検証する。</p></div><div class="dept-card"><div class="dept-name">お客さま相談・品質保証</div><p>U-18保証や保証全般に関する質問、Linse-01充電ケースの自主回収に関する報道・反応を確認する。</p></div></div></div>
-      <div class="card" style="margin-bottom:18px"><h3>Claude / ChatGPT × Meltwater MCP でそのまま聞ける部門別の質問</h3><p style="margin:0 0 16px;font-size:13px;color:var(--mid)">Meltwater MCP を連携すると、以下のような自然言語の質問に対して、最新の報道・SNS実データに基づいた根拠付きレポートを数秒で生成できます。部門ごとの関心に合わせてご利用ください。</p><div class="mcp-grid"><div class="mcp-card"><div class="mcp-dept">【店舗運営・販売促進向け】</div><div class="mcp-num">活用プロンプト 1</div><p class="mcp-text" id="mcp-q-1">過去90日の眼鏡市場の福袋・店舗オープン・公式アカウントの投稿への反応を整理し、好意的な接客評価の声を抽出して</p><button type="button" class="copy-btn" data-copy="mcp-q-1">コピー</button></div><div class="mcp-card"><div class="mcp-dept">【商品企画（スマートグラス・コラボ）向け】</div><div class="mcp-num">活用プロンプト 2</div><p class="mcp-text" id="mcp-q-2">眼鏡市場のコラボメガネ・スマートグラスに関する報道とSNS投稿を商品別に比較して</p><button type="button" class="copy-btn" data-copy="mcp-q-2">コピー</button></div><div class="mcp-card"><div class="mcp-dept">【お客さま相談・品質保証向け】</div><div class="mcp-num">活用プロンプト 3</div><p class="mcp-text" id="mcp-q-3">眼鏡市場の保証（U-18保証など）やLinse-01の自主回収に関する掲示板・SNSの質問と反応を教えて</p><button type="button" class="copy-btn" data-copy="mcp-q-3">コピー</button></div></div></div>
-      <div class="card"><h3>今後の注目点（2027年Q1に向けたモニタリング指針）</h3><ul class="takeaways"><li>2027年福袋・春のコラボ商品の反応</li><li>スマートグラス関連の品質・回収対応の報道</li><li>競合（Zoff・JINS等）との比較文脈での評価</li></ul></div>
-      <div class="method-box"><strong style="color:var(--ink)">調査方法と出典</strong><br>データ：Meltwater（Meltwater MCP 経由で取得・集計）<br>対象期間：2026年9月25日〜2026年12月24日（過去90日間） ／ 対象エリア：日本国内（JP）<br>検索クエリ：<code>(&quot;メガネトップ&quot; OR &quot;眼鏡市場&quot; OR &quot;Meganetop&quot;)</code><br>センチメント構成比は感情判定済み件数を分母としています。根拠事例は、対象企業・ブランドを主題とする記事・投稿を選定しています。<br>※本ページは公開メディア記事および公開ソーシャル投稿をもとに集計したサンプルレポートです。個人アカウントは「一般ユーザー」として匿名化しています。</div>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">So What + Now What</span>
+          <h3>データから浮かび上がる3つの戦略インサイト</h3>
+        </div>
+      </div>
+      <div class="sowhat-grid">
+        
+          <div class="sowhat-card">
+            <span class="pill">ミューズ効果</span>
+            <h4>SixTONES×QROが若年・ファッション層の新規認知を一気に開拓</h4>
+            <p>12月3日〜5日の解禁・メイキング公開投稿が5万〜6.3万エンゲージメントを連発。従来の「実用・遠近両用」イメージに「黒眼鏡ファッション」の新たなブランド軸が加わりました。</p>
+            <div class="now-what">次の一手：ファン来店時の「QRO試着・6色の黒診断」体験を店頭POP・公式SNSで連動させ、初回購入から視力測定・調整リピーターへ育成。</div>
+          </div>
+          <div class="sowhat-card">
+            <span class="pill">揺るぎないCX優位</span>
+            <h4>接客・視力測定・店舗CXが21,966件でCEP圧倒的1位</h4>
+            <p>競合比較（1,621件）や価格・レンズ込み（3,379件）、修理・アフター保証（3,635件）において「丁寧な検眼」「追加料金なしの安心感」が高く支持されています。</p>
+            <div class="now-what">次の一手：JINS・Zoff等との比較検討層（1,621件）に向け、「薄型レンズ追加料金0円×専門スタッフ検眼」の価値をショート動画で明快に比較訴求。</div>
+          </div>
+          <div class="sowhat-card">
+            <span class="pill">先進テック広報</span>
+            <h4>AI搭載ARグラス『Linse Display』がテック・ビジネス層へ波及</h4>
+            <p>OpenAI技術を活用したリアルタイム翻訳・文字起こし対応ARグラス発表がYahoo!ニュース等で大きく報じられ、業界の革新リーダー像を確立しました。</p>
+            <div class="now-what">次の一手：Q1の展示会・体験会に合わせてテック系YouTuber・ビジネス誌向けの先行体験レビューを企画し、先進ブランド認知を継続。</div>
+          </div>
+      </div>
     </section>
   </div>
-</main>
-<div id="popover-backdrop" class="popover-backdrop" role="dialog" aria-modal="true" aria-labelledby="popover-title"><div class="popover-card"><div class="popover-head"><h4 id="popover-title">指標の算出方法</h4><button type="button" class="popover-close" id="popover-close" aria-label="閉じる">×</button></div><div class="popover-body" id="popover-body"></div></div></div>
-<footer><div class="container foot-inner"><span>データ：Meltwater（2026年9月25日〜2026年12月24日（過去90日間））</span><span>株式会社メガネトップ（眼鏡市場） 向けサンプルレポート</span></div></footer>
-<script>var REPORT_DATA = {"mediaDates": [{"date": "2026-09-21", "count": 30}, {"date": "2026-09-28", "count": 89}, {"date": "2026-10-05", "count": 153}, {"date": "2026-10-12", "count": 38}, {"date": "2026-10-19", "count": 74}, {"date": "2026-10-26", "count": 88}, {"date": "2026-11-02", "count": 160}, {"date": "2026-11-09", "count": 107}, {"date": "2026-11-16", "count": 117}, {"date": "2026-11-23", "count": 151}, {"date": "2026-11-30", "count": 310}, {"date": "2026-12-07", "count": 57}, {"date": "2026-12-14", "count": 36}, {"date": "2026-12-21", "count": 44}], "socialDates": [{"date": "2026-09-21", "count": 1507}, {"date": "2026-09-28", "count": 5136}, {"date": "2026-10-05", "count": 1541}, {"date": "2026-10-12", "count": 1471}, {"date": "2026-10-19", "count": 980}, {"date": "2026-10-26", "count": 710}, {"date": "2026-11-02", "count": 841}, {"date": "2026-11-09", "count": 669}, {"date": "2026-11-16", "count": 700}, {"date": "2026-11-23", "count": 538}, {"date": "2026-11-30", "count": 40401}, {"date": "2026-12-07", "count": 4911}, {"date": "2026-12-14", "count": 4025}, {"date": "2026-12-21", "count": 703}], "primary": "#004B93", "accent": "#E60012", "infos": {"media": "算出方法：Meltwater ニュース・メディア収録記事のうち、対象クエリに一致する90日間の記事総数（doc count）＝ 1,454件。\n週次の合計 1,454件と一致。\n週次ピーク：2026/11/30週 310件（週次バケットの最大値）\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"メガネトップ\" OR \"眼鏡市場\" OR \"Meganetop\")", "social": "算出方法：X（旧Twitter）・Instagram・YouTube・掲示板・ブログ・口コミ等ソーシャル媒体における90日間の投稿総数（doc count）＝ 64,133件。\n週次の合計 64,133件と一致。\n週次ピーク：2026/11/30週 40,401件（週次バケットの最大値）\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"メガネトップ\" OR \"眼鏡市場\" OR \"Meganetop\")", "msent": "算出方法：ニュース記事に対するMeltwater AI感情判定の構成比。\nポジティブ 112件 ÷ 1,454件 ＝ 7.7%\n中立 1,342件 ÷ 1,454件 ＝ 92.3%\nネガティブ 0件 ÷ 1,454件 ＝ 0.0%\n分母：感情判定済み件数 1,454件 ＝ 総数 1,454件\n式：各感情件数 ÷ 感情判定済み件数 × 100（小数第2位を四捨五入。合計が100.0%になるよう最大剰余法で調整）", "ssent": "算出方法：ソーシャル投稿に対するMeltwater AI感情判定の構成比。\nポジティブ 20,020件 ÷ 64,132件 ＝ 31.2%\n中立 43,255件 ÷ 64,132件 ＝ 67.5%\nネガティブ 857件 ÷ 64,132件 ＝ 1.3%\n分母：感情判定済み件数 64,132件 ＝ 総数 64,133件 − 判定なし（unknown）1件\n式：各感情件数 ÷ 感情判定済み件数 × 100（小数第2位を四捨五入。合計が100.0%になるよう最大剰余法で調整）"}};
-function mdLabel(iso) { var p = String(iso).slice(0, 10).split('-'); return String(Number(p[1])) + '/' + String(Number(p[2])); }
-function weekLabel(iso) { return String(iso).slice(0, 10).replace(/-/g, '/') + '週'; }
-function renderChart(svgId, tipId, series, color) {
-  var svg = document.getElementById(svgId);
-  var tip = document.getElementById(tipId);
-  if (!svg || !series || !series.length) return;
-  var W = 600, H = 220, padL = 48, padR = 16, padT = 20, padB = 36;
-  var plotW = W - padL - padR, plotH = H - padT - padB;
-  var maxVal = Math.max.apply(null, series.map(function(d){ return d.count; }).concat([1]));
-  var stepX = series.length > 1 ? plotW / (series.length - 1) : plotW;
-  var out = '';
-  for (var i = 0; i <= 4; i++) {
-    var y = padT + (plotH * i) / 4;
-    var v = Math.round(maxVal * (1 - i / 4));
-    out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-width="1"/>';
-    out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748B">' + v.toLocaleString() + '</text>';
-  }
-  var pts = series.map(function(d, idx) {
-    return { x: padL + idx * stepX, y: padT + plotH - (d.count / maxVal) * plotH, date: d.date, count: d.count };
+
+  <!-- TAB 1: CEP / Category SOV & Stock/IR -->
+  <div id="tab-1" class="tab-panel" role="tabpanel">
+    
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">CEP・会話カテゴリ別 Share of Voice</span>
+          <h3>どの文脈・購買起点（CEP）で語られているか</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【CEP・会話カテゴリSOVの算出根拠】全体コーパス（67,555件）に対し、貴社・業界特有の6つの会話テーマ（Category Entry Points）をカスタムファセットで集計。複数テーマにまたがる投稿は各テーマで重複計上されるため、棒グラフ上の構成比は6カテゴリ延べ件数（47,287件）に対するシェア、カッコ内は全体比を示しています。媒体種別（X対ニュース等）のSOVは除外しています。" aria-label="CEP別SOVの算出根拠">ⓘ</button>
+      </div>
+      <div class="cep-list">
+        
+          <div class="cep-row">
+            <div class="cep-name">接客・視力測定・店舗CX</div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#0052A5"></div></div>
+            <div class="cep-val">21,966件（46.5%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">CM・タレント・コラボ企画</div>
+            <div class="bar-track"><div class="bar-fill" style="width:66%;background:#F28C00"></div></div>
+            <div class="cep-val">14,550件（30.8%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">修理・調整・アフター保証</div>
+            <div class="bar-track"><div class="bar-fill" style="width:17%;background:#0284C7"></div></div>
+            <div class="cep-val">3,635件（7.7%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">価格・レンズ込み・コスパ</div>
+            <div class="bar-track"><div class="bar-fill" style="width:15%;background:#64748B"></div></div>
+            <div class="cep-val">3,379件（7.1%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">機能性（遠近両用・軽量・UV）</div>
+            <div class="bar-track"><div class="bar-fill" style="width:10%;background:#64748B"></div></div>
+            <div class="cep-val">2,136件（4.5%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">競合比較（JINS・Zoff等）</div>
+            <div class="bar-track"><div class="bar-fill" style="width:7%;background:#64748B"></div></div>
+            <div class="cep-val">1,621件（3.4%）</div>
+          </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill">注目ハッシュタグ</span>
+            <h3>SNS上で拡散を牽引した主要タグ</h3>
+          </div>
+        </div>
+        <div class="tag-wall">
+          <span class="tag-chip">#qro <small>(21,471)</small></span><span class="tag-chip">#眼鏡市場 <small>(13,020)</small></span><span class="tag-chip">#sixtones <small>(12,131)</small></span><span class="tag-chip">#sixtones_fashion <small>(5,783)</small></span><span class="tag-chip">#黒眼鏡 <small>(3,942)</small></span><span class="tag-chip">#メガネ <small>(3,683)</small></span><span class="tag-chip">#always_together_crapt <small>(2,916)</small></span><span class="tag-chip">#txt <small>(2,857)</small></span>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill">主要掲載メディア</span>
+            <h3>露出を牽引した上位ニュース媒体</h3>
+          </div>
+        </div>
+        <ul class="outlet-list">
+          <li><span>みんなの経済新聞ネットワーク</span><strong>100件</strong></li><li><span>Infoseekニュース</span><strong>49件</strong></li><li><span>Excite エキサイト</span><strong>48件</strong></li><li><span>Yahoo!ニュース Japan</span><strong>33件</strong></li><li><span>iza：イザ！</span><strong>33件</strong></li><li><span>産経新聞ニュース</span><strong>32件</strong></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- TAB 2: Featured News & Social Evidence -->
+  <div id="tab-2" class="tab-panel" role="tabpanel">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">主要Web報道（クリックで原典記事へ）</span>
+          <h3>期間中の注目ニュース・メディア掲載</h3>
+        </div>
+      </div>
+      <div class="ev-grid">
+        
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260925-00000002-impiw-000-1-view.jpg?exp=10800" alt="眼鏡市場、AI機能搭載のカメラ付きARグラス「Linse Display」発表" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/24</span>
+        </div>
+        <h4 class="ev-title">眼鏡市場、AI機能搭載のカメラ付きARグラス「Linse Display」発表</h4>
+        <p class="ev-excerpt">写真：INTERNET Watch 「眼鏡市場」を運営する株式会社メガネトップは9月24日、カメラ付きスマートグラス「Linse」（リンゼ）の後継機となるARグラス「Linse Display」を発表した。価格は11万9000円。10月23日よりクラウドファン…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/aec9278d69c518839468a452301fce3655270b66" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260925-00010000-dempat-000-1-view.jpg?exp=10800" alt="眼鏡市場、AI搭載ARグラスを初披露 翻訳・文字起こしを視界に表示、OpenAI" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/25</span>
+        </div>
+        <h4 class="ev-title">眼鏡市場、AI搭載ARグラスを初披露 翻訳・文字起こしを視界に表示、OpenAI技術も活用</h4>
+        <p class="ev-excerpt">メガネトップが初披露したARグラス「Linse Display」。翻訳や文字起こし、ナビゲーションなどの情報を視界内に表示する メガネトップは9月24日、眼鏡市場のブランド誕生20周年を記念したメディア向け体験会を開催し、ARグラス「Linse Display…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/489971c5d8a0c2f0ed21d48cca1971c4d80034c4" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261103-00068146-animage-000-1-view.jpg?exp=10800" alt="【眼鏡市場】2027年の福袋は『ひつじのショーン』のブランケットとトートバッグ！" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/11/03</span>
+        </div>
+        <h4 class="ev-title">【眼鏡市場】2027年の福袋は『ひつじのショーン』のブランケットとトートバッグ！</h4>
+        <p class="ev-excerpt">眼鏡市場の「福袋2027」は、『ひつじのショーン』の世界観を楽しめるデザインと、日常生活で使いやすいアイテムを組み合わせた福袋となっている。 2027年の干支「未（ひつじ）」にちなみ、羊のもこもことした質感をデザインに取り入れた限定アイテムを用意。 今回の福袋…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/cacfd33ea94a0d3fd926e038f8d387ef6ac57253" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261008-00010002-baila-000-1-view.jpg?exp=10800" alt="【眼鏡市場で選ぶしゃれた仕事用メガネ3選】通勤服に合う3本を顔タイプ別にかけ比べ" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/08</span>
+        </div>
+        <h4 class="ev-title">【眼鏡市場で選ぶしゃれた仕事用メガネ3選】通勤服に合う3本を顔タイプ別にかけ比べ！</h4>
+        <p class="ev-excerpt">働く現場を知るBAILAライターが、きれいめ派の30代におすすめの通勤アイテムを紹介する連載「優秀通勤ワードローブ」vol.437。9月〜10月の水曜日は「通勤服に合わせたい洒落感メガネ」をフィーチャー！ きちんと見せたい通勤服は、どうしてもシンプルで地味な印…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/7824e8daa997624a4125f4d8da3b04e0f8ef3784" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">主要SNS反響（クリックで原典投稿へ）</span>
+          <h3>高エンゲージメント投稿・生活者のリアルな声</h3>
+        </div>
+      </div>
+      <div class="ev-grid">
+        
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <div class="ev-thumb-fallback">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">meganeichibaofficial（公式・関連アカウント）</span>
+          <span class="ev-date">2026/12/04</span>
+        </div>
+        <h4 class="ev-title">NOW AVAILABLE！ QROの新ミューズは、SixTONES！ 本日12/4 (金)から新しいQROが全国の眼鏡市場各店舗・眼鏡市場オンラインショップにて独占販売開始いたします。 みなさまのご来店をお待ちしています。 #QRO #黒</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 63,572</span>
+          <a href="https://www.instagram.com/reel/DggXfNLv1OJ/" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://pbs.twimg.com/media/HYm5n6raAAA8bW9.jpg" alt="SixTONES、黒眼鏡専門「QRO」 ＼ 新ミューズ就任❗️／ ⠀ 6色の黒が" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/12/03</span>
+        </div>
+        <h4 class="ev-title">SixTONES、黒眼鏡専門「QRO」 ＼ 新ミューズ就任❗️／ ⠀ 6色の黒が映し出す、新たな魅力👓️ 眼鏡市場 新CM、本日放送スタート ⠀ ✍️インタビュー デビュー6周年も「本当にSixTONESでよかった」 https://t.</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 53,643</span>
+          <a href="https://x.com/oricon/status/2128564930387353678" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://pbs.twimg.com/amplify_video_thumb/2128454987160469504/img/ulCOoACDecKpfBwR.jpg" alt="QT @qroeyewear: ＼🎵タイアップ情報解禁🎵／ SixTONES" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/12/04</span>
+        </div>
+        <h4 class="ev-title">QT @qroeyewear: ＼🎵タイアップ情報解禁🎵／ SixTONESが眼鏡市場「QRO」の 新ブランドミューズに起用！ ▼SixTONES「FASHION」配信はこちら https://t.co/t4x7WOyxPJ #QRO </h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 51,910</span>
+          <a href="https://x.com/SixTONES_SME/status/2128785520293744812" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://pbs.twimg.com/media/HYouiNrakAA8ZjA.jpg" alt="SixTONES、“6色の黒”の世界表現 眼鏡市場「QRO」新ミューズ就任🕶️" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/12/03</span>
+        </div>
+        <h4 class="ev-title">SixTONES、“6色の黒”の世界表現 眼鏡市場「QRO」新ミューズ就任🕶️✨️ 「ミスター・コウチ！」と注目浴びる 髙地優吾が海外の空港で人気者に？ https://t.co/Hl0Yxz3IHz 撮影合間にメンバーでごはんの予定調整</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 22,081</span>
+          <a href="https://x.com/modelpress/status/2128564947894644742" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 3: Q1 Playbook & Meltwater MCP Prompts -->
+  <div id="tab-3" class="tab-panel" role="tabpanel">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">Q1 実行ロードマップ</span>
+          <h3>明日から動ける部門別アクションプラン</h3>
+        </div>
+      </div>
+      <div class="action-list">
+        
+          <div class="action-item">
+            <div class="prio">最優先</div>
+            <div>
+              <h4>QRO来店新規客の「検眼・保証」体験によるロイヤル化設計 <small style="color:var(--muted);font-weight:600">（担当：ブランドマーケ・店舗企画）</small></h4>
+              <p>SixTONESきっかけで初めて眼鏡市場を訪れた若年層に、無料クリーニング・調整・安心保証の体験価値を伝え、2本目購入・家族紹介へ繋げます。</p>
+              <div class="action-kpi">目標KPI：QRO関連来店UGCの継続創出＆若年層リピート率向上</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="prio">高</div>
+            <div>
+              <h4>新生活・花粉症シーズン向け「機能性レンズ×追加料金0円」発信 <small style="color:var(--muted);font-weight:600">（担当：商品PR・デジタル）</small></h4>
+              <p>2〜3月の花粉・UV・新生活メガネ需要に向け、遠近両用・調光・軽量フレーム（ZEROGRA等）の比較検討コンテンツを強化します。</p>
+              <div class="action-kpi">目標KPI：機能性・価格CEP言及 合計8,000件超</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="prio">中</div>
+            <div>
+              <h4>AI搭載ARグラス『Linse Display』の続報・体験PR展開 <small style="color:var(--muted);font-weight:600">（担当：広報・新規事業）</small></h4>
+              <p>発売・体験展開に向けた進捗をビジネス・ガジェット系メディアへ段階的に露出し、先進アイウェア企業としての評価を定着させます。</p>
+              <div class="action-kpi">目標KPI：テック・ビジネス系Web報道 四半期25件以上</div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">Meltwater MCP ライブデモ用プロンプト</span>
+          <h3>Claude・ChatGPTからそのまま聞ける業務プロンプト</h3>
+        </div>
+      </div>
+      
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 1｜QRO×SixTONES購買転換分析</span>
+            <button type="button" class="copy-btn" data-copy="12月以降の眼鏡市場『QRO』に関するX投稿から、「店舗に行った」「試着した」「買った」などの来店・購買行動を示す投稿を抽出し、購入者が特に評価したポイント（デザイン・接客・かけ心地）を要約してください。">コピー</button>
+          </div>
+          <p class="prompt-text">12月以降の眼鏡市場『QRO』に関するX投稿から、「店舗に行った」「試着した」「買った」などの来店・購買行動を示す投稿を抽出し、購入者が特に評価したポイント（デザイン・接客・かけ心地）を要約してください。</p>
+          <p class="prompt-why">活用意図：タレント起用のバズが実際の来店・店舗体験満足度にどう繋がっているか検証するため。</p>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 2｜競合比較（JINS・Zoff等）の勝敗軸</span>
+            <button type="button" class="copy-btn" data-copy="過去90日間で「眼鏡市場」と「JINS」「Zoff」「OWNDAYS」が同時言及されているSNS投稿を分析し、眼鏡市場が選ばれている理由トップ5と、他社へ流れている理由トップ3を抽出してください。">コピー</button>
+          </div>
+          <p class="prompt-text">過去90日間で「眼鏡市場」と「JINS」「Zoff」「OWNDAYS」が同時言及されているSNS投稿を分析し、眼鏡市場が選ばれている理由トップ5と、他社へ流れている理由トップ3を抽出してください。</p>
+          <p class="prompt-why">活用意図：競合差別化メッセージ（レンズ品質・検眼・保証）の訴求精度を高めるため。</p>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 3｜店舗CX・アフター保証の満足／不満</span>
+            <button type="button" class="copy-btn" data-copy="眼鏡市場の「接客」「視力測定」「修理」「保証」「鼻パッド」に関するSNS投稿を抽出し、感動体験の具体例と店舗によってばらつきが見られる不満点を整理してください。">コピー</button>
+          </div>
+          <p class="prompt-text">眼鏡市場の「接客」「視力測定」「修理」「保証」「鼻パッド」に関するSNS投稿を抽出し、感動体験の具体例と店舗によってばらつきが見られる不満点を整理してください。</p>
+          <p class="prompt-why">活用意図：全国店舗の接客品質平準化と強みの広報素材化に活用するため。</p>
+        </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>今後の注目点</h4>
+        <ul><li>1月発売の2027年福袋（ひつじのショーンコラボ）受取・開封レビューのSNS反応</li><li>QRO×SixTONES店頭展開の継続UGCと、人気モデル欠品・再入荷に関する顧客の声</li><li>2〜3月の花粉対策メガネ・新生活買い替え期におけるJINS・Zoffとの比較言及推移</li></ul>
+      </div>
+      <div>
+        <h4>調査方法と出典</h4>
+        <ul>
+          <li>対象期間：2026年9月25日〜2026年12月24日（90日間・日本時間）</li>
+          <li>対象範囲：国内日本語Webニュース・SNS（同音異義語・無関係ノイズを除外した独自クエリ集計）</li>
+          <li>センチメント比率は未判定（unknown）を分母から除外し、ポジティブ・ニュートラル・ネガティブの合計を100%として算出</li>
+          <li>個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」と表記</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-credit">
+      <span>株式会社メガネトップ（眼鏡市場） 向けサンプルレポート</span>
+      <span>データ：Meltwater</span>
+    </div>
+  </footer>
+</div>
+
+<div class="popover-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="popover-box">
+    <div class="popover-head">
+      <strong id="infoTitle">指標の算出ロジック</strong>
+      <button type="button" class="popover-close" id="infoClose">閉じる</button>
+    </div>
+    <p class="popover-body" id="infoBody"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Tabs
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-tab');
+      tabBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      panels.forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      var target = document.getElementById(id);
+      if(target) target.classList.add('active');
+    });
   });
-  var areaPath = 'M ' + pts[0].x + ' ' + (padT + plotH) + ' ' + pts.map(function(p){ return 'L ' + p.x + ' ' + p.y; }).join(' ') + ' L ' + pts[pts.length - 1].x + ' ' + (padT + plotH) + ' Z';
-  var linePath = pts.map(function(p, idx){ return (idx === 0 ? 'M ' : 'L ') + p.x + ' ' + p.y; }).join(' ');
-  out += '<path d="' + areaPath + '" fill="' + color + '" fill-opacity="0.12"/>';
-  out += '<path d="' + linePath + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round"/>';
-  pts.forEach(function(p, idx) {
-    if (idx % 2 === 0 || idx === pts.length - 1) {
-      out += '<text x="' + p.x + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="#64748B">' + mdLabel(p.date) + '</text>';
-    }
-    out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="' + color + '" stroke="#fff" stroke-width="1.5" class="pt-dot" data-date="' + p.date + '" data-count="' + p.count + '"/>';
+
+  // Info popovers (clickable ⓘ)
+  var modal = document.getElementById('infoModal');
+  var infoBody = document.getElementById('infoBody');
+  var infoClose = document.getElementById('infoClose');
+  document.querySelectorAll('.info-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      infoBody.textContent = btn.getAttribute('data-info') || '';
+      modal.classList.add('open');
+    });
   });
-  svg.innerHTML = out;
-  svg.querySelectorAll('.pt-dot').forEach(function(dot) {
-    dot.addEventListener('mouseenter', function(e) {
-      var d = dot.getAttribute('data-date');
-      var c = Number(dot.getAttribute('data-count')).toLocaleString();
-      tip.textContent = weekLabel(d) + '：' + c + '件';
+  function closeModal(){ modal.classList.remove('open'); }
+  infoClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  // Trend chart hover tooltip
+  var tip = document.getElementById('trendTip');
+  var chartWrap = document.querySelector('.chart-wrap');
+  document.querySelectorAll('.trend-pt').forEach(function(pt){
+    pt.style.cursor = 'pointer';
+    pt.addEventListener('mouseenter', function(e){
+      if(!tip || !chartWrap) return;
+      tip.textContent = pt.getAttribute('data-week') + '：' + pt.getAttribute('data-count') + '件';
       tip.style.display = 'block';
-      var rect = svg.getBoundingClientRect();
-      tip.style.left = Math.min(rect.width - 130, Math.max(8, e.clientX - rect.left - 45)) + 'px';
-      tip.style.top = Math.max(4, e.clientY - rect.top - 36) + 'px';
     });
-    dot.addEventListener('mouseleave', function() { tip.style.display = 'none'; });
-  });
-}
-document.querySelectorAll('.tab-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var target = btn.getAttribute('data-tab');
-    document.querySelectorAll('.tab-btn').forEach(function(b) {
-      b.classList.toggle('active', b === btn);
-      b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+    pt.addEventListener('mousemove', function(e){
+      if(!tip || !chartWrap) return;
+      var rect = chartWrap.getBoundingClientRect();
+      tip.style.left = Math.min(Math.max(e.clientX - rect.left + 12, 8), rect.width - 180) + 'px';
+      tip.style.top = Math.max(e.clientY - rect.top - 36, 4) + 'px';
     });
-    document.querySelectorAll('.tab-panel').forEach(function(p) {
-      p.classList.toggle('active', p.id === 'tab-' + target);
+    pt.addEventListener('mouseleave', function(){ if(tip) tip.style.display = 'none'; });
+  });
+
+  // Copy MCP prompts
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy') || '';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          var orig = btn.textContent;
+          btn.textContent = 'コピー済み ✓';
+          setTimeout(function(){ btn.textContent = orig; }, 1600);
+        });
+      }
     });
   });
-});
-var backdrop = document.getElementById('popover-backdrop');
-var popBody = document.getElementById('popover-body');
-var popTitle = document.getElementById('popover-title');
-var titleMap = { media: 'メディア報道総数の算出方法', social: 'ソーシャル投稿総数の算出方法', msent: '報道センチメントの算出方法', ssent: 'SNSセンチメントの算出方法' };
-document.querySelectorAll('.info-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var key = btn.getAttribute('data-info');
-    popTitle.textContent = titleMap[key] || '算出方法';
-    popBody.textContent = REPORT_DATA.infos[key] || '';
-    backdrop.classList.add('open');
-  });
-});
-document.getElementById('popover-close').addEventListener('click', function() { backdrop.classList.remove('open'); });
-backdrop.addEventListener('click', function(e) { if (e.target === backdrop) backdrop.classList.remove('open'); });
-document.querySelectorAll('.copy-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var id = btn.getAttribute('data-copy');
-    var el = document.getElementById(id);
-    if (!el || !navigator.clipboard) return;
-    navigator.clipboard.writeText(el.textContent || '').then(function() {
-      var old = btn.textContent;
-      btn.textContent = 'コピーしました';
-      setTimeout(function() { btn.textContent = old; }, 1500);
-    }).catch(function(){});
-  });
-});
-renderChart('media-chart', 'media-tip', REPORT_DATA.mediaDates, REPORT_DATA.primary);
-renderChart('social-chart', 'social-tip', REPORT_DATA.socialDates, REPORT_DATA.accent);
+})();
 </script>
-</body></html>
+</body>
+</html>

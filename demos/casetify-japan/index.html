@@ -1,251 +1,777 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>CASETiFY Japan | Meltwater MCP メディア＆ソーシャル分析サンプル</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CASETiFY Japan コラボ爆発力＆店舗体験インテリジェンス｜CASETiFY Japan</title>
 <style>
-:root { --primary:#111111; --secondary:#FF4D4D; --accent:#FF6B6B; --tint:#FFF5F5; --hero-ink:#FFFFFF; --ink:#1B1F24; --mid:#5A6572; --line:#E2E7ED; --bg:#F8FAFC; --white:#FFFFFF; --pos:#15803D; --neu:#64748B; --neg:#C81E1E; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; -webkit-font-smoothing:antialiased; }
-.container { max-width:1080px; margin:0 auto; padding:0 20px; }
-.topbar { background:var(--white); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-.topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:62px; padding:10px 0; }
-.brand-block { display:flex; align-items:center; gap:12px; min-width:0; }
-.brand-dot { width:14px; height:34px; border-radius:3px; background:linear-gradient(180deg,var(--primary) 0%,var(--accent) 100%); flex:none; }
-.brand-ja { font-size:16px; font-weight:700; color:var(--ink); line-height:1.25; }
-.brand-en { font-size:11px; color:var(--mid); letter-spacing:.04em; }
-.topright { display:flex; align-items:center; gap:12px; flex:none; }
-.badge-sample { border:1px solid var(--ink); padding:2px 10px; font-size:11px; font-weight:600; letter-spacing:.12em; border-radius:2px; }
-.mw-mark { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#1B365D; }
-.mw-mark svg { width:16px; height:16px; }
-.hero { background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%); color:var(--hero-ink); padding:36px 0 32px; }
-.hero-eyebrow { font-size:12px; opacity:.88; letter-spacing:.06em; margin:0 0 8px; }
-.hero h1 { font-size:26px; line-height:1.4; margin:0 0 10px; font-weight:700; }
-.hero-sub { font-size:14px; opacity:.92; margin:0; }
-.hero-meta { display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.22); font-size:12px; opacity:.9; }
-section.summary-sec { padding:26px 0 12px; }
-.sec-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
-.sec-head h2 { font-size:18px; margin:0; font-weight:700; }
-.sec-head .muted { font-size:12px; color:var(--mid); }
-.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-.kpi { background:var(--white); border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:6px; padding:16px; position:relative; transition:box-shadow .15s; }
-.kpi:hover { box-shadow:0 4px 14px rgba(0,0,0,0.06); }
-.kpi-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-.kpi-lbl { font-size:12px; font-weight:600; color:var(--mid); }
-.info-btn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; border:1px solid var(--mid); background:transparent; color:var(--mid); font-size:12px; line-height:1; cursor:pointer; padding:0; flex:none; transition:all .15s; }
-.info-btn:hover,.info-btn:focus-visible { background:var(--primary); border-color:var(--primary); color:var(--hero-ink); outline:none; }
-.kpi-val { font-size:28px; font-weight:700; margin:6px 0 4px; color:var(--ink); line-height:1.2; }
-.kpi-val small { font-size:13px; font-weight:500; margin-left:2px; color:var(--mid); }
-.kpi-note { font-size:12px; color:var(--mid); }
-.tabs-wrap { margin-top:18px; }
-.tab-bar { display:flex; gap:6px; border-bottom:2px solid var(--line); overflow-x:auto; }
-.tab-btn { appearance:none; border:none; background:transparent; padding:12px 18px; font-size:14px; font-weight:600; color:var(--mid); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; white-space:nowrap; font-family:inherit; }
-.tab-btn:hover { color:var(--ink); }
-.tab-btn.active { color:var(--primary); border-bottom-color:var(--primary); }
-.tab-panel { display:none; padding:24px 0 40px; }
-.tab-panel.active { display:block; }
-.grid-2 { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; margin-bottom:18px; }
-.card { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:20px; }
-.card h3 { font-size:15px; margin:0 0 12px; font-weight:700; }
-.chart-box { position:relative; width:100%; }
-.chart-svg { width:100%; height:220px; display:block; }
-.chart-tip { position:absolute; pointer-events:none; display:none; background:rgba(27,31,36,0.94); color:#fff; font-size:12px; padding:6px 10px; border-radius:4px; white-space:nowrap; z-index:10; }
-.sent-bar { display:flex; height:14px; border-radius:7px; overflow:hidden; background:#E2E8F0; margin:10px 0 12px; }
-.sent-seg-pos { background:var(--pos); } .sent-seg-neu { background:var(--neu); } .sent-seg-neg { background:var(--neg); }
-.sent-legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; }
-.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
-.bar-row { display:grid; grid-template-columns:minmax(110px,1.3fr) 1.5fr auto; align-items:center; gap:10px; margin-bottom:9px; font-size:12.5px; }
-.bar-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.bar-track { height:10px; background:#EDF2F7; border-radius:5px; overflow:hidden; }
-.bar-fill { height:100%; background:var(--primary); border-radius:5px; }
-.bar-fill-sec { background:var(--accent); }
-.bar-val { font-variant-numeric:tabular-nums; color:var(--mid); font-size:12px; text-align:right; }
-.takeaways { margin:0; padding-left:18px; } .takeaways li { margin-bottom:10px; font-size:13.5px; }
-.evidence-toggle { margin-top:14px; background:var(--tint); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-.evidence-toggle summary { cursor:pointer; padding:14px 18px; font-weight:700; font-size:14px; list-style:none; display:flex; align-items:center; justify-content:space-between; }
-.evidence-toggle summary::-webkit-details-marker { display:none; }
-.evidence-toggle summary::after { content:"＋ 開く"; font-size:12px; color:var(--primary); font-weight:600; }
-.evidence-toggle[open] summary::after { content:"− 閉じる"; }
-.ev-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px; padding:0 18px 18px; }
-.ev-card { background:var(--white); border:1px solid var(--line); border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:6px; }
-.ev-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:11px; color:var(--mid); }
-.ev-title { margin:0; font-size:13.5px; line-height:1.45; font-weight:700; }
-.ev-excerpt { margin:0; font-size:12.5px; color:#374151; line-height:1.55; }
-.ev-link { margin-top:auto; font-size:12px; font-weight:600; color:var(--primary); text-decoration:none; }
-.ev-link:hover { text-decoration:underline; }
-.sent-pill { padding:1px 7px; border-radius:10px; font-size:10.5px; font-weight:600; }
-.sent-pos { background:#DCFCE7; color:#166534; } .sent-neu { background:#F1F5F9; color:#475569; } .sent-neg { background:#FEE2E2; color:#991B1B; }
-.mcp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
-.mcp-card { background:var(--white); border:1px solid var(--line); border-left:4px solid var(--primary); border-radius:6px; padding:16px; display:flex; flex-direction:column; gap:10px; }
-.mcp-num { font-size:11px; font-weight:700; color:var(--primary); letter-spacing:.06em; }
-.mcp-text { margin:0; font-size:13.5px; line-height:1.55; flex:1; }
-.copy-btn { align-self:flex-start; border:1px solid var(--line); background:var(--tint); color:var(--ink); font-size:12px; font-weight:600; padding:5px 12px; border-radius:4px; cursor:pointer; font-family:inherit; }
-.copy-btn:hover { border-color:var(--primary); color:var(--primary); }
-.method-box { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:18px 20px; font-size:12.5px; color:var(--mid); margin-top:18px; }
-.method-box code { background:#F1F5F9; padding:2px 6px; border-radius:3px; color:var(--ink); font-family:ui-monospace,Menlo,monospace; font-size:11.5px; word-break:break-all; }
-.popover-backdrop { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.42); z-index:100; align-items:center; justify-content:center; padding:16px; }
-.popover-backdrop.open { display:flex; }
-.popover-card { background:var(--white); max-width:500px; width:100%; border-radius:10px; padding:20px 22px; box-shadow:0 18px 40px rgba(0,0,0,0.2); border-top:4px solid var(--primary); }
-.popover-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
-.popover-head h4 { margin:0; font-size:15px; }
-.popover-close { border:none; background:#F1F5F9; width:28px; height:28px; border-radius:50%; cursor:pointer; font-size:16px; color:var(--ink); }
-.popover-body { font-size:13px; color:#334155; white-space:pre-line; line-height:1.65; }
-footer { border-top:1px solid var(--line); background:var(--white); padding:18px 0; font-size:12px; color:var(--mid); }
-.foot-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-@media (max-width:860px) { .kpis { grid-template-columns:repeat(2,1fr); } .grid-2,.mcp-grid { grid-template-columns:1fr; } .hero h1 { font-size:21px; } }
-@media (max-width:520px) { .kpis { grid-template-columns:1fr; } }
-
-.dept-pill { display:inline-flex; align-items:center; gap:6px; margin-top:14px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.35); color:var(--hero-ink); font-size:12.5px; font-weight:600; letter-spacing:0.01em; }
-.dept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
-.dept-card { border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:10px; padding:14px 16px; background:var(--white); }
-.dept-name { font-size:13.5px; font-weight:700; color:var(--primary); margin-bottom:6px; }
-.dept-card p { margin:0; font-size:13px; line-height:1.7; color:var(--ink); }
-.mcp-dept { display:inline-block; font-size:11.5px; font-weight:700; color:var(--primary); background:var(--tint); border-radius:6px; padding:2px 8px; margin-bottom:8px; }
-.peak-note { font-size:12px; color:var(--mid); margin-top:8px; }
-.sent-note { font-size:12px; color:var(--mid); margin-top:8px; }
+:root{
+  --primary:#111111;
+  --secondary:#FF4D4F;
+  --accent:#7C3AED;
+  --soft:#FEF2F2;
+  --bg:#FAFAFC;
+  --ink:#111111;
+  --muted:#526071;
+  --line:#E2E8F0;
+  --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 20px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
+.brand-mark{display:flex;align-items:center;gap:10px}
+.brand-dot{width:14px;height:14px;border-radius:4px;background:var(--primary);display:inline-block}
+.brand-word{font-weight:800;font-size:1.05rem;letter-spacing:.03em;color:var(--ink)}
+.brand-sub{font-size:.78rem;color:var(--muted);padding-left:8px;border-left:1px solid var(--line)}
+.top-right{display:flex;align-items:center;gap:10px}
+.sample-badge{background:var(--soft);color:var(--primary);border:1px solid var(--primary);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.mw-mark{font-size:.75rem;color:#475569;font-weight:700;letter-spacing:.04em}
+.hero{background:linear-gradient(135deg,#111111 0%,#27272A 55%,#FF4D4F 100%);color:#FFFFFF;margin-bottom:22px}
+.dept-chip{display:inline-block;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);color:#FFFFFF;border:1px solid rgba(255,255,255,.28);font-size:.76rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.hero h1{margin:0 0 10px;font-size:clamp(1.38rem,2.7vw,2rem);line-height:1.3;font-weight:800}
+.hero-sub{margin:0 0 16px;font-size:.94rem;opacity:.92;max-width:820px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;opacity:.88}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi-card{background:var(--card);border:1px solid var(--line);padding:16px 18px;box-shadow:0 2px 10px rgba(15,23,42,.04);position:relative}
+.kpi-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.kpi-label{font-size:.78rem;color:var(--muted);font-weight:700}
+.kpi-val{font-size:1.62rem;font-weight:800;color:var(--ink);line-height:1.2}
+.kpi-note{font-size:.76rem;color:var(--muted);margin-top:4px}
+.info-btn{background:var(--soft);color:var(--primary);border:1px solid rgba(0,0,0,.08);width:22px;height:22px;border-radius:50%;font-size:.76rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s}
+.info-btn:hover{transform:scale(1.1);background:var(--primary);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.tab-btn{background:#fff;border:1px solid var(--line);color:var(--muted);font-size:.86rem;font-weight:700;padding:9px 16px;border-radius:10px;cursor:pointer;transition:all .15s}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.card h3{margin:0;font-size:1.08rem;font-weight:800;color:var(--ink)}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--primary);margin-bottom:6px}
+.pill-listed{background:#EEF2FF;color:#1E3A8A}
+.exec-box{background:var(--soft);border-left:4px solid var(--primary);padding:16px 18px;border-radius:10px;margin-bottom:18px}
+.exec-box h4{margin:0 0 6px;font-size:.96rem;color:var(--primary)}
+.exec-box p{margin:0;font-size:.9rem;color:var(--ink)}
+.chart-wrap{position:relative;width:100%;overflow-x:auto}
+.chart-svg{width:100%;height:auto;display:block;min-width:520px}
+.trend-tooltip{position:absolute;pointer-events:none;background:#0F172A;color:#fff;padding:7px 11px;border-radius:8px;font-size:.78rem;font-weight:700;display:none;z-index:20;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.sent-bar{display:flex;height:18px;border-radius:999px;overflow:hidden;margin:12px 0 10px;background:#E2E8F0}
+.sent-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.cep-list{display:flex;flex-direction:column;gap:12px}
+.cep-row{display:grid;grid-template-columns:230px 1fr 126px;gap:12px;align-items:center}
+.cep-name{font-size:.86rem;font-weight:700;color:var(--ink)}
+.bar-track{height:14px;background:#EEF2F6;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .4s ease}
+.cep-val{font-size:.82rem;font-weight:700;color:var(--muted);text-align:right;white-space:nowrap}
+.two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.tag-wall{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag-chip{background:var(--soft);color:var(--primary);padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:700}
+.outlet-list{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.outlet-list li{display:flex;justify-content:space-between;font-size:.85rem;padding:7px 10px;background:#F8FAFC;border-radius:8px}
+.ir-split-grid{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+.donut-svg{width:176px;height:176px;display:block;margin:0 auto}
+.ir-row{margin-bottom:12px}
+.ir-row-head{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;margin-bottom:5px;gap:8px;flex-wrap:wrap}
+.ir-insight{margin:10px 0 0;font-size:.88rem;color:var(--ink);background:#F8FAFC;padding:12px 14px;border-radius:10px;border-left:3px solid var(--primary)}
+.sowhat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sowhat-card{background:#F8FAFC;border:1px solid var(--line);border-radius:14px;padding:16px}
+.sowhat-card h4{margin:6px 0 8px;font-size:.95rem;color:var(--ink)}
+.sowhat-card p{margin:0 0 10px;font-size:.84rem;color:var(--muted)}
+.now-what{background:#fff;border-left:3px solid var(--accent);padding:8px 10px;border-radius:6px;font-size:.81rem;color:var(--ink);font-weight:600}
+.ev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ev-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.ev-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08)}
+.ev-thumb-wrap{position:relative;height:156px;background:linear-gradient(135deg,var(--soft),#F1F5F9);overflow:hidden}
+.ev-thumb{width:100%;height:100%;object-fit:cover;display:block}
+.ev-thumb-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.12em;color:var(--primary);opacity:.55;font-size:.95rem}
+.ev-badge{position:absolute;top:10px;left:10px;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff}
+.sent-pos{background:#16A34A}.sent-neg{background:#DC2626}.sent-neu{background:#475569}
+.ev-body{padding:14px 16px;display:flex;flex-direction:column;flex:1}
+.ev-meta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:6px}
+.ev-title{margin:0 0 6px;font-size:.92rem;line-height:1.45;color:var(--ink)}
+.ev-excerpt{margin:0 0 10px;font-size:.8rem;color:var(--muted);line-height:1.5}
+.ev-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #F1F5F9;font-size:.78rem}
+.ev-metric{color:var(--muted);font-weight:700}
+.ev-link{color:var(--primary);font-weight:800;text-decoration:none}
+.ev-link:hover{text-decoration:underline}
+.action-list{display:flex;flex-direction:column;gap:12px}
+.action-item{display:grid;grid-template-columns:86px 1fr;gap:14px;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.prio{background:var(--primary);color:#fff;font-size:.74rem;font-weight:800;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;height:fit-content}
+.action-item h4{margin:0 0 4px;font-size:.94rem}
+.action-item p{margin:0 0 6px;font-size:.84rem;color:var(--muted)}
+.action-kpi{font-size:.78rem;color:var(--primary);font-weight:700}
+.prompt-card{background:#0F172A;color:#F8FAFC;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.prompt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.prompt-label{font-size:.78rem;font-weight:700;color:#93C5FD}
+.copy-btn{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:5px 12px;font-size:.76rem;font-weight:700;cursor:pointer}
+.copy-btn:hover{opacity:.9}
+.prompt-text{margin:0 0 8px;font-size:.86rem;line-height:1.6;color:#F1F5F9;font-family:inherit;white-space:pre-wrap}
+.prompt-why{margin:0;font-size:.76rem;color:#94A3B8}
+.popover-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.38);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.popover-backdrop.open{display:flex}
+.popover-box{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:20px 22px;box-shadow:0 20px 50px rgba(15,23,42,.25);border-top:4px solid var(--primary)}
+.popover-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.popover-head strong{font-size:.95rem;color:var(--ink)}
+.popover-close{background:#F1F5F9;border:none;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700}
+.popover-body{font-size:.86rem;color:#334155;line-height:1.68;margin:0}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:22px;font-size:.82rem;color:var(--muted)}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px}
+.footer-grid h4{margin:0 0 8px;font-size:.88rem;color:var(--ink)}
+.footer-grid ul{margin:0;padding-left:18px}
+.footer-grid li{margin-bottom:4px}
+.footer-credit{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.hero{border-radius:24px;padding:34px 36px;position:relative;overflow:hidden}.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:240px;height:240px;border-radius:50%;background:#7C3AED;opacity:.18;pointer-events:none}.kpi-card{border-top:4px solid #111111;border-radius:18px}
+@media(max-width:860px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .sowhat-grid,.two-col,.ev-grid,.footer-grid,.ir-split-grid{grid-template-columns:1fr}
+  .cep-row{grid-template-columns:1fr;gap:5px}
+  .cep-val{text-align:left}
+}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="container topbar-inner">
-  <div class="brand-block"><div class="brand-dot" aria-hidden="true"></div><div><div class="brand-ja">CASETiFY Japan</div><div class="brand-en">CASETiFY Japan</div></div></div>
-  <div class="topright"><span class="badge-sample">サンプル</span><span class="mw-mark" aria-label="Meltwater">Meltwater</span></div>
-</div></header>
-<div class="hero"><div class="container">
-  <p class="hero-eyebrow">MELTWATER MCP LIVE INTELLIGENCE REPORT</p>
-  <h1>CASETiFY Japan｜過去90日間のメディア＆ソーシャル分析</h1>
-  <p class="hero-sub">コラボIPの拡散力とプロダクト品質の声に関する90日間日本市場分析</p>
-  <div class="hero-meta"><span>分析期間：2026年9月25日〜2026年12月24日（過去90日間）</span><span>対象市場：日本国内（JP）</span><span>総言及数：35,710件（報道 1,428件 ＋ SNS 34,282件）</span></div>
-  <div class="dept-pill">業界 × 想定活用部門：テックアクセサリー・ライフスタイルD2C｜コラボレーション・ブランドマーケ／EC・CRM／カスタマーサポート・品質部門向け</div>
-</div></div>
-<main class="container">
-  <section class="summary-sec" aria-label="要点">
-    <div class="sec-head"><h2>要点（90日間ヘッドラインKPI）</h2><span class="muted">各カードの ⓘ をクリックすると算出式・検索条件を表示します</span></div>
-    <div class="kpis">
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">メディア報道総数</span><button type="button" class="info-btn" data-info="media" aria-label="メディア報道総数の算出方法">ⓘ</button></div><div class="kpi-val">1,428<small>件</small></div><div class="kpi-note">週次ピーク：2026/11/30週（249件）</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">ソーシャル投稿総数</span><button type="button" class="info-btn" data-info="social" aria-label="ソーシャル投稿総数の算出方法">ⓘ</button></div><div class="kpi-val">34,282<small>件</small></div><div class="kpi-note">週次ピーク：2026/11/02週（11,317件）</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">報道センチメント</span><button type="button" class="info-btn" data-info="msent" aria-label="報道センチメントの算出方法">ⓘ</button></div><div class="kpi-val">7.9<small>% ポジティブ</small></div><div class="kpi-note">中立 92.1% ／ ネガティブ 0.0%</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">SNSセンチメント</span><button type="button" class="info-btn" data-info="ssent" aria-label="SNSセンチメントの算出方法">ⓘ</button></div><div class="kpi-val">42.0<small>% ポジティブ</small></div><div class="kpi-note">中立 56.5% ／ ネガティブ 1.5%</div></div>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-mark">
+      <span class="brand-dot"></span>
+      <span class="brand-word">CASETiFY</span>
+      <span class="brand-sub">CASETiFY Japan</span>
     </div>
-    <p class="peak-note">週次グラフは月曜始まりの週単位で集計しています（最初の週 2026/09/21 は分析開始日 9/25 より前の 9/21 から始まるため一部期間のみ、最終週 2026/12/21 は 12/24 までの集計）。</p>
+    <div class="top-right">
+      <span class="sample-badge">サンプル</span>
+      <span class="mw-mark">Meltwater MCP Intelligence</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="dept-chip">ブランドマーケティング・コラボ＆リテール企画部門向け</span>
+    <h1>CASETiFY Japan コラボ爆発力＆店舗体験インテリジェンス</h1>
+    <p class="hero-sub">ポジティブ40.2%・ネガティブ1.4%の熱狂を支える「日本発アーティスト×王道IP×渋谷PARCO店舗体験」の勝ちパターンを解剖します。</p>
+    <div class="hero-meta">
+      <span>分析期間：2026年9月25日〜12月24日（90日間）</span>
+      <span>対象言語：日本語（国内報道・SNS）</span>
+      <span>業界：テックアクセサリー・ライフスタイルD2C</span>
+      
+    </div>
   </section>
-  <div class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="media">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="social">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcp">3. MCP活用＆年明けアクション</button>
+
+  <section class="kpi-grid" aria-label="主要KPI">
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">90日間 総言及数</span>
+        <button type="button" class="info-btn" data-info="【総言及数の算出根拠】Meltwater一般インデックスにて2026年9月25日〜12月24日（90日間）・日本語（ja）で貴社関連クエリに一致した全ドキュメント件数。metrics.count = 36,954件（週次バケット合計：36,954件）。" aria-label="総言及数の算出根拠">ⓘ</button>
+      </div>
+      <div class="kpi-val">36,954<span style="font-size:.9rem;font-weight:600"> 件</span></div>
+      <div class="kpi-note">週平均 2,640件（全14週）</div>
     </div>
-    <section id="tab-media" class="tab-panel active" role="tabpanel">
-      <div class="grid-2">
-        <div class="card"><h3>週次報道ボリューム推移（90日間）</h3><div class="chart-box"><svg id="media-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次報道ボリューム推移"></svg><div id="media-tip" class="chart-tip"></div></div></div>
-        <div class="card"><h3>報道センチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:7.9%"></div><div class="sent-seg-neu" style="width:92.1%"></div><div class="sent-seg-neg" style="width:0.0%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 7.9%（113件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 92.1%（1,315件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 0.0%（0件）</span></div><div class="sent-note">構成比は感情判定済み1,428件を分母に算出。</div><h3 style="margin-top:20px">主要掲載メディア（上位）</h3><div class="bar-row"><div class="bar-label" title="みんなの経済新聞ネットワーク">みんなの経済新聞ネットワーク</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">201件</div></div><div class="bar-row"><div class="bar-label" title="Yahoo!ニュース Japan">Yahoo!ニュース Japan</div><div class="bar-track"><div class="bar-fill" style="width:18.4%"></div></div><div class="bar-val">37件</div></div><div class="bar-row"><div class="bar-label" title="Excite エキサイト">Excite エキサイト</div><div class="bar-track"><div class="bar-fill" style="width:15.4%"></div></div><div class="bar-val">31件</div></div><div class="bar-row"><div class="bar-label" title="ライブドアニュース">ライブドアニュース</div><div class="bar-track"><div class="bar-fill" style="width:14.4%"></div></div><div class="bar-val">29件</div></div><div class="bar-row"><div class="bar-label" title="Infoseekニュース">Infoseekニュース</div><div class="bar-track"><div class="bar-fill" style="width:13.9%"></div></div><div class="bar-val">28件</div></div><div class="bar-row"><div class="bar-label" title="smt.docomo.ne.jp">smt.docomo.ne.jp</div><div class="bar-track"><div class="bar-fill" style="width:12.9%"></div></div><div class="bar-val">26件</div></div><div class="bar-row"><div class="bar-label" title="iza：イザ！">iza：イザ！</div><div class="bar-track"><div class="bar-fill" style="width:12.9%"></div></div><div class="bar-val">26件</div></div></div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">最大ピーク週</span>
+        <button type="button" class="info-btn" data-info="【ピーク週の算出根拠】90日間の週次推移バケット（全14週）のうち最大件数を記録した週。2026/11/02週＝11,661件（週平均 2,640件に対し約4.4倍）。" aria-label="最大ピーク週の算出根拠">ⓘ</button>
       </div>
-      <div class="card" style="margin-top:18px"><h3>メディア報道の主要インサイト（業界・企業トピック・活用部門の視点）</h3><ul class="takeaways"><li>報道は90日間で1,428件。週次ピークは11/30週の249件でした。12月21〜22日には『mofusand』×CASETiFYコラボ第2弾（スマホアクセサリー、ふわふわグリップスタンドなど）がYahoo!ニュース、TBS NEWS DIG、毎日新聞などで報じられています。</li><li>ほかに、ハローキティとの新作コレクション（12月6日）、『ハリー・ポッター』×CASETiFYの新作（12月5日）、15周年記念のCASETiFY Dosan旗艦店での特別展示と「CASETiFY Design Prize」（12月17日）が報じられました。</li><li>報道センチメントはポジティブ7.9%・中立92.1%・ネガティブ0.0%。掲載上位はみんなの経済新聞ネットワーク（201件）、Yahoo!ニュース（37件）です。</li></ul></div>
-      <details class="evidence-toggle"><summary>根拠と事例を見る（対象企業に関する実収録ニュース記事 5件）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-22</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">「mofusand 」にゃんこたちが森の冒険へ♡ もふもふの癒やしに包まれる「CASETiFY」スマホアクセサリー発売♪</h4><p class="ev-excerpt">「mofusand」より、森の仲間に変身したキュートなにゃんこ達をデザインしたスマホアクセサリーが登場。CASETiFY公式オンラインストアにて発売中だ。 「mofusand」は、イラストレーター・ぢゅのが手がける、キュートでちょっとシュールな猫たちを描いたシリーズ。2026年1月7日からショートアニメがYouTube…</p><a href="https://news.yahoo.co.jp/articles/e1f75ad6638951f2456f1e9d8953f6aa4decce79" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-21</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">クマやキツネのフードをかぶったにゃんこがスマホに！「mofusand」×CASETiFYコラボ第2弾、ふわふわグリップスタンドなど発売</h4><p class="ev-excerpt">CASETiFYは、「mofusand x CASETiFY」コレクション第2弾を12月21日より発売しました。 ◆森の仲間に変身したにゃんこたちがスマホアクセサリーに！ イラストレーター・ぢゅの氏が手掛ける「mofusand」とCASETiFYのコラボ第2弾では、絵本のような森の世界をテーマに、クマやキツネ、きのこ、…</p><a href="https://news.yahoo.co.jp/articles/b99e0e89e09b4c520d4c8d0f99ff8edd885d694e" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-17</span><span class="ev-src">ORICON NEWS</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">CASETiFYの15周年を記念。CASETiFY Dosan旗艦店での特別展示と「CASETiFY Design Prize」を発表</h4><p class="ev-excerpt">15年にわたるクリエイティブな自己表現の軌跡 CASETiFY Dosan旗艦店 カスタムフォト スマホケースというひとつのアイデアから、自己表現を楽しむ世界的なムーブメントを生み出してから15年。CASETiFYは11月24日（火）、ソウルにて15周年を記念したイベントを開催しました。国民大学校の造形学部でのクリエイ…</p><a href="https://www.oricon.co.jp/pressrelease/3139847/" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-06</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">Y2Kのきらめきをまとったスマホケースやチャームが登場 「ケースティファイ」がハローキティとの新作コレクションを発売</h4><p class="ev-excerpt">「ケースティファイ（CASETIFY）」は12月8日日本時間11時、サンリオのハローキティとコラボレーションした“ハローキティ バイ ケースティファイ”コレクションの新作を世界同時発売する。価格はスマホケースが6380円〜1万5180円、テックアクセサリーが3960円〜1万6060円。公式オンラインストアおよび国内10…</p><a href="https://news.yahoo.co.jp/articles/12351c87aeae5a707e75f824e4aebde0d636b384" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-05</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">『ハリー・ポッター』×「CASETiFY」コラボに新作！ ドビーのぬいぐるみ風チャームなど展開</h4><p class="ev-excerpt">グローバルライフスタイルブランド「CASETiFY（ケースティファイ）」は、12月3日（木）から、映画『ハリー・ポッター』シリーズとの新作コラボレーションアイテムを、全国の対象店舗や公式オンラインストアなどで販売中だ。 ■映画第1作の公開25周年を記念 今回、映画『ハリー・ポッターと賢者の石』の公開25周年を記念し展開…</p><a href="https://news.yahoo.co.jp/articles/4f6455f86263b44231e1bc36e97294b11a2249cd" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article></div></details>
-    </section>
-    <section id="tab-social" class="tab-panel" role="tabpanel">
-      <div class="grid-2">
-        <div class="card"><h3>週次ソーシャル投稿推移（90日間）</h3><div class="chart-box"><svg id="social-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次ソーシャル投稿推移"></svg><div id="social-tip" class="chart-tip"></div></div></div>
-        <div class="card"><h3>ソーシャルセンチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:42.0%"></div><div class="sent-seg-neu" style="width:56.5%"></div><div class="sent-seg-neg" style="width:1.5%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 42.0%（14,410件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 56.5%（19,354件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 1.5%（518件）</span></div><div class="sent-note">構成比は感情判定済み34,282件を分母に算出。</div><h3 style="margin-top:20px">プラットフォーム別内訳</h3><div class="bar-row"><div class="bar-label" title="X（旧Twitter）">X（旧Twitter）</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:100.0%"></div></div><div class="bar-val">33,668件（98.2%）</div></div><div class="bar-row"><div class="bar-label" title="Instagram">Instagram</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:1.3%"></div></div><div class="bar-val">426件（1.2%）</div></div><div class="bar-row"><div class="bar-label" title="Bluesky">Bluesky</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.2%"></div></div><div class="bar-val">64件（0.2%）</div></div><div class="bar-row"><div class="bar-label" title="掲示板・Q&amp;A">掲示板・Q&amp;A</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.2%"></div></div><div class="bar-val">55件（0.2%）</div></div><div class="bar-row"><div class="bar-label" title="YouTube">YouTube</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.1%"></div></div><div class="bar-val">48件（0.1%）</div></div><div class="bar-row"><div class="bar-label" title="ブログ">ブログ</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.1%"></div></div><div class="bar-val">18件（0.1%）</div></div><div class="bar-row"><div class="bar-label" title="口コミ・レビュー">口コミ・レビュー</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.0%"></div></div><div class="bar-val">2件（0.0%）</div></div></div>
+      <div class="kpi-val">11/2<span style="font-size:.9rem;font-weight:600"> 週</span></div>
+      <div class="kpi-note">11,661件（週平均の約4.4倍）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">ポジティブ比率</span>
+        <button type="button" class="info-btn" data-info="【ポジティブ比率の算出根拠】センチメント判定済みドキュメント 36,954件を分母（未判定 0件を除外）として算出。ポジティブ 14,857件 ÷ 36,954件 ＝ 40.2%（ニュートラル 58.4%／ネガティブ 1.4%、合計100.0%）。" aria-label="ポジティブ比率の算出根拠">ⓘ</button>
       </div>
-      <div class="card" style="margin-top:18px"><h3>ソーシャルリスニングの主要インサイト（業界・企業トピック・活用部門の視点）</h3><ul class="takeaways"><li>ソーシャルは90日間で34,282件、X（旧Twitter）が98.2%を占めます。週次ピークは11/2週の11,317件でした。</li><li>XではELLE Japanによる mofusand コラボの紹介や、『Mrs. GREEN APPLE x CASETiFY』のiPhone対応ケース発売告知が共有されています。センチメントはポジティブ42.0%・中立56.5%・ネガティブ1.5%と好意的です。</li><li>掲示板では『レンズ周りのロゴの塗装が消えかけている』『MagSafe付きケースが厚すぎて充電できない』『キティちゃんコラボのケースに他社グリップはくっつくか』など、使用中の品質・互換性に関する質問が見られます。</li></ul></div>
-      <details class="evidence-toggle"><summary>根拠と事例を見る（対象企業に関する実収録ソーシャル投稿 5件・個人は匿名化済）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">X（旧Twitter） / メディア公式アカウント</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">「ケースティファイ（#CASETiFY）」が 、人気キャラクター「#mofusand」との新作コラボコレクションを発売。</p><a href="https://x.com/ellejapan/status/2135873622635844067" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-22</span><span class="ev-src">X（旧Twitter） / メディア公式アカウント</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">Mrs. GREEN APPLE x CASETiFY iPhone Duo対応ケースが国内オンライン発売開始 【 ミセスグリーンアップル ケースティファイ 】</p><a href="https://x.com/uptod4te/status/2135196869127294978" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-13</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">CASETiFYのスマホケースのロゴについて質問です。\r\n\r\nレンズ周りのロゴの塗装が消えかけているのですが、\r\n自分で直せる方法はありますでしょうか？\nとても気に入っているのでロゴを復旧させたいです...</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13333445903" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-09</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">CASETiFYのキティちゃんコラボを買ったのですが、DIESELのスマホグリップはくっつきますか？\r\n\r\nスマホケースが高いだけあって粘着テープでくっつけたくなくて、磁石でくっつけたいです。\nMagSafe対応なのでしょうか？\r\n\r\nDIESELのスマホグリップはMagSafe対応してます〇\r\n\r\nスマホケースは「インパクトリング…</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13333346563" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-11-02</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">casetifyのmagsafe付きスマホケースを使っているのですが、厚みがありすぎてmagsafe充電が出来ません。なにか対処法は無いでしょうか？\nくっつけた時5秒程度は充電可能ですがその後出来なくなります。</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11332537046" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article></div></details>
+      <div class="kpi-val" style="color:#15803D">40.2%</div>
+      <div class="kpi-note">14,857件（判定済 36,954件中）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">ネガティブ比率</span>
+        <button type="button" class="info-btn" data-info="【ネガティブ比率の算出根拠】判定済み 36,954件を分母（未判定 0件を除外）。ネガティブ 535件 ÷ 36,954件 ＝ 1.4%。リスク・CX摩擦の早期検知指標として活用します。" aria-label="ネガティブ比率の算出根拠">ⓘ</button>
+      </div>
+      <div class="kpi-val" style="color:var(--ink)">1.4%</div>
+      <div class="kpi-note">535件（ニュートラル 58.4%）</div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-0">コラボ熱量サマリー</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-1">購買CEP＆タグ分析</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-2">注目報道＆ファン投稿</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-3">Q1施策＆MCPプロンプト</button>
+  </nav>
+
+  <!-- TAB 0: Overview & Trend -->
+  <div id="tab-0" class="tab-panel active" role="tabpanel">
+    <div class="exec-box">
+      <h4>エグゼクティブ要約：ポジティブ40.2%の圧倒的熱狂、日本発バンド初「Mrs. GREEN APPLE」コラボが11月2日週に1.16万件の大爆発</h4>
+      <p>90日間で36,954件の言及を記録し、ポジティブ比率40.2%・ネガティブ比率わずか1.4%という極めて高いブランド好意度を達成しました。11月2日週のピーク（11,661件）は、CASETiFY史上初の日本発バンドコラボ『Mrs. GREEN APPLE x CASETiFY』（#mrsgreenapple 12,429件）が牽引。さらに12月の『ポケモン30周年記念コラボ』（75,866エンゲージメント）やiPhone 18 Pro対応、渋谷PARCO店舗来店UGC（9,668件）がOMOの好循環を生み出しています。</p>
+    </div>
+
+    
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">週次ボリューム推移</span>
+          <h3>90日間の話題量トレンドとスパイク要因</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【ピーク週の算出根拠】90日間の週次推移バケット（全14週）のうち最大件数を記録した週。2026/11/02週＝11,661件（週平均 2,640件に対し約4.4倍）。" aria-label="週次推移の算出根拠">ⓘ</button>
+      </div>
+      <div class="chart-wrap">
+        <div class="trend-tooltip" id="trendTip"></div>
+        
+<svg viewBox="0 0 760 260" class="chart-svg" role="img" aria-label="週次言及推移グラフ">
+  <defs>
+    <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111111" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <line x1="56" y1="218" x2="736" y2="218" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="222" text-anchor="end" font-size="10.5" fill="#64748B">0</text><line x1="56" y1="170.5" x2="736" y2="170.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="174.5" text-anchor="end" font-size="10.5" fill="#64748B">2,915</text><line x1="56" y1="123" x2="736" y2="123" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="127" text-anchor="end" font-size="10.5" fill="#64748B">5,831</text><line x1="56" y1="75.5" x2="736" y2="75.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="79.5" text-anchor="end" font-size="10.5" fill="#64748B">8,746</text><line x1="56" y1="28" x2="736" y2="28" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="32" text-anchor="end" font-size="10.5" fill="#64748B">11,661</text>
+  <path d="M56,216 L108.3,209.4 L160.6,201.9 L212.9,181.9 L265.2,204.9 L317.5,175.8 L369.8,28 L422.2,187.9 L474.5,125.3 L526.8,177.4 L579.1,155.5 L631.4,188.9 L683.7,206.6 L736,190.5 L736,218 L56,218 Z" fill="url(#trendGrad)"/>
+  <path d="M56,216 L108.3,209.4 L160.6,201.9 L212.9,181.9 L265.2,204.9 L317.5,175.8 L369.8,28 L422.2,187.9 L474.5,125.3 L526.8,177.4 L579.1,155.5 L631.4,188.9 L683.7,206.6 L736,190.5" fill="none" stroke="#111111" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  
+    <g class="trend-pt" data-week="2026/09/21週" data-count="124">
+      <circle cx="56" cy="216" r="4" fill="#111111" stroke="#fff" stroke-width="2"/>
+      
+      <text x="56" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">9/21</text>
+    </g>
+    <g class="trend-pt" data-week="2026/09/28週" data-count="525">
+      <circle cx="108.3" cy="209.4" r="4" fill="#111111" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/10/05週" data-count="987">
+      <circle cx="160.6" cy="201.9" r="4" fill="#111111" stroke="#fff" stroke-width="2"/>
+      
+      <text x="160.6" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">10/5</text>
+    </g>
+    <g class="trend-pt" data-week="2026/10/12週" data-count="2,217">
+      <circle cx="212.9" cy="181.9" r="4" fill="#111111" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/10/19週" data-count="807">
+      <circle cx="265.2" cy="204.9" r="4" fill="#111111" stroke="#fff" stroke-width="2"/>
+      
+      <text x="265.2" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">10/19</text>
+    </g>
+    <g class="trend-pt" data-week="2026/10/26週" data-count="2,592">
+      <circle cx="317.5" cy="175.8" r="4" fill="#111111" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/02週" data-count="11,661">
+      <circle cx="369.8" cy="28" r="6" fill="#7C3AED" stroke="#fff" stroke-width="2"/>
+      <rect x="317.8" y="4" width="108" height="22" rx="6" fill="#111111"/>
+      <text x="371.8" y="19" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">ピーク 11,661件</text>
+      <text x="369.8" y="246" text-anchor="middle" font-size="10.5" fill="#111111" font-weight="700">11/2</text>
+    </g>
+    <g class="trend-pt" data-week="2026/11/09週" data-count="1,847">
+      <circle cx="422.2" cy="187.9" r="4" fill="#111111" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/16週" data-count="5,692">
+      <circle cx="474.5" cy="125.3" r="4" fill="#111111" stroke="#fff" stroke-width="2"/>
+      
+      <text x="474.5" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/16</text>
+    </g>
+    <g class="trend-pt" data-week="2026/11/23週" data-count="2,491">
+      <circle cx="526.8" cy="177.4" r="4" fill="#111111" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/30週" data-count="3,836">
+      <circle cx="579.1" cy="155.5" r="4" fill="#111111" stroke="#fff" stroke-width="2"/>
+      
+      <text x="579.1" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/30</text>
+    </g>
+    <g class="trend-pt" data-week="2026/12/07週" data-count="1,789">
+      <circle cx="631.4" cy="188.9" r="4" fill="#111111" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/12/14週" data-count="697">
+      <circle cx="683.7" cy="206.6" r="4" fill="#111111" stroke="#fff" stroke-width="2"/>
+      
+      <text x="683.7" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">12/14</text>
+    </g>
+    <g class="trend-pt" data-week="2026/12/21週" data-count="1,689">
+      <circle cx="736" cy="190.5" r="4" fill="#111111" stroke="#fff" stroke-width="2"/>
+      
+      <text x="736" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">12/21</text>
+    </g>
+</svg>
+      </div>
+      <div style="margin-top:16px">
+        <div class="card-head" style="margin-bottom:4px">
+          <strong style="font-size:.88rem">センチメント構成（判定済 36,954件／未判定 0件除外）</strong>
+          <button type="button" class="info-btn" data-info="【ポジティブ比率の算出根拠】センチメント判定済みドキュメント 36,954件を分母（未判定 0件を除外）として算出。ポジティブ 14,857件 ÷ 36,954件 ＝ 40.2%（ニュートラル 58.4%／ネガティブ 1.4%、合計100.0%）。" aria-label="センチメント構成の算出根拠">ⓘ</button>
+        </div>
+        <div class="sent-bar" aria-label="センチメント比率バー">
+          <div style="width:40.2%;background:#16A34A" title="ポジティブ 40.2%"></div>
+          <div style="width:58.4%;background:#94A3B8" title="ニュートラル 58.4%"></div>
+          <div style="width:1.4%;background:#DC2626" title="ネガティブ 1.4%"></div>
+        </div>
+        <div class="sent-legend">
+          <span><span class="dot" style="background:#16A34A"></span>ポジティブ 40.2%（14,857件）</span>
+          <span><span class="dot" style="background:#94A3B8"></span>ニュートラル 58.4%（21,562件）</span>
+          <span><span class="dot" style="background:#DC2626"></span>ネガティブ 1.4%（535件）</span>
+        </div>
+      </div>
     </section>
-    <section id="tab-mcp" class="tab-panel" role="tabpanel">
-      <div class="card" style="margin-bottom:18px"><h3>想定活用部門別・Q1活用ポイント</h3><div class="dept-grid"><div class="dept-card"><div class="dept-name">コラボレーション・ブランドマーケ</div><p>mofusand、ハローキティ、ハリー・ポッター、Mrs. GREEN APPLEなどコラボIP別の報道・SNS露出を比較し、次のコラボ企画の参考にする。</p></div><div class="dept-card"><div class="dept-name">EC・CRM</div><p>コラボ発売日前後の投稿量と反応を追い、国内オンライン発売の告知タイミングや訴求を検証する。</p></div><div class="dept-card"><div class="dept-name">カスタマーサポート・品質</div><p>ロゴ塗装、MagSafe充電、アクセサリー互換性など使用中の質問を把握し、FAQや品質改善に活かす。</p></div></div></div>
-      <div class="card" style="margin-bottom:18px"><h3>Claude / ChatGPT × Meltwater MCP でそのまま聞ける部門別の質問</h3><p style="margin:0 0 16px;font-size:13px;color:var(--mid)">Meltwater MCP を連携すると、以下のような自然言語の質問に対して、最新の報道・SNS実データに基づいた根拠付きレポートを数秒で生成できます。部門ごとの関心に合わせてご利用ください。</p><div class="mcp-grid"><div class="mcp-card"><div class="mcp-dept">【コラボレーション・ブランドマーケ向け】</div><div class="mcp-num">活用プロンプト 1</div><p class="mcp-text" id="mcp-q-1">過去90日のCASETiFYのコラボ商品（mofusand、ハローキティ、ハリー・ポッター、Mrs. GREEN APPLE）の報道・SNS露出を比較して</p><button type="button" class="copy-btn" data-copy="mcp-q-1">コピー</button></div><div class="mcp-card"><div class="mcp-dept">【EC・CRM向け】</div><div class="mcp-num">活用プロンプト 2</div><p class="mcp-text" id="mcp-q-2">mofusand × CASETiFYコラボ第2弾の発売前後で、SNS投稿の内容と反応がどう変わったか教えて</p><button type="button" class="copy-btn" data-copy="mcp-q-2">コピー</button></div><div class="mcp-card"><div class="mcp-dept">【カスタマーサポート・品質向け】</div><div class="mcp-num">活用プロンプト 3</div><p class="mcp-text" id="mcp-q-3">過去90日の掲示板・SNSでCASETiFYのケースの品質や互換性について投稿された質問・不満を抽出して</p><button type="button" class="copy-btn" data-copy="mcp-q-3">コピー</button></div></div></div>
-      <div class="card"><h3>今後の注目点（2027年Q1に向けたモニタリング指針）</h3><ul class="takeaways"><li>新コラボ発売時の露出と好意度</li><li>品質・互換性に関する問い合わせの傾向</li><li>15周年施策の発信の広がり</li></ul></div>
-      <div class="method-box"><strong style="color:var(--ink)">調査方法と出典</strong><br>データ：Meltwater（Meltwater MCP 経由で取得・集計）<br>対象期間：2026年9月25日〜2026年12月24日（過去90日間） ／ 対象エリア：日本国内（JP）<br>検索クエリ：<code>(&quot;CASETiFY&quot; OR &quot;ケースティファイ&quot;)</code><br>センチメント構成比は感情判定済み件数を分母としています。根拠事例は、対象企業・ブランドを主題とする記事・投稿を選定しています。<br>※本ページは公開メディア記事および公開ソーシャル投稿をもとに集計したサンプルレポートです。個人アカウントは「一般ユーザー」として匿名化しています。</div>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">So What + Now What</span>
+          <h3>データから浮かび上がる3つの戦略インサイト</h3>
+        </div>
+      </div>
+      <div class="sowhat-grid">
+        
+          <div class="sowhat-card">
+            <span class="pill">日本発コラボ革命</span>
+            <h4>国内国民的アーティストコラボが最強の拡散エンジンを実証</h4>
+            <p>『Mrs. GREEN APPLE x CASETiFY』はティーザーから発売日まで連続して数万エンゲージメントを獲得。K-POP・海外IP中心だった文脈に「国内大型音楽ファン層」を一気に取り込みました。</p>
+            <div class="now-what">次の一手：2027年Q1〜Q2に向け、国内大型アーティスト・アイドルとの第2弾コラボを「店舗フォトブース＋メンバー紹介動画」型で標準化。</div>
+          </div>
+          <div class="sowhat-card">
+            <span class="pill">実店舗OMO</span>
+            <h4>店舗体験・カスタム文脈が9,668件でCEP首位を獲得</h4>
+            <p>渋谷PARCO店などCASETiFY STUDiOへの来店投稿（INI公式28,674エンゲージメント等）がD2Cブランドの弱点である「価格納得感」を補完しています。</p>
+            <div class="now-what">次の一手：新コラボ発売初週に全国ストアでの「限定カスタム体験・フォトスポット」来店UGCキャンペーンを連動させ、ECと店舗の相乗効果を最大化。</div>
+          </div>
+          <div class="sowhat-card">
+            <span class="pill">価格・品質CX</span>
+            <h4>価格・配送・品質文脈（2,562件）への先回りケアでリピート率向上</h4>
+            <p>ネガティブは1.4%と極めて低水準ですが、高価格帯D2Cゆえに「値段」「セール時期」「耐久性」への関心は2,562件存在します。</p>
+            <div class="now-what">次の一手：iPhone新機種買い替え層向けに「耐衝撃テスト・保証プログラム（CASETiFY Club）」の安心価値を分かりやすく訴求。</div>
+          </div>
+      </div>
     </section>
   </div>
-</main>
-<div id="popover-backdrop" class="popover-backdrop" role="dialog" aria-modal="true" aria-labelledby="popover-title"><div class="popover-card"><div class="popover-head"><h4 id="popover-title">指標の算出方法</h4><button type="button" class="popover-close" id="popover-close" aria-label="閉じる">×</button></div><div class="popover-body" id="popover-body"></div></div></div>
-<footer><div class="container foot-inner"><span>データ：Meltwater（2026年9月25日〜2026年12月24日（過去90日間））</span><span>CASETiFY Japan 向けサンプルレポート</span></div></footer>
-<script>var REPORT_DATA = {"mediaDates": [{"date": "2026-09-21", "count": 5}, {"date": "2026-09-28", "count": 139}, {"date": "2026-10-05", "count": 70}, {"date": "2026-10-12", "count": 189}, {"date": "2026-10-19", "count": 49}, {"date": "2026-10-26", "count": 48}, {"date": "2026-11-02", "count": 104}, {"date": "2026-11-09", "count": 126}, {"date": "2026-11-16", "count": 181}, {"date": "2026-11-23", "count": 137}, {"date": "2026-11-30", "count": 249}, {"date": "2026-12-07", "count": 23}, {"date": "2026-12-14", "count": 49}, {"date": "2026-12-21", "count": 59}], "socialDates": [{"date": "2026-09-21", "count": 106}, {"date": "2026-09-28", "count": 342}, {"date": "2026-10-05", "count": 843}, {"date": "2026-10-12", "count": 1844}, {"date": "2026-10-19", "count": 717}, {"date": "2026-10-26", "count": 2358}, {"date": "2026-11-02", "count": 11317}, {"date": "2026-11-09", "count": 1781}, {"date": "2026-11-16", "count": 5397}, {"date": "2026-11-23", "count": 2303}, {"date": "2026-11-30", "count": 3388}, {"date": "2026-12-07", "count": 1750}, {"date": "2026-12-14", "count": 639}, {"date": "2026-12-21", "count": 1497}], "primary": "#111111", "accent": "#FF6B6B", "infos": {"media": "算出方法：Meltwater ニュース・メディア収録記事のうち、対象クエリに一致する90日間の記事総数（doc count）＝ 1,428件。\n週次の合計 1,428件と一致。\n週次ピーク：2026/11/30週 249件（週次バケットの最大値）\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"CASETiFY\" OR \"ケースティファイ\")", "social": "算出方法：X（旧Twitter）・Instagram・YouTube・掲示板・ブログ・口コミ等ソーシャル媒体における90日間の投稿総数（doc count）＝ 34,282件。\n週次の合計 34,282件と一致。\n週次ピーク：2026/11/02週 11,317件（週次バケットの最大値）\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"CASETiFY\" OR \"ケースティファイ\")", "msent": "算出方法：ニュース記事に対するMeltwater AI感情判定の構成比。\nポジティブ 113件 ÷ 1,428件 ＝ 7.9%\n中立 1,315件 ÷ 1,428件 ＝ 92.1%\nネガティブ 0件 ÷ 1,428件 ＝ 0.0%\n分母：感情判定済み件数 1,428件 ＝ 総数 1,428件\n式：各感情件数 ÷ 感情判定済み件数 × 100（小数第2位を四捨五入。合計が100.0%になるよう最大剰余法で調整）", "ssent": "算出方法：ソーシャル投稿に対するMeltwater AI感情判定の構成比。\nポジティブ 14,410件 ÷ 34,282件 ＝ 42.0%\n中立 19,354件 ÷ 34,282件 ＝ 56.5%\nネガティブ 518件 ÷ 34,282件 ＝ 1.5%\n分母：感情判定済み件数 34,282件 ＝ 総数 34,282件\n式：各感情件数 ÷ 感情判定済み件数 × 100（小数第2位を四捨五入。合計が100.0%になるよう最大剰余法で調整）"}};
-function mdLabel(iso) { var p = String(iso).slice(0, 10).split('-'); return String(Number(p[1])) + '/' + String(Number(p[2])); }
-function weekLabel(iso) { return String(iso).slice(0, 10).replace(/-/g, '/') + '週'; }
-function renderChart(svgId, tipId, series, color) {
-  var svg = document.getElementById(svgId);
-  var tip = document.getElementById(tipId);
-  if (!svg || !series || !series.length) return;
-  var W = 600, H = 220, padL = 48, padR = 16, padT = 20, padB = 36;
-  var plotW = W - padL - padR, plotH = H - padT - padB;
-  var maxVal = Math.max.apply(null, series.map(function(d){ return d.count; }).concat([1]));
-  var stepX = series.length > 1 ? plotW / (series.length - 1) : plotW;
-  var out = '';
-  for (var i = 0; i <= 4; i++) {
-    var y = padT + (plotH * i) / 4;
-    var v = Math.round(maxVal * (1 - i / 4));
-    out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-width="1"/>';
-    out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748B">' + v.toLocaleString() + '</text>';
-  }
-  var pts = series.map(function(d, idx) {
-    return { x: padL + idx * stepX, y: padT + plotH - (d.count / maxVal) * plotH, date: d.date, count: d.count };
+
+  <!-- TAB 1: CEP / Category SOV & Stock/IR -->
+  <div id="tab-1" class="tab-panel" role="tabpanel">
+    
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">CEP・会話カテゴリ別 Share of Voice</span>
+          <h3>どの文脈・購買起点（CEP）で語られているか</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【CEP・会話カテゴリSOVの算出根拠】全体コーパス（36,954件）に対し、貴社・業界特有の6つの会話テーマ（Category Entry Points）をカスタムファセットで集計。複数テーマにまたがる投稿は各テーマで重複計上されるため、棒グラフ上の構成比は6カテゴリ延べ件数（31,967件）に対するシェア、カッコ内は全体比を示しています。媒体種別（X対ニュース等）のSOVは除外しています。" aria-label="CEP別SOVの算出根拠">ⓘ</button>
+      </div>
+      <div class="cep-list">
+        
+          <div class="cep-row">
+            <div class="cep-name">店舗体験・ポップアップ・カスタム</div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#111111"></div></div>
+            <div class="cep-val">9,668件（30.2%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">iPhone新機種・耐衝撃・機能性</div>
+            <div class="bar-track"><div class="bar-fill" style="width:73%;background:#FF4D4F"></div></div>
+            <div class="cep-val">7,093件（22.2%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">ギフト・ファッションコーデ</div>
+            <div class="bar-track"><div class="bar-fill" style="width:61%;background:#7C3AED"></div></div>
+            <div class="cep-val">5,893件（18.4%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">アニメ・キャラ・IPコラボ</div>
+            <div class="bar-track"><div class="bar-fill" style="width:60%;background:#64748B"></div></div>
+            <div class="cep-val">5,834件（18.3%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">価格・品質・配送CX</div>
+            <div class="bar-track"><div class="bar-fill" style="width:26%;background:#64748B"></div></div>
+            <div class="cep-val">2,562件（8%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">K-POP・アーティストコラボ</div>
+            <div class="bar-track"><div class="bar-fill" style="width:9%;background:#64748B"></div></div>
+            <div class="cep-val">917件（2.9%）</div>
+          </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill">注目ハッシュタグ</span>
+            <h3>SNS上で拡散を牽引した主要タグ</h3>
+          </div>
+        </div>
+        <div class="tag-wall">
+          <span class="tag-chip">#casetify <small>(21,666)</small></span><span class="tag-chip">#mrsgreenapple <small>(12,429)</small></span><span class="tag-chip">#mrsgreenapplexcasetify <small>(10,172)</small></span><span class="tag-chip">#showyourcolors <small>(3,546)</small></span><span class="tag-chip">#pr <small>(2,456)</small></span><span class="tag-chip">#田島将吾 <small>(1,916)</small></span><span class="tag-chip">#ini <small>(1,915)</small></span><span class="tag-chip">#droptokyo <small>(1,904)</small></span>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill">主要掲載メディア</span>
+            <h3>露出を牽引した上位ニュース媒体</h3>
+          </div>
+        </div>
+        <ul class="outlet-list">
+          <li><span>みんなの経済新聞ネットワーク</span><strong>201件</strong></li><li><span>Yahoo!ニュース Japan</span><strong>37件</strong></li><li><span>Excite エキサイト</span><strong>31件</strong></li><li><span>ライブドアニュース</span><strong>29件</strong></li><li><span>Infoseekニュース</span><strong>28件</strong></li><li><span>iza：イザ！</span><strong>26件</strong></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- TAB 2: Featured News & Social Evidence -->
+  <div id="tab-2" class="tab-panel" role="tabpanel">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">主要Web報道（クリックで原典記事へ）</span>
+          <h3>期間中の注目ニュース・メディア掲載</h3>
+        </div>
+      </div>
+      <div class="ev-grid">
+        
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261106-00000027-mnet-000-1-view.jpg?exp=10800" alt="「Mrs. GREEN APPLE x CASETiFY」コレクション発売！CA" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/11/06</span>
+        </div>
+        <h4 class="ev-title">「Mrs. GREEN APPLE x CASETiFY」コレクション発売！CASETiFY史上初、日本発のバンドとのコラボ実現</h4>
+        <p class="ev-excerpt">Mrs. GREEN APPLEが、「CASETiFY（ケースティファイ）」との特別コラボレーションコレクション「Mrs. GREEN APPLE x CASETiFY」を発表。日本発のバンドとのコラボレーションは、CASETiFY史上初となる。本コレクション…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/894309f41d5d9873430b5fb1e94de0af7c4ccb70" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260929-00000022-anmanmv-000-1-view.jpg?exp=10800" alt="「ハローキティ」Y2Kファッションに大変身☆レオパード柄やぬいぐるみチャームが「" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/29</span>
+        </div>
+        <h4 class="ev-title">「ハローキティ」Y2Kファッションに大変身☆レオパード柄やぬいぐるみチャームが「CASETiFY」コラボで登場</h4>
+        <p class="ev-excerpt">「ハローキティ」より、Y2Kにインスパイアされた「ハローキティ by CASETiFY」コレクションが登場。2026年9月29日より、スマートフォンケースやテックアクセサリー、ぬいぐるみチャームなどが世界同時発売される。 「ハローキティ」は、1974年に誕生し…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/9116a8256c3507414a74e7c9519446909b78768e" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260925-00131156-phileweb-000-1-view.jpg?exp=10800" alt="iPhone 18 Pro用ケース、CASETiFYから一挙登場。落下保護とデザ" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/25</span>
+        </div>
+        <h4 class="ev-title">iPhone 18 Pro用ケース、CASETiFYから一挙登場。落下保護とデザインにこだわった6モデル</h4>
+        <p class="ev-excerpt">（写真：PHILE WEB） CASETiFY（ケースティファイ）は、アップルが新たに発表した「iPhone 18 Pro」および「iPhone 18 Pro Max」対応のケースを発売した。 キックスタンドを搭載するモデルも用意 アップルが9月18日に発売す…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/5e21a282be79df6bf412f1ac9806f511f5ee27fb" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261013-00010036-realsound-000-1-view.jpg?exp=10800" alt="CASETiFYとコジマプロダクションの“W周年記念コラボ”発表 クールなデザイ" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/13</span>
+        </div>
+        <h4 class="ev-title">CASETiFYとコジマプロダクションの“W周年記念コラボ”発表 クールなデザインのアイテムが多数登場</h4>
+        <p class="ev-excerpt">グローバルライフスタイルブランド「CASETiFY」は、コジマプロダクションとのコラボレーションコレクション「KOJIMA PRODUCTIONS x CASETiFY」を、2026年10月15日より世界同時発売することを発表した。 本コレクションは、CASE…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/505a2636252ced9bfc041c4f0e65f659a3240a2e" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">主要SNS反響（クリックで原典投稿へ）</span>
+          <h3>高エンゲージメント投稿・生活者のリアルな声</h3>
+        </div>
+      </div>
+      <div class="ev-grid">
+        
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://scontent-lhr6-2.cdninstagram.com/v/t51.82787-15/939514053_18145740154717504_6300561205732697483_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=1&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=GnPBppiuoIwQ7kNvwGHTUBl&amp;_nc_oc=AdrF4Hdy4wyjnAU7b9qfjq2R4rAJu405_fmswjz0Iu7ce12wGlPLrmLw4V8ktFtWH_k&amp;_nc_zt=23&amp;_nc_ht=scontent-lhr6-2.cdninstagram.com&amp;edm=AJ-jyNUEAAAA&amp;_nc_gid=1DVi7bVBG92AgAWu0PZKLQ&amp;_nc_tpa=Q5bMBQLoAW8y89zO21hlAulBOPoolyT-tFRXOCXqcD591H5mKx3tU057qLen8GH9fgMwKgDpvGiDqhyujw&amp;_nc_ct=RQosPBUKFQwAAAA&amp;oh=00_AQUO-nK724roKjsbyl1Dgtzk84F2AG160BZ8MjzU8V_A_g&amp;oe=6B14B686" alt="ポケモン30周年記念のCasetifyコラボが届きました🎮💙 ドット絵デザイ" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/12/01</span>
+        </div>
+        <h4 class="ev-title">ポケモン30周年記念のCasetifyコラボが届きました🎮💙 ドット絵デザインが本当に可愛すぎてこのまま取っておきたくなる…！ この他にもいろんな商品があるのでぜひチェック！ casetify_jp #pokemon #CASETiFY</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 75,866</span>
+          <a href="https://www.instagram.com/reel/DgY-WbKypSP/" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://scontent-lhr11-1.cdninstagram.com/v/t51.82787-15/890860585_18456156031130435_6254994097667859750_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=1&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=NBWPDGPrUDAQ7kNvwFqjrte&amp;_nc_oc=AdqZmvcKHPJQeiDGzDnnPrZIFozRmn7KLUMESAzzwN0DZCeHjrlzMiBFKpNxuKx9_ZQ&amp;_nc_zt=23&amp;_nc_ht=scontent-lhr11-1.cdninstagram.com&amp;edm=AL-3X8kEAAAA&amp;_nc_gid=GZ1oZybKjtHexg-u5rCkRg&amp;oh=00_AQR7zAyKq4ErdGisjJ1bkMdW8FoSDzCHRjbgTve76wozCA&amp;oe=6AF3F2FC" alt="🍏 Mrs. GREEN APPLE x CASETiFY📱✨ ジャンルに縛" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">casetify_jp（公式・関連アカウント）</span>
+          <span class="ev-date">2026/11/06</span>
+        </div>
+        <h4 class="ev-title">🍏 Mrs. GREEN APPLE x CASETiFY📱✨ ジャンルに縛られず、すべての個性を肯定してくれるMrs. GREEN APPLEの音楽と、彼らのハッピーなエネルギーをCASETiFYのキャンバスに詰め込んだ、特別なコレク</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 55,699</span>
+          <a href="https://www.instagram.com/p/DfYhSTDmG0F/" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://scontent-lhr6-2.cdninstagram.com/v/t51.82787-15/869590956_18115597103608107_5874836267102905305_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=105&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=3k7qGfptCeMQ7kNvwFLu9Fl&amp;_nc_oc=AdpNNApCDZKmTktRTqR7ycU4FTZ3H0iMuNCUj635V0ukQLG1YfWfm9qKZUXjm8tM_z4&amp;_nc_zt=23&amp;_nc_ht=scontent-lhr6-2.cdninstagram.com&amp;edm=AL-3X8kEAAAA&amp;_nc_gid=JuNaFa02zC-4zokmSlCD6A&amp;oh=00_AQS2muUYTWbwfBmk9g4rbv1cJ0E0dTVfIBvEva8AHR6c6Q&amp;oe=6AECCECF" alt="CASETiFY STUDiO渋谷PARCO店に遊びにいってきました🤓👾 c" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">official__ini（公式・関連アカウント）</span>
+          <span class="ev-date">2026/10/31</span>
+        </div>
+        <h4 class="ev-title">CASETiFY STUDiO渋谷PARCO店に遊びにいってきました🤓👾 casetify_jp #CASETiFY #INI #田島将吾 #西洸人 #supportedbycasetify 好みのケースがあり過ぎて迷う！😬 #INI</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 28,674</span>
+          <a href="https://www.instagram.com/p/DfKAEgrmrEJ/" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://scontent-ams4-1.cdninstagram.com/v/t51.82787-15/910324781_18458796529130435_6501105661261922048_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=100&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=qTZjX0-p5eAQ7kNvwGwZrhU&amp;_nc_oc=Adrm8hBrKgtlIkhXi44SNNWA-2QFoPG5GWAnsegrSnHc-2uLjtvZI7koB25kNRfcFxk&amp;_nc_zt=23&amp;_nc_ht=scontent-ams4-1.cdninstagram.com&amp;edm=AJ-jyNUEAAAA&amp;_nc_gid=iDDzqG4zWNSVv6gg81CPNw&amp;_nc_tpa=Q5bMBQKKiyy6T4dOMhSC_7anxtH5MjLpYuNLY6pYtpUSWk-X-zhEGnv9UCoGlvPs5iCTswXx7oljcFSiHQ&amp;_nc_ct=RQosPBUKFQQAAAA&amp;oh=00_AQQmgHFkPGxQY_A4dp5EwZNE6kvcksGLixLcsUR6Sdgt_w&amp;oe=6B0663F8" alt="🍏 Mrs. GREEN APPLE × CASETiFY 本日発売 🎉 あ" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">casetify_jp（公式・関連アカウント）</span>
+          <span class="ev-date">2026/11/20</span>
+        </div>
+        <h4 class="ev-title">🍏 Mrs. GREEN APPLE × CASETiFY 本日発売 🎉 あらゆる個性に寄り添い、それぞれの輝きを肯定する Mrs. GREEN APPLE の音楽 そして、ファンと彼らを強く結ぶ大切な象徴アイコン「青リンゴ」💚 その</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 19,918</span>
+          <a href="https://www.instagram.com/reel/Df8jVTItyvd/" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 3: Q1 Playbook & Meltwater MCP Prompts -->
+  <div id="tab-3" class="tab-panel" role="tabpanel">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">Q1 実行ロードマップ</span>
+          <h3>明日から動ける部門別アクションプラン</h3>
+        </div>
+      </div>
+      <div class="action-list">
+        
+          <div class="action-item">
+            <div class="prio">最優先</div>
+            <div>
+              <h4>「日本発アーティスト×王道IP」二軸コラボの年間カレンダー設計 <small style="color:var(--muted);font-weight:600">（担当：コラボ・パートナーシップ）</small></h4>
+              <p>Mrs. GREEN APPLE（11月）とポケモン30周年（12月）で実証された二大ヒット構造を、バレンタイン・新生活（2〜3月）のギフト需要へ接続します。</p>
+              <div class="action-kpi">目標KPI：次期大型コラボ週 言及10,000件・ポジティブ40%維持</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="prio">高</div>
+            <div>
+              <h4>CASETiFY STUDiO来店UGCの全国店舗横展開 <small style="color:var(--muted);font-weight:600">（担当：リテール・OMO推進）</small></h4>
+              <p>渋谷・原宿・心斎橋などの実店舗でクリエイター・アーティスト来店企画を定期化し、カスタム体験CEPの首位を盤石にします。</p>
+              <div class="action-kpi">目標KPI：店舗体験・カスタムCEP言及 四半期12,000件超</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="prio">中</div>
+            <div>
+              <h4>高価格帯の納得感を高める「耐衝撃・保証・ギフト梱包」発信 <small style="color:var(--muted);font-weight:600">（担当：CRM・CX担当）</small></h4>
+              <p>クリスマス・ホワイトデー・新生活ギフト購入層に対し、デザイン性だけでなく落下保護とアフター保証の信頼性をショート動画で訴求します。</p>
+              <div class="action-kpi">目標KPI：ギフト・ファッションCEP言及 前期比+30%</div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">Meltwater MCP ライブデモ用プロンプト</span>
+          <h3>Claude・ChatGPTからそのまま聞ける業務プロンプト</h3>
+        </div>
+      </div>
+      
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 1｜コラボ別ファン層・反響比較</span>
+            <button type="button" class="copy-btn" data-copy="過去90日間のCASETiFY Japanに関する日本語SNS・報道から、Mrs. GREEN APPLE・ポケモン30周年・ハローキティY2K・コジマプロダクションの4コラボについて、言及数・エンゲージメント・購入報告率を比較してください。">コピー</button>
+          </div>
+          <p class="prompt-text">過去90日間のCASETiFY Japanに関する日本語SNS・報道から、Mrs. GREEN APPLE・ポケモン30周年・ハローキティY2K・コジマプロダクションの4コラボについて、言及数・エンゲージメント・購入報告率を比較してください。</p>
+          <p class="prompt-why">活用意図：どのIPジャンルが最も購買行動（届いた・買った報告）に直結するか検証するため。</p>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 2｜価格・品質のホンネ分析</span>
+            <button type="button" class="copy-btn" data-copy="CASETiFYに関する日本語X投稿のうち「高い」「セール」「壊れた」「保証」「iPhone」を含む投稿を分析し、購入を迷う理由と購入後に満足している理由をそれぞれ上位5つ挙げてください。">コピー</button>
+          </div>
+          <p class="prompt-text">CASETiFYに関する日本語X投稿のうち「高い」「セール」「壊れた」「保証」「iPhone」を含む投稿を分析し、購入を迷う理由と購入後に満足している理由をそれぞれ上位5つ挙げてください。</p>
+          <p class="prompt-why">活用意図：LP・店頭接客・CRMメールで解消すべき購入障壁を特定するため。</p>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 3｜実店舗別UGCマップ</span>
+            <button type="button" class="copy-btn" data-copy="渋谷PARCO・原宿・新宿・心斎橋など日本のCASETiFY STUDiO各店舗に言及しているSNS投稿を集計し、店舗ごとの話題量と好評な体験要素を一覧化してください。">コピー</button>
+          </div>
+          <p class="prompt-text">渋谷PARCO・原宿・新宿・心斎橋など日本のCASETiFY STUDiO各店舗に言及しているSNS投稿を集計し、店舗ごとの話題量と好評な体験要素を一覧化してください。</p>
+          <p class="prompt-why">活用意図：店舗別の集客施策とポップアップ展開エリアの優先順位付けを行うため。</p>
+        </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>今後の注目点</h4>
+        <ul><li>1月〜3月の新生活・バレンタイン／ホワイトデーに向けたギフト需要の立ち上がり</li><li>ポケモン30周年コラボ購入者の「届いた・開封レビュー」UGCの継続拡散</li><li>iPhone 18シリーズ新機種ユーザーによる耐衝撃・MagSafe機能性レビューの動向</li></ul>
+      </div>
+      <div>
+        <h4>調査方法と出典</h4>
+        <ul>
+          <li>対象期間：2026年9月25日〜2026年12月24日（90日間・日本時間）</li>
+          <li>対象範囲：国内日本語Webニュース・SNS（同音異義語・無関係ノイズを除外した独自クエリ集計）</li>
+          <li>センチメント比率は未判定（unknown）を分母から除外し、ポジティブ・ニュートラル・ネガティブの合計を100%として算出</li>
+          <li>個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」と表記</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-credit">
+      <span>CASETiFY Japan 向けサンプルレポート</span>
+      <span>データ：Meltwater</span>
+    </div>
+  </footer>
+</div>
+
+<div class="popover-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="popover-box">
+    <div class="popover-head">
+      <strong id="infoTitle">指標の算出ロジック</strong>
+      <button type="button" class="popover-close" id="infoClose">閉じる</button>
+    </div>
+    <p class="popover-body" id="infoBody"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Tabs
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-tab');
+      tabBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      panels.forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      var target = document.getElementById(id);
+      if(target) target.classList.add('active');
+    });
   });
-  var areaPath = 'M ' + pts[0].x + ' ' + (padT + plotH) + ' ' + pts.map(function(p){ return 'L ' + p.x + ' ' + p.y; }).join(' ') + ' L ' + pts[pts.length - 1].x + ' ' + (padT + plotH) + ' Z';
-  var linePath = pts.map(function(p, idx){ return (idx === 0 ? 'M ' : 'L ') + p.x + ' ' + p.y; }).join(' ');
-  out += '<path d="' + areaPath + '" fill="' + color + '" fill-opacity="0.12"/>';
-  out += '<path d="' + linePath + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round"/>';
-  pts.forEach(function(p, idx) {
-    if (idx % 2 === 0 || idx === pts.length - 1) {
-      out += '<text x="' + p.x + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="#64748B">' + mdLabel(p.date) + '</text>';
-    }
-    out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="' + color + '" stroke="#fff" stroke-width="1.5" class="pt-dot" data-date="' + p.date + '" data-count="' + p.count + '"/>';
+
+  // Info popovers (clickable ⓘ)
+  var modal = document.getElementById('infoModal');
+  var infoBody = document.getElementById('infoBody');
+  var infoClose = document.getElementById('infoClose');
+  document.querySelectorAll('.info-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      infoBody.textContent = btn.getAttribute('data-info') || '';
+      modal.classList.add('open');
+    });
   });
-  svg.innerHTML = out;
-  svg.querySelectorAll('.pt-dot').forEach(function(dot) {
-    dot.addEventListener('mouseenter', function(e) {
-      var d = dot.getAttribute('data-date');
-      var c = Number(dot.getAttribute('data-count')).toLocaleString();
-      tip.textContent = weekLabel(d) + '：' + c + '件';
+  function closeModal(){ modal.classList.remove('open'); }
+  infoClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  // Trend chart hover tooltip
+  var tip = document.getElementById('trendTip');
+  var chartWrap = document.querySelector('.chart-wrap');
+  document.querySelectorAll('.trend-pt').forEach(function(pt){
+    pt.style.cursor = 'pointer';
+    pt.addEventListener('mouseenter', function(e){
+      if(!tip || !chartWrap) return;
+      tip.textContent = pt.getAttribute('data-week') + '：' + pt.getAttribute('data-count') + '件';
       tip.style.display = 'block';
-      var rect = svg.getBoundingClientRect();
-      tip.style.left = Math.min(rect.width - 130, Math.max(8, e.clientX - rect.left - 45)) + 'px';
-      tip.style.top = Math.max(4, e.clientY - rect.top - 36) + 'px';
     });
-    dot.addEventListener('mouseleave', function() { tip.style.display = 'none'; });
-  });
-}
-document.querySelectorAll('.tab-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var target = btn.getAttribute('data-tab');
-    document.querySelectorAll('.tab-btn').forEach(function(b) {
-      b.classList.toggle('active', b === btn);
-      b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+    pt.addEventListener('mousemove', function(e){
+      if(!tip || !chartWrap) return;
+      var rect = chartWrap.getBoundingClientRect();
+      tip.style.left = Math.min(Math.max(e.clientX - rect.left + 12, 8), rect.width - 180) + 'px';
+      tip.style.top = Math.max(e.clientY - rect.top - 36, 4) + 'px';
     });
-    document.querySelectorAll('.tab-panel').forEach(function(p) {
-      p.classList.toggle('active', p.id === 'tab-' + target);
+    pt.addEventListener('mouseleave', function(){ if(tip) tip.style.display = 'none'; });
+  });
+
+  // Copy MCP prompts
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy') || '';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          var orig = btn.textContent;
+          btn.textContent = 'コピー済み ✓';
+          setTimeout(function(){ btn.textContent = orig; }, 1600);
+        });
+      }
     });
   });
-});
-var backdrop = document.getElementById('popover-backdrop');
-var popBody = document.getElementById('popover-body');
-var popTitle = document.getElementById('popover-title');
-var titleMap = { media: 'メディア報道総数の算出方法', social: 'ソーシャル投稿総数の算出方法', msent: '報道センチメントの算出方法', ssent: 'SNSセンチメントの算出方法' };
-document.querySelectorAll('.info-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var key = btn.getAttribute('data-info');
-    popTitle.textContent = titleMap[key] || '算出方法';
-    popBody.textContent = REPORT_DATA.infos[key] || '';
-    backdrop.classList.add('open');
-  });
-});
-document.getElementById('popover-close').addEventListener('click', function() { backdrop.classList.remove('open'); });
-backdrop.addEventListener('click', function(e) { if (e.target === backdrop) backdrop.classList.remove('open'); });
-document.querySelectorAll('.copy-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var id = btn.getAttribute('data-copy');
-    var el = document.getElementById(id);
-    if (!el || !navigator.clipboard) return;
-    navigator.clipboard.writeText(el.textContent || '').then(function() {
-      var old = btn.textContent;
-      btn.textContent = 'コピーしました';
-      setTimeout(function() { btn.textContent = old; }, 1500);
-    }).catch(function(){});
-  });
-});
-renderChart('media-chart', 'media-tip', REPORT_DATA.mediaDates, REPORT_DATA.primary);
-renderChart('social-chart', 'social-tip', REPORT_DATA.socialDates, REPORT_DATA.accent);
+})();
 </script>
-</body></html>
+</body>
+</html>

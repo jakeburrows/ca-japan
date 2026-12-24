@@ -1,874 +1,831 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>八海醸造株式会社｜メディア・SNS動向サンプルレポート（Meltwater）</title>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>八海醸造株式会社｜ポジティブ43.2%の圧倒的好意度と「日本酒×発酵ウェルネス」CEP分析</title>
 <style>
-:root {
-  --primary: #1B365D;
-  --secondary: #1C1917;
-  --accent: #B48A3E;
-  --tint: #F8FAFC;
-  --ink: #111827;
-  --muted: #525B6B;
-  --line: #E5E7EB;
-  --bg: #F9FAFB;
-  --card: #FFFFFF;
-  --pos: #15803D;
-  --neu: #94A3B8;
-  --neg: #DC2626;
+:root{
+  --primary:#1B365D;
+  --secondary:#4A6FA5;
+  --accent:#C5A059;
+  --bg:#FAF9F5;
+  --surface:#FFFFFF;
+  --soft:#F0F3F7;
+  --ink:#1A2230;
+  --muted:#5B6574;
+  --line:#DFE4EC;
+  --pos:#0D9488;
+  --neg:#DC2626;
+  --neu:#64748B;
 }
-* { box-sizing: border-box; }
-html, body {
-  margin: 0; padding: 0;
-  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
-  color: var(--ink); background: var(--bg); line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
 }
-.topbar {
-  background: var(--secondary); color: #fff;
-  border-bottom: 3px solid var(--primary);
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.hero{
+  background:linear-gradient(135deg,#0F1E36 0%,#1B365D 60%,#2E5077 100%);
+  color:#fff;
+  padding:24px 0 34px;
+  border-bottom:4px solid var(--accent);
 }
-.topbar-inner {
-  max-width: 1120px; margin: 0 auto; padding: 14px 20px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.brand-mark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:.04em}
+.brand-dot{width:12px;height:12px;border-radius:3px;background:var(--accent);display:inline-block}
+.right-badges{display:flex;align-items:center;gap:8px}
+.sample-badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em}
+.mw-mark{font-size:12px;font-weight:700;opacity:.92;letter-spacing:.03em;background:rgba(0,0,0,.22);padding:3px 10px;border-radius:999px}
+.hero h1{
+  font-size:clamp(22px,3.2vw,32px);
+  line-height:1.3;
+  font-weight:800;
+  margin-bottom:10px;
+  font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.02em;
 }
-.brand-id { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.brand-ja { font-size: 17px; font-weight: 700; letter-spacing: .02em; }
-.brand-en { font-size: 12.5px; color: rgba(255,255,255,.72); }
-.topbar-right { display: flex; align-items: center; gap: 10px; }
-.sample-badge {
-  font-size: 11px; font-weight: 700; letter-spacing: .08em;
-  padding: 3px 9px; border-radius: 999px;
-  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.32); color: #fff;
-}
-.mw-mark {
-  font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #fff;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.mw-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.hero-sub{font-size:14px;opacity:.9;max-width:860px;margin-bottom:16px}
+.meta-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:11.5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);padding:4px 11px;border-radius:999px}
 
-.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 56px; }
+nav.tabs{
+  display:flex;gap:8px;overflow-x:auto;padding:16px 0 12px;
+  border-bottom:1px solid var(--line);margin-bottom:22px;
+  scrollbar-width:none;
+}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:700;
+  cursor:pointer;white-space:nowrap;transition:all .15s ease;
+}
+.tab-btn:hover{border-color:var(--primary);color:var(--primary)}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(0,0,0,.09)}
 
-.hero {
-  background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--primary);
-  border-radius: 10px; padding: 24px 26px; margin-bottom: 20px;
-  box-shadow: 0 1px 3px rgba(15,23,42,.04);
-}
-.hero-kicker {
-  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  font-size: 12px; font-weight: 600; color: var(--primary);
-  background: var(--tint); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
-}
-.hero h1 { margin: 0 0 8px; font-size: clamp(20px, 2.6vw, 27px); line-height: 1.35; color: var(--secondary); }
-.hero-sub { margin: 0; font-size: 14px; color: var(--muted); }
+.panel{display:none;animation:fadeIn .2s ease}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
-.section-label {
-  font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--muted);
-  text-transform: uppercase; margin: 0 0 10px;
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+@media(max-width:900px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.kpi-grid{grid-template-columns:1fr}}
+.kpi{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;box-shadow:0 2px 8px rgba(0,0,0,.03);
+  border-top:3px solid var(--primary);
 }
+.kpi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.kpi-label{font-size:12px;font-weight:700;color:var(--muted)}
+.kpi-val{font-size:28px;font-weight:800;line-height:1.2;color:var(--ink)}
+.kpi-unit{font-size:13px;font-weight:600;margin-left:3px;color:var(--muted)}
+.kpi-sub{font-size:11.5px;color:var(--muted);margin-top:6px}
+.pos-color{color:var(--pos)}
+.accent-color{color:var(--accent)}
 
-.kpi-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px;
+.info-btn{
+  border:none;background:var(--soft);color:var(--primary);width:22px;height:22px;
+  border-radius:50%;font-size:12px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
 }
-@media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+.info-btn:hover{background:var(--primary);color:#fff}
 
-.kpi {
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-  padding: 16px 18px; position: relative; transition: border-color .15s, box-shadow .15s;
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.03);
 }
-.kpi:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(15,23,42,.06); }
-.kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-.kpi-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-.info-btn {
-  width: 22px; height: 22px; border-radius: 50%; border: 1px solid #CBD5E1;
-  background: #fff; color: var(--primary); font-size: 12px; font-weight: 700;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  line-height: 1; padding: 0; transition: all .15s;
-}
-.info-btn:hover, .info-btn[aria-expanded="true"] {
-  background: var(--primary); color: #fff; border-color: var(--primary);
-}
-.kpi-val {
-  font-size: clamp(24px, 2.8vw, 31px); font-weight: 800; color: var(--secondary);
-  font-variant-numeric: tabular-nums; line-height: 1.2;
-}
-.kpi-unit { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 3px; }
-.kpi-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.card-head h2,.card-head h3{font-size:17px;font-weight:800;color:var(--ink)}
+.card-note{font-size:12.5px;color:var(--muted);margin-top:3px}
 
-/* Popover modal/panel */
-.popover {
-  position: fixed; z-index: 1000; max-width: 390px; width: calc(100vw - 32px);
-  background: #fff; border: 1px solid #CBD5E1; border-top: 3px solid var(--primary);
-  border-radius: 10px; padding: 16px 18px; box-shadow: 0 14px 36px rgba(15,23,42,.18);
-  display: none; font-size: 13px;
-}
-.popover.open { display: block; }
-.popover-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-.popover-title { font-weight: 700; color: var(--secondary); font-size: 14px; }
-.popover-close {
-  border: none; background: #F1F5F9; color: #334155; width: 26px; height: 26px;
-  border-radius: 6px; cursor: pointer; font-size: 15px; line-height: 1;
-}
-.popover dl { margin: 0; display: grid; gap: 8px; }
-.popover dt { font-size: 11px; font-weight: 700; color: var(--primary); letter-spacing: .04em; }
-.popover dd { margin: 2px 0 0; color: var(--ink); word-break: break-word; font-size: 12.5px; }
-.popover code {
-  display: block; background: #F8FAFC; border: 1px solid var(--line); border-radius: 6px;
-  padding: 6px 8px; font-size: 11.5px; color: #334155; overflow-x: auto;
+.exec-lead{
+  background:var(--soft);border-left:4px solid var(--accent);
+  padding:16px 18px;border-radius:10px;font-size:14.5px;margin-bottom:20px;
 }
 
-/* Tabs */
-.tabs {
-  display: flex; gap: 6px; border-bottom: 2px solid var(--line); margin-bottom: 20px;
-  overflow-x: auto; -webkit-overflow-scrolling: touch;
+.wow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+@media(max-width:860px){.wow-grid{grid-template-columns:1fr}}
+.wow-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
 }
-.tab {
-  appearance: none; background: transparent; border: none; border-bottom: 3px solid transparent;
-  margin-bottom: -2px; padding: 11px 18px; font-size: 14px; font-weight: 600;
-  color: var(--muted); cursor: pointer; white-space: nowrap; font-family: inherit;
-  transition: color .15s, border-color .15s;
-}
-.tab:hover { color: var(--primary); }
-.tab[aria-selected="true"] { color: var(--primary); border-bottom-color: var(--primary); font-weight: 700; }
-.panel[hidden] { display: none; }
+.wow-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--primary);background:var(--soft);padding:2px 9px;border-radius:999px;margin-bottom:8px}
+.wow-card h3{font-size:15px;font-weight:800;margin-bottom:6px;line-height:1.4}
+.wow-card p{font-size:13px;color:var(--muted);line-height:1.65}
 
-.grid2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; margin-bottom: 18px; }
-.grid2.eq { grid-template-columns: 1fr 1fr; }
-@media (max-width: 860px) { .grid2, .grid2.eq { grid-template-columns: 1fr; } }
-
-.card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-  padding: 20px 22px; box-shadow: 0 1px 2px rgba(15,23,42,.03);
-}
-.card h2 { margin: 0 0 6px; font-size: 16.5px; color: var(--secondary); }
-.card h3 { margin: 0 0 10px; font-size: 15px; color: var(--secondary); }
-.card-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
-
-/* SVG Chart */
-.chart-wrap { position: relative; width: 100%; }
-.chart-svg { width: 100%; height: auto; display: block; }
-.chart-tooltip {
-  position: absolute; pointer-events: none; background: var(--secondary); color: #fff;
-  padding: 6px 10px; border-radius: 6px; font-size: 12px; white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(0,0,0,.22); opacity: 0; transition: opacity .12s;
-  transform: translate(-50%, -115%);
-}
-.chart-tooltip.show { opacity: 1; }
-
-/* Sentiment bar */
-.sentbar {
-  display: flex; height: 24px; width: 100%; border-radius: 6px; overflow: hidden;
-  border: 1px solid var(--line); background: #F1F5F9;
-}
-.sentbar span { display: block; height: 100%; }
-.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12.5px; color: var(--ink); }
-.leg-item { display: inline-flex; align-items: center; gap: 6px; }
-.leg-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-
-/* Horizontal bars */
-.hbars { display: flex; flex-direction: column; gap: 10px; }
-.hbar { display: grid; grid-template-columns: minmax(90px, 40%) 1fr auto; gap: 10px; align-items: center; font-size: 13px; }
-.hbar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
-.hbar-track { background: #F1F5F9; height: 11px; border-radius: 999px; overflow: hidden; }
-.hbar-fill { background: var(--primary); height: 100%; border-radius: 999px; }
-.hbar-fill.alt { background: var(--accent); }
-.hbar-val { font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
-
-.takeaways { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
-.tags { display: flex; flex-wrap: wrap; gap: 7px; }
-.tag {
-  background: var(--tint); color: var(--primary); border: 1px solid rgba(15,23,42,.08);
-  padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+.chart-box{width:100%;overflow-x:auto;position:relative}
+.chart-box svg{display:block;width:100%;height:auto}
+.tooltip-box{
+  position:fixed;z-index:999;pointer-events:none;background:#111827;color:#fff;
+  padding:8px 12px;border-radius:8px;font-size:12px;line-height:1.5;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;max-width:280px;
 }
 
-/* Evidence toggle */
-.evidence-box { margin-top: 18px; }
-.evidence-toggle {
-  appearance: none; background: var(--card); border: 1.5px solid var(--primary);
-  color: var(--primary); border-radius: 8px; padding: 10px 16px; font-size: 13.5px;
-  font-weight: 700; cursor: pointer; font-family: inherit;
-  display: inline-flex; align-items: center; gap: 8px; transition: all .15s;
-}
-.evidence-toggle:hover, .evidence-toggle[aria-expanded="true"] {
-  background: var(--primary); color: #fff;
-}
-.evidence-list {
-  margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 14px;
-}
-.evidence-list[hidden] { display: none; }
-.doc-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 9px;
-  padding: 15px 16px; display: flex; flex-direction: column; gap: 8px;
-}
-.doc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.doc-meta { font-size: 11.5px; color: var(--muted); }
-.pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
-.doc-title { font-size: 14px; font-weight: 700; color: var(--secondary); line-height: 1.45; }
-.doc-excerpt { margin: 0; font-size: 12.5px; color: #374151; line-height: 1.6; }
-.doc-link {
-  margin-top: auto; align-self: flex-start; font-size: 12.5px; font-weight: 700;
-  color: var(--primary); text-decoration: none;
-}
-.doc-link:hover { text-decoration: underline; }
+.grid-2{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+@media(max-width:860px){.grid-2{grid-template-columns:1fr}}
 
-/* MCP Prompts */
-.prompt-list { display: flex; flex-direction: column; gap: 12px; }
-.prompt-card {
-  background: var(--tint); border: 1px solid var(--line); border-left: 4px solid var(--primary);
-  border-radius: 8px; padding: 14px 16px;
-}
-.prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-.prompt-num { font-size: 12px; font-weight: 700; color: var(--primary); }
-.copy-btn {
-  border: 1px solid var(--primary); background: #fff; color: var(--primary);
-  border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600;
-  cursor: pointer; font-family: inherit;
-}
-.copy-btn:hover { background: var(--primary); color: #fff; }
-.prompt-text { margin: 0; font-size: 13.5px; color: var(--ink); font-weight: 500; }
+.cep-row{padding:11px 0;border-bottom:1px solid var(--line)}
+.cep-row:last-child{border-bottom:none}
+.cep-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;font-size:13.5px}
+.cep-name{font-weight:700;color:var(--ink)}
+.cep-num{font-weight:700;color:var(--primary);white-space:nowrap}
+.bar-track{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;margin-bottom:6px}
+.bar-fill{height:100%;border-radius:999px;background:var(--primary)}
+.sent-mini{display:flex;gap:10px;font-size:11.5px;color:var(--muted)}
+.sent-mini .p{color:var(--pos);font-weight:700}
+.sent-mini .n{color:var(--neg);font-weight:700}
 
-.method-box { font-size: 12.5px; color: var(--muted); }
-.method-box code {
-  display: block; margin: 8px 0; padding: 8px 10px; background: #F8FAFC;
-  border: 1px solid var(--line); border-radius: 6px; color: #334155; font-size: 11.5px;
-  overflow-x: auto;
+.ir-hero{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center}
+@media(max-width:700px){.ir-hero{grid-template-columns:1fr}}
+.ir-stat-box{background:var(--soft);border-radius:12px;padding:16px 18px}
+.ir-stat-box h3{font-size:16px;font-weight:800;margin-bottom:8px;color:var(--primary)}
+.ir-stat-box p{font-size:13.5px;margin-bottom:10px}
+.ir-imp{font-size:13px;font-weight:700;color:var(--ink);border-top:1px dashed var(--line);padding-top:10px}
+
+.outlet-list{list-style:none}
+.outlet-list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.outlet-list li:last-child{border-bottom:none}
+.outlet-name{width:200px;flex-shrink:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.outlet-bar-wrap{flex:1;height:8px;background:var(--soft);border-radius:999px;overflow:hidden}
+.outlet-bar{height:100%;background:var(--secondary);border-radius:999px}
+.outlet-cnt{width:64px;text-align:right;font-weight:700;color:var(--muted)}
+
+.filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.flt-btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;
 }
-.footer {
-  margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line);
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-  font-size: 12px; color: var(--muted);
+.flt-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+.ev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:780px){.ev-grid{grid-template-columns:1fr}}
+.ev-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.03);
 }
-.muted { color: var(--muted); font-size: 13px; }
-.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
-.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
-.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
-.dept-card p { margin: 0; font-size: 13px; }
-.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
+.ev-card.hidden{display:none}
+.card-thumb{width:100%;height:168px;background:var(--soft);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card-thumb.no-img{height:68px;background:linear-gradient(135deg,var(--soft),var(--bg))}
+.thumb-fallback{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.card-body{padding:14px 16px;display:flex;flex-direction:column;flex:1}
+.card-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:11px}
+.badge-kind{padding:2px 8px;border-radius:999px;font-weight:700}
+.badge-news{background:#DBEAFE;color:#1E40AF}
+.badge-social{background:#FCE7F3;color:#9D174D}
+.badge-sent{padding:2px 8px;border-radius:999px;font-weight:700}
+.s-pos{background:#CCFBF1;color:#0F766E}
+.s-neu{background:#F1F5F9;color:#475569}
+.s-neg{background:#FEE2E2;color:#B91C1C}
+.card-date{color:var(--muted);margin-left:auto}
+.eng-pill{background:var(--soft);color:var(--primary);padding:2px 7px;border-radius:999px;font-weight:700}
+.card-title{font-size:14.5px;font-weight:800;line-height:1.45;margin-bottom:6px}
+.card-title a{color:var(--ink);text-decoration:none}
+.card-title a:hover{color:var(--primary);text-decoration:underline}
+.card-excerpt{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:12px;flex:1}
+.social-text{color:var(--ink);font-size:13px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:10px;font-size:12px}
+.card-src{color:var(--muted);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ext-link{color:var(--primary);font-weight:700;text-decoration:none;white-space:nowrap}
+.ext-link:hover{text-decoration:underline}
+
+.act-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+@media(max-width:860px){.act-grid{grid-template-columns:1fr}}
+.act-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:16px 18px}
+.act-hor{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.04em;margin-bottom:6px}
+.act-card h3{font-size:15px;font-weight:800;margin-bottom:8px}
+.act-card p{font-size:13px;color:var(--muted);margin-bottom:10px}
+.act-kpi{font-size:12px;font-weight:700;background:var(--soft);color:var(--primary);padding:6px 10px;border-radius:8px}
+
+.prompt-item{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.prompt-text{font-size:13px;font-weight:600;color:var(--ink)}
+.copy-btn{
+  border:1px solid var(--primary);background:var(--surface);color:var(--primary);
+  padding:5px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.copy-btn:hover{background:var(--primary);color:#fff}
+
+#info-pop{
+  position:fixed;z-index:1000;max-width:340px;background:#0F172A;color:#F8FAFC;
+  padding:12px 14px;border-radius:10px;font-size:12.5px;line-height:1.6;
+  box-shadow:0 12px 32px rgba(0,0,0,.3);display:none;
+}
+#info-pop .pop-close{float:right;cursor:pointer;font-weight:800;margin-left:10px;opacity:.75}
+
+footer{
+  margin-top:34px;border-top:1px solid var(--line);background:var(--surface);
+  padding:26px 0 36px;font-size:12.5px;color:var(--muted);
+}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:16px}
+@media(max-width:720px){.foot-grid{grid-template-columns:1fr}}
+footer h4{font-size:13.5px;font-weight:800;color:var(--ink);margin-bottom:6px}
+footer ul{padding-left:18px}
+footer li{margin-bottom:4px}
+.foot-bottom{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:700}
 </style>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand-id">
-      <span class="brand-ja">八海醸造株式会社</span>
-      <span class="brand-en">Hakkaisan Brewery Co., Ltd.</span>
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand-mark"><span class="brand-dot"></span><span>八海醸造株式会社</span></div>
+      <div class="right-badges">
+        <span class="sample-badge">サンプル</span>
+        <span class="mw-mark">Powered by Meltwater MCP</span>
+      </div>
     </div>
-    <div class="topbar-right">
-      <span class="sample-badge">サンプル</span>
-      <span class="mw-mark"><span class="mw-dot"></span>Meltwater</span>
+    <h1>ポジティブ43.2%の圧倒的好意度と「日本酒×発酵ウェルネス」CEP分析</h1>
+    <p class="hero-sub">ネガティブわずか1.3%の鉄壁ブランド資産を、歳暮・年始需要とユナイテッドアローズ等コラボPRへ展開</p>
+    <div class="meta-pills">
+      <span class="pill">対象部門：ブランドマーケティング部・広報PR・グローバル展開担当</span>
+      <span class="pill">業種：日本酒・発酵食品・飲料（八海山）</span>
+      <span class="pill">対象期間：2026/09/25〜2026/12/24（90日間・JST）</span>
+      
+      <span class="pill">言語：日本語</span>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="hero">
-    <div class="hero-kicker">
-      <span>日本酒・発酵食品・飲料（八海山）｜ブランドマーケ／広報・PR／販促・海外・観光部門向け</span>
-      <span>・</span>
-      <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
-    </div>
-    <h1>八海醸造株式会社 メディア・SNS動向インサイト</h1>
-    <p class="hero-sub">直近90日間の日本国内における言及はメディア 1,465 件・SNS 7,604 件（計 9,069 件）。SNSはX（旧Twitter）が 89.7% を占め、ポジティブ比率 47.1%・ネガティブ比率 1.3% となっています。</p>
-  </section>
-
-  <p class="section-label">要点（各指標の ⓘ から算出式・集計条件を確認できます）</p>
-  <section class="kpi-grid" aria-label="主要KPI">
-    <div class="kpi">
-      <div class="kpi-top">
-        <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
-      </div>
-      <div class="kpi-val">1,465<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026/11/30（217 件）</div>
-    </div>
-
-    <div class="kpi">
-      <div class="kpi-top">
-        <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
-      </div>
-      <div class="kpi-val">7,604<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">最多媒体：X（旧Twitter）（89.7%）</div>
-    </div>
-
-    <div class="kpi">
-      <div class="kpi-top">
-        <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
-      </div>
-      <div class="kpi-val">47.1<span class="kpi-unit">%</span></div>
-      <div class="kpi-note">ポジティブ 3,580 件 / ネガティブ 1.3%</div>
-    </div>
-
-    <div class="kpi">
-      <div class="kpi-top">
-        <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
-      </div>
-      <div class="kpi-val">9,069<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">Media 16.2% ／ Social 83.8%</div>
-    </div>
-  </section>
-
-  <nav class="tabs" role="tablist" aria-label="分析セクション">
-    <button type="button" class="tab" role="tab" id="tab-media" aria-controls="panel-media" aria-selected="true">メディアモニタリング（Media）</button>
-    <button type="button" class="tab" role="tab" id="tab-social" aria-controls="panel-social" aria-selected="false">ソーシャルリスニング（Social）</button>
-    <button type="button" class="tab" role="tab" id="tab-mcp" aria-controls="panel-mcp" aria-selected="false">MCP活用＆年明けアクション</button>
+  <nav class="tabs" role="tablist" aria-label="レポートセクション">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="sum">エグゼクティブ要約</button>
+<button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cep">飲用・発酵・ギフトCEP</button>
+<button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ev">注目報道・SNS口コミ</button>
+<button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="act">Q1ブランド拡張・デモ質問</button>
   </nav>
 
-  <!-- TAB 1: MEDIA -->
-  <section id="panel-media" class="panel" role="tabpanel" aria-labelledby="tab-media">
-    <div class="grid2">
-      <div class="card">
-        <h2>週別メディア報道推移（過去90日間）</h2>
-        <p class="card-sub">各棒グラフにカーソルを合わせる（またはタップする）と週別の実件数を表示します。ピーク週はアクセント色で強調表示しています。</p>
-        <div class="chart-wrap" id="media-chart-wrap">
-          <div class="chart-tooltip" id="media-tip"></div>
-          <svg class="chart-svg" id="media-svg" viewBox="0 0 640 240" role="img" aria-label="週別メディア報道推移グラフ"></svg>
+  <section id="panel-sum" class="panel active" role="tabpanel">
+    
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">90日間 総言及数</span>
+          <button type="button" class="info-btn" data-tip="対象期間（2026/09/25〜2026/12/24・JST）における日本語の全取得ドキュメント総数（Meltwater一般インデックス metrics.count = 7,869件、週次バケット合計と一致）。">ⓘ</button>
         </div>
+        <div class="kpi-val">7,869<span class="kpi-unit">件</span></div>
+        <div class="kpi-sub">週平均 562 件 ｜ 報道 1,265 件</div>
       </div>
-      <div class="card">
-        <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 1,465 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
-        <div class="sentbar" aria-label="報道センチメント比率">
-          <span style="width:14.2%;background:var(--pos)" title="ポジティブ 14.2%"></span>
-          <span style="width:85.8%;background:var(--neu)" title="ニュートラル 85.8%"></span>
-          <span style="width:0.0%;background:var(--neg)" title="ネガティブ 0.0%"></span>
-        </div>
-        <div class="legend">
-          <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 14.2%（208件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 85.8%（1,257件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 0.0%（0件）</span>
-        </div>
-        <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
-        <h3>報道の主なポイント</h3>
-        <ul class="takeaways">
-          <li>過去90日間のオンライン報道は 1,465 件。最大ピークは 2026/11/30週の 217 件で、「そばも地酒も半額【藍屋】『半額クーポンキャンペーン』12/3より開催。『作』『八海山』など地酒5種」（12/3）や、「ドジャース専属カメラマン、日本訪問を報告 滞在したのは日本有数の酒蔵」（12/5）など、飲食チェーンでの露出や酒蔵訪問の記事が重なりました。</li>
-<li>主要掲載媒体は「Note」（72 件）、「みんなの経済新聞ネットワーク」（70 件）、「Excite エキサイト」（43 件）。ブランド施策では「八海山×ユナイテッドアローズ、伝統の酒造り、装いは新しく、新ユニフォーム」（10/1）、「ドジャース公式日本酒『八海山』がMLB日本人選手を応援！10球団のロゴ入り限定ボトルを発売」（10/23）、「『八海山』の酒粕と枝豆がお好み焼きに」（10/19）などが報じられています。</li>
-<li>報道センチメントはポジティブ 14.2%（208 件）・ニュートラル 85.8%（1,257 件）・ネガティブ 0.0%（0 件）。なお「八海山ロープウェー」「八海山」紅葉特集など同名の山・観光地の記事も含まれるため、広報・PR部門は酒造・商品の文脈と観光の文脈を分けて評価するのが適切です。</li>
-</ul>
-      </div>
-    </div>
 
-    <div class="grid2 eq">
-      <div class="card">
-        <h3>主要掲載メディア（上位8媒体）</h3>
-        <p class="card-sub">該当90日間の記事掲載件数が多いオンラインメディア</p>
-        <div class="hbars">
-          <div class="hbar">
-          <div class="hbar-label" title="Note">Note</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:100.0%"></div></div>
-          <div class="hbar-val">72 件</div>
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">ピーク週ボリューム</span>
+          <button type="button" class="info-btn" data-tip="週次集計（月曜始まりバケット）の中で言及数が最大となった週：2026/10/19週（1,003件）。週平均比 1.8倍。">ⓘ</button>
         </div>
-<div class="hbar">
-          <div class="hbar-label" title="みんなの経済新聞ネットワーク">みんなの経済新聞ネットワーク</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:97.2%"></div></div>
-          <div class="hbar-val">70 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="Excite エキサイト">Excite エキサイト</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:59.7%"></div></div>
-          <div class="hbar-val">43 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="Infoseekニュース">Infoseekニュース</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:54.2%"></div></div>
-          <div class="hbar-val">39 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="BtoBプラットフォーム 業界チャネル">BtoBプラットフォーム 業界チャネル</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:48.6%"></div></div>
-          <div class="hbar-val">35 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="PR TIMES">PR TIMES</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:48.6%"></div></div>
-          <div class="hbar-val">35 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="朝日新聞">朝日新聞</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:45.8%"></div></div>
-          <div class="hbar-val">33 件</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label" title="Yahoo!ニュース Japan">Yahoo!ニュース Japan</div>
-          <div class="hbar-track"><div class="hbar-fill" style="width:45.8%"></div></div>
-          <div class="hbar-val">33 件</div>
-        </div>
-        </div>
+        <div class="kpi-val">1,003<span class="kpi-unit">件</span></div>
+        <div class="kpi-sub">2026/10/19週（90日間最大）</div>
       </div>
-      <div class="card">
-        <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
-        <div class="tags">
-          <span class="tag">日本酒</span>
-<span class="tag">飲食店</span>
-<span class="tag">数量限定</span>
-        </div>
-      </div>
-    </div>
 
-    <div class="evidence-box">
-      <button type="button" class="evidence-toggle" data-target="media-evidence" aria-expanded="false">
-        <span>根拠と事例を見る（代表的な報道記事 5 件）</span>
-        <span class="arrow">▾</span>
-      </button>
-      <div id="media-evidence" class="evidence-list" hidden>
-        <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/10/01 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">八海山×ユナイテッドアローズ、伝統の酒造り、装いは新しく、新ユニフォーム</div>
-              <p class="doc-excerpt">八海醸造株式会社グループは、ユナイテッドアローズの「ID UNITED ARROWS」と協力し、製造所や各拠点で着用する新ユニフォームを制作した。約2年かけて試作・改良し、ブルゾン、パンツ、ポロシャツの3種類に、酒造りや蒸留の現場に必要な機能性と洗練されたデザインを取り入れた。魚沼の里を訪れる一般客にも蔵人の姿が見えることから、親しみや好感を持たれる装いも目指した。両社は2025年に日本酒ブラ…</p>
-              <a class="doc-link" href="https://article.yahoo.co.jp/detail/3b7ae025390cb7d9aef5227b383b9df8228fce23" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/10/23 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
-                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
-              </div>
-              <div class="doc-title">ドジャース公式日本酒「八海山」がMLB日本人選手を応援！10球団のロゴ入り限定ボトルを発売</div>
-              <p class="doc-excerpt">八海醸造株式会社グループは2026年11月中旬から、MLBでプレーした日本人選手の所属球団ロゴを配した「特別本醸造 八海山 MLB日本人選手応援ボトル」全10種類を数量限定で発売する。720ml、税込1,540円で、酒販店や百貨店、スーパー、公式オンラインストアなどで販売予定。商品は2026年シーズンの選手たちの健闘と挑戦をたたえる企画で、すっきり淡麗な味わいが特徴。八海醸造は2025年にロサ…</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/1b2a91bf9014d7589d99c0e3ac5557efe1a11983" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/10/23 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">【八海山が大リーグ日本人選手を応援】10球団の限定ボトル発売</div>
-              <p class="doc-excerpt">八海醸造グループは、MLBでプレーした日本人選手を応援する「特別本醸造 八海山 MLB日本人選手応援ボトル」を11月中旬から全国で数量限定発売する。日本人選手が所属する10球団のロゴを配した全10種類で、720ml、税込1,540円。全国の酒販店や百貨店、スーパー、公式オンラインストアなどで販売する。対象商品を税込1,650円以上購入すると賞品が当たるキャンペーンも、2027年1月15日まで実…</p>
-              <a class="doc-link" href="https://article.yahoo.co.jp/detail/650e04a67cc3d36aac1424e7da6169123dc6b159" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/10/19 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">「八海山」の酒粕と枝豆がお好み焼きに 63チームの頂点に立った新潟中央高のレシピを商品化 10月31日まで販売</div>
-              <p class="doc-excerpt">新潟中央高校2年生が考案し、「お好み焼甲子園」で63チームの頂点に立ったレシピが商品化されました。八海山の酒粕や枝豆を使い、「酒とおつまみを一緒に楽しめる」地産地消のお好み焼きです。県内のウオロク（一部店舗を除く）で10月31日まで販売されています。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/821fd2db05e3b15466bbc7c03b87d62e28dd0867" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/12/05 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">ドジャース専属カメラマン、日本訪問を報告 滞在したのは日本有数の酒蔵</div>
-              <p class="doc-excerpt">ドジャースの専属カメラマン、ジョン・スーフー氏が5日までにインスタグラムを更新。日本を訪れていたことを報告した。 投稿では「スーフー・スクラップブック」と題し、「ニイガタを訪問中。ありがとう、ハッカイサン」というタイトルとともに、冠雪の山々や秋深まる山里、紅葉する木々などの写真を掲載した。 最初に上げた1枚には、日本各地を代表する酒だるが並んだ。中心は、新潟を代表する名酒「…</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/5cc971d4511be7db6859a04c70af47bea9c93411" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">ポジティブ比率</span>
+          <button type="button" class="info-btn" data-tip="算出式：ポジティブ件数（3,403件）÷ 判定済み総数（7,869件 = ポジ3,403 + ニュートラル4,367 + ネガ99）。判定不能（unknown：0件）は分母から除外。">ⓘ</button>
+        </div>
+        <div class="kpi-val pos-color">43.2<span class="kpi-unit">%</span></div>
+        <div class="kpi-sub">ニュートラル 55.5% ／ ネガティブ 1.3%</div>
+      </div>
+
+      
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">最多会話カテゴリ（CEP）</span>
+          <button type="button" class="info-btn" data-tip="カスタムファセット集計（重複許容・会話文脈別）で最大ボリュームを獲得したカテゴリ：日本酒飲用・晩酌・ペアリング（4,805件）。">ⓘ</button>
+        </div>
+        <div class="kpi-val accent-color">4,805<span class="kpi-unit">件</span></div>
+        <div class="kpi-sub">日本酒飲用・晩酌・ペアリング</div>
+      </div>
+      
+    </div>
+  
+    <div class="exec-lead">直近90日間の言及は7,869件、ポジティブ比率43.2%に対しネガティブはわずか1.3%という全業種トップクラスの好意度を誇ります。「47都道府県おすすめ地酒」での定番評価に加え、ユナイテッドアローズとの新ユニフォーム協業や「麹だけでつくったあまさけ」の発酵ウェルネス文脈（ポジ率48%超）が若年・女性層への間口を広げています。</div>
+    <div class="wow-grid">
+      <div class="wow-card"><span class="wow-tag">驚異の好意度</span><h3>ポジティブ43.2% vs ネガティブ1.3%（約33倍の好意比）</h3><p>「誰に渡しても外さない」「特別な1本と手に入る1本」として、信頼と品質の象徴ポジションをSNS上で完全に確立しています。</p></div>
+<div class="wow-card"><span class="wow-tag">第二の成長柱</span><h3>「甘酒・麹・発酵ウェルネス」が1,598件・ポジ率48.1%</h3><p>ノンアルコール・腸活・美容文脈で日本酒飲用層以外の女性・ファミリー層を獲得しており、年間を通じた購入接点として機能しています。</p></div>
+<div class="wow-card"><span class="wow-tag">高評価PR施策</span><h3>ユナイテッドアローズ協業・awa酒・学生コラボがネガほぼゼロ（1件）</h3><p>伝統とモダンを掛け合わせたPR企画（1,907件）が「古くさくない酒蔵」イメージを醸成し、地方紙・全国Webメディア双方で好意的に報道されました。</p></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>週次言及トレンド（2026/09/25〜12/24）</h2>
+          <p class="card-note">各週の日本語言及ボリューム推移。棒・ポイントにカーソルを合わせると週次件数を確認できます。</p>
+        </div>
+        <button type="button" class="info-btn" data-tip="Meltwater一般インデックスの週次バケット集計（interval: week）。全14週の合計は7,869件、最大ピークは2026/10/19週（1,003件）。">ⓘ</button>
+      </div>
+      <div class="chart-box" id="weekly-chart"></div>
+    </div>
+  </section>
+
+  <section id="panel-cep" class="panel" role="tabpanel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>会話カテゴリ（CEP）別 SOV・センチメント分析</h2>
+            <p class="card-note">媒体別（X対ニュース等）ではなく、生活者・業界の会話文脈（CEP／テーマ）で切り分けたシェアと好意度です。</p>
+          </div>
+          <button type="button" class="info-btn" data-tip="カスタムファセット集計により各会話カテゴリに該当する言及数と感情内訳を算出。1件の投稿が複数テーマに該当する場合があるため、カテゴリ別件数は重複を含みます。">ⓘ</button>
+        </div>
+        <div id="cep-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>主要報道メディア（ニュース掲載数TOP）</h2>
+            <p class="card-note">直近90日間で貴社関連ニュースの掲載数が多かった主要メディア分布です。</p>
+          </div>
+          <button type="button" class="info-btn" data-tip="ニュース媒体（sourceTypes: news）における出典メディア別記事数ランキング上位8媒体。報道総数1,265件に対する分布。">ⓘ</button>
+        </div>
+        <ul class="outlet-list" id="outlet-list"></ul>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: SOCIAL -->
-  <section id="panel-social" class="panel" role="tabpanel" aria-labelledby="tab-social" hidden>
-    <div class="grid2">
-      <div class="card">
-        <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026/11/09週（1,464 件）。タップ・ホバーで週別件数を確認できます。</p>
-        <div class="chart-wrap" id="social-chart-wrap">
-          <div class="chart-tooltip" id="social-tip"></div>
-          <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
-        </div>
-      </div>
-      <div class="card">
-        <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿のうちセンチメント判定済み 7,604 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
-        <div class="sentbar" aria-label="SNSセンチメント比率">
-          <span style="width:47.1%;background:var(--pos)" title="ポジティブ 47.1%"></span>
-          <span style="width:51.6%;background:var(--neu)" title="ニュートラル 51.6%"></span>
-          <span style="width:1.3%;background:var(--neg)" title="ネガティブ 1.3%"></span>
-        </div>
-        <div class="legend">
-          <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 47.1%（3,580件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 51.6%（3,923件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 1.3%（101件）</span>
-        </div>
-        <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
-        <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 7,604 件。最多は 2026/11/09週の 1,464 件で、タレントの佐藤二朗さんがコンビニで八海山を手にした際の店員との会話を紹介した投稿（11/13、エンゲージメント約1.7万）や、「本当にうまい地酒47都道府県」で八海山を挙げた投稿（11/12）が拡散した週です。</p>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSでは「日本酒」「八海山」「味わい」に加え、森伊蔵・獺祭など他の銘柄との比較も見られます。ポジティブ比率は 47.1%（3,580 件）と高く、飲食店での飲用体験や地酒ランキングでの定番評価が中心です。ブランドマーケ部門は年末年始の贈答・乾杯需要に向け、飲用シーン（刺身、鍋、贈答）ごとの語られ方を把握するのが有効です。</p>
-      </div>
-    </div>
+  
 
-    <div class="grid2 eq">
-      <div class="card">
-        <h3>プラットフォーム別内訳</h3>
-        <p class="card-sub">言及が発生している主要SNS・コミュニティ</p>
-        <div class="hbars">
-          <div class="hbar">
-          <div class="hbar-label">X（旧Twitter）</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:100.0%"></div></div>
-          <div class="hbar-val">6,818 件 (89.7%)</div>
+  <section id="panel-ev" class="panel" role="tabpanel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>注目ニュース報道・SNS投稿（実リンク・プレビュー付き）</h2>
+          <p class="card-note">Meltwaterで取得した実在の記事・SNS投稿です。タイトルまたはリンクから原文を確認できます（一般個人アカウントは「一般ユーザー」に匿名化）。</p>
         </div>
-<div class="hbar">
-          <div class="hbar-label">Instagram</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:8.0%"></div></div>
-          <div class="hbar-val">543 件 (7.1%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">ソーシャルブログ</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
-          <div class="hbar-val">63 件 (0.8%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">YouTube</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
-          <div class="hbar-val">62 件 (0.8%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">Bluesky</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
-          <div class="hbar-val">45 件 (0.6%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">掲示板・フォーラム</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
-          <div class="hbar-val">45 件 (0.6%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">レビューサイト</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
-          <div class="hbar-val">15 件 (0.2%)</div>
-        </div>
-<div class="hbar">
-          <div class="hbar-label">RED（小紅書）</div>
-          <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
-          <div class="hbar-val">9 件 (0.1%)</div>
-        </div>
-        </div>
+        <button type="button" class="info-btn" data-tip="ニュースは推定リーチ上位、SNSはエンゲージメント上位から、貴社に関連性の高い実在コンテンツを抽出。画像サムネイルはMeltwater取得メタデータから直接表示しています。">ⓘ</button>
       </div>
-      <div class="card">
-        <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
-        <div class="tags">
-          <span class="tag">日本酒</span>
-<span class="tag">女性店員さん</span>
-<span class="tag">八海山</span>
-<span class="tag">森伊蔵</span>
-<span class="tag">三芳菊</span>
-<span class="tag">赤霧島</span>
-<span class="tag">味わい</span>
-<span class="tag">土佐鶴</span>
-<span class="tag">あまさけ</span>
-        </div>
+      <div class="filter-bar">
+        <button type="button" class="flt-btn active" data-flt="all">すべて（12件）</button>
+        <button type="button" class="flt-btn" data-flt="news">ニュース報道（6件）</button>
+        <button type="button" class="flt-btn" data-flt="social">SNS投稿（6件）</button>
       </div>
-    </div>
+      <div class="ev-grid" id="ev-grid">
+        
+      <article class="ev-card" data-kind="news">
+        <div class="card-thumb no-img"><span class="thumb-fallback">NEWS</span></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-news">ニュース報道</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-10-01</span>
+          </div>
+          <h4 class="card-title"><a href="https://article.yahoo.co.jp/detail/3b7ae025390cb7d9aef5227b383b9df8228fce23" target="_blank" rel="noopener">八海山×ユナイテッドアローズ、伝統の酒造り、装いは新しく、新ユニフォーム</a></h4>
+          <p class="card-excerpt">プレスリリースより （株式会社ユナイテッドアローズ）」協力のもと制作した新ユニホーム プレスリリースより 「ID UNITED ARROWS」協力のもと制作した新ユニホーム Hakkaisan八海醸造株式会社グループ（新潟県南魚沼市）は、グループの製造所や各拠点で着用するユニフォームを一新した。ユナイテッドアローズの法人向けユニフォーム事業「ID UNITED</p>
+          <div class="card-foot">
+            <span class="card-src">Webニュース</span>
+            <a class="ext-link" href="https://article.yahoo.co.jp/detail/3b7ae025390cb7d9aef5227b383b9df8228fce23" target="_blank" rel="noopener">記事を開く ↗</a>
+          </div>
+        </div>
+      </article>
 
-    <div class="evidence-box">
-      <button type="button" class="evidence-toggle" data-target="social-evidence" aria-expanded="false">
-        <span>根拠と事例を見る（代表的なSNS投稿 5 件）</span>
-        <span class="arrow">▾</span>
-      </button>
-      <div id="social-evidence" class="evidence-list" hidden>
-        <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/11/13 · X（旧Twitter） · 一般ユーザー · ENG 16,897</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <p class="doc-excerpt">佐藤二朗さんがコンビニで八海山を見た女性店員と酒の話を交わした。店員は前日に「界」を刺身と楽しみ、佐藤さんは今夜、八海山をセコガニに合わせる予定だという。晩酌を楽しみにする、和やかなやりとりを綴った投稿。</p>
-              <a class="doc-link" href="https://x.com/actor_satojiro/status/2121119819424817468" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/11/12 · X（旧Twitter） · 一般ユーザー · ENG 7,901</span>
-                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
-              </div>
-              <p class="doc-excerpt">きよは、47都道府県の本当にうまい地酒を紹介し、八海山（新潟）を「酒好きの定番」として挙げています。</p>
-              <a class="doc-link" href="https://x.com/kiyo_money28/status/2120713206096388535" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/12/10 · X（旧Twitter） · 一般ユーザー · ENG 1,288</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <p class="doc-excerpt">酒のディアーズによると、八海醸造株式会社の八海山の原酒は、ほぼ神奈川県限定で販売されており、販売してよいか確認したところ許可されたとのことです。</p>
-              <a class="doc-link" href="https://x.com/dears0601/status/2130948172319281266" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/11/19 · Instagram · 一般ユーザー · ENG 1,148</span>
-                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
-              </div>
-              <p class="doc-excerpt">大船駅徒歩1分の蕎麦酒場「くげ庵」で、新潟のへぎそばや炭火焼き厚切り牛タン、つくね、前菜7点盛りなどを満喫。新潟の日本酒「八海山」（990円）や越乃寒梅と料理を楽しめる店として紹介しています。</p>
-              <a class="doc-link" href="https://www.instagram.com/reel/Df7C9CzxENc/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-            <article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026/11/12 · X（旧Twitter） · 一般ユーザー · ENG 7,892</span>
-                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
-              </div>
-              <p class="doc-excerpt">きよさんは、47都道府県の「本当にうまい地酒」を紹介。八海醸造の「八海山」は、新潟の酒好き定番として黒龍（福井）と並べられている。</p>
-              <a class="doc-link" href="https://x.com/kiyo_money28/status/2120713206096388535" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
+      <article class="ev-card" data-kind="news">
+        <div class="card-thumb no-img"><span class="thumb-fallback">NEWS</span></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-news">ニュース報道</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-10-19</span>
+          </div>
+          <h4 class="card-title"><a href="https://news.yahoo.co.jp/articles/821fd2db05e3b15466bbc7c03b87d62e28dd0867" target="_blank" rel="noopener">「八海山」の酒粕と枝豆がお好み焼きに 63チームの頂点に立った新潟中央高のレシピを商品化 10月31日まで販売</a></h4>
+          <p class="card-excerpt">「お好み焼き、どうですか?」 新潟市秋葉区にあるウオロク新津店で、新潟中央高校2年生が考案したオリジナルのお好み焼きが試食販売されました。 7月に行われた「お好み焼甲子園」で、応募63チームの頂点に立ったレシピを商品化したものです。日本酒「八海山」の酒粕や枝豆を使い、「酒とおつまみが一緒にとれる」というユニークなコンセプトが評価されました。 【試食した人】 「まろやかな味がします。おいしいです」 </p>
+          <div class="card-foot">
+            <span class="card-src">Webニュース</span>
+            <a class="ext-link" href="https://news.yahoo.co.jp/articles/821fd2db05e3b15466bbc7c03b87d62e28dd0867" target="_blank" rel="noopener">記事を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="news">
+        <div class="card-thumb no-img"><span class="thumb-fallback">NEWS</span></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-news">ニュース報道</span>
+            <span class="badge-sent s-pos">ポジティブ</span>
+            <span class="card-date">2026-11-03</span>
+          </div>
+          <h4 class="card-title"><a href="https://news.yahoo.co.jp/articles/515422ffd08ec87206ff6c1565d3d4f32c1ce4c8" target="_blank" rel="noopener">「シャンパンと並ぶ世界の乾杯酒に」 awa酒協会、10周年記念式典盛大に</a></h4>
+          <p class="card-excerpt">「われわれは『awa酒』（あわさけ）がシャンパンと並んで世界の乾杯酒になることを本気で目指している」と語るのはawa酒協会の永井則吉理事長（永井酒造代表取締役）。10月20日に都内で「協会設立10周年記念式典」を開き、スパークリング日本酒を醸す加盟34蔵が200人超の出席者に自慢の一杯をふるまった。 協会は2016年11月設立。厳格な品質基準と第三者機関での検査をクリアした銘柄だけを「awa酒」と</p>
+          <div class="card-foot">
+            <span class="card-src">Webニュース</span>
+            <a class="ext-link" href="https://news.yahoo.co.jp/articles/515422ffd08ec87206ff6c1565d3d4f32c1ce4c8" target="_blank" rel="noopener">記事を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="news">
+        <div class="card-thumb no-img"><span class="thumb-fallback">NEWS</span></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-news">ニュース報道</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-10-21</span>
+          </div>
+          <h4 class="card-title"><a href="https://news.yahoo.co.jp/articles/58f36e8c6c6a1b469c92cfd04f1f9b0d914835b1" target="_blank" rel="noopener">山頂を目指さない秘境へ。新潟「裏巻機渓谷」の秋色回廊トレッキング</a></h4>
+          <p class="card-excerpt">山頂を目指さない秘境へ。新潟「裏巻機渓谷」の秋色回廊トレッキング 新潟県南魚沼市に位置する日本百名山・巻機山(まきはたやま)。その北麓にひっそりと佇む「裏巻機渓谷(うらまきはたけいこく)」をご存じですか? 山頂を目指す本格的な登山はハードルが高いけれど、秘境感あふれる絶景のなかを歩いてみたい……。そんな方にまさにぴったりなのが、このトレッキングコースです。登頂しなくても、手軽なコースタイムで切り立</p>
+          <div class="card-foot">
+            <span class="card-src">Webニュース</span>
+            <a class="ext-link" href="https://news.yahoo.co.jp/articles/58f36e8c6c6a1b469c92cfd04f1f9b0d914835b1" target="_blank" rel="noopener">記事を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="news">
+        <div class="card-thumb no-img"><span class="thumb-fallback">NEWS</span></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-news">ニュース報道</span>
+            <span class="badge-sent s-pos">ポジティブ</span>
+            <span class="card-date">2026-10-23</span>
+          </div>
+          <h4 class="card-title"><a href="https://news.yahoo.co.jp/articles/1b2a91bf9014d7589d99c0e3ac5557efe1a11983" target="_blank" rel="noopener">ドジャース公式日本酒「八海山」がMLB日本人選手を応援！10球団のロゴ入り限定ボトルを発売</a></h4>
+          <p class="card-excerpt">八海醸造株式会社グループは、2026年11月中旬から「特別本醸造 八海山 MLB日本人選手応援ボトル」を数量限定で順次発売。 大谷翔平、ブルワーズに敗れ「自分の力のなさを実感」来季も二刀流継続へ意欲 MLBでプレーした日本人選手の所属球団ロゴをあしらった全10種類を展開する。今回の限定商品は、2026年シーズンに活躍した日本人選手たちの健闘と挑戦に敬意を表して企画された。 容量は720ml、希望小</p>
+          <div class="card-foot">
+            <span class="card-src">Webニュース</span>
+            <a class="ext-link" href="https://news.yahoo.co.jp/articles/1b2a91bf9014d7589d99c0e3ac5557efe1a11983" target="_blank" rel="noopener">記事を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="news">
+        <div class="card-thumb no-img"><span class="thumb-fallback">NEWS</span></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-news">ニュース報道</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-10-23</span>
+          </div>
+          <h4 class="card-title"><a href="https://article.yahoo.co.jp/detail/650e04a67cc3d36aac1424e7da6169123dc6b159" target="_blank" rel="noopener">【八海山が大リーグ日本人選手を応援】10球団の限定ボトル発売</a></h4>
+          <p class="card-excerpt">プレスリリースより プレスリリースより 八海醸造株式会社グループ（新潟県南魚沼市）は、米大リーグ（MLB）で活躍する日本人選手を応援する限定商品「特別本醸造 八海山 MLB日本人選手応援ボトル」を11月中旬から全国で順次発売する。日本人選手が所属する10球団のロゴをあしらった10種類を用意し、数量限定で販売する。 同社は2025年からMLBとロサンゼルス・ドジャースとのパートナーシップ契約を締結し</p>
+          <div class="card-foot">
+            <span class="card-src">Webニュース</span>
+            <a class="ext-link" href="https://article.yahoo.co.jp/detail/650e04a67cc3d36aac1424e7da6169123dc6b159" target="_blank" rel="noopener">記事を開く ↗</a>
+          </div>
+        </div>
+      </article>
+        
+      <article class="ev-card" data-kind="social">
+        <div class="card-thumb"><img src="https://pbs.twimg.com/media/HWl4wiJa8AANOK8.jpg" alt="SNS投稿プレビュー" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-social">SNS投稿</span>
+            <span class="badge-sent s-pos">ポジティブ</span>
+            <span class="card-date">2026-11-08</span>
+            <span class="eng-pill">反応 563</span>
+          </div>
+          <p class="card-excerpt social-text">割烹料理 ちよだ @調布 刺身盛りと 明太子炙り 日本酒は八海山で乾杯 また明日から お仕事頑張りましょう ٩( ᐛ )و https://t.co/2WS3kUDATw</p>
+          <div class="card-foot">
+            <span class="card-src">一般ユーザー（X（旧Twitter））</span>
+            <a class="ext-link" href="https://x.com/TokyoCharumera/status/2119357886954619117" target="_blank" rel="noopener">投稿を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="social">
+        <div class="card-thumb"><img src="https://pbs.twimg.com/media/HU3Ny9Mb0AAV-uy.jpg" alt="SNS投稿プレビュー" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-social">SNS投稿</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-10-17</span>
+            <span class="eng-pill">反応 477</span>
+          </div>
+          <p class="card-excerpt social-text">SADAのオーダースーツで、平ヶ岳、越後駒ヶ岳に登頂出来た記念に、お土産を買って来ました。 宿泊した銀山平の伝之助小屋で、 越後駒ヶ岳の険しい山容を「魚沼駒ヶ岳」として描いた駒ヶ岳手ぬぐい2本と、伝之助小屋から登れる平ヶ岳・荒沢岳(日本二百名山)・越後駒ヶ岳が描かれた伝之助小屋手ぬぐい2本。 更に、下山後に日帰り入浴した銀山平温泉「白銀の湯」で、越後駒ヶ岳・中ノ岳・八海山が描かれた越後三山マグカッ</p>
+          <div class="card-foot">
+            <span class="card-src">一般ユーザー（X（旧Twitter））</span>
+            <a class="ext-link" href="https://x.com/sandarsn/status/2111570091309736150" target="_blank" rel="noopener">投稿を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="social">
+        <div class="card-thumb"><img src="https://pbs.twimg.com/media/HXghfFka8AASDLV.jpg" alt="SNS投稿プレビュー" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-social">SNS投稿</span>
+            <span class="badge-sent s-pos">ポジティブ</span>
+            <span class="card-date">2026-11-19</span>
+            <span class="eng-pill">反応 438</span>
+          </div>
+          <p class="card-excerpt social-text">ハロウィン企画です。 【和歌山】デラックスケーキ 【秋田】生もろこし 【大分】佐伯マリンレモン 【秋田】麹だけでつくったあまさけ 岩手さんは沖縄さんに慰めて貰ってます、良かったね。 ＃うちのトコでは ＃うちトコ ＃四国四兄弟 https://t.co/GNnmTgzRcX</p>
+          <div class="card-foot">
+            <span class="card-src">一般ユーザー（X（旧Twitter））</span>
+            <a class="ext-link" href="https://x.com/mogura452000/status/2123484377778954368" target="_blank" rel="noopener">投稿を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="social">
+        <div class="card-thumb"><img src="https://pbs.twimg.com/media/HVYwsMPacAEYBzn.jpg" alt="SNS投稿プレビュー" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-social">SNS投稿</span>
+            <span class="badge-sent s-pos">ポジティブ</span>
+            <span class="card-date">2026-10-24</span>
+            <span class="eng-pill">反応 438</span>
+          </div>
+          <p class="card-excerpt social-text">割烹料理 ちよだ @調布 刺身盛りに里芋 日本酒は八海山 熱々ねっとり里芋 塩ちょい付けが旨い😋 (*´༥`*) https://t.co/fMRLjvW4i5</p>
+          <div class="card-foot">
+            <span class="card-src">一般ユーザー（X（旧Twitter））</span>
+            <a class="ext-link" href="https://x.com/TokyoCharumera/status/2113930621487927605" target="_blank" rel="noopener">投稿を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="social">
+        <div class="card-thumb"><img src="https://pbs.twimg.com/media/HVv5buCbcAAiU-4.jpg" alt="SNS投稿プレビュー" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-social">SNS投稿</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-10-28</span>
+            <span class="eng-pill">反応 395</span>
+          </div>
+          <p class="card-excerpt social-text">#八海山尊神社⛩️ （南魚沼市） 古くから霊峰・八海山⛰️を御神体とする山岳信仰の霊場🌟。 江戸時代には #泰賢行者 が登山道を開き信仰を広めた🚶‍♀️ 祭神 #国狭槌尊 #瓊々杵尊 #木花咲耶姫尊 等五柱 八十八段の石段に向かい拍手を打つと👏 龍🐉の鳴き声のように響く 「鳴龍」が神秘的🩷 https://t.co/0eJBqRHewV</p>
+          <div class="card-foot">
+            <span class="card-src">一般ユーザー（X（旧Twitter））</span>
+            <a class="ext-link" href="https://x.com/nX7z5nzv8ycwMGE/status/2115558719589331127" target="_blank" rel="noopener">投稿を開く ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ev-card" data-kind="social">
+        <div class="card-thumb"><img src="https://pbs.twimg.com/media/HVBfDHGaEAAo2mA.jpg" alt="SNS投稿プレビュー" loading="lazy" onerror="this.parentElement.classList.add('no-img');this.style.display='none'"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="badge-kind badge-social">SNS投稿</span>
+            <span class="badge-sent s-neu">ニュートラル</span>
+            <span class="card-date">2026-10-19</span>
+            <span class="eng-pill">反応 362</span>
+          </div>
+          <p class="card-excerpt social-text">#八海山坂本神社⛩️ 南魚沼市 第8代孝元天皇の皇子て越後の地を切り拓いたと伝えられる #彦太忍信命 を祀ってます🙏 古くから霊峰・八海山⛰️を信仰する人々に大切にされて来た神社です⛩️ 静かな境内では長い歴史と人々の深い信仰を感じることができます ✨ https://t.co/6HHMFYwnax</p>
+          <div class="card-foot">
+            <span class="card-src">一般ユーザー（X（旧Twitter））</span>
+            <a class="ext-link" href="https://x.com/nX7z5nzv8ycwMGE/status/2112292754491670851" target="_blank" rel="noopener">投稿を開く ↗</a>
+          </div>
+        </div>
+      </article>
       </div>
     </div>
   </section>
 
-  <!-- TAB 3: MCP & Q1 ACTIONS -->
-  <section id="panel-mcp" class="panel" role="tabpanel" aria-labelledby="tab-mcp" hidden>
-    <div class="card" style="margin-bottom:18px">
-      <h2>Meltwater MCP × Claude / ChatGPT で今すぐ試せる3つの質問</h2>
-      <p class="card-sub">Meltwater MCPを普段お使いのClaudeやChatGPTに接続すると、以下のような自然言語の質問からリアルタイムに報道・SNS分析や競合比較を引き出せます。</p>
-      <div class="prompt-list">
-        <div class="prompt-card">
-          <div class="prompt-head">
-            <span class="prompt-num">質問 1　<span class="dept-tag">【ブランドマーケ向け】</span></span>
-            <button type="button" class="copy-btn" data-copy="八海醸造の「八海山」について、過去90日間の国内SNSでの飲用シーン（食事との相性、贈答、乾杯）と評価表現を整理し、獺祭・久保田など他の日本酒との比較も教えて。">質問をコピー</button>
-          </div>
-          <p class="prompt-text">八海醸造の「八海山」について、過去90日間の国内SNSでの飲用シーン（食事との相性、贈答、乾杯）と評価表現を整理し、獺祭・久保田など他の日本酒との比較も教えて。</p>
+  <section id="panel-act" class="panel" role="tabpanel">
+    <div class="act-grid">
+      
+        <div class="act-card">
+          <div class="act-hor">即時（1月）</div>
+          <h3>「冬の熱燗・鍋ペアリング×甘酒温活」年末年始〜厳冬期キャンペーン</h3>
+          <p>好意度48%超の甘酒・発酵ウェルネス文脈と、定番日本酒の晩酌文脈を連動させ、1〜2月の厳冬期需要をSNSレシピ投稿で底上げ。</p>
+          <div class="act-kpi">目標指標：甘酒・発酵CEP言及数 前四半期比1.5倍</div>
         </div>
-<div class="prompt-card">
-          <div class="prompt-head">
-            <span class="prompt-num">質問 2　<span class="dept-tag">【広報・PR部向け】</span></span>
-            <button type="button" class="copy-btn" data-copy="八海醸造・八海山の国内報道のうち、商品・酒造り・コラボレーションに関するものと、山やロープウェーなど観光に関するものを分けて件数と代表記事を示して。">質問をコピー</button>
-          </div>
-          <p class="prompt-text">八海醸造・八海山の国内報道のうち、商品・酒造り・コラボレーションに関するものと、山やロープウェーなど観光に関するものを分けて件数と代表記事を示して。</p>
-        </div>
-<div class="prompt-card">
-          <div class="prompt-head">
-            <span class="prompt-num">質問 3　<span class="dept-tag">【販促・海外／観光向け】</span></span>
-            <button type="button" class="copy-btn" data-copy="ドジャース公式日本酒としての八海山やMLB日本人選手応援ボトル、飲食チェーンでの取り扱いに関する国内報道・SNSの反応を整理して。">質問をコピー</button>
-          </div>
-          <p class="prompt-text">ドジャース公式日本酒としての八海山やMLB日本人選手応援ボトル、飲食チェーンでの取り扱いに関する国内報道・SNSの反応を整理して。</p>
-        </div>
-      </div>
-    </div>
+      
 
-    <div class="card" style="margin-bottom:18px" id="dept-q1">
-      <h2>想定活用部門別・Q1活用ポイント</h2>
-      <p class="card-sub">日本酒・発酵食品・飲料（八海山）の直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
-      <div class="dept-grid">
-        <div class="dept-card">
-          <div class="dept-name">ブランドマーケティング部門</div>
-          <p>ユナイテッドアローズとのユニフォーム協業、MLB日本人選手応援ボトルなど話題性のある施策への反応を整理し、年末年始・春節の贈答需要に向けた訴求に活かす。</p>
+        <div class="act-card">
+          <div class="act-hor">Q1中期</div>
+          <h3>「魚沼の里・酒蔵ツーリズム×ファッション／食コラボ」続編PR</h3>
+          <p>ユナイテッドアローズ新ユニフォームのように異業種共創ストーリーをライフスタイル誌・インバウンドメディアへ展開。</p>
+          <div class="act-kpi">目標指標：コラボ・ブランドPR報道 2,500件超</div>
         </div>
-        <div class="dept-card">
-          <div class="dept-name">広報・PR部門</div>
-          <p>酒蔵訪問、地域連携、商品化（酒粕レシピ等）の報道露出を追い、同名の山・ロープウェーの観光記事と分けてブランド露出を評価する。</p>
-        </div>
-        <div class="dept-card">
-          <div class="dept-name">販促・海外／観光部門</div>
-          <p>飲食チェーンでの取り扱い、ドジャース公式日本酒としての海外展開、魚沼の里など蔵元周辺の観光に関する言及を把握し、販促・インバウンド施策に反映する。</p>
-        </div>
-        </div>
-    </div>
+      
 
-    <div class="grid2 eq">
-      <div class="card">
-        <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
-        <ul class="takeaways">
-          <li>年末年始・春節の贈答・乾杯需要期における八海山のSNS言及と飲用シーン</li>
-<li>MLBシーズン開幕（3月）に向けたドジャース公式日本酒・応援ボトルの露出</li>
-<li>冬季の魚沼エリア観光（スキー場開業等）と酒蔵見学に関する言及</li>
-</ul>
+        <div class="act-card">
+          <div class="act-hor">競合比較</div>
+          <h3>獺祭・久保田・黒龍との「ギフト／晩酌／海外」CEP別SOV追跡</h3>
+          <p>SNS上で併記されやすい有力銘柄と比較し、「贈答」「自宅晩酌」「ノンアル発酵」各CEPでの差別化ポジションを可視化。</p>
+          <div class="act-kpi">目標指標：ギフト・発酵CEPでのSOVリーダー確立</div>
+        </div>
+      
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Meltwater MCP ライブデモ用プロンプト例</h2>
+          <p class="card-note">貴社ご担当者様との次回お打ち合わせで、そのままリアルタイム集計できる質問例です。</p>
+        </div>
       </div>
-      <div class="card method-box">
-        <h3>調査方法と出典</h3>
-        <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
-        <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
-        <code>&quot;八海醸造&quot; OR (&quot;八海山&quot; AND (&quot;日本酒&quot; OR &quot;酒&quot; OR &quot;あまさけ&quot; OR &quot;甘酒&quot; OR &quot;ビール&quot; OR &quot;魚沼&quot; OR &quot;蔵&quot; OR &quot;醸造&quot; OR &quot;清酒&quot;)) OR &quot;魚沼の里&quot;</code>
-        <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
-      </div>
+      
+        <div class="prompt-item">
+          <span class="prompt-text">八海山・獺祭・久保田・黒龍の4ブランドについて、直近90日間の「ギフト・お歳暮」「自宅晩酌」「飲食店」CEP別シェアと好意度を比較してください。</span>
+          <button type="button" class="copy-btn" data-copy="八海山・獺祭・久保田・黒龍の4ブランドについて、直近90日間の「ギフト・お歳暮」「自宅晩酌」「飲食店」CEP別シェアと好意度を比較してください。">コピー</button>
+        </div>
+      
+
+        <div class="prompt-item">
+          <span class="prompt-text">「麹だけでつくったあまさけ」および甘酒関連のSNS投稿から、購入動機（美容・腸活・冬温活・ギフト）の比率を分析してください。</span>
+          <button type="button" class="copy-btn" data-copy="「麹だけでつくったあまさけ」および甘酒関連のSNS投稿から、購入動機（美容・腸活・冬温活・ギフト）の比率を分析してください。">コピー</button>
+        </div>
+      
+
+        <div class="prompt-item">
+          <span class="prompt-text">海外展開・インバウンド・awa酒に関する八海醸造の報道とSNS反響を抽出し、次に訴求すべきグローバルPR切り口を提案してください。</span>
+          <button type="button" class="copy-btn" data-copy="海外展開・インバウンド・awa酒に関する八海醸造の報道とSNS反響を抽出し、次に訴求すべきグローバルPR切り口を提案してください。">コピー</button>
+        </div>
+      
     </div>
   </section>
-
-  <footer class="footer">
-    <span>データ：Meltwater（集計日：2026年12月24日）</span>
-    <span>八海醸造株式会社 様向けサンプルレポート</span>
-  </footer>
 </main>
 
-<div class="popover" id="kpi-popover" role="dialog" aria-modal="false" aria-hidden="true">
-  <div class="popover-head">
-    <span class="popover-title" id="pop-title"></span>
-    <button type="button" class="popover-close" id="pop-close" aria-label="閉じる">×</button>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>今後の注目点</h4>
+        <ul>
+          <li>年末年始・お年賀ピーク後の1〜2月における甘酒・熱燗CEPの継続率</li>
+<li>海外輸出・ドジャース等グローバルパートナーシップ文脈の日本国内への逆輸入PR効果</li>
+        </ul>
+      </div>
+      <div>
+        <h4>調査方法と出典</h4>
+        <p>対象期間：2026年9月25日〜2026年12月24日（JST・90日間）／対象言語：日本語／データ取得元：Meltwater一般インデックス（ニュース・SNS）。同音異義語・スパムノイズを除外し、センチメント比率は判定不能（unknown）を分母から除外して算出しています。個人投稿者名は「一般ユーザー」に匿名化しています。</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>本レポートは貴社向けサンプル分析資料です。</span>
+      <span>データ：Meltwater</span>
+    </div>
   </div>
-  <dl>
-    <div><dt>算出式</dt><dd id="pop-formula"></dd></div>
-    <div><dt>集計期間</dt><dd id="pop-period"></dd></div>
-    <div><dt>データ範囲</dt><dd id="pop-scope"></dd></div>
-    <div><dt>検索クエリ</dt><dd><code id="pop-query"></code></dd></div>
-  </dl>
-</div>
+</footer>
+
+<div id="tooltip" class="tooltip-box"></div>
+<div id="info-pop" role="dialog" aria-live="polite"><span class="pop-close" id="pop-close">×</span><div id="pop-text"></div></div>
 
 <script>
-(function() {
-  var DATA = {"company_ja": "八海醸造株式会社", "company_en": "Hakkaisan Brewery Co., Ltd.", "palette": {"primary": "#1B365D", "secondary": "#1C1917", "accent": "#B48A3E", "tint": "#F8FAFC"}, "media_series": [{"date": "2026-09-21", "count": 11}, {"date": "2026-09-28", "count": 141}, {"date": "2026-10-05", "count": 21}, {"date": "2026-10-12", "count": 17}, {"date": "2026-10-19", "count": 212}, {"date": "2026-10-26", "count": 202}, {"date": "2026-11-02", "count": 62}, {"date": "2026-11-09", "count": 13}, {"date": "2026-11-16", "count": 197}, {"date": "2026-11-23", "count": 19}, {"date": "2026-11-30", "count": 217}, {"date": "2026-12-07", "count": 179}, {"date": "2026-12-14", "count": 127}, {"date": "2026-12-21", "count": 47}], "social_series": [{"date": "2026-09-21", "count": 174}, {"date": "2026-09-28", "count": 617}, {"date": "2026-10-05", "count": 439}, {"date": "2026-10-12", "count": 584}, {"date": "2026-10-19", "count": 635}, {"date": "2026-10-26", "count": 466}, {"date": "2026-11-02", "count": 453}, {"date": "2026-11-09", "count": 1464}, {"date": "2026-11-16", "count": 575}, {"date": "2026-11-23", "count": 447}, {"date": "2026-11-30", "count": 515}, {"date": "2026-12-07", "count": 627}, {"date": "2026-12-14", "count": 471}, {"date": "2026-12-21", "count": 137}], "media_peak": {"date": "2026-11-30", "count": 217}, "social_peak": {"date": "2026-11-09", "count": 1464}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 1,465 件（14週平均 105 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"八海醸造\" OR (\"八海山\" AND (\"日本酒\" OR \"酒\" OR \"あまさけ\" OR \"甘酒\" OR \"ビール\" OR \"魚沼\" OR \"蔵\" OR \"醸造\" OR \"清酒\")) OR \"魚沼の里\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 7,604 件（X（旧Twitter）構成比 89.7%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"八海醸造\" OR (\"八海山\" AND (\"日本酒\" OR \"酒\" OR \"あまさけ\" OR \"甘酒\" OR \"ビール\" OR \"魚沼\" OR \"蔵\" OR \"醸造\" OR \"清酒\")) OR \"魚沼の里\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（3,580 件） ÷ センチメント判定済みSNS投稿数（7,604 件 ＝ ポジティブ 3,580 ＋ ニュートラル 3,923 ＋ ネガティブ 101） × 100 = 47.1%（参考：ネガティブ 101 件 ÷ 7,604 件 = 1.3%。SNS総投稿数は 7,604 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"八海醸造\" OR (\"八海山\" AND (\"日本酒\" OR \"酒\" OR \"あまさけ\" OR \"甘酒\" OR \"ビール\" OR \"魚沼\" OR \"蔵\" OR \"醸造\" OR \"清酒\")) OR \"魚沼の里\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（1,465 件・16.2%） + SNS投稿（7,604 件・83.8%） = 合計 9,069 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"八海醸造\" OR (\"八海山\" AND (\"日本酒\" OR \"酒\" OR \"あまさけ\" OR \"甘酒\" OR \"ビール\" OR \"魚沼\" OR \"蔵\" OR \"醸造\" OR \"清酒\")) OR \"魚沼の里\""}}};
+(function(){
+  const DATA = {"weekly":[{"date":"2026-09-21","count":158},{"date":"2026-09-28","count":663},{"date":"2026-10-05","count":418},{"date":"2026-10-12","count":435},{"date":"2026-10-19","count":1003},{"date":"2026-10-26","count":520},{"date":"2026-11-02","count":507},{"date":"2026-11-09","count":972},{"date":"2026-11-16","count":790},{"date":"2026-11-23","count":481},{"date":"2026-11-30","count":691},{"date":"2026-12-07","count":585},{"date":"2026-12-14","count":453},{"date":"2026-12-21","count":193}],"facets":[{"name":"日本酒飲用・晩酌・ペアリング","count":4805,"pos":2172,"neu":2569,"neg":64,"unknown":0,"posPct":45.2,"negPct":1.3},{"name":"魚沼・新潟・酒蔵体験・千年こうじや","count":4250,"pos":1466,"neu":2747,"neg":37,"unknown":0,"posPct":34.5,"negPct":0.9},{"name":"海外展開・新商品・企業PR・コラボ","count":1907,"pos":583,"neu":1323,"neg":1,"unknown":0,"posPct":30.6,"negPct":0.1},{"name":"甘酒・麹・発酵ウェルネス","count":1598,"pos":768,"neu":820,"neg":10,"unknown":0,"posPct":48.1,"negPct":0.6},{"name":"歳暮・年末年始・ギフト・贈答","count":653,"pos":231,"neu":419,"neg":3,"unknown":0,"posPct":35.4,"negPct":0.5}],"facetSum":13213,"newsSources":[{"name":"Note","count":62,"url":"https://note.com"},{"name":"みんなの経済新聞ネットワーク","count":55,"url":"https://keizai.biz"},{"name":"Excite エキサイト","count":38,"url":"https://www.excite.co.jp"},{"name":"Infoseekニュース","count":34,"url":"https://news.infoseek.co.jp"},{"name":"NEWSRELEA.SE","count":31,"url":"https://newsrelea.se"},{"name":"PR TIMES - Powered by Dow Jones","count":30,"url":"https://www.dowjones.com"},{"name":"BtoBプラットフォーム 業界チャネル","count":29,"url":"https://b2b-ch.infomart.co.jp"},{"name":"PR TIMES","count":29,"url":"https://prtimes.jp"}],"isListed":false,"ticker":null,"stockIr":null,"nonStock":null,"stockIrPct":null,"nonStockPct":null,"newsTotal":1265,"total":7869,"posPct":43.2,"neuPct":55.5,"negPct":1.3,"pos":3403,"neu":4367,"neg":99,"unknown":0,"rated":7869,"peakDate":"2026-10-19","peakCount":1003,"cleanNews":[{"url":"https://article.yahoo.co.jp/detail/3b7ae025390cb7d9aef5227b383b9df8228fce23","date":"2026-10-01","title":"八海山×ユナイテッドアローズ、伝統の酒造り、装いは新しく、新ユニフォーム","excerpt":"プレスリリースより （株式会社ユナイテッドアローズ）」協力のもと制作した新ユニホーム プレスリリースより 「ID UNITED ARROWS」協力のもと制作した新ユニホーム Hakkaisan八海醸造株式会社グループ（新潟県南魚沼市）は、グループの製造所や各拠点で着用するユニフォームを一新した。ユナイテッドアローズの法人向けユニフォーム事業「ID UNITED","sourceName":"Webニュース","sentiment":"neutral","engagement":0,"reach":129518229,"imageUrl":""},{"url":"https://news.yahoo.co.jp/articles/821fd2db05e3b15466bbc7c03b87d62e28dd0867","date":"2026-10-19","title":"「八海山」の酒粕と枝豆がお好み焼きに 63チームの頂点に立った新潟中央高のレシピを商品化 10月31日まで販売","excerpt":"「お好み焼き、どうですか?」 新潟市秋葉区にあるウオロク新津店で、新潟中央高校2年生が考案したオリジナルのお好み焼きが試食販売されました。 7月に行われた「お好み焼甲子園」で、応募63チームの頂点に立ったレシピを商品化したものです。日本酒「八海山」の酒粕や枝豆を使い、「酒とおつまみが一緒にとれる」というユニークなコンセプトが評価されました。 【試食した人】 「まろやかな味がします。おいしいです」 ","sourceName":"Webニュース","sentiment":"neutral","engagement":0,"reach":125527061,"imageUrl":""},{"url":"https://news.yahoo.co.jp/articles/515422ffd08ec87206ff6c1565d3d4f32c1ce4c8","date":"2026-11-03","title":"「シャンパンと並ぶ世界の乾杯酒に」 awa酒協会、10周年記念式典盛大に","excerpt":"「われわれは『awa酒』（あわさけ）がシャンパンと並んで世界の乾杯酒になることを本気で目指している」と語るのはawa酒協会の永井則吉理事長（永井酒造代表取締役）。10月20日に都内で「協会設立10周年記念式典」を開き、スパークリング日本酒を醸す加盟34蔵が200人超の出席者に自慢の一杯をふるまった。 協会は2016年11月設立。厳格な品質基準と第三者機関での検査をクリアした銘柄だけを「awa酒」と","sourceName":"Webニュース","sentiment":"positive","engagement":0,"reach":125527061,"imageUrl":""},{"url":"https://news.yahoo.co.jp/articles/58f36e8c6c6a1b469c92cfd04f1f9b0d914835b1","date":"2026-10-21","title":"山頂を目指さない秘境へ。新潟「裏巻機渓谷」の秋色回廊トレッキング","excerpt":"山頂を目指さない秘境へ。新潟「裏巻機渓谷」の秋色回廊トレッキング 新潟県南魚沼市に位置する日本百名山・巻機山(まきはたやま)。その北麓にひっそりと佇む「裏巻機渓谷(うらまきはたけいこく)」をご存じですか? 山頂を目指す本格的な登山はハードルが高いけれど、秘境感あふれる絶景のなかを歩いてみたい……。そんな方にまさにぴったりなのが、このトレッキングコースです。登頂しなくても、手軽なコースタイムで切り立","sourceName":"Webニュース","sentiment":"neutral","engagement":0,"reach":125527061,"imageUrl":""},{"url":"https://news.yahoo.co.jp/articles/1b2a91bf9014d7589d99c0e3ac5557efe1a11983","date":"2026-10-23","title":"ドジャース公式日本酒「八海山」がMLB日本人選手を応援！10球団のロゴ入り限定ボトルを発売","excerpt":"八海醸造株式会社グループは、2026年11月中旬から「特別本醸造 八海山 MLB日本人選手応援ボトル」を数量限定で順次発売。 大谷翔平、ブルワーズに敗れ「自分の力のなさを実感」来季も二刀流継続へ意欲 MLBでプレーした日本人選手の所属球団ロゴをあしらった全10種類を展開する。今回の限定商品は、2026年シーズンに活躍した日本人選手たちの健闘と挑戦に敬意を表して企画された。 容量は720ml、希望小","sourceName":"Webニュース","sentiment":"positive","engagement":0,"reach":125527061,"imageUrl":""},{"url":"https://article.yahoo.co.jp/detail/650e04a67cc3d36aac1424e7da6169123dc6b159","date":"2026-10-23","title":"【八海山が大リーグ日本人選手を応援】10球団の限定ボトル発売","excerpt":"プレスリリースより プレスリリースより 八海醸造株式会社グループ（新潟県南魚沼市）は、米大リーグ（MLB）で活躍する日本人選手を応援する限定商品「特別本醸造 八海山 MLB日本人選手応援ボトル」を11月中旬から全国で順次発売する。日本人選手が所属する10球団のロゴをあしらった10種類を用意し、数量限定で販売する。 同社は2025年からMLBとロサンゼルス・ドジャースとのパートナーシップ契約を締結し","sourceName":"Webニュース","sentiment":"neutral","engagement":0,"reach":125527061,"imageUrl":""}],"cleanSocial":[{"url":"https://x.com/TokyoCharumera/status/2119357886954619117","date":"2026-11-08","title":"","excerpt":"割烹料理 ちよだ @調布 刺身盛りと 明太子炙り 日本酒は八海山で乾杯 また明日から お仕事頑張りましょう ٩( ᐛ )و https://t.co/2WS3kUDATw","sourceName":"X（旧Twitter）","sentiment":"positive","engagement":563,"reach":5504,"imageUrl":"https://pbs.twimg.com/media/HWl4wiJa8AANOK8.jpg"},{"url":"https://x.com/sandarsn/status/2111570091309736150","date":"2026-10-17","title":"","excerpt":"SADAのオーダースーツで、平ヶ岳、越後駒ヶ岳に登頂出来た記念に、お土産を買って来ました。 宿泊した銀山平の伝之助小屋で、 越後駒ヶ岳の険しい山容を「魚沼駒ヶ岳」として描いた駒ヶ岳手ぬぐい2本と、伝之助小屋から登れる平ヶ岳・荒沢岳(日本二百名山)・越後駒ヶ岳が描かれた伝之助小屋手ぬぐい2本。 更に、下山後に日帰り入浴した銀山平温泉「白銀の湯」で、越後駒ヶ岳・中ノ岳・八海山が描かれた越後三山マグカッ","sourceName":"X（旧Twitter）","sentiment":"neutral","engagement":477,"reach":15251,"imageUrl":"https://pbs.twimg.com/media/HU3Ny9Mb0AAV-uy.jpg"},{"url":"https://x.com/mogura452000/status/2123484377778954368","date":"2026-11-19","title":"","excerpt":"ハロウィン企画です。 【和歌山】デラックスケーキ 【秋田】生もろこし 【大分】佐伯マリンレモン 【秋田】麹だけでつくったあまさけ 岩手さんは沖縄さんに慰めて貰ってます、良かったね。 ＃うちのトコでは ＃うちトコ ＃四国四兄弟 https://t.co/GNnmTgzRcX","sourceName":"X（旧Twitter）","sentiment":"positive","engagement":438,"reach":8136,"imageUrl":"https://pbs.twimg.com/media/HXghfFka8AASDLV.jpg"},{"url":"https://x.com/TokyoCharumera/status/2113930621487927605","date":"2026-10-24","title":"","excerpt":"割烹料理 ちよだ @調布 刺身盛りに里芋 日本酒は八海山 熱々ねっとり里芋 塩ちょい付けが旨い😋 (*´༥`*) https://t.co/fMRLjvW4i5","sourceName":"X（旧Twitter）","sentiment":"positive","engagement":438,"reach":5505,"imageUrl":"https://pbs.twimg.com/media/HVYwsMPacAEYBzn.jpg"},{"url":"https://x.com/nX7z5nzv8ycwMGE/status/2115558719589331127","date":"2026-10-28","title":"","excerpt":"#八海山尊神社⛩️ （南魚沼市） 古くから霊峰・八海山⛰️を御神体とする山岳信仰の霊場🌟。 江戸時代には #泰賢行者 が登山道を開き信仰を広めた🚶‍♀️ 祭神 #国狭槌尊 #瓊々杵尊 #木花咲耶姫尊 等五柱 八十八段の石段に向かい拍手を打つと👏 龍🐉の鳴き声のように響く 「鳴龍」が神秘的🩷 https://t.co/0eJBqRHewV","sourceName":"X（旧Twitter）","sentiment":"neutral","engagement":395,"reach":10380,"imageUrl":"https://pbs.twimg.com/media/HVv5buCbcAAiU-4.jpg"},{"url":"https://x.com/nX7z5nzv8ycwMGE/status/2112292754491670851","date":"2026-10-19","title":"","excerpt":"#八海山坂本神社⛩️ 南魚沼市 第8代孝元天皇の皇子て越後の地を切り拓いたと伝えられる #彦太忍信命 を祀ってます🙏 古くから霊峰・八海山⛰️を信仰する人々に大切にされて来た神社です⛩️ 静かな境内では長い歴史と人々の深い信仰を感じることができます ✨ https://t.co/6HHMFYwnax","sourceName":"X（旧Twitter）","sentiment":"neutral","engagement":362,"reach":10377,"imageUrl":"https://pbs.twimg.com/media/HVBfDHGaEAAo2mA.jpg"}],"theme":{"primary":"#1B365D","secondary":"#4A6FA5","accent":"#C5A059"}};
+  const tipEl = document.getElementById("tooltip");
+  const popEl = document.getElementById("info-pop");
+  const popText = document.getElementById("pop-text");
 
   // Tabs
-  var tabs = document.querySelectorAll(".tab");
-  var panels = document.querySelectorAll(".panel");
-  function activateTab(tabEl) {
-    tabs.forEach(function(t) {
-      var selected = t === tabEl;
-      t.setAttribute("aria-selected", selected ? "true" : "false");
-    });
-    var targetId = tabEl.getAttribute("aria-controls");
-    panels.forEach(function(p) {
-      if (p.id === targetId) { p.removeAttribute("hidden"); }
-      else { p.setAttribute("hidden", ""); }
-    });
-  }
-  tabs.forEach(function(t) {
-    t.addEventListener("click", function() { activateTab(t); });
-  });
-
-  // Evidence toggles
-  document.querySelectorAll(".evidence-toggle").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      var el = document.getElementById(btn.getAttribute("data-target"));
-      var expanded = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", expanded ? "false" : "true");
-      if (expanded) { el.setAttribute("hidden", ""); }
-      else { el.removeAttribute("hidden"); }
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab");
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.querySelectorAll(".panel").forEach(p => {
+        p.classList.toggle("active", p.id === "panel-" + target);
+      });
     });
   });
 
-  // Copy MCP prompt buttons
-  document.querySelectorAll(".copy-btn").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      var txt = btn.getAttribute("data-copy") || "";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          var prev = btn.textContent;
-          btn.textContent = "コピー済み";
-          setTimeout(function() { btn.textContent = prev; }, 1600);
-        });
-      }
-    });
-  });
-
-  // KPI Info Popover
-  var pop = document.getElementById("kpi-popover");
-  var activeBtn = null;
-  function closePop() {
-    pop.classList.remove("open");
-    pop.setAttribute("aria-hidden", "true");
-    if (activeBtn) { activeBtn.setAttribute("aria-expanded", "false"); activeBtn = null; }
-  }
-  document.querySelectorAll(".info-btn").forEach(function(btn) {
-    btn.addEventListener("click", function(e) {
+  // Info popovers
+  document.querySelectorAll(".info-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
       e.stopPropagation();
-      var key = btn.getAttribute("data-pop");
-      if (activeBtn === btn) { closePop(); return; }
-      closePop();
-      var info = DATA.popovers[key];
-      if (!info) return;
-      document.getElementById("pop-title").textContent = info.title;
-      document.getElementById("pop-formula").textContent = info.formula;
-      document.getElementById("pop-period").textContent = info.period;
-      document.getElementById("pop-scope").textContent = info.scope;
-      document.getElementById("pop-query").textContent = info.query;
-      pop.classList.add("open");
-      pop.setAttribute("aria-hidden", "false");
-      btn.setAttribute("aria-expanded", "true");
-      activeBtn = btn;
-
-      var rect = btn.getBoundingClientRect();
-      var pw = pop.offsetWidth || 360;
-      var ph = pop.offsetHeight || 220;
-      var left = Math.min(Math.max(16, rect.left - pw / 2 + 11), window.innerWidth - pw - 16);
-      var top = rect.bottom + 10;
-      if (top + ph > window.innerHeight - 12) { top = Math.max(12, rect.top - ph - 10); }
-      pop.style.left = left + "px";
-      pop.style.top = top + "px";
+      popText.textContent = btn.getAttribute("data-tip") || "";
+      popEl.style.display = "block";
+      const r = btn.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - 160, r.bottom + 8);
+      const left = Math.max(12, Math.min(window.innerWidth - 352, r.left - 140));
+      popEl.style.top = top + "px";
+      popEl.style.left = left + "px";
     });
   });
-  document.getElementById("pop-close").addEventListener("click", closePop);
-  document.addEventListener("click", function(e) {
-    if (pop.classList.contains("open") && !pop.contains(e.target)) closePop();
-  });
-  document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") closePop();
-  });
-
-  // Interactive SVG Bar Chart Renderer
-  function renderBarChart(svgId, tipId, wrapId, series, peakDate, barColor, peakColor) {
-    var svg = document.getElementById(svgId);
-    var tip = document.getElementById(tipId);
-    var wrap = document.getElementById(wrapId);
-    if (!svg || !series || !series.length) return;
-
-    var W = 640, H = 240, padL = 48, padR = 16, padT = 22, padB = 36;
-    var cw = W - padL - padR, ch = H - padT - padB;
-    var maxV = Math.max.apply(null, series.map(function(d) { return d.count; }).concat([1]));
-    var avgV = series.reduce(function(a, b) { return a + b.count; }, 0) / series.length;
-    var ns = "http://www.w3.org/2000/svg";
-
-    function el(tag, attrs, parent) {
-      var node = document.createElementNS(ns, tag);
-      for (var k in attrs) node.setAttribute(k, attrs[k]);
-      if (parent) parent.appendChild(node);
-      return node;
+  document.getElementById("pop-close").addEventListener("click", () => { popEl.style.display = "none"; });
+  document.addEventListener("click", (e) => {
+    if (!popEl.contains(e.target) && !e.target.classList.contains("info-btn")) {
+      popEl.style.display = "none";
     }
+  });
 
-    // Grid lines (4 steps)
-    for (var g = 0; g <= 4; g++) {
-      var val = Math.round((maxV / 4) * g);
-      var y = padT + ch - (ch * g / 4);
-      el("line", { x1: padL, y1: y, x2: W - padR, y2: y, stroke: "#E5E7EB", "stroke-width": 1 }, svg);
-      var lbl = el("text", { x: padL - 6, y: y + 4, "text-anchor": "end", "font-size": 10.5, fill: "#64748B" }, svg);
-      lbl.textContent = val >= 10000 ? (val / 1000).toFixed(0) + "k" : val.toLocaleString();
-    }
-
-    // Average line
-    var avgY = padT + ch - (avgV / maxV) * ch;
-    el("line", { x1: padL, y1: avgY, x2: W - padR, y2: avgY, stroke: "#94A3B8", "stroke-width": 1.2, "stroke-dasharray": "4,4" }, svg);
-
-    // Bars
-    var step = cw / series.length;
-    var bw = Math.max(10, Math.min(32, step * 0.62));
-    series.forEach(function(d, idx) {
-      var bh = Math.max(2, (d.count / maxV) * ch);
-      var x = padL + idx * step + (step - bw) / 2;
-      var y = padT + ch - bh;
-      var isPeak = d.date === peakDate;
-      var rect = el("rect", {
-        x: x, y: y, width: bw, height: bh, rx: 3,
-        fill: isPeak ? peakColor : barColor,
-        opacity: isPeak ? "1" : "0.84",
-        style: "cursor:pointer;transition:opacity .12s"
-      }, svg);
-
-      function showTip(evt) {
-        rect.setAttribute("opacity", "1");
-        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
-        var wr = wrap.getBoundingClientRect();
-        var rr = rect.getBoundingClientRect();
-        tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
-        tip.style.top = (rr.top - wr.top) + "px";
-        tip.classList.add("show");
-      }
-      function hideTip() {
-        rect.setAttribute("opacity", isPeak ? "1" : "0.84");
-        tip.classList.remove("show");
-      }
-      rect.addEventListener("mouseenter", showTip);
-      rect.addEventListener("click", showTip);
-      rect.addEventListener("mouseleave", hideTip);
-
-      // X-axis labels (every 2nd week)
-      if (idx % 2 === 0 || idx === series.length - 1) {
-        var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
-      }
+  // Evidence filters
+  document.querySelectorAll(".flt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const flt = btn.getAttribute("data-flt");
+      document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".ev-card").forEach(c => {
+        const k = c.getAttribute("data-kind");
+        c.classList.toggle("hidden", flt !== "all" && k !== flt);
+      });
     });
+  });
+
+  // Copy prompt buttons
+  document.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const txt = btn.getAttribute("data-copy") || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      const prev = btn.textContent;
+      btn.textContent = "コピー済み";
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    });
+  });
+
+  function showTip(e, html) {
+    tipEl.innerHTML = html;
+    tipEl.style.display = "block";
+    tipEl.style.left = Math.min(window.innerWidth - 260, e.clientX + 14) + "px";
+    tipEl.style.top = Math.max(12, e.clientY - 48) + "px";
   }
+  function hideTip() { tipEl.style.display = "none"; }
 
-  renderBarChart("media-svg", "media-tip", "media-chart-wrap", DATA.media_series, DATA.media_peak.date, DATA.palette.primary, DATA.palette.accent);
-  renderBarChart("social-svg", "social-tip", "social-chart-wrap", DATA.social_series, DATA.social_peak.date, DATA.palette.secondary, DATA.palette.accent);
+  // 1. Weekly SVG chart
+  (function renderWeekly(){
+    const el = document.getElementById("weekly-chart");
+    if (!el || !DATA.weekly.length) return;
+    const W = 980, H = 290, padL = 58, padR = 24, padT = 26, padB = 42;
+    const cw = W - padL - padR, ch = H - padT - padB;
+    const maxV = Math.max(...DATA.weekly.map(d => d.count), 1);
+    const n = DATA.weekly.length;
+    const step = cw / n;
+    const barW = Math.max(14, Math.min(36, step * 0.58));
+
+    let grid = "";
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + (ch * i) / 4;
+      const val = Math.round(maxV * (1 - i / 4));
+      grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-dasharray="3,3"/>';
+      grid += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#64748B">' + val.toLocaleString("ja-JP") + '</text>';
+    }
+
+    let bars = "", pts = [], dots = "";
+    DATA.weekly.forEach((d, i) => {
+      const cx = padL + step * i + step / 2;
+      const bh = (d.count / maxV) * ch;
+      const y = padT + ch - bh;
+      const isPeak = d.date === DATA.peakDate;
+      const fill = isPeak ? DATA.theme.accent : DATA.theme.primary;
+      const parts = d.date.split("-");
+      const md = Number(parts[1]) + "/" + Number(parts[2]);
+      const fullDate = parts.join("/") + "週";
+      bars += '<rect class="w-bar" data-date="' + fullDate + '" data-cnt="' + d.count + '" x="' + (cx - barW / 2) + '" y="' + y + '" width="' + barW + '" height="' + Math.max(2, bh) + '" rx="4" fill="' + fill + '" fill-opacity="' + (isPeak ? "0.95" : "0.78") + '" style="cursor:pointer"/>';
+      pts.push(cx + "," + y);
+      dots += '<circle cx="' + cx + '" cy="' + y + '" r="' + (isPeak ? 5 : 3.5) + '" fill="' + (isPeak ? DATA.theme.accent : "#fff") + '" stroke="' + fill + '" stroke-width="2"/>';
+      if (isPeak) {
+        bars += '<text x="' + cx + '" y="' + Math.max(14, y - 8) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + DATA.theme.accent + '">最大 ' + d.count.toLocaleString("ja-JP") + '</text>';
+      }
+      bars += '<text x="' + cx + '" y="' + (H - 14) + '" text-anchor="middle" font-size="11" fill="#64748B">' + md + '</text>';
+    });
+
+    const line = '<polyline fill="none" stroke="' + DATA.theme.secondary + '" stroke-width="2" points="' + pts.join(" ") + '" opacity="0.6"/>';
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="週次言及トレンド">' + grid + bars + line + dots + '</svg>';
+
+    el.querySelectorAll(".w-bar").forEach(r => {
+      r.addEventListener("mousemove", (e) => {
+        showTip(e, "<strong>" + r.getAttribute("data-date") + "</strong><br>言及数：" + Number(r.getAttribute("data-cnt")).toLocaleString("ja-JP") + "件");
+      });
+      r.addEventListener("mouseleave", hideTip);
+    });
+  })();
+
+  // 2. CEP List
+  (function renderCeps(){
+    const el = document.getElementById("cep-list");
+    if (!el) return;
+    const maxC = Math.max(...DATA.facets.map(f => f.count), 1);
+    el.innerHTML = DATA.facets.map(f => {
+      const share = ((f.count / DATA.facetSum) * 100).toFixed(1);
+      const w = Math.max(4, Math.round((f.count / maxC) * 100));
+      return '<div class="cep-row">' +
+        '<div class="cep-head"><span class="cep-name">' + f.name + '</span><span class="cep-num">' + f.count.toLocaleString("ja-JP") + '件（構成比 ' + share + '%）</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + w + '%"></div></div>' +
+        '<div class="sent-mini"><span class="p">ポジティブ ' + f.posPct.toFixed(1) + '%</span><span>ニュートラル ' + (Math.max(0, 100 - f.posPct - f.negPct)).toFixed(1) + '%</span><span class="n">ネガティブ ' + f.negPct.toFixed(1) + '%</span></div>' +
+      '</div>';
+    }).join("");
+  })();
+
+  // 3. Top News Outlets
+  (function renderOutlets(){
+    const el = document.getElementById("outlet-list");
+    if (!el) return;
+    const maxO = Math.max(...DATA.newsSources.map(s => s.count), 1);
+    el.innerHTML = DATA.newsSources.map(s => {
+      const w = Math.max(5, Math.round((s.count / maxO) * 100));
+      return '<li><span class="outlet-name" title="' + s.name + '">' + s.name + '</span><div class="outlet-bar-wrap"><div class="outlet-bar" style="width:' + w + '%"></div></div><span class="outlet-cnt">' + s.count.toLocaleString("ja-JP") + '件</span></li>';
+    }).join("");
+  })();
+
+  // 4. Stock/IR Donut (Listed only)
+  (function renderIrDonut(){
+    const el = document.getElementById("ir-donut");
+    if (!el || !DATA.isListed) return;
+    const r = 74, cx = 110, cy = 110, C = 2 * Math.PI * r;
+    const irRatio = (DATA.stockIrPct || 0) / 100;
+    const nonRatio = 1 - irRatio;
+    const irDash = C * irRatio;
+    const nonDash = C * nonRatio;
+    el.innerHTML =
+      '<svg viewBox="0 0 220 250" role="img" aria-label="株式・IR vs 非株式PR報道比率">' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#E2E8F0" stroke-width="26"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + DATA.theme.primary + '" stroke-width="26" stroke-dasharray="' + nonDash + ' ' + C + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + DATA.theme.accent + '" stroke-width="26" stroke-dasharray="' + irDash + ' ' + C + '" stroke-dashoffset="' + (-nonDash) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>' +
+      '<text x="' + cx + '" y="' + (cy - 4) + '" text-anchor="middle" font-size="22" font-weight="800" fill="' + DATA.theme.accent + '">' + (DATA.stockIrPct || 0).toFixed(1) + '%</text>' +
+      '<text x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle" font-size="11" fill="#64748B">株式・IR報道</text>' +
+      '<g font-size="11.5" fill="#334155">' +
+        '<rect x="16" y="206" width="10" height="10" rx="2" fill="' + DATA.theme.accent + '"/>' +
+        '<text x="32" y="215">株式・IR：' + (DATA.stockIr || 0).toLocaleString("ja-JP") + '件（' + (DATA.stockIrPct || 0).toFixed(1) + '%）</text>' +
+        '<rect x="16" y="226" width="10" height="10" rx="2" fill="' + DATA.theme.primary + '"/>' +
+        '<text x="32" y="235">非株式PR：' + (DATA.nonStock || 0).toLocaleString("ja-JP") + '件（' + (DATA.nonStockPct || 0).toFixed(1) + '%）</text>' +
+      '</g></svg>';
+  })();
 })();
 </script>
 </body>

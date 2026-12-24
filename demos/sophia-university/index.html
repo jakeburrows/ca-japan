@@ -1,639 +1,813 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>上智大学 | メディア＆ソーシャル分析サンプル（Meltwater MCP）</title>
+<title>上智大学｜Meltwater メディア・SNSインテリジェンスレポート</title>
 <style>
-  :root {
-    --brand: #800020;
-    --brand-dark: #4A0012;
-    --brand-accent: #B83A52;
-    --brand-soft: #FDF0F3;
-    --ink: #290A12;
-    --muted: #556070;
-    --line: #E2E8F0;
-    --bg: #F7F9FC;
-    --card: #FFFFFF;
-    --pos: #15803D;
-    --neu: #64748B;
-    --neg: #B91C1C;
-    --radius: 14px;
-    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
-  }
-
-    * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  a { color: var(--brand); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-
-  /* Top bar */
-  .topbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 10px 0; }
-  .brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .brand-dot { width: 12px; height: 34px; border-radius: 6px; background: linear-gradient(180deg, var(--brand), var(--brand-accent)); flex-shrink: 0; }
-  .brand-ja { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .brand-en { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
-  .top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-  .badge-sample { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: var(--brand-soft); color: var(--brand-dark); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent); }
-  .mw-mark { font-size: 0.88rem; font-weight: 800; letter-spacing: 0.02em; color: #0B192C; display: inline-flex; align-items: center; gap: 6px; }
-  .mw-mark::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #00B5B8; display: inline-block; }
-
-  /* Hero */
-  .hero { background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%); color: #FFFFFF; padding: 36px 0 32px; position: relative; overflow: hidden; }
-  .hero::after { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%); pointer-events: none; }
-  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 0.8rem; opacity: 0.92; margin-bottom: 10px; }
-  .hero-pill { background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
-  .hero h1 { margin: 0 0 10px; font-size: clamp(1.4rem, 2.8vw, 1.95rem); font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
-  .hero-lead { margin: 0; max-width: 820px; font-size: 0.96rem; opacity: 0.95; }
-
-  .scope-banner { margin: 18px 0 0; padding: 12px 16px; border-radius: 10px; background: #FFFBEB; border: 1px solid #F59E0B; color: #78350F; font-size: 0.86rem; }
-
-  /* Section & KPIs */
-  .section-title { font-size: 0.84rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); margin: 26px 0 12px; display: flex; align-items: center; gap: 8px; }
-  .section-title::before { content: ""; width: 18px; height: 3px; border-radius: 2px; background: var(--brand-accent); }
-  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .kpi-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px; box-shadow: var(--shadow); transition: transform .15s ease, border-color .15s ease; }
-  .kpi-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); }
-  .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  .kpi-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
-  .info-btn { appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--brand); width: 24px; height: 24px; border-radius: 50%; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1; transition: all .15s ease; }
-  .info-btn:hover, .info-btn[aria-expanded="true"] { background: var(--brand); color: #FFF; border-color: var(--brand); }
-  .kpi-value { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.2; }
-  .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
-  .info-popover { position: absolute; left: 12px; right: 12px; top: 52px; z-index: 30; background: #0F172A; color: #F8FAFC; border-radius: 12px; padding: 14px 15px; font-size: 0.79rem; line-height: 1.55; box-shadow: 0 14px 32px rgba(15,23,42,0.28); }
-  .pop-title { font-weight: 800; color: #7DD3FC; margin-bottom: 6px; font-size: 0.82rem; }
-  .pop-body strong { color: #FFFFFF; }
-
-  /* Tabs */
-  .tabs-nav { margin: 28px 0 18px; border-bottom: 2px solid var(--line); display: flex; gap: 6px; overflow-x: auto; }
-  .tab-btn { appearance: none; border: none; background: transparent; padding: 12px 18px; font-size: 0.92rem; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: color .15s ease, border-color .15s ease; }
-  .tab-btn:hover { color: var(--ink); }
-  .tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); }
-  .tab-panel[hidden] { display: none; }
-
-  /* Grid & Cards */
-  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
-  .grid-2 .card { margin-bottom: 0; }
-  .card h2 { margin: 0 0 4px; font-size: 1.04rem; font-weight: 800; color: var(--ink); }
-  .card-sub { margin: 0 0 14px; font-size: 0.82rem; color: var(--muted); }
-
-  /* Charts */
-  .chart-wrap { position: relative; width: 100%; overflow: hidden; }
-  .chart-svg { width: 100%; height: 220px; display: block; }
-  .chart-tooltip { position: absolute; pointer-events: none; background: #0F172A; color: #FFF; padding: 7px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; box-shadow: 0 8px 20px rgba(15,23,42,0.22); opacity: 0; transition: opacity .12s ease; white-space: nowrap; z-index: 10; }
-
-  /* Sentiment bar */
-  .sent-bar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 12px 0; }
-  .sent-seg-pos { background: var(--pos); }
-  .sent-seg-neu { background: var(--neu); }
-  .sent-seg-neg { background: var(--neg); }
-  .sent-legend { display: flex; flex-wrap: wrap; gap: 12px 20px; font-size: 0.82rem; }
-  .sent-item { display: inline-flex; align-items: center; gap: 6px; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .dot-pos { background: var(--pos); }
-  .dot-neu { background: var(--neu); }
-  .dot-neg { background: var(--neg); }
-
-  /* Ranking bars */
-  .rank-list { display: flex; flex-direction: column; gap: 10px; }
-  .rank-row { display: grid; grid-template-columns: minmax(110px, 1.3fr) 2fr auto; align-items: center; gap: 10px; font-size: 0.83rem; }
-  .rank-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rank-track { height: 10px; border-radius: 999px; background: var(--brand-soft); overflow: hidden; }
-  .rank-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), var(--brand-accent)); }
-  .rank-val { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-  /* Chips */
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-dark); font-size: 0.8rem; font-weight: 600; }
-  .chip small { opacity: 0.72; font-weight: 700; }
-
-  /* Takeaways */
-  .takeaways { margin: 0; padding-left: 20px; }
-  .takeaways li { margin-bottom: 10px; font-size: 0.9rem; }
-  .takeaways li:last-child { margin-bottom: 0; }
-
-  /* Evidence toggle & list */
-  .ev-toggle { appearance: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--brand); background: var(--brand-soft); color: var(--brand-dark); font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all .15s ease; }
-  .ev-toggle:hover { background: var(--brand); color: #FFF; }
-  .ev-panel { margin-top: 16px; display: grid; gap: 12px; }
-  .ev-panel[hidden] { display: none; }
-  .ev-item { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #FAFBFD; }
-  .ev-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.77rem; color: var(--muted); margin-bottom: 6px; }
-  .ev-src { font-weight: 700; color: var(--brand-dark); }
-  .ev-sent { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; }
-  .ev-sent-positive { background: #DCFCE7; color: #166534; }
-  .ev-sent-neutral { background: #E2E8F0; color: #334155; }
-  .ev-sent-negative { background: #FEE2E2; color: #991B1B; }
-  .ev-title { font-size: 0.93rem; font-weight: 700; margin: 0 0 6px; color: var(--ink); }
-  .ev-excerpt { font-size: 0.84rem; color: #334155; margin: 0 0 8px; }
-  .ev-link { font-size: 0.8rem; font-weight: 700; }
-
-  /* MCP Prompts */
-  .prompt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .prompt-card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--brand-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-  .prompt-num { font-size: 0.75rem; font-weight: 800; color: var(--brand); letter-spacing: 0.05em; }
-  .prompt-text { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
-  .copy-btn { align-self: flex-start; appearance: none; border: 1px solid var(--brand); background: #FFF; color: var(--brand-dark); border-radius: 8px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all .15s ease; }
-  .copy-btn:hover { background: var(--brand); color: #FFF; }
-
-  /* Method & Footer */
-  .method-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-  .method-table th, .method-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  .method-table th { width: 160px; color: var(--muted); font-weight: 700; }
-  .code-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; background: #F1F5F9; padding: 3px 7px; border-radius: 6px; word-break: break-all; display: inline-block; }
-  footer { margin: 36px 0 42px; text-align: center; font-size: 0.8rem; color: var(--muted); }
-
-  @media (max-width: 900px) {
-    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-2 { grid-template-columns: 1fr; }
-    .prompt-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 520px) {
-    .kpi-grid { grid-template-columns: 1fr; }
-    .topbar-inner { flex-wrap: wrap; }
-  }
-
-
-  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
-  .dept-name { font-size: 0.86rem; font-weight: 800; color: var(--brand-dark); margin-bottom: 6px; }
-  .dept-text { margin: 0; font-size: 0.86rem; color: #334155; }
-  .dept-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--brand-dark); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
-  .hero-pill-dept { background: rgba(255,255,255,0.26); }
-  .note-small { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
-  @media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
-
+:root {
+  --primary: #8B1C31;
+  --secondary: #5E1221;
+  --accent: #C5A059;
+  --bg-tint: #FDF8F9;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --card: #ffffff;
+  --pos: #0d9488;
+  --neg: #dc2626;
+  --neu: #64748b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  color: var(--ink);
+  background: var(--bg-tint);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.brand-mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: var(--primary); }
+.brand-dot { width: 12px; height: 12px; border-radius: 3px; background: var(--primary); display: inline-block; }
+.top-right { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.sample-badge { background: #fef3c7; color: #92400e; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid #fde68a; }
+.mw-mark { font-weight: 800; color: #0b2545; letter-spacing: 0.04em; font-size: 13px; }
+.hero {
+  background: linear-gradient(135deg, #8B1C31 0%, #5E1221 100%);
+  color: #fff;
+  padding: 36px 24px 30px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px; }
+.hero-pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); padding: 4px 11px; border-radius: 999px; backdrop-filter: blur(4px); }
+.hero h1 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 31px); line-height: 1.3; font-weight: 800; }
+.hero p { margin: 0; opacity: 0.92; font-size: 14.5px; max-width: 820px; }
+.scope-banner { margin-top: 14px; background: rgba(255,255,255,0.14); border-left: 3px solid #fde047; padding: 8px 12px; font-size: 12.5px; border-radius: 0 6px 6px 0; }
+.tabs {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 0 24px;
+  overflow-x: auto;
+}
+.tabs-inner { max-width: 1120px; margin: 0 auto; display: flex; gap: 6px; }
+.tab-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+main { max-width: 1120px; margin: 22px auto 48px; padding: 0 20px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+}
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.kpi-value { font-size: 27px; font-weight: 800; color: var(--ink); margin: 6px 0 4px; letter-spacing: -0.02em; }
+.kpi-sub { font-size: 12px; color: var(--muted); }
+.info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  vertical-align: middle;
+  transition: all 0.15s;
+}
+.info-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.section-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+}
+.sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.section-card h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink); }
+.section-card h3 { margin: 16px 0 8px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.pill-tag { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--bg-tint); color: var(--primary); border: 1px solid var(--line); }
+.lead { font-size: 14px; color: #334155; margin: 0 0 16px; }
+.summary-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; }
+.svg-wrap { position: relative; width: 100%; overflow-x: auto; }
+.svg-chart { width: 100%; height: auto; display: block; }
+.chart-bar { cursor: pointer; }
+.chart-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: #0f172a;
+  color: #fff;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  z-index: 90;
+  display: none;
+  max-width: 320px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+}
+.sent-bar { display: flex; height: 28px; border-radius: 8px; overflow: hidden; margin: 10px 0 10px; font-size: 12px; font-weight: 700; color: #fff; }
+.sent-pos { background: var(--pos); display: flex; align-items: center; justify-content: center; }
+.sent-neu { background: #94a3b8; display: flex; align-items: center; justify-content: center; }
+.sent-neg { background: var(--neg); display: flex; align-items: center; justify-content: center; }
+.sent-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--muted); }
+.pos { color: var(--pos); }
+.neg { color: var(--neg); }
+.cep-list { display: grid; gap: 14px; }
+.cep-row { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fcfcfd; }
+.cep-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 14px; }
+.cep-rank { background: var(--primary); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+.cep-name { font-weight: 800; flex: 1; }
+.cep-val { font-size: 13px; color: #334155; }
+.cep-bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 7px; }
+.cep-bar-fill { height: 100%; border-radius: 999px; }
+.cep-sub { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.kw-chip, .ht-chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: #1e293b; border: 1px solid #e2e8f0; }
+.ht-chip { background: #eff6ff; color: #1d4ed8; border-color: #dbeafe; }
+.kw-chip em, .ht-chip em { font-style: normal; color: #64748b; margin-left: 4px; font-size: 11px; }
+.ir-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.ir-box { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: #f8fafc; }
+.ir-box-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ir-box-head h3 { margin: 0 0 10px; font-size: 14px; }
+.split-bar { display: flex; height: 32px; border-radius: 8px; overflow: hidden; font-size: 12px; font-weight: 700; color: #fff; margin: 8px 0 12px; }
+.split-ir { background: #f59e0b; display: flex; align-items: center; justify-content: center; white-space: nowrap; padding: 0 6px; }
+.split-brand { display: flex; align-items: center; justify-content: center; white-space: nowrap; padding: 0 6px; }
+.ir-stats { display: grid; gap: 6px; font-size: 13px; }
+.ir-stats .lbl { color: var(--muted); margin-right: 8px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filter-btn { border: 1px solid var(--line); background: #fff; color: var(--muted); padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.ev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+.ev-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.card-thumb { height: 158px; background: #f1f5f9; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-thumb-fallback { height: 76px; background: linear-gradient(135deg, var(--bg-tint), #e2e8f0); color: var(--primary); font-weight: 800; font-size: 12px; letter-spacing: 0.1em; }
+.ev-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+.ev-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px; margin-bottom: 8px; }
+.ev-kind { font-weight: 800; padding: 2px 7px; border-radius: 5px; }
+.kind-news { background: #e0f2fe; color: #0369a1; }
+.kind-soc { background: #f3e8ff; color: #7e22ce; }
+.ev-outlet { color: #334155; font-weight: 700; }
+.ev-date { color: #64748b; }
+.ev-sent { margin-left: auto; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+.badge-pos { background: #ccfbf1; color: #0f766e; }
+.badge-neg { background: #fee2e2; color: #b91c1c; }
+.badge-neu { background: #f1f5f9; color: #475569; }
+.ev-title { margin: 0 0 8px; font-size: 14px; line-height: 1.45; }
+.ev-title a { color: var(--ink); font-weight: 700; }
+.ev-title a:hover { color: var(--primary); }
+.ev-snippet { margin: 0 0 12px; font-size: 12.5px; color: #475569; flex: 1; }
+.ev-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; border-top: 1px solid #f1f5f9; padding-top: 10px; }
+.ev-metric { color: #64748b; font-weight: 600; }
+.ev-link { font-weight: 700; color: var(--primary); }
+.action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.action-card { border: 1px solid var(--line); border-top: 4px solid var(--primary); border-radius: 12px; padding: 16px; background: #fff; }
+.action-num { font-size: 11px; font-weight: 800; color: var(--primary); letter-spacing: 0.08em; }
+.action-timing { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+.action-card h4 { margin: 0 0 8px; font-size: 15px; }
+.action-card p { margin: 0 0 10px; font-size: 13px; color: #334155; }
+.action-kpi { font-size: 12px; font-weight: 700; color: #0f766e; background: #f0fdfa; padding: 6px 10px; border-radius: 8px; }
+.prompt-grid { display: grid; gap: 12px; margin-top: 12px; }
+.prompt-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #f8fafc; }
+.prompt-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.prompt-badge { font-size: 11.5px; font-weight: 700; color: var(--primary); background: #fff; border: 1px solid var(--line); padding: 2px 9px; border-radius: 999px; }
+.copy-btn { border: 1px solid var(--primary); background: #fff; color: var(--primary); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 7px; cursor: pointer; font-family: inherit; }
+.copy-btn:hover { background: var(--primary); color: #fff; }
+.prompt-card h4 { margin: 0 0 6px; font-size: 14px; }
+.prompt-text { margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 13px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; color: #1e293b; }
+footer { max-width: 1120px; margin: 0 auto 48px; padding: 0 20px; }
+.footer-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; font-size: 12.5px; color: var(--muted); }
+.footer-card h3 { margin: 0 0 8px; font-size: 14px; color: var(--ink); }
+.footer-card ul { margin: 0 0 14px; padding-left: 18px; }
+.query-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; background: #f8fafc; border: 1px solid var(--line); padding: 8px 10px; border-radius: 8px; word-break: break-all; margin: 8px 0 12px; color: #334155; }
+.popover-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.4); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+.popover-backdrop.open { display: flex; }
+.popover-box { background: #fff; border-radius: 14px; max-width: 460px; width: 100%; padding: 20px 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.22); }
+.popover-box h4 { margin: 0 0 8px; font-size: 15px; color: var(--primary); }
+.popover-box p { margin: 0 0 14px; font-size: 13.5px; color: #334155; line-height: 1.6; }
+.popover-close { border: none; background: var(--primary); color: #fff; font-weight: 700; padding: 7px 16px; border-radius: 8px; cursor: pointer; font-family: inherit; }
+@media (max-width: 640px) {
+  .topbar { padding: 10px 14px; }
+  .hero { padding: 24px 16px; }
+  .section-card { padding: 16px; }
+}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="wrap topbar-inner">
-    <div class="brand-lockup">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <div style="min-width:0">
-        <div class="brand-ja">上智大学</div>
-        <div class="brand-en">Sophia University</div>
-      </div>
-    </div>
-    <div class="top-right">
-      <span class="badge-sample">サンプル</span>
-      <span class="mw-mark">Meltwater</span>
-    </div>
-  </div>
+  <div class="brand-mark"><span class="brand-dot"></span><span>上智大学</span></div>
+  <div class="top-right"><span class="sample-badge">サンプル</span><span class="mw-mark">Meltwater</span></div>
 </header>
 
 <section class="hero">
   <div class="wrap">
     <div class="hero-meta">
-      <span class="hero-pill hero-pill-dept">総合大学｜大学広報／入試・学生募集／ブランディング・社会連携部門向け</span>
-      <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（直近90日間）</span>
-      <span class="hero-pill">データ：Meltwater MCP</span>
+      <span class="hero-pill">教育・大学</span>
+      <span class="hero-pill">想定部門：広報グループ・入試広報部</span>
+      <span class="hero-pill">大学ブランド＆レピュテーション分析</span>
+      <span class="hero-pill">2026/09/21 〜 2026/12/24（過去90日間）</span>
+      
     </div>
-    <h1>上智大学 メディア＆ソーシャル動向レポート</h1>
-    <p class="hero-lead">メディア報道 8,906件（最大 11/16週 961件）・SNS言及 88,928件（最大 10/26週 39,405件）。SNS好意度 6.2%、SNS言及の中心はX（旧Twitter）（86,117件）。</p>
+    <h1>受験生・在学生・社会人の3視点で見る上智大学ブランドCEP＆広報分析</h1>
+    <p>過去90日間の10万件超の言及を分析し、研究・教員メディア発信、ソフィア祭、国際性、入試・受験の4大文脈における強みと、ネガティブ要因の早期検知ポイントを可視化しました。</p>
+    
   </div>
 </section>
 
-<main class="wrap">
-  <div class="section-title">要点（直近90日間の主要KPI・各カードの ⓘ で算出式を表示）</div>
-  <section class="kpi-grid" aria-label="主要KPI">
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">メディア報道件数</span>
-            <button type="button" class="info-btn" aria-label="メディア報道件数の算出方法" aria-expanded="false" data-info-target="pop-0">ⓘ</button>
-          </div>
-          <div class="kpi-value">8,906件</div>
-          <div class="kpi-sub">推定リーチ 929.7億</div>
-          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出根拠" hidden>
-            <div class="pop-title">メディア報道件数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のニュース・放送で検索条件に一致した記事・番組の総件数（doc count）＝8,906件。週次バケット14週の合計（8,906件）と一致。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（92,973,082,569）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
-          </div>
-        </article>
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">ソーシャル言及数</span>
-            <button type="button" class="info-btn" aria-label="ソーシャル言及数の算出方法" aria-expanded="false" data-info-target="pop-1">ⓘ</button>
-          </div>
-          <div class="kpi-value">88,928件</div>
-          <div class="kpi-sub">総エンゲージメント 919,670</div>
-          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出根拠" hidden>
-            <div class="pop-title">ソーシャル言及数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数＝88,928件。週次バケット14週の合計（88,928件）と一致。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（919,670件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
-          </div>
-        </article>
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">ソーシャル好意度</span>
-            <button type="button" class="info-btn" aria-label="ソーシャル好意度の算出方法" aria-expanded="false" data-info-target="pop-2">ⓘ</button>
-          </div>
-          <div class="kpi-value">6.2%</div>
-          <div class="kpi-sub">ポジ 5,537件 / ネガ 18.0%</div>
-          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出根拠" hidden>
-            <div class="pop-title">ソーシャル好意度の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ5,537件 ÷ センチメント判定済み件数（ポジ5,537＋ニュートラル67,408＋ネガ15,983＝88,928件）× 100 ＝ 6.2%。<br><strong>内訳：</strong>ポジティブ 6.2%（5,537件）／ニュートラル 75.8%（67,408件）／ネガティブ 18.0%（15,983件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
-          </div>
-        </article>
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">最大話題ピーク週</span>
-            <button type="button" class="info-btn" aria-label="最大話題ピーク週の算出方法" aria-expanded="false" data-info-target="pop-3">ⓘ</button>
-          </div>
-          <div class="kpi-value">10/26週</div>
-          <div class="kpi-sub">SNS 39,405件（メディア最大：11/16週 961件）</div>
-          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出根拠" hidden>
-            <div class="pop-title">最大話題ピーク週の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）のうち、ソーシャル言及数が最大の週を抽出。最大は 2026/10/26週（39,405件、SNS全体 88,928件の44.3%）。メディア報道の最大週は 2026/11/16週（961件）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。</div>
-          </div>
-        </article>
-  </section>
+<nav class="tabs" role="tablist">
+  <div class="tabs-inner">
+    <button type="button" class="tab-btn active" data-tab="tab-exec" role="tab" aria-selected="true">エグゼクティブ・サマリー</button>
+    <button type="button" class="tab-btn" data-tab="tab-cep" role="tab" aria-selected="false">CEP・会話カテゴリ別SOV</button>
+    
+    <button type="button" class="tab-btn" data-tab="tab-ev" role="tab" aria-selected="false">注目記事・SNS投稿（12件）</button>
+    <button type="button" class="tab-btn" data-tab="tab-act" role="tab" aria-selected="false">Q1アクション＆MCPプロンプト</button>
+  </div>
+</nav>
 
-  <nav class="tabs-nav" role="tablist" aria-label="分析タブ">
-    <button type="button" class="tab-btn active" role="tab" id="tab-media" aria-selected="true" aria-controls="panel-media">1. メディアモニタリング（Media）</button>
-    <button type="button" class="tab-btn" role="tab" id="tab-social" aria-selected="false" aria-controls="panel-social">2. ソーシャルリスニング（Social）</button>
-    <button type="button" class="tab-btn" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">3. MCP活用＆年明けアクション</button>
-  </nav>
-
-  <section class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media">
-    <div class="card">
-      <h2>週次メディア報道推移（ニュース・放送）</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/11/16週 961件。点にカーソルを合わせると件数と構成比を表示</p>
-      <div class="chart-wrap">
-        <svg class="chart-svg" id="svg-media-trend" role="img" aria-label="週次メディア報道推移チャート"></svg>
-        <div class="chart-tooltip" id="tip-media"></div>
+<main>
+  <section id="tab-exec" class="tab-panel active" role="tabpanel">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label"><span>総言及数（90日間）</span><button type="button" class="info-btn" aria-label="総言及数の算出方法" data-info-title="総言及数" data-info-body="算出式：対象クエリに一致した過去90日間（2026/09/21 〜 2026/12/24（過去90日間））の日本語全ドキュメント数（Meltwater metrics.count）＝ 103,450件。週次合計 103,450件と完全一致。">ⓘ</button></div>
+        <div class="kpi-value">103,450<span style="font-size:14px;font-weight:600;margin-left:3px;">件</span></div>
+        <div class="kpi-sub">うち従来ニュース報道：8,866件</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>総エンゲージメント</span><button type="button" class="info-btn" aria-label="総エンゲージメントの算出方法" data-info-title="総エンゲージメント" data-info-body="算出式：対象期間内のSNSリアクション・シェア・コメント等の総和（Meltwater metrics.engagement）＝ 1,589,950。1件あたり平均 15.4。">ⓘ</button></div>
+        <div class="kpi-value">159.0万</div>
+        <div class="kpi-sub">実数値：1,589,950</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>ピーク週（最大言及）</span><button type="button" class="info-btn" aria-label="ピーク週の特定の算出方法" data-info-title="ピーク週の特定" data-info-body="算出式：週次バケット（全14週）のうち言及数が最大となった週を抽出。2026/10/26週の 41,248件（全体の 39.9%）。">ⓘ</button></div>
+        <div class="kpi-value">10/26週</div>
+        <div class="kpi-sub">41,248件（2026/10/26〜）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>ネットセンチメント</span><button type="button" class="info-btn" aria-label="ネットセンチメントおよび感情比率の算出方法" data-info-title="ネットセンチメントおよび感情比率" data-info-body="算出式：感情判定済み 103,449件（未判定 1件を分母から除外）に対し、ポジティブ 7,095件（6.9%）− ネガティブ 16,734件（16.2%）＝ -9.3pt。ニュートラルは 79,620件（77%）。">ⓘ</button></div>
+        <div class="kpi-value neg">-9.3<span style="font-size:14px;font-weight:600;margin-left:2px;">pt</span></div>
+        <div class="kpi-sub">Pos 6.9% / Neu 77% / Neg 16.2%</div>
       </div>
     </div>
-    <div class="grid-2">
-      <div class="card">
-        <h2>メディア論調（センチメント構成）</h2>
-        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳（判定済み 8,905件）</p>
-        <div class="sent-bar" aria-label="メディアセンチメント比率">
-          <div class="sent-seg-pos" style="width:3.4%"></div>
-          <div class="sent-seg-neu" style="width:94.6%"></div>
-          <div class="sent-seg-neg" style="width:2.1%"></div>
-        </div>
-        <div class="sent-legend">
-          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>3.4%</strong>（302件）</span>
-          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>94.6%</strong>（8,420件）</span>
-          <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>2.1%</strong>（183件）</span>
-        </div>
-        <div style="margin-top:16px">
-          <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:6px">報道の頻出キーワード</div>
-          <div class="chips" id="media-kps"></div>
-        </div>
+
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>大学広報・入試広報ユースケース：主要インサイト</h2>
+        <span class="pill-tag">So What + Now What</span>
       </div>
-      <div class="card">
-        <h2>主要掲載媒体ランキング</h2>
-        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体（配信元表記を統一して合算）</p>
-        <div class="rank-list" id="media-sources"></div>
-      </div>
+      <ul class="summary-list"><li>過去90日間で総言及数<strong>103,450件</strong>（ニュース<strong>8,866件</strong>）・<strong>1,589,950</strong>エンゲージメントと、国内私大の中でも非常に高い社会的発信力・話題量を誇ります。</li><li>ピーク週は<strong>2026/10/26週（41,248件）</strong>。ソフィア祭関連や卒業生・教員のメディア露出が爆発的な拡散を生み、大学名の想起を大きく押し上げました。</li><li>CEP別トップは<strong>「研究・教員コメント・メディア発信」（40.1%）</strong>。一方で全体ネガティブ比率が<strong>16.2%</strong>（ネットセンチメント<strong>-9.3pt</strong>）となっており、時事・SNS議論の波及を広報グループでリアルタイムに分別・監視する仕組みが不可欠です。</li></ul>
     </div>
-    <div class="card">
-      <h2>メディア分析の主要インサイト（大学広報／入試・学生募集／ブランディング・社会連携部門向け）</h2>
-      <ul class="takeaways"><li>メディア報道は90日間で8,906件、最大ピークは2026/11/16週の961件（報道全体の10.8%）。SNS言及の最大ピークは2026/10/26週の39,405件。</li><li>根拠欄には、2027年度入試情報、総合型選抜・推薦の合格実績、ゴルフ部へのスポンサー契約、受験生向け宿泊プランを中心に選定した。卒業生の芸能関連記事は大学の活動と直接関係しないため除外した。</li><li>報道センチメントはポジティブ 3.4%（302件）／ニュートラル 94.6%（8,420件）／ネガティブ 2.1%（183件）。最も掲載が多かった媒体は「Infoseekニュース」（403件）。</li></ul>
-      <div style="margin-top:18px">
-        <button type="button" class="ev-toggle" id="btn-media-ev" aria-expanded="false" aria-controls="media-ev-panel">
-          <span>根拠と事例を見る（実記事 5件）</span>
-          <span class="ev-arrow">▼</span>
-        </button>
-        <div class="ev-panel" id="media-ev-panel" hidden></div>
+
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>週次言及数トレンド</h2>
+        <button type="button" class="info-btn" aria-label="週次トレンドの集計定義の算出方法" data-info-title="週次トレンドの集計定義" data-info-body="算出式：Meltwater date aggregation（interval=week、JST基準）。各週の棒にマウスを合わせると正確な週開始日（YYYY/MM/DD週）、言及数、エンゲージメント、ネットセンチメントが表示されます。">ⓘ</button>
+      </div>
+      <div class="svg-wrap"><svg viewBox="0 0 760 260" class="svg-chart" role="img" aria-label="週次言及数トレンド"><line x1="56" y1="218.0" x2="736" y2="218.0" stroke="#e2e8f0" stroke-dasharray="none"/><text x="48" y="222.0" text-anchor="end" font-size="11" fill="#64748b">0</text><line x1="56" y1="170.0" x2="736" y2="170.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="48" y="174.0" text-anchor="end" font-size="11" fill="#64748b">1.0万</text><line x1="56" y1="122.0" x2="736" y2="122.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="48" y="126.0" text-anchor="end" font-size="11" fill="#64748b">2.1万</text><line x1="56" y1="74.0" x2="736" y2="74.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="48" y="78.0" text-anchor="end" font-size="11" fill="#64748b">3.1万</text><line x1="56" y1="26.0" x2="736" y2="26.0" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="48" y="30.0" text-anchor="end" font-size="11" fill="#64748b">4.1万</text><g class="chart-bar" data-tip="2026/09/21週｜言及数 1,092件｜EG 48,630｜ネットセンチメント +1pt"><rect x="41.9" y="212.9" width="28.2" height="5.1" rx="4" fill="#8B1C31" opacity="0.82"/><text x="56.0" y="244" text-anchor="middle" font-size="10.5" fill="#475569">9/21</text></g><g class="chart-bar" data-tip="2026/09/28週｜言及数 3,177件｜EG 82,674｜ネットセンチメント +2.7pt"><rect x="94.2" y="203.2" width="28.2" height="14.8" rx="4" fill="#8B1C31" opacity="0.82"/><text x="108.3" y="244" text-anchor="middle" font-size="10.5" fill="#475569">9/28</text></g><g class="chart-bar" data-tip="2026/10/05週｜言及数 4,264件｜EG 100,576｜ネットセンチメント +6.3pt"><rect x="146.5" y="198.2" width="28.2" height="19.8" rx="4" fill="#8B1C31" opacity="0.82"/><text x="160.6" y="244" text-anchor="middle" font-size="10.5" fill="#475569">10/5</text></g><g class="chart-bar" data-tip="2026/10/12週｜言及数 3,659件｜EG 87,503｜ネットセンチメント +2.5pt"><rect x="198.8" y="201.0" width="28.2" height="17.0" rx="4" fill="#8B1C31" opacity="0.82"/><text x="212.9" y="244" text-anchor="middle" font-size="10.5" fill="#475569">10/12</text></g><g class="chart-bar" data-tip="2026/10/19週｜言及数 3,526件｜EG 107,434｜ネットセンチメント +0.7pt"><rect x="251.1" y="201.6" width="28.2" height="16.4" rx="4" fill="#8B1C31" opacity="0.82"/><text x="265.2" y="244" text-anchor="middle" font-size="10.5" fill="#475569">10/19</text></g><g class="chart-bar" data-tip="2026/10/26週｜言及数 41,248件｜EG 367,942｜ネットセンチメント -18.1pt"><rect x="303.5" y="26.0" width="28.2" height="192.0" rx="4" fill="#C5A059" opacity="1"/><text x="317.5" y="19.0" text-anchor="middle" font-size="11" font-weight="700" fill="#C5A059">PEAK 4.1万</text><text x="317.5" y="244" text-anchor="middle" font-size="10.5" fill="#475569">10/26</text></g><g class="chart-bar" data-tip="2026/11/02週｜言及数 11,590件｜EG 196,269｜ネットセンチメント +4.2pt"><rect x="355.8" y="164.1" width="28.2" height="53.9" rx="4" fill="#8B1C31" opacity="0.82"/><text x="369.8" y="244" text-anchor="middle" font-size="10.5" fill="#475569">11/2</text></g><g class="chart-bar" data-tip="2026/11/09週｜言及数 5,458件｜EG 130,692｜ネットセンチメント -26.3pt"><rect x="408.1" y="192.6" width="28.2" height="25.4" rx="4" fill="#8B1C31" opacity="0.82"/><text x="422.2" y="244" text-anchor="middle" font-size="10.5" fill="#475569">11/9</text></g><g class="chart-bar" data-tip="2026/11/16週｜言及数 12,128件｜EG 100,371｜ネットセンチメント -18pt"><rect x="460.4" y="161.5" width="28.2" height="56.5" rx="4" fill="#8B1C31" opacity="0.82"/><text x="474.5" y="244" text-anchor="middle" font-size="10.5" fill="#475569">11/16</text></g><g class="chart-bar" data-tip="2026/11/23週｜言及数 5,896件｜EG 117,254｜ネットセンチメント +1.4pt"><rect x="512.7" y="190.6" width="28.2" height="27.4" rx="4" fill="#8B1C31" opacity="0.82"/><text x="526.8" y="244" text-anchor="middle" font-size="10.5" fill="#475569">11/23</text></g><g class="chart-bar" data-tip="2026/11/30週｜言及数 3,221件｜EG 101,210｜ネットセンチメント -2.4pt"><rect x="565.0" y="203.0" width="28.2" height="15.0" rx="4" fill="#8B1C31" opacity="0.82"/><text x="579.1" y="244" text-anchor="middle" font-size="10.5" fill="#475569">11/30</text></g><g class="chart-bar" data-tip="2026/12/07週｜言及数 4,067件｜EG 83,079｜ネットセンチメント +6pt"><rect x="617.3" y="199.1" width="28.2" height="18.9" rx="4" fill="#8B1C31" opacity="0.82"/><text x="631.4" y="244" text-anchor="middle" font-size="10.5" fill="#475569">12/7</text></g><g class="chart-bar" data-tip="2026/12/14週｜言及数 2,708件｜EG 56,171｜ネットセンチメント +5.5pt"><rect x="669.6" y="205.4" width="28.2" height="12.6" rx="4" fill="#8B1C31" opacity="0.82"/><text x="683.7" y="244" text-anchor="middle" font-size="10.5" fill="#475569">12/14</text></g><g class="chart-bar" data-tip="2026/12/21週｜言及数 1,416件｜EG 10,145｜ネットセンチメント +7.2pt"><rect x="721.9" y="211.4" width="28.2" height="6.6" rx="4" fill="#8B1C31" opacity="0.82"/><text x="736.0" y="244" text-anchor="middle" font-size="10.5" fill="#475569">12/21</text></g></svg></div>
+
+      <h3>週次ネットセンチメント推移</h3>
+      <div class="svg-wrap"><svg viewBox="0 0 760 190" class="svg-chart" role="img" aria-label="週次ネットセンチメント推移">
+    <line x1="56" y1="73.6" x2="736" y2="73.6" stroke="#94a3b8" stroke-dasharray="4,3"/>
+    <text x="48" y="77.6" text-anchor="end" font-size="11" fill="#64748b">0pt</text>
+    <text x="48" y="24.0" text-anchor="end" font-size="11" fill="#64748b">+20pt</text>
+    <text x="48" y="158.0" text-anchor="end" font-size="11" fill="#64748b">-30pt</text>
+    <polyline fill="none" stroke="#5E1221" stroke-width="2.5" points="56.0,70.9 108.3,66.4 160.6,56.7 212.9,66.9 265.2,71.7 317.5,122.1 369.8,62.3 422.2,144.1 474.5,121.8 526.8,69.8 579.1,80.0 631.4,57.5 683.7,58.9 736.0,54.3"/>
+    <g class="chart-bar" data-tip="2026/09/21週｜ネットセンチメント +1pt（Pos 140 / Neu 823 / Neg 129）"><circle cx="56.0" cy="70.9" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="56.0" y="178" text-anchor="middle" font-size="10.5" fill="#475569">9/21</text></g><g class="chart-bar" data-tip="2026/09/28週｜ネットセンチメント +2.7pt（Pos 297 / Neu 2,670 / Neg 210）"><circle cx="108.3" cy="66.4" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="108.3" y="178" text-anchor="middle" font-size="10.5" fill="#475569">9/28</text></g><g class="chart-bar" data-tip="2026/10/05週｜ネットセンチメント +6.3pt（Pos 422 / Neu 3,688 / Neg 154）"><circle cx="160.6" cy="56.7" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="160.6" y="178" text-anchor="middle" font-size="10.5" fill="#475569">10/5</text></g><g class="chart-bar" data-tip="2026/10/12週｜ネットセンチメント +2.5pt（Pos 492 / Neu 2,767 / Neg 400）"><circle cx="212.9" cy="66.9" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="212.9" y="178" text-anchor="middle" font-size="10.5" fill="#475569">10/12</text></g><g class="chart-bar" data-tip="2026/10/19週｜ネットセンチメント +0.7pt（Pos 334 / Neu 2,881 / Neg 311）"><circle cx="265.2" cy="71.7" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="265.2" y="178" text-anchor="middle" font-size="10.5" fill="#475569">10/19</text></g><g class="chart-bar" data-tip="2026/10/26週｜ネットセンチメント -18.1pt（Pos 1,868 / Neu 30,029 / Neg 9,351）"><circle cx="317.5" cy="122.1" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><text x="317.5" y="178" text-anchor="middle" font-size="10.5" fill="#475569">10/26</text></g><g class="chart-bar" data-tip="2026/11/02週｜ネットセンチメント +4.2pt（Pos 1,425 / Neu 9,223 / Neg 942）"><circle cx="369.8" cy="62.3" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="369.8" y="178" text-anchor="middle" font-size="10.5" fill="#475569">11/2</text></g><g class="chart-bar" data-tip="2026/11/09週｜ネットセンチメント -26.3pt（Pos 364 / Neu 3,294 / Neg 1,800）"><circle cx="422.2" cy="144.1" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><text x="422.2" y="178" text-anchor="middle" font-size="10.5" fill="#475569">11/9</text></g><g class="chart-bar" data-tip="2026/11/16週｜ネットセンチメント -18pt（Pos 255 / Neu 9,432 / Neg 2,441）"><circle cx="474.5" cy="121.8" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><text x="474.5" y="178" text-anchor="middle" font-size="10.5" fill="#475569">11/16</text></g><g class="chart-bar" data-tip="2026/11/23週｜ネットセンチメント +1.4pt（Pos 257 / Neu 5,467 / Neg 172）"><circle cx="526.8" cy="69.8" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="526.8" y="178" text-anchor="middle" font-size="10.5" fill="#475569">11/23</text></g><g class="chart-bar" data-tip="2026/11/30週｜ネットセンチメント -2.4pt（Pos 337 / Neu 2,469 / Neg 415）"><circle cx="579.1" cy="80.0" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><text x="579.1" y="178" text-anchor="middle" font-size="10.5" fill="#475569">11/30</text></g><g class="chart-bar" data-tip="2026/12/07週｜ネットセンチメント +6pt（Pos 516 / Neu 3,279 / Neg 271）"><circle cx="631.4" cy="57.5" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="631.4" y="178" text-anchor="middle" font-size="10.5" fill="#475569">12/7</text></g><g class="chart-bar" data-tip="2026/12/14週｜ネットセンチメント +5.5pt（Pos 243 / Neu 2,370 / Neg 95）"><circle cx="683.7" cy="58.9" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="683.7" y="178" text-anchor="middle" font-size="10.5" fill="#475569">12/14</text></g><g class="chart-bar" data-tip="2026/12/21週｜ネットセンチメント +7.2pt（Pos 145 / Neu 1,228 / Neg 43）"><circle cx="736.0" cy="54.3" r="4.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/><text x="736.0" y="178" text-anchor="middle" font-size="10.5" fill="#475569">12/21</text></g>
+  </svg></div>
+
+      <h3>全体センチメント構成 <button type="button" class="info-btn" aria-label="センチメント比率の計算の算出方法" data-info-title="センチメント比率の計算" data-info-body="分母＝判定済みドキュメント 103,449件（未判定 1件を除外）。Pos 7,095件(6.9%) ＋ Neu 79,620件(77%) ＋ Neg 16,734件(16.2%) ＝ 100.1%。">ⓘ</button></h3>
+      <div class="sent-bar">
+        <div class="sent-pos" style="width:6.9%">Pos 6.9%</div>
+        <div class="sent-neu" style="width:77%">Neu 77%</div>
+        <div class="sent-neg" style="width:16.2%">Neg 16.2%</div>
+      </div>
+      <div class="sent-legend">
+        <span><b class="pos">ポジティブ</b>：7,095件（6.9%）</span>
+        <span><b>ニュートラル</b>：79,620件（77%）</span>
+        <span><b class="neg">ネガティブ</b>：16,734件（16.2%）</span>
+        <span>判定除外（未判定）：1件</span>
       </div>
     </div>
   </section>
 
-  <section class="tab-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
-    <div class="card">
-      <h2>週次ソーシャル言及推移</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/10/26週 39,405件。点にカーソルを合わせると件数と構成比を表示</p>
-      <div class="chart-wrap">
-        <svg class="chart-svg" id="svg-social-trend" role="img" aria-label="週次ソーシャル言及推移チャート"></svg>
-        <div class="chart-tooltip" id="tip-social"></div>
+  <section id="tab-cep" class="tab-panel" role="tabpanel">
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>会話カテゴリ（CEP）別 Share of Voice</h2>
+        <button type="button" class="info-btn" aria-label="CEP別SOVの算出方法の算出方法" data-info-title="CEP別SOVの算出方法" data-info-body="媒体別シェア（X vs ニュース等）ではなく、生活者・業界が想起する5つの会話カテゴリ（Category Entry Points）で言及を分類しました。各CEPシェア＝該当CEP言及数 ÷ 5CEP延べ合計（105,029件）× 100。1投稿が複数CEPに該当する場合は両方にカウントされます。">ⓘ</button>
       </div>
+      <p class="lead">5大CEPのうち「研究・教員コメント・メディア発信」（40.1%）が最大シェアを占め、教員の専門コメントや研究成果が社会からの高い知的信頼を支えています。入試本番を迎える1〜2月は、「入試・受験」と「国際性・留学」CEPでのポジティブな学生ストーリー発信が志願者・保護者への決め手となります。</p>
+      <div class="cep-list"><div class="cep-row">
+      <div class="cep-head">
+        <span class="cep-rank">#1</span>
+        <span class="cep-name">研究・教員コメント・メディア発信</span>
+        <span class="cep-val">42,129件 <strong>(40.1%)</strong>
+          <button type="button" class="info-btn" aria-label="研究・教員コメント・メディア発信 のCEP内シェアの算出方法" data-info-title="研究・教員コメント・メディア発信 のCEP内シェア" data-info-body="算出式：該当CEP言及数 42,129件 ÷ 5CEP延べ合計 105,029件 × 100 ＝ 40.1%（全体 103,450件に対する重複許容カバー率は 40.7%）">ⓘ</button>
+        </span>
+      </div>
+      <div class="cep-bar-track">
+        <div class="cep-bar-fill" style="width:40.1%;background:#8B1C31;"></div>
+      </div>
+      <div class="cep-sub">
+        <span>エンゲージメント：448,823</span>
+        <span>センチメント：<b class="pos">Pos 2.4%</b> / Neu 85.3% / <b class="neg">Neg 12.3%</b>（ネット -9.9pt）</span>
+      </div>
+    </div><div class="cep-row">
+      <div class="cep-head">
+        <span class="cep-rank">#2</span>
+        <span class="cep-name">国際性・語学・留学・グローバル教育</span>
+        <span class="cep-val">35,289件 <strong>(33.6%)</strong>
+          <button type="button" class="info-btn" aria-label="国際性・語学・留学・グローバル教育 のCEP内シェアの算出方法" data-info-title="国際性・語学・留学・グローバル教育 のCEP内シェア" data-info-body="算出式：該当CEP言及数 35,289件 ÷ 5CEP延べ合計 105,029件 × 100 ＝ 33.6%（全体 103,450件に対する重複許容カバー率は 34.1%）">ⓘ</button>
+        </span>
+      </div>
+      <div class="cep-bar-track">
+        <div class="cep-bar-fill" style="width:33.6%;background:#5E1221;"></div>
+      </div>
+      <div class="cep-sub">
+        <span>エンゲージメント：394,748</span>
+        <span>センチメント：<b class="pos">Pos 2.9%</b> / Neu 90.4% / <b class="neg">Neg 6.7%</b>（ネット -3.8pt）</span>
+      </div>
+    </div><div class="cep-row">
+      <div class="cep-head">
+        <span class="cep-rank">#3</span>
+        <span class="cep-name">ソフィア祭・学生生活・ミスコン・サークル</span>
+        <span class="cep-val">14,599件 <strong>(13.9%)</strong>
+          <button type="button" class="info-btn" aria-label="ソフィア祭・学生生活・ミスコン・サークル のCEP内シェアの算出方法" data-info-title="ソフィア祭・学生生活・ミスコン・サークル のCEP内シェア" data-info-body="算出式：該当CEP言及数 14,599件 ÷ 5CEP延べ合計 105,029件 × 100 ＝ 13.9%（全体 103,450件に対する重複許容カバー率は 14.1%）">ⓘ</button>
+        </span>
+      </div>
+      <div class="cep-bar-track">
+        <div class="cep-bar-fill" style="width:13.9%;background:#C5A059;"></div>
+      </div>
+      <div class="cep-sub">
+        <span>エンゲージメント：507,877</span>
+        <span>センチメント：<b class="pos">Pos 14.4%</b> / Neu 79.3% / <b class="neg">Neg 6.3%</b>（ネット +8.1pt）</span>
+      </div>
+    </div><div class="cep-row">
+      <div class="cep-head">
+        <span class="cep-rank">#4</span>
+        <span class="cep-name">就職・キャリア・OBOG・社会連携</span>
+        <span class="cep-val">9,131件 <strong>(8.7%)</strong>
+          <button type="button" class="info-btn" aria-label="就職・キャリア・OBOG・社会連携 のCEP内シェアの算出方法" data-info-title="就職・キャリア・OBOG・社会連携 のCEP内シェア" data-info-body="算出式：該当CEP言及数 9,131件 ÷ 5CEP延べ合計 105,029件 × 100 ＝ 8.7%（全体 103,450件に対する重複許容カバー率は 8.8%）">ⓘ</button>
+        </span>
+      </div>
+      <div class="cep-bar-track">
+        <div class="cep-bar-fill" style="width:8.7%;background:#475569;"></div>
+      </div>
+      <div class="cep-sub">
+        <span>エンゲージメント：308,069</span>
+        <span>センチメント：<b class="pos">Pos 4.1%</b> / Neu 93.5% / <b class="neg">Neg 2.5%</b>（ネット +1.6pt）</span>
+      </div>
+    </div><div class="cep-row">
+      <div class="cep-head">
+        <span class="cep-rank">#5</span>
+        <span class="cep-name">入試・受験・オープンキャンパス・進学</span>
+        <span class="cep-val">3,881件 <strong>(3.7%)</strong>
+          <button type="button" class="info-btn" aria-label="入試・受験・オープンキャンパス・進学 のCEP内シェアの算出方法" data-info-title="入試・受験・オープンキャンパス・進学 のCEP内シェア" data-info-body="算出式：該当CEP言及数 3,881件 ÷ 5CEP延べ合計 105,029件 × 100 ＝ 3.7%（全体 103,450件に対する重複許容カバー率は 3.8%）">ⓘ</button>
+        </span>
+      </div>
+      <div class="cep-bar-track">
+        <div class="cep-bar-fill" style="width:3.7%;background:#475569;"></div>
+      </div>
+      <div class="cep-sub">
+        <span>エンゲージメント：44,829</span>
+        <span>センチメント：<b class="pos">Pos 10.6%</b> / Neu 86.1% / <b class="neg">Neg 3.4%</b>（ネット +7.2pt）</span>
+      </div>
+    </div></div>
     </div>
-    <div class="grid-2">
-      <div class="card">
-        <h2>ソーシャルセンチメント構成</h2>
-        <p class="card-sub">生活者・ユーザー投稿の感情トーン内訳（総エンゲージメント 919,670）</p>
-        <div class="sent-bar" aria-label="ソーシャルセンチメント比率">
-          <div class="sent-seg-pos" style="width:6.2%"></div>
-          <div class="sent-seg-neu" style="width:75.8%"></div>
-          <div class="sent-seg-neg" style="width:18.0%"></div>
-        </div>
-        <div class="sent-legend">
-          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>6.2%</strong>（5,537件）</span>
-          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>75.8%</strong>（67,408件）</span>
-          <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>18.0%</strong>（15,983件）</span>
-        </div>
-        <div style="margin-top:16px">
-          <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:6px">SNS上の主な話題キーワード</div>
-          <div class="chips" id="social-kps"></div>
-        </div>
-      </div>
-      <div class="card">
-        <h2>プラットフォーム別シェア</h2>
-        <p class="card-sub">言及数・エンゲージメントの多い主要SNSプラットフォーム</p>
-        <div class="rank-list" id="social-platforms"></div>
-      </div>
+
+    <div class="section-card">
+      <h2>頻出キーフレーズ・ハッシュタグ</h2>
+      <p class="lead">過去90日間の日本語言及から自動抽出された主要文脈キーワードです（懸賞・定型ノイズを除外）。</p>
+      <h3>主要キーフレーズ</h3>
+      <div class="chip-wrap"><span class="kw-chip">排外主義 <em>25,204</em></span><span class="kw-chip">抗議声明 <em>13,297</em></span><span class="kw-chip">コンサーン研究所 <em>12,262</em></span><span class="kw-chip">リンク <em>9,160</em></span><span class="kw-chip">シェア <em>9,151</em></span><span class="kw-chip">日本社会 <em>8,989</em></span><span class="kw-chip">声明全文 <em>7,015</em></span><span class="kw-chip">上智大教授 <em>6,421</em></span><span class="kw-chip">: 上智大学 グローバル <em>6,206</em></span><span class="kw-chip">怒り声 <em>5,992</em></span></div>
+      <h3>主要ハッシュタグ</h3><div class="chip-wrap"><span class="ht-chip">#上智大学 <em>3,217</em></span><span class="ht-chip">#aera <em>1,255</em></span><span class="ht-chip">#末澤誠也 <em>1,254</em></span><span class="ht-chip">#thealfee <em>1,253</em></span><span class="ht-chip">#庄司浩平 <em>1,253</em></span><span class="ht-chip">#ソフィア祭 <em>1,007</em></span><span class="ht-chip">#unidol <em>656</em></span><span class="ht-chip">#デマと差別が蔓延する社会を許しません <em>448</em></span></div>
     </div>
-    <div class="card">
-      <h2>想定活用部門への示唆（大学広報／入試・学生募集／ブランディング・社会連携部門向け）</h2>
-      <ul class="takeaways"><li>SNS言及は90日間で88,928件、最大ピークは2026/10/26週の39,405件（SNS全体の44.3%）。X（旧Twitter）が86,117件（96.8%）で最多。</li><li>SNS事例には、グローバル・コンサーン研究所の抗議声明とその反響、ソフィア祭2026トークショー出演者の投稿、三浦まり教授の選挙制度に関するコメントがある。</li><li>SNSセンチメントはポジティブ 6.2%（5,537件）／ニュートラル 75.8%（67,408件）／ネガティブ 18.0%（15,983件）。想定活用部門：大学広報／入試・学生募集／ブランディング・社会連携部門。</li></ul>
-      <div style="margin-top:18px">
-        <button type="button" class="ev-toggle" id="btn-social-ev" aria-expanded="false" aria-controls="social-ev-panel">
-          <span>根拠と事例を見る（実投稿 5件・個人名は匿名化済）</span>
-          <span class="ev-arrow">▼</span>
-        </button>
-        <div class="ev-panel" id="social-ev-panel" hidden></div>
+  </section>
+
+  
+
+  <section id="tab-ev" class="tab-panel" role="tabpanel">
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>注目ニュース記事・SNS投稿（実リンク＆プレビュー）</h2>
+        <span class="pill-tag">クリックで元ページを表示</span>
+      </div>
+      <p class="lead">Meltwaterで取得した過去90日間の高リーチ記事・高エンゲージメントSNS投稿です。タイトルまたは「元の記事／投稿を開く」から実ページを確認できます（個人アカウントは「一般ユーザー」表記で匿名化）。</p>
+      <div class="filter-row">
+        <button type="button" class="filter-btn active" data-filter="all">すべて（12）</button>
+        <button type="button" class="filter-btn" data-filter="news">ニュース記事（6）</button>
+        <button type="button" class="filter-btn" data-filter="social">SNS投稿（6）</button>
+      </div>
+      <div class="ev-grid">
+        <article class="ev-card" data-kind="news">
+      <div class="card-thumb card-thumb-fallback"><span>NEWS</span></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/02</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/397f3631997160a1425452058ea56c7e58df5558" target="_blank" rel="noopener">えぇっ靴下巻き？！２児ママ知花くらら ゆるふわ髪は「靴下」で巻いていた！ ミス世界２位、難関大卒の努力家</a></h4>
+        <p class="ev-snippet">2006年ミス・ユニバース世界大会で2位となり、上智大学文学部を卒業した知花くららが、靴下を使って髪を巻く「靴下巻き」をSNSで紹介した。ヘアゴムを使わず、靴下を巻いて寝るだけでゆるふわウェーブになるという。俳優の上山竜治と結婚し、2児の母である知花は、京都芸術大学を卒業し、2級</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/397f3631997160a1425452058ea56c7e58df5558" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="news">
+      <div class="card-thumb card-thumb-fallback"><span>NEWS</span></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/29</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/30c7aac5e00a1fe2a6f3a125999bad72487ce95c" target="_blank" rel="noopener">洗足学園の大学合格実績2026、東大27人・京大5人…医学部57人</a></h4>
+        <p class="ev-snippet">洗足学園中学校・高等学校が2026年4月3日現在で公表した合格実績では、東京大学27人、京都大学5人、一橋大学6人、東京科学大学11人が合格した。私立大学は早稲田大学121人、慶應義塾大学113人など。延べ合格者数は国公立大学・大学校127人、早慶上理423人、MARCH371人</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/30c7aac5e00a1fe2a6f3a125999bad72487ce95c" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="news">
+      <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261004-00140103-toushin-000-1-view.jpg?exp=10800" alt="67歳 安藤優子 ブルーシャツ×黒レザースカートの上質コーデに称賛「流石ですね」" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/04</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/c19a2ee2dc36a338355919161d6735e9b34165ba" target="_blank" rel="noopener">67歳 安藤優子 ブルーシャツ×黒レザースカートの上質コーデに称賛「流石ですね」「憧れです」の声</a></h4>
+        <p class="ev-snippet">安藤優子は2026年10月3日までにInstagramを更新し、テレビ東京の番組収録で着用したブルーのシャツと黒のレザースカート姿を披露しました。シンプルで上質な着こなしに「かっこよくてステキ」「憧れです」などの称賛が寄せられました。67歳の安藤は上智大学を卒業し、2019年に博</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/c19a2ee2dc36a338355919161d6735e9b34165ba" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="news">
+      <div class="card-thumb"><img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261003-00010000-videonewsv-000-2-thumb.jpg?exp=10800" alt="機能不全となっている国連にそれでも期待するわけ／植木安弘氏（元国連広報官・上智大" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/03</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/814272fcda3e5e19355fd5c51c030fe002b9acf3" target="_blank" rel="noopener">機能不全となっている国連にそれでも期待するわけ／植木安弘氏（元国連広報官・上智大学国際関係研究所客員所員）</a></h4>
+        <p class="ev-snippet">元国連広報官で上智大学名誉教授の植木安弘氏は、安保理が紛争解決に行き詰まる一方、決議や人道支援、PKO、開発などの活動を続けており、国連はなお必要だと語る。安保理改革は1993年から議論されているが進展せず、日本には外交実績を積み、具体案を示す長期的な取り組みが求められる。高市首</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/814272fcda3e5e19355fd5c51c030fe002b9acf3" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="news">
+      <div class="card-thumb card-thumb-fallback"><span>NEWS</span></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">article.yahoo.co.jp</span>
+          <span class="ev-date">2026/09/30</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://article.yahoo.co.jp/detail/6245afe3056b883c8e3346fe5714aaa0ed0925ae" target="_blank" rel="noopener">【動画】東京代表・熊丸うた子さん、グランプリ受賞の喜びを語る「一言で『やりきった』っていうのが正直なところです！」＜ミスユニバーシティ2026＞</a></h4>
+        <p class="ev-snippet">東京女子大学の熊丸うた子さんが、9月22日に五反田で開催された「ミスユニバーシティ2026」でグランプリを受賞しました。熊丸さんは受賞後、「一言で『やりきった』っていうのが正直なところです！」と喜びを語りました。準グランプリは静岡代表の大津愛結さん、3位は長崎代表の川添結愛さんで</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://article.yahoo.co.jp/detail/6245afe3056b883c8e3346fe5714aaa0ed0925ae" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="news">
+      <div class="card-thumb card-thumb-fallback"><span>NEWS</span></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-news">ニュース記事</span>
+          <span class="ev-outlet">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/01</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/226c110a667c596728e8cf086ce0445fdae0493d" target="_blank" rel="noopener">クズ芸人 不仲の父が大企業の社長に→両親ともに極秘転居で実家消滅…太田光がガチ叱責「何だよ？お前！」</a></h4>
+        <p class="ev-snippet">ラランドのニシダが「太田上田」に出演し、両親と絶縁状態で、約６年間実家に帰っていないと語った。上智大を退学・復学・再退学した経歴や、父が大企業の社長になったことも明かした。両親は鎌倉の実家から転居しており、ニシダは親戚から聞くまで知らなかったという。太田光はニシダを厳しく叱責し、</p>
+        <div class="ev-foot">
+          <span class="ev-metric">推定リーチ：1.3億</span>
+          <a class="ev-link" href="https://news.yahoo.co.jp/articles/226c110a667c596728e8cf086ce0445fdae0493d" target="_blank" rel="noopener">元の記事を開く ↗</a>
+        </div>
+      </div>
+    </article>
+        <article class="ev-card" data-kind="social">
+      <div class="card-thumb card-thumb-fallback"><span>SOCIAL</span></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/10/30</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://x.com/YyYySinger/status/2116029984011894971" target="_blank" rel="noopener">上智大学の出した声明。 思慮の行き届いた抽象的表現の中に、 いまの日本社会の問題と、 「人として、空気や、空気を支配する大きな声に流されずに、守るべき大切なこと」とが、詰まって…</a></h4>
+        <p class="ev-snippet">上智大学の出した声明。 思慮の行き届いた抽象的表現の中に、 いまの日本社会の問題と、 「人として、空気や、空気を支配する大きな声に流されずに、守るべき大切なこと」とが、詰まっていると感じました。 敬意を表してシェアします。 https://t.co/AaYTFphyug</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：41,939</span>
+          <a class="ev-link" href="https://x.com/YyYySinger/status/2116029984011894971" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="social">
+      <div class="card-thumb card-thumb-fallback"><span>SOCIAL</span></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/11/03</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://www.instagram.com/p/DfRr_jYmUtW/" target="_blank" rel="noopener">凱旋 ソフィア祭2026トークショーに出演しました!! これまで何度も講演会やイベントを経験してきたので、人前に立つことには慣れているつもりでいました。しかし学園祭にゲストとし…</a></h4>
+        <p class="ev-snippet">凱旋 ソフィア祭2026トークショーに出演しました!! これまで何度も講演会やイベントを経験してきたので、人前に立つことには慣れているつもりでいました。しかし学園祭にゲストとして参加するのは今回が初めてで、みんながどんな感情で僕のことを待っていてくれているのかが読めず、実は少し不安な気持ちがありました。 でもそんな不安</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：41,740</span>
+          <a class="ev-link" href="https://www.instagram.com/p/DfRr_jYmUtW/" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="social">
+      <div class="card-thumb card-thumb-fallback"><span>SOCIAL</span></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/11/27</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://x.com/Mitamitamitaiii/status/2126176969637408808" target="_blank" rel="noopener">QT @ojyusaku: 『置かれた場所で咲きなさい』の著者は成蹊小学校、雙葉高等女学校（現 雙葉中学校・高等学校）、聖心女子大学卒業。そのうえ上智大学大学院からボストン・カ…</a></h4>
+        <p class="ev-snippet">QT @ojyusaku: 『置かれた場所で咲きなさい』の著者は成蹊小学校、雙葉高等女学校（現 雙葉中学校・高等学校）、聖心女子大学卒業。そのうえ上智大学大学院からボストン・カレッジ留学までしており、そもそも置かれた場所が一等地すぎるというトリビアを置いておきます。 https://t.co/OFEp0MIl3X ; </p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：38,911</span>
+          <a class="ev-link" href="https://x.com/Mitamitamitaiii/status/2126176969637408808" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="social">
+      <div class="card-thumb card-thumb-fallback"><span>SOCIAL</span></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/10/30</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://x.com/jomonzine/status/2116129066550276121" target="_blank" rel="noopener">上智大学の正しい態度。そして怒りの声明。はっきりこの排外主義がここまで蔓延ってしまったのは政府の責任であると明言。大学にとっても、この社会で暮らす私たちにとっても、怒り声を上げ…</a></h4>
+        <p class="ev-snippet">上智大学の正しい態度。そして怒りの声明。はっきりこの排外主義がここまで蔓延ってしまったのは政府の責任であると明言。大学にとっても、この社会で暮らす私たちにとっても、怒り声を上げることは大切なことだと私も思う。 https://t.co/iyHOtRe1A8</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：36,973</span>
+          <a class="ev-link" href="https://x.com/jomonzine/status/2116129066550276121" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="social">
+      <div class="card-thumb card-thumb-fallback"><span>SOCIAL</span></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/10/30</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://x.com/Institute_GC/status/2115998103241425246" target="_blank" rel="noopener">上智大学 グローバル・コンサーン研究所は「日本政府の排外主義的な政策に対する抗議声明」を発表しました。声明全文は、以下のリンクよりご覧いただけます。 👇 https://t.…</a></h4>
+        <p class="ev-snippet">上智大学 グローバル・コンサーン研究所は「日本政府の排外主義的な政策に対する抗議声明」を発表しました。声明全文は、以下のリンクよりご覧いただけます。 👇 https://t.co/IKUxljtMqQ</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：32,961</span>
+          <a class="ev-link" href="https://x.com/Institute_GC/status/2115998103241425246" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article><article class="ev-card" data-kind="social">
+      <div class="card-thumb card-thumb-fallback"><span>SOCIAL</span></div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-kind kind-soc">SNS投稿</span>
+          <span class="ev-outlet">一般ユーザー / SNS投稿</span>
+          <span class="ev-date">2026/11/11</span>
+          <span class="ev-sent badge-neu">ニュートラル</span>
+        </div>
+        <h4 class="ev-title"><a href="https://www.youtube.com/watch?v=GcBJgJdsGKY" target="_blank" rel="noopener">【実家喪失】名門上智大に7年通って「高卒」になった芸人、親が引っ越して実家の場所すら不明にwww🏠🏃‍♂️💨 #大悟の芸人領収書 #大悟 #千鳥 #千鳥大悟 #芸人領収書 #ダランド西田 #ダランド</a></h4>
+        <p class="ev-snippet">ダランド西田は上智大学に7年間在籍した末に退学し、「高卒」となった。実家で騒動を起こして出入り禁止になり、両親が無断で引っ越したため、実家の現在地も分からなくなったというエピソードが紹介されている。</p>
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント：23,212</span>
+          <a class="ev-link" href="https://www.youtube.com/watch?v=GcBJgJdsGKY" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+        </div>
+      </div>
+    </article>
       </div>
     </div>
   </section>
 
-  <section class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
-    <div class="card">
-      <h2>想定活用部門別・Q1活用ポイント</h2>
-      <p class="card-sub">総合大学｜大学広報／入試・学生募集／ブランディング・社会連携部門向け　｜　直近90日間の実データ（メディア最大 2026/11/16週・SNS最大 2026/10/26週）に基づく部門別の活用ポイント</p>
-      <div class="dept-grid">
-        <div class="dept-card"><div class="dept-name">大学広報部門</div><p class="dept-text">SNS言及は10/26週に最大39,405件。SNS上位語は「排外主義」「抗議声明」「声明全文」などで、上智大学グローバル・コンサーン研究所の声明をめぐる投稿が大きな話題となった。SNSのネガティブ比率は18.0%で、声明への賛否が影響している。</p></div>
-        <div class="dept-card"><div class="dept-name">入試・学生募集部門</div><p class="dept-text">報道では、2027年度入試の方式・締切解説、総合型選抜・学校推薦の合格実績を伝える塾のリリース、上智大学近くのホテルの受験生プランなど、受験生向けの話題がある。一方で卒業生の芸能記事も多く、大学本体の情報と分けて把握する。</p></div>
-        <div class="dept-card"><div class="dept-name">ブランディング・社会連携部門</div><p class="dept-text">ソフィア祭のトークショー、教員の政策論評、ゴルフ部へのスポンサー契約など、大学の社会的発信に関する話題もある。ブランドイメージへの影響を整理する。</p></div>
+  <section id="tab-act" class="tab-panel" role="tabpanel">
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>広報グループ・入試広報部向け Q1実行アクション</h2>
+        <span class="pill-tag">明日から動ける打ち手</span>
       </div>
+      <div class="action-grid">
+    <div class="action-card">
+      <div class="action-num">ACTION 01</div>
+      <div class="action-timing">1月〜2月</div>
+      <h4>一般選抜・共通テスト利用入試期（1〜2月）の受験生・保護者向け安心情報発信</h4>
+      <p>入試CEPのSNS言及が急増する時期に合わせ、出願・試験当日のアクセス案内・先輩メッセージ・国際教養やキャリア実績のわかりやすい可視化コンテンツを先回り発信します。</p>
+      <div class="action-kpi">想定KPI：入試CEPのポジティブ比率改善</div>
+    </div>
+  
+    <div class="action-card">
+      <div class="action-num">ACTION 02</div>
+      <div class="action-timing">即時導入</div>
+      <h4>ネガティブ急増（16.2%）の要因自動仕分けと広報初動アラート構築</h4>
+      <p>卒業生・教員関連の時事コメントやSNS上の偶発的炎上・誤情報を、Meltwaterのセンチメント急変アラートで早期検知し、事実確認と対応要否の判断を数時間以内に短縮します。</p>
+      <div class="action-kpi">想定KPI：リスク検知〜広報判断までの所要時間短縮</div>
+    </div>
+  
+    <div class="action-card">
+      <div class="action-num">ACTION 03</div>
+      <div class="action-timing">Q1〜新年度</div>
+      <h4>「研究・教員コメント」の強みを高校生・国際志望層向けに翻訳発信</h4>
+      <p>最大の強みである研究・教員メディア露出（4.2万件超）を、受験生にも親しみやすい「3分でわかる上智の研究×社会課題」記事・ショート動画へ再編集して展開します。</p>
+      <div class="action-kpi">想定KPI：研究×国際性CEPの若年層エンゲージメント向上</div>
+    </div>
+  </div>
     </div>
 
-    <div class="card">
-      <h2>Meltwater MCP × 生成AI（Claude / ChatGPT）実践プロンプト例</h2>
-      <p class="card-sub">部門別に、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです</p>
+    <div class="section-card">
+      <div class="sec-head">
+        <h2>Meltwater MCP ライブデモ用プロンプト 3選</h2>
+        <span class="pill-tag">ワンクリックコピー</span>
+      </div>
+      <p class="lead">以下のプロンプトをそのままMeltwater MCPに投入することで、週次レポーティングや競合・キャンペーン深掘りを即座に再現できます。</p>
       <div class="prompt-grid">
-      <div class="prompt-card">
-        <div><span class="dept-tag">【大学広報向け】</span><div class="prompt-num">MCP活用例 1</div></div>
-        <p class="prompt-text" id="mcp-p-0">直近90日間の上智大学に関するSNS投稿のうち、グローバル・コンサーン研究所の声明に関するものを時系列で整理し、賛成・批判の論調と拡散の推移をまとめて。</p>
-        <button type="button" class="copy-btn" data-copy-target="mcp-p-0">プロンプトをコピー</button>
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-badge">広報グループ</span>
+        <button type="button" class="copy-btn" data-copy-idx="0">プロンプトをコピー</button>
       </div>
-      <div class="prompt-card">
-        <div><span class="dept-tag">【入試・学生募集向け】</span><div class="prompt-num">MCP活用例 2</div></div>
-        <p class="prompt-text" id="mcp-p-1">上智大学の入試・受験・合格実績に関する報道を抽出し、受験生や保護者に届いている情報の傾向を教えて。</p>
-        <button type="button" class="copy-btn" data-copy-target="mcp-p-1">プロンプトをコピー</button>
-      </div>
-      <div class="prompt-card">
-        <div><span class="dept-tag">【ブランディング・社会連携向け】</span><div class="prompt-num">MCP活用例 3</div></div>
-        <p class="prompt-text" id="mcp-p-2">上智大学の研究・教育・社会連携・学生イベントに関する報道とSNS投稿を整理し、大学ブランドの強みとして発信できるテーマを提案して。</p>
-        <button type="button" class="copy-btn" data-copy-target="mcp-p-2">プロンプトをコピー</button>
-      </div>
-      </div>
+      <h4>直近90日間のネガティブ言及トップ5要因と広報対応要否の仕分け</h4>
+      <pre class="prompt-text" id="prompt-0">過去90日間の上智大学に関するネガティブ判定のSNS投稿・ニュースをトピック別に上位5件に分類し、「大学本体に関わる課題」と「外部時事・偶発的言及」に分けて要約してください。</pre>
     </div>
-
-    <div class="card">
-      <h2>今後の注目点（2027年Q1に向けた優先ウォッチ項目）</h2>
-      <ul class="takeaways"><li>声明をめぐるSNS上の議論の沈静化・再燃</li><li>2027年度一般入試（1〜2月）期間の報道と受験生の反応</li><li>卒業式・入学式シーズンの大学発信</li></ul>
+  
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-badge">入試広報部</span>
+        <button type="button" class="copy-btn" data-copy-idx="1">プロンプトをコピー</button>
+      </div>
+      <h4>早慶上理・ICUとの「国際性・留学・就職」CEP別SOV比較</h4>
+      <pre class="prompt-text" id="prompt-1">上智大学・早稲田大学・慶應義塾大学・国際基督教大学（ICU）の4大学について、過去90日間の「グローバル・留学」「入試・志望」「就職・キャリア」の3CEPで言及数とポジティブ比率を比較してください。</pre>
     </div>
-
-    <div class="card">
-      <h2>調査方法と出典</h2>
-      <table class="method-table">
-        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由で集計）</td></tr>
-        <tr><th>集計期間</th><td>2026年9月25日 00:00 〜 2026年12月24日 23:59（JST・直近90日間）</td></tr>
-        <tr><th>対象スコープ</th><td>日本市場・ブランド言及（直近90日間）</td></tr>
-        <tr><th>検索条件（Boolean）</th><td><span class="code-pill">(&quot;上智大学&quot; OR &quot;上智大&quot; OR &quot;Sophia University&quot;)</span></td></tr>
-        <tr><th>週次の定義</th><td>週次バケットは月曜始まり（JST）。グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」。</td></tr>
-        <tr><th>根拠事例</th><td>根拠欄はブランドとの関連が確認できる実記事・実投稿から選定しています（期間内の話題量上位とは限りません）。</td></tr>
-        <tr><th>プライバシー配慮</th><td>ソーシャル投稿事例における個人アカウント名はすべて「一般ユーザー」として匿名化しています。</td></tr>
-      </table>
+  
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-badge">広報・研究推進</span>
+        <button type="button" class="copy-btn" data-copy-idx="2">プロンプトをコピー</button>
+      </div>
+      <h4>メディア露出に貢献した上智大学教員・研究テーマランキング</h4>
+      <pre class="prompt-text" id="prompt-2">過去90日間の国内ニュース記事で引用・出演された上智大学の教員名・研究テーマの上位10件と主要掲載メディア（全国紙・Web・TV系）を一覧化してください。</pre>
+    </div>
+  </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</div>
+  <div class="footer-card">
+    <h3>今後の注目点</h3>
+    <ul><li>1月共通テスト〜2月一般選抜・合格発表期における受験生・保護者のSNS不安・誤情報のリアルタイム監視。</li><li>4月新入生歓迎・新年度オープンキャンパスに向けた「国際性・四谷キャンパス」の魅力発信の好意度推移。</li></ul>
+    <h3>調査方法と出典</h3>
+    <p>対象期間：2026/09/21 〜 2026/12/24（過去90日間）／対象言語：日本語／集計ソース：Meltwater General Index（ニュース・SNS・ブログ等）。すべての数値・ピーク週・感情比率・記事URLはMeltwater MCPのリアルタイム集計結果から直接生成しています。</p>
+    <div class="query-box">クエリ定義：(&quot;上智大学&quot; OR &quot;上智大&quot; OR &quot;ソフィア祭&quot; OR &quot;四谷キャンパス&quot;)</div>
+    <p style="margin:0;font-weight:700;color:#0b2545;">データ：Meltwater</p>
+  </div>
 </footer>
 
-<script id="report-data" type="application/json">{"slug": "sophia-university", "company_ja": "上智大学", "company_en": "Sophia University", "palette": {"primary": "#800020", "dark": "#4A0012", "accent": "#B83A52", "soft": "#FDF0F3", "ink": "#290A12"}, "media": {"count": 8906, "reach": 92973082569, "sentiment": {"positive": 302, "neutral": 8420, "negative": 183, "unknown": 1}, "sentimentDenominator": 8905, "sentPct": {"pos": 3.4, "neu": 94.6, "neg": 2.1}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 246}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 789}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 872}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 524}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 495}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 518}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 554}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 668}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 961}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 828}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 509}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 823}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 673}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 446}], "sources": [{"name": "Infoseekニュース", "count": 403, "reach": 974608914}, {"name": "みんなの経済新聞ネットワーク", "count": 368, "reach": 906959474}, {"name": "Yahoo!ニュース Japan", "count": 324, "reach": 40522879302}, {"name": "Excite エキサイト", "count": 301, "reach": 990060518}, {"name": "ライブドアニュース", "count": 272, "reach": 2768732370}, {"name": "smt.docomo.ne.jp", "count": 256, "reach": 6269359081}, {"name": "iza：イザ！", "count": 202, "reach": 659597994}, {"name": "PR TIMES", "count": 199, "reach": 340144765}], "keyphrases": [{"phrase": "登壇者", "count": 260}, {"phrase": "代表取締役", "count": 248}, {"phrase": "専門家", "count": 231}, {"phrase": "名誉教授", "count": 204}, {"phrase": "社会課題", "count": 185}, {"phrase": "保護者", "count": 184}], "evidence": [{"title": "【2027年度入試】上智大学の入試、TEAP方式は英検では出願できない。3方式の締切・併願割引・入学金の期限がわかる", "source": "Note", "date": "2026/12/12", "sentiment": "neutral", "excerpt": "2027年度の上智大学一般選抜は、TEAPスコア利用・併用・共通テスト利用の3方式で実施される。TEAP方式にはTEAPの4技能スコアが必須で、英検やTOEFLでは出願できない。出願締切は共通テスト利用方式が1月14日、他の2方式が1月21日。入学金の期限は学科により2月24日または3月2日で、記事は方式別の日程や科目、検定料、併願割引、…", "url": "https://note.com/toymammy/n/ne89d49c36844"}, {"title": "【上智大学・累計合格実績101件、100件突破】2027年度も30件合格！総合型選抜・学校推薦型選抜の専門塾EQAO、12月17日から上智推薦入試の無料相談窓口を設置、90分無料体験授業も同時受付開始", "source": "オリコン ORICON NEWS", "date": "2026/12/16", "sentiment": "neutral", "excerpt": "上智大学の推薦・特別入試対策を行う専門塾EQAOは、累計合格件数101件、2027年度は5学部で30件の合格実績を公表した。公募制推薦、カトリック高校対象入試、帰国生入試などに向け、出願資格の確認から書類、学科試問、面接まで個別指導している。2026年12月17日から高校生・保護者向けの無料相談窓口と、90分の無料体験授業を受け付ける。", "url": "https://www.oricon.co.jp/pressrelease/3137788/"}, {"title": "【上智大学総合グローバル学部・2027年度】公募推薦7名・カトリック推薦2名、計9名合格！公募推薦における募集定員の「定員占有率」11.7％。EQAO、12月17日から先着40名限定で無料相談受付開始", "source": "オリコン ORICON NEWS", "date": "2026/12/16", "sentiment": "neutral", "excerpt": "EQAO（エカオ）は、2027年度の上智大学総合グローバル学部推薦入試で、公募制推薦7名、カトリック高等学校対象特別入学試験2名の計9名が合格したと発表した。公募推薦の募集人員60名に対する7名の割合は11.7％で、同社独自の「定員占有率」としている。合格実績は総合グローバル学部累計30件、上智大学全体累計101件。EQAOは2026年1…", "url": "https://www.oricon.co.jp/pressrelease/3137718/"}, {"title": "ミナトHDが上智大学ゴルフ部と初のスポンサー契約！青学大に続き2大学目", "source": "スポニチ", "date": "2026/12/18", "sentiment": "neutral", "excerpt": "ミナトホールディングスは9日、上智大学ゴルフ部と初のスポンサー契約を結んだと発表した。同社の大学ゴルフ部支援は青山学院大学に続き2校目で、1953年創部の同部にとっても初の契約となる。練習器具の提供や大会参加の支援、ユニフォームへのロゴ掲出、部員運営のSNSでの製品紹介を行う。競技と学業の両立やチームの挑戦を支え、交流と認知度向上を目指す…", "url": "https://www.sponichi.co.jp/sports/news/2026/12/18/kiji/20261218b00043000024000c.html"}, {"title": "上智大学まで徒歩5分！慣れない上京受験も安心の『受験生プラン』が今年も登場。", "source": "オリコン ORICON NEWS", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "ホテルニューオータニ（東京）は、上智大学四谷キャンパスまで徒歩5分の「受験生プラン」を2027年1月12日～3月15日に販売する。全室にパナソニック製品を備え、交通案内や貸出品、モーニングコールなどで受験生と家族を支援。特製弁当はオプションで、レイトチェックアウトは特別料金で利用できる。料金は朝食込みで1室1名45,800円から。", "url": "https://beauty.oricon.co.jp/pressrelease/3148737/"}], "peak": {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 961}}, "social": {"count": 88928, "engagement": 919670, "reach": 2201416172, "sentiment": {"positive": 5537, "neutral": 67408, "negative": 15983, "unknown": 0}, "sentimentDenominator": 88928, "sentPct": {"pos": 6.2, "neu": 75.8, "neg": 18.0}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 1401}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 2121}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 2771}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 2810}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 2625}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 39405}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 9270}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 4554}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 10869}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 4835}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 2548}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 3046}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 1820}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 853}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 86117, "engagement": 667396}, {"key": "instagram", "name": "Instagram", "count": 1060, "engagement": 152363}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 865, "engagement": 0}, {"key": "youtube", "name": "YouTube", "count": 547, "engagement": 96891}, {"key": "bluesky", "name": "Bluesky", "count": 189, "engagement": 3018}, {"key": "social_blogs", "name": "ブログ", "count": 145, "engagement": 0}, {"key": "reddit", "name": "Reddit", "count": 5, "engagement": 2}], "keyphrases": [{"phrase": "排外主義", "count": 23956}, {"phrase": "抗議声明", "count": 12941}, {"phrase": "コンサーン研究所", "count": 11941}, {"phrase": "シェア", "count": 8988}, {"phrase": "日本社会", "count": 8761}, {"phrase": "声明全文", "count": 6801}, {"phrase": "上智大教授", "count": 6235}, {"phrase": "上智大学 グローバル", "count": 6025}], "evidence": [{"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/30", "sentiment": "neutral", "engagement": 32965, "excerpt": "上智大学 グローバル・コンサーン研究所は「日本政府の排外主義的な政策に対する抗議声明」を発表しました。声明全文は、以下のリンクよりご覧いただけます。 👇", "url": "https://x.com/Institute_GC/status/2115998103241425246"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/30", "sentiment": "negative", "engagement": 36984, "excerpt": "上智大学の正しい態度。そして怒りの声明。はっきりこの排外主義がここまで蔓延ってしまったのは政府の責任であると明言。大学にとっても、この社会で暮らす私たちにとっても、怒り声を上げることは大切なことだと私も思う。", "url": "https://x.com/jomonzine/status/2116129066550276121"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/30", "sentiment": "neutral", "engagement": 41955, "excerpt": "上智大学の出した声明。 思慮の行き届いた抽象的表現の中に、 いまの日本社会の問題と、 「人として、空気や、空気を支配する大きな声に流されずに、守るべき大切なこと」とが、詰まっていると感じました。 敬意を表してシェアします。", "url": "https://x.com/YyYySinger/status/2116029984011894971"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/11/03", "sentiment": "positive", "engagement": 41740, "excerpt": "凱旋 ソフィア祭2026トークショーに出演しました!! これまで何度も講演会やイベントを経験してきたので、人前に立つことには慣れているつもりでいました。しかし学園祭にゲストとして参加するのは今回が初めてで、みんながどんな感情で僕のことを待っていてくれているのかが読めず、実は少し不安な気持ちがありました。 でもそんな不安は会場に集まってくれたみんなのあたたかい…", "url": "https://www.instagram.com/p/DfRr_jYmUtW/"}, {"platform": "X（旧Twitter）", "author": "毎日新聞", "date": "2026/11/18", "sentiment": "neutral", "engagement": 20324, "excerpt": "衆院比例31減に研究者ら反対 「声がますます届きにくくなる」 三浦まり・上智大教授は、小選挙区制より比例代表制の方が「世界的に見て女性や若者、マイノリティーが選出されやすい傾向にある」と指摘。「小選挙区は、現職が圧倒的に有利で新人が出にくく、新陳代謝が悪くなる」とも主張しました。", "url": "https://x.com/mainichi/status/2122796929151361186"}], "peak": {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 39405}}}</script>
+<div class="chart-tooltip" id="chartTooltip"></div>
+
+<div class="popover-backdrop" id="infoPopover" role="dialog" aria-modal="true">
+  <div class="popover-box">
+    <h4 id="infoTitle">算出方法</h4>
+    <p id="infoBody"></p>
+    <button type="button" class="popover-close" id="infoClose">閉じる</button>
+  </div>
+</div>
+
 <script>
-
 (function() {
-  const DATA = JSON.parse(document.getElementById("report-data").textContent);
-
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function fmt(n) { return Number(n || 0).toLocaleString("ja-JP"); }
-
-  // 1. KPI Info Popovers
-  const infoBtns = Array.from(document.querySelectorAll(".info-btn"));
-  function closeAllPopovers() {
-    infoBtns.forEach(function(b) {
-      b.setAttribute("aria-expanded", "false");
-      const pop = document.getElementById(b.getAttribute("data-info-target"));
-      if (pop) pop.hidden = true;
+  // Tabs
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = btn.getAttribute('data-tab');
+      tabBtns.forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      panels.forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      var el = document.getElementById(target);
+      if (el) el.classList.add('active');
     });
-  }
-  infoBtns.forEach(function(btn) {
-    btn.addEventListener("click", function(e) {
+  });
+
+  // Evidence filter
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('.ev-card');
+  filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var f = btn.getAttribute('data-filter');
+      filterBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      cards.forEach(function(c) {
+        c.style.display = (f === 'all' || c.getAttribute('data-kind') === f) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // Info popovers
+  var pop = document.getElementById('infoPopover');
+  var popTitle = document.getElementById('infoTitle');
+  var popBody = document.getElementById('infoBody');
+  var popClose = document.getElementById('infoClose');
+  document.querySelectorAll('.info-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
       e.stopPropagation();
-      const target = document.getElementById(btn.getAttribute("data-info-target"));
-      const willOpen = target ? target.hidden : false;
-      closeAllPopovers();
-      if (target && willOpen) {
-        target.hidden = false;
-        btn.setAttribute("aria-expanded", "true");
-      }
+      popTitle.textContent = btn.getAttribute('data-info-title') || '算出方法';
+      popBody.textContent = btn.getAttribute('data-info-body') || '';
+      pop.classList.add('open');
     });
   });
-  document.addEventListener("click", function(e) {
-    if (!e.target.closest(".info-popover") && !e.target.closest(".info-btn")) closeAllPopovers();
-  });
-  document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") closeAllPopovers();
-  });
+  function closePop() { pop.classList.remove('open'); }
+  popClose.addEventListener('click', closePop);
+  pop.addEventListener('click', function(e) { if (e.target === pop) closePop(); });
 
-  // 2. Tabs
-  const tabs = Array.from(document.querySelectorAll(".tab-btn"));
-  const panels = Array.from(document.querySelectorAll(".tab-panel"));
-  tabs.forEach(function(t) {
-    t.addEventListener("click", function() {
-      tabs.forEach(function(x) { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
-      panels.forEach(function(p) { p.hidden = true; });
-      t.classList.add("active");
-      t.setAttribute("aria-selected", "true");
-      const panel = document.getElementById(t.getAttribute("aria-controls"));
-      if (panel) panel.hidden = false;
+  // SVG hover tooltips
+  var tip = document.getElementById('chartTooltip');
+  document.querySelectorAll('.chart-bar').forEach(function(g) {
+    g.addEventListener('mouseenter', function() {
+      tip.textContent = g.getAttribute('data-tip') || '';
+      tip.style.display = 'block';
     });
+    g.addEventListener('mousemove', function(e) {
+      tip.style.left = Math.min(window.innerWidth - 330, e.clientX + 14) + 'px';
+      tip.style.top = Math.max(10, e.clientY - 38) + 'px';
+    });
+    g.addEventListener('mouseleave', function() { tip.style.display = 'none'; });
   });
 
-  // 3. Interactive SVG Trend Chart
-  function renderTrend(svgId, tipId, series, total, color) {
-    const svg = document.getElementById(svgId);
-    const tip = document.getElementById(tipId);
-    if (!svg || !series || !series.length) return;
-    const W = 960, H = 220, padL = 52, padR = 24, padT = 22, padB = 34;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
-    const maxV = Math.max(1, ...series.map(function(d) { return d.count; }));
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-
-    let out = "";
-    // Horizontal grid lines
-    for (let i = 0; i <= 4; i++) {
-      const y = padT + (plotH * i / 4);
-      const v = Math.round(maxV * (4 - i) / 4);
-      out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-dasharray="3 3"/>';
-      out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#64748B">' + fmt(v) + '</text>';
-    }
-
-    const pts = series.map(function(d, i) {
-      const x = padL + (series.length === 1 ? plotW / 2 : (plotW * i / (series.length - 1)));
-      const y = padT + plotH - (d.count / maxV) * plotH;
-      return { x: x, y: y, d: d };
-    });
-
-    // Area fill
-    const areaD = "M " + pts[0].x + " " + (padT + plotH) + " " +
-      pts.map(function(p) { return "L " + p.x.toFixed(1) + " " + p.y.toFixed(1); }).join(" ") +
-      " L " + pts[pts.length - 1].x.toFixed(1) + " " + (padT + plotH) + " Z";
-    out += '<path d="' + areaD + '" fill="' + color + '" fill-opacity="0.12"/>';
-
-    // Line
-    const lineD = pts.map(function(p, i) { return (i === 0 ? "M " : "L ") + p.x.toFixed(1) + " " + p.y.toFixed(1); }).join(" ");
-    out += '<path d="' + lineD + '" fill="none" stroke="' + color + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';
-
-    // Points & X labels
-    pts.forEach(function(p, i) {
-      if (i % 2 === 0 || i === pts.length - 1) {
-        out += '<text x="' + p.x.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="#64748B">' + esc(p.d.label) + '</text>';
-      }
-      out += '<circle class="pt" data-idx="' + i + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="5" fill="#FFFFFF" stroke="' + color + '" stroke-width="2.5" style="cursor:pointer"/>';
-    });
-    svg.innerHTML = out;
-
-    svg.querySelectorAll(".pt").forEach(function(c) {
-      function showTip() {
-        const idx = Number(c.getAttribute("data-idx"));
-        const p = pts[idx];
-        const share = total > 0 ? ((p.d.count / total) * 100).toFixed(1) : "0.0";
-        tip.innerHTML = esc(p.d.weekLabel) + "：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
-        const rect = svg.getBoundingClientRect();
-        const leftPct = p.x / W;
-        const leftPx = Math.min(Math.max(leftPct * rect.width - 70, 8), Math.max(8, rect.width - 210));
-        const topPx = Math.max(6, (p.y / H) * rect.height - 42);
-        tip.style.left = leftPx + "px";
-        tip.style.top = topPx + "px";
-        tip.style.opacity = "1";
-        c.setAttribute("r", "7");
-      }
-      function hideTip() {
-        tip.style.opacity = "0";
-        c.setAttribute("r", "5");
-      }
-      c.addEventListener("mouseenter", showTip);
-      c.addEventListener("click", showTip);
-      c.addEventListener("mouseleave", hideTip);
-    });
-  }
-
-  renderTrend("svg-media-trend", "tip-media", DATA.media.weekly, DATA.media.count, DATA.palette.primary);
-  renderTrend("svg-social-trend", "tip-social", DATA.social.weekly, DATA.social.count, DATA.palette.accent);
-
-  // 4. Rankings & Chips
-  function renderRank(elId, rows, suffix) {
-    const el = document.getElementById(elId);
-    if (!el) return;
-    if (!rows || !rows.length) {
-      el.innerHTML = '<div style="font-size:0.84rem;color:var(--muted)">対象期間内の集計データなし</div>';
-      return;
-    }
-    const maxV = Math.max(1, ...rows.map(function(r) { return r.count; }));
-    el.innerHTML = rows.map(function(r) {
-      const pct = Math.max(4, Math.round((r.count / maxV) * 100));
-      const extra = r.engagement ? " / Eng " + fmt(r.engagement) : "";
-      return '<div class="rank-row">' +
-        '<div class="rank-name" title="' + esc(r.name) + '">' + esc(r.name) + '</div>' +
-        '<div class="rank-track"><div class="rank-fill" style="width:' + pct + '%"></div></div>' +
-        '<div class="rank-val">' + fmt(r.count) + suffix + extra + '</div>' +
-      '</div>';
-    }).join("");
-  }
-  renderRank("media-sources", DATA.media.sources, "件");
-  renderRank("social-platforms", DATA.social.platforms, "件");
-
-  function renderChips(elId, rows) {
-    const el = document.getElementById(elId);
-    if (!el) return;
-    if (!rows || !rows.length) {
-      el.innerHTML = '<span class="chip">関連キーワード集計中</span>';
-      return;
-    }
-    el.innerHTML = rows.map(function(r) {
-      return '<span class="chip">' + esc(r.phrase) + ' <small>' + fmt(r.count) + '</small></span>';
-    }).join("");
-  }
-  renderChips("media-kps", DATA.media.keyphrases);
-  renderChips("social-kps", DATA.social.keyphrases);
-
-  // 5. Evidence panels
-  const sentLabel = { positive: "ポジティブ", neutral: "ニュートラル", negative: "ネガティブ" };
-  function renderMediaEv() {
-    const el = document.getElementById("media-ev-panel");
-    if (!el) return;
-    el.innerHTML = DATA.media.evidence.map(function(item) {
-      const s = item.sentiment in sentLabel ? item.sentiment : "neutral";
-      return '<article class="ev-item">' +
-        '<div class="ev-meta"><span class="ev-src">' + esc(item.source) + '</span><span>' + esc(item.date) + '</span>' +
-        '<span class="ev-sent ev-sent-' + s + '">' + sentLabel[s] + '</span></div>' +
-        '<h3 class="ev-title">' + esc(item.title) + '</h3>' +
-        '<p class="ev-excerpt">' + esc(item.excerpt) + '</p>' +
-        '<a class="ev-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">記事リンクを開く ↗</a>' +
-      '</article>';
-    }).join("");
-  }
-  function renderSocialEv() {
-    const el = document.getElementById("social-ev-panel");
-    if (!el) return;
-    el.innerHTML = DATA.social.evidence.map(function(item) {
-      const s = item.sentiment in sentLabel ? item.sentiment : "neutral";
-      return '<article class="ev-item">' +
-        '<div class="ev-meta"><span class="ev-src">' + esc(item.platform) + '</span><span>' + esc(item.author) + '</span><span>' + esc(item.date) + '</span>' +
-        '<span>Eng ' + fmt(item.engagement) + '</span>' +
-        '<span class="ev-sent ev-sent-' + s + '">' + sentLabel[s] + '</span></div>' +
-        '<p class="ev-excerpt">' + esc(item.excerpt) + '</p>' +
-        '<a class="ev-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">投稿リンクを開く ↗</a>' +
-      '</article>';
-    }).join("");
-  }
-  renderMediaEv();
-  renderSocialEv();
-
-  [["btn-media-ev", "media-ev-panel"], ["btn-social-ev", "social-ev-panel"]].forEach(function(pair) {
-    const btn = document.getElementById(pair[0]);
-    const panel = document.getElementById(pair[1]);
-    if (!btn || !panel) return;
-    btn.addEventListener("click", function() {
-      const open = panel.hidden;
-      panel.hidden = !open;
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      const arrow = btn.querySelector(".ev-arrow");
-      if (arrow) arrow.textContent = open ? "▲" : "▼";
-    });
-  });
-
-  // 6. Copy MCP prompt
-  document.querySelectorAll(".copy-btn").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      const el = document.getElementById(btn.getAttribute("data-copy-target"));
-      if (!el) return;
-      const text = el.textContent.trim();
+  // Prompt copy
+  document.querySelectorAll('.copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var idx = btn.getAttribute('data-copy-idx');
+      var pre = document.getElementById('prompt-' + idx);
+      if (!pre) return;
+      var text = pre.textContent || '';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function() {
-          const orig = btn.textContent;
-          btn.textContent = "コピーしました ✓";
-          setTimeout(function() { btn.textContent = orig; }, 1600);
+          btn.textContent = 'コピーしました ✓';
+          setTimeout(function() { btn.textContent = 'プロンプトをコピー'; }, 1800);
         });
       }
     });
   });
 })();
-
 </script>
 </body>
 </html>

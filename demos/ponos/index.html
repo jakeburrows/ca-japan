@@ -1,251 +1,777 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>ポノス株式会社 | Meltwater MCP メディア＆ソーシャル分析サンプル</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポノス『にゃんこ大戦争』14周年爆発＆コミュニティ健全性レポート｜ポノス株式会社</title>
 <style>
-:root { --primary:#FF6B00; --secondary:#2B2B2B; --accent:#FFB800; --tint:#FFF7F0; --hero-ink:#FFFFFF; --ink:#1B1F24; --mid:#5A6572; --line:#E2E7ED; --bg:#F8FAFC; --white:#FFFFFF; --pos:#15803D; --neu:#64748B; --neg:#C81E1E; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; -webkit-font-smoothing:antialiased; }
-.container { max-width:1080px; margin:0 auto; padding:0 20px; }
-.topbar { background:var(--white); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-.topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:62px; padding:10px 0; }
-.brand-block { display:flex; align-items:center; gap:12px; min-width:0; }
-.brand-dot { width:14px; height:34px; border-radius:3px; background:linear-gradient(180deg,var(--primary) 0%,var(--accent) 100%); flex:none; }
-.brand-ja { font-size:16px; font-weight:700; color:var(--ink); line-height:1.25; }
-.brand-en { font-size:11px; color:var(--mid); letter-spacing:.04em; }
-.topright { display:flex; align-items:center; gap:12px; flex:none; }
-.badge-sample { border:1px solid var(--ink); padding:2px 10px; font-size:11px; font-weight:600; letter-spacing:.12em; border-radius:2px; }
-.mw-mark { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#1B365D; }
-.mw-mark svg { width:16px; height:16px; }
-.hero { background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%); color:var(--hero-ink); padding:36px 0 32px; }
-.hero-eyebrow { font-size:12px; opacity:.88; letter-spacing:.06em; margin:0 0 8px; }
-.hero h1 { font-size:26px; line-height:1.4; margin:0 0 10px; font-weight:700; }
-.hero-sub { font-size:14px; opacity:.92; margin:0; }
-.hero-meta { display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.22); font-size:12px; opacity:.9; }
-section.summary-sec { padding:26px 0 12px; }
-.sec-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
-.sec-head h2 { font-size:18px; margin:0; font-weight:700; }
-.sec-head .muted { font-size:12px; color:var(--mid); }
-.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-.kpi { background:var(--white); border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:6px; padding:16px; position:relative; transition:box-shadow .15s; }
-.kpi:hover { box-shadow:0 4px 14px rgba(0,0,0,0.06); }
-.kpi-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-.kpi-lbl { font-size:12px; font-weight:600; color:var(--mid); }
-.info-btn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; border:1px solid var(--mid); background:transparent; color:var(--mid); font-size:12px; line-height:1; cursor:pointer; padding:0; flex:none; transition:all .15s; }
-.info-btn:hover,.info-btn:focus-visible { background:var(--primary); border-color:var(--primary); color:var(--hero-ink); outline:none; }
-.kpi-val { font-size:28px; font-weight:700; margin:6px 0 4px; color:var(--ink); line-height:1.2; }
-.kpi-val small { font-size:13px; font-weight:500; margin-left:2px; color:var(--mid); }
-.kpi-note { font-size:12px; color:var(--mid); }
-.tabs-wrap { margin-top:18px; }
-.tab-bar { display:flex; gap:6px; border-bottom:2px solid var(--line); overflow-x:auto; }
-.tab-btn { appearance:none; border:none; background:transparent; padding:12px 18px; font-size:14px; font-weight:600; color:var(--mid); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; white-space:nowrap; font-family:inherit; }
-.tab-btn:hover { color:var(--ink); }
-.tab-btn.active { color:var(--primary); border-bottom-color:var(--primary); }
-.tab-panel { display:none; padding:24px 0 40px; }
-.tab-panel.active { display:block; }
-.grid-2 { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; margin-bottom:18px; }
-.card { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:20px; }
-.card h3 { font-size:15px; margin:0 0 12px; font-weight:700; }
-.chart-box { position:relative; width:100%; }
-.chart-svg { width:100%; height:220px; display:block; }
-.chart-tip { position:absolute; pointer-events:none; display:none; background:rgba(27,31,36,0.94); color:#fff; font-size:12px; padding:6px 10px; border-radius:4px; white-space:nowrap; z-index:10; }
-.sent-bar { display:flex; height:14px; border-radius:7px; overflow:hidden; background:#E2E8F0; margin:10px 0 12px; }
-.sent-seg-pos { background:var(--pos); } .sent-seg-neu { background:var(--neu); } .sent-seg-neg { background:var(--neg); }
-.sent-legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; }
-.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
-.bar-row { display:grid; grid-template-columns:minmax(110px,1.3fr) 1.5fr auto; align-items:center; gap:10px; margin-bottom:9px; font-size:12.5px; }
-.bar-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.bar-track { height:10px; background:#EDF2F7; border-radius:5px; overflow:hidden; }
-.bar-fill { height:100%; background:var(--primary); border-radius:5px; }
-.bar-fill-sec { background:var(--accent); }
-.bar-val { font-variant-numeric:tabular-nums; color:var(--mid); font-size:12px; text-align:right; }
-.takeaways { margin:0; padding-left:18px; } .takeaways li { margin-bottom:10px; font-size:13.5px; }
-.evidence-toggle { margin-top:14px; background:var(--tint); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-.evidence-toggle summary { cursor:pointer; padding:14px 18px; font-weight:700; font-size:14px; list-style:none; display:flex; align-items:center; justify-content:space-between; }
-.evidence-toggle summary::-webkit-details-marker { display:none; }
-.evidence-toggle summary::after { content:"＋ 開く"; font-size:12px; color:var(--primary); font-weight:600; }
-.evidence-toggle[open] summary::after { content:"− 閉じる"; }
-.ev-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px; padding:0 18px 18px; }
-.ev-card { background:var(--white); border:1px solid var(--line); border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:6px; }
-.ev-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:11px; color:var(--mid); }
-.ev-title { margin:0; font-size:13.5px; line-height:1.45; font-weight:700; }
-.ev-excerpt { margin:0; font-size:12.5px; color:#374151; line-height:1.55; }
-.ev-link { margin-top:auto; font-size:12px; font-weight:600; color:var(--primary); text-decoration:none; }
-.ev-link:hover { text-decoration:underline; }
-.sent-pill { padding:1px 7px; border-radius:10px; font-size:10.5px; font-weight:600; }
-.sent-pos { background:#DCFCE7; color:#166534; } .sent-neu { background:#F1F5F9; color:#475569; } .sent-neg { background:#FEE2E2; color:#991B1B; }
-.mcp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
-.mcp-card { background:var(--white); border:1px solid var(--line); border-left:4px solid var(--primary); border-radius:6px; padding:16px; display:flex; flex-direction:column; gap:10px; }
-.mcp-num { font-size:11px; font-weight:700; color:var(--primary); letter-spacing:.06em; }
-.mcp-text { margin:0; font-size:13.5px; line-height:1.55; flex:1; }
-.copy-btn { align-self:flex-start; border:1px solid var(--line); background:var(--tint); color:var(--ink); font-size:12px; font-weight:600; padding:5px 12px; border-radius:4px; cursor:pointer; font-family:inherit; }
-.copy-btn:hover { border-color:var(--primary); color:var(--primary); }
-.method-box { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:18px 20px; font-size:12.5px; color:var(--mid); margin-top:18px; }
-.method-box code { background:#F1F5F9; padding:2px 6px; border-radius:3px; color:var(--ink); font-family:ui-monospace,Menlo,monospace; font-size:11.5px; word-break:break-all; }
-.popover-backdrop { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.42); z-index:100; align-items:center; justify-content:center; padding:16px; }
-.popover-backdrop.open { display:flex; }
-.popover-card { background:var(--white); max-width:500px; width:100%; border-radius:10px; padding:20px 22px; box-shadow:0 18px 40px rgba(0,0,0,0.2); border-top:4px solid var(--primary); }
-.popover-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
-.popover-head h4 { margin:0; font-size:15px; }
-.popover-close { border:none; background:#F1F5F9; width:28px; height:28px; border-radius:50%; cursor:pointer; font-size:16px; color:var(--ink); }
-.popover-body { font-size:13px; color:#334155; white-space:pre-line; line-height:1.65; }
-footer { border-top:1px solid var(--line); background:var(--white); padding:18px 0; font-size:12px; color:var(--mid); }
-.foot-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-@media (max-width:860px) { .kpis { grid-template-columns:repeat(2,1fr); } .grid-2,.mcp-grid { grid-template-columns:1fr; } .hero h1 { font-size:21px; } }
-@media (max-width:520px) { .kpis { grid-template-columns:1fr; } }
-
-.dept-pill { display:inline-flex; align-items:center; gap:6px; margin-top:14px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.35); color:var(--hero-ink); font-size:12.5px; font-weight:600; letter-spacing:0.01em; }
-.dept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
-.dept-card { border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:10px; padding:14px 16px; background:var(--white); }
-.dept-name { font-size:13.5px; font-weight:700; color:var(--primary); margin-bottom:6px; }
-.dept-card p { margin:0; font-size:13px; line-height:1.7; color:var(--ink); }
-.mcp-dept { display:inline-block; font-size:11.5px; font-weight:700; color:var(--primary); background:var(--tint); border-radius:6px; padding:2px 8px; margin-bottom:8px; }
-.peak-note { font-size:12px; color:var(--mid); margin-top:8px; }
-.sent-note { font-size:12px; color:var(--mid); margin-top:8px; }
+:root{
+  --primary:#D97706;
+  --secondary:#1F1F24;
+  --accent:#E53935;
+  --soft:#FFFBEB;
+  --bg:#FFFDF7;
+  --ink:#1F1F24;
+  --muted:#526071;
+  --line:#E2E8F0;
+  --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 20px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
+.brand-mark{display:flex;align-items:center;gap:10px}
+.brand-dot{width:14px;height:14px;border-radius:4px;background:var(--primary);display:inline-block}
+.brand-word{font-weight:800;font-size:1.05rem;letter-spacing:.03em;color:var(--ink)}
+.brand-sub{font-size:.78rem;color:var(--muted);padding-left:8px;border-left:1px solid var(--line)}
+.top-right{display:flex;align-items:center;gap:10px}
+.sample-badge{background:var(--soft);color:var(--primary);border:1px solid var(--primary);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.mw-mark{font-size:.75rem;color:#475569;font-weight:700;letter-spacing:.04em}
+.hero{background:linear-gradient(135deg,#1F1F24 0%,#78350F 55%,#D97706 100%);color:#FFFFFF;margin-bottom:22px}
+.dept-chip{display:inline-block;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);color:#FFFFFF;border:1px solid rgba(255,255,255,.28);font-size:.76rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.hero h1{margin:0 0 10px;font-size:clamp(1.38rem,2.7vw,2rem);line-height:1.3;font-weight:800}
+.hero-sub{margin:0 0 16px;font-size:.94rem;opacity:.92;max-width:820px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;opacity:.88}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi-card{background:var(--card);border:1px solid var(--line);padding:16px 18px;box-shadow:0 2px 10px rgba(15,23,42,.04);position:relative}
+.kpi-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.kpi-label{font-size:.78rem;color:var(--muted);font-weight:700}
+.kpi-val{font-size:1.62rem;font-weight:800;color:var(--ink);line-height:1.2}
+.kpi-note{font-size:.76rem;color:var(--muted);margin-top:4px}
+.info-btn{background:var(--soft);color:var(--primary);border:1px solid rgba(0,0,0,.08);width:22px;height:22px;border-radius:50%;font-size:.76rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s}
+.info-btn:hover{transform:scale(1.1);background:var(--primary);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.tab-btn{background:#fff;border:1px solid var(--line);color:var(--muted);font-size:.86rem;font-weight:700;padding:9px 16px;border-radius:10px;cursor:pointer;transition:all .15s}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.card h3{margin:0;font-size:1.08rem;font-weight:800;color:var(--ink)}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--primary);margin-bottom:6px}
+.pill-listed{background:#EEF2FF;color:#1E3A8A}
+.exec-box{background:var(--soft);border-left:4px solid var(--primary);padding:16px 18px;border-radius:10px;margin-bottom:18px}
+.exec-box h4{margin:0 0 6px;font-size:.96rem;color:var(--primary)}
+.exec-box p{margin:0;font-size:.9rem;color:var(--ink)}
+.chart-wrap{position:relative;width:100%;overflow-x:auto}
+.chart-svg{width:100%;height:auto;display:block;min-width:520px}
+.trend-tooltip{position:absolute;pointer-events:none;background:#0F172A;color:#fff;padding:7px 11px;border-radius:8px;font-size:.78rem;font-weight:700;display:none;z-index:20;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.sent-bar{display:flex;height:18px;border-radius:999px;overflow:hidden;margin:12px 0 10px;background:#E2E8F0}
+.sent-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.cep-list{display:flex;flex-direction:column;gap:12px}
+.cep-row{display:grid;grid-template-columns:230px 1fr 126px;gap:12px;align-items:center}
+.cep-name{font-size:.86rem;font-weight:700;color:var(--ink)}
+.bar-track{height:14px;background:#EEF2F6;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .4s ease}
+.cep-val{font-size:.82rem;font-weight:700;color:var(--muted);text-align:right;white-space:nowrap}
+.two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.tag-wall{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag-chip{background:var(--soft);color:var(--primary);padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:700}
+.outlet-list{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.outlet-list li{display:flex;justify-content:space-between;font-size:.85rem;padding:7px 10px;background:#F8FAFC;border-radius:8px}
+.ir-split-grid{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+.donut-svg{width:176px;height:176px;display:block;margin:0 auto}
+.ir-row{margin-bottom:12px}
+.ir-row-head{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;margin-bottom:5px;gap:8px;flex-wrap:wrap}
+.ir-insight{margin:10px 0 0;font-size:.88rem;color:var(--ink);background:#F8FAFC;padding:12px 14px;border-radius:10px;border-left:3px solid var(--primary)}
+.sowhat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sowhat-card{background:#F8FAFC;border:1px solid var(--line);border-radius:14px;padding:16px}
+.sowhat-card h4{margin:6px 0 8px;font-size:.95rem;color:var(--ink)}
+.sowhat-card p{margin:0 0 10px;font-size:.84rem;color:var(--muted)}
+.now-what{background:#fff;border-left:3px solid var(--accent);padding:8px 10px;border-radius:6px;font-size:.81rem;color:var(--ink);font-weight:600}
+.ev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ev-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.ev-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08)}
+.ev-thumb-wrap{position:relative;height:156px;background:linear-gradient(135deg,var(--soft),#F1F5F9);overflow:hidden}
+.ev-thumb{width:100%;height:100%;object-fit:cover;display:block}
+.ev-thumb-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.12em;color:var(--primary);opacity:.55;font-size:.95rem}
+.ev-badge{position:absolute;top:10px;left:10px;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff}
+.sent-pos{background:#16A34A}.sent-neg{background:#DC2626}.sent-neu{background:#475569}
+.ev-body{padding:14px 16px;display:flex;flex-direction:column;flex:1}
+.ev-meta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:6px}
+.ev-title{margin:0 0 6px;font-size:.92rem;line-height:1.45;color:var(--ink)}
+.ev-excerpt{margin:0 0 10px;font-size:.8rem;color:var(--muted);line-height:1.5}
+.ev-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #F1F5F9;font-size:.78rem}
+.ev-metric{color:var(--muted);font-weight:700}
+.ev-link{color:var(--primary);font-weight:800;text-decoration:none}
+.ev-link:hover{text-decoration:underline}
+.action-list{display:flex;flex-direction:column;gap:12px}
+.action-item{display:grid;grid-template-columns:86px 1fr;gap:14px;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.prio{background:var(--primary);color:#fff;font-size:.74rem;font-weight:800;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;height:fit-content}
+.action-item h4{margin:0 0 4px;font-size:.94rem}
+.action-item p{margin:0 0 6px;font-size:.84rem;color:var(--muted)}
+.action-kpi{font-size:.78rem;color:var(--primary);font-weight:700}
+.prompt-card{background:#0F172A;color:#F8FAFC;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.prompt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.prompt-label{font-size:.78rem;font-weight:700;color:#93C5FD}
+.copy-btn{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:5px 12px;font-size:.76rem;font-weight:700;cursor:pointer}
+.copy-btn:hover{opacity:.9}
+.prompt-text{margin:0 0 8px;font-size:.86rem;line-height:1.6;color:#F1F5F9;font-family:inherit;white-space:pre-wrap}
+.prompt-why{margin:0;font-size:.76rem;color:#94A3B8}
+.popover-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.38);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.popover-backdrop.open{display:flex}
+.popover-box{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:20px 22px;box-shadow:0 20px 50px rgba(15,23,42,.25);border-top:4px solid var(--primary)}
+.popover-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.popover-head strong{font-size:.95rem;color:var(--ink)}
+.popover-close{background:#F1F5F9;border:none;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700}
+.popover-body{font-size:.86rem;color:#334155;line-height:1.68;margin:0}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:22px;font-size:.82rem;color:var(--muted)}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px}
+.footer-grid h4{margin:0 0 8px;font-size:.88rem;color:var(--ink)}
+.footer-grid ul{margin:0;padding-left:18px}
+.footer-grid li{margin-bottom:4px}
+.footer-credit{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.hero{border-radius:24px;padding:34px 36px;position:relative;overflow:hidden}.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:240px;height:240px;border-radius:50%;background:#E53935;opacity:.18;pointer-events:none}.kpi-card{border-top:4px solid #D97706;border-radius:18px}
+@media(max-width:860px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .sowhat-grid,.two-col,.ev-grid,.footer-grid,.ir-split-grid{grid-template-columns:1fr}
+  .cep-row{grid-template-columns:1fr;gap:5px}
+  .cep-val{text-align:left}
+}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="container topbar-inner">
-  <div class="brand-block"><div class="brand-dot" aria-hidden="true"></div><div><div class="brand-ja">ポノス株式会社</div><div class="brand-en">PONOS Corporation</div></div></div>
-  <div class="topright"><span class="badge-sample">サンプル</span><span class="mw-mark" aria-label="Meltwater">Meltwater</span></div>
-</div></header>
-<div class="hero"><div class="container">
-  <p class="hero-eyebrow">MELTWATER MCP LIVE INTELLIGENCE REPORT</p>
-  <h1>ポノス株式会社｜過去90日間のメディア＆ソーシャル分析</h1>
-  <p class="hero-sub">『にゃんこ大戦争』のメディア露出とコミュニティの声の90日間分析</p>
-  <div class="hero-meta"><span>分析期間：2026年9月25日〜2026年12月24日（過去90日間）</span><span>対象市場：日本国内（JP）</span><span>総言及数：381,718件（報道 2,828件 ＋ SNS 378,890件）</span></div>
-  <div class="dept-pill">業界 × 想定活用部門：モバイルゲーム・エンタテインメント｜コミュニティ・SNS運用／IPライセンス・商品化／広報・PR部門向け</div>
-</div></div>
-<main class="container">
-  <section class="summary-sec" aria-label="要点">
-    <div class="sec-head"><h2>要点（90日間ヘッドラインKPI）</h2><span class="muted">各カードの ⓘ をクリックすると算出式・検索条件を表示します</span></div>
-    <div class="kpis">
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">メディア報道総数</span><button type="button" class="info-btn" data-info="media" aria-label="メディア報道総数の算出方法">ⓘ</button></div><div class="kpi-val">2,828<small>件</small></div><div class="kpi-note">週次ピーク：2026/10/05週（454件）</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">ソーシャル投稿総数</span><button type="button" class="info-btn" data-info="social" aria-label="ソーシャル投稿総数の算出方法">ⓘ</button></div><div class="kpi-val">378,890<small>件</small></div><div class="kpi-note">週次ピーク：2026/12/07週（140,809件）</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">報道センチメント</span><button type="button" class="info-btn" data-info="msent" aria-label="報道センチメントの算出方法">ⓘ</button></div><div class="kpi-val">5.0<small>% ポジティブ</small></div><div class="kpi-note">中立 94.5% ／ ネガティブ 0.5%</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">SNSセンチメント</span><button type="button" class="info-btn" data-info="ssent" aria-label="SNSセンチメントの算出方法">ⓘ</button></div><div class="kpi-val">15.6<small>% ポジティブ</small></div><div class="kpi-note">中立 80.8% ／ ネガティブ 3.6%</div></div>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-mark">
+      <span class="brand-dot"></span>
+      <span class="brand-word">PONOS</span>
+      <span class="brand-sub">ポノス株式会社</span>
     </div>
-    <p class="peak-note">週次グラフは月曜始まりの週単位で集計しています（最初の週 2026/09/21 は分析開始日 9/25 より前の 9/21 から始まるため一部期間のみ、最終週 2026/12/21 は 12/24 までの集計）。</p>
+    <div class="top-right">
+      <span class="sample-badge">サンプル</span>
+      <span class="mw-mark">Meltwater MCP Intelligence</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="dept-chip">マーケティング・IPコラボ・コミュニティ運営部門向け</span>
+    <h1>ポノス『にゃんこ大戦争』14周年爆発＆コミュニティ健全性レポート</h1>
+    <p class="hero-sub">42.6万件の超大型ファン熱量を分析。14周年キャンペーンの拡散構造と、公式が今すぐ対策すべき「代行」ノイズの検知結果を提示します。</p>
+    <div class="hero-meta">
+      <span>分析期間：2026年9月25日〜12月24日（90日間）</span>
+      <span>対象言語：日本語（国内報道・SNS）</span>
+      <span>業界：モバイルゲーム・エンタテインメント</span>
+      
+    </div>
   </section>
-  <div class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="media">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="social">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcp">3. MCP活用＆年明けアクション</button>
+
+  <section class="kpi-grid" aria-label="主要KPI">
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">90日間 総言及数</span>
+        <button type="button" class="info-btn" data-info="【総言及数の算出根拠】Meltwater一般インデックスにて2026年9月25日〜12月24日（90日間）・日本語（ja）で貴社関連クエリに一致した全ドキュメント件数。metrics.count = 426,209件（週次バケット合計：426,209件）。" aria-label="総言及数の算出根拠">ⓘ</button>
+      </div>
+      <div class="kpi-val">426,209<span style="font-size:.9rem;font-weight:600"> 件</span></div>
+      <div class="kpi-note">週平均 30,444件（全14週）</div>
     </div>
-    <section id="tab-media" class="tab-panel active" role="tabpanel">
-      <div class="grid-2">
-        <div class="card"><h3>週次報道ボリューム推移（90日間）</h3><div class="chart-box"><svg id="media-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次報道ボリューム推移"></svg><div id="media-tip" class="chart-tip"></div></div></div>
-        <div class="card"><h3>報道センチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:5.0%"></div><div class="sent-seg-neu" style="width:94.5%"></div><div class="sent-seg-neg" style="width:0.5%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 5.0%（140件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 94.5%（2,673件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 0.5%（15件）</span></div><div class="sent-note">構成比は感情判定済み2,828件を分母に算出。</div><h3 style="margin-top:20px">主要掲載メディア（上位）</h3><div class="bar-row"><div class="bar-label" title="Yahoo!ニュース Japan">Yahoo!ニュース Japan</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">188件</div></div><div class="bar-row"><div class="bar-label" title="smt.docomo.ne.jp">smt.docomo.ne.jp</div><div class="bar-track"><div class="bar-fill" style="width:87.8%"></div></div><div class="bar-val">165件</div></div><div class="bar-row"><div class="bar-label" title="Carview!">Carview!</div><div class="bar-track"><div class="bar-fill" style="width:56.9%"></div></div><div class="bar-val">107件</div></div><div class="bar-row"><div class="bar-label" title="Autosports Web">Autosports Web</div><div class="bar-track"><div class="bar-fill" style="width:50.0%"></div></div><div class="bar-val">94件</div></div><div class="bar-row"><div class="bar-label" title="Mixi ニュース">Mixi ニュース</div><div class="bar-track"><div class="bar-fill" style="width:49.5%"></div></div><div class="bar-val">93件</div></div><div class="bar-row"><div class="bar-label" title="Infoseekニュース">Infoseekニュース</div><div class="bar-track"><div class="bar-fill" style="width:43.6%"></div></div><div class="bar-val">82件</div></div><div class="bar-row"><div class="bar-label" title="Excite エキサイト">Excite エキサイト</div><div class="bar-track"><div class="bar-fill" style="width:41.0%"></div></div><div class="bar-val">77件</div></div></div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">最大ピーク週</span>
+        <button type="button" class="info-btn" data-info="【ピーク週の算出根拠】90日間の週次推移バケット（全14週）のうち最大件数を記録した週。2026/12/07週＝144,189件（週平均 30,444件に対し約4.7倍）。" aria-label="最大ピーク週の算出根拠">ⓘ</button>
       </div>
-      <div class="card" style="margin-top:18px"><h3>メディア報道の主要インサイト（業界・企業トピック・活用部門の視点）</h3><ul class="takeaways"><li>報道は90日間で2,828件。週次ピークは10/5週の454件でした。12月は商品化・リアルイベントの報道が中心で、『ガシャポン『にゃんこ大戦争』スイングコレクション第8弾』（12月16日・19日）、『『にゃんこ大戦争』ポップアップショップが、SHIBUYA TSUTAYA6階 IP書店 に登場！』（12月18日）、攻略本の最新刊発売（12月21日）が報じられています。</li><li>地域連携では『「にゃんこ大戦争」コラボ桶当たるキャンペーンを京都府内銭湯で開催 子供の銭湯利用促進』（12月22日）、グッズでは『にゃんこ大戦争「ネコカメラマン」がぬいぐるみに』（12月11日）が取り上げられました。</li><li>報道センチメントはポジティブ5.0%・中立94.5%・ネガティブ0.5%。掲載上位はYahoo!ニュース（188件）、docomoニュース（165件）です。</li></ul></div>
-      <details class="evidence-toggle"><summary>根拠と事例を見る（対象企業に関する実収録ニュース記事 5件）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-22</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">「にゃんこ大戦争」コラボ桶当たるキャンペーンを京都府内銭湯で開催 子供の銭湯利用促進</h4><p class="ev-excerpt">京都府公衆浴場業生活衛生同業組合は銭湯を利用した小学生以下の子供を対象に、抽選でオリジナル洗面おけが当たるキャンペーンを始めた。8月から始まった人気スマホゲームとのコラボ事業の一環で、子供の銭湯利用を促す狙いがある。 同組合は今年4月から子供たちが京都の銭湯文化に触れる機会をつくろうと、小学生以下の入浴料金を無料化。8…</p><a href="https://news.yahoo.co.jp/articles/6ec889116369eb9ee2747b0a71625153a84e994b" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-19</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">ガシャポン『にゃんこ大戦争』スイングコレクション第8弾！ダブルチャーム仕様の「運命の子フォノ」や「かぐやひめ」など全6種</h4><p class="ev-excerpt">バンダイは、ガシャポン「にゃんこ大戦争 スイングコレクション08」を12月第4週より発売します。 ◆『にゃんこ大戦争』スイングコレクション第8弾！ 本商品は、タワーディフェンスゲーム『にゃんこ大戦争』のスイングコレクション第8弾。ダブルチャーム仕様の「運命の子フォノ」をはじめ、「かぐやひめ」「ネコキノコ」「ネコ魔剣士」…</p><a href="https://news.yahoo.co.jp/articles/1a71b62db65372c2b68d72c8962c550f9ba1cd16" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-21</span><span class="ev-src">ORICON NEWS</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">ついに宇宙編大攻略！ 人気シリーズ最新刊『にゃんこ大戦争 バトル必勝虎の巻 3缶目』が本日12月21日発売。特別付録は敵の強さがバッチリわかる『敵キャラ図鑑ミニ3』</h4><p class="ev-excerpt">株式会社KADOKAWA Game Linkage（KADOKAWAグループ） 株式会社KADOKAWA Game Linkage（本社：東京都文京区、代表取締役社長：豊島 秀介）は、『にゃんこ大戦争 バトル必勝虎の巻 3缶目』を、2026年12月21日（月）に刊行いたしました。 大人気『にゃんこ大戦争』の攻略ムック「…</p><a href="https://www.oricon.co.jp/pressrelease/3144838/" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-18</span><span class="ev-src">ORICON NEWS</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">『にゃんこ大戦争』ポップアップショップが、SHIBUYA TSUTAYA6階 IP書店 に登場！</h4><p class="ev-excerpt">～新規描き起こしイラストを使用したグッズや会場限定ノベルティもご用意～ ポノス株式会社（本社：京都府京都市、代表取締役：辻子依旦、以下「ポノス」）は、スマートフォン向けゲームアプリ『にゃんこ大戦争』のポップアップショップを、2027年1月5日（火）から1月21日（木）まで、SHIBUYA TSUTAYA IP書店にて開…</p><a href="https://beauty.oricon.co.jp/pressrelease/3141297/" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-11</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">にゃんこ大戦争「ネコカメラマン」がぬいぐるみに</h4><p class="ev-excerpt">ポノス株式会社は、ゲーム『にゃんこ大戦争』のキャラクター「ネコカメラマン」のぬいぐるみを直販サイトで12月11日（金）に発売した。価格は3,520円。 『にゃんこ大戦争』は、個性的な「にゃんこ」たちを出撃させ、敵の城を攻め落とすタワーディフェンスゲーム。 ネコカメラマンは、レアキャラクター「ねこ人魚」の最終形態（第3形…</p><a href="https://news.yahoo.co.jp/articles/b14fc324a1edd1889276f0a8da9d63dc0b2942e6" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article></div></details>
-    </section>
-    <section id="tab-social" class="tab-panel" role="tabpanel">
-      <div class="grid-2">
-        <div class="card"><h3>週次ソーシャル投稿推移（90日間）</h3><div class="chart-box"><svg id="social-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次ソーシャル投稿推移"></svg><div id="social-tip" class="chart-tip"></div></div></div>
-        <div class="card"><h3>ソーシャルセンチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:15.6%"></div><div class="sent-seg-neu" style="width:80.8%"></div><div class="sent-seg-neg" style="width:3.6%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 15.6%（59,081件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 80.8%（306,146件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 3.6%（13,662件）</span></div><div class="sent-note">構成比は感情判定済み378,889件を分母に算出（判定なし unknown 1件は分母から除外）。</div><h3 style="margin-top:20px">プラットフォーム別内訳</h3><div class="bar-row"><div class="bar-label" title="X（旧Twitter）">X（旧Twitter）</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:100.0%"></div></div><div class="bar-val">365,921件（96.6%）</div></div><div class="bar-row"><div class="bar-label" title="YouTube">YouTube</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:2.0%"></div></div><div class="bar-val">7,353件（1.9%）</div></div><div class="bar-row"><div class="bar-label" title="掲示板・Q&amp;A">掲示板・Q&amp;A</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:1.3%"></div></div><div class="bar-val">4,841件（1.3%）</div></div><div class="bar-row"><div class="bar-label" title="Bluesky">Bluesky</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.1%"></div></div><div class="bar-val">456件（0.1%）</div></div><div class="bar-row"><div class="bar-label" title="Instagram">Instagram</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.0%"></div></div><div class="bar-val">159件（0.0%）</div></div><div class="bar-row"><div class="bar-label" title="ブログ">ブログ</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.0%"></div></div><div class="bar-val">157件（0.0%）</div></div><div class="bar-row"><div class="bar-label" title="Reddit">Reddit</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.0%"></div></div><div class="bar-val">3件（0.0%）</div></div></div>
+      <div class="kpi-val">12/7<span style="font-size:.9rem;font-weight:600"> 週</span></div>
+      <div class="kpi-note">144,189件（週平均の約4.7倍）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">ポジティブ比率</span>
+        <button type="button" class="info-btn" data-info="【ポジティブ比率の算出根拠】センチメント判定済みドキュメント 426,209件を分母（未判定 0件を除外）として算出。ポジティブ 64,437件 ÷ 426,209件 ＝ 15.1%（ニュートラル 81.2%／ネガティブ 3.7%、合計100.0%）。" aria-label="ポジティブ比率の算出根拠">ⓘ</button>
       </div>
-      <div class="card" style="margin-top:18px"><h3>ソーシャルリスニングの主要インサイト（業界・企業トピック・活用部門の視点）</h3><ul class="takeaways"><li>ソーシャルは90日間で378,890件と非常に多く、X（旧Twitter）が96.6%、YouTubeが1.9%です。週次ピークは12/7週の140,809件と突出しています。</li><li>掲示板では『誰を60レベにするか迷ってます』『現状最強の速攻編成ってどんな編成なのでしょうか？』『ネコ法師が妨害として強いと聞きました』など、育成・編成に関するプレイヤー同士の相談が大半を占めます。機種変更後にキャラクターがいなくなったというアカウント関連の相談も見られます。</li><li>センチメントはポジティブ15.6%・中立80.8%・ネガティブ3.6%と健全です。相談内容は攻略情報やゲーム内サポートのFAQ改善に直結する素材になります。</li></ul></div>
-      <details class="evidence-toggle"><summary>根拠と事例を見る（対象企業に関する実収録ソーシャル投稿 5件・個人は匿名化済）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-24</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">にゃんこ大戦争で誰を60レベにするか迷ってます。\r\n候補\r\nにゃんま、シラス、サンディア、クウ、グレーフォックス、ギガパルド、グランドン、黒フォノウ、白ルーノス。\r\n今60レベのキャラ\nグラヴィティ、かさじぞう、かぐや姫、カイ\r\nです。</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13333654488" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-21</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">にゃんこ大戦争の現状最強の速攻編成ってどんな編成なのでしょうか？調べても出てこないので教えてください。\n</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q14333608474" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-19</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">にゃんこ大戦争\r\n初心者ですが、ネコ法師が妨害として強いと聞きました\r\n生き残りや天使妨害の本能って解放するべきですか？カンカンに使ったので多分超極来るまでは本能解放できないと思いますが\n</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10333558775" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-19</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">にゃんこ大戦争についてです。超ネコ祭で白ルーノを入手したのですが、機種変更の手続き後、アカウントを確認したら白ルーノがいなくなっていました。猫缶も消費されておらず、引いてないことになっていたようです。\nそのことを火曜日に問い合わせたのですが、土曜日現在返信がありません。普通におかしくないですか？これ</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12333558787" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-18</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">にゃんこ大戦争の質問です!\r\nここがほんとに勝てません。壁3、超特急、にゃんでやねん、ハッカーでやってるんですが古代わんこを倒すのに手こずりハッカーが溜まりません。攻略の仕方を教えて頂きたいです！\n</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q14333541134" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article></div></details>
+      <div class="kpi-val" style="color:#15803D">15.1%</div>
+      <div class="kpi-note">64,437件（判定済 426,209件中）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">ネガティブ比率</span>
+        <button type="button" class="info-btn" data-info="【ネガティブ比率の算出根拠】判定済み 426,209件を分母（未判定 0件を除外）。ネガティブ 15,769件 ÷ 426,209件 ＝ 3.7%。リスク・CX摩擦の早期検知指標として活用します。" aria-label="ネガティブ比率の算出根拠">ⓘ</button>
+      </div>
+      <div class="kpi-val" style="color:var(--ink)">3.7%</div>
+      <div class="kpi-note">15,769件（ニュートラル 81.2%）</div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-0">14周年熱量サマリー</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-1">ファンCEP＆タグ構造</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-2">注目報道＆バズ投稿</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-3">Q1施策＆MCPプロンプト</button>
+  </nav>
+
+  <!-- TAB 0: Overview & Trend -->
+  <div id="tab-0" class="tab-panel active" role="tabpanel">
+    <div class="exec-box">
+      <h4>エグゼクティブ要約：42.6万件・12月7日週に14.4万件の爆発的ピーク、同時に「#にゃんこ大戦争代行」2.1万件の保護課題を検知</h4>
+      <p>90日間で426,209件の圧倒的言及を獲得し、12月7日週には『にゃんこ大戦争』14周年キャンペーン（1400ネコカン配布等）で144,189件（週平均比4.7倍）の特大ピークを記録しました。1億2,000万DL突破のビジネス記事も高評価で、ネガティブ比率はわずか3.7%。一方でハッシュタグ分析により、非公式の不正サービス系タグ「#にゃんこ大戦争代行」が20,968件（全体3位）を占めている実態が浮き彫りになり、コミュニティ保護と純粋UGC計測の重要性が明確になりました。</p>
+    </div>
+
+    
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">週次ボリューム推移</span>
+          <h3>90日間の話題量トレンドとスパイク要因</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【ピーク週の算出根拠】90日間の週次推移バケット（全14週）のうち最大件数を記録した週。2026/12/07週＝144,189件（週平均 30,444件に対し約4.7倍）。" aria-label="週次推移の算出根拠">ⓘ</button>
+      </div>
+      <div class="chart-wrap">
+        <div class="trend-tooltip" id="trendTip"></div>
+        
+<svg viewBox="0 0 760 260" class="chart-svg" role="img" aria-label="週次言及推移グラフ">
+  <defs>
+    <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <line x1="56" y1="218" x2="736" y2="218" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="222" text-anchor="end" font-size="10.5" fill="#64748B">0</text><line x1="56" y1="170.5" x2="736" y2="170.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="174.5" text-anchor="end" font-size="10.5" fill="#64748B">36,047</text><line x1="56" y1="123" x2="736" y2="123" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="127" text-anchor="end" font-size="10.5" fill="#64748B">72,095</text><line x1="56" y1="75.5" x2="736" y2="75.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="79.5" text-anchor="end" font-size="10.5" fill="#64748B">108,142</text><line x1="56" y1="28" x2="736" y2="28" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="32" text-anchor="end" font-size="10.5" fill="#64748B">144,189</text>
+  <path d="M56,210.6 L108.3,194.5 L160.6,192.8 L212.9,197.3 L265.2,196 L317.5,195 L369.8,186.8 L422.2,183.6 L474.5,188.3 L526.8,178.6 L579.1,180.9 L631.4,28 L683.7,165.3 L736,192.6 L736,218 L56,218 Z" fill="url(#trendGrad)"/>
+  <path d="M56,210.6 L108.3,194.5 L160.6,192.8 L212.9,197.3 L265.2,196 L317.5,195 L369.8,186.8 L422.2,183.6 L474.5,188.3 L526.8,178.6 L579.1,180.9 L631.4,28 L683.7,165.3 L736,192.6" fill="none" stroke="#D97706" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  
+    <g class="trend-pt" data-week="2026/09/21週" data-count="5,590">
+      <circle cx="56" cy="210.6" r="4" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      
+      <text x="56" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">9/21</text>
+    </g>
+    <g class="trend-pt" data-week="2026/09/28週" data-count="17,827">
+      <circle cx="108.3" cy="194.5" r="4" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/10/05週" data-count="19,156">
+      <circle cx="160.6" cy="192.8" r="4" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      
+      <text x="160.6" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">10/5</text>
+    </g>
+    <g class="trend-pt" data-week="2026/10/12週" data-count="15,732">
+      <circle cx="212.9" cy="197.3" r="4" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/10/19週" data-count="16,675">
+      <circle cx="265.2" cy="196" r="4" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      
+      <text x="265.2" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">10/19</text>
+    </g>
+    <g class="trend-pt" data-week="2026/10/26週" data-count="17,448">
+      <circle cx="317.5" cy="195" r="4" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/02週" data-count="23,661">
+      <circle cx="369.8" cy="186.8" r="4" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      
+      <text x="369.8" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/2</text>
+    </g>
+    <g class="trend-pt" data-week="2026/11/09週" data-count="26,095">
+      <circle cx="422.2" cy="183.6" r="4" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/16週" data-count="22,533">
+      <circle cx="474.5" cy="188.3" r="4" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      
+      <text x="474.5" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/16</text>
+    </g>
+    <g class="trend-pt" data-week="2026/11/23週" data-count="29,916">
+      <circle cx="526.8" cy="178.6" r="4" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/30週" data-count="28,138">
+      <circle cx="579.1" cy="180.9" r="4" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      
+      <text x="579.1" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/30</text>
+    </g>
+    <g class="trend-pt" data-week="2026/12/07週" data-count="144,189">
+      <circle cx="631.4" cy="28" r="6" fill="#E53935" stroke="#fff" stroke-width="2"/>
+      <rect x="579.4" y="4" width="108" height="22" rx="6" fill="#1F1F24"/>
+      <text x="633.4" y="19" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">ピーク 144,189件</text>
+      <text x="631.4" y="246" text-anchor="middle" font-size="10.5" fill="#D97706" font-weight="700">12/7</text>
+    </g>
+    <g class="trend-pt" data-week="2026/12/14週" data-count="39,964">
+      <circle cx="683.7" cy="165.3" r="4" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      
+      <text x="683.7" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">12/14</text>
+    </g>
+    <g class="trend-pt" data-week="2026/12/21週" data-count="19,285">
+      <circle cx="736" cy="192.6" r="4" fill="#D97706" stroke="#fff" stroke-width="2"/>
+      
+      <text x="736" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">12/21</text>
+    </g>
+</svg>
+      </div>
+      <div style="margin-top:16px">
+        <div class="card-head" style="margin-bottom:4px">
+          <strong style="font-size:.88rem">センチメント構成（判定済 426,209件／未判定 0件除外）</strong>
+          <button type="button" class="info-btn" data-info="【ポジティブ比率の算出根拠】センチメント判定済みドキュメント 426,209件を分母（未判定 0件を除外）として算出。ポジティブ 64,437件 ÷ 426,209件 ＝ 15.1%（ニュートラル 81.2%／ネガティブ 3.7%、合計100.0%）。" aria-label="センチメント構成の算出根拠">ⓘ</button>
+        </div>
+        <div class="sent-bar" aria-label="センチメント比率バー">
+          <div style="width:15.1%;background:#16A34A" title="ポジティブ 15.1%"></div>
+          <div style="width:81.2%;background:#94A3B8" title="ニュートラル 81.2%"></div>
+          <div style="width:3.7%;background:#DC2626" title="ネガティブ 3.7%"></div>
+        </div>
+        <div class="sent-legend">
+          <span><span class="dot" style="background:#16A34A"></span>ポジティブ 15.1%（64,437件）</span>
+          <span><span class="dot" style="background:#94A3B8"></span>ニュートラル 81.2%（346,003件）</span>
+          <span><span class="dot" style="background:#DC2626"></span>ネガティブ 3.7%（15,769件）</span>
+        </div>
+      </div>
     </section>
-    <section id="tab-mcp" class="tab-panel" role="tabpanel">
-      <div class="card" style="margin-bottom:18px"><h3>想定活用部門別・Q1活用ポイント</h3><div class="dept-grid"><div class="dept-card"><div class="dept-name">コミュニティ・SNS運用</div><p>育成・編成・アカウントに関するプレイヤーの相談を分類し、公式の攻略情報やFAQ、問い合わせ導線の改善に活かす。</p></div><div class="dept-card"><div class="dept-name">IPライセンス・商品化</div><p>ガシャポン、ぬいぐるみ、攻略本、ポップアップショップなど商品化・リアル展開の報道露出を施策別に比較する。</p></div><div class="dept-card"><div class="dept-name">広報・PR</div><p>京都府内銭湯とのコラボなど地域連携施策の報道露出を把握し、地域・自治体向けの発信事例として整理する。</p></div></div></div>
-      <div class="card" style="margin-bottom:18px"><h3>Claude / ChatGPT × Meltwater MCP でそのまま聞ける部門別の質問</h3><p style="margin:0 0 16px;font-size:13px;color:var(--mid)">Meltwater MCP を連携すると、以下のような自然言語の質問に対して、最新の報道・SNS実データに基づいた根拠付きレポートを数秒で生成できます。部門ごとの関心に合わせてご利用ください。</p><div class="mcp-grid"><div class="mcp-card"><div class="mcp-dept">【コミュニティ・SNS運用向け】</div><div class="mcp-num">活用プロンプト 1</div><p class="mcp-text" id="mcp-q-1">過去90日の掲示板・SNSで「にゃんこ大戦争」について投稿された相談を、育成・編成・アカウント・不具合などのカテゴリに分けて多い順に教えて</p><button type="button" class="copy-btn" data-copy="mcp-q-1">コピー</button></div><div class="mcp-card"><div class="mcp-dept">【IPライセンス・商品化向け】</div><div class="mcp-num">活用プロンプト 2</div><p class="mcp-text" id="mcp-q-2">過去90日の「にゃんこ大戦争」の商品化・ポップアップショップ・コラボ商品に関する報道を一覧にし、露出媒体を比較して</p><button type="button" class="copy-btn" data-copy="mcp-q-2">コピー</button></div><div class="mcp-card"><div class="mcp-dept">【広報・PR向け】</div><div class="mcp-num">活用プロンプト 3</div><p class="mcp-text" id="mcp-q-3">「にゃんこ大戦争」と京都府内銭湯のコラボキャンペーンに関する報道とSNSの反応を教えて</p><button type="button" class="copy-btn" data-copy="mcp-q-3">コピー</button></div></div></div>
-      <div class="card"><h3>今後の注目点（2027年Q1に向けたモニタリング指針）</h3><ul class="takeaways"><li>大型アップデート・イベント時期のSNS投稿量と相談内容の変化</li><li>商品化・リアルイベントの報道露出</li><li>アカウント・データ引き継ぎに関する問い合わせの傾向</li></ul></div>
-      <div class="method-box"><strong style="color:var(--ink)">調査方法と出典</strong><br>データ：Meltwater（Meltwater MCP 経由で取得・集計）<br>対象期間：2026年9月25日〜2026年12月24日（過去90日間） ／ 対象エリア：日本国内（JP）<br>検索クエリ：<code>(&quot;ポノス&quot; OR &quot;PONOS&quot; OR &quot;にゃんこ大戦争&quot;)</code><br>センチメント構成比は感情判定済み件数を分母としています。根拠事例は、対象企業・ブランドを主題とする記事・投稿を選定しています。<br>※本ページは公開メディア記事および公開ソーシャル投稿をもとに集計したサンプルレポートです。個人アカウントは「一般ユーザー」として匿名化しています。</div>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">So What + Now What</span>
+          <h3>データから浮かび上がる3つの戦略インサイト</h3>
+        </div>
+      </div>
+      <div class="sowhat-grid">
+        
+          <div class="sowhat-card">
+            <span class="pill">周年爆発力</span>
+            <h4>14周年キャンペーン（16.0万件）＋動画・CM（13.6万件）の二段ロケット</h4>
+            <p>公式Xの14周年投稿が187,992エンゲージメントを記録。さらに「にゃんこ大戦争ってどんなゲーム？」系UGC（40,319エンゲージメント）やYouTube Shortsが休眠復帰・新規獲得を後押ししています。</p>
+            <div class="now-what">次の一手：14周年で復帰・新規流入したプレイヤーに対し、1〜2月のQ1定着イベント（初心者攻略Shorts＋限定ガチャ）を連続投下。</div>
+          </div>
+          <div class="sowhat-card">
+            <span class="pill">ブランド保護</span>
+            <h4>「#にゃんこ大戦争代行」20,968件の不正系ノイズを定量検知</h4>
+            <p>上位ハッシュタグ3位に非公式代行タグがランクイン。若年層プレイヤーのアカウント被害リスクに加え、SNS上の純粋なファン熱量計測を歪める要因となっています。</p>
+            <div class="now-what">次の一手：Meltwaterで代行・チート関連タグを常時監視・除外フィルタ化し、公式からの注意喚起強化とプラットフォーム通報の優先順位付けに活用。</div>
+          </div>
+          <div class="sowhat-card">
+            <span class="pill">IP＆多角展開</span>
+            <h4>1億2,000万DL突破の「ローカルの濃さ」＋モータースポーツ露出</h4>
+            <p>Web報道では世界的ロングセラーの秘訣を紐解くビジネス記事やPONOS RACINGのモータースポーツ参戦記事がブランド格上げに貢献しています。</p>
+            <div class="now-what">次の一手：ゲーム専門メディアだけでなく、ビジネス・マーケティング媒体向けに「14年愛されるIP運営論」の広報露出を継続設計。</div>
+          </div>
+      </div>
     </section>
   </div>
-</main>
-<div id="popover-backdrop" class="popover-backdrop" role="dialog" aria-modal="true" aria-labelledby="popover-title"><div class="popover-card"><div class="popover-head"><h4 id="popover-title">指標の算出方法</h4><button type="button" class="popover-close" id="popover-close" aria-label="閉じる">×</button></div><div class="popover-body" id="popover-body"></div></div></div>
-<footer><div class="container foot-inner"><span>データ：Meltwater（2026年9月25日〜2026年12月24日（過去90日間））</span><span>ポノス株式会社 向けサンプルレポート</span></div></footer>
-<script>var REPORT_DATA = {"mediaDates": [{"date": "2026-09-21", "count": 4}, {"date": "2026-09-28", "count": 229}, {"date": "2026-10-05", "count": 454}, {"date": "2026-10-12", "count": 152}, {"date": "2026-10-19", "count": 120}, {"date": "2026-10-26", "count": 125}, {"date": "2026-11-02", "count": 365}, {"date": "2026-11-09", "count": 132}, {"date": "2026-11-16", "count": 339}, {"date": "2026-11-23", "count": 306}, {"date": "2026-11-30", "count": 246}, {"date": "2026-12-07", "count": 179}, {"date": "2026-12-14", "count": 134}, {"date": "2026-12-21", "count": 43}], "socialDates": [{"date": "2026-09-21", "count": 4292}, {"date": "2026-09-28", "count": 14664}, {"date": "2026-10-05", "count": 15019}, {"date": "2026-10-12", "count": 12628}, {"date": "2026-10-19", "count": 12992}, {"date": "2026-10-26", "count": 13376}, {"date": "2026-11-02", "count": 20285}, {"date": "2026-11-09", "count": 21530}, {"date": "2026-11-16", "count": 18952}, {"date": "2026-11-23", "count": 25760}, {"date": "2026-11-30", "count": 24976}, {"date": "2026-12-07", "count": 140809}, {"date": "2026-12-14", "count": 36694}, {"date": "2026-12-21", "count": 16913}], "primary": "#FF6B00", "accent": "#FFB800", "infos": {"media": "算出方法：Meltwater ニュース・メディア収録記事のうち、対象クエリに一致する90日間の記事総数（doc count）＝ 2,828件。\n週次の合計 2,828件と一致。\n週次ピーク：2026/10/05週 454件（週次バケットの最大値）\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"ポノス\" OR \"PONOS\" OR \"にゃんこ大戦争\")", "social": "算出方法：X（旧Twitter）・Instagram・YouTube・掲示板・ブログ・口コミ等ソーシャル媒体における90日間の投稿総数（doc count）＝ 378,890件。\n週次の合計 378,890件と一致。\n週次ピーク：2026/12/07週 140,809件（週次バケットの最大値）\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"ポノス\" OR \"PONOS\" OR \"にゃんこ大戦争\")", "msent": "算出方法：ニュース記事に対するMeltwater AI感情判定の構成比。\nポジティブ 140件 ÷ 2,828件 ＝ 5.0%\n中立 2,673件 ÷ 2,828件 ＝ 94.5%\nネガティブ 15件 ÷ 2,828件 ＝ 0.5%\n分母：感情判定済み件数 2,828件 ＝ 総数 2,828件\n式：各感情件数 ÷ 感情判定済み件数 × 100（小数第2位を四捨五入。合計が100.0%になるよう最大剰余法で調整）", "ssent": "算出方法：ソーシャル投稿に対するMeltwater AI感情判定の構成比。\nポジティブ 59,081件 ÷ 378,889件 ＝ 15.6%\n中立 306,146件 ÷ 378,889件 ＝ 80.8%\nネガティブ 13,662件 ÷ 378,889件 ＝ 3.6%\n分母：感情判定済み件数 378,889件 ＝ 総数 378,890件 − 判定なし（unknown）1件\n式：各感情件数 ÷ 感情判定済み件数 × 100（小数第2位を四捨五入。合計が100.0%になるよう最大剰余法で調整）"}};
-function mdLabel(iso) { var p = String(iso).slice(0, 10).split('-'); return String(Number(p[1])) + '/' + String(Number(p[2])); }
-function weekLabel(iso) { return String(iso).slice(0, 10).replace(/-/g, '/') + '週'; }
-function renderChart(svgId, tipId, series, color) {
-  var svg = document.getElementById(svgId);
-  var tip = document.getElementById(tipId);
-  if (!svg || !series || !series.length) return;
-  var W = 600, H = 220, padL = 48, padR = 16, padT = 20, padB = 36;
-  var plotW = W - padL - padR, plotH = H - padT - padB;
-  var maxVal = Math.max.apply(null, series.map(function(d){ return d.count; }).concat([1]));
-  var stepX = series.length > 1 ? plotW / (series.length - 1) : plotW;
-  var out = '';
-  for (var i = 0; i <= 4; i++) {
-    var y = padT + (plotH * i) / 4;
-    var v = Math.round(maxVal * (1 - i / 4));
-    out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-width="1"/>';
-    out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748B">' + v.toLocaleString() + '</text>';
-  }
-  var pts = series.map(function(d, idx) {
-    return { x: padL + idx * stepX, y: padT + plotH - (d.count / maxVal) * plotH, date: d.date, count: d.count };
+
+  <!-- TAB 1: CEP / Category SOV & Stock/IR -->
+  <div id="tab-1" class="tab-panel" role="tabpanel">
+    
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">CEP・会話カテゴリ別 Share of Voice</span>
+          <h3>どの文脈・購買起点（CEP）で語られているか</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【CEP・会話カテゴリSOVの算出根拠】全体コーパス（426,209件）に対し、貴社・業界特有の6つの会話テーマ（Category Entry Points）をカスタムファセットで集計。複数テーマにまたがる投稿は各テーマで重複計上されるため、棒グラフ上の構成比は6カテゴリ延べ件数（348,751件）に対するシェア、カッコ内は全体比を示しています。媒体種別（X対ニュース等）のSOVは除外しています。" aria-label="CEP別SOVの算出根拠">ⓘ</button>
+      </div>
+      <div class="cep-list">
+        
+          <div class="cep-row">
+            <div class="cep-name">周年イベント・記念キャンペーン</div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#D97706"></div></div>
+            <div class="cep-val">160,053件（45.9%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">CM・動画・クリエイター発信</div>
+            <div class="bar-track"><div class="bar-fill" style="width:85%;background:#1F1F24"></div></div>
+            <div class="cep-val">136,268件（39.1%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">ガチャ・新キャラ・攻略反応</div>
+            <div class="bar-track"><div class="bar-fill" style="width:17%;background:#E53935"></div></div>
+            <div class="cep-val">26,797件（7.7%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">グッズ・リアルイベント・ポップアップ</div>
+            <div class="bar-track"><div class="bar-fill" style="width:8%;background:#64748B"></div></div>
+            <div class="cep-val">12,771件（3.7%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">IPコラボ（アニメ・ゲーム等）</div>
+            <div class="bar-track"><div class="bar-fill" style="width:7%;background:#64748B"></div></div>
+            <div class="cep-val">11,768件（3.4%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">不具合・バランス・運営CX</div>
+            <div class="bar-track"><div class="bar-fill" style="width:4%;background:#64748B"></div></div>
+            <div class="cep-val">1,094件（0.3%）</div>
+          </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill">注目ハッシュタグ</span>
+            <h3>SNS上で拡散を牽引した主要タグ</h3>
+          </div>
+        </div>
+        <div class="tag-wall">
+          <span class="tag-chip">#にゃんこ大戦争 <small>(323,367)</small></span><span class="tag-chip">#14周年 <small>(127,224)</small></span><span class="tag-chip">#にゃんこ大戦争代行 <small>(20,968)</small></span><span class="tag-chip">#thebattlecats <small>(18,010)</small></span><span class="tag-chip">#battlecats <small>(11,329)</small></span><span class="tag-chip">#にゃんこ大戦争14周年 <small>(11,008)</small></span><span class="tag-chip">#にゃんこ民と繋がりたい <small>(9,276)</small></span><span class="tag-chip">#にゃんこ大商店 <small>(6,139)</small></span>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill">主要掲載メディア</span>
+            <h3>露出を牽引した上位ニュース媒体</h3>
+          </div>
+        </div>
+        <ul class="outlet-list">
+          <li><span>Yahoo!ニュース Japan</span><strong>187件</strong></li><li><span>smt.docomo.ne.jp</span><strong>165件</strong></li><li><span>Carview!</span><strong>107件</strong></li><li><span>Autosports Web</span><strong>94件</strong></li><li><span>Mixi ニュース</span><strong>93件</strong></li><li><span>Infoseekニュース</span><strong>82件</strong></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- TAB 2: Featured News & Social Evidence -->
+  <div id="tab-2" class="tab-panel" role="tabpanel">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">主要Web報道（クリックで原典記事へ）</span>
+          <h3>期間中の注目ニュース・メディア掲載</h3>
+        </div>
+      </div>
+      <div class="ev-grid">
+        
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260929-00958532-toyo-000-1-view.jpg?exp=10800" alt="懐かしのアプリゲーム「にゃんこ大戦争」が“1億2000万DL突破”の本質 世界で" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/29</span>
+        </div>
+        <h4 class="ev-title">懐かしのアプリゲーム「にゃんこ大戦争」が“1億2000万DL突破”の本質 世界で愛される「ローカルの濃さ」とは？</h4>
+        <p class="ev-excerpt">日本的世界観を持つ『にゃんこ大戦争』はどうやって海外に大きな市場を育ててきたのか （写真：shimi／PIXTA） 『にゃんこ大戦争』は2026年9月、シリーズ累計1億2000万ダウンロードを突破した。12年の配信開始から14年近くが過ぎ、同年5月の取材時点で…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/a8d464ae0548fe0fb59726da39d9d6a41581a4fb" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261005-01359290-rcg-000-6-view.jpg?exp=10800" alt="オートポリス戦のエントリーリスト発表。フルウエイトの3時間レースに2クラス43台" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/05</span>
+        </div>
+        <h4 class="ev-title">オートポリス戦のエントリーリスト発表。フルウエイトの3時間レースに2クラス43台が参戦、計12台に第3ドライバー登録</h4>
+        <p class="ev-excerpt">10月5日、スーパーGTは10月17～18日に大分県のオートポリスで開催される2026年第7戦『AUTOPOLIS GT 3Hours RACE』のエントリーリストを発表した。GT500クラス14台、GT300クラス29台の計43台が名を連ねている。 9月のS…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/5d07c1d42e466da0757d5c1106ca701830f02f61" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261007-01359606-rcg-000-2-view.jpg?exp=10800" alt="欧州開催＆ハイパーカー登場の2026／27年アジアン・ル・マンのエントリーが発表" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/06</span>
+        </div>
+        <h4 class="ev-title">欧州開催＆ハイパーカー登場の2026／27年アジアン・ル・マンのエントリーが発表。日本からは2チーム計4名が参加へ</h4>
+        <p class="ev-excerpt">今冬から始まる2026-2027年シーズンのAsLMSアジアン・ル・マン・シリーズのエントリーリストが発表され、計3クラス合計47台からなるフルシーズンエントリーが確定した。 11月に開幕するAsLMSの新シーズンは、中東情勢の不透明さから開催拠点を一時的にヨ…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/9325e0fb943e209214b1b793030539361173710a" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261004-00000010-anmanmv-000-1-view.jpg?exp=10800" alt="「エヴァフェス」が4枚組Blu-rayに 27年2月24日発売 「放送30周年記" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/04</span>
+        </div>
+        <h4 class="ev-title">「エヴァフェス」が4枚組Blu-rayに 27年2月24日発売 「放送30周年記念特別興行」の特別映像やアフレコ台本レプリカも</h4>
+        <p class="ev-excerpt">「エヴァンゲリオン」シリーズ初の30周年フェスイベント「EVANGELION:30+； 30th ANNIVERSARY OF EVANGELION」のBlu-ray BOX化が決定した。2027年2月24日に発売される。 「エヴァンゲリオン」は、1995年放…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/3f1094a89d1e0ee5c31ef0d2d858aced80b28504" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">主要SNS反響（クリックで原典投稿へ）</span>
+          <h3>高エンゲージメント投稿・生活者のリアルな声</h3>
+        </div>
+      </div>
+      <div class="ev-grid">
+        
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <div class="ev-thumb-fallback">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">【公式】にゃんこ大戦争（公式・関連アカウント）</span>
+          <span class="ev-date">2026/12/10</span>
+        </div>
+        <h4 class="ev-title">// 🎉1400ネコカンが当たる!? #14周年 キャンペーン実施中🎉 \\ ①公式Xをフォロー＆この投稿をリポスト ②画像をタップして動画を視聴 ③その場で抽選くじに挑戦 みんなの挑戦まってるにゃ！ #にゃんこ大戦争</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 187,992</span>
+          <a href="https://x.com/PONOS_GAME/status/2130890257776234958" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://pbs.twimg.com/media/HYrvGJzaQAAG0rl.jpg" alt="Ｑ.にゃんこ大戦争ってどんなゲーム？ A．こんなゲームです https://t." class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/12/04</span>
+        </div>
+        <h4 class="ev-title">Ｑ.にゃんこ大戦争ってどんなゲーム？ A．こんなゲームです https://t.co/AcvsRgdUpG</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 40,319</span>
+          <a href="https://x.com/treortuan/status/2128776670727266522" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://i.ytimg.com/vi/IqsPlcvVCik/default.jpg" alt="【にゃんこ大戦争】ガチャの反応ってこんな感じ#shorts" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/10/24</span>
+        </div>
+        <h4 class="ev-title">【にゃんこ大戦争】ガチャの反応ってこんな感じ#shorts</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 31,689</span>
+          <a href="https://www.youtube.com/watch?v=IqsPlcvVCik" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://pbs.twimg.com/media/HWQjgVxasAASZzC.jpg" alt="【ver16.0アップデート近日予定✨️】 新第4形態キャラ「アルティメットＸＸ" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">【公式】にゃんこ大戦争（公式・関連アカウント）</span>
+          <span class="ev-date">2026/11/07</span>
+        </div>
+        <h4 class="ev-title">【ver16.0アップデート近日予定✨️】 新第4形態キャラ「アルティメットＸＸカリファ」を紹介！ 卒業後も何食わぬ顔で登校を続ける伝説の少女にゃ！ 進化でたまに爆波を放つ能力を取得し、攻撃力ダウンと波動ダメージを無効化！ 注意してくる教職</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 17,248</span>
+          <a href="https://x.com/PONOS_GAME/status/2118946550399287772" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 3: Q1 Playbook & Meltwater MCP Prompts -->
+  <div id="tab-3" class="tab-panel" role="tabpanel">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">Q1 実行ロードマップ</span>
+          <h3>明日から動ける部門別アクションプラン</h3>
+        </div>
+      </div>
+      <div class="action-list">
+        
+          <div class="action-item">
+            <div class="prio">最優先</div>
+            <div>
+              <h4>「代行・チート」関連SNS投稿の自動監視と注意喚起強化 <small style="color:var(--muted);font-weight:600">（担当：コミュニティ・法務連携）</small></h4>
+              <p>20,968件確認された不正代行タグの発生源・アカウント群をMeltwaterで継続モニタリングし、初心者保護の啓発と純粋KPI分離を実施します。</p>
+              <div class="action-kpi">目標KPI：代行関連ノイズの純粋KPI分離＆注意喚起リーチ最大化</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="prio">高</div>
+            <div>
+              <h4>14周年復帰層のQ1リテンション向けUGCコンテスト開催 <small style="color:var(--muted);font-weight:600">（担当：マーケティング・SNS）</small></h4>
+              <p>4万超エンゲージメントを生む「にゃんこ大戦争あるある・第四形態ネタ」のファン創作力を活かし、お正月〜春休み期のショート動画投稿企画を展開します。</p>
+              <div class="action-kpi">目標KPI：ガチャ・攻略・ファン創作CEP言及 月間25,000件超</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="prio">中</div>
+            <div>
+              <h4>次期大型コラボ（エヴァ等復刻・新規）の事前期待値計測 <small style="color:var(--muted);font-weight:600">（担当：IPコラボ・ライセンス）</small></h4>
+              <p>IPコラボ文脈（11,768件）の中でファンが復刻・新規コラボを熱望している作品名をSNSから抽出し、次回タイアップ選定に活かします。</p>
+              <div class="action-kpi">目標KPI：コラボ解禁週エンゲージメント 10万件突破</div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">Meltwater MCP ライブデモ用プロンプト</span>
+          <h3>Claude・ChatGPTからそのまま聞ける業務プロンプト</h3>
+        </div>
+      </div>
+      
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 1｜代行ノイズ除外・純粋熱量計測</span>
+            <button type="button" class="copy-btn" data-copy="過去90日間の『にゃんこ大戦争』に関する日本語SNS投稿から、「代行」「チート」「垢販売」関連のノイズを除外した純粋ファン言及数、センチメント比率、および最も喜ばれた14周年施策トップ5を抽出してください。">コピー</button>
+          </div>
+          <p class="prompt-text">過去90日間の『にゃんこ大戦争』に関する日本語SNS投稿から、「代行」「チート」「垢販売」関連のノイズを除外した純粋ファン言及数、センチメント比率、および最も喜ばれた14周年施策トップ5を抽出してください。</p>
+          <p class="prompt-why">活用意図：不正ノイズを取り除いた正確なマーケティング効果測定を行うため。</p>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 2｜次期IPコラボ要望ランキング</span>
+            <button type="button" class="copy-btn" data-copy="過去90日間で『にゃんこ大戦争』と「コラボ」「復刻」「来てほしい」を同時に含むX投稿を分析し、プレイヤーが次に期待しているアニメ・ゲーム作品トップ10を件数順にリスト化してください。">コピー</button>
+          </div>
+          <p class="prompt-text">過去90日間で『にゃんこ大戦争』と「コラボ」「復刻」「来てほしい」を同時に含むX投稿を分析し、プレイヤーが次に期待しているアニメ・ゲーム作品トップ10を件数順にリスト化してください。</p>
+          <p class="prompt-why">活用意図：ファン熱量の高いコラボ候補をデータドリブンに選定するため。</p>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 3｜新キャラ・第四形態の反応分析</span>
+            <button type="button" class="copy-btn" data-copy="ver16.0アップデートや新第4形態キャラに関するSNS反応を抽出し、性能評価・デザイン評価・ガチャ意欲の3軸でプレイヤーの声を要約してください。">コピー</button>
+          </div>
+          <p class="prompt-text">ver16.0アップデートや新第4形態キャラに関するSNS反応を抽出し、性能評価・デザイン評価・ガチャ意欲の3軸でプレイヤーの声を要約してください。</p>
+          <p class="prompt-why">活用意図：ゲームバランス調整と次回ガチャ告知クリエイティブの改善に活かすため。</p>
+        </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>今後の注目点</h4>
+        <ul><li>14周年キャンペーン終了後の1月・お正月イベントにおけるアクティブ言及の維持率</li><li>「#にゃんこ大戦争代行」など不正アカウント関連ハッシュタグの増減トレンド監視</li><li>春休みシーズンに向けた新規IPコラボ・リアルグッズ／ポップアップ施策の初動反応</li></ul>
+      </div>
+      <div>
+        <h4>調査方法と出典</h4>
+        <ul>
+          <li>対象期間：2026年9月25日〜2026年12月24日（90日間・日本時間）</li>
+          <li>対象範囲：国内日本語Webニュース・SNS（同音異義語・無関係ノイズを除外した独自クエリ集計）</li>
+          <li>センチメント比率は未判定（unknown）を分母から除外し、ポジティブ・ニュートラル・ネガティブの合計を100%として算出</li>
+          <li>個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」と表記</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-credit">
+      <span>ポノス株式会社 向けサンプルレポート</span>
+      <span>データ：Meltwater</span>
+    </div>
+  </footer>
+</div>
+
+<div class="popover-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="popover-box">
+    <div class="popover-head">
+      <strong id="infoTitle">指標の算出ロジック</strong>
+      <button type="button" class="popover-close" id="infoClose">閉じる</button>
+    </div>
+    <p class="popover-body" id="infoBody"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Tabs
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-tab');
+      tabBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      panels.forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      var target = document.getElementById(id);
+      if(target) target.classList.add('active');
+    });
   });
-  var areaPath = 'M ' + pts[0].x + ' ' + (padT + plotH) + ' ' + pts.map(function(p){ return 'L ' + p.x + ' ' + p.y; }).join(' ') + ' L ' + pts[pts.length - 1].x + ' ' + (padT + plotH) + ' Z';
-  var linePath = pts.map(function(p, idx){ return (idx === 0 ? 'M ' : 'L ') + p.x + ' ' + p.y; }).join(' ');
-  out += '<path d="' + areaPath + '" fill="' + color + '" fill-opacity="0.12"/>';
-  out += '<path d="' + linePath + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round"/>';
-  pts.forEach(function(p, idx) {
-    if (idx % 2 === 0 || idx === pts.length - 1) {
-      out += '<text x="' + p.x + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="#64748B">' + mdLabel(p.date) + '</text>';
-    }
-    out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="' + color + '" stroke="#fff" stroke-width="1.5" class="pt-dot" data-date="' + p.date + '" data-count="' + p.count + '"/>';
+
+  // Info popovers (clickable ⓘ)
+  var modal = document.getElementById('infoModal');
+  var infoBody = document.getElementById('infoBody');
+  var infoClose = document.getElementById('infoClose');
+  document.querySelectorAll('.info-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      infoBody.textContent = btn.getAttribute('data-info') || '';
+      modal.classList.add('open');
+    });
   });
-  svg.innerHTML = out;
-  svg.querySelectorAll('.pt-dot').forEach(function(dot) {
-    dot.addEventListener('mouseenter', function(e) {
-      var d = dot.getAttribute('data-date');
-      var c = Number(dot.getAttribute('data-count')).toLocaleString();
-      tip.textContent = weekLabel(d) + '：' + c + '件';
+  function closeModal(){ modal.classList.remove('open'); }
+  infoClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  // Trend chart hover tooltip
+  var tip = document.getElementById('trendTip');
+  var chartWrap = document.querySelector('.chart-wrap');
+  document.querySelectorAll('.trend-pt').forEach(function(pt){
+    pt.style.cursor = 'pointer';
+    pt.addEventListener('mouseenter', function(e){
+      if(!tip || !chartWrap) return;
+      tip.textContent = pt.getAttribute('data-week') + '：' + pt.getAttribute('data-count') + '件';
       tip.style.display = 'block';
-      var rect = svg.getBoundingClientRect();
-      tip.style.left = Math.min(rect.width - 130, Math.max(8, e.clientX - rect.left - 45)) + 'px';
-      tip.style.top = Math.max(4, e.clientY - rect.top - 36) + 'px';
     });
-    dot.addEventListener('mouseleave', function() { tip.style.display = 'none'; });
-  });
-}
-document.querySelectorAll('.tab-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var target = btn.getAttribute('data-tab');
-    document.querySelectorAll('.tab-btn').forEach(function(b) {
-      b.classList.toggle('active', b === btn);
-      b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+    pt.addEventListener('mousemove', function(e){
+      if(!tip || !chartWrap) return;
+      var rect = chartWrap.getBoundingClientRect();
+      tip.style.left = Math.min(Math.max(e.clientX - rect.left + 12, 8), rect.width - 180) + 'px';
+      tip.style.top = Math.max(e.clientY - rect.top - 36, 4) + 'px';
     });
-    document.querySelectorAll('.tab-panel').forEach(function(p) {
-      p.classList.toggle('active', p.id === 'tab-' + target);
+    pt.addEventListener('mouseleave', function(){ if(tip) tip.style.display = 'none'; });
+  });
+
+  // Copy MCP prompts
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy') || '';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          var orig = btn.textContent;
+          btn.textContent = 'コピー済み ✓';
+          setTimeout(function(){ btn.textContent = orig; }, 1600);
+        });
+      }
     });
   });
-});
-var backdrop = document.getElementById('popover-backdrop');
-var popBody = document.getElementById('popover-body');
-var popTitle = document.getElementById('popover-title');
-var titleMap = { media: 'メディア報道総数の算出方法', social: 'ソーシャル投稿総数の算出方法', msent: '報道センチメントの算出方法', ssent: 'SNSセンチメントの算出方法' };
-document.querySelectorAll('.info-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var key = btn.getAttribute('data-info');
-    popTitle.textContent = titleMap[key] || '算出方法';
-    popBody.textContent = REPORT_DATA.infos[key] || '';
-    backdrop.classList.add('open');
-  });
-});
-document.getElementById('popover-close').addEventListener('click', function() { backdrop.classList.remove('open'); });
-backdrop.addEventListener('click', function(e) { if (e.target === backdrop) backdrop.classList.remove('open'); });
-document.querySelectorAll('.copy-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var id = btn.getAttribute('data-copy');
-    var el = document.getElementById(id);
-    if (!el || !navigator.clipboard) return;
-    navigator.clipboard.writeText(el.textContent || '').then(function() {
-      var old = btn.textContent;
-      btn.textContent = 'コピーしました';
-      setTimeout(function() { btn.textContent = old; }, 1500);
-    }).catch(function(){});
-  });
-});
-renderChart('media-chart', 'media-tip', REPORT_DATA.mediaDates, REPORT_DATA.primary);
-renderChart('social-chart', 'social-tip', REPORT_DATA.socialDates, REPORT_DATA.accent);
+})();
 </script>
-</body></html>
+</body>
+</html>

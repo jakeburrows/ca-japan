@@ -1,618 +1,622 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>株式会社ティーケーピー | メディア＆ソーシャル動向レポート（Meltwater MCP）</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>TKP 直近90日 言及インテリジェンスレポート</title>
+<meta name="claude:search" content="株式会社TKP（旧ティーケーピー）の直近90日間（2026年9月26日〜12月24日）の日本語メディア・SNS言及を分析したインタラクティブレポート。日次・週次トレンド、センチメント、会場の利用シーン別（カテゴリーエントリーポイント）の話題構成、伝統メディアにおける株価・IR関連と非株価関連の比率、元社員の事件報道のリスク、注目記事と注目投稿のカードを収録。貸会議室・フレキシブルオフィス・ホテル・婚礼業界のPR・マーケティング・経営企画向け。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --brand: #B71C1C;
-  --brand-deep: #5C0E0E;
-  --accent: #C59B27;
-  --soft: #FCF2F2;
-  --tint: #F6DCDC;
-  --ink: #0F172A;
-  --muted: #475569;
-  --line: #E2E8F0;
-  --bg: #F8FAFC;
-  --card: #FFFFFF;
-  --pos: #15803D;
-  --pos-bg: #DCFCE7;
-  --neu: #475569;
-  --neu-bg: #F1F5F9;
-  --neg: #B91C1C;
-  --neg-bg: #FEE2E2;
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --ink:#0E2A31; --ink-2:#4A6168; --paper:#EEF3F3; --panel:#FFFFFF; --line:#D3DFE0; --line-2:#E4ECEC;
+  --teal:#28BABA; --teal-d:#0E8C93; --teal-bg:#DDF3F3;
+  --neutral:#A9BAC0; --neg:#D64545; --neg-bg:#FBE5E5; --amber:#C97800; --amber-bg:#FCEFD6;
+  --grid:rgba(14,42,49,.055);
+  --serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  color-scheme:light;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#E6F1F2; --ink-2:#9DB5BA; --paper:#0B1A1F; --panel:#112329; --line:#26414A; --line-2:#1C323A;
+    --teal:#3CCFCF; --teal-d:#5ED8D8; --teal-bg:#12383C;
+    --neutral:#5F7880; --neg:#F27A7A; --neg-bg:#3A1D21; --amber:#F0A63A; --amber-bg:#3A2C12;
+    --grid:rgba(230,241,242,.05); color-scheme:dark;
+  }
 }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-.topbar {
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  backdrop-filter: blur(8px);
+:root[data-theme="dark"]{
+  --ink:#E6F1F2; --ink-2:#9DB5BA; --paper:#0B1A1F; --panel:#112329; --line:#26414A; --line-2:#1C323A;
+  --teal:#3CCFCF; --teal-d:#5ED8D8; --teal-bg:#12383C;
+  --neutral:#5F7880; --neg:#F27A7A; --neg-bg:#3A1D21; --amber:#F0A63A; --amber-bg:#3A2C12;
+  --grid:rgba(230,241,242,.05); color-scheme:dark;
 }
-.topbar-in {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 64px;
-  gap: 12px;
-  padding: 10px 0;
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:60}
+a{color:var(--teal-d);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.35;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(28px,4.6vw,46px)}
+h2{font-size:clamp(22px,3vw,30px)}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 .8em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;align-items:center;min-height:52px}
+nav.top a{white-space:nowrap;text-decoration:none;color:var(--ink-2);font-size:13px;font-weight:500;padding:8px 12px;border-radius:6px}
+nav.top a:hover{background:var(--line-2);color:var(--ink)}
+nav.top .brand{font-family:var(--serif);font-weight:800;color:var(--ink);margin-right:10px;font-size:15px}
+header.hero{position:relative;padding:44px 0 8px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+header.hero .meta{color:var(--ink-2);font-size:13px;margin-top:14px}
+.finding{display:grid;grid-template-columns:1fr;gap:0;margin:28px 0 0;border-top:2px solid var(--ink)}
+.finding .row{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.finding .row .n{font-family:var(--serif);font-weight:800;font-size:22px;color:var(--teal-d)}
+.finding .row strong{display:block;font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:2px}
+.finding .row span{color:var(--ink-2);font-size:14px}
+section{padding:52px 0 8px}
+section>.wrap>header{margin-bottom:22px}
+section .lead{color:var(--ink-2);max-width:760px;margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);margin-top:30px}
+.kpi{padding:16px 16px 18px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);position:relative}
+.kpi:nth-child(4n+1){border-left:none;padding-left:0}
+.kpi .label{font-size:12.5px;color:var(--ink-2);display:flex;align-items:center;gap:6px;line-height:1.4}
+.kpi .val{font-family:var(--serif);font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--ink-2);margin-top:2px}
+.info{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);color:var(--teal-d);font-size:12px;line-height:1;flex:none;background:var(--panel)}
+.info:hover{background:var(--teal-bg)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;margin-top:18px}
+.panel h3{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.panel .cap{font-size:12.5px;color:var(--ink-2);margin-bottom:10px}
+.chart-box{position:relative;width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:6px 0 12px;background:var(--panel)}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;font-size:13px;color:var(--ink-2)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:700}
+.seg button:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.events{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px}
+.events li{display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:13px;color:var(--ink-2)}
+.events li b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:12px}
+.events li strong{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.chip{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2);background:var(--panel);margin-right:4px;white-space:nowrap}
+.chip.m{background:var(--teal-bg);border-color:transparent;color:var(--teal-d);font-weight:700}
+.chip.i{background:var(--amber-bg);border-color:transparent;color:var(--amber);font-weight:700}
+.chip.neg{background:var(--neg-bg);border-color:transparent;color:var(--neg);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line-2);vertical-align:top}
+th{font-weight:700;color:var(--ink-2);font-size:12.5px;border-bottom:1px solid var(--line)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;background:var(--line-2);border-radius:4px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.bar.ir i{background:var(--ink)}
+.tablewrap{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+.card .thumb{height:92px;display:flex;align-items:flex-end;padding:10px 12px;position:relative;background:var(--teal-bg);color:var(--teal-d)}
+.card .thumb .mono{font-family:var(--serif);font-weight:800;font-size:34px;line-height:1;opacity:.9}
+.card .thumb .plat{position:absolute;right:10px;top:10px;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--panel);color:var(--ink)}
+.card .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card.t-ir .thumb{background:#DCE8EC;color:#24505C}
+.card.t-biz .thumb{background:var(--teal-bg)}
+.card.t-risk .thumb{background:var(--neg-bg);color:var(--neg)}
+.card.t-sns .thumb{background:var(--amber-bg);color:var(--amber)}
+:root[data-theme="dark"] .card.t-ir .thumb{background:#183038;color:#9CC8D4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card.t-ir .thumb{background:#183038;color:#9CC8D4}}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .src{font-size:12px;color:var(--ink-2)}
+.card h4{margin:0;font-size:14.5px;line-height:1.55;font-weight:700}
+.card h4 a{color:var(--ink);text-decoration:none}
+.card h4 a:hover{text-decoration:underline}
+.card .note{font-size:13px;color:var(--ink-2)}
+.card .stats{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink-2)}
+.card .stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-top:10px;overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;padding:10px 16px;font-weight:700;color:var(--ink-2);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--teal)}
+.tabs button:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.usecase{display:none;padding-top:16px}
+.usecase.on{display:block}
+.usecase .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.usecase h4{font-family:var(--serif);font-size:16px;margin:0 0 6px}
+.usecase ul{margin:0;padding-left:1.1em;font-size:14px;color:var(--ink-2)}
+.usecase li{margin-bottom:6px}
+.callout{border-left:4px solid var(--neg);background:var(--neg-bg);padding:12px 16px;border-radius:0 8px 8px 0;font-size:14px;margin-top:14px}
+.callout.m{border-color:var(--teal);background:var(--teal-bg)}
+.timeline{list-style:none;margin:14px 0 0;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 14px 14px;font-size:14px}
+.timeline li::before{content:"";position:absolute;left:-25px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--teal);border:2px solid var(--paper)}
+.timeline li b{font-variant-numeric:tabular-nums}
+.verify{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 24px;font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.verify li::before{content:"✓ ";color:var(--teal-d);font-weight:700}
+footer{padding:44px 0 56px;color:var(--ink-2);font-size:12.5px}
+footer .wrap{border-top:1px solid var(--line);padding-top:18px}
+#scrim{position:fixed;inset:0;background:rgba(5,15,18,.5);z-index:90;display:none}
+#pop{position:fixed;z-index:100;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 64px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:none}
+#pop h3{font-size:17px;margin-bottom:10px}
+#pop dl{margin:0;display:grid;grid-template-columns:5.5em 1fr;gap:8px 12px;font-size:13.5px}
+#pop dt{color:var(--ink-2);font-weight:700}
+#pop dd{margin:0}
+#pop .close{all:unset;cursor:pointer;position:absolute;right:12px;top:10px;font-size:22px;line-height:1;padding:4px 8px;color:var(--ink-2)}
+@media (max-width:860px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi:nth-child(4n+1){border-left:1px solid var(--line);padding-left:16px}
+  .kpi:nth-child(2n+1){border-left:none;padding-left:0}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .two,.usecase .grid,.events,.verify{grid-template-columns:1fr}
 }
-.co-brand { display: flex; align-items: center; gap: 12px; }
-.co-dot {
-  width: 12px; height: 34px; border-radius: 6px;
-  background: linear-gradient(180deg, var(--brand), var(--accent));
-  flex-shrink: 0;
+@media (max-width:560px){
+  .cards{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
 }
-.co-ja { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
-.co-en { font-size: 11.5px; color: var(--muted); font-weight: 500; }
-.top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.sample-badge {
-  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-  background: var(--soft); color: var(--brand); border: 1px solid var(--tint);
-}
-.mw-mark {
-  font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: #111827;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.mw-mark::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%; background: #28BBBB; display: inline-block;
-}
-.hero {
-  background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand) 68%, var(--accent) 140%);
-  color: #FFFFFF;
-  padding: 34px 0 38px;
-}
-.hero-meta {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px;
-}
-.hero-pill {
-  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
-  padding: 3px 10px; border-radius: 999px; color: #FFFFFF; font-weight: 600;
-}
-.hero h1 {
-  font-size: clamp(22px, 3.2vw, 31px); font-weight: 800; line-height: 1.3; margin-bottom: 10px; letter-spacing: -0.02em;
-}
-.hero-sub {
-  font-size: 14.5px; color: rgba(255,255,255,0.9); max-width: 780px;
-}
-.kpi-section { margin-top: -22px; position: relative; z-index: 10; }
-.section-eyebrow {
-  font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--brand);
-  text-transform: uppercase; margin-bottom: 10px;
-}
-.kpi-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-}
-.kpi-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 18px 18px 16px; box-shadow: 0 6px 20px rgba(15,23,42,0.05);
-  position: relative;
-}
-.kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
-.kpi-label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-.info-btn {
-  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line);
-  background: var(--soft); color: var(--brand); font-size: 12px; font-weight: 800;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  transition: all 0.15s ease; flex-shrink: 0;
-}
-.info-btn:hover, .info-btn[aria-expanded="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
-.kpi-val { font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; }
-.kpi-val small { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 3px; }
-.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
-.popover {
-  display: none; position: absolute; left: 12px; right: 12px; top: 44px; z-index: 40;
-  background: #0F172A; color: #F8FAFC; border-radius: 10px; padding: 12px 13px;
-  font-size: 11.8px; line-height: 1.55; box-shadow: 0 12px 28px rgba(15,23,42,0.28);
-}
-.popover.open { display: block; }
-.popover strong { color: #7DD3FC; display: block; margin-bottom: 3px; }
-.pop-close {
-  position: absolute; top: 6px; right: 8px; background: none; border: none;
-  color: #94A3B8; font-size: 14px; cursor: pointer;
-}
-.tabs-wrap { margin-top: 26px; }
-.tab-bar {
-  display: flex; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 0; overflow-x: auto;
-}
-.tab-btn {
-  appearance: none; border: none; background: transparent; cursor: pointer;
-  padding: 12px 18px; font-size: 14px; font-weight: 700; color: var(--muted);
-  border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
-  transition: color 0.15s, border-color 0.15s;
-}
-.tab-btn:hover { color: var(--ink); }
-.tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); }
-.tab-panel { display: none; padding: 24px 0 40px; }
-.tab-panel.active { display: block; }
-.grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
-.card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 20px 22px; box-shadow: 0 2px 10px rgba(15,23,42,0.03);
-}
-.card + .card { margin-top: 18px; }
-.card-title {
-  font-size: 15.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-}
-.card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
-.chart-box { position: relative; }
-.trend-svg { width: 100%; height: auto; display: block; }
-.chart-tip {
-  position: absolute; pointer-events: none; background: #0F172A; color: #fff;
-  font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 6px;
-  opacity: 0; transition: opacity 0.12s; transform: translate(-50%, -120%); white-space: nowrap;
-}
-.sent-bar {
-  display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 10px 0 10px;
-}
-.sent-pos { background: #16A34A; }
-.sent-neu { background: #94A3B8; }
-.sent-neg { background: #DC2626; }
-.sent-legend {
-  display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted);
-}
-.sent-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.bar-row { margin-bottom: 11px; }
-.bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; gap: 8px; }
-.bar-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bar-val { font-weight: 700; color: var(--muted); flex-shrink: 0; }
-.bar-track { height: 8px; background: #F1F5F9; border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; background: var(--brand); border-radius: 999px; }
-.bar-fill.accent { background: var(--accent); }
-.takeaways { list-style: none; display: grid; gap: 10px; margin-top: 8px; }
-.takeaways li {
-  background: var(--soft); border-left: 4px solid var(--brand);
-  padding: 11px 14px; border-radius: 0 10px 10px 0; font-size: 13.5px; color: var(--ink);
-}
-.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-.chip {
-  background: var(--soft); color: var(--brand-deep); border: 1px solid var(--tint);
-  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-}
-.chip small { opacity: 0.72; margin-left: 3px; }
-.ev-toggle {
-  margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
-  background: var(--brand); color: #FFFFFF; border: none; border-radius: 10px;
-  padding: 10px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-  transition: opacity 0.15s;
-}
-.ev-toggle:hover { opacity: 0.92; }
-.ev-drawer { display: none; margin-top: 16px; }
-.ev-drawer.open { display: block; }
-.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-.ev-card {
-  border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; background: #FFFFFF;
-  display: flex; flex-direction: column; gap: 7px;
-}
-.ev-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
-.ev-src { font-weight: 700; color: var(--brand); }
-.ev-date { color: var(--muted); }
-.pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: auto; }
-.pill.pos { background: var(--pos-bg); color: var(--pos); }
-.pill.neu { background: var(--neu-bg); color: var(--neu); }
-.pill.neg { background: var(--neg-bg); color: var(--neg); }
-.ev-title { font-size: 13.5px; font-weight: 700; line-height: 1.45; color: var(--ink); }
-.ev-excerpt { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
-.ev-link { font-size: 12px; font-weight: 700; color: var(--brand); text-decoration: none; margin-top: auto; }
-.ev-link:hover { text-decoration: underline; }
-.mcp-grid { display: grid; gap: 12px; margin-top: 10px; }
-.mcp-card {
-  display: flex; gap: 14px; align-items: flex-start;
-  background: var(--soft); border: 1px solid var(--tint); border-radius: 12px; padding: 15px 16px;
-}
-.mcp-num {
-  width: 34px; height: 34px; border-radius: 10px; background: var(--brand); color: #fff;
-  font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.mcp-body { flex: 1; }
-.mcp-q { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
-.copy-btn {
-  background: #FFFFFF; color: var(--brand); border: 1px solid var(--brand);
-  border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
-}
-.copy-btn:hover { background: var(--brand); color: #FFFFFF; }
-.watch-list { padding-left: 20px; display: grid; gap: 8px; font-size: 13.8px; color: var(--ink); margin-top: 8px; }
-.method-box {
-  background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
-  font-size: 12.5px; color: var(--muted); margin-top: 14px;
-}
-.method-box code {
-  display: block; margin-top: 6px; padding: 8px 10px; background: #FFFFFF;
-  border: 1px solid var(--line); border-radius: 8px; color: var(--ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; word-break: break-all;
-}
-footer {
-  border-top: 1px solid var(--line); background: #FFFFFF; padding: 20px 0;
-  font-size: 12px; color: var(--muted);
-}
-.foot-in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 860px) {
-  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  .grid-2 { grid-template-columns: 1fr; }
-}
-@media (max-width: 520px) {
-  .kpi-grid { grid-template-columns: 1fr; }
-  .topbar-in { flex-direction: column; align-items: flex-start; }
-}
-</style>
-<style>
-  .hero-pill-dept { background: rgba(255,255,255,0.24); font-weight: 800; }
-  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
-  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
-  .dept-name { font-size: 0.9rem; font-weight: 800; color: var(--brand-deep); margin-bottom: 6px; }
-  .dept-text { margin: 0; font-size: 13px; color: #334155; line-height: 1.65; }
-  .dept-tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--brand-deep); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 8px; }
-  .note-small { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
-  .chip-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-  @media (max-width: 860px) { .dept-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <div class="co-brand">
-      <div class="co-dot"></div>
-      <div>
-        <div class="co-ja">株式会社ティーケーピー</div>
-        <div class="co-en">TKP Corporation</div>
-      </div>
-    </div>
-    <div class="top-right">
-      <span class="sample-badge">サンプル</span>
-      <span class="mw-mark">Meltwater</span>
-    </div>
+<nav class="top" aria-label="セクション">
+  <div class="wrap">
+    <span class="brand">TKP 90日</span>
+    <a href="#trend">トレンド</a>
+    <a href="#cep">会話の構造</a>
+    <a href="#ir">株価・IR</a>
+    <a href="#risk">リスク</a>
+    <a href="#news">注目記事</a>
+    <a href="#sns">注目投稿</a>
+    <a href="#usecase">活用シーン</a>
+    <a href="#method">定義・照合</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>TKP 直近90日の言及インテリジェンス</h1>
+    <p class="meta">対象：株式会社TKP（旧 株式会社ティーケーピー／東証グロース 3479）　期間：2026年9月26日〜12月24日（JST・90日）　範囲：日本語の公開コンテンツ　出典：Meltwater</p>
+    <div class="finding" id="findings"></div>
+    <div class="kpis" id="kpis"></div>
   </div>
 </header>
 
-<section class="hero">
+<section id="trend">
   <div class="wrap">
-    <div class="hero-meta">
-      <span class="hero-pill hero-pill-dept">フレキシブルオフィス・貸会議室／ホテル｜コーポレート広報／営業企画・法人マーケティング／IR・経営企画部門向け</span>
-      <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（90日間）</span>
-      <span class="hero-pill">対象市場：日本市場（JP）</span>
+    <header>
+      <h2>言及は10月10日に突出し、11月後半に水準が上がった</h2>
+      <p class="lead" id="trend-lead"></p>
+    </header>
+    <div class="panel">
+      <h3>言及数の推移<button class="info" data-info="trend" aria-label="言及数の推移の算出方法">ⓘ</button></h3>
+      <p class="cap">1日／1週あたりのドキュメント数。最終日（12月24日）は集計時点までの途中値です。</p>
+      <div class="seg" role="group" aria-label="集計単位">
+        <button type="button" data-view="day" aria-pressed="true">日次</button>
+        <button type="button" data-view="week" aria-pressed="false">週次（センチメント内訳）</button>
+      </div>
+      <div class="chart-box" style="height:340px"><canvas id="c-trend" role="img" aria-label="日次または週次の言及数推移グラフ"></canvas></div>
+      <ol class="events" id="events"></ol>
     </div>
-    <h1>株式会社ティーケーピー様<br>直近90日間 メディア・SNS動向インサイト</h1>
-    <p class="hero-sub">Meltwaterのリアルタイムデータ（MCP連携）をもとに、株式会社ティーケーピー様に関する国内ニュース報道・SNS発話トレンド、論調構成、およびコーポレート広報／営業企画・法人マーケティング／IR・経営企画に向けた2027年Q1の活用テーマをまとめました。</p>
   </div>
 </section>
 
-<main class="wrap">
-  <section class="kpi-section" aria-label="要点KPI">
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点① ニュース報道件数</span>
-          <button type="button" class="info-btn" data-pop="pop1" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="media">4,236<small>件</small></div>
-        <div class="kpi-sub">全体の28.7% ・ 最大 2026/11/16週（477件）</div>
-        <div class="popover" id="pop1">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ニュース報道件数）</strong>
-          2026/09/25〜2026/12/24（JST）の90日間に、Meltwaterの日本国内ニュース・放送・RSS・ブログ等（メディア区分）で検索条件に一致した記事件数（doc count）＝4,236件。週次バケット14週の合計（4,236件）と一致。全体比＝4,236 ÷ 14,753 × 100 ＝ 28.7%。
-        </div>
+<section id="cep">
+  <div class="wrap">
+    <header>
+      <h2>会話は「会場を使う場面」ごとに分かれて生まれている</h2>
+      <p class="lead">貸会議室・フレキシブルオフィス・ホテル・婚礼を持つ企業では、話題の発生源は自社発信だけではありません。利用者・主催者が会場名を添えて発信するため、利用シーン（カテゴリーエントリーポイント）別に見ると構造が分かります。</p>
+    </header>
+    <div class="panel">
+      <h3>利用シーン別の話題構成（SOV）<button class="info" data-info="cep" aria-label="利用シーン別SOVの算出方法">ⓘ</button></h3>
+      <p class="cap" id="cep-cap"></p>
+      <div class="seg" role="group" aria-label="指標切替" id="cep-seg">
+        <button type="button" data-m="share" aria-pressed="true">構成比</button>
+        <button type="button" data-m="count" aria-pressed="false">言及数</button>
+        <button type="button" data-m="net" aria-pressed="false">ネット・センチメント</button>
+        <button type="button" data-m="eng" aria-pressed="false">エンゲージメント</button>
       </div>
-
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点② ソーシャル言及件数</span>
-          <button type="button" class="info-btn" data-pop="pop2" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="social">10,517<small>件</small></div>
-        <div class="kpi-sub">全体の71.3% ・ 主力 X (旧Twitter)（96.2%）</div>
-        <div class="popover" id="pop2">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ソーシャル言及件数）</strong>
-          同90日間に、日本国内の主要SNS（X・Instagram・YouTube・TikTok・ブログ・掲示板/Q&amp;A等）で検索条件に一致した公開投稿件数＝10,517件。週次バケット14週の合計（10,517件）と一致。主力プラットフォーム比率＝10,113 ÷ 10,517 × 100 ＝ 96.2%。
-        </div>
+      <div class="chart-box" id="cep-box"><canvas id="c-cep" role="img" aria-label="利用シーン別の話題構成グラフ"></canvas></div>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h3>事業・ブランドテーマ別<button class="info" data-info="theme" aria-label="事業テーマ別の算出方法">ⓘ</button></h3>
+        <p class="cap">自社の事業・ブランドに関わる語を含む言及数。複数テーマに該当する言及は重複して数えています。</p>
+        <div class="chart-box" style="height:300px"><canvas id="c-theme" role="img" aria-label="事業テーマ別言及数グラフ"></canvas></div>
       </div>
-
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点③ 総合センチメント</span>
-          <button type="button" class="info-btn" data-pop="pop3" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="pos">15.0<small>% ポジティブ</small></div>
-        <div class="kpi-sub">中立 83.8% ／ ネガティブ 1.2%</div>
-        <div class="popover" id="pop3">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（総合センチメント比率）</strong>
-          ニュース＋SNSのセンチメント判定済み件数（ポジティブ2,209＋ニュートラル12,356＋ネガティブ174＝14,739件）を分母とします。<br>
-          ポジティブ＝2,209 ÷ 14,739 × 100 ＝ 15.0%<br>
-          ニュートラル＝12,356 ÷ 14,739 × 100 ＝ 83.8%<br>
-          ネガティブ＝174 ÷ 14,739 × 100 ＝ 1.2%<br>判定なし（unknown）14件は分母から除外。
-        </div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点④ 最大話題ピーク週</span>
-          <button type="button" class="info-btn" data-pop="pop4" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="peak">10/5<small>週</small></div>
-        <div class="kpi-sub">合計 2,069件（90日総計 14,753件）</div>
-        <div class="popover" id="pop4">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（最大話題ピーク週）</strong>
-          週次バケット（月曜始まり・JST）ごとにニュース件数＋SNS件数を合算し、最大の週を抽出。最大は2026/10/05週（2,069件、90日総計14,753件の14.0%）。ニュース単独の最大は2026/11/16週（477件）、SNS単独の最大は2026/10/05週（1,699件）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。
-        </div>
+      <div class="panel">
+        <h3>利用シーンの読み方</h3>
+        <div id="cep-read" style="font-size:14px;color:var(--ink-2)"></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" data-tab="media" aria-selected="true">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="social" aria-selected="false">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="mcp" aria-selected="false">3. MCP活用＆年明けアクション</button>
-    </div>
-
-    <div class="tab-panel active" id="tab-media">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">ニュース露出 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/11/16週 477件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-media" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B71C1C" stop-opacity="0.24"/><stop offset="100%" stop-color="#B71C1C" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">137</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">274</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">411</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">548</text><path d="M44.0,125.1 L91.5,110.8 L139.1,72.0 L186.6,71.5 L234.2,104.1 L281.7,48.1 L329.2,78.5 L376.8,96.2 L424.3,42.0 L471.8,135.0 L519.4,93.1 L566.9,70.1 L614.5,76.0 L662.0,151.3 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-media)"/><path d="M44.0,125.1 L91.5,110.8 L139.1,72.0 L186.6,71.5 L234.2,104.1 L281.7,48.1 L329.2,78.5 L376.8,96.2 L424.3,42.0 L471.8,135.0 L519.4,93.1 L566.9,70.1 L614.5,76.0 L662.0,151.3" fill="none" stroke="#B71C1C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="125.1" r="4.5" fill="#fff" stroke="#B71C1C" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="181件"/><circle class="pt" cx="91.5" cy="110.8" r="4.5" fill="#fff" stroke="#B71C1C" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="232件"/><circle class="pt" cx="139.1" cy="72.0" r="4.5" fill="#fff" stroke="#B71C1C" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="370件"/><circle class="pt" cx="186.6" cy="71.5" r="4.5" fill="#fff" stroke="#B71C1C" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="372件"/><circle class="pt" cx="234.2" cy="104.1" r="4.5" fill="#fff" stroke="#B71C1C" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="256件"/><circle class="pt" cx="281.7" cy="48.1" r="4.5" fill="#fff" stroke="#B71C1C" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="455件"/><circle class="pt" cx="329.2" cy="78.5" r="4.5" fill="#fff" stroke="#B71C1C" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="347件"/><circle class="pt" cx="376.8" cy="96.2" r="4.5" fill="#fff" stroke="#B71C1C" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="284件"/><circle class="pt" cx="424.3" cy="42.0" r="4.5" fill="#fff" stroke="#B71C1C" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="477件"/><circle class="pt" cx="471.8" cy="135.0" r="4.5" fill="#fff" stroke="#B71C1C" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="146件"/><circle class="pt" cx="519.4" cy="93.1" r="4.5" fill="#fff" stroke="#B71C1C" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="295件"/><circle class="pt" cx="566.9" cy="70.1" r="4.5" fill="#fff" stroke="#B71C1C" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="377件"/><circle class="pt" cx="614.5" cy="76.0" r="4.5" fill="#fff" stroke="#B71C1C" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="356件"/><circle class="pt" cx="662.0" cy="151.3" r="4.5" fill="#fff" stroke="#B71C1C" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="88件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道センチメント構成（判定済み 4,222件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:4.5%"></div>
-              <div class="sent-neu" style="width:93.0%"></div>
-              <div class="sent-neg" style="width:2.5%"></div>
-            </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 4.5%（190件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 93.0%（3,926件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 2.5%（106件）</span>
-            </div><div class="chip-note">センチメント判定なし（unknown）14件は分母から除外</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">主要掲載メディア Top 6</div>
-          <div class="card-sub">直近90日間で露出の多かった掲載元（配信元表記の違いを統一して合算）</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">PR TIMES</span><span class="bar-val">239件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">みんなの経済新聞ネットワーク</span><span class="bar-val">229件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:96%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">BtoBプラットフォーム 業界チャネル</span><span class="bar-val">131件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:55%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Excite エキサイト</span><span class="bar-val">121件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:51%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Infoseekニュース</span><span class="bar-val">118件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:49%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Note</span><span class="bar-val">109件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:46%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道の主なキーワード</div>
-            <div class="chips"><span class="chip">貸会議室 <small>421</small></span><span class="chip">宿泊研修事業 <small>385</small></span><span class="chip">ホテル分野 <small>214</small></span><span class="chip">ホテルネットワーク <small>165</small></span><span class="chip">フレキシブルオフィス事業 <small>109</small></span><span class="chip">フランチャイズ契約 <small>106</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
+<section id="ir">
+  <div class="wrap">
+    <header>
+      <h2>伝統メディアでは、報道の約87%が株価・IR以外の話題だった</h2>
+      <p class="lead">TKPは上場企業です。ニュース・放送の報道を「株価・IR関連」と「非株価（事業・ブランド・PR）関連」に分けると、出店や新事業などの発信が報道の主体で、IR関連は少数ながらポジティブ寄りでした。</p>
+    </header>
+    <div class="two">
+      <div class="panel">
+        <h3>株価・IR関連 対 非株価関連<button class="info" data-info="irsplit" aria-label="IR比率の算出方法">ⓘ</button></h3>
+        <p class="cap">対象：ニュース・放送 3,714件（90日間）</p>
+        <div class="chart-box" style="height:250px"><canvas id="c-ir" role="img" aria-label="株価IR関連と非株価関連の比率"></canvas></div>
+        <p style="font-size:13px;margin:10px 0 0"><span class="chip m">計測</span>ネット・センチメント：IR関連 <b id="ir-net"></b>／非株価 <b id="nonir-net"></b></p>
       </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">メディア分析の主要インサイト（コーポレート広報／営業企画・法人マーケティング／IR・経営企画向け）</div>
-        <ul class="takeaways"><li>ニュース報道は90日間で<strong>4,236件</strong>、最大週は<strong>2026/11/16週（477件）</strong>。報道センチメントはポジティブ 4.5%（190件）／ニュートラル 93.0%（3,926件）／ネガティブ 2.5%（106件）（判定済み4,222件が分母）。</li><li>ニュース露出のピークは<strong>11/16週（477件）</strong>。「アパホテル〈TKP日暮里駅前〉新館（仮称）」の開発（2028年夏開業予定）、「ファーストキャビンTKP市ヶ谷」への名称変更、虎ノ門エリアへの新規出店「TKP虎ノ門ダイビルイーストカンファレンスセンター」（2027年1月オープン）などが報じられました。</li><li>主要掲載元の最多は<strong>PR TIMES（239件）</strong>。12月には福岡の「TKPアクア博多貸会議室」（2027年4月オープン）、熱海の「レクトーレ熱海桃山SMART」開業、宮崎でのアパホテル運営開始なども報じられています。</li><li>コーポレート広報部門にとっては、貸会議室・ホテル・イベント施設という複数事業の拠点ニュースが継続的に配信されています。事業別・地域別に報道の広がりを整理すると、Q1の発信計画に活かせます。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-media" aria-expanded="false">根拠と事例を見る（実記事 5件）</button>
-        <div class="ev-drawer" id="ev-media"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">PR TIMES</span><span class="ev-date">2026/12/03</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">TKP、「ファーストキャビンTKP市ヶ谷」を12月1日より運営開始 同日、開業披露式典を開催</div>
-          <p class="ev-excerpt">「TKP 市ヶ谷ビル」外観 株式会社TKP（本社：東京都新宿区、代表取締役社長：河野 貴輝、以下「TKP」）は、株式会社ファーストキャビンHD（本社：東京都港区、代表取締役社長：乙社 真次、以下「ファーストキャビンHD」）が直営で運営していたコンパクトホテル「…</p>
-          <a class="ev-link" href="https://prtimes.jp/main/html/rd/p/000000590.000024137.html" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">TBS NEWS DIG</span><span class="ev-date">2026/11/19</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">TKP、再開発が進む虎ノ門エリアに新規出店「TKP虎ノ門ダイビルイーストカンファレンスセンター」2027年1月オープン</div>
-          <p class="ev-excerpt">株式会社TKP 株式会社TKP 「TKP虎ノ門ダイビルイーストカンファレンスセンター」外観 会場イメージ 株式会社TKP（本社：東京都新宿区、代表取締役社長：河野 貴輝、以下TKP）は、2027年1月12日、東京都千代田区に貸会議室施設「TKP虎ノ門ダイビルイ…</p>
-          <a class="ev-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3098912?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">日本経済新聞</span><span class="ev-date">2026/11/30</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">TKPがリファのMTGと協業 運営ホテルに美容商品導入</div>
-          <p class="ev-excerpt">会議室大手の TKP は30日、美容機器メーカーで「ReFa（リファ）」を手掛ける MTG と協業すると発表した。TKPが運営するホテルにリファのシャワーヘッドやヘアドライヤー、枕などを導入する。美容を売りにインバウンド（訪日外国人客）などを取り込む。 MTG…</p>
-          <a class="ev-link" href="https://www.nikkei.com/article/DGXZQOUC305VH0Q6A131C2000000/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">TBS NEWS DIG</span><span class="ev-date">2026/11/18</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">TKP、「アパホテル〈TKP日暮里駅前〉新館（仮称）」を開発、2028年夏開業予定</div>
-          <p class="ev-excerpt">株式会社TKP 株式会社TKP インバウンド需要を背景に宿泊受け入れを拡大、既存ホテルと合わせ全341室体制へ 株式会社TKP（本社：東京都新宿区、代表取締役社長：河野 貴輝、以下TKP）は、東京都荒川区において、「アパホテル〈TKP日暮里駅前〉新館（仮称）」…</p>
-          <a class="ev-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3095489?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">smt.docomo.ne.jp</span><span class="ev-date">2026/11/20</span><span class="pill pos">ポジティブ</span></div>
-          <div class="ev-title">TKP Research Memo（1）：2027年2月期中間期は大幅な増収増益となり過去最高業績を更新</div>
-          <p class="ev-excerpt">■要約 TKP&lt;3479&gt;は、貸会議室ビジネスを起点とした「空間再生流通事業」を展開している（2026年6月1日付で（株）ティーケーピーから（株）TKPへ商号変更）。不動産オーナーから遊休不動産等を大口（割安）で仕入れ、会議室や宴会場などに「空間」を「再生」し…</p>
-          <a class="ev-link" href="https://topics.smt.docomo.ne.jp/article/fisco/business/fisco-0009350020261120015" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div></div></div>
+      <div class="panel">
+        <h3>IR関連の内訳（重複あり）<button class="info" data-info="irdetail" aria-label="IR内訳の算出方法">ⓘ</button></h3>
+        <div class="tablewrap"><table id="t-ir"></table></div>
+        <h3 style="margin-top:18px">非株価関連の内訳（重複あり）<button class="info" data-info="nonirdetail" aria-label="非株価内訳の算出方法">ⓘ</button></h3>
+        <div class="tablewrap"><table id="t-nonir"></table></div>
       </div>
     </div>
+    <div class="panel">
+      <h3>決算・株価をめぐる報道の流れ</h3>
+      <p class="cap">記事本文に書かれている事実のみを時系列で整理しています（各記事は「注目記事」のカードからも開けます）。</p>
+      <ol class="timeline" id="ir-timeline"></ol>
+    </div>
+    <div class="panel">
+      <h3>掲載媒体（ニュース・放送）上位10<button class="info" data-info="outlets" aria-label="掲載媒体の算出方法">ⓘ</button></h3>
+      <p class="cap">件数順。リーチはエンゲージメントとは別の指標で、媒体の潜在到達数を示します。</p>
+      <div class="tablewrap"><table id="t-outlets"></table></div>
+    </div>
+  </div>
+</section>
 
-    <div class="tab-panel" id="tab-social">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">SNS言及 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/10/05週 1,699件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-social" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C59B27" stop-opacity="0.24"/><stop offset="100%" stop-color="#C59B27" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">488</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">976</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">1,464</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">1,952</text><path d="M44.0,158.3 L91.5,131.8 L139.1,42.0 L186.6,115.4 L234.2,122.5 L281.7,141.8 L329.2,150.6 L376.8,122.4 L424.3,66.4 L471.8,56.0 L519.4,113.9 L566.9,129.8 L614.5,120.0 L662.0,163.5 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-social)"/><path d="M44.0,158.3 L91.5,131.8 L139.1,42.0 L186.6,115.4 L234.2,122.5 L281.7,141.8 L329.2,150.6 L376.8,122.4 L424.3,66.4 L471.8,56.0 L519.4,113.9 L566.9,129.8 L614.5,120.0 L662.0,163.5" fill="none" stroke="#C59B27" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="158.3" r="4.5" fill="#fff" stroke="#C59B27" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="224件"/><circle class="pt" cx="91.5" cy="131.8" r="4.5" fill="#fff" stroke="#C59B27" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="560件"/><circle class="pt" cx="139.1" cy="42.0" r="4.5" fill="#fff" stroke="#C59B27" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="1,699件"/><circle class="pt" cx="186.6" cy="115.4" r="4.5" fill="#fff" stroke="#C59B27" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="768件"/><circle class="pt" cx="234.2" cy="122.5" r="4.5" fill="#fff" stroke="#C59B27" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="678件"/><circle class="pt" cx="281.7" cy="141.8" r="4.5" fill="#fff" stroke="#C59B27" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="434件"/><circle class="pt" cx="329.2" cy="150.6" r="4.5" fill="#fff" stroke="#C59B27" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="322件"/><circle class="pt" cx="376.8" cy="122.4" r="4.5" fill="#fff" stroke="#C59B27" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="680件"/><circle class="pt" cx="424.3" cy="66.4" r="4.5" fill="#fff" stroke="#C59B27" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="1,389件"/><circle class="pt" cx="471.8" cy="56.0" r="4.5" fill="#fff" stroke="#C59B27" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="1,521件"/><circle class="pt" cx="519.4" cy="113.9" r="4.5" fill="#fff" stroke="#C59B27" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="787件"/><circle class="pt" cx="566.9" cy="129.8" r="4.5" fill="#fff" stroke="#C59B27" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="586件"/><circle class="pt" cx="614.5" cy="120.0" r="4.5" fill="#fff" stroke="#C59B27" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="710件"/><circle class="pt" cx="662.0" cy="163.5" r="4.5" fill="#fff" stroke="#C59B27" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="159件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNSセンチメント構成（判定済み 10,517件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:19.2%"></div>
-              <div class="sent-neu" style="width:80.2%"></div>
-              <div class="sent-neg" style="width:0.6%"></div>
-            </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 19.2%（2,019件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 80.2%（8,430件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 0.6%（68件）</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">プラットフォーム別シェア</div>
-          <div class="card-sub">直近90日間のSNS言及のプラットフォーム内訳</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">X (旧Twitter)</span><span class="bar-val">10,113件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Instagram</span><span class="bar-val">282件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">YouTube</span><span class="bar-val">45件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">ブログ</span><span class="bar-val">31件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">掲示板・Q&amp;A</span><span class="bar-val">31件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Bluesky</span><span class="bar-val">14件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNS上の主な話題キーワード</div>
-            <div class="chips"><span class="chip">tkpガーデンシティpremium <small>1,472</small></span><span class="chip">tkpガーデンシティ渋谷 <small>778</small></span><span class="chip">会場 tkpガーデンシティ <small>446</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
+<section id="risk">
+  <div class="wrap">
+    <header>
+      <h2>ネガティブは1.2%。その約68%が元社員の事件判決をめぐる言及だった</h2>
+      <p class="lead">センチメントはMeltwaterの自動判定です。ネガティブ168件のうち114件が、TKP元社員による未公開情報を用いたインサイダー取引事件の判決（東京地裁）に関する報道・投稿でした。確認した記事はいずれも、TKPの「元社員」らの事件として伝えています。</p>
+    </header>
+    <div class="two">
+      <div class="panel">
+        <h3>週ごとのネガティブ件数<button class="info" data-info="negweek" aria-label="週次ネガティブの算出方法">ⓘ</button></h3>
+        <div class="chart-box" style="height:260px"><canvas id="c-neg" role="img" aria-label="週ごとのネガティブ件数"></canvas></div>
+        <p class="cap" style="margin-top:8px">10/5週の27件の要因は個別に確認していません。</p>
       </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">ソーシャル分析の主要インサイト（コーポレート広報／営業企画・法人マーケティング／IR・経営企画向け）</div>
-        <ul class="takeaways"><li>SNS言及は90日間で<strong>10,517件</strong>、最大週は<strong>2026/10/05週（1,699件）</strong>。X (旧Twitter)が10,113件（96.2%）で最多。SNSセンチメントはポジティブ 19.2%（2,019件）／ニュートラル 80.2%（8,430件）／ネガティブ 0.6%（68件）。</li><li>SNS言及のピークは<strong>10/5週（1,699件）</strong>。TKPガーデンシティを会場とするイベント（講演会、アイドルの特典会、プロレス興行など）の告知・報告投稿が多く見られました。</li><li>プラットフォームは<strong>X (旧Twitter)が96.2%</strong>。頻出語には「TKPガーデンシティpremium」「TKPガーデンシティ渋谷」「会場 TKPガーデンシティ」が並び、会場としての言及が中心です。</li><li>営業企画・法人マーケティング部門では、主催者がどの用途（ファンイベント、講演、研修）でTKPを選んでいるかが見える点が重要です。用途別の利用実態を整理し、法人向け提案の事例づくりに活かせます。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-social" aria-expanded="false">根拠と事例を見る（実投稿 5件・個人名は匿名化済）</button>
-        <div class="ev-drawer" id="ev-social"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/23</span><span>Eng 15</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">【新着】貸会議室業を、どうやって1000億企業にしたのか。TKP社長・河野貴輝が打ったファイナンスの一手とは #PR</p>
-          <a class="ev-link" href="https://x.com/GOETHE_magazine/status/2135541868976849325" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/12</span><span>Eng 23</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">QT @jrbus_dreamgo: 本日12/12（土）11時からの就職説明会で皆さまのご来場をお待ちしております🚌 会場は大阪駅・梅田駅から徒歩すぐのTKPガーデンシティPREMIUM大阪梅田新道📢 #転職活動 #大阪転職 #京都転職 #兵庫転職  ; 【採用イベント情報】12/12大阪（TKP…</p>
-          <a class="ev-link" href="https://x.com/jrbus_dreamgo/status/2131528426645524806" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/10/09</span><span>Eng 536</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">【生誕衣装特典会 開催のお知らせ🌙✨】 台風の影響により延期となっておりました 「生誕衣装特典会」の振替日程が決定いたしました！ 🗓️ 日程：11月21日(土) 🏤 会場：TKPガーデンシティ渋谷 11B 🕰️ OPEN：13:30 📸 1部：13:45〜15:15 📸 2部：15:45〜17:15…</p>
-          <a class="ev-link" href="https://x.com/yosugala_info/status/2108482653968285961" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/10/24</span><span>Eng 7</span><span class="pill pos">ポジティブ</span></div>
-          <p class="ev-excerpt">【貸会議室の好調続くTKP､決算説明会でCFOが口にした言葉 大型M＆Aも視野に成長投資を継続】 #東洋経済オンライン</p>
-          <a class="ev-link" href="https://x.com/Toyokeizai/status/2113820613009899874" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/19</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">RT @Japan_Meister: いよいよ今週末となりました🎄🎅 年内最後となるLARICHの個展を大阪で開催いたします。 LARICH JEWELRY SHOW - OSAKA - 12/18（金）16:00–20:00 12/19（土）13:00–18:00 📍TKPガーデンシティ大阪梅田（…</p>
-          <a class="ev-link" href="https://x.com/Japan_Meister/status/2134092472582279659" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div></div></div>
+      <div class="panel">
+        <h3>見えてきたこと</h3>
+        <ul id="risk-points" style="margin:0;padding-left:1.1em;font-size:14px;color:var(--ink-2)"></ul>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="tab-panel" id="tab-mcp">
-      <div class="card">
-        <div class="card-title">想定活用部門別・Q1活用ポイント</div>
-        <div class="card-sub">フレキシブルオフィス・貸会議室／ホテル｜コーポレート広報／営業企画・法人マーケティング／IR・経営企画部門向け　｜　直近90日間の実データ（ニュース最大 2026/11/16週・SNS最大 2026/10/05週）に基づく部門別の活用ポイント</div>
-        <div class="dept-grid"><div class="dept-card"><div class="dept-name">コーポレート広報部門</div><p class="dept-text">貸会議室の運営受託（TKPアクア博多）、レクトーレ熱海桃山SMART開業、アパホテル運営開始など、拠点拡大ニュースの報道到達を確認する。</p></div><div class="dept-card"><div class="dept-name">営業企画・法人マーケティング部門</div><p class="dept-text">SNSではイベント・特典会・セミナーの「会場」としてTKPガーデンシティが言及される。利用シーンと主催者の声を把握する。</p></div><div class="dept-card"><div class="dept-name">IR・経営企画部門</div><p class="dept-text">ホテル事業・宿泊研修事業に関する報道や、投資家向けの言及を把握する。</p></div></div>
-      </div>
+<section id="news">
+  <div class="wrap">
+    <header>
+      <h2>注目のニュース記事</h2>
+      <p class="lead">タイトルのリンクから元記事を開けます。サムネイル画像はMeltwaterの取得結果に含まれていないため、媒体名ベースの表示にしています。</p>
+    </header>
+    <div class="filters" id="news-filters" role="group" aria-label="記事の絞り込み"></div>
+    <div class="cards" id="news-cards"></div>
+  </div>
+</section>
 
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">Meltwater MCP × 生成AI 部門別プロンプト例</div>
-        <div class="card-sub">部門ごとに、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです（株式会社ティーケーピーの直近90日間の話題に基づく）</div>
-        <div class="mcp-grid"><div class="mcp-card">
-          <div class="mcp-num">Q1</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【コーポレート広報部門向け】</span>
-            <p class="mcp-q">直近90日のTKPのニュース報道を、貸会議室・ホテル・イベント施設・その他に分類し、分類ごとの件数と主要媒体、地域を整理して</p>
-            <button type="button" class="copy-btn" data-copy="直近90日のTKPのニュース報道を、貸会議室・ホテル・イベント施設・その他に分類し、分類ごとの件数と主要媒体、地域を整理して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q2</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【営業企画・法人マーケティング部門向け】</span>
-            <p class="mcp-q">TKPガーデンシティを会場として言及したSNS投稿を、イベントの種類（ファンイベント、講演・セミナー、試験・説明会、興行）ごとに集計して</p>
-            <button type="button" class="copy-btn" data-copy="TKPガーデンシティを会場として言及したSNS投稿を、イベントの種類（ファンイベント、講演・セミナー、試験・説明会、興行）ごとに集計して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q3</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【IR・経営企画部門向け】</span>
-            <p class="mcp-q">TKPのホテル事業・宿泊研修事業・業績に関する報道と投稿を時系列で整理し、論調を要約して</p>
-            <button type="button" class="copy-btn" data-copy="TKPのホテル事業・宿泊研修事業・業績に関する報道と投稿を時系列で整理し、論調を要約して">プロンプトをコピー</button>
-          </div>
-        </div></div>
-      </div>
+<section id="sns">
+  <div class="wrap">
+    <header>
+      <h2>注目のSNS・動画投稿</h2>
+      <p class="lead">エンゲージメント順に、利用シーンが異なる投稿を選んでいます。リーチ（潜在到達）とエンゲージメントは別指標のため、並べて表示するだけで合算していません。</p>
+    </header>
+    <div class="filters" id="sns-filters" role="group" aria-label="投稿の絞り込み"></div>
+    <div class="cards" id="sns-cards"></div>
+  </div>
+</section>
 
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">今後の注目点（2027年Q1に向けた部門別ウォッチ項目）</div>
-        <ul class="watch-list"><li>コーポレート広報部門：貸会議室の運営受託（TKPアクア博多）、レクトーレ熱海桃山SMART開業、アパホテル運営開始など、拠点拡大ニュースの報道到達を確認する。</li><li>営業企画・法人マーケティング部門：SNSではイベント・特典会・セミナーの「会場」としてTKPガーデンシティが言及される。</li><li>IR・経営企画部門：ホテル事業・宿泊研修事業に関する報道や、投資家向けの言及を把握する。</li></ul>
-        <div class="method-box">
-          <strong>調査方法と出典</strong><br>
-          Meltwaterのリアルタイムデータ（MCP経由）を用いて集計しています。対象期間：2026年9月25日〜2026年12月24日（JST）／対象市場：日本市場（JP）。週次バケットは月曜始まり（JST）で、グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」です。根拠欄は対象企業との関連が確認できる実記事・実投稿から選定しています。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。
-          <code>検索クエリ：(&quot;ティーケーピー&quot; OR &quot;TKPガーデンシティ&quot; OR (&quot;TKP&quot; AND (&quot;貸会議室&quot; OR &quot;河野&quot; OR &quot;ホテル&quot; OR &quot;アパ&quot; OR &quot;決算&quot; OR &quot;フレキシブルオフィス&quot;)))</code>
-        </div>
-      </div>
+<section id="usecase">
+  <div class="wrap">
+    <header>
+      <h2>部門別の活用シーン</h2>
+      <p class="lead">「計測」は取得データから直接確認できた内容、「解釈」はそこから導いた仮説です。社外共有の前に、担当者による確認をお願いします。</p>
+    </header>
+    <div class="tabs" role="tablist" aria-label="部門">
+      <button role="tab" aria-selected="true" data-uc="pr" id="tab-pr" aria-controls="uc-pr">広報</button>
+      <button role="tab" aria-selected="false" data-uc="mk" id="tab-mk" aria-controls="uc-mk">マーケティング</button>
+      <button role="tab" aria-selected="false" data-uc="st" id="tab-st" aria-controls="uc-st">経営企画・IR</button>
     </div>
-  </section>
-</main>
+    <div id="ucs"></div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <header>
+      <h2>定義・照合・限界</h2>
+    </header>
+    <div class="panel">
+      <h3>検索の定義</h3>
+      <p style="font-size:13.5px;color:var(--ink-2);word-break:break-all" id="m-query"></p>
+      <p style="font-size:13.5px;color:var(--ink-2)">期間：2026-09-26〜2026-12-24（JST）／言語：日本語／既存の保存済み検索は使用・変更せず、アドホック検索のみで取得しています。</p>
+    </div>
+    <div class="panel">
+      <h3>Meltwaterの生データとの照合（この画面で再計算）</h3>
+      <ul class="verify" id="verify"></ul>
+    </div>
+    <div class="panel">
+      <h3>読む際の注意</h3>
+      <ul id="limits" style="margin:0;padding-left:1.1em;font-size:13.5px;color:var(--ink-2)"></ul>
+    </div>
+  </div>
+</section>
 
 <footer>
-  <div class="wrap foot-in">
-    <span>データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</span>
-    <span>株式会社ティーケーピー</span>
+  <div class="wrap">
+    <p>Source: Meltwater（日本語、2026-09-26〜2026-12-24、JST）。本レポートはドラフトです。社外へ共有する前に、必ず担当者が内容を確認してください。</p>
   </div>
 </footer>
 
+<div id="scrim"></div>
+<div id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-title" tabindex="-1">
+  <button class="close" type="button" aria-label="閉じる">×</button>
+  <h3 id="pop-title"></h3>
+  <dl id="pop-body"></dl>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-(function() {
-  var tabBtns = document.querySelectorAll('.tab-btn');
-  var tabPanels = document.querySelectorAll('.tab-panel');
-  tabBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var target = btn.getAttribute('data-tab');
-      tabBtns.forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-      tabPanels.forEach(function(p) { p.classList.remove('active'); });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      var panel = document.getElementById('tab-' + target);
-      if (panel) panel.classList.add('active');
+const DATA = {"query":"((\"株式会社ティーケーピー\" OR \"TKP株式会社\" OR \"TKP Corporation\" OR \"ティーケーピー\" OR \"河野貴輝\") OR ((\"TKP\") AND (\"貸会議室\" OR \"貸し会議室\" OR \"TKPガーデンシティ\" OR \"TKP Garden City\" OR \"TKPカンファレンスセンター\" OR \"TKP Conference Center\" OR \"レンタルオフィス\" OR \"フレキシブルオフィス\" OR \"宴会\" OR \"ホスピタリティ事業\" OR \"ホスピタリティ\")))","dates":["2026-09-26","2026-09-27","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-03","2026-10-04","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-10","2026-10-11","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-17","2026-10-18","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-24","2026-10-25","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-10-31","2026-11-01","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-07","2026-11-08","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-28","2026-11-29","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24"],"daily":[94,48,171,134,70,96,112,89,60,70,80,104,128,271,928,665,111,80,252,266,168,101,34,148,148,56,29,104,165,275,130,217,104,55,252,82,67,197,51,82,53,89,84,38,137,191,177,144,157,75,65,76,123,272,267,395,296,410,296,243,406,220,181,237,104,105,91,311,129,74,273,62,127,73,142,118,158,81,210,231,136,199,130,72,54,203,140,31,59,21],"engagement":[302,183,3427,2056,1149,804,2043,1901,29,8814,548,654,573,3422,13696,5017,1719,675,5732,2218,733,1225,277,1506,517,164,97,1993,1377,2935,2650,638,243,347,1481,1369,520,1504,3634,94,417,1812,681,207,1574,734,11280,341,1496,557,562,1393,1308,1725,1803,2389,4256,4362,2437,2212,6495,1736,1628,2066,5127,446,791,7188,579,425,4115,488,398,810,1391,2207,610,1186,2919,1543,478,1025,963,1440,274,1597,424,404,4035,56],"weekly":[{"neu":87,"pos":50,"neg":4,"unk":1},{"neu":642,"pos":89,"neg":1,"unk":0},{"neu":1839,"pos":380,"neg":27,"unk":0},{"neu":880,"pos":127,"neg":5,"unk":0},{"neu":722,"pos":199,"neg":3,"unk":1},{"neu":676,"pos":116,"neg":115,"unk":0},{"neu":532,"pos":60,"neg":0,"unk":2},{"neu":823,"pos":118,"neg":0,"unk":5},{"neu":1565,"pos":270,"neg":3,"unk":1},{"neu":1479,"pos":201,"neg":5,"unk":2},{"neu":973,"pos":68,"neg":4,"unk":0},{"neu":800,"pos":107,"neg":1,"unk":1},{"neu":745,"pos":280,"neg":0,"unk":0},{"neu":174,"pos":77,"neg":0,"unk":0}],"weekStart":["2026-09-26","2026-09-28","2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-02","2026-11-09","2026-11-16","2026-11-23","2026-11-30","2026-12-07","2026-12-14","2026-12-21"],"weekEnd":["2026-09-27","2026-10-04","2026-10-11","2026-10-18","2026-10-25","2026-11-01","2026-11-08","2026-11-15","2026-11-22","2026-11-29","2026-12-06","2026-12-13","2026-12-20","2026-12-24"],"weekPartial":[true,false,false,false,false,false,false,false,false,false,false,false,false,true],"total":14260,"totalEngagement":172656,"totalReach":24418260224,"netSentiment":13.842917251051894,"uniqueAuthors":5121,"uniqueOutlets":333,"tonesRaw":{"pos":2142,"neu":11937,"neg":168,"unk":13},"events":[{"date":"2026-10-10","text":"STARDOM千葉大会（TKPガーデンシティ千葉）。エンゲージメント上位6投稿は大会告知・試合結果・観戦投稿でした。"},{"date":"2026-10-15","text":"2027年2月期の中間決算と、上場以来初となる配当を発表。"},{"date":"2026-10-30","text":"TKP元社員によるインサイダー取引事件の判決（東京地裁）が各社で報じられました。"},{"date":"2026-11-20","text":"FISCOの「TKP Research Memo」連載が配信。同日に完全子会社の吸収合併や虎ノ門出店の報道もありました。"}],"cep":[{"name":"プロレス・格闘技観戦","count":2792,"eng":30926,"net":13.073065902578797},{"name":"アイドル・ライブ・特典会","count":2615,"eng":38120,"net":24.13001912045889},{"name":"セミナー・研修・講演","count":2933,"eng":19532,"net":6.307534947153085},{"name":"講演会・トークショー","count":2403,"eng":32043,"net":5.160216396171452},{"name":"政治・選挙関連イベント","count":1763,"eng":34512,"net":1.8718094157685763},{"name":"試験・説明会・採用","count":2269,"eng":28806,"net":3.74614367562803},{"name":"宿泊・ホテル","count":1322,"eng":11839,"net":12.10287443267776},{"name":"婚礼・宴会・懇親会","count":962,"eng":14934,"net":9.251559251559252},{"name":"オフィス利用（レンタル・フレキシブル）","count":481,"eng":518,"net":11.434511434511435},{"name":"グルメ・カフェ・飲食","count":473,"eng":10338,"net":11.20507399577167},{"name":"コスプレ・同人イベント","count":319,"eng":5053,"net":31.03448275862069},{"name":"投資・金融セミナー","count":23,"eng":5416,"net":0.0}],"cepNone":{"count":5963,"eng":69303,"net":18.463860472916316},"themes":[{"name":"宿泊・ホテル","count":1322,"net":12.10287443267776},{"name":"空間再生流通・不動産","count":816,"net":7.8431372549019605},{"name":"婚礼・宴会・バンケット","count":626,"net":10.223642172523961},{"name":"株価・IR・決算","count":625,"net":17.44},{"name":"飲食・ちゃんこ","count":621,"net":11.43317230273752},{"name":"フレキシブルオフィス","count":481,"net":11.434511434511435},{"name":"IP・コンテンツ","count":135,"net":12.592592592592593}],"news":{"total":3714,"neg":107},"ir":{"ir":{"count":478,"net":13.598326359832637},"nonir":{"count":3236,"net":0.0}},"irDetail":[{"name":"株価・目標株価・レーティング","count":303,"net":19.471947194719473},{"name":"決算・業績","count":293,"net":9.897610921501707},{"name":"配当・株主還元","count":113,"net":13.274336283185841}],"nonirDetail":[{"name":"新規出店・施設開業","count":826,"net":4.479418886198547},{"name":"新事業・多角化","count":803,"net":5.9775840597758405},{"name":"経営者の発信（インタビュー・対談等）","count":342,"net":0.5847953216374269},{"name":"M&A・組織再編","count":238,"net":2.100840336134454},{"name":"上記テーマ以外（サービス・会場情報等）","count":1753,"net":-3.4227039361095266}],"irTimeline":[{"date":"10/15","text":"2027年2月期の中間決算を発表。売上高は694億円（前年同期比+39.1%）、営業利益は46.8億円（同+44.5%）で、中間期として過去最高。あわせて上場以来初の配当（期末1株30円、配当性向30%程度を目安）を発表。通期予想（売上高1,460億円、営業利益110億円）は据え置き。"},{"date":"10/16","text":"四季報速報が、空間再生流通事業の売上高295億円（+18.2%）・営業利益40億円（+23.0%）と、直営施設の契約面積12.7万坪への拡大を報道。"},{"date":"10/19〜10/26","text":"SBI証券が「買い」継続で目標株価を5,170円→5,100円に引き下げ（フレキシブルオフィスと婚礼の好調を評価）。SMBC日興証券は「中立」継続で2,400円→2,200円に引き下げ（適正PERを20倍→17倍に見直し、出店コストを織り込み）。"},{"date":"11/4〜11/6","text":"モルガン・スタンレーMUFG証券が「Equal-weight」継続で目標株価を2,150円→2,250円に引き上げ。"},{"date":"11/20","text":"FISCOが「TKP Research Memo」を連載配信。中間期の過去最高業績や、フレキシブルオフィス拡大・グループシナジーの取り組みを解説。"}],"outlets":[{"name":"みんなの経済新聞ネットワーク","count":215,"reach":517757288},{"name":"BtoBプラットフォーム 業界チャネル","count":122,"reach":13679922},{"name":"PR TIMES - Powered by Dow Jones","count":115,"reach":191124759},{"name":"Infoseekニュース","count":108,"reach":263508411},{"name":"Excite エキサイト","count":107,"reach":355656736},{"name":"PR TIMES","count":102,"reach":2966513494},{"name":"NEWSRELEA.SE","count":99,"reach":1660034},{"name":"iza：イザ！","count":95,"reach":309708774},{"name":"産経新聞ニュース","count":94,"reach":1011405003},{"name":"@DIME","count":90,"reach":148861342}],"negative":{"insider":114,"other":54,"insiderReach":1349378273},"news_cards":[{"kind":"news","cat":"ir","date":"2026-10-15","outlet":"LINE NEWS","plat":"ニュース","title":"ＴＫＰ、上場以来初の３０円配当を発表、中間営業利益４４．５％増で過去最高","url":"https://news.line.me/detail/oa-rp92763/obfdt2mwxw6m?mediadetail=1","note":"中間期は売上高・各利益が過去最高。期末配当30円は上場以来初で、配当性向30%程度を目安とする方針。","sent":"neutral","tag":"決算・配当","stats":[["リーチ","2,804,933"],["閲覧数","24"]]},{"kind":"news","cat":"ir","date":"2026-10-24","outlet":"東洋経済オンライン","plat":"ニュース","title":"貸会議室の好調続くTKP､決算説明会でCFOが口にした言葉 大型M＆Aも視野に成長投資を継続","url":"https://toyokeizai.net/articles/-/961982?display=b","note":"決算説明会でのCFOの発言を軸に、大型M&Aも視野に入れた成長投資の継続を報じた記事。","sent":"neutral","tag":"決算","stats":[["リーチ","9,032,202"],["閲覧数","1,441"]]},{"kind":"news","cat":"ir","date":"2026-11-20","outlet":"47NEWS","plat":"ニュース","title":"TKP Research Memo（5）：2027年2月期中間期は売上高が前年同期比39.1%増の69,403百万円","url":"https://www.47news.jp/15259773.html","note":"FISCOの連載第5回。中間期売上高が前年同期比39.1%増となったことを伝えた。","sent":"positive","tag":"Research Memo","stats":[["リーチ","5,006,915"],["閲覧数","253"]]},{"kind":"news","cat":"ir","date":"2026-11-06","outlet":"Yahoo!ファイナンス","plat":"ニュース","title":"【アナリスト評価】ＴＫＰ、レーティング中立を据置き、目標株価2,250円に引上げ（米系大手証券）","url":"https://finance.yahoo.co.jp/news/detail/dffad9f58d37ea6609419a2dbc8bb257ec4a217d","note":"米系大手証券がレーティングを中立で据え置き、目標株価を2,250円へ引き上げた。","sent":"neutral","tag":"アナリスト評価","stats":[["リーチ","10,174,723"],["閲覧数","9,237"]]},{"kind":"news","cat":"ir","date":"2026-10-20","outlet":"Trading View","plat":"ニュース","title":"ＴＫＰ−ＳＢＩが目標株価引き下げ フレキシブルオフィス・婚礼事業の好調を評価","url":"https://jp.tradingview.com/news/dzh_financial:c0ac9e0a88457:0/","note":"SBI証券が買い判断を継続しつつ目標株価を引き下げ。フレキシブルオフィスと婚礼の好調を評価した。","sent":"positive","tag":"目標株価","stats":[["リーチ","26,716,950"],["閲覧数","9,083"]]},{"kind":"news","cat":"biz","date":"2026-10-17","outlet":"中日新聞Web","plat":"ニュース","title":"TKP、名古屋・栄に九重部屋直伝の「ちゃんこ九重」を開業 ―大関・千代大海の九重親方を迎え、オープニングレセプションを開催―","url":"https://dg.chunichi.co.jp/prtimes/chunichi/article.php?guid=c24137_r571","note":"名古屋・栄にちゃんこ料理店を開業。オープニングレセプションも開かれた。","sent":"neutral","tag":"飲食","stats":[["リーチ","13,156,581"],["閲覧数","2,650"]]},{"kind":"news","cat":"biz","date":"2026-10-28","outlet":"TBS NEWS DIG","plat":"ニュース","title":"TKP、博多駅前エリアへの出店を加速 「TKP博多駅前カンファレンスセンター」を2027年1月オープン","url":"https://newsdig.tbs.co.jp/articles/prtimes/3045417?display=1","note":"2027年1月開業予定。博多駅前エリアでの出店加速を伝えるリリース記事。","sent":"neutral","tag":"新規出店","stats":[["リーチ","38,883,268"],["閲覧数","3,760"]]},{"kind":"news","cat":"biz","date":"2026-10-30","outlet":"TBS NEWS DIG","plat":"ニュース","title":"TKP、コンテンツIP事業に参入 懐刀と合弁会社「響咲株式会社」を設立へ ―ボイスコミックアプリ制作を皮切りに、アニメ化や多角的なIP展開を目指すー","url":"https://newsdig.tbs.co.jp/articles/prtimes/3051526?display=1","note":"コンテンツIP事業に参入し、合弁会社を設立する。ボイスコミックアプリ制作から着手する。","sent":"positive","tag":"新事業","stats":[["リーチ","38,883,268"],["閲覧数","3,760"]]},{"kind":"news","cat":"biz","date":"2026-11-02","outlet":"TBS NEWS DIG","plat":"ニュース","title":"TKP、大阪・堂島の婚礼施設「ラグナヴェールOSAKA」のバンケットを「TKPガーデンシティ大阪堂島」として運営開始","url":"https://newsdig.tbs.co.jp/articles/prtimes/3056077?display=1","note":"婚礼施設のバンケットを、TKPガーデンシティ大阪堂島として運営開始したと伝えた。","sent":"neutral","tag":"婚礼・施設","stats":[["リーチ","38,883,268"],["閲覧数","3,760"]]},{"kind":"news","cat":"biz","date":"2026-12-02","outlet":"TBS NEWS DIG","plat":"ニュース","title":"TKP、MTGの新コンセプト「JAPAN BEAUTY ReFa ROOM」を体現するホテルづくりへ","url":"https://newsdig.tbs.co.jp/articles/prtimes/3128261?display=1","note":"MTGの新コンセプトを体現するホテルづくりを進める、とする発表。","sent":"neutral","tag":"ホテル","stats":[["リーチ","34,532,844"],["閲覧数","2,899"]]},{"kind":"news","cat":"biz","date":"2026-11-20","outlet":"日本M&Aセンター M&A Magazine","plat":"ニュース","title":"TKPが完全子会社のTKPビズオフィスを吸収合併へ","url":"https://www.nihon-ma.co.jp/news/20261120_3479-32/","note":"完全子会社のTKPビズオフィスを吸収合併する方針を報じた。","sent":"neutral","tag":"M&A・組織","stats":[["リーチ","152,961"]]},{"kind":"news","cat":"biz","date":"2026-12-23","outlet":"GOETHE","plat":"ニュース","title":"貸会議室業を、どうやって1000億企業にしたのか。TKP社長・河野貴輝が打ったファイナンスの一手とは","url":"https://goetheweb.jp/lifestyle/finance/20261223-finchi21-1","note":"社長のファイナンス戦略に焦点を当て、貸会議室から売上1,000億円規模への歩みを扱う記事。","sent":"neutral","tag":"経営者の発信","stats":[["リーチ","568,388"],["閲覧数","3,192"]]},{"kind":"news","cat":"risk","date":"2026-10-30","outlet":"日本放送協会（NHK）","plat":"ニュース","title":"TKP元社員と夫 インサイダー取引で執行猶予の付いた有罪判決","url":"https://news.web.nhk/newsweb/na/nd-20261030de68519","note":"東京地裁が執行猶予付きの有罪判決を言い渡した。投資家の信頼を著しく害するとの指摘を伝えた。","sent":"negative","tag":"元社員の事件","stats":[["リーチ","11,132,774"]]},{"kind":"news","cat":"risk","date":"2026-10-30","outlet":"時事ドットコム","plat":"ニュース","title":"元ＴＫＰ社員と夫に有罪 インサイダー、追徴金１．９億円―東京地裁","url":"https://www.jiji.com/jc/article?k=2026103000775&g=soc","note":"元社員と夫に有罪判決。追徴金は約1.9億円とされた。","sent":"negative","tag":"元社員の事件","stats":[["リーチ","9,198,980"],["閲覧数","430"]]},{"kind":"news","cat":"risk","date":"2026-10-30","outlet":"Yahoo!ニュース Japan","plat":"ニュース","title":"元TKP社員と夫に有罪 インサイダー、追徴金1．9億円 東京地裁","url":"https://news.yahoo.co.jp/articles/fafc939d0d48df77cbbbd35637a346a3635d0fe3","note":"配信記事。見出しに社名が入る形で、潜在リーチ1億超のポータルに掲載された。","sent":"negative","tag":"元社員の事件","stats":[["リーチ","125,527,061"],["閲覧数","2,971"]]}],"sns_cards":[{"kind":"sns","cat":"food","date":"2026-10-05","outlet":"未定グルメ","plat":"YouTube","title":"APAホテルにある平日ランチ限定。900円カレー食べ放題！【TKP Cafeteria 福島】#大阪グルメ#食べ放題","url":"https://www.youtube.com/watch?v=v-VtkKonAIM","note":"APAホテル内の平日ランチを紹介するグルメ動画。再生回数は89万回を超えた。","sent":"neutral","stats":[["エンゲージメント","8,170"],["再生","890,081"],["リーチ","198,635"]],"tag":"宿泊・飲食"},{"kind":"sns","cat":"pol","date":"2026-11-11","outlet":"@jinkamiya","plat":"X","title":"参政党関係者による候補者説明会の告知（引用投稿）","url":"https://x.com/jinkamiya/status/2120314071241404714","note":"政党の候補者説明会の開催告知で、会場がTKPガーデンシティPREMIUM横浜西口。会場利用の一例で、TKPの主張ではありません。","sent":"neutral","stats":[["エンゲージメント","6,052"],["閲覧","47,053"],["リーチ","471,271"]],"tag":"政治関連イベント"},{"kind":"sns","cat":"banq","date":"2026-11-28","outlet":"Pinterest","plat":"Pinterest","title":"株式会社ティーケーピー 春の歓送迎会プラン 3/1～5/6","url":"https://ie.pinterest.com/pin/71846556551340198/","note":"TKPの「春の歓送迎会プラン」の案内が、ピンとして保存・共有されている。","sent":"neutral","stats":[["共有","3,592"],["閲覧","35"]],"tag":"宴会"},{"kind":"sns","cat":"talk","date":"2026-11-11","outlet":"@yutayuta_0622","plat":"Instagram","title":"SNSマーケティング講演会の告知（TKPガーデンシティ大阪OAPタワー）","url":"https://www.instagram.com/p/DfmH83AGa1k/","note":"SNSを軸にしたマーケティングの講演会を、TKPガーデンシティ大阪OAPタワーで開催する告知。","sent":"neutral","stats":[["エンゲージメント","2,475"],["閲覧","24,796"],["リーチ","165,311"]],"tag":"講演会"},{"kind":"sns","cat":"talk","date":"2026-10-14","outlet":"@evaanimal","plat":"Instagram","title":"特別講演会＆事業報告会の告知リール（TKPガーデンシティ渋谷）","url":"https://www.instagram.com/reel/Ded699VIvVT/","note":"動物福祉団体が、講演会と事業報告会をTKPガーデンシティ渋谷で開く告知。","sent":"neutral","stats":[["エンゲージメント","2,414"],["閲覧","9,169"],["リーチ","65,118"]],"tag":"講演会"},{"kind":"sns","cat":"event","date":"2026-10-03","outlet":"@uuum_news","plat":"X","title":"ライブツアーのホテルプラン利用者への受け渡し会場案内","url":"https://x.com/uuum_news/status/2106293179335032926","note":"ライブツアーのホテルプラン利用者向けに、TKPガーデンシティPREMIUM横浜駅新高島でチケットを渡すと案内。","sent":"neutral","stats":[["エンゲージメント","1,795"],["閲覧","40,783"],["リーチ","541,918"]],"tag":"ライブ・ホテル連携"},{"kind":"sns","cat":"food","date":"2026-12-10","outlet":"@asumote","plat":"X","title":"横浜の作業向けカフェ10店のリスト投稿","url":"https://x.com/asumote/status/2130871054797320380","note":"横浜で仕事をしやすいカフェの1つとして「カフェ・ド・ティーケーピー横浜」を、電源やWi-Fiの面から紹介。","sent":"neutral","stats":[["エンゲージメント","1,292"],["閲覧","48,568"],["リーチ","4,698"]],"tag":"ワークスペース"},{"kind":"sns","cat":"event","date":"2026-11-21","outlet":"@pezant_tao","plat":"X","title":"ナゴコス（TKPガーデンシティ名古屋）への出展告知","url":"https://x.com/pezant_tao/status/2124287890213773396","note":"名古屋のコスプレイベントに出展する旨を、会場名つきで告知した投稿。","sent":"neutral","stats":[["エンゲージメント","1,199"],["閲覧","12,318"],["リーチ","73,473"]],"tag":"コスプレ"},{"kind":"sns","cat":"talk","date":"2026-11-06","outlet":"ゆたかTV","plat":"YouTube","title":"岡崎良介のマーケットインサイト『中間選挙後の米国株』","url":"https://www.youtube.com/watch?v=SYA5cbT4W0I","note":"動画の説明欄で、投資家向けセミナーの会場としてTKPの大宮・大阪・名古屋・横浜の各会場が案内された。","sent":"neutral","stats":[["エンゲージメント","1,176"],["再生","80,634"],["リーチ","62,700"]],"tag":"投資セミナー"},{"kind":"sns","cat":"talk","date":"2026-11-24","outlet":"@BsoPj47618","plat":"X","title":"プロ野球選手のトークショー受付予告（TKPガーデンシティPREMIUM横浜西口）","url":"https://x.com/BsoPj47618/status/2125105164025819589","note":"12月20日開催のトークショーの先着受付を予告。会場はTKPガーデンシティPREMIUM横浜西口。","sent":"neutral","stats":[["エンゲージメント","884"],["閲覧","52,978"],["リーチ","6,187"]],"tag":"トークショー"},{"kind":"sns","cat":"event","date":"2026-10-10","outlet":"@suzuki_1231su","plat":"X","title":"STARDOM千葉大会の告知を引用した投稿","url":"https://x.com/suzuki_1231su/status/2108778524953989615","note":"10/10のSTARDOM千葉大会（TKPガーデンシティ千葉3F）の無料配信を伝える投稿。10/10の最高エンゲージメント。","sent":"neutral","stats":[["エンゲージメント","499"],["閲覧","12,055"],["リーチ","42,708"]],"tag":"プロレス"},{"kind":"sns","cat":"event","date":"2026-10-10","outlet":"@wwr_stardom","plat":"X","title":"STARDOM千葉大会の試合結果（スターダム公式）","url":"https://x.com/wwr_stardom/status/2108779256847401080","note":"大会公式が会場名つきで試合結果を発信。同日に同アカウントの結果投稿が連続していた。","sent":"neutral","stats":[["エンゲージメント","406"],["閲覧","18,649"],["リーチ","177,429"]],"tag":"プロレス"}],"usecases":[{"id":"pr","cols":[{"h":"見る指標","items":[{"k":"m","t":"ネガティブ件数の週次推移と、事件関連／それ以外の内訳（今回は114件と54件）"},{"k":"m","t":"見出しへの社名露出。「貸会議室大手『TKP』」の表記で配信された記事が複数ありました"},{"k":"m","t":"掲載媒体。みんなの経済新聞ネットワークが215件で最多、PR TIMES系の配信も上位です"}]},{"h":"今回の発見","items":[{"k":"m","t":"10/26週のネガティブは115件（週の12.7%）。翌週以降は0〜5件で、収束は早い結果でした"},{"k":"m","t":"出店・新事業の発表は、TBS NEWS DIGや中日新聞Webなどのポータル・地方紙系媒体に再配信されています"},{"k":"i","t":"報道は判決の内容が中心のため、会社側の対応や再発防止策は、公式に発信しなければ読み手に届きにくい"}]},{"h":"次の打ち手","items":[{"k":"i","t":"情報管理体制と再発防止策を公式サイトで説明し、問い合わせ用の想定問答を用意する"},{"k":"i","t":"博多・虎ノ門・名古屋など出店エリアごとに、地域メディア向けの切り口（駅近・雇用・再開発）を用意する"},{"k":"i","t":"「TKP＋事件関連語」と「出店・新事業語」を別々のアラートにして、ネガティブ再燃だけを早く検知する"}]}]},{"id":"mk","cols":[{"h":"見る指標","items":[{"k":"m","t":"利用シーン別の構成比と、シーンごとのネット・センチメント"},{"k":"m","t":"会場名つきの利用者投稿のエンゲージメント（シーン別の上位投稿）"},{"k":"m","t":"宿泊・飲食・オフィスなど、自社ブランドの名前が出る投稿"}]},{"h":"今回の発見","items":[{"k":"m","t":"プロレス観戦2,792件、アイドル・ライブ2,615件、講演会・トークショー2,403件と、会場を使うイベントの発信が大きな塊をつくっていました"},{"k":"m","t":"YouTubeの「TKP Cafeteria 福島」紹介動画は再生89万回超。作業カフェの紹介投稿には「カフェ・ド・ティーケーピー横浜」も登場しています"},{"k":"m","t":"政治・選挙関連イベントは1,763件で、エンゲージメントは全体の約20%を占めました。第三者主催のイベントでの会場利用です"}]},{"h":"次の打ち手","items":[{"k":"i","t":"ライブ配信・物販・受付動線など、ジャンル別のニーズに合わせた主催者向けページと導入事例を用意する"},{"k":"i","t":"投稿内の会場名の表記（例：TKPガーデンシティPREMIUM横浜西口）を主催者向けに案内し、検索で見つかりやすい形に揃える"},{"k":"i","t":"政治関連を含む第三者イベントについて、利用方針と企業スタンスを切り分けて説明できる文面を準備する"}]}]},{"id":"st","cols":[{"h":"見る指標","items":[{"k":"m","t":"伝統メディアにおけるIR関連と非株価関連の比率（今回は12.9%と87.1%）"},{"k":"m","t":"アナリストの目標株価レンジと、評価の論点"},{"k":"m","t":"出店・M&A・新事業の発表件数と、報道後の言及推移"}]},{"h":"今回の発見","items":[{"k":"m","t":"目標株価はSBI証券5,100円、モルガン・スタンレーMUFG証券2,250円、SMBC日興証券2,200円と幅があります。SBIは事業の好調を評価、SMBC日興は適正PERを20倍から17倍へ下げ出店コストを織り込みました"},{"k":"m","t":"中間期は過去最高業績で、上場以来初の配当を発表。IR関連のネット・センチメントは+13.6でした"},{"k":"m","t":"2027年1月に博多駅前と虎ノ門、4月に博多で開業予定との発表がありました"}]},{"h":"次の打ち手","items":[{"k":"i","t":"証券会社ごとに評価が分かれる論点（出店コスト・適正バリュエーション）を、投資家向け想定問答に反映する"},{"k":"i","t":"決算発表と出店告知の順序を設計し、IR関連と非株価関連の報道が同じ週に重なる時の見え方を確認する"},{"k":"i","t":"開業前後4週間の言及数と利用シーン構成を、今回と同じ定義で比較する計測基準を先に決めておく"}]}]}],"limits":["利用シーン・事業テーマ・IR区分は、語句（キーワード）に基づく分類です。1件が複数に該当するため合計は全体を超え、「採用」「ライブ」「イベント」など語義のゆれを含みます。","センチメントはMeltwaterの自動判定で、人手による評価ではありません。","国の絞り込みは行わず、日本語で絞っています。国が日本と判定された言及は13,595件（全体の95.3%）です。","2026年6月1日付の社名変更（株式会社ティーケーピーから株式会社TKPへ）に対応し、「TKP」と会場・事業語の組み合わせも対象としています。それでも「株式会社TKP」を含み本検索に入らない記事が131件（0.9%）あり、別会社の記述を含む可能性があるため、本レポートには算入していません。","ニュース・放送の件数には、PR配信や通信社記事の転載が含まれ、同一内容が複数件として数えられます。","リーチは潜在的な到達数で、実際の閲覧者数ではなく、エンゲージメントとは別の指標です。2つを合算した値は使っていません。","ネット・センチメントは「（ポジティブ−ネガティブ）÷全言及×100」で、ニュートラルを含む全言及が母数です。","注目カードのサムネイル画像は、Meltwaterの取得結果に含まれていないため表示していません。リンク先の外部URLは取得結果に含まれていたものです。","事件の当事者名は掲載していません。"],"info":{"kpi-total":{"title":"総メンション数","method":"定義クエリに合致する日本語のドキュメント数。ニュース、SNS、動画などの公開コンテンツを1件＝1ドキュメントで数えます。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"定義クエリに合致するドキュメント全体（14,260件）"},"kpi-net":{"title":"ネット・センチメント","method":"（ポジティブ件数−ネガティブ件数）÷全言及数×100。Meltwaterの自動判定で、ポジティブ2,142件、ネガティブ168件、全言及14,260件。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"全言及14,260件（ニュートラル11,937件・判定不能13件を含む）"},"kpi-eng":{"title":"エンゲージメント","method":"コンテンツへの反応（いいね・コメント・共有など）の合計。ニュースの閲覧数は含みません。日次値の合計と一致することを画面下部で再計算しています。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"全言及14,260件のうち反応数が取得できるコンテンツ"},"kpi-reach":{"title":"潜在リーチ","method":"媒体自身の公表値と、投稿者のフォロワー数のうち大きい方を合計した潜在的な到達数。実際に見られた人数ではなく、重複を含みます。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"全言及14,260件","note":"エンゲージメントとは別の指標です。合算・同一軸での比較はしていません。"},"kpi-peakday":{"title":"ピーク日","method":"日次の言及数が最大の日。10/10は928件で、期間の1日平均158.4件の約5.9倍です。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"日次バケット90日分"},"kpi-peakweek":{"title":"ピーク週","method":"月曜始まり（JST）の週次言及数が最大の週。10/5〜10/11は2,246件で、全体14,260件の15.8%です。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"週次バケット（最初と最後の週は一部の日のみ）"},"kpi-unique":{"title":"ユニーク投稿者／媒体","method":"投稿者はunique_authors、媒体はunique_outletsの近似値（ユニーク数の推定）です。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"全言及14,260件","note":"近似値のため、厳密な件数ではありません。"},"kpi-neg":{"title":"ネガティブ件数","method":"センチメントがネガティブと自動判定された件数（168件）。うち事件の判決に関する語（インサイダー、有罪判決、執行猶予、追徴金のいずれか）を含むものが114件、含まないものが54件です。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"ネガティブと判定された168件"},"trend":{"title":"言及数の推移","method":"日次は1日（JST）あたりのドキュメント数、週次は月曜始まりの週あたり件数をポジティブ・ニュートラル（判定不能を含む）・ネガティブに分けて表示。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"全言及14,260件"},"cep":{"title":"利用シーン別の話題構成（SOV）","method":"語句による分類。各利用シーンの語を含む言及数を、12シーンの言及数合計で割った構成比です。1件が複数シーンに該当すると重複して数えます。ネット・センチメントとエンゲージメントは各シーンの該当言及から算出。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"12シーンの言及数合計（重複あり）。全言及14,260件に対する「どのシーンにも該当せず」は5,963件（41.8%）","note":"媒体種別（ニュースやSNS）の構成比は掲載していません。"},"theme":{"title":"事業・ブランドテーマ別","method":"各テーマの語を含む言及数の件数比較（重複あり）。「貸会議室・カンファレンス」は検索の定義自体に含まれるため、「M&A・組織・経営」は社長名等が定型文に入るため除外しています。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"全言及14,260件"},"irsplit":{"title":"株価・IR関連 対 非株価関連","method":"ニュース・放送のうち、株価・目標株価・レーティング・決算・業績・配当・株主関連の語を含むものをIR関連、含まないものを非株価関連として区分。両者は重複せず、合計が3,714件になります。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"ニュース・放送3,714件（SNS等は含まない）"},"irdetail":{"title":"IR関連の内訳","method":"株価系（株価・目標株価・レーティング・アナリスト・3479）、決算系（決算・業績・増収増益・Research Memo・四季報・中期経営計画・第2四半期）、配当系（配当・株主・株主還元）の語で区分。重複があるため合計は478件を超えます。ネットはネット・センチメントです。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"IR関連478件（ニュース・放送）"},"nonirdetail":{"title":"非株価関連の内訳","method":"出店・開業系、新事業・多角化系（IP、ちゃんこ、ReFa、ファーストキャビン、ISHINOYA、ホテル）、M&A・組織再編系、経営者の発信系（インタビュー、対談、語る、ファイナンス、1000億）の語で区分。IR語を含む記事は除外。重複があるため合計は3,236件と一致しません。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"非株価関連3,236件（ニュース・放送）"},"outlets":{"title":"掲載媒体 上位10","method":"ニュース・放送の件数が多い媒体の順位。リーチは各媒体に付いた潜在到達数の合計で、エンゲージメントではありません。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"ニュース・放送3,714件","note":"媒体種別の構成比ではなく、個別媒体の件数順位です。"},"negweek":{"title":"週ごとのネガティブ件数","method":"月曜始まりの週ごとに、ネガティブと自動判定された件数を表示。","period":"2026-09-26〜2026-12-24（JST、90日間）。最終日は集計時点までの途中値です。","base":"ネガティブ168件（週合計との比率は各週の全言及が母数）"}}};
+</script>
+<script>
+(function(){
+"use strict";
+var D = DATA;
+var fmt = function(n){ return Number(n).toLocaleString("ja-JP"); };
+var pct = function(a,b,d){ return (a/b*100).toFixed(d==null?1:d)+"%"; };
+var $ = function(s,r){ return (r||document).querySelector(s); };
+var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+var esc = function(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); };
+var infoBtn = function(key,label){ return '<button class="info" data-info="'+key+'" aria-label="'+esc(label)+'の算出方法">ⓘ</button>'; };
+
+/* ---------- 派生値（すべて埋め込みの生データから計算） ---------- */
+var sumDaily = D.daily.reduce(function(a,b){return a+b;},0);
+var sumEng = D.engagement.reduce(function(a,b){return a+b;},0);
+var wkTotals = D.weekly.map(function(w){return w.pos+w.neu+w.neg+w.unk;});
+var sumWeekly = wkTotals.reduce(function(a,b){return a+b;},0);
+var tone = D.weekly.reduce(function(a,w){a.pos+=w.pos;a.neu+=w.neu;a.neg+=w.neg;a.unk+=w.unk;return a;},{pos:0,neu:0,neg:0,unk:0});
+var peakIdx = D.daily.indexOf(Math.max.apply(null,D.daily));
+var peakWkIdx = wkTotals.indexOf(Math.max.apply(null,wkTotals));
+var mdLabel = function(iso){ var p=iso.split("-"); return Number(p[1])+"/"+Number(p[2]); };
+
+/* ---------- 結論 ---------- */
+var negIns = D.negative.insider, negTot = tone.neg;
+$("#findings").innerHTML = [
+  ["会場を使う側の発信が、話題の山をつくった",
+   "ピーク日は"+mdLabel(D.dates[peakIdx])+"（"+fmt(D.daily[peakIdx])+"件）。エンゲージメント上位6投稿の本文を確認すると、いずれもプロレス団体STARDOMの千葉大会（TKPガーデンシティ千葉）に関するものでした。自社発表ではなく、会場名が載った利用者・主催者の投稿が量を押し上げています。"],
+  ["伝統メディアは出店・新事業が主体、IR関連はポジティブ寄り",
+   "ニュース・放送3,714件のうち非株価関連は"+pct(D.ir.nonir.count,D.news.total)+"、IR関連は"+pct(D.ir.ir.count,D.news.total)+"。IR関連のネット・センチメントは+"+D.ir.ir.net.toFixed(1)+"で、決算・初配当・目標株価の報道が中心でした。"],
+  ["ネガティブは"+pct(negTot,D.total)+"だが、約"+Math.round(negIns/negTot*100)+"%が元社員の事件報道",
+   "10/26週のネガティブは"+D.weekly[5].neg+"件でしたが、翌週以降は0〜5件に戻りました。見出しに社名が入る形で全国に配信されたため、対外説明の準備が論点になります。"]
+].map(function(r,i){ return '<div class="row"><div class="n">'+(i+1)+'</div><div><strong>'+esc(r[0])+'</strong><span>'+esc(r[1])+'</span></div></div>'; }).join("");
+
+/* ---------- KPI ---------- */
+var kp = [
+  ["総メンション数", fmt(D.total), "90日間（日本語）", "kpi-total"],
+  ["ネット・センチメント", "+"+D.netSentiment.toFixed(1), "ポジティブ "+pct(tone.pos,D.total)+"／ネガティブ "+pct(tone.neg,D.total), "kpi-net"],
+  ["エンゲージメント", fmt(D.totalEngagement), "反応・コメント・共有の合計", "kpi-eng"],
+  ["潜在リーチ", (D.totalReach/1e8).toFixed(0)+"億", "※エンゲージメントとは別指標", "kpi-reach"],
+  ["ピーク日", mdLabel(D.dates[peakIdx])+"（"+fmt(D.daily[peakIdx])+"件）", "1日平均 "+(sumDaily/90).toFixed(1)+"件", "kpi-peakday"],
+  ["ピーク週", mdLabel(D.weekStart[peakWkIdx])+"〜"+mdLabel(D.weekEnd[peakWkIdx])+"（"+fmt(wkTotals[peakWkIdx])+"件）", "全体の"+pct(wkTotals[peakWkIdx],D.total), "kpi-peakweek"],
+  ["ユニーク投稿者／媒体", fmt(D.uniqueAuthors)+"／"+fmt(D.uniqueOutlets), "いずれも近似値", "kpi-unique"],
+  ["ネガティブ件数", fmt(tone.neg), "うち事件関連 "+fmt(negIns)+"件", "kpi-neg"]
+];
+$("#kpis").innerHTML = kp.map(function(k){
+  return '<div class="kpi"><div class="label">'+esc(k[0])+infoBtn(k[3],k[0])+'</div><div class="val">'+k[1]+'</div><div class="sub">'+esc(k[2])+'</div></div>';
+}).join("");
+
+/* ---------- トレンド導入文 ---------- */
+var first45 = D.daily.slice(0,45).reduce(function(a,b){return a+b;},0);
+var last45 = D.daily.slice(45).reduce(function(a,b){return a+b;},0);
+$("#trend-lead").textContent = "1日平均は"+(sumDaily/90).toFixed(1)+"件。"+mdLabel(D.dates[peakIdx])+"の"+fmt(D.daily[peakIdx])+"件は平均の約"+(D.daily[peakIdx]/(sumDaily/90)).toFixed(1)+"倍です。後半45日（11/10〜12/24）は前半45日（9/26〜11/9）より"+((last45-first45)/first45*100).toFixed(1)+"%多く、11月中旬以降は1日200〜400件台の日が続きました。";
+
+/* ---------- 色 ---------- */
+function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+var charts = {};
+function destroyAll(){ Object.keys(charts).forEach(function(k){ if(charts[k]) charts[k].destroy(); charts[k]=null; }); }
+
+/* ---------- イベント注記 ---------- */
+$("#events").innerHTML = D.events.map(function(e,i){
+  var idx = D.dates.indexOf(e.date);
+  return '<li><b>'+(i+1)+'</b><span><strong>'+mdLabel(e.date)+'（'+fmt(D.daily[idx])+'件）</strong> '+esc(e.text)+'</span></li>';
+}).join("");
+
+var viewMode = "day";
+var cepMetric = "share";
+
+function trendChart(){
+  var ink=css("--ink"), ink2=css("--ink-2"), line=css("--line-2"), teal=css("--teal"), neutral=css("--neutral"), neg=css("--neg"), paper=css("--paper");
+  if(charts.trend) charts.trend.destroy();
+  var ctx = $("#c-trend").getContext("2d");
+  var evDates = D.events.map(function(e){return e.date;});
+  if(viewMode==="day"){
+    var colors = D.dates.map(function(d,i){
+      if(i===D.dates.length-1) return neutral;
+      return evDates.indexOf(d)>=0 ? css("--teal-d") : teal;
     });
-  });
-  function closeAllPops() {
-    document.querySelectorAll('.popover.open').forEach(function(el) { el.classList.remove('open'); });
-    document.querySelectorAll('.info-btn').forEach(function(b) { b.setAttribute('aria-expanded', 'false'); });
+    var plug = {id:"mk", afterDatasetsDraw:function(ch){
+      var meta=ch.getDatasetMeta(0), c=ch.ctx;
+      D.events.forEach(function(e,i){
+        var idx=D.dates.indexOf(e.date), bar=meta.data[idx]; if(!bar) return;
+        c.save(); c.fillStyle=ink; c.beginPath(); c.arc(bar.x,bar.y-13,9,0,Math.PI*2); c.fill();
+        c.fillStyle=paper; c.font="700 11px sans-serif"; c.textAlign="center"; c.textBaseline="middle"; c.fillText(String(i+1),bar.x,bar.y-13); c.restore();
+      });
+    }};
+    charts.trend = new Chart(ctx,{type:"bar",data:{labels:D.dates.map(mdLabel),datasets:[{label:"言及数",data:D.daily,backgroundColor:colors,borderRadius:2,barPercentage:.9,categoryPercentage:.95}]},
+      options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:22}},
+        plugins:{legend:{display:false},tooltip:{callbacks:{title:function(i){return D.dates[i[0].dataIndex]+(i[0].dataIndex===D.dates.length-1?"（途中値）":"");},label:function(i){return "言及数 "+fmt(i.raw)+"件／エンゲージメント "+fmt(D.engagement[i.dataIndex])+"件";}}}},
+        scales:{x:{ticks:{color:ink2,maxRotation:0,autoSkip:true,maxTicksLimit:12},grid:{display:false}},y:{beginAtZero:true,ticks:{color:ink2},grid:{color:line},grace:"8%",title:{display:true,text:"件/日",color:ink2}}}},
+      plugins:[plug]});
+  }else{
+    var labs = D.weekStart.map(function(s,i){ return mdLabel(s)+"〜"+mdLabel(D.weekEnd[i])+(D.weekPartial[i]?"*":""); });
+    charts.trend = new Chart(ctx,{type:"bar",data:{labels:labs,datasets:[
+      {label:"ポジティブ",data:D.weekly.map(function(w){return w.pos;}),backgroundColor:teal,stack:"s"},
+      {label:"ニュートラル",data:D.weekly.map(function(w){return w.neu+w.unk;}),backgroundColor:neutral,stack:"s"},
+      {label:"ネガティブ",data:D.weekly.map(function(w){return w.neg;}),backgroundColor:neg,stack:"s"}]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{labels:{color:ink2,boxWidth:12}},tooltip:{callbacks:{footer:function(it){var t=0;it.forEach(function(x){t+=x.raw;});return "週合計 "+fmt(t)+"件（*は一部の日のみ）";}}}},
+        scales:{x:{stacked:true,ticks:{color:ink2,maxRotation:60,minRotation:40},grid:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:ink2},grid:{color:line},title:{display:true,text:"件/週（月曜始まり）",color:ink2}}}}});
   }
-  document.querySelectorAll('.info-btn').forEach(function(btn) {
-    btn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      var pop = document.getElementById(btn.getAttribute('data-pop'));
-      var wasOpen = pop && pop.classList.contains('open');
-      closeAllPops();
-      if (pop && !wasOpen) { pop.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
-    });
+}
+
+/* ---------- CEP ---------- */
+var cepItems = D.cep.slice();
+var cepSum = cepItems.reduce(function(a,c){return a+c.count;},0);
+$("#cep-cap").textContent = cepItems.length+"の利用シーンの言及数を100%とした構成比（1件が複数のシーンに該当する場合は重複計上）。全言及"+fmt(D.total)+"件のうち、どのシーンにも該当しない言及は"+fmt(D.cepNone.count)+"件（"+pct(D.cepNone.count,D.total)+"）です。";
+function cepChart(){
+  var ink2=css("--ink-2"), line=css("--line-2"), teal=css("--teal"), neg=css("--neg");
+  if(charts.cep) charts.cep.destroy();
+  var items = cepItems.slice();
+  var key = {share:function(c){return c.count/cepSum*100;},count:function(c){return c.count;},net:function(c){return c.net;},eng:function(c){return c.eng;}}[cepMetric];
+  items.sort(function(a,b){return key(b)-key(a);});
+  var vals = items.map(key);
+  var box = $("#cep-box"); box.style.height = (items.length*34+60)+"px";
+  var unit = {share:"%",count:"件",net:"",eng:"件"}[cepMetric];
+  charts.cep = new Chart($("#c-cep").getContext("2d"),{type:"bar",data:{labels:items.map(function(c){return c.name;}),datasets:[{data:vals,backgroundColor:vals.map(function(v){return v<0?neg:teal;}),borderRadius:3,barThickness:20}]},
+    options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(i){var c=items[i.dataIndex];return ["言及数 "+fmt(c.count)+"件（構成比 "+(c.count/cepSum*100).toFixed(1)+"%）","ネット・センチメント "+(c.net>=0?"+":"")+c.net.toFixed(1),"エンゲージメント "+fmt(c.eng)+"件"];}}}},
+      scales:{x:{beginAtZero:true,ticks:{color:ink2,callback:function(v){return cepMetric==="share"?v+"%":fmt(v);}},grid:{color:line}},y:{ticks:{color:ink2,font:{size:12}},grid:{display:false}}}}});
+}
+function themeChart(){
+  var ink2=css("--ink-2"), line=css("--line-2"), teal=css("--teal-d");
+  if(charts.theme) charts.theme.destroy();
+  var t = D.themes.slice().sort(function(a,b){return b.count-a.count;});
+  charts.theme = new Chart($("#c-theme").getContext("2d"),{type:"bar",data:{labels:t.map(function(x){return x.name;}),datasets:[{data:t.map(function(x){return x.count;}),backgroundColor:teal,borderRadius:3,barThickness:20}]},
+    options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(i){var x=t[i.dataIndex];return ["言及数 "+fmt(x.count)+"件","ネット・センチメント "+(x.net>=0?"+":"")+x.net.toFixed(1)];}}}},
+      scales:{x:{beginAtZero:true,ticks:{color:ink2},grid:{color:line}},y:{ticks:{color:ink2},grid:{display:false}}}}});
+}
+(function(){
+  var top = cepItems.slice().sort(function(a,b){return b.count-a.count;});
+  var low = cepItems.slice().sort(function(a,b){return a.net-b.net;})[0];
+  var high = cepItems.slice().sort(function(a,b){return b.net-a.net;})[0];
+  var pol = cepItems.filter(function(c){return c.name.indexOf("政治")===0;})[0];
+  $("#cep-read").innerHTML =
+    '<p><span class="chip m">計測</span>最大の構成比は「'+esc(top[0].name)+'」で'+pct(top[0].count,cepSum)+'（'+fmt(top[0].count)+'件）、次いで「'+esc(top[1].name)+'」'+pct(top[1].count,cepSum)+'、「'+esc(top[2].name)+'」'+pct(top[2].count,cepSum)+'でした。</p>'+
+    '<p><span class="chip m">計測</span>ネット・センチメントは「'+esc(high.name)+'」（'+fmt(high.count)+'件）が+'+high.net.toFixed(1)+'で最も高く、「'+esc(low.name)+'」（'+fmt(low.count)+'件）が'+(low.net>=0?"+":"")+low.net.toFixed(1)+'で最も低い水準です。</p>'+
+    '<p><span class="chip m">計測</span>「'+esc(pol.name)+'」は言及'+fmt(pol.count)+'件ながら、エンゲージメントは'+fmt(pol.eng)+'件で全体（'+fmt(D.totalEngagement)+'件）の'+pct(pol.eng,D.totalEngagement)+'を占めます。第三者の主催イベントが会場として使われた投稿で、TKPの主張ではありません。</p>'+
+    '<p><span class="chip i">解釈</span>利用シーンごとに「誰が・どんな言葉で会場名を出すか」が異なるため、会場ページや導入事例もシーン単位で用意すると、利用者発信を探索の入口に変えやすくなります。</p>';
+})();
+
+/* ---------- IR ---------- */
+function irChart(){
+  var ink2=css("--ink-2"), ink=css("--ink"), teal=css("--teal");
+  if(charts.ir) charts.ir.destroy();
+  charts.ir = new Chart($("#c-ir").getContext("2d"),{type:"doughnut",data:{labels:["非株価関連（事業・ブランド・PR）","株価・IR関連"],datasets:[{data:[D.ir.nonir.count,D.ir.ir.count],backgroundColor:[teal,ink],borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:"62%",plugins:{legend:{position:"bottom",labels:{color:ink2,boxWidth:12}},tooltip:{callbacks:{label:function(i){return i.label+"："+fmt(i.raw)+"件（"+pct(i.raw,D.news.total)+"）";}}}}}});
+}
+$("#ir-net").textContent = "+"+D.ir.ir.net.toFixed(1);
+$("#nonir-net").textContent = (D.ir.nonir.net>=0?"+":"")+D.ir.nonir.net.toFixed(1);
+function rows(list,cls){
+  var max = Math.max.apply(null,list.map(function(r){return r.count;}));
+  return '<thead><tr><th>区分</th><th class="num">件数</th><th>規模</th><th class="num">ネット</th></tr></thead><tbody>'+
+  list.map(function(r){ return '<tr><td>'+esc(r.name)+'</td><td class="num">'+fmt(r.count)+'</td><td><div class="bar '+cls+'"><i style="width:'+(r.count/max*100).toFixed(1)+'%"></i></div></td><td class="num">'+(r.net>=0?"+":"")+r.net.toFixed(1)+'</td></tr>'; }).join("")+'</tbody>';
+}
+$("#t-ir").innerHTML = rows(D.irDetail,"ir");
+$("#t-nonir").innerHTML = rows(D.nonirDetail,"");
+$("#ir-timeline").innerHTML = D.irTimeline.map(function(t){ return '<li><b>'+esc(t.date)+'</b>　'+esc(t.text)+'</li>'; }).join("");
+$("#t-outlets").innerHTML = '<thead><tr><th>媒体</th><th class="num">件数</th><th class="num">リーチ</th></tr></thead><tbody>'+
+  D.outlets.map(function(o){ return '<tr><td>'+esc(o.name)+'</td><td class="num">'+fmt(o.count)+'</td><td class="num">'+fmt(o.reach)+'</td></tr>'; }).join("")+'</tbody>';
+
+/* ---------- リスク ---------- */
+function negChart(){
+  var ink2=css("--ink-2"), line=css("--line-2"), neg=css("--neg");
+  if(charts.neg) charts.neg.destroy();
+  var labs = D.weekStart.map(function(s,i){ return mdLabel(s)+(D.weekPartial[i]?"*":""); });
+  charts.neg = new Chart($("#c-neg").getContext("2d"),{type:"bar",data:{labels:labs,datasets:[{data:D.weekly.map(function(w){return w.neg;}),backgroundColor:neg,borderRadius:2}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:function(i){return D.weekStart[i[0].dataIndex]+"〜"+D.weekEnd[i[0].dataIndex];},label:function(i){var w=D.weekly[i.dataIndex];return "ネガティブ "+i.raw+"件（週合計 "+fmt(w.pos+w.neu+w.neg+w.unk)+"件）";}}}},
+      scales:{x:{ticks:{color:ink2},grid:{display:false},title:{display:true,text:"週の開始日（月曜）",color:ink2}},y:{beginAtZero:true,ticks:{color:ink2},grid:{color:line}}}}});
+}
+var wk5 = D.weekly[5], wk5t = wk5.pos+wk5.neu+wk5.neg+wk5.unk;
+$("#risk-points").innerHTML = [
+  "<span class='chip m'>計測</span>ネガティブ"+fmt(negTot)+"件の内訳は、事件の判決関連"+fmt(negIns)+"件（"+pct(negIns,negTot)+"）とそれ以外"+fmt(D.negative.other)+"件。事件関連の潜在リーチは約"+(D.negative.insiderReach/1e8).toFixed(1)+"億です（リーチはエンゲージメントとは別指標）。",
+  "<span class='chip m'>計測</span>ネガティブ判定のニュースは"+fmt(D.news.neg)+"件で、ネガティブ全体の"+pct(D.news.neg,negTot)+"。10/26週のネガティブは"+wk5.neg+"件（週合計"+fmt(wk5t)+"件の"+pct(wk5.neg,wk5t)+"）でしたが、11/2週以降は0〜5件に収まっています。",
+  "<span class='chip m'>計測</span>見出しに「貸会議室大手『TKP』」と社名が入る記事が複数ありました（「注目のニュース記事」のリスク項目を参照）。確認した記事は「元社員」の事件として報じており、会社の違法行為とは伝えていません。",
+  "<span class='chip i'>解釈</span>沈静化は早い一方、「TKP」と「インサイダー」が同じ見出しに並ぶ検索履歴は残ります。再発防止策（情報管理体制）を公式ページで説明できる状態にしておくと、問い合わせや取引先からの確認に一貫して答えられます。"
+].map(function(t){ return "<li style='margin-bottom:8px'>"+t+"</li>"; }).join("");
+
+/* ---------- カード ---------- */
+function card(c){
+  var cls = c.kind==="sns" ? "t-sns" : (c.cat==="ir"?"t-ir":(c.cat==="risk"?"t-risk":"t-biz"));
+  var mono = (c.outlet||"").replace(/^(https?:\/\/|@)/,"").trim().charAt(0) || "T";
+  var stats = (c.stats||[]).map(function(s){ return '<span>'+esc(s[0])+' <b>'+esc(s[1])+'</b></span>'; }).join("");
+  var chip = c.sent==="negative" ? '<span class="chip neg">ネガティブ判定</span>' : (c.sent==="positive" ? '<span class="chip m">ポジティブ判定</span>' : '<span class="chip">ニュートラル判定</span>');
+  var img = c.thumb ? '<img src="'+esc(c.thumb)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : "";
+  return '<article class="card '+cls+'" data-cat="'+c.cat+'"><div class="thumb">'+img+'<span class="mono" aria-hidden="true">'+esc(mono)+'</span><span class="plat">'+esc(c.plat)+'</span></div>'+
+   '<div class="body"><div class="src">'+esc(c.outlet)+'　'+esc(c.date)+'</div>'+
+   '<h4><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.title)+'</a></h4>'+
+   '<div class="note">'+esc(c.note)+'</div><div>'+chip+(c.tag?'<span class="chip">'+esc(c.tag)+'</span>':'')+'</div>'+
+   '<div class="stats">'+stats+'</div></div></article>';
+}
+function filterBar(el, groups, target, items){
+  el.innerHTML = groups.map(function(g,i){ return '<button type="button" class="chip" data-f="'+g[0]+'" aria-pressed="'+(i===0)+'" style="cursor:pointer;font-size:13px;padding:4px 12px">'+esc(g[1])+'</button>'; }).join("");
+  function draw(f){
+    var list = items.filter(function(c){ return f==="all" || c.cat===f; });
+    $(target).innerHTML = list.map(card).join("");
+    $$("button",el).forEach(function(b){ var on=b.getAttribute("data-f")===f; b.setAttribute("aria-pressed",on); b.style.background = on? "var(--ink)":""; b.style.color = on? "var(--paper)":""; });
+  }
+  el.addEventListener("click",function(e){ var b=e.target.closest("button"); if(b) draw(b.getAttribute("data-f")); });
+  draw("all");
+}
+filterBar($("#news-filters"),[["all","すべて"],["ir","株価・IR"],["biz","事業・ブランド"],["risk","リスク"]],"#news-cards",D.news_cards);
+filterBar($("#sns-filters"),[["all","すべて"],["event","ライブ・イベント"],["talk","講演・セミナー"],["banq","宴会・婚礼"],["food","グルメ・カフェ"],["pol","政治関連イベント"]],"#sns-cards",D.sns_cards);
+
+/* ---------- 活用シーン ---------- */
+$("#ucs").innerHTML = D.usecases.map(function(u,i){
+  return '<div class="usecase'+(i===0?' on':'')+'" id="uc-'+u.id+'" role="tabpanel" aria-labelledby="tab-'+u.id+'"><div class="grid">'+
+   u.cols.map(function(c){ return '<div><h4>'+esc(c.h)+'</h4><ul>'+c.items.map(function(t){ return '<li>'+(t.k?'<span class="chip '+(t.k==="m"?"m":"i")+'">'+(t.k==="m"?"計測":"解釈")+'</span>':'')+esc(t.t)+'</li>'; }).join("")+'</ul></div>'; }).join("")+
+  '</div></div>';
+}).join("");
+$$(".tabs button").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$(".tabs button").forEach(function(x){ x.setAttribute("aria-selected", x===b); });
+    $$(".usecase").forEach(function(p){ p.classList.toggle("on", p.id==="uc-"+b.getAttribute("data-uc")); });
   });
-  document.querySelectorAll('.pop-close').forEach(function(btn) {
-    btn.addEventListener('click', function(e) { e.stopPropagation(); closeAllPops(); });
-  });
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('.popover') && !e.target.closest('.info-btn')) closeAllPops();
-  });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAllPops(); });
-  document.querySelectorAll('.ev-toggle').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var el = document.getElementById(btn.getAttribute('data-drawer'));
-      if (!el) return;
-      var open = el.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
-  document.querySelectorAll('.chart-box').forEach(function(box) {
-    var tip = box.querySelector('.chart-tip');
-    var svg = box.querySelector('svg');
-    if (!tip || !svg) return;
-    svg.querySelectorAll('.pt').forEach(function(pt) {
-      function show() {
-        var rect = pt.getBoundingClientRect();
-        var brect = box.getBoundingClientRect();
-        tip.textContent = pt.getAttribute('data-label') + '：' + pt.getAttribute('data-val');
-        tip.style.left = (rect.left - brect.left + rect.width / 2) + 'px';
-        tip.style.top = (rect.top - brect.top) + 'px';
-        tip.style.opacity = '1';
-      }
-      pt.addEventListener('mouseenter', show);
-      pt.addEventListener('click', show);
-      pt.addEventListener('mouseleave', function() { tip.style.opacity = '0'; });
-    });
-  });
-  document.querySelectorAll('.copy-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var txt = btn.getAttribute('data-copy') || '';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          var orig = btn.textContent;
-          btn.textContent = 'コピーしました ✓';
-          setTimeout(function() { btn.textContent = orig; }, 1500);
-        });
-      }
-    });
-  });
+});
+
+/* ---------- 定義・照合 ---------- */
+$("#m-query").textContent = D.query;
+var checks = [
+  ["日次の合計 "+fmt(sumDaily)+"件 ＝ 集計総数 "+fmt(D.total)+"件", sumDaily===D.total],
+  ["週次（センチメント別）の合計 "+fmt(sumWeekly)+"件 ＝ 集計総数", sumWeekly===D.total],
+  ["センチメント別の合計 "+fmt(tone.pos+tone.neu+tone.neg+tone.unk)+"件 ＝ 集計総数", tone.pos+tone.neu+tone.neg+tone.unk===D.total && tone.pos===D.tonesRaw.pos && tone.neg===D.tonesRaw.neg && tone.neu===D.tonesRaw.neu && tone.unk===D.tonesRaw.unk],
+  ["日次エンゲージメントの合計 "+fmt(sumEng)+"件 ＝ 集計値 "+fmt(D.totalEngagement)+"件", sumEng===D.totalEngagement],
+  ["伝統メディア：IR "+fmt(D.ir.ir.count)+"＋非株価 "+fmt(D.ir.nonir.count)+" ＝ "+fmt(D.news.total)+"件", D.ir.ir.count+D.ir.nonir.count===D.news.total],
+  ["ネガティブ：事件関連 "+fmt(D.negative.insider)+"＋その他 "+fmt(D.negative.other)+" ＝ "+fmt(tone.neg)+"件", D.negative.insider+D.negative.other===tone.neg],
+  ["ネット・センチメント再計算 "+((tone.pos-tone.neg)/D.total*100).toFixed(1)+" ＝ 集計値 "+D.netSentiment.toFixed(1), Math.abs((tone.pos-tone.neg)/D.total*100-D.netSentiment)<0.05],
+  ["日次バケットは"+D.daily.length+"日分（"+D.dates[0]+"〜"+D.dates[D.dates.length-1]+"）", D.daily.length===90]
+];
+$("#verify").innerHTML = checks.map(function(c){ return '<li style="'+(c[1]?'':'color:var(--neg)')+'">'+esc(c[0])+(c[1]?'':'（不一致）')+'</li>'; }).join("");
+$("#limits").innerHTML = D.limits.map(function(t){ return "<li style='margin-bottom:6px'>"+esc(t)+"</li>"; }).join("");
+
+/* ---------- ⓘ ポップオーバー ---------- */
+var pop=$("#pop"), scrim=$("#scrim"), lastFocus=null;
+function openInfo(key,btn){
+  var d = D.info[key]; if(!d) return;
+  lastFocus = btn;
+  $("#pop-title").textContent = d.title;
+  $("#pop-body").innerHTML = [["算出方法",d.method],["対象期間",d.period],["母数",d.base]].concat(d.note?[["補足",d.note]]:[]).map(function(r){ return '<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'; }).join("");
+  pop.style.display="block"; scrim.style.display="block"; pop.focus();
+}
+function closeInfo(){ pop.style.display="none"; scrim.style.display="none"; if(lastFocus) lastFocus.focus(); }
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".info"); if(b){ e.preventDefault(); openInfo(b.getAttribute("data-info"),b); return; }
+  if(e.target===scrim || e.target.closest("#pop .close")) closeInfo();
+});
+document.addEventListener("keydown",function(e){ if(e.key==="Escape" && pop.style.display==="block") closeInfo(); });
+// 動的に追加されたⓘ（見出し内）は上のイベント委譲で処理される
+
+/* ---------- 操作 ---------- */
+$$(".seg[aria-label='集計単位'] button").forEach(function(b){ b.addEventListener("click",function(){ viewMode=b.getAttribute("data-view"); $$(".seg[aria-label='集計単位'] button").forEach(function(x){x.setAttribute("aria-pressed",x===b);}); trendChart(); }); });
+$$("#cep-seg button").forEach(function(b){ b.addEventListener("click",function(){ cepMetric=b.getAttribute("data-m"); $$("#cep-seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b);}); cepChart(); }); });
+
+function renderAll(){ trendChart(); cepChart(); themeChart(); irChart(); negChart(); }
+renderAll();
+var mq = window.matchMedia("(prefers-color-scheme: dark)");
+if(mq.addEventListener) mq.addEventListener("change",renderAll);
+new MutationObserver(renderAll).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 })();
 </script>
 </body>

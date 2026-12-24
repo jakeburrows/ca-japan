@@ -1,251 +1,777 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>株式会社井田ラボラトリーズ（CANMAKE） | Meltwater MCP メディア＆ソーシャル分析サンプル</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CANMAKE（井田ラボラトリーズ）43万件バズ構造＆欠品シグナル分析｜株式会社井田ラボラトリーズ（CANMAKE）</title>
 <style>
-:root { --primary:#E95287; --secondary:#6D2842; --accent:#F48FB1; --tint:#FFF2F6; --hero-ink:#FFFFFF; --ink:#1B1F24; --mid:#5A6572; --line:#E2E7ED; --bg:#F8FAFC; --white:#FFFFFF; --pos:#15803D; --neu:#64748B; --neg:#C81E1E; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; -webkit-font-smoothing:antialiased; }
-.container { max-width:1080px; margin:0 auto; padding:0 20px; }
-.topbar { background:var(--white); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-.topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:62px; padding:10px 0; }
-.brand-block { display:flex; align-items:center; gap:12px; min-width:0; }
-.brand-dot { width:14px; height:34px; border-radius:3px; background:linear-gradient(180deg,var(--primary) 0%,var(--accent) 100%); flex:none; }
-.brand-ja { font-size:16px; font-weight:700; color:var(--ink); line-height:1.25; }
-.brand-en { font-size:11px; color:var(--mid); letter-spacing:.04em; }
-.topright { display:flex; align-items:center; gap:12px; flex:none; }
-.badge-sample { border:1px solid var(--ink); padding:2px 10px; font-size:11px; font-weight:600; letter-spacing:.12em; border-radius:2px; }
-.mw-mark { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#1B365D; }
-.mw-mark svg { width:16px; height:16px; }
-.hero { background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%); color:var(--hero-ink); padding:36px 0 32px; }
-.hero-eyebrow { font-size:12px; opacity:.88; letter-spacing:.06em; margin:0 0 8px; }
-.hero h1 { font-size:26px; line-height:1.4; margin:0 0 10px; font-weight:700; }
-.hero-sub { font-size:14px; opacity:.92; margin:0; }
-.hero-meta { display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.22); font-size:12px; opacity:.9; }
-section.summary-sec { padding:26px 0 12px; }
-.sec-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
-.sec-head h2 { font-size:18px; margin:0; font-weight:700; }
-.sec-head .muted { font-size:12px; color:var(--mid); }
-.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-.kpi { background:var(--white); border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:6px; padding:16px; position:relative; transition:box-shadow .15s; }
-.kpi:hover { box-shadow:0 4px 14px rgba(0,0,0,0.06); }
-.kpi-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-.kpi-lbl { font-size:12px; font-weight:600; color:var(--mid); }
-.info-btn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; border:1px solid var(--mid); background:transparent; color:var(--mid); font-size:12px; line-height:1; cursor:pointer; padding:0; flex:none; transition:all .15s; }
-.info-btn:hover,.info-btn:focus-visible { background:var(--primary); border-color:var(--primary); color:var(--hero-ink); outline:none; }
-.kpi-val { font-size:28px; font-weight:700; margin:6px 0 4px; color:var(--ink); line-height:1.2; }
-.kpi-val small { font-size:13px; font-weight:500; margin-left:2px; color:var(--mid); }
-.kpi-note { font-size:12px; color:var(--mid); }
-.tabs-wrap { margin-top:18px; }
-.tab-bar { display:flex; gap:6px; border-bottom:2px solid var(--line); overflow-x:auto; }
-.tab-btn { appearance:none; border:none; background:transparent; padding:12px 18px; font-size:14px; font-weight:600; color:var(--mid); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; white-space:nowrap; font-family:inherit; }
-.tab-btn:hover { color:var(--ink); }
-.tab-btn.active { color:var(--primary); border-bottom-color:var(--primary); }
-.tab-panel { display:none; padding:24px 0 40px; }
-.tab-panel.active { display:block; }
-.grid-2 { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; margin-bottom:18px; }
-.card { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:20px; }
-.card h3 { font-size:15px; margin:0 0 12px; font-weight:700; }
-.chart-box { position:relative; width:100%; }
-.chart-svg { width:100%; height:220px; display:block; }
-.chart-tip { position:absolute; pointer-events:none; display:none; background:rgba(27,31,36,0.94); color:#fff; font-size:12px; padding:6px 10px; border-radius:4px; white-space:nowrap; z-index:10; }
-.sent-bar { display:flex; height:14px; border-radius:7px; overflow:hidden; background:#E2E8F0; margin:10px 0 12px; }
-.sent-seg-pos { background:var(--pos); } .sent-seg-neu { background:var(--neu); } .sent-seg-neg { background:var(--neg); }
-.sent-legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; }
-.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
-.bar-row { display:grid; grid-template-columns:minmax(110px,1.3fr) 1.5fr auto; align-items:center; gap:10px; margin-bottom:9px; font-size:12.5px; }
-.bar-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.bar-track { height:10px; background:#EDF2F7; border-radius:5px; overflow:hidden; }
-.bar-fill { height:100%; background:var(--primary); border-radius:5px; }
-.bar-fill-sec { background:var(--accent); }
-.bar-val { font-variant-numeric:tabular-nums; color:var(--mid); font-size:12px; text-align:right; }
-.takeaways { margin:0; padding-left:18px; } .takeaways li { margin-bottom:10px; font-size:13.5px; }
-.evidence-toggle { margin-top:14px; background:var(--tint); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-.evidence-toggle summary { cursor:pointer; padding:14px 18px; font-weight:700; font-size:14px; list-style:none; display:flex; align-items:center; justify-content:space-between; }
-.evidence-toggle summary::-webkit-details-marker { display:none; }
-.evidence-toggle summary::after { content:"＋ 開く"; font-size:12px; color:var(--primary); font-weight:600; }
-.evidence-toggle[open] summary::after { content:"− 閉じる"; }
-.ev-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px; padding:0 18px 18px; }
-.ev-card { background:var(--white); border:1px solid var(--line); border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:6px; }
-.ev-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:11px; color:var(--mid); }
-.ev-title { margin:0; font-size:13.5px; line-height:1.45; font-weight:700; }
-.ev-excerpt { margin:0; font-size:12.5px; color:#374151; line-height:1.55; }
-.ev-link { margin-top:auto; font-size:12px; font-weight:600; color:var(--primary); text-decoration:none; }
-.ev-link:hover { text-decoration:underline; }
-.sent-pill { padding:1px 7px; border-radius:10px; font-size:10.5px; font-weight:600; }
-.sent-pos { background:#DCFCE7; color:#166534; } .sent-neu { background:#F1F5F9; color:#475569; } .sent-neg { background:#FEE2E2; color:#991B1B; }
-.mcp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
-.mcp-card { background:var(--white); border:1px solid var(--line); border-left:4px solid var(--primary); border-radius:6px; padding:16px; display:flex; flex-direction:column; gap:10px; }
-.mcp-num { font-size:11px; font-weight:700; color:var(--primary); letter-spacing:.06em; }
-.mcp-text { margin:0; font-size:13.5px; line-height:1.55; flex:1; }
-.copy-btn { align-self:flex-start; border:1px solid var(--line); background:var(--tint); color:var(--ink); font-size:12px; font-weight:600; padding:5px 12px; border-radius:4px; cursor:pointer; font-family:inherit; }
-.copy-btn:hover { border-color:var(--primary); color:var(--primary); }
-.method-box { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:18px 20px; font-size:12.5px; color:var(--mid); margin-top:18px; }
-.method-box code { background:#F1F5F9; padding:2px 6px; border-radius:3px; color:var(--ink); font-family:ui-monospace,Menlo,monospace; font-size:11.5px; word-break:break-all; }
-.popover-backdrop { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.42); z-index:100; align-items:center; justify-content:center; padding:16px; }
-.popover-backdrop.open { display:flex; }
-.popover-card { background:var(--white); max-width:500px; width:100%; border-radius:10px; padding:20px 22px; box-shadow:0 18px 40px rgba(0,0,0,0.2); border-top:4px solid var(--primary); }
-.popover-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
-.popover-head h4 { margin:0; font-size:15px; }
-.popover-close { border:none; background:#F1F5F9; width:28px; height:28px; border-radius:50%; cursor:pointer; font-size:16px; color:var(--ink); }
-.popover-body { font-size:13px; color:#334155; white-space:pre-line; line-height:1.65; }
-footer { border-top:1px solid var(--line); background:var(--white); padding:18px 0; font-size:12px; color:var(--mid); }
-.foot-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-@media (max-width:860px) { .kpis { grid-template-columns:repeat(2,1fr); } .grid-2,.mcp-grid { grid-template-columns:1fr; } .hero h1 { font-size:21px; } }
-@media (max-width:520px) { .kpis { grid-template-columns:1fr; } }
-
-.dept-pill { display:inline-flex; align-items:center; gap:6px; margin-top:14px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.35); color:var(--hero-ink); font-size:12.5px; font-weight:600; letter-spacing:0.01em; }
-.dept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
-.dept-card { border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:10px; padding:14px 16px; background:var(--white); }
-.dept-name { font-size:13.5px; font-weight:700; color:var(--primary); margin-bottom:6px; }
-.dept-card p { margin:0; font-size:13px; line-height:1.7; color:var(--ink); }
-.mcp-dept { display:inline-block; font-size:11.5px; font-weight:700; color:var(--primary); background:var(--tint); border-radius:6px; padding:2px 8px; margin-bottom:8px; }
-.peak-note { font-size:12px; color:var(--mid); margin-top:8px; }
-.sent-note { font-size:12px; color:var(--mid); margin-top:8px; }
+:root{
+  --primary:#D81B60;
+  --secondary:#EC407A;
+  --accent:#D4A373;
+  --soft:#FFF0F5;
+  --bg:#FFF9FB;
+  --ink:#3B1C32;
+  --muted:#526071;
+  --line:#E2E8F0;
+  --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 20px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
+.brand-mark{display:flex;align-items:center;gap:10px}
+.brand-dot{width:14px;height:14px;border-radius:4px;background:var(--primary);display:inline-block}
+.brand-word{font-weight:800;font-size:1.05rem;letter-spacing:.03em;color:var(--ink)}
+.brand-sub{font-size:.78rem;color:var(--muted);padding-left:8px;border-left:1px solid var(--line)}
+.top-right{display:flex;align-items:center;gap:10px}
+.sample-badge{background:var(--soft);color:var(--primary);border:1px solid var(--primary);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.mw-mark{font-size:.75rem;color:#475569;font-weight:700;letter-spacing:.04em}
+.hero{background:linear-gradient(135deg,#880E4F 0%,#D81B60 65%,#F06292 100%);color:#FFFFFF;margin-bottom:22px}
+.dept-chip{display:inline-block;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);color:#FFFFFF;border:1px solid rgba(255,255,255,.28);font-size:.76rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.hero h1{margin:0 0 10px;font-size:clamp(1.38rem,2.7vw,2rem);line-height:1.3;font-weight:800}
+.hero-sub{margin:0 0 16px;font-size:.94rem;opacity:.92;max-width:820px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;opacity:.88}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi-card{background:var(--card);border:1px solid var(--line);padding:16px 18px;box-shadow:0 2px 10px rgba(15,23,42,.04);position:relative}
+.kpi-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.kpi-label{font-size:.78rem;color:var(--muted);font-weight:700}
+.kpi-val{font-size:1.62rem;font-weight:800;color:var(--ink);line-height:1.2}
+.kpi-note{font-size:.76rem;color:var(--muted);margin-top:4px}
+.info-btn{background:var(--soft);color:var(--primary);border:1px solid rgba(0,0,0,.08);width:22px;height:22px;border-radius:50%;font-size:.76rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s}
+.info-btn:hover{transform:scale(1.1);background:var(--primary);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.tab-btn{background:#fff;border:1px solid var(--line);color:var(--muted);font-size:.86rem;font-weight:700;padding:9px 16px;border-radius:10px;cursor:pointer;transition:all .15s}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.card h3{margin:0;font-size:1.08rem;font-weight:800;color:var(--ink)}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--primary);margin-bottom:6px}
+.pill-listed{background:#EEF2FF;color:#1E3A8A}
+.exec-box{background:var(--soft);border-left:4px solid var(--primary);padding:16px 18px;border-radius:10px;margin-bottom:18px}
+.exec-box h4{margin:0 0 6px;font-size:.96rem;color:var(--primary)}
+.exec-box p{margin:0;font-size:.9rem;color:var(--ink)}
+.chart-wrap{position:relative;width:100%;overflow-x:auto}
+.chart-svg{width:100%;height:auto;display:block;min-width:520px}
+.trend-tooltip{position:absolute;pointer-events:none;background:#0F172A;color:#fff;padding:7px 11px;border-radius:8px;font-size:.78rem;font-weight:700;display:none;z-index:20;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.sent-bar{display:flex;height:18px;border-radius:999px;overflow:hidden;margin:12px 0 10px;background:#E2E8F0}
+.sent-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.cep-list{display:flex;flex-direction:column;gap:12px}
+.cep-row{display:grid;grid-template-columns:230px 1fr 126px;gap:12px;align-items:center}
+.cep-name{font-size:.86rem;font-weight:700;color:var(--ink)}
+.bar-track{height:14px;background:#EEF2F6;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .4s ease}
+.cep-val{font-size:.82rem;font-weight:700;color:var(--muted);text-align:right;white-space:nowrap}
+.two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.tag-wall{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag-chip{background:var(--soft);color:var(--primary);padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:700}
+.outlet-list{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.outlet-list li{display:flex;justify-content:space-between;font-size:.85rem;padding:7px 10px;background:#F8FAFC;border-radius:8px}
+.ir-split-grid{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+.donut-svg{width:176px;height:176px;display:block;margin:0 auto}
+.ir-row{margin-bottom:12px}
+.ir-row-head{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;margin-bottom:5px;gap:8px;flex-wrap:wrap}
+.ir-insight{margin:10px 0 0;font-size:.88rem;color:var(--ink);background:#F8FAFC;padding:12px 14px;border-radius:10px;border-left:3px solid var(--primary)}
+.sowhat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sowhat-card{background:#F8FAFC;border:1px solid var(--line);border-radius:14px;padding:16px}
+.sowhat-card h4{margin:6px 0 8px;font-size:.95rem;color:var(--ink)}
+.sowhat-card p{margin:0 0 10px;font-size:.84rem;color:var(--muted)}
+.now-what{background:#fff;border-left:3px solid var(--accent);padding:8px 10px;border-radius:6px;font-size:.81rem;color:var(--ink);font-weight:600}
+.ev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ev-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.ev-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08)}
+.ev-thumb-wrap{position:relative;height:156px;background:linear-gradient(135deg,var(--soft),#F1F5F9);overflow:hidden}
+.ev-thumb{width:100%;height:100%;object-fit:cover;display:block}
+.ev-thumb-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.12em;color:var(--primary);opacity:.55;font-size:.95rem}
+.ev-badge{position:absolute;top:10px;left:10px;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff}
+.sent-pos{background:#16A34A}.sent-neg{background:#DC2626}.sent-neu{background:#475569}
+.ev-body{padding:14px 16px;display:flex;flex-direction:column;flex:1}
+.ev-meta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:6px}
+.ev-title{margin:0 0 6px;font-size:.92rem;line-height:1.45;color:var(--ink)}
+.ev-excerpt{margin:0 0 10px;font-size:.8rem;color:var(--muted);line-height:1.5}
+.ev-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #F1F5F9;font-size:.78rem}
+.ev-metric{color:var(--muted);font-weight:700}
+.ev-link{color:var(--primary);font-weight:800;text-decoration:none}
+.ev-link:hover{text-decoration:underline}
+.action-list{display:flex;flex-direction:column;gap:12px}
+.action-item{display:grid;grid-template-columns:86px 1fr;gap:14px;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.prio{background:var(--primary);color:#fff;font-size:.74rem;font-weight:800;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;height:fit-content}
+.action-item h4{margin:0 0 4px;font-size:.94rem}
+.action-item p{margin:0 0 6px;font-size:.84rem;color:var(--muted)}
+.action-kpi{font-size:.78rem;color:var(--primary);font-weight:700}
+.prompt-card{background:#0F172A;color:#F8FAFC;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.prompt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.prompt-label{font-size:.78rem;font-weight:700;color:#93C5FD}
+.copy-btn{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:5px 12px;font-size:.76rem;font-weight:700;cursor:pointer}
+.copy-btn:hover{opacity:.9}
+.prompt-text{margin:0 0 8px;font-size:.86rem;line-height:1.6;color:#F1F5F9;font-family:inherit;white-space:pre-wrap}
+.prompt-why{margin:0;font-size:.76rem;color:#94A3B8}
+.popover-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.38);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.popover-backdrop.open{display:flex}
+.popover-box{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:20px 22px;box-shadow:0 20px 50px rgba(15,23,42,.25);border-top:4px solid var(--primary)}
+.popover-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.popover-head strong{font-size:.95rem;color:var(--ink)}
+.popover-close{background:#F1F5F9;border:none;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700}
+.popover-body{font-size:.86rem;color:#334155;line-height:1.68;margin:0}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:22px;font-size:.82rem;color:var(--muted)}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px}
+.footer-grid h4{margin:0 0 8px;font-size:.88rem;color:var(--ink)}
+.footer-grid ul{margin:0;padding-left:18px}
+.footer-grid li{margin-bottom:4px}
+.footer-credit{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.hero{border-radius:24px;padding:34px 36px;position:relative;overflow:hidden}.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:240px;height:240px;border-radius:50%;background:#D4A373;opacity:.18;pointer-events:none}.kpi-card{border-top:4px solid #D81B60;border-radius:18px}
+@media(max-width:860px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .sowhat-grid,.two-col,.ev-grid,.footer-grid,.ir-split-grid{grid-template-columns:1fr}
+  .cep-row{grid-template-columns:1fr;gap:5px}
+  .cep-val{text-align:left}
+}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="container topbar-inner">
-  <div class="brand-block"><div class="brand-dot" aria-hidden="true"></div><div><div class="brand-ja">株式会社井田ラボラトリーズ</div><div class="brand-en">IDA Laboratories Co., Ltd. (CANMAKE)</div></div></div>
-  <div class="topright"><span class="badge-sample">サンプル</span><span class="mw-mark" aria-label="Meltwater">Meltwater</span></div>
-</div></header>
-<div class="hero"><div class="container">
-  <p class="hero-eyebrow">MELTWATER MCP LIVE INTELLIGENCE REPORT</p>
-  <h1>株式会社井田ラボラトリーズ｜過去90日間のメディア＆ソーシャル分析</h1>
-  <p class="hero-sub">CANMAKE新作と生活者の好意的な反応に関する90日間メディア・SNS分析</p>
-  <div class="hero-meta"><span>分析期間：2026年9月25日〜2026年12月24日（過去90日間）</span><span>対象市場：日本国内（JP）</span><span>総言及数：424,249件（報道 2,422件 ＋ SNS 421,827件）</span></div>
-  <div class="dept-pill">業界 × 想定活用部門：化粧品・コスメ（キャンメイク等）｜ブランドマーケティング／SNS・口コミ分析／商品企画・PR部門向け</div>
-</div></div>
-<main class="container">
-  <section class="summary-sec" aria-label="要点">
-    <div class="sec-head"><h2>要点（90日間ヘッドラインKPI）</h2><span class="muted">各カードの ⓘ をクリックすると算出式・検索条件を表示します</span></div>
-    <div class="kpis">
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">メディア報道総数</span><button type="button" class="info-btn" data-info="media" aria-label="メディア報道総数の算出方法">ⓘ</button></div><div class="kpi-val">2,422<small>件</small></div><div class="kpi-note">週次ピーク：2026/10/19週（336件）</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">ソーシャル投稿総数</span><button type="button" class="info-btn" data-info="social" aria-label="ソーシャル投稿総数の算出方法">ⓘ</button></div><div class="kpi-val">421,827<small>件</small></div><div class="kpi-note">週次ピーク：2026/11/16週（276,899件）</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">報道センチメント</span><button type="button" class="info-btn" data-info="msent" aria-label="報道センチメントの算出方法">ⓘ</button></div><div class="kpi-val">8.9<small>% ポジティブ</small></div><div class="kpi-note">中立 91.0% ／ ネガティブ 0.1%</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">SNSセンチメント</span><button type="button" class="info-btn" data-info="ssent" aria-label="SNSセンチメントの算出方法">ⓘ</button></div><div class="kpi-val">68.2<small>% ポジティブ</small></div><div class="kpi-note">中立 31.5% ／ ネガティブ 0.3%</div></div>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-mark">
+      <span class="brand-dot"></span>
+      <span class="brand-word">CANMAKE</span>
+      <span class="brand-sub">株式会社井田ラボラトリーズ（CANMAKE）</span>
     </div>
-    <p class="peak-note">週次グラフは月曜始まりの週単位で集計しています（最初の週 2026/09/21 は分析開始日 9/25 より前の 9/21 から始まるため一部期間のみ、最終週 2026/12/21 は 12/24 までの集計）。</p>
+    <div class="top-right">
+      <span class="sample-badge">サンプル</span>
+      <span class="mw-mark">Meltwater MCP Intelligence</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="dept-chip">ブランドマーケティング・商品企画・SNS PR部門向け</span>
+    <h1>CANMAKE（井田ラボラトリーズ）43万件バズ構造＆欠品シグナル分析</h1>
+    <p class="hero-sub">ポジティブ67.6%・ネガティブ0.3%の圧倒的愛されブランド。27.8万件ピークの拡散構造と、売上機会損失を防ぐ「売り切れ・再販要望」を可視化します。</p>
+    <div class="hero-meta">
+      <span>分析期間：2026年9月25日〜12月24日（90日間）</span>
+      <span>対象言語：日本語（国内報道・SNS）</span>
+      <span>業界：化粧品・コスメ（CANMAKE等）</span>
+      
+    </div>
   </section>
-  <div class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="media">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="social">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcp">3. MCP活用＆年明けアクション</button>
+
+  <section class="kpi-grid" aria-label="主要KPI">
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">90日間 総言及数</span>
+        <button type="button" class="info-btn" data-info="【総言及数の算出根拠】Meltwater一般インデックスにて2026年9月25日〜12月24日（90日間）・日本語（ja）で貴社関連クエリに一致した全ドキュメント件数。metrics.count = 430,506件（週次バケット合計：430,506件）。" aria-label="総言及数の算出根拠">ⓘ</button>
+      </div>
+      <div class="kpi-val">430,506<span style="font-size:.9rem;font-weight:600"> 件</span></div>
+      <div class="kpi-note">週平均 30,750件（全14週）</div>
     </div>
-    <section id="tab-media" class="tab-panel active" role="tabpanel">
-      <div class="grid-2">
-        <div class="card"><h3>週次報道ボリューム推移（90日間）</h3><div class="chart-box"><svg id="media-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次報道ボリューム推移"></svg><div id="media-tip" class="chart-tip"></div></div></div>
-        <div class="card"><h3>報道センチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:8.9%"></div><div class="sent-seg-neu" style="width:91.0%"></div><div class="sent-seg-neg" style="width:0.1%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 8.9%（216件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 91.0%（2,203件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 0.1%（3件）</span></div><div class="sent-note">構成比は感情判定済み2,422件を分母に算出。</div><h3 style="margin-top:20px">主要掲載メディア（上位）</h3><div class="bar-row"><div class="bar-label" title="Note">Note</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">144件</div></div><div class="bar-row"><div class="bar-label" title="Yahoo!ニュース Japan">Yahoo!ニュース Japan</div><div class="bar-track"><div class="bar-fill" style="width:82.6%"></div></div><div class="bar-val">119件</div></div><div class="bar-row"><div class="bar-label" title="MAQUIA ONLINE">MAQUIA ONLINE</div><div class="bar-track"><div class="bar-fill" style="width:72.2%"></div></div><div class="bar-val">104件</div></div><div class="bar-row"><div class="bar-label" title="TRILL">TRILL</div><div class="bar-track"><div class="bar-fill" style="width:56.9%"></div></div><div class="bar-val">82件</div></div><div class="bar-row"><div class="bar-label" title="smt.docomo.ne.jp">smt.docomo.ne.jp</div><div class="bar-track"><div class="bar-fill" style="width:46.5%"></div></div><div class="bar-val">67件</div></div><div class="bar-row"><div class="bar-label" title="Excite エキサイト">Excite エキサイト</div><div class="bar-track"><div class="bar-fill" style="width:46.5%"></div></div><div class="bar-val">67件</div></div><div class="bar-row"><div class="bar-label" title="ライブドアニュース">ライブドアニュース</div><div class="bar-track"><div class="bar-fill" style="width:42.4%"></div></div><div class="bar-val">61件</div></div></div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">最大ピーク週</span>
+        <button type="button" class="info-btn" data-info="【ピーク週の算出根拠】90日間の週次推移バケット（全14週）のうち最大件数を記録した週。2026/11/16週＝278,962件（週平均 30,750件に対し約9.1倍）。" aria-label="最大ピーク週の算出根拠">ⓘ</button>
       </div>
-      <div class="card" style="margin-top:18px"><h3>メディア報道の主要インサイト（業界・企業トピック・活用部門の視点）</h3><ul class="takeaways"><li>報道は90日間で2,422件。週次ピークは10/19週の336件でした。12月下旬には『CANMAKEのメタルックマスカラに新色ビターブラウン、リップとチークの新色も12月下旬発売』が報じられ、朝日新聞なども新色を紹介しています。</li><li>12月21日には、原菜乃華さん出演の新TVCM「美まつげ戦略推進室 篇」が2027年1月1日から全国で放映開始となることが発表されました。また『WWDベストコスメ2026下半期』では、ドラッグ＆バラエティーストア1位に「キャンメイク」の“クリアヴェールセッティングパウダー”が選ばれ、ドラッグストアの名品アイシャドウ特集でも「プティパレットアイズ」が紹介されています。</li><li>報道センチメントはポジティブ8.9%・中立91.0%・ネガティブ0.1%。掲載上位はNote（144件）、Yahoo!ニュース（119件）、MAQUIA ONLINE（104件）、TRILL（82件）で、美容メディアでの露出が厚い構成です。</li></ul></div>
-      <details class="evidence-toggle"><summary>根拠と事例を見る（対象企業に関する実収録ニュース記事 5件）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">TRILL</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">CANMAKEのメタルックマスカラに新色ビターブラウン、リップとチークの新色も12月下旬発売</h4><p class="ev-excerpt">メタルックマスカラは、ステンレス製の極細コームでまつげを数本ずつ束ねて仕上げるマスカラです。新色の「04 ビターブラウン」が加わり、全3色になります。同じ時期に、リップの「むちぷるティント～シアーバーム～」とチークの「グラデーションチークス」でも、新色が1色ずつ先行発売されます。 出典：tokila メタルックマスカラ…</p><a href="https://trilltrill.jp/articles/5285075" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-21</span><span class="ev-src">ORICON NEWS</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">【キャンメイク】原 菜乃華さんが目元の“かわいさ上限突破”の秘密を調査！新TVCM「美まつげ戦略推進室 篇」を2027年1月1日(金)より全国放映開始！</h4><p class="ev-excerpt">12月21日(月)よりCMとメイキング動画をWeb先行公開。原さんが熱心に調べてしまうものとは？ 株式会社井田ラボラトリーズ（本部：東京都千代田区、代表取締役社長：井田仁祥）は、メイクアップブランド「キャンメイク」のイメージモデルである原 菜乃華さん出演の新TVCM メタルックマスカラ「美まつげ戦略推進室 篇」を、20…</p><a href="https://www.oricon.co.jp/pressrelease/3143325/" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-21</span><span class="ev-src">朝日新聞</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">【キャンメイク】束感まつげが叶う「メタルックマスカラ」から新色ビターブラウンが登場！艶感たっぷり「むちぷるティント～シアーバーム～」、「グラデーションチークス」から新色も2026年12月下旬より発売！</h4><p class="ev-excerpt">束感まつげをつくるメタルコームマスカラ新色は抜け感のあるこげ茶！透け感ティント＆チークは大人っぽ可愛いピンクを先行発売(ハート) 株式会社井田ラボラトリーズ（本部：東京都千代田区、代表取締役社長：井田 仁祥）のメイクアップブランド「キャンメイク」は、極細メタルコームで繊細な束感まつげをつくる「メタルックマスカラ」新色1…</p><a href="https://www.asahi.com/and/pressrelease/17149399" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">今っぽい顔を作る。ドラッグストアで買える「名品アイシャドウ」5選</h4><p class="ev-excerpt">今っぽい顔を作る。ドラッグストアで買える「名品アイシャドウ」5選 使うだけで今っぽい雰囲気をプラスできる、おすすめのアイシャドウをご紹介します。ドラッグストアで気軽に購入できるアイテムを厳選したので、参考にしてください♡ ドラッグストアで買える今っぽいアイシャドウ▶︎CEZANNE「ペールトーンアイシャドウ」 CEZA…</p><a href="https://article.yahoo.co.jp/detail/38f4af16882589671abad4c742387688f98a78de" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-22</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">【WWDベストコスメ2026下半期】本当に売れたコスメ発表！ベースメイク部門・新商品1位は「クレ・ド・ポー ボーテ」「キャンメイク」「ティルティル」など</h4><p class="ev-excerpt">「WWDBEAUTY 2026下半期ベストコスメ」 を発表！ 2026年下半期、本当に売れた商品は何か？「WWDBEAUTY」は百貨店・セミセルフ、ドラッグ＆バラエティーストア、ECで26年5～10月の実売データに基づくアンケート調査を実施した。この期間に発売された新商品（NEW PRODUCT）のベスト3と、既存品を…</p><a href="https://news.yahoo.co.jp/articles/5df8efb11b0ce6273db314883a35ef5035e7c0df" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article></div></details>
-    </section>
-    <section id="tab-social" class="tab-panel" role="tabpanel">
-      <div class="grid-2">
-        <div class="card"><h3>週次ソーシャル投稿推移（90日間）</h3><div class="chart-box"><svg id="social-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次ソーシャル投稿推移"></svg><div id="social-tip" class="chart-tip"></div></div></div>
-        <div class="card"><h3>ソーシャルセンチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:68.2%"></div><div class="sent-seg-neu" style="width:31.5%"></div><div class="sent-seg-neg" style="width:0.3%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 68.2%（287,559件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 31.5%（132,895件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 0.3%（1,373件）</span></div><div class="sent-note">構成比は感情判定済み421,827件を分母に算出。</div><h3 style="margin-top:20px">プラットフォーム別内訳</h3><div class="bar-row"><div class="bar-label" title="X（旧Twitter）">X（旧Twitter）</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:100.0%"></div></div><div class="bar-val">417,939件（99.1%）</div></div><div class="bar-row"><div class="bar-label" title="Instagram">Instagram</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.5%"></div></div><div class="bar-val">2,020件（0.5%）</div></div><div class="bar-row"><div class="bar-label" title="口コミ・レビュー">口コミ・レビュー</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.2%"></div></div><div class="bar-val">705件（0.2%）</div></div><div class="bar-row"><div class="bar-label" title="掲示板・Q&amp;A">掲示板・Q&amp;A</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.1%"></div></div><div class="bar-val">403件（0.1%）</div></div><div class="bar-row"><div class="bar-label" title="YouTube">YouTube</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.1%"></div></div><div class="bar-val">377件（0.1%）</div></div><div class="bar-row"><div class="bar-label" title="Bluesky">Bluesky</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.1%"></div></div><div class="bar-val">337件（0.1%）</div></div><div class="bar-row"><div class="bar-label" title="ブログ">ブログ</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.0%"></div></div><div class="bar-val">34件（0.0%）</div></div></div>
+      <div class="kpi-val">11/16<span style="font-size:.9rem;font-weight:600"> 週</span></div>
+      <div class="kpi-note">278,962件（週平均の約9.1倍）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">ポジティブ比率</span>
+        <button type="button" class="info-btn" data-info="【ポジティブ比率の算出根拠】センチメント判定済みドキュメント 430,506件を分母（未判定 0件を除外）として算出。ポジティブ 290,940件 ÷ 430,506件 ＝ 67.6%（ニュートラル 32.1%／ネガティブ 0.3%、合計100.0%）。" aria-label="ポジティブ比率の算出根拠">ⓘ</button>
       </div>
-      <div class="card" style="margin-top:18px"><h3>ソーシャルリスニングの主要インサイト（業界・企業トピック・活用部門の視点）</h3><ul class="takeaways"><li>ソーシャルは90日間で421,827件と大規模で、X（旧Twitter）が99.1%を占めます。週次ピークは11/16週の276,899件と突出しています。</li><li>公式アカウントは『メタルックマスカラ』の使い心地を褒める利用者の投稿や、クリーミータッチライナーの使い切りレビューをリポストしており、Instagramでは美的.comが新色ビターブラウンを使った冬メイクを紹介しています。</li><li>掲示板では、乾燥肌向けのクッションファンデをfwee・hince・キャンメイクで比較する相談や、高校生へのギフトとしてキャンメイクのアイシャドウはどうかという質問など、購買前の比較検討の声が見られます。センチメントはポジティブ68.2%・中立31.5%・ネガティブ0.3%と非常に好意的です。</li></ul></div>
-      <details class="evidence-toggle"><summary>根拠と事例を見る（対象企業に関する実収録ソーシャル投稿 5件・個人は匿名化済）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-24</span><span class="ev-src">X（旧Twitter） / 公式・企業アカウント</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">RT @一般ユーザー: @一般ユーザー 色々試してこれに落ち着いてるよ~！ キャンメイクのメタルックマスカラ🤍 コームが細い棒でめちゃめちゃ塗りやすくて、全くダマにならない！束感も作りやすい！</p><a href="https://x.com/CanmakeTokyo/status/2135903496822206829" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">X（旧Twitter） / 公式・企業アカウント</span><span class="sent-pill sent-pos">ポジティブ</span></div><p class="ev-excerpt">RT @一般ユーザー: #使い切りコスメ ～キャンメイク クリーミータッチライナー09 ダージリンピンク～ 粘膜ラインを描くのに良くて使ってた！ ナチュラルメイクのときはアイラインとしても🙆 どちらかというとイエベ寄りなメイクに合う✨ #キャンメイク</p><a href="https://x.com/CanmakeTokyo/status/2135880182011687216" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-22</span><span class="ev-src">Instagram / メディア公式アカウント</span><span class="sent-pill sent-pos">ポジティブ</span></div><p class="ev-excerpt">可愛いのさじ加減は、まつげで決まる♡ キャンメイクの新色マスカラで、甘さと大人っぽさの絶妙バランスを楽しむ冬メイク🤎 主役は、大人気の「メタルックマスカラ」に加わる新色、04 ビターブラウン。甘すぎない暗めのブラウンが、目元にさりげないメリハリと抜け感をプラス。2.5mmの極細メタルコームが目頭・目尻のまつげまでキャッチし、重ねてもダマになりにくく、好みの束…</p><a href="https://www.instagram.com/p/DhPd6sMEbd2/" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-13</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neg">ネガティブ</span></div><p class="ev-excerpt">キャンメイクのクッションファンデってどんな感じですか？\n\n結構乾燥肌なのでカバー力はそこそこの乾燥しないファンデを探してて、fweeかヒンスかキャンメイクで迷ってます\nfweeヒンスは結構人によってカバー力の違い、乾燥の仕方が違うのと値段が高いので初めてだと少し怖くて、\nけどキャンメイクもあまりレビューを見なくて実際どうなのかがわからず、あとパケも可…</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12333449532" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-12</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-pos">ポジティブ</span></div><p class="ev-excerpt">高2の友達にリファのアクアブルーのコームとキャンメイクのアイシャドウってどうですか？1000円くらいのプチプラの化粧品は嬉しいですか？\n</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11333428816" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article></div></details>
+      <div class="kpi-val" style="color:#15803D">67.6%</div>
+      <div class="kpi-note">290,940件（判定済 430,506件中）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">ネガティブ比率</span>
+        <button type="button" class="info-btn" data-info="【ネガティブ比率の算出根拠】判定済み 430,506件を分母（未判定 0件を除外）。ネガティブ 1,433件 ÷ 430,506件 ＝ 0.3%。リスク・CX摩擦の早期検知指標として活用します。" aria-label="ネガティブ比率の算出根拠">ⓘ</button>
+      </div>
+      <div class="kpi-val" style="color:var(--ink)">0.3%</div>
+      <div class="kpi-note">1,433件（ニュートラル 32.1%）</div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-0">43万件熱量サマリー</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-1">SKU・購買CEP＆タグ</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-2">注目報道＆バズUGC</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-3">Q1施策＆MCPプロンプト</button>
+  </nav>
+
+  <!-- TAB 0: Overview & Trend -->
+  <div id="tab-0" class="tab-panel active" role="tabpanel">
+    <div class="exec-box">
+      <h4>エグゼクティブ要約：総言及43.0万件・ポジティブ67.6%・ネガティブわずか0.3%、SNS上の「売り切れ・再販要望」1,465件が宝の山</h4>
+      <p>90日間で430,506件という国内コスメ屈指の話題量と、ポジティブ67.6%・ネガティブ0.3%の驚異的好意度を記録しました。11月16日週には『クリーミータッチライナー定番13色』連続キャンペーンで278,962件の特大ピークを形成。一方、キャンペーン外の自然発火UGCでも『涙袋メイク』（167,868エンゲージメント）や『パケ買い購入品』（41,620エンゲージメント）が爆発しています。特筆すべきは「売り切れ・売ってない・定番化希望」が1,465件発生している点で、商品企画・営業（店頭配荷）の黄金シグナルとなっています。</p>
+    </div>
+
+    
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">週次ボリューム推移</span>
+          <h3>90日間の話題量トレンドとスパイク要因</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【ピーク週の算出根拠】90日間の週次推移バケット（全14週）のうち最大件数を記録した週。2026/11/16週＝278,962件（週平均 30,750件に対し約9.1倍）。" aria-label="週次推移の算出根拠">ⓘ</button>
+      </div>
+      <div class="chart-wrap">
+        <div class="trend-tooltip" id="trendTip"></div>
+        
+<svg viewBox="0 0 760 260" class="chart-svg" role="img" aria-label="週次言及推移グラフ">
+  <defs>
+    <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D81B60" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#D81B60" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <line x1="56" y1="218" x2="736" y2="218" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="222" text-anchor="end" font-size="10.5" fill="#64748B">0</text><line x1="56" y1="170.5" x2="736" y2="170.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="174.5" text-anchor="end" font-size="10.5" fill="#64748B">69,741</text><line x1="56" y1="123" x2="736" y2="123" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="127" text-anchor="end" font-size="10.5" fill="#64748B">139,481</text><line x1="56" y1="75.5" x2="736" y2="75.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="79.5" text-anchor="end" font-size="10.5" fill="#64748B">209,222</text><line x1="56" y1="28" x2="736" y2="28" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="32" text-anchor="end" font-size="10.5" fill="#64748B">278,962</text>
+  <path d="M56,216.7 L108.3,214.9 L160.6,215.5 L212.9,215.4 L265.2,214 L317.5,214.7 L369.8,212.6 L422.2,214.9 L474.5,28 L526.8,153.6 L579.1,214.1 L631.4,214.4 L683.7,215.8 L736,214.3 L736,218 L56,218 Z" fill="url(#trendGrad)"/>
+  <path d="M56,216.7 L108.3,214.9 L160.6,215.5 L212.9,215.4 L265.2,214 L317.5,214.7 L369.8,212.6 L422.2,214.9 L474.5,28 L526.8,153.6 L579.1,214.1 L631.4,214.4 L683.7,215.8 L736,214.3" fill="none" stroke="#D81B60" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  
+    <g class="trend-pt" data-week="2026/09/21週" data-count="1,891">
+      <circle cx="56" cy="216.7" r="4" fill="#D81B60" stroke="#fff" stroke-width="2"/>
+      
+      <text x="56" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">9/21</text>
+    </g>
+    <g class="trend-pt" data-week="2026/09/28週" data-count="4,514">
+      <circle cx="108.3" cy="214.9" r="4" fill="#D81B60" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/10/05週" data-count="3,658">
+      <circle cx="160.6" cy="215.5" r="4" fill="#D81B60" stroke="#fff" stroke-width="2"/>
+      
+      <text x="160.6" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">10/5</text>
+    </g>
+    <g class="trend-pt" data-week="2026/10/12週" data-count="3,839">
+      <circle cx="212.9" cy="215.4" r="4" fill="#D81B60" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/10/19週" data-count="5,934">
+      <circle cx="265.2" cy="214" r="4" fill="#D81B60" stroke="#fff" stroke-width="2"/>
+      
+      <text x="265.2" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">10/19</text>
+    </g>
+    <g class="trend-pt" data-week="2026/10/26週" data-count="4,906">
+      <circle cx="317.5" cy="214.7" r="4" fill="#D81B60" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/02週" data-count="7,912">
+      <circle cx="369.8" cy="212.6" r="4" fill="#D81B60" stroke="#fff" stroke-width="2"/>
+      
+      <text x="369.8" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/2</text>
+    </g>
+    <g class="trend-pt" data-week="2026/11/09週" data-count="4,614">
+      <circle cx="422.2" cy="214.9" r="4" fill="#D81B60" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/16週" data-count="278,962">
+      <circle cx="474.5" cy="28" r="6" fill="#D4A373" stroke="#fff" stroke-width="2"/>
+      <rect x="422.5" y="4" width="108" height="22" rx="6" fill="#3B1C32"/>
+      <text x="476.5" y="19" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">ピーク 278,962件</text>
+      <text x="474.5" y="246" text-anchor="middle" font-size="10.5" fill="#D81B60" font-weight="700">11/16</text>
+    </g>
+    <g class="trend-pt" data-week="2026/11/23週" data-count="94,562">
+      <circle cx="526.8" cy="153.6" r="4" fill="#D81B60" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/30週" data-count="5,702">
+      <circle cx="579.1" cy="214.1" r="4" fill="#D81B60" stroke="#fff" stroke-width="2"/>
+      
+      <text x="579.1" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/30</text>
+    </g>
+    <g class="trend-pt" data-week="2026/12/07週" data-count="5,328">
+      <circle cx="631.4" cy="214.4" r="4" fill="#D81B60" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/12/14週" data-count="3,203">
+      <circle cx="683.7" cy="215.8" r="4" fill="#D81B60" stroke="#fff" stroke-width="2"/>
+      
+      <text x="683.7" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">12/14</text>
+    </g>
+    <g class="trend-pt" data-week="2026/12/21週" data-count="5,481">
+      <circle cx="736" cy="214.3" r="4" fill="#D81B60" stroke="#fff" stroke-width="2"/>
+      
+      <text x="736" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">12/21</text>
+    </g>
+</svg>
+      </div>
+      <div style="margin-top:16px">
+        <div class="card-head" style="margin-bottom:4px">
+          <strong style="font-size:.88rem">センチメント構成（判定済 430,506件／未判定 0件除外）</strong>
+          <button type="button" class="info-btn" data-info="【ポジティブ比率の算出根拠】センチメント判定済みドキュメント 430,506件を分母（未判定 0件を除外）として算出。ポジティブ 290,940件 ÷ 430,506件 ＝ 67.6%（ニュートラル 32.1%／ネガティブ 0.3%、合計100.0%）。" aria-label="センチメント構成の算出根拠">ⓘ</button>
+        </div>
+        <div class="sent-bar" aria-label="センチメント比率バー">
+          <div style="width:67.6%;background:#16A34A" title="ポジティブ 67.6%"></div>
+          <div style="width:32.1%;background:#94A3B8" title="ニュートラル 32.1%"></div>
+          <div style="width:0.3%;background:#DC2626" title="ネガティブ 0.3%"></div>
+        </div>
+        <div class="sent-legend">
+          <span><span class="dot" style="background:#16A34A"></span>ポジティブ 67.6%（290,940件）</span>
+          <span><span class="dot" style="background:#94A3B8"></span>ニュートラル 32.1%（138,133件）</span>
+          <span><span class="dot" style="background:#DC2626"></span>ネガティブ 0.3%（1,433件）</span>
+        </div>
+      </div>
     </section>
-    <section id="tab-mcp" class="tab-panel" role="tabpanel">
-      <div class="card" style="margin-bottom:18px"><h3>想定活用部門別・Q1活用ポイント</h3><div class="dept-grid"><div class="dept-card"><div class="dept-name">ブランドマーケティング</div><p>メタルックマスカラ新色や新TVCMなど、年末年始の新商品・広告施策の露出と反応を追い、春の販促計画に活かす。</p></div><div class="dept-card"><div class="dept-name">SNS・口コミ分析</div><p>公式アカウントがリポストする利用者のレビューや、掲示板の比較相談から、商品別の評価ポイントを抽出する。</p></div><div class="dept-card"><div class="dept-name">商品企画・PR</div><p>ベストコスメ受賞や美容メディアでの名品紹介を整理し、商品企画とPR素材に活用する。</p></div></div></div>
-      <div class="card" style="margin-bottom:18px"><h3>Claude / ChatGPT × Meltwater MCP でそのまま聞ける部門別の質問</h3><p style="margin:0 0 16px;font-size:13px;color:var(--mid)">Meltwater MCP を連携すると、以下のような自然言語の質問に対して、最新の報道・SNS実データに基づいた根拠付きレポートを数秒で生成できます。部門ごとの関心に合わせてご利用ください。</p><div class="mcp-grid"><div class="mcp-card"><div class="mcp-dept">【ブランドマーケティング向け】</div><div class="mcp-num">活用プロンプト 1</div><p class="mcp-text" id="mcp-q-1">キャンメイクのメタルックマスカラ新色ビターブラウンと新TVCMに関する報道・SNS投稿の反応を日別に教えて</p><button type="button" class="copy-btn" data-copy="mcp-q-1">コピー</button></div><div class="mcp-card"><div class="mcp-dept">【SNS・口コミ分析向け】</div><div class="mcp-num">活用プロンプト 2</div><p class="mcp-text" id="mcp-q-2">過去90日のSNS・掲示板でキャンメイクのマスカラ、ライナー、ファンデについて投稿されたレビューや比較相談を商品別に整理して</p><button type="button" class="copy-btn" data-copy="mcp-q-2">コピー</button></div><div class="mcp-card"><div class="mcp-dept">【商品企画・PR向け】</div><div class="mcp-num">活用プロンプト 3</div><p class="mcp-text" id="mcp-q-3">過去90日のベストコスメや美容メディアで紹介されたキャンメイク商品を一覧にし、評価されたポイントを教えて</p><button type="button" class="copy-btn" data-copy="mcp-q-3">コピー</button></div></div></div>
-      <div class="card"><h3>今後の注目点（2027年Q1に向けたモニタリング指針）</h3><ul class="takeaways"><li>新TVCM放映開始（1月1日）後のSNS反応</li><li>新色・新商品の口コミ評価</li><li>ベストコスメ受賞の二次拡散</li></ul></div>
-      <div class="method-box"><strong style="color:var(--ink)">調査方法と出典</strong><br>データ：Meltwater（Meltwater MCP 経由で取得・集計）<br>対象期間：2026年9月25日〜2026年12月24日（過去90日間） ／ 対象エリア：日本国内（JP）<br>検索クエリ：<code>(&quot;井田ラボラトリーズ&quot; OR &quot;キャンメイク&quot; OR &quot;CANMAKE&quot; OR &quot;IDA Laboratories&quot;)</code><br>センチメント構成比は感情判定済み件数を分母としています。根拠事例は、対象企業・ブランドを主題とする記事・投稿を選定しています。<br>※本ページは公開メディア記事および公開ソーシャル投稿をもとに集計したサンプルレポートです。個人アカウントは「一般ユーザー」として匿名化しています。</div>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">So What + Now What</span>
+          <h3>データから浮かび上がる3つの戦略インサイト</h3>
+        </div>
+      </div>
+      <div class="sowhat-grid">
+        
+          <div class="sowhat-card">
+            <span class="pill">二層の拡散力</span>
+            <h4>公式キャンペーン（11.5万eng）×自然発火ハウツー（16.7万eng）の最強両輪</h4>
+            <p>定番13色プレゼント企画が認知の裾野を広げる一方、涙袋メイクやブルベ・イエベ別レビューなど一般生活者のハウツー動画が直接的なドラッグストア指名買いを生んでいます。</p>
+            <div class="now-what">次の一手：キャンペーン当選者・参加者に「自分の推し色・涙袋レシピ投稿」を促す二次UGC設計を組み込み、抽選後の購買波及を最大化。</div>
+          </div>
+          <div class="sowhat-card">
+            <span class="pill">需要・欠品レーダー</span>
+            <h4>「売り切れ・見つからない・定番化希望」1,465件を配荷・定番化へ直結</h4>
+            <p>限定色や低彩度ピンクチーク・クリスマスコフレ等の話題SKUは発売直後に店頭欠品が発生しやすく、SNS上の「買えない」声がそのまま次期定番化の需要証明になります。</p>
+            <div class="now-what">次の一手：SKU別×「売り切れ・再販・定番化」の週次リアルタイムアラートを営業・生産企画へ共有し、増産・定番化判断を前倒し。</div>
+          </div>
+          <div class="sowhat-card">
+            <span class="pill">美容メディア信頼</span>
+            <h4>「35歳プロのトマトコアメイク」「大人向けドラスト名品」で世代拡張</h4>
+            <p>Web報道では10〜20代だけでなく30〜40代向け美容記事でもCANMAKEが「優秀プチプラ名品」として頻出しており、LTVの長期化が進んでいます。</p>
+            <div class="now-what">次の一手：春の新作PRで「Z世代パケ買い」と「大人世代の時短・高機能プチプラ」の2軸リリースを用意し、美容誌・SNS双方の露出を拡大。</div>
+          </div>
+      </div>
     </section>
   </div>
-</main>
-<div id="popover-backdrop" class="popover-backdrop" role="dialog" aria-modal="true" aria-labelledby="popover-title"><div class="popover-card"><div class="popover-head"><h4 id="popover-title">指標の算出方法</h4><button type="button" class="popover-close" id="popover-close" aria-label="閉じる">×</button></div><div class="popover-body" id="popover-body"></div></div></div>
-<footer><div class="container foot-inner"><span>データ：Meltwater（2026年9月25日〜2026年12月24日（過去90日間））</span><span>株式会社井田ラボラトリーズ 向けサンプルレポート</span></div></footer>
-<script>var REPORT_DATA = {"mediaDates": [{"date": "2026-09-21", "count": 50}, {"date": "2026-09-28", "count": 195}, {"date": "2026-10-05", "count": 150}, {"date": "2026-10-12", "count": 150}, {"date": "2026-10-19", "count": 336}, {"date": "2026-10-26", "count": 99}, {"date": "2026-11-02", "count": 158}, {"date": "2026-11-09", "count": 107}, {"date": "2026-11-16", "count": 141}, {"date": "2026-11-23", "count": 320}, {"date": "2026-11-30", "count": 165}, {"date": "2026-12-07", "count": 192}, {"date": "2026-12-14", "count": 161}, {"date": "2026-12-21", "count": 198}], "socialDates": [{"date": "2026-09-21", "count": 1707}, {"date": "2026-09-28", "count": 4033}, {"date": "2026-10-05", "count": 3203}, {"date": "2026-10-12", "count": 3349}, {"date": "2026-10-19", "count": 5213}, {"date": "2026-10-26", "count": 4516}, {"date": "2026-11-02", "count": 7464}, {"date": "2026-11-09", "count": 4251}, {"date": "2026-11-16", "count": 276899}, {"date": "2026-11-23", "count": 93445}, {"date": "2026-11-30", "count": 5223}, {"date": "2026-12-07", "count": 4804}, {"date": "2026-12-14", "count": 2772}, {"date": "2026-12-21", "count": 4948}], "primary": "#E95287", "accent": "#F48FB1", "infos": {"media": "算出方法：Meltwater ニュース・メディア収録記事のうち、対象クエリに一致する90日間の記事総数（doc count）＝ 2,422件。\n週次の合計 2,422件と一致。\n週次ピーク：2026/10/19週 336件（週次バケットの最大値）\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"井田ラボラトリーズ\" OR \"キャンメイク\" OR \"CANMAKE\" OR \"IDA Laboratories\")", "social": "算出方法：X（旧Twitter）・Instagram・YouTube・掲示板・ブログ・口コミ等ソーシャル媒体における90日間の投稿総数（doc count）＝ 421,827件。\n週次の合計 421,827件と一致。\n週次ピーク：2026/11/16週 276,899件（週次バケットの最大値）\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"井田ラボラトリーズ\" OR \"キャンメイク\" OR \"CANMAKE\" OR \"IDA Laboratories\")", "msent": "算出方法：ニュース記事に対するMeltwater AI感情判定の構成比。\nポジティブ 216件 ÷ 2,422件 ＝ 8.9%\n中立 2,203件 ÷ 2,422件 ＝ 91.0%\nネガティブ 3件 ÷ 2,422件 ＝ 0.1%\n分母：感情判定済み件数 2,422件 ＝ 総数 2,422件\n式：各感情件数 ÷ 感情判定済み件数 × 100（小数第2位を四捨五入。合計が100.0%になるよう最大剰余法で調整）", "ssent": "算出方法：ソーシャル投稿に対するMeltwater AI感情判定の構成比。\nポジティブ 287,559件 ÷ 421,827件 ＝ 68.2%\n中立 132,895件 ÷ 421,827件 ＝ 31.5%\nネガティブ 1,373件 ÷ 421,827件 ＝ 0.3%\n分母：感情判定済み件数 421,827件 ＝ 総数 421,827件\n式：各感情件数 ÷ 感情判定済み件数 × 100（小数第2位を四捨五入。合計が100.0%になるよう最大剰余法で調整）"}};
-function mdLabel(iso) { var p = String(iso).slice(0, 10).split('-'); return String(Number(p[1])) + '/' + String(Number(p[2])); }
-function weekLabel(iso) { return String(iso).slice(0, 10).replace(/-/g, '/') + '週'; }
-function renderChart(svgId, tipId, series, color) {
-  var svg = document.getElementById(svgId);
-  var tip = document.getElementById(tipId);
-  if (!svg || !series || !series.length) return;
-  var W = 600, H = 220, padL = 48, padR = 16, padT = 20, padB = 36;
-  var plotW = W - padL - padR, plotH = H - padT - padB;
-  var maxVal = Math.max.apply(null, series.map(function(d){ return d.count; }).concat([1]));
-  var stepX = series.length > 1 ? plotW / (series.length - 1) : plotW;
-  var out = '';
-  for (var i = 0; i <= 4; i++) {
-    var y = padT + (plotH * i) / 4;
-    var v = Math.round(maxVal * (1 - i / 4));
-    out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-width="1"/>';
-    out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748B">' + v.toLocaleString() + '</text>';
-  }
-  var pts = series.map(function(d, idx) {
-    return { x: padL + idx * stepX, y: padT + plotH - (d.count / maxVal) * plotH, date: d.date, count: d.count };
+
+  <!-- TAB 1: CEP / Category SOV & Stock/IR -->
+  <div id="tab-1" class="tab-panel" role="tabpanel">
+    
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">CEP・会話カテゴリ別 Share of Voice</span>
+          <h3>どの文脈・購買起点（CEP）で語られているか</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【CEP・会話カテゴリSOVの算出根拠】全体コーパス（430,506件）に対し、貴社・業界特有の6つの会話テーマ（Category Entry Points）をカスタムファセットで集計。複数テーマにまたがる投稿は各テーマで重複計上されるため、棒グラフ上の構成比は6カテゴリ延べ件数（427,176件）に対するシェア、カッコ内は全体比を示しています。媒体種別（X対ニュース等）のSOVは除外しています。" aria-label="CEP別SOVの算出根拠">ⓘ</button>
+      </div>
+      <div class="cep-list">
+        
+          <div class="cep-row">
+            <div class="cep-name">ベスコス・口コミ・使い心地評価</div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#D81B60"></div></div>
+            <div class="cep-val">374,254件（87.6%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">新作・限定色・先行発売バズ</div>
+            <div class="bar-track"><div class="bar-fill" style="width:5%;background:#EC407A"></div></div>
+            <div class="cep-val">18,434件（4.3%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">リップ・チーク・アイシャドウ主力SKU</div>
+            <div class="bar-track"><div class="bar-fill" style="width:4%;background:#D4A373"></div></div>
+            <div class="cep-val">12,593件（2.9%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">パケ買い・推し色・SNSトレンド</div>
+            <div class="bar-track"><div class="bar-fill" style="width:4%;background:#64748B"></div></div>
+            <div class="cep-val">10,487件（2.5%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">プチプラ・コスパ・ドラスト購買</div>
+            <div class="bar-track"><div class="bar-fill" style="width:4%;background:#64748B"></div></div>
+            <div class="cep-val">9,943件（2.3%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">欠品・売り切れ・再販要望</div>
+            <div class="bar-track"><div class="bar-fill" style="width:4%;background:#64748B"></div></div>
+            <div class="cep-val">1,465件（0.3%）</div>
+          </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill">注目ハッシュタグ</span>
+            <h3>SNS上で拡散を牽引した主要タグ</h3>
+          </div>
+        </div>
+        <div class="tag-wall">
+          <span class="tag-chip">#キャンメイク <small>(9,584)</small></span><span class="tag-chip">#pr <small>(8,181)</small></span><span class="tag-chip">#canmake <small>(2,329)</small></span><span class="tag-chip">#原菜乃華なのラジ <small>(1,982)</small></span><span class="tag-chip">#lipsモニター部_キャンメイク <small>(1,582)</small></span><span class="tag-chip">#いこのいじょいch <small>(855)</small></span><span class="tag-chip">#プチプラコスメ <small>(625)</small></span><span class="tag-chip">#ベストコスメ <small>(569)</small></span>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill">主要掲載メディア</span>
+            <h3>露出を牽引した上位ニュース媒体</h3>
+          </div>
+        </div>
+        <ul class="outlet-list">
+          <li><span>Note</span><strong>144件</strong></li><li><span>Yahoo!ニュース Japan</span><strong>119件</strong></li><li><span>MAQUIA ONLINE</span><strong>104件</strong></li><li><span>TRILL</span><strong>83件</strong></li><li><span>Excite エキサイト</span><strong>67件</strong></li><li><span>smt.docomo.ne.jp</span><strong>67件</strong></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- TAB 2: Featured News & Social Evidence -->
+  <div id="tab-2" class="tab-panel" role="tabpanel">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">主要Web報道（クリックで原典記事へ）</span>
+          <h3>期間中の注目ニュース・メディア掲載</h3>
+        </div>
+      </div>
+      <div class="ev-grid">
+        
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260925-02505521-wwdjapan-000-1-view.jpg?exp=10800" alt="「キャンメイク」のチークに低彩度ピンクが仲間入り クッションファンデの新色と限定" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/25</span>
+        </div>
+        <h4 class="ev-title">「キャンメイク」のチークに低彩度ピンクが仲間入り クッションファンデの新色と限定ジェルライナーも</h4>
+        <p class="ev-excerpt">(写真:WWDJAPAN) 「キャンメイク（CANMAKE）」は9月下旬、“お花の型押しデザイン”の多色チーク“グロウフルールチークス”と、透明艶肌仕上げのクッションファンデーション“フィットグロウクッション”の新色各1色を発売する。また、1.5mm極細ジェル…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/389ab136102af2879a4ca5eff30906aa90136e1f" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260925-00010003-maquia-000-1-view.jpg?exp=10800" alt="【クリスマスコフレ2026】キャンメイクからパケ買い必至！ マシュマロ肌＆光沢肌" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/25</span>
+        </div>
+        <h4 class="ev-title">【クリスマスコフレ2026】キャンメイクからパケ買い必至！ マシュマロ肌＆光沢肌を叶える限定パッケージのパウダー</h4>
+        <p class="ev-excerpt">「CANMAKE（キャンメイク）」のヒーローアイテム・「マシュマロフィニッシュパウダー」と光沢肌を叶える「イルミネイティングフィニッシュパウダー」から、限定のシェル調容器が登場。手にしただけで気分が上がりそうなキュートなパッケージは、早くも争奪戦になりそうな予…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/b5621bfbbb2f2f103751a68b0b9fb23c3e18d2d3" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260926-00139228-toushin-000-1-view.jpg?exp=10800" alt="35歳プロがプチプラコスメで【トマトコアメイク】に挑戦！ジューシーな仕上がりに「" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/26</span>
+        </div>
+        <h4 class="ev-title">35歳プロがプチプラコスメで【トマトコアメイク】に挑戦！ジューシーな仕上がりに「んーかわいい！」</h4>
+        <p class="ev-excerpt">登録者数39万人超えのYouTuberとしても活躍するメイクアップアーティスト「MISAKI（@misakimakeupartist）」さんが、「トマトコアメイク」を紹介する動画がInstagramで注目を集めています。 投稿された動画は、執筆時点で約5万80…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/c7f9aa4b9d65a41ebc1b56cfcccba0ef75f311f7" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260927-00010004-baila-000-1-view.jpg?exp=10800" alt="【令和の正解アイライン】「まぶたが重め」でもぼんやり印象にならないアイラインのひ" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/27</span>
+        </div>
+        <h4 class="ev-title">【令和の正解アイライン】「まぶたが重め」でもぼんやり印象にならないアイラインのひき方とは？</h4>
+        <p class="ev-excerpt">@BAILA 時代とともに変化してたどり着いた、令和のアイラインの基本HOW TOを応用し、目の形やお悩みに合わせた“似合わせ”ラインをレッスン！ 今回は、まぶたが重めでぼんやりとした印象になる人のアイラインについて、ヘア＆メイクアップアーティスト山口春菜さん…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/d90ab93308156de44b4f2942370180e651cd86c6" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">主要SNS反響（クリックで原典投稿へ）</span>
+          <h3>高エンゲージメント投稿・生活者のリアルな声</h3>
+        </div>
+      </div>
+      <div class="ev-grid">
+        
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <div class="ev-thumb-fallback">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/12/16</span>
+        </div>
+        <h4 class="ev-title">\涙袋をがっつり盛りたい人におすすめ💗/CANMAKEでぷっくり涙袋メイク♡How to make aegyosal♡ #涙袋メイク #CANMAKE #aegyosal #eyemakeup</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 167,868</span>
+          <a href="https://www.instagram.com/reel/DhAfblNha4x/" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <div class="ev-thumb-fallback">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">キャンメイク公式（公式・関連アカウント）</span>
+          <span class="ev-date">2026/11/16</span>
+        </div>
+        <h4 class="ev-title">／ クリーミータッチライナーシリーズ 定番1️⃣3️⃣色がその場で当たるチャンス💗 ＼ するする描ける✨キャンメイクの 人気アイライナーを抽選でプレゼント💝 ①@CanmakeTokyoをフォロー ②この投稿をリポスト ③結果がすぐに届</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 115,294</span>
+          <a href="https://x.com/CanmakeTokyo/status/2122132544615330086" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://scontent-lhr6-2.cdninstagram.com/v/t51.82787-15/881518645_18113128562237834_4155527083921967080_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=103&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=e7nWjDPFUSQQ7kNvwEXDOtn&amp;_nc_oc=Adoyp7Eu3sBa8d0yF-UTr7DGNnksSQgIab1ll-3cihV22GTw05Qp3n1rnn2CzhpHE_8&amp;_nc_zt=23&amp;_nc_ht=scontent-lhr6-2.cdninstagram.com&amp;edm=AL-3X8kEAAAA&amp;_nc_gid=1AKkNSHGN-3AkrQKfpmPpw&amp;_nc_tpa=Q5bMBQLdzAeqODXK617Z1ptZkoAnoXF0a-vQA7H09dtS4tE3ECmJ8yYcRKhFZ8snMfjS4k37sfUAB5k4Bw&amp;oh=00_AQRqUqj05q5zw6zPNnp_jqNTg6BwFQoOTaERLHlENxb1eQ&amp;oe=6AF14C92" alt="これはパケ買い( ꈍ꒳ꈍ )✨️ #CANMAKE #キャンメイク #コスメ購入" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/11/04</span>
+        </div>
+        <h4 class="ev-title">これはパケ買い( ꈍ꒳ꈍ )✨️ #CANMAKE #キャンメイク #コスメ購入品 #コスメオタク #パケ買い</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 41,620</span>
+          <a href="https://www.instagram.com/reel/DfT_QgGztMZ/" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <div class="ev-thumb-fallback">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">キャンメイク公式（公式・関連アカウント）</span>
+          <span class="ev-date">2026/11/17</span>
+        </div>
+        <h4 class="ev-title">＼毎日参加できるよ💗／ 1本でいろいろ使えちゃう♪ キャンメイクのクリーミータッチライナーシリーズ 定番1️⃣3️⃣色セットがその場で当たるチャンス💝 ①@CanmakeTokyoをフォロー ②この投稿をリポスト ③結果がすぐに届く 好</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 60,172</span>
+          <a href="https://x.com/CanmakeTokyo/status/2122494932233687142" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 3: Q1 Playbook & Meltwater MCP Prompts -->
+  <div id="tab-3" class="tab-panel" role="tabpanel">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">Q1 実行ロードマップ</span>
+          <h3>明日から動ける部門別アクションプラン</h3>
+        </div>
+      </div>
+      <div class="action-list">
+        
+          <div class="action-item">
+            <div class="prio">最優先</div>
+            <div>
+              <h4>SNS「欠品・定番化要望」SKUランキングの週次ダッシュボード化 <small style="color:var(--muted);font-weight:600">（担当：商品企画・MD・営業）</small></h4>
+              <p>1,465件確認された欠品・再販要望をSKU・色番別に自動集計し、限定品の定番化決定やドラッグストア追加配荷の定量根拠に活用します。</p>
+              <div class="action-kpi">目標KPI：話題限定SKUの機会損失低減＆定番化ヒット率向上</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="prio">高</div>
+            <div>
+              <h4>涙袋・低彩度ピンクなど「メイクレシピ型」UGCブースト強化 <small style="color:var(--muted);font-weight:600">（担当：SNSマーケティング）</small></h4>
+              <p>16.7万エンゲージメントを生むハウツー動画の型を分析し、春の新生活・入学メイク需要に合わせてマイクロクリエイター施策を展開します。</p>
+              <div class="action-kpi">目標KPI：主力SKU（リップ・チーク・アイ）自然言及 月間15,000件超</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="prio">中</div>
+            <div>
+              <h4>「大人も使えるプチプラ名品」美容メディア向け切り口拡充 <small style="color:var(--muted);font-weight:600">（担当：PR・広報）</small></h4>
+              <p>30代以上の美容記事で評価の高いアイブロウ・パウダー・ライナーを軸に、年代別ベスコス獲得を狙うPRキャラバンを強化します。</p>
+              <div class="action-kpi">目標KPI：美容・女性誌Webメディア掲載 前期比+25%</div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">Meltwater MCP ライブデモ用プロンプト</span>
+          <h3>Claude・ChatGPTからそのまま聞ける業務プロンプト</h3>
+        </div>
+      </div>
+      
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 1｜限定色・欠品SKUの定番化需要ランキング</span>
+            <button type="button" class="copy-btn" data-copy="過去90日間のCANMAKE（キャンメイク）に関する日本語SNS投稿のうち、「売り切れ」「売ってない」「再販」「定番化」「ストック」を含む投稿を抽出し、最も需要が集中している商品名・色番トップ10を件数順に並べてください。">コピー</button>
+          </div>
+          <p class="prompt-text">過去90日間のCANMAKE（キャンメイク）に関する日本語SNS投稿のうち、「売り切れ」「売ってない」「再販」「定番化」「ストック」を含む投稿を抽出し、最も需要が集中している商品名・色番トップ10を件数順に並べてください。</p>
+          <p class="prompt-why">活用意図：商品企画・生産部門へ「今すぐ増産・定番化すべきSKU」をデータで提案するため。</p>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 2｜キャンペーン除外の純粋UGC分析</span>
+            <button type="button" class="copy-btn" data-copy="過去90日間のキャンメイク言及から公式プレゼントキャンペーンのリポストを除外し、純粋な購入報告・メイクレビュー投稿だけで最もエンゲージメントが高かった商品カテゴリと評価キーワード（発色・落ちにくさ・パケ等）を分析してください。">コピー</button>
+          </div>
+          <p class="prompt-text">過去90日間のキャンメイク言及から公式プレゼントキャンペーンのリポストを除外し、純粋な購入報告・メイクレビュー投稿だけで最もエンゲージメントが高かった商品カテゴリと評価キーワード（発色・落ちにくさ・パケ等）を分析してください。</p>
+          <p class="prompt-why">活用意図：懸賞ノイズを除いた真の商品人気とトレンドメイクを把握するため。</p>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 3｜パーソナルカラー（ブルベ／イエベ）別ヒット色</span>
+            <button type="button" class="copy-btn" data-copy="キャンメイクのリップ・チーク・アイシャドウについて「ブルベ」「イエベ」と共起しているSNS投稿を分析し、それぞれの肌タイプで今最も推奨されている色番と「こういう色が欲しい」という未充足ニーズを要約してください。">コピー</button>
+          </div>
+          <p class="prompt-text">キャンメイクのリップ・チーク・アイシャドウについて「ブルベ」「イエベ」と共起しているSNS投稿を分析し、それぞれの肌タイプで今最も推奨されている色番と「こういう色が欲しい」という未充足ニーズを要約してください。</p>
+          <p class="prompt-why">活用意図：2027年春夏の新色企画と店頭POPの色別レコメンド設計に活かすため。</p>
+        </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>今後の注目点</h4>
+        <ul><li>春の新作・限定コスメ（1〜3月）発売直後のSNS初動エンゲージメントと店頭欠品報告</li><li>新生活・卒業／入学シーズンに向けた「初心者向けプチプラメイク」ハウツーUGCの急増</li><li>競合プチプラコスメ（セザンヌ・韓国コスメ等）との比較文脈における価格・品質評価の変化</li></ul>
+      </div>
+      <div>
+        <h4>調査方法と出典</h4>
+        <ul>
+          <li>対象期間：2026年9月25日〜2026年12月24日（90日間・日本時間）</li>
+          <li>対象範囲：国内日本語Webニュース・SNS（同音異義語・無関係ノイズを除外した独自クエリ集計）</li>
+          <li>センチメント比率は未判定（unknown）を分母から除外し、ポジティブ・ニュートラル・ネガティブの合計を100%として算出</li>
+          <li>個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」と表記</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-credit">
+      <span>株式会社井田ラボラトリーズ（CANMAKE） 向けサンプルレポート</span>
+      <span>データ：Meltwater</span>
+    </div>
+  </footer>
+</div>
+
+<div class="popover-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="popover-box">
+    <div class="popover-head">
+      <strong id="infoTitle">指標の算出ロジック</strong>
+      <button type="button" class="popover-close" id="infoClose">閉じる</button>
+    </div>
+    <p class="popover-body" id="infoBody"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Tabs
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-tab');
+      tabBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      panels.forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      var target = document.getElementById(id);
+      if(target) target.classList.add('active');
+    });
   });
-  var areaPath = 'M ' + pts[0].x + ' ' + (padT + plotH) + ' ' + pts.map(function(p){ return 'L ' + p.x + ' ' + p.y; }).join(' ') + ' L ' + pts[pts.length - 1].x + ' ' + (padT + plotH) + ' Z';
-  var linePath = pts.map(function(p, idx){ return (idx === 0 ? 'M ' : 'L ') + p.x + ' ' + p.y; }).join(' ');
-  out += '<path d="' + areaPath + '" fill="' + color + '" fill-opacity="0.12"/>';
-  out += '<path d="' + linePath + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round"/>';
-  pts.forEach(function(p, idx) {
-    if (idx % 2 === 0 || idx === pts.length - 1) {
-      out += '<text x="' + p.x + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="#64748B">' + mdLabel(p.date) + '</text>';
-    }
-    out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="' + color + '" stroke="#fff" stroke-width="1.5" class="pt-dot" data-date="' + p.date + '" data-count="' + p.count + '"/>';
+
+  // Info popovers (clickable ⓘ)
+  var modal = document.getElementById('infoModal');
+  var infoBody = document.getElementById('infoBody');
+  var infoClose = document.getElementById('infoClose');
+  document.querySelectorAll('.info-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      infoBody.textContent = btn.getAttribute('data-info') || '';
+      modal.classList.add('open');
+    });
   });
-  svg.innerHTML = out;
-  svg.querySelectorAll('.pt-dot').forEach(function(dot) {
-    dot.addEventListener('mouseenter', function(e) {
-      var d = dot.getAttribute('data-date');
-      var c = Number(dot.getAttribute('data-count')).toLocaleString();
-      tip.textContent = weekLabel(d) + '：' + c + '件';
+  function closeModal(){ modal.classList.remove('open'); }
+  infoClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  // Trend chart hover tooltip
+  var tip = document.getElementById('trendTip');
+  var chartWrap = document.querySelector('.chart-wrap');
+  document.querySelectorAll('.trend-pt').forEach(function(pt){
+    pt.style.cursor = 'pointer';
+    pt.addEventListener('mouseenter', function(e){
+      if(!tip || !chartWrap) return;
+      tip.textContent = pt.getAttribute('data-week') + '：' + pt.getAttribute('data-count') + '件';
       tip.style.display = 'block';
-      var rect = svg.getBoundingClientRect();
-      tip.style.left = Math.min(rect.width - 130, Math.max(8, e.clientX - rect.left - 45)) + 'px';
-      tip.style.top = Math.max(4, e.clientY - rect.top - 36) + 'px';
     });
-    dot.addEventListener('mouseleave', function() { tip.style.display = 'none'; });
-  });
-}
-document.querySelectorAll('.tab-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var target = btn.getAttribute('data-tab');
-    document.querySelectorAll('.tab-btn').forEach(function(b) {
-      b.classList.toggle('active', b === btn);
-      b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+    pt.addEventListener('mousemove', function(e){
+      if(!tip || !chartWrap) return;
+      var rect = chartWrap.getBoundingClientRect();
+      tip.style.left = Math.min(Math.max(e.clientX - rect.left + 12, 8), rect.width - 180) + 'px';
+      tip.style.top = Math.max(e.clientY - rect.top - 36, 4) + 'px';
     });
-    document.querySelectorAll('.tab-panel').forEach(function(p) {
-      p.classList.toggle('active', p.id === 'tab-' + target);
+    pt.addEventListener('mouseleave', function(){ if(tip) tip.style.display = 'none'; });
+  });
+
+  // Copy MCP prompts
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy') || '';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          var orig = btn.textContent;
+          btn.textContent = 'コピー済み ✓';
+          setTimeout(function(){ btn.textContent = orig; }, 1600);
+        });
+      }
     });
   });
-});
-var backdrop = document.getElementById('popover-backdrop');
-var popBody = document.getElementById('popover-body');
-var popTitle = document.getElementById('popover-title');
-var titleMap = { media: 'メディア報道総数の算出方法', social: 'ソーシャル投稿総数の算出方法', msent: '報道センチメントの算出方法', ssent: 'SNSセンチメントの算出方法' };
-document.querySelectorAll('.info-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var key = btn.getAttribute('data-info');
-    popTitle.textContent = titleMap[key] || '算出方法';
-    popBody.textContent = REPORT_DATA.infos[key] || '';
-    backdrop.classList.add('open');
-  });
-});
-document.getElementById('popover-close').addEventListener('click', function() { backdrop.classList.remove('open'); });
-backdrop.addEventListener('click', function(e) { if (e.target === backdrop) backdrop.classList.remove('open'); });
-document.querySelectorAll('.copy-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var id = btn.getAttribute('data-copy');
-    var el = document.getElementById(id);
-    if (!el || !navigator.clipboard) return;
-    navigator.clipboard.writeText(el.textContent || '').then(function() {
-      var old = btn.textContent;
-      btn.textContent = 'コピーしました';
-      setTimeout(function() { btn.textContent = old; }, 1500);
-    }).catch(function(){});
-  });
-});
-renderChart('media-chart', 'media-tip', REPORT_DATA.mediaDates, REPORT_DATA.primary);
-renderChart('social-chart', 'social-tip', REPORT_DATA.socialDates, REPORT_DATA.accent);
+})();
 </script>
-</body></html>
+</body>
+</html>
