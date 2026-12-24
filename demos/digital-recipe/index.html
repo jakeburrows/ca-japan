@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>生成AI・マーケティングSaaS</span>
+      <span>生成AI・マーケティングSaaS｜マーケティング／PR・広報／営業・カスタマーサクセス部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">125<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-10-19（38 件）</div>
+      <div class="kpi-note">ピーク週：2026/10/19（38 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">47<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：Instagram（34.0%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">14.9<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 7 件 / ネガティブ 0.0%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">172<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 72.7% ／ Social 27.3%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 125 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 125 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:0.8%;background:var(--pos)" title="ポジティブ 0.8%"></span>
           <span style="width:99.2%;background:var(--neu)" title="ニュートラル 99.2%"></span>
@@ -344,10 +350,10 @@ html, body {
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 125 件のオンライン報道を確認。最大ピークは 2026-10-19 週の 38 件（週平均 9 件の約 4.2 倍）でした。</li>
-<li>主要掲載媒体のトップは「みんなの経済新聞ネットワーク」（18 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 0.8%（1 件）・ニュートラル 99.2%・ネガティブ 0.0%（0 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 125 件。最大ピークは 2026/10/19週の 38 件で、10/20発表の「生成AIでの自社の見え方を診断、改善策まで提示する『AIOワンショット分析』を提供開始」がTBS NEWS DIG・毎日新聞・産経新聞・東洋経済オンライン等へ配信された週です。</li>
+<li>主要掲載媒体の上位は「みんなの経済新聞ネットワーク」（18 件）などプレスリリース転載系。11/11には「生成AIが購買のきっかけごとに推奨するブランドとその理由を可視化する『AI CEP・ナラティブ分析』の提供を開始」が続き、AIO Lensを軸とした2本の新サービス発表が報道の中心でした。</li>
+<li>報道センチメントはポジティブ 0.8%（1 件）・ニュートラル 99.2%（124 件）・ネガティブ 0.0%（0 件）。ただし検索語「デジタルレシピ」は料理レシピ投稿やAI用語集・食品PRとも重なるため、PR・広報部門では社名＋サービス名（AIO Lens／AIOワンショット分析）での露出確認が必要です。</li>
+</ul>
       </div>
     </div>
 
@@ -362,7 +368,7 @@ html, body {
           <div class="hbar-val">18 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="PR TIMES - Powered by Dow Jones">PR TIMES - Powered by Dow Jones</div>
+          <div class="hbar-label" title="PR TIMES">PR TIMES</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:22.2%"></div></div>
           <div class="hbar-val">4 件</div>
         </div>
@@ -400,15 +406,13 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">生成ai</span>
-<span class="tag">- ai</span>
+          <span class="tag">生成AI</span>
 <span class="tag">llmo分析ツール</span>
 <span class="tag">ブランド言及率</span>
 <span class="tag">プロンプト</span>
 <span class="tag">改善策</span>
-<span class="tag">lens</span>
 <span class="tag">ブランド露出</span>
 <span class="tag">対象ブランド数</span>
 <span class="tag">提供開始</span>
@@ -424,48 +428,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-20 · Note · リーチ 59,693,784</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">「ChatGPT」ニュースまとめ2026-10-20（35記事）</div>
-              <p class="doc-excerpt">10月20日の「ChatGPT」ニュース35件から、AIが選んだトップ記事は、会話やメモからスライドを作成してPowerPointに書き出す新機能、OpenAIによる予告なしの利用枠リセット、初期のChatGPT開発で重要なタスクに集中した優先順位付けの事例です。株式会社デジタルレシピに関する記事として、生成AIで自社の見え方を診断し、改善策を提示する「AIOワンショット分析」が紹介されています。</p>
-              <a class="doc-link" href="https://note.com/chatgpt_nobdata/n/n50f3d5ff685b" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-27 · オリコン  -  ORICON NEWS · リーチ 41,335,681</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">“要するにどういうこと？”をサッと学べるAI用語集『3行で深掘り！ 仕事で使えるAI単語帳』を2026年10月27日（火）に発売</div>
-              <p class="doc-excerpt">株式会社インプレスは、古川渉一著『3行で深掘り！ 仕事で使えるAI単語帳』を2026年10月27日に発売する。機械学習や生成AI、AI開発・運用、法律・倫理、ビジネス活用などの用語を、3行解説とインフォグラフィックでわかりやすく紹介する。288ページ、A5判、定価2,200円。古川氏は株式会社デジタルレシピの取締役CTOとしてAIライティングツール「Catchy」を開発・事業化し、ユーザー13万人超を達成した。</p>
-              <a class="doc-link" href="https://beauty.oricon.co.jp/pressrelease/3055705/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-20 · TBS NEWS DIG · リーチ 38,883,268</span>
+                <span class="doc-meta">2026/10/20 · TBS NEWS DIG · リーチ 38,883,268</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">デジタルレシピ、生成AIでの自社の見え方を診断、改善策まで提示する「AIOワンショット分析」を提供開始</div>
-              <p class="doc-excerpt">株式会社デジタルレシピは、AIO Lensを活用し、生成AIでの自社ブランドの見え方と改善策を単発で提示する「AIOワンショット分析」を開始した。ChatGPT、Gemini、Claude、Google AI Overviewを各100プロンプトで計測し、ブランド言及率や自社サイト参照率、競合、AIの参照情報源などを分析する。料金は50万円（税別）からで、課題の優先順位やサイト・外部情報源の改善案も提供する。</p>
+              <p class="doc-excerpt">株式会社デジタルレシピ 株式会社デジタルレシピ ～ChatGPT・Gemini・Claude・Google AI Overviewの4つのAIで、50万円から単発で実施可能～ 「AIと共に生きる社会をつくる」をビジョンに掲げ、人工知能の社会実装に取り組む株式会社デジタルレシピ（本社：東京都渋谷区、代表取締役：伊藤 新之介、以下デジタルレシピ）は、AI検索・LLMO分析ツール…</p>
               <a class="doc-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3024776?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-27 · TBS NEWS DIG · リーチ 38,883,268</span>
+                <span class="doc-meta">2026/10/20 · 毎日新聞 · リーチ 12,969,552</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">“要するにどういうこと？”をサッと学べるAI用語集『3行で深掘り！ 仕事で使えるAI単語帳』を2026年10月27日（火）に発売</div>
-              <p class="doc-excerpt">インプレスは、古川渉一著『3行で深掘り！ 仕事で使えるAI単語帳』を2026年10月27日に発売する。機械学習や生成AI、開発・運用、法律・倫理、ビジネス活用などの用語を、3行解説とインフォグラフィックで紹介する。著者は株式会社デジタルレシピの取締役CTOとしてAIライティングツール「Catchy」を開発・事業化し、ユーザー13万人超を達成した。書籍は288ページ、A5判、定価2,200円。</p>
-              <a class="doc-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3040826?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">デジタルレシピ、生成AIでの自社の見え方を診断、改善策まで提示する「AIOワンショット分析」を提供開始（PR TIMES）</div>
+              <p class="doc-excerpt">～ChatGPT・Gemini・Claude・Google AI Overviewの4つのAIで、50万円から単発で実施可能～ 「AIと共に生きる社会をつくる」をビジョンに掲げ、人工知能の社会実装に取り組む株式会社デジタルレシピ（本社：東京都渋谷区、代表取締役：伊藤 新之介、以下デジタルレシピ）は、AI検索・LLMO分析ツール「AIO Lens（</p>
+              <a class="doc-link" href="https://mainichi.jp/articles/20261020/pr2/00m/020/529000c" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-27 · PR TIMES · リーチ 29,866,613</span>
+                <span class="doc-meta">2026/10/20 · Voix Japan · リーチ 80,918</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">“要するにどういうこと？”をサッと学べるAI用語集『3行で深掘り！ 仕事で使えるAI単語帳』を2026年10月27日（火）に発売</div>
-              <p class="doc-excerpt">インプレスは、古川渉一氏著『3行で深掘り！ 仕事で使えるAI単語帳』を2026年10月27日に発売する。生成AIの基礎や開発・運用、法律・倫理、ビジネス活用などの用語を、3行解説とインフォグラフィックでわかりやすく紹介する。古川氏は株式会社デジタルレシピの取締役CTOとしてAIライティングツール「Catchy」を開発・事業化し、ユーザー数は13万人を超えた。書籍は288ページ、A5判、定価2,200円。</p>
-              <a class="doc-link" href="https://prtimes.jp/main/html/rd/p/000007786.000005875.html" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">デジタルレシピが提供する新サービス「AIOワンショット分析」で自社のAI評価を実現</div>
+              <p class="doc-excerpt">目次 Toggle デジタルレシピが生成AI分析ツール「AIOワンショット分析」を提供開始 デジタルレシピ、生成AIでの自社の見え方を診断する「AIOワンショット分析」を提供開始 新たな分析ツールの導入 分析の内容と方法 生成AIの影響と企業の課題 一回の分析で全体像を把握 分析結果の活用と改善策の提示 今後の展望 終わりに…</p>
+              <a class="doc-link" href="https://voix.jp/business-cards/aio-one-shot-analysis-launch/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/11 · PR TIMES · リーチ 28,439,761</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">デジタルレシピ、生成AIが購買のきっかけごとに推奨するブランドとその理由を可視化する「AI CEP・ナラティブ分析」の提供を開始</div>
+              <p class="doc-excerpt">「AIと共に生きる社会をつくる」をビジョンに掲げ、人工知能の社会実装に取り組む株式会社デジタルレシピ（本社：東京都渋谷区、代表取締役：伊藤 新之介、以下デジタルレシピ）は、AI検索・LLMO分析ツール「AIO Lens」を活用し、生成AIが購買のきっかけ(トリガー)ごとに推奨するブランドとその理由を分析する「AI CEP・ナラティブ分析」の提供を開始したことをお知らせします…</p>
+              <a class="doc-link" href="https://prtimes.jp/main/html/rd/p/000000129.000083539.html" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/11 · BizAIdea · リーチ 2,040</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">デジタルレシピ、購買のきっかけ別にAIの推奨理由を可視化</div>
+              <p class="doc-excerpt">デジタルレシピは、購買のきっかけ別にAIが商品を推奨した理由を可視化する取り組みを発表した。記事は同社のAI推奨理由の可視化に関する情報を伝えている。</p>
+              <a class="doc-link" href="https://bizaidea.com/press-release/85129/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +480,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-11-09 週（24 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/11/09週（24 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +488,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 47 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 47 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:14.9%;background:var(--pos)" title="ポジティブ 14.9%"></span>
           <span style="width:85.1%;background:var(--neu)" title="ニュートラル 85.1%"></span>
@@ -497,7 +501,8 @@ html, body {
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">生成AI領域は情報更新スピードが極めて速く、法人導入担当者やマーケティング部門の関心テーマが週単位で移り変わります。自社名・プロダクト言及に加えて、法人向け生成AI活用や業務効率化の文脈でどのメディア・発信者が信頼を集めているかを継続観測することがリード獲得と差別化に有効です。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 47 件。最多は 2026/11/09週の 24 件で、「AI CEP・ナラティブ分析」提供開始（11/11〜12）の告知が掲示板・X上で転載・紹介された週です。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSでは、PR TIMESテクノロジーによる「AIOワンショット分析」告知の転載や、マーケティング系アカウントによる「AI CEP・ナラティブ分析」の紹介（推奨理由・誤回答の分析、6つの施策方向）が見られます。一方、上位エンゲージメントには料理・手芸の「デジタルレシピ」投稿も含まれており、マーケティング部門は生成AI検索（LLMO/AIO）文脈の投稿だけを切り出して反応を評価するのが適切です。</p>
       </div>
     </div>
 
@@ -525,20 +530,16 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">デジタルレシピ</span>
 <span class="tag">ブランド</span>
 <span class="tag">きっかけごと</span>
 <span class="tag">ナラティブ分析</span>
-<span class="tag">レシピ</span>
-<span class="tag">ご紹介</span>
-<span class="tag">セット</span>
-<span class="tag">digital recipe ゴールドビーズ</span>
-<span class="tag">g ━━━━━━━━━━━━━━━</span>
-<span class="tag">g 糖質:</span>
-<span class="tag">kcal タンパク質:</span>
-<span class="tag">おからパウダー</span>
+<span class="tag">AIOワンショット分析</span>
+<span class="tag">AI CEP・ナラティブ分析</span>
+<span class="tag">生成AI</span>
+<span class="tag">LLMO</span>
         </div>
       </div>
     </div>
@@ -551,48 +552,43 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-15 · Instagram · 一般ユーザー · ENG 99</span>
+                <span class="doc-meta">2026/10/20 · X（旧Twitter） · PR TIMESテクノロジー</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">mitto.accessoryが、ゴールドビーズを一粒ずつ巻いて作る立体的なフープアクセサリーのデジタルレシピを紹介。イヤリング（直径20mm）とピアス（直径17mm）の2種類があり、ワイヤーの巻き方やビーズ配置、ボリューム調整を写真付きで解説します。レシピと完成品のイヤリングはBASEで販売中です。</p>
-              <a class="doc-link" href="https://www.instagram.com/reel/Dg81oQoMyHk/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">株式会社デジタルレシピは、生成AI上で自社がどう表示・認識されているかを診断し、改善策まで提示する「AIOワンショット分析」の提供を開始した。生成AI時代の企業情報の見え方を分析し、対策につなげるサービスとして発表された。</p>
+              <a class="doc-link" href="https://x.com/PRTIMES_TECH/status/2112372542908612914" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-28 · Instagram · 一般ユーザー · ENG 80</span>
+                <span class="doc-meta">2026/11/12 · X（旧Twitter） · 一般ユーザー · ENG 1</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">まゆ（healthy_sweets.mayu）は、卵・オイル不使用でも翌日までしっとりする米粉ココアケーキを紹介。米粉、ココア、砂糖、ベーキングパウダー、豆乳、みりんを混ぜ、170℃で23分焼くレシピで、みりんが保湿のポイント。約5〜6個分で、栄養は560kcal、たんぱく質19g、脂質11g、糖質70g。110レシピ収録のデジタルレシピ本を公式LINEで販売している。</p>
-              <a class="doc-link" href="https://www.instagram.com/reel/DfCRnNZxSF3/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">株式会社デジタルレシピは、AIが購買のきっかけごとに推奨するブランドを測定し、推奨・非推奨の理由まで分析する「AI CEP・ナラティブ分析」の提供を開始した。ブランドの優劣とその理由を重ね、施策を6つの方向性に整理できる。</p>
+              <a class="doc-link" href="https://x.com/o_product/status/2120773636735008880" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-26 · Instagram · 一般ユーザー · ENG 71</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
+                <span class="doc-meta">2026/11/15 · X（旧Twitter） · 一般ユーザー</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
               </div>
-              
-              <p class="doc-excerpt">株式会社デジタルレシピの東京都内のオフィス移転・施工事例。AI技術を活用した開発・DX・マーケティング支援を手がける同社のオフィスは、未来感のあるカラフルでポップな内装、フリーアドレス席、シンプルな動線が特徴です。</p>
-              <a class="doc-link" href="https://www.instagram.com/p/DgMfwnhFIUH/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">きららぼは、株式会社デジタルレシピの新サービスについて、生成AIが購買の決め手に合うブランドを提案し、選ぶ理由を可視化すると紹介している。買い物をより楽しくするサービスとして、生成AIを活用したマーケティングの可能性を伝えている。</p>
+              <a class="doc-link" href="https://x.com/kiralab_jp/status/2121821953153781853" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-19 · Instagram · 一般ユーザー · ENG 33</span>
+                <span class="doc-meta">2026/11/11 · X（旧Twitter） · 一般ユーザー</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">パレットリボンが、針や糸を使わず自宅で作れる新作「ルフレ・フリルリボン」のデジタルレシピを10月20日10時に発売。10月31日まで、レシピは通常2,200円から1,800円、サロン講師向けライセンスは7,200円から5,000円に割引。数量限定5個の材料キットは送料込み1,000円で販売される。</p>
-              <a class="doc-link" href="https://www.instagram.com/p/DeqQ3y5jz2q/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">株式会社デジタルレシピは、ChatGPTなどの生成AIがどのブランドを推薦するかを調べる新サービス「AI CEP・ナラティブ分析」を発表。推薦理由に加え、価格や商品に関する誤回答も分析し、分析指標と6つの施策方向を提示する。</p>
+              <a class="doc-link" href="https://x.com/AIplexjp/status/2120445812924948899" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-04 · Instagram · 一般ユーザー · ENG 33</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
+                <span class="doc-meta">2026/11/12 · X（旧Twitter） · 一般ユーザー</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">85kazokuが、焼いてみたいパンを「基本のながらパン」「ブルーベリークリームチーズパン」「塩パン」から選ぶアンケートを実施。学び方もオンラインレッスンかデジタルレシピかを募集し、コメントまたはDMでの回答を呼びかけています。今年中に焼けるようになりたい人を全力でサポートし、詳細は今月中に知らせるとのことです。</p>
-              <a class="doc-link" href="https://www.instagram.com/reel/DgivLl9k70_/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">GENIC PRESS アプリは、株式会社デジタルレシピがAI検索を活用した新サービスを開始したと紹介しています。AI CEP・ナラティブ分析により、生成AIが購買のきっかけごとに推奨するブランドと、その理由を分析するサービスです。詳細は投稿内のリンクで案内されています。</p>
+              <a class="doc-link" href="https://x.com/GENICPRESSAPP/status/2120577982020669900" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
     </div>
@@ -606,41 +602,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="過去90日間で、デジタルレシピおよびSlideflowに関する国内メディア・SNSの言及と、法人向け生成AIマーケティングツール全般の注目テーマを比較して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【マーケティング部向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="株式会社デジタルレシピの「AIOワンショット分析」「AI CEP・ナラティブ分析」「AIO Lens」について、過去90日間の国内SNS・報道での反応を整理し、LLMOやAI検索最適化への関心がどう語られているか教えて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">過去90日間で、デジタルレシピおよびSlideflowに関する国内メディア・SNSの言及と、法人向け生成AIマーケティングツール全般の注目テーマを比較して。</p>
+          <p class="prompt-text">株式会社デジタルレシピの「AIOワンショット分析」「AI CEP・ナラティブ分析」「AIO Lens」について、過去90日間の国内SNS・報道での反応を整理し、LLMOやAI検索最適化への関心がどう語られているか教えて。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="企業のマーケティング・広報担当者がXやNoteで語っている「生成AI導入の壁」や「ツール乗り換え理由」の上位トピックを抽出し、訴求ポイントを提案して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【PR・広報部向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="「デジタルレシピ」を含む国内報道・SNSのうち、株式会社デジタルレシピ（生成AI・マーケティング支援）に関するものと、料理レシピ等の無関係な言及を分けて件数と代表例を示して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">企業のマーケティング・広報担当者がXやNoteで語っている「生成AI導入の壁」や「ツール乗り換え理由」の上位トピックを抽出し、訴求ポイントを提案して。</p>
+          <p class="prompt-text">「デジタルレシピ」を含む国内報道・SNSのうち、株式会社デジタルレシピ（生成AI・マーケティング支援）に関するものと、料理レシピ等の無関係な言及を分けて件数と代表例を示して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="競合となる法人向けAIライティング・資料作成ツールと比べたとき、デジタルレシピが差別化できる言及領域や広報切り口を3つ挙げて。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【営業・カスタマーサクセス向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="生成AIが購買のきっかけごとにブランドを推奨する、というテーマについて、国内メディア・SNSでどのような課題や期待が語られているか、見込み顧客への提案に使える論点を抽出して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">競合となる法人向けAIライティング・資料作成ツールと比べたとき、デジタルレシピが差別化できる言及領域や広報切り口を3つ挙げて。</p>
+          <p class="prompt-text">生成AIが購買のきっかけごとにブランドを推奨する、というテーマについて、国内メディア・SNSでどのような課題や期待が語られているか、見込み顧客への提案に使える論点を抽出して。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">生成AI・マーケティングSaaSの直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">マーケティング部門</div>
+          <p>「AIOワンショット分析」「AI CEP・ナラティブ分析」の発表後、LLMO・AI検索最適化に関心を持つマーケター層の反応や比較検討の言及を追い、導入検討につながる訴求軸を整理する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">PR・広報部門</div>
+          <p>同名の料理レシピ投稿など検索ノイズを除いた純粋な企業露出を把握し、プレスリリースがどの媒体・アカウントに転載されたかを確認して次の発表の配信設計に活かす。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">営業・カスタマーサクセス部門</div>
+          <p>生成AIでのブランド推奨・誤回答に関する市場の関心を把握し、見込み顧客への提案時に「購買のきっかけ別の推奨理由」を示す事例材料として活用する。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>2027年1月以降の法人向け生成AI予算執行期に合わせた、導入事例・ROI関連メディア記事の露出拡大</li>
-<li>NoteやX上のマーケティング実務者コミュニティにおける「業務定着・ガバナンス」文脈のトレンド変化</li>
-<li>競合SaaSの大型アップデートや価格改定に伴うSNS上の比較・乗換検討の兆候</li>
-        </ul>
+          <li>2027年1月以降の法人向け生成AI・マーケティング予算執行期における、AIO Lens関連の導入事例・比較記事の露出</li>
+<li>LLMO・AIO・AI検索最適化をめぐる国内メディアの特集動向と、競合ツールの新機能発表</li>
+<li>社名「デジタルレシピ」と同名ノイズ（料理レシピ投稿等）の比率変化と、サービス名での検索露出</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>&quot;株式会社デジタルレシピ&quot; OR &quot;デジタルレシピ&quot; OR &quot;Slideflow&quot;</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -669,7 +684,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "株式会社デジタルレシピ", "company_en": "Digital Recipe Inc.", "palette": {"primary": "#3B49DF", "secondary": "#1E1B4B", "accent": "#06B6D4", "tint": "#EEF2FF"}, "media_series": [{"date": "2026-09-21", "count": 0}, {"date": "2026-09-28", "count": 0}, {"date": "2026-10-05", "count": 0}, {"date": "2026-10-12", "count": 0}, {"date": "2026-10-19", "count": 38}, {"date": "2026-10-26", "count": 25}, {"date": "2026-11-02", "count": 24}, {"date": "2026-11-09", "count": 21}, {"date": "2026-11-16", "count": 0}, {"date": "2026-11-23", "count": 0}, {"date": "2026-11-30", "count": 0}, {"date": "2026-12-07", "count": 2}, {"date": "2026-12-14", "count": 0}, {"date": "2026-12-21", "count": 15}], "social_series": [{"date": "2026-09-21", "count": 0}, {"date": "2026-09-28", "count": 1}, {"date": "2026-10-05", "count": 1}, {"date": "2026-10-12", "count": 2}, {"date": "2026-10-19", "count": 5}, {"date": "2026-10-26", "count": 2}, {"date": "2026-11-02", "count": 0}, {"date": "2026-11-09", "count": 24}, {"date": "2026-11-16", "count": 2}, {"date": "2026-11-23", "count": 1}, {"date": "2026-11-30", "count": 4}, {"date": "2026-12-07", "count": 3}, {"date": "2026-12-14", "count": 2}, {"date": "2026-12-21", "count": 0}], "media_peak": {"date": "2026-10-19", "count": 38}, "social_peak": {"date": "2026-11-09", "count": 24}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 125 件（14週平均 9 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"株式会社デジタルレシピ\" OR \"デジタルレシピ\" OR \"Slideflow\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 47 件（Instagram構成比 34.0%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"株式会社デジタルレシピ\" OR \"デジタルレシピ\" OR \"Slideflow\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（7 件） ÷ SNS総投稿数（47 件） × 100 = 14.9%（参考：ネガティブ 0.0% / 0 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"株式会社デジタルレシピ\" OR \"デジタルレシピ\" OR \"Slideflow\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（125 件・72.7%） + SNS投稿（47 件・27.3%） = 合計 172 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"株式会社デジタルレシピ\" OR \"デジタルレシピ\" OR \"Slideflow\""}}};
+  var DATA = {"company_ja": "株式会社デジタルレシピ", "company_en": "Digital Recipe Inc.", "palette": {"primary": "#3B49DF", "secondary": "#1E1B4B", "accent": "#06B6D4", "tint": "#EEF2FF"}, "media_series": [{"date": "2026-09-21", "count": 0}, {"date": "2026-09-28", "count": 0}, {"date": "2026-10-05", "count": 0}, {"date": "2026-10-12", "count": 0}, {"date": "2026-10-19", "count": 38}, {"date": "2026-10-26", "count": 25}, {"date": "2026-11-02", "count": 24}, {"date": "2026-11-09", "count": 21}, {"date": "2026-11-16", "count": 0}, {"date": "2026-11-23", "count": 0}, {"date": "2026-11-30", "count": 0}, {"date": "2026-12-07", "count": 2}, {"date": "2026-12-14", "count": 0}, {"date": "2026-12-21", "count": 15}], "social_series": [{"date": "2026-09-21", "count": 0}, {"date": "2026-09-28", "count": 1}, {"date": "2026-10-05", "count": 1}, {"date": "2026-10-12", "count": 2}, {"date": "2026-10-19", "count": 5}, {"date": "2026-10-26", "count": 2}, {"date": "2026-11-02", "count": 0}, {"date": "2026-11-09", "count": 24}, {"date": "2026-11-16", "count": 2}, {"date": "2026-11-23", "count": 1}, {"date": "2026-11-30", "count": 4}, {"date": "2026-12-07", "count": 3}, {"date": "2026-12-14", "count": 2}, {"date": "2026-12-21", "count": 0}], "media_peak": {"date": "2026-10-19", "count": 38}, "social_peak": {"date": "2026-11-09", "count": 24}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 125 件（14週平均 9 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"株式会社デジタルレシピ\" OR \"デジタルレシピ\" OR \"Slideflow\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 47 件（Instagram構成比 34.0%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"株式会社デジタルレシピ\" OR \"デジタルレシピ\" OR \"Slideflow\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（7 件） ÷ センチメント判定済みSNS投稿数（47 件 ＝ ポジティブ 7 ＋ ニュートラル 40 ＋ ネガティブ 0） × 100 = 14.9%（参考：ネガティブ 0 件 ÷ 47 件 = 0.0%。SNS総投稿数は 47 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"株式会社デジタルレシピ\" OR \"デジタルレシピ\" OR \"Slideflow\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（125 件・72.7%） + SNS投稿（47 件・27.3%） = 合計 172 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"株式会社デジタルレシピ\" OR \"デジタルレシピ\" OR \"Slideflow\""}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -808,7 +823,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -826,7 +841,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

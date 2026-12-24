@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>建設DX・バーティカルSaaS</span>
+      <span>建設DX・バーティカルSaaS｜広報・PR／マーケティング・営業／IR・経営企画部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">742<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-12-14（234 件）</div>
+      <div class="kpi-note">ピーク週：2026/12/14（234 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">1,613<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（63.4%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">18.8<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 304 件 / ネガティブ 5.0%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">2,355<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 31.5% ／ Social 68.5%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 742 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 742 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:1.5%;background:var(--pos)" title="ポジティブ 1.5%"></span>
           <span style="width:98.5%;background:var(--neu)" title="ニュートラル 98.5%"></span>
@@ -344,10 +350,10 @@ html, body {
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 742 件のオンライン報道を確認。最大ピークは 2026-12-14 週の 234 件（週平均 53 件の約 4.4 倍）でした。</li>
-<li>主要掲載媒体のトップは「Note」（95 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 1.5%（11 件）・ニュートラル 98.5%・ネガティブ 0.0%（0 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 742 件。最大ピークは 2026/12/14週の 234 件で、12/14発表の「2026年10月期通期決算」（売上高29.7億円・前期比39.7%増、営業利益4.8億円・同43.7%増）と、その後の株価報道が集中しました。</li>
+<li>主要掲載媒体の上位は「Note」（95 件）、「Kabutan.jp」（79 件）、「Yahoo!ファイナンス」（78 件）で、株式情報サイトの比率が高い構成です。「高値更新回数ランキング」などランキング記事での言及も多く含まれます。事業面では「CAREECON Plus」施工管理機能への「電子黒板」追加（12/10）、「担当者別予実」追加（12/18）、リフト株式会社との業務提携（12/11）、山忠商会との販売代理店契約（12/10）、鹿児島銀行とのビジネスマッチング契約（11/24）など、建設AX/DXの機能・提携リリースが続いています。</li>
+<li>報道センチメントはポジティブ 1.5%（11 件）・ニュートラル 98.5%（731 件）・ネガティブ 0.0%（0 件）。広報・PR部門は、決算・株価報道と製品・提携リリースの露出を分けて評価し、建設業界メディアでの製品訴求の到達度を確認するのが有効です。</li>
+</ul>
       </div>
     </div>
 
@@ -372,7 +378,7 @@ html, body {
           <div class="hbar-val">78 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="フィスコ日本株ストラテジー - Powered by Dow Jones">フィスコ日本株ストラテジー - Powered by Dow Jones</div>
+          <div class="hbar-label" title="フィスコ日本株ストラテジー">フィスコ日本株ストラテジー</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:31.6%"></div></div>
           <div class="hbar-val">30 件</div>
         </div>
@@ -392,7 +398,7 @@ html, body {
           <div class="hbar-val">22 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="株探ニュース - Powered by Dow Jones">株探ニュース - Powered by Dow Jones</div>
+          <div class="hbar-label" title="株探ニュース">株探ニュース</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:18.9%"></div></div>
           <div class="hbar-val">18 件</div>
         </div>
@@ -400,13 +406,11 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">建設業界</span>
-<span class="tag">代表者</span>
 <span class="tag">経営管理</span>
 <span class="tag">中小建設企業</span>
-<span class="tag">名富 達也 事業内容</span>
 <span class="tag">建設業</span>
 <span class="tag">人材管理</span>
 <span class="tag">営業利益</span>
@@ -424,48 +428,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-29 · Note · リーチ 61,335,997</span>
+                <span class="doc-meta">2026/12/14 · Note · リーチ 58,429,815</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">2026年 高値更新回数ランキング 9/29</div>
-              <p class="doc-excerpt">2026年9月29日の高値更新回数ランキングでは、本日の更新銘柄は62件。ブラニュー（ＢＲＡＮＵ、証券コード460A）は高値更新7回の銘柄として掲載されています。全体では福井銀行が55回で最多でした。なお、5月26日のバッチ処理が実行されず、データが1日分欠落しているとの注意書きがあります。</p>
-              <a class="doc-link" href="https://note.com/f_white/n/n1d0442a52661" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">【BRANU】2026年10月期通期決算ハイライト</div>
+              <p class="doc-excerpt">こんにちは。 建設 DX プラットフォーム事業を展開するBRANU（ブラニュー）株式会社のIR担当です。 本日、2026年10月期 通期決算を発表いたしました。 今回は決算のハイライトをお伝えいたします。詳細は 決算説明資料 をご覧ください。 ■2026年10月期 通期決算概要 エグゼクティブサマリー 売上高：2,966百万円 営業利益：476百万円 経常利益：461百万円…</p>
+              <a class="doc-link" href="https://note.com/branu_ir/n/na7edf37a8bfb" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-02 · Note · リーチ 61,335,997</span>
+                <span class="doc-meta">2026/12/10 · TBS NEWS DIG · リーチ 31,193,490</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">2026年 高値更新回数ランキング 10/2</div>
-              <p class="doc-excerpt">「2026年 高値更新回数ランキング 10/2」は、高値更新回数の多い銘柄を回数別に掲載し、本日の高値更新数は77件と報告しています。460AのBRANU株式会社（ブラニュー）は、ランキングで高値更新回数8回の銘柄として掲載されています。なお、5月26日のバッチ処理が実行されず、データが1日分欠落しているとの注意書きがあります。</p>
-              <a class="doc-link" href="https://note.com/f_white/n/n17c557a914d5" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">スマートフォン1台で黒板付きの工事写真を撮影。「CAREECON Plus」施工管理機能に「電子黒板」が登場</div>
+              <p class="doc-excerpt">ブラニュー ブラニュー 黒板の準備・記入から写真管理まで、現場業務を効率化 建設AXプラットフォーム事業を展開するBRANU株式会社（本社：東京都港区、代表取締役：名富 達也、証券コード：460A、以下ブラニュー）は、建設業向け統合型ビジネスツール「CAREECON Plus（キャリコンプラス）」の施工管理機能に、工事名や撮影日などの工事情報を写真に合成できる「電子黒板」を…</p>
+              <a class="doc-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3148167?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-25 · Note · リーチ 61,335,997</span>
+                <span class="doc-meta">2026/12/18 · ITmediaビジネスオンライン · リーチ 23,496,506</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">2026年 高値更新回数ランキング 9/25</div>
-              <p class="doc-excerpt">2026年9月25日の高値更新回数ランキングでは、本日の更新銘柄は148件でした。最多は福井銀行の55回で、四国銀行が53回、秋田銀行と阿波銀行が各50回と、銀行株が上位を占めています。ブラニュー（証券コード460A）は高値更新回数8回の銘柄として掲載されています。なお、5月26日のバッチ処理が実行されず、1日分のデータが欠落しています。</p>
-              <a class="doc-link" href="https://note.com/f_white/n/ncb0e1f80b0ba" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">属人化した粗利構造を可視化、「CAREECON Plus」に「担当者別予実」の機能を追加</div>
+              <p class="doc-excerpt">ブラニュー（BRANU）は、人材管理、施工管理、経営管理までを網羅する建設業向け統合型ビジネスツール「CAREECON Plus（キャリコンプラス）」の経営管理機能に、担当者単位で目標と実績を管理できる新機能「担当者別予実」を追加し、2026年11月から提供を開始した。 中小建設企業では見積作成や値決め、受注交渉、原価管理といった利益を左右する業務が担当者の経験や裁量に委ね…</p>
+              <a class="doc-link" href="https://built.itmedia.co.jp/bt/articles/2612/18/news107.html" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-06 · Note · リーチ 61,335,997</span>
+                <span class="doc-meta">2026/12/11 · TBS NEWS DIG · リーチ 31,193,490</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">2026年 高値更新回数ランキング 10/6</div>
-              <p class="doc-excerpt">2026年10月6日の高値更新回数ランキングでは、本日の高値更新銘柄は130件でした。BRANU株式会社（ブラニュー、銘柄コード460A）は高値更新8回の銘柄として掲載されています。なお、5月26日のバッチ処理が実行されず、データが1日分欠落しているとの注記があります。</p>
-              <a class="doc-link" href="https://note.com/f_white/n/n978c61b47f26" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">BRANU、リフト株式会社と業務提携し、建設業界の人手不足解消を支援</div>
+              <p class="doc-excerpt">ブラニュー ブラニュー 外国人材の採用と建設DXの両面から、中小建設企業の持続的な成長を後押し 建設AXプラットフォーム事業を展開するBRANU株式会社（本社：東京都港区、代表取締役：名富 達也、証券コード：460A、以下ブラニュー）は、外国人材の採用・就労支援事業を展開するリフト株式会社（以下リフト）と、業務提携契約を締結したことをお知らせいたします。 本提携により、両社…</p>
+              <a class="doc-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3150897?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-05 · Note · リーチ 61,335,997</span>
+                <span class="doc-meta">2026/12/10 · TBS NEWS DIG · リーチ 31,193,490</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">2026年 高値更新回数ランキング 10/5</div>
-              <p class="doc-excerpt">2026年10月5日時点の高値更新回数ランキングで、本日の更新銘柄は79件。半導体関連銘柄の更新は比較的少なく、上位には福井銀行と四国銀行（各55回）、プロクレアHDと阿波銀行（各53回）など、地方銀行が多く並んだ。ブラニュー（BRANU、銘柄コード460A）は高値更新8回の欄に掲載されている。なお、5月26日のバッチ処理が実行されず、データが1日分欠落している。</p>
-              <a class="doc-link" href="https://note.com/f_white/n/nd4d65cfb944b" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">BRANU、山忠商会と販売代理店契約を締結し、関西圏の建設DXを推進</div>
+              <p class="doc-excerpt">ブラニュー ブラニュー 建機レンタル事業者との連携により、地域の中小建設企業の持続的な成長を支援 建設AXプラットフォーム事業を展開するBRANU株式会社（本社：東京都港区、代表取締役：名富 達也、証券コード：460A、以下ブラニュー）は、建設機械や産業機械の販売・レンタル事業を展開する株式会社山忠商会（以下山忠商会）と販売代理店契約を締結したことをお知らせいたします。 ブ…</p>
+              <a class="doc-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3147339?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +480,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-12-14 週（817 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/12/14週（817 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +488,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 1,613 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 1,613 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:18.8%;background:var(--pos)" title="ポジティブ 18.8%"></span>
           <span style="width:76.2%;background:var(--neu)" title="ニュートラル 76.2%"></span>
@@ -497,7 +501,8 @@ html, body {
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">建設DX・CAREECON領域では、専門メディアやNote・X上のビジネス層・業界関係者の言及が企業認知と採用・商談の信頼感を左右します。自社名言及の推移に加え、2024年問題以降の建設業の人手不足・DX助成金・施工管理効率化といった周辺テーマでの露出シェアを高めることが重要です。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 1,613 件。最多は 2026/12/14週の 817 件で、通期決算発表を受けた「BRANU（460A）が続伸」などの個人投資家投稿や、「ストップ高予想銘柄」系の投稿が集中しました。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSでは株式掲示板や投資系アカウントの投稿が大半を占め、頻出語も「株式掲示板」「急騰予想」「予想銘柄」など投資文脈です。事業に関する投稿としては「CAREECON Plus」への「電子黒板」「仕入れアシスト」追加や、リフト社との提携告知の転載が見られます。マーケティング・営業部門は投資家投稿を除いた建設事業者・業界関係者の反応を切り出して評価するのが適切です。</p>
       </div>
     </div>
 
@@ -527,7 +532,7 @@ html, body {
           <div class="hbar-val">20 件 (1.2%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">14 件 (0.9%)</div>
         </div>
@@ -540,20 +545,13 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">- 株式掲示板 -</span>
-<span class="tag">掲示板</span>
-<span class="tag">: 約束</span>
-<span class="tag">予想銘柄</span>
-<span class="tag">% ④</span>
-<span class="tag">急騰予想</span>
-<span class="tag">フォロー</span>
-<span class="tag">ユビキタス</span>
-<span class="tag">監視リスト</span>
-<span class="tag">シェア</span>
-<span class="tag">% 日本株</span>
-<span class="tag">% 急騰予想</span>
+          <span class="tag">CAREECON Plus</span>
+<span class="tag">建設DX</span>
+<span class="tag">施工管理</span>
+<span class="tag">電子黒板</span>
+<span class="tag">決算</span>
         </div>
       </div>
     </div>
@@ -566,48 +564,43 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-14 · X（旧Twitter） · 一般ユーザー · ENG 175</span>
+                <span class="doc-meta">2026/12/10 · X（旧Twitter） · PR TIMESビジネス</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">投稿者は12月15日の急騰予想銘柄として、BRANU（460A）など9銘柄を挙げ、寄り付きで飛びつかず、9時15分以降に出来高と買い戻しを確認するよう呼びかけています。上昇・下落の結果は引け後に検証するとしています。</p>
-              <a class="doc-link" href="https://x.com/skawahara1217/status/2132479784659866016" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">「CAREECON Plus」の施工管理機能に電子黒板が追加され、スマートフォン1台で黒板付きの工事写真を撮影できるようになった。工事現場の撮影・施工管理を支援する機能として紹介されている。</p>
+              <a class="doc-link" href="https://x.com/PRTIMES_BIZ/status/2130877235309826307" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-15 · X（旧Twitter） · 一般ユーザー · ENG 161</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
-              </div>
-              
-              <p class="doc-excerpt">金融アナリストは、BRANU（460A）が前日に一緒に購入した銘柄の一つで、株価が5.87％上昇したと投稿。株情報の発信は趣味として無料で行っており、火曜日の注目8銘柄を紹介している。</p>
-              <a class="doc-link" href="https://x.com/bura_sm/status/2132724443156037704" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-12-15 · X（旧Twitter） · 一般ユーザー · ENG 154</span>
+                <span class="doc-meta">2026/12/10 · 掲示板 · 一般ユーザー</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">著者「優良株分析の」は、注目銘柄の結果を報告し、460A ＢＲＡＮＵが1,210円から1,272円へ上昇（+5.12%）したと紹介。ユカリア、楽侍、ユビキタスＡＩはストップ高となり、ほかの銘柄の値動きも示した。「結果が全て」として日本株の分析実績をアピールしている。</p>
-              <a class="doc-link" href="https://x.com/skawahara1217/status/2132729427801075845" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">BRANU（460A）の施工管理サービス「CAREECON Plus」に、スマートフォン1台で電子黒板付きの工事写真を撮影できる機能が登場した。</p>
+              <a class="doc-link" href="https://egg.5ch.io/test/read.cgi/stock/1793283416#643" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-15 · X（旧Twitter） · 一般ユーザー · ENG 141</span>
+                <span class="doc-meta">2026/12/11 · 掲示板 · 一般ユーザー</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">投稿では、BRANU株式会社（ブラニュー、460A）を前日の購入候補として挙げ、株価が1,210円から1,272円へ上昇し、+5.12%だったと報告している。ほかの7銘柄の値動きも示し、翌日に上昇しそうな8銘柄を紹介するとしている。</p>
-              <a class="doc-link" href="https://x.com/11de9/status/2132735717696786623" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">12月11日、BRANUはリフト株式会社と業務提携した。外国人材の採用支援と建設DXを組み合わせ、人手不足に悩む中小建設企業の人材確保と業務効率化を支援する。提携はCAREECON Plusの顧客拡大につながる可能性がある。</p>
+              <a class="doc-link" href="https://finance.yahoo.co.jp/cm/message/1835700/f7d0067cf17ac4d55b7f8319356ba7b6#c332" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-14 · X（旧Twitter） · 一般ユーザー · ENG 130</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
+                <span class="doc-meta">2026/12/10 · X（旧Twitter） · PR TIMESテクノロジー</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">投稿は、翌日に上昇が期待される8銘柄を材料とともに紹介している。そのうちBRANU（460A、1,210円）は、2026年10月期に経常利益40.5％増、2027年10月期も38.8％増を見込み、5期連続の最高益更新が期待される高成長銘柄として挙げられている。</p>
-              <a class="doc-link" href="https://x.com/fudeto_kabu/status/2132448284346400779" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">BRANUは山忠商会と販売代理店契約を締結し、関西圏の建設業に向けて建設DXの推進を目指す。</p>
+              <a class="doc-link" href="https://x.com/PRTIMES_TECH/status/2130832482258100287" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/12/15 · X（旧Twitter） · 一般ユーザー</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <p class="doc-excerpt">BRANU（460A）の2026年10月期は、売上高29.66億円（前年比+39.7%）、営業利益4.76億円（+43.7%）と大幅増収増益で、会社計画を上回った。ARRは12.49億円（+51.3%）、契約社数は3,558社（+23.4%）、顧客単価も上昇し、上位プランの解約率は改善した。2027年10月期も売上高40.50億円（+36.5%）、営業利益6.43億円（+3…</p>
+              <a class="doc-link" href="https://x.com/romanh__koomote/status/2132745637473001775" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
     </div>
@@ -621,41 +614,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="過去90日間でBRANUおよびCAREECONが言及されたメディア・SNSの文脈を整理し、投資家・建設事業者・求職者それぞれの関心ポイントを分類して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【広報・PR部向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="BRANUの「CAREECON」「CAREECON Plus」の新機能や提携（リフト、山忠商会、鹿児島銀行）に関する過去90日間の国内報道を一覧にし、掲載媒体と論調を整理して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">過去90日間でBRANUおよびCAREECONが言及されたメディア・SNSの文脈を整理し、投資家・建設事業者・求職者それぞれの関心ポイントを分類して。</p>
+          <p class="prompt-text">BRANUの「CAREECON」「CAREECON Plus」の新機能や提携（リフト、山忠商会、鹿児島銀行）に関する過去90日間の国内報道を一覧にし、掲載媒体と論調を整理して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="日本の「建設DX」「施工管理SaaS」に関する直近90日の報道トレンドから、BRANUがソートリーダーシップを発揮しやすい広報テーマを3つ提案して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【マーケティング・営業向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="建設業界の人手不足・施工管理DX・外国人材採用に関する国内報道・SNSで、どのような課題や解決策が語られているか、BRANUの提案に使える論点を抽出して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">日本の「建設DX」「施工管理SaaS」に関する直近90日の報道トレンドから、BRANUがソートリーダーシップを発揮しやすい広報テーマを3つ提案して。</p>
+          <p class="prompt-text">建設業界の人手不足・施工管理DX・外国人材採用に関する国内報道・SNSで、どのような課題や解決策が語られているか、BRANUの提案に使える論点を抽出して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="建設業界向けSaaS競合と比較した際のメディア露出量・主要掲載媒体の違いを分析し、2027年Q1のPR優先メディアリストを作成して。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【IR・経営企画向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="BRANUの2026年10月期通期決算発表（12月14日）以降の国内報道とSNSでの投資家の評価を、ポジティブ・懸念の観点で整理し、代表的な投稿を挙げて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">建設業界向けSaaS競合と比較した際のメディア露出量・主要掲載媒体の違いを分析し、2027年Q1のPR優先メディアリストを作成して。</p>
+          <p class="prompt-text">BRANUの2026年10月期通期決算発表（12月14日）以降の国内報道とSNSでの投資家の評価を、ポジティブ・懸念の観点で整理し、代表的な投稿を挙げて。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">建設DX・バーティカルSaaSの直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">広報・PR部門</div>
+          <p>CAREECON Plusの新機能（電子黒板、担当者別予実、仕入れアシスト）や提携リリースが、建設業界メディア・ビジネスメディアでどの程度取り上げられたかを確認し、製品訴求の発信を強化する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">マーケティング・営業部門</div>
+          <p>中小建設企業の人手不足・外国人材採用・施工管理DXといった課題に関する言及を把握し、リフト社・山忠商会・鹿児島銀行との連携を示す提案材料として活用する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">IR・経営企画部門</div>
+          <p>2026年10月期通期決算（大幅増収増益）を受けた投資家・経済メディアの評価と、2027年10月期計画への期待・懸念を整理する。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>2027年Q1の決算・事業進捗発表や新機能リリースに伴う経済メディア・投資家層の反響</li>
-<li>建設業界のDX補助金・働き方改革関連ニュースにおける自社サービスの引用・掲載機会</li>
-<li>採用・広報双方に影響するX・Note上での企業ブランド言及の質的変化</li>
-        </ul>
+          <li>2027年10月期の成長計画や新機能リリースに伴う経済メディア・投資家層の反応</li>
+<li>建設業界の人手不足・外国人材・働き方改革関連ニュースにおけるCAREECONの引用・掲載機会</li>
+<li>SNS上の株式掲示板・投資系投稿と、建設事業者による製品言及の比率変化</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>&quot;BRANU&quot; OR &quot;ブラニュー株式会社&quot; OR &quot;CAREECON&quot;</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -684,7 +696,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "BRANU株式会社", "company_en": "BRANU Inc.", "palette": {"primary": "#0F4C81", "secondary": "#1A202C", "accent": "#F59E0B", "tint": "#F0F9FF"}, "media_series": [{"date": "2026-09-21", "count": 1}, {"date": "2026-09-28", "count": 40}, {"date": "2026-10-05", "count": 82}, {"date": "2026-10-12", "count": 41}, {"date": "2026-10-19", "count": 40}, {"date": "2026-10-26", "count": 26}, {"date": "2026-11-02", "count": 41}, {"date": "2026-11-09", "count": 34}, {"date": "2026-11-16", "count": 14}, {"date": "2026-11-23", "count": 55}, {"date": "2026-11-30", "count": 12}, {"date": "2026-12-07", "count": 113}, {"date": "2026-12-14", "count": 234}, {"date": "2026-12-21", "count": 9}], "social_series": [{"date": "2026-09-21", "count": 20}, {"date": "2026-09-28", "count": 75}, {"date": "2026-10-05", "count": 88}, {"date": "2026-10-12", "count": 78}, {"date": "2026-10-19", "count": 105}, {"date": "2026-10-26", "count": 51}, {"date": "2026-11-02", "count": 105}, {"date": "2026-11-09", "count": 47}, {"date": "2026-11-16", "count": 31}, {"date": "2026-11-23", "count": 39}, {"date": "2026-11-30", "count": 54}, {"date": "2026-12-07", "count": 71}, {"date": "2026-12-14", "count": 817}, {"date": "2026-12-21", "count": 32}], "media_peak": {"date": "2026-12-14", "count": 234}, "social_peak": {"date": "2026-12-14", "count": 817}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 742 件（14週平均 53 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"BRANU\" OR \"ブラニュー株式会社\" OR \"CAREECON\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 1,613 件（X（旧Twitter）構成比 63.4%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"BRANU\" OR \"ブラニュー株式会社\" OR \"CAREECON\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（304 件） ÷ SNS総投稿数（1,613 件） × 100 = 18.8%（参考：ネガティブ 5.0% / 80 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"BRANU\" OR \"ブラニュー株式会社\" OR \"CAREECON\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（742 件・31.5%） + SNS投稿（1,613 件・68.5%） = 合計 2,355 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"BRANU\" OR \"ブラニュー株式会社\" OR \"CAREECON\""}}};
+  var DATA = {"company_ja": "BRANU株式会社", "company_en": "BRANU Inc.", "palette": {"primary": "#0F4C81", "secondary": "#1A202C", "accent": "#F59E0B", "tint": "#F0F9FF"}, "media_series": [{"date": "2026-09-21", "count": 1}, {"date": "2026-09-28", "count": 40}, {"date": "2026-10-05", "count": 82}, {"date": "2026-10-12", "count": 41}, {"date": "2026-10-19", "count": 40}, {"date": "2026-10-26", "count": 26}, {"date": "2026-11-02", "count": 41}, {"date": "2026-11-09", "count": 34}, {"date": "2026-11-16", "count": 14}, {"date": "2026-11-23", "count": 55}, {"date": "2026-11-30", "count": 12}, {"date": "2026-12-07", "count": 113}, {"date": "2026-12-14", "count": 234}, {"date": "2026-12-21", "count": 9}], "social_series": [{"date": "2026-09-21", "count": 20}, {"date": "2026-09-28", "count": 75}, {"date": "2026-10-05", "count": 88}, {"date": "2026-10-12", "count": 78}, {"date": "2026-10-19", "count": 105}, {"date": "2026-10-26", "count": 51}, {"date": "2026-11-02", "count": 105}, {"date": "2026-11-09", "count": 47}, {"date": "2026-11-16", "count": 31}, {"date": "2026-11-23", "count": 39}, {"date": "2026-11-30", "count": 54}, {"date": "2026-12-07", "count": 71}, {"date": "2026-12-14", "count": 817}, {"date": "2026-12-21", "count": 32}], "media_peak": {"date": "2026-12-14", "count": 234}, "social_peak": {"date": "2026-12-14", "count": 817}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 742 件（14週平均 53 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"BRANU\" OR \"ブラニュー株式会社\" OR \"CAREECON\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 1,613 件（X（旧Twitter）構成比 63.4%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"BRANU\" OR \"ブラニュー株式会社\" OR \"CAREECON\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（304 件） ÷ センチメント判定済みSNS投稿数（1,613 件 ＝ ポジティブ 304 ＋ ニュートラル 1,229 ＋ ネガティブ 80） × 100 = 18.8%（参考：ネガティブ 80 件 ÷ 1,613 件 = 5.0%。SNS総投稿数は 1,613 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"BRANU\" OR \"ブラニュー株式会社\" OR \"CAREECON\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（742 件・31.5%） + SNS投稿（1,613 件・68.5%） = 合計 2,355 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"BRANU\" OR \"ブラニュー株式会社\" OR \"CAREECON\""}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -823,7 +835,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -841,7 +853,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

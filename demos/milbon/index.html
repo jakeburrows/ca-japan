@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>美容・ヘアケア化粧品（サロン専売）</span>
+      <span>ヘアケア・化粧品メーカー（サロン専売）｜ブランドマーケ／SNS・口コミ分析／PR・サロン営業部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">1,263<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-12-14（165 件）</div>
+      <div class="kpi-note">ピーク週：2026/12/14（165 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">17,306<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（70.4%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">38.5<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 6,664 件 / ネガティブ 1.9%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">18,569<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 6.8% ／ Social 93.2%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 1,263 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 1,246 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）。判定対象外 17 件は除外</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:2.7%;background:var(--pos)" title="ポジティブ 2.7%"></span>
           <span style="width:97.3%;background:var(--neu)" title="ニュートラル 97.3%"></span>
@@ -338,16 +344,16 @@ html, body {
         </div>
         <div class="legend">
           <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 2.7%（34件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 97.3%（1,229件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 97.3%（1,212件）</span>
           <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 0.0%（0件）</span>
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 1,263 件のオンライン報道を確認。最大ピークは 2026-12-14 週の 165 件（週平均 90 件の約 1.8 倍）でした。</li>
-<li>主要掲載媒体のトップは「Note」（156 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 2.7%（34 件）・ニュートラル 97.3%・ネガティブ 0.0%（0 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 1,263 件。最大ピークは 2026/12/14週の 165 件ですが、この週の上位記事には美容師イベント「CHANGE YOUR LIFE! 2026」レポートや美容室の開業記事に加え、「SVT インデックス」「値上がり回数ランキング」など株式市況まとめでの言及も含まれ、ピークの一部は市況記事によるものです。</li>
+<li>主要掲載媒体の上位は「Note」（156 件）、「Kabutan.jp」（85 件）、「Seventietwo」（66 件）で、株式・投資系メディアの比率が高い構成です。製品文脈では「更年期の髪」「ボリュームアップの5名品」でのAujua プレセディア紹介（10/2）、「目の前の美容師さんに喜んでもらえることが、全ての原動力」（11/12）、横浜アリーナでの美容師教育イベント（11/17）などが確認できます。</li>
+<li>注意すべきリスク報道として、2026/12/22に「ミルボン、『エデュケーションiD』で4万7245件の美容室関連情報漏えい」が報じられています。報道センチメントはポジティブ 2.7%（34 件）・ニュートラル 97.3%（1,212 件）・ネガティブ 0.0%（0 件）ですが、PR・広報部門は情報漏えい報道の続報と取引先美容室からの反応を年明けも監視する必要があります。</li>
+</ul>
       </div>
     </div>
 
@@ -387,7 +393,7 @@ html, body {
           <div class="hbar-val">43 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="フィスコ日本株ストラテジー - Powered by Dow Jones">フィスコ日本株ストラテジー - Powered by Dow Jones</div>
+          <div class="hbar-label" title="フィスコ日本株ストラテジー">フィスコ日本株ストラテジー</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:25.0%"></div></div>
           <div class="hbar-val">39 件</div>
         </div>
@@ -400,18 +406,13 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">美容室</span>
 <span class="tag">ヘアケア</span>
 <span class="tag">美容師</span>
 <span class="tag">化粧品</span>
-<span class="tag">a ｉｆ高配</span>
-<span class="tag">a ｓｓ米株</span>
 <span class="tag">サロン専売品</span>
-<span class="tag">a 半導体日本株</span>
-<span class="tag">a 野村</span>
-<span class="tag">ウシオ電</span>
         </div>
       </div>
     </div>
@@ -424,48 +425,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-29 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">ワコールHDが2日続落で下落率トップに しまむらは決算発表翌日に2.76％高｜「SVT インデックス」12,6028ポイント（9月29日）</div>
-              <p class="doc-excerpt">ファッション・ビューティ関連96銘柄の「SVT インデックス」は9月29日、前日比0.04％高の12,602.8ポイントとなった。ファーストリテイリングが1.27％上昇し、指数を72.08ポイント押し上げた一方、百貨店・スポーツ・ビューティ関連には売りが広がり、ワコールHDは5.32％安で2日続落、資生堂も3.18％安だった。しまむらは決算発表翌日に2.76％高となり、2027年2月期中間期は増収増益を記録した。記事は、ミルボンを含む指</p>
-              <a class="doc-link" href="https://article.yahoo.co.jp/detail/dabddc10c8e3f427830d2947195e9dcc20c36006" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-02 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/10/02 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">「髪の分け目、地肌が目立って、他人の視線がコワイ」悩み深い更年期の髪がふんわり根元から立ち上がる！《ボリュームアップの5名品》</div>
               <p class="doc-excerpt">『週刊文春WOMAN 2026秋号』の「更年期ヘアケアベスコス」が、髪のボリューム悩みに応える5品を紹介。ミルボンの美容室専売「Aujua プレセディア シャンプー」（500ml、税込8,250円）は、ツヤを保ちながら根元を立ち上げる点が評価され、スカルプマスクとの併用も勧められている。記事では、頭皮ケアや育毛剤、ヘアミストなどの製品も、美髪の専門家が選出している。</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/55fd6e2fdf09f4e3ec469fccd197882fac534f34" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-05 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">「オイルをつけるとペタンコ髪に」「日本人は洗いすぎ？」「白髪の改善には…」大人の髪の“エキスパート”が教える、更年期からの〈やってはいけない〉ヘアケア</div>
-              <p class="doc-excerpt">美容ジャーナリストで毛髪診断士の伊熊奈美さんが、更年期以降の白髪や薄毛、うねりへのヘアケアを解説。白髪のメカニズム研究が進み、状態によっては予防・改善を目指せる成分が分かってきた一方、日本では薬機法の制約で効果をうたえないと説明します。例として、ミルボン「エンハンシング ビバシティ」のカッコン、カモミラ、タイムエキスなどを紹介しています。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/62dcf7b52748930a606c3c47c6e634b2410fe129" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-02 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/10/02 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">「ごわついた髪が一気に」「ユニークな形状のアプリケーターが頭皮に…」美髪と噂のヘアサロンオーナーに聞いた《更年期でも艶ストレートになれる4名品》って？</div>
               <p class="doc-excerpt">週刊文春WOMANの「更年期ヘアケアベスコス」艶ストレート賞では、髪のうねりやごわつき、艶の低下に応える4製品を紹介。ミルボンの美容室専売品「Aujua ミラジェリィ エッセンス」（100ml、5,830円）は、3種のケラチンで毛髪内部を整え、タオルドライ後に使うと指通りと艶が向上すると評価された。記事では頭皮美容液、ヘアマスク、オイルセラムも選出され、更年期世代のヘアケアを特集している。</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/dcb58df60f4ea43c3a6dea7807d396139cf4089b" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-02 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/11/17 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">“脱白髪染めのグレイヘアブーム”の立役者！ ヘアカラーリストの第一人者だから知っている《更年期の白髪ストレスから解放されるホームケア3名品》</div>
-              <p class="doc-excerpt">週刊文春WOMAN 2026秋号が、更年期の白髪ストレスに応えるホームケア用品を紹介。ヘアカラーリストの岩上晴美さんが選んだ3品の一つ、ミルボンの美容室専売「エンハンシング ビバシティ エッセンス」（医薬部外品、60ml、税込6,600円）は、頭皮をケアし白髪の増加予防を目指す製品です。脱毛要因に働きかける有効成分5種や植物エキスを配合し、和柑橘4種の香りが特徴です。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/eebe9d9a1d4696374a6ffd6573dc22608957c8f2" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">国内外約4000人の美容師らが集結 横浜アリーナで教育イベント</div>
+              <p class="doc-excerpt">国内外の美容師や美容学生などおよそ4000人が集まる教育イベントが横浜アリーナで開かれました。 このイベントは、ヘアケアメーカー大手のミルボンが美容師たちの技術向上や学びを支援しようと毎年開催しているもので、ことしで5回目を迎えます。 美容知識などを競う大会の決勝戦が行われ、全国から選ばれた9組のファイナリストとして、前回大会王者ペア、川崎市の美容師、吉永茜さんと蛇沼健太さ…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/77764c12f24343d7c8aeae38b7f4e7d24bab7e68" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/12 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">「目の前の美容師さんに喜んでもらえることが、全ての原動力」 ミルボン営業・沖見聖奈が語る、サロンに寄り添う仕事の流儀</div>
+              <p class="doc-excerpt">全国の人気ヘアサロン70軒の美容師189人を対象にアンケート調査を実施した「WWDBEAUTY ヘアサロン版ベストコスメ 2026」。その中で、「陰ながら美容師を支える、メーカーの営業スタッフを讃える場を設けたい」という思いから、昨年より新設したのが「営業スタッフ部門」だ。美容師から感謝の声が大きかった企業をランキングにまとめた結果、ヘアサロン専売メーカーのミルボンが1位に…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/c377f36e37ee569160137d1eed5675e6b2362d7c" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/12/22 · Yahoo!ニュース Japan · リーチ 121,048,735</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">ミルボン、「エデュケーションiD」で4万7245件の美容室関連情報漏えい 自社・委託先で不正アクセス3件</div>
+              <p class="doc-excerpt">ミルボンは21日、自社および業務委託先で計3件の不正アクセスが発生し、うち1件で4万7245件の情報漏えいを確認したと発表した。残る2件についても情報漏えいの可能性があり、詳細を調査している。現時点で二次被害は確認されていない。 漏えいが確認されたのは、同社が提供する「エデュケーションiD」の会員情報に関連付けられた美容室、取引代理店、美容学校の名称、住所、電話番号と、サロ…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/164faf5b6a94b6098426a055fef5b37a85ad277a" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +477,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-11-02 週（3,019 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/11/02週（3,019 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +485,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 17,306 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 17,307 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）（総数 17,306 件）</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:38.5%;background:var(--pos)" title="ポジティブ 38.5%"></span>
           <span style="width:59.6%;background:var(--neu)" title="ニュートラル 59.6%"></span>
@@ -497,7 +498,8 @@ html, body {
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSポジティブ比率が38.5%と極めて高く、オージュアやエルジューダを中心とした使用感レビューや美容師・生活者の自発的な推奨がブランド資産となっています。商品ライン別・悩み別（ボリューム・ダメージ・エイジング等）の口コミ変化を捉えることで、新製品開発とサロン向け提案の精度をさらに高められます。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 17,306 件。最多は 2026/11/02週の 3,019 件で、公式アカウントの「冬のスペシャルコフレ」プレゼントキャンペーン（11/6）と「オージュア ミラジェリィ発売記念」プレゼント（11/2）が重なった週です。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSでは「オージュア」「スペシャルコフレ」「シャンプー」「プレゼント」が頻出。オージュア クエンチを「1番低価格帯ながら髪がさらさらになる」と評価する投稿（11/29、エンゲージメント約1.8万）や、頭皮の常在菌に関するミルボンの研究紹介（11/26）など、生活者による製品推奨が広がっています。ブランドマーケ部門はキャンペーン投稿と美容師・生活者の使用実感を分けて分析し、SNS・口コミ分析担当は情報漏えい報道後の反応変化も確認するのが有効です。</p>
       </div>
     </div>
 
@@ -527,7 +529,7 @@ html, body {
           <div class="hbar-val">204 件 (1.2%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">social_reviews</div>
+          <div class="hbar-label">レビューサイト</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">195 件 (1.1%)</div>
         </div>
@@ -542,7 +544,7 @@ html, body {
           <div class="hbar-val">108 件 (0.6%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">62 件 (0.4%)</div>
         </div>
@@ -550,20 +552,13 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">オススメ</span>
-<span class="tag">xアカウント</span>
-<span class="tag">カラー</span>
-<span class="tag">フォロー</span>
-<span class="tag">プレゼント</span>
+          <span class="tag">カラー</span>
 <span class="tag">オージュア</span>
 <span class="tag">スキンケア</span>
 <span class="tag">シャンプー</span>
 <span class="tag">スペシャルコフレ</span>
-<span class="tag">①aujua ②&quot;</span>
-<span class="tag">コメント</span>
-<span class="tag">ご予約</span>
         </div>
       </div>
     </div>
@@ -576,48 +571,43 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-14 · X（旧Twitter） · 一般ユーザー · ENG 121,375</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+                <span class="doc-meta">2026/11/29 · X（旧Twitter） · 一般ユーザー · ENG 18,247</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
               </div>
-              
-              <p class="doc-excerpt">元ハイトーン愛好者の筆者は、髪質の変化と美容院代を抑えるため、3か月に1度の美容院でも髪をきれいに保つ工夫を紹介。ミディアム〜ロングにしてストレートパーマをかけ、黄ばみが出にくいラベンダーブラウンやレッドブラウンを選び、丁寧な洗髪・乾燥とシルクのヘアキャップを実践している。愛用品にはオッジィオット、バイカルテ、オージュア、ナプラなどを挙げ、仕上がり重視でレプロナイザーも使用。これらは自身の試行錯誤によるケア方法で、専門的な根拠を示したも</p>
-              <a class="doc-link" href="https://x.com/funuta_biyou/status/2132411524178415760" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-12-14 · X（旧Twitter） · 一般ユーザー · ENG 24,662</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              
-              <p class="doc-excerpt">美容師の投稿を引用し、きれいな髪を保つ基本は丁寧なシャンプーとドライだと紹介。投稿者は美容院を3ヶ月に1度にしつつ、ストレートパーマや黄ばみにくい暗髪カラー、丁寧な洗髪・乾燥、シルクのヘアキャップを実践している。愛用品としてオッジィオットやバイカルテ、オージュア スムースセラムなどを挙げ、髪質に合わせて選ぶことを勧めている。</p>
-              <a class="doc-link" href="https://x.com/Dct81J/status/2132490365223727381" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-12-19 · X（旧Twitter） · 一般ユーザー · ENG 19,474</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              
-              <p class="doc-excerpt">投稿者まゆもは、髪のツヤを保つためのケア方法を紹介。3カ月に1度の美容院でもきれいな髪を目指し、ストレート施術や黄ばみにくい暗髪カラー、丁寧な洗髪と速やかな乾燥、シルクのヘアキャップを勧めている。愛用品としてバイカルテやオッジィオットのシャンプー類、バイカルテのミルクトリートメントなどを挙げる。試行錯誤に基づく個人的な方法で、専門的な根拠があるものではないとしている。</p>
-              <a class="doc-link" href="https://x.com/mayummine/status/2134188015987925100" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-11-29 · X（旧Twitter） · 一般ユーザー · ENG 18,257</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
-              </div>
-              
-              <p class="doc-excerpt">まるさんは、株式会社ミルボンのヘアケアブランド「オージュア」のクエンチを高評価。オージュアの中で最も低価格帯ながら、1日で髪の手触りが変わるほどサラサラになり、コスパが良いとして「もっとバズるべき」と投稿しています。自身もヘアケアに詳しく、髪の艶に驚くことがあると述べています。</p>
+              <p class="doc-excerpt">まるは、株式会社ミルボンのヘアケアブランド「オージュア」のクエンチを、価格帯が比較的低い一方で髪がさらさらになり、1日で手触りが変わるとして高く評価している。ヘアケアに熱心な本人も、髪の艶に驚くことがあるという。</p>
               <a class="doc-link" href="https://x.com/wannyan329_/status/2126893312548434035" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-26 · X（旧Twitter） · 一般ユーザー · ENG 6,057</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
+                <span class="doc-meta">2026/11/26 · X（旧Twitter） · 一般ユーザー · ENG 6,057</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
               </div>
-              
-              <p class="doc-excerpt">ミルボンの研究では、頭皮の常在菌であるコルネバクテリアの過剰な増加が、白髪や抜け毛の原因になり得ると報告された。ローズマリー、シソ、メリッサ、ペパーミントのエキス配合ヘアケアを半年使った投稿者は、白髪と薄毛の改善を実感したという。投稿はミルボンの研究に期待を寄せている。</p>
+              <p class="doc-excerpt">投稿者は、ミルボンの研究で頭皮のコルネバクテリアの異常な増加が白髪や抜け毛の原因と判明したと紹介。ローズマリー、シソ、メリッサ、ペパーミントのエキス配合ヘアケアを半年使ったところ改善した、という体験談を共有し、研究への期待を示している。</p>
               <a class="doc-link" href="https://x.com/karaoke_ikitai0/status/2125929337459523896" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/06 · Instagram · milbon.japan · ENG 3,931</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
+              </div>
+              <p class="doc-excerpt">株式会社ミルボンの公式Instagramアカウント「milbon.japan」は、冬のヘア・スキンケア向けスペシャルコフレを抽選で10名にプレゼントするキャンペーンを実施。応募にはアカウントのフォローと、希望するコフレ（Aujua、“milbon”、iMPREA）のコメントが必要です。詳細は投稿画像で案内しています。</p>
+              <a class="doc-link" href="https://www.instagram.com/p/DfZINP2HzhT/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/06 · X（旧Twitter） · ミルボン公式(milbon) · ENG 2,890</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
+              </div>
+              <p class="doc-excerpt">ミルボン公式は、日頃の感謝を込めて、冬のヘア＆スキンケアにおすすめのスペシャルコフレを抽選で10名にプレゼントすると告知。応募には、公式Xアカウントのフォローと引用リポストで、好きなミルボンのブランドや商品についてコメントすることが必要。賞品はAujua、「milbon」、iMPREAのコフレ。</p>
+              <a class="doc-link" href="https://x.com/milbon_FYB_MAG/status/2118574787475968276" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/18 · Instagram · 一般ユーザー · ENG 3,364</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
+              </div>
+              <p class="doc-excerpt">株式会社ミルボンの「MILBON BEAUTY FEST milbon.education TOKYO NEXT」で、COTYは横浜アリーナで初の大人数ヘアショーに出演した。投稿者は小山内さんから監修を任され、出演者やモデルのヘア、衣装、演出、練習を手がけ、関係者とともに数か月かけてショーを完成させた。スタイリストが3人だったCOTYが大きな舞台で観客に夢を届けたことを喜び…</p>
+              <a class="doc-link" href="https://www.instagram.com/p/Df4caz7AcrD/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
     </div>
@@ -631,41 +621,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="過去90日間のSNS投稿から、オージュア（Aujua）とエルジューダ（Elujuda）それぞれで高評価されている具体的な使用感・髪悩みキーワードを整理して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【ブランドマーケ向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="ミルボンのオージュア（クエンチ、ミラジェリィ等）と冬のスペシャルコフレについて、過去90日間の国内SNSでの評価ポイントと不満点を商品別に整理して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">過去90日間のSNS投稿から、オージュア（Aujua）とエルジューダ（Elujuda）それぞれで高評価されている具体的な使用感・髪悩みキーワードを整理して。</p>
+          <p class="prompt-text">ミルボンのオージュア（クエンチ、ミラジェリィ等）と冬のスペシャルコフレについて、過去90日間の国内SNSでの評価ポイントと不満点を商品別に整理して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="美容室専売ヘアケア市場における競合ブランドと比較し、ミルボンがSNS上で強い支持を得ている年代・悩み領域と、逆に言及が薄い領域を特定して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【SNS・口コミ分析担当向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="ミルボン・オージュアに言及した国内SNS投稿を、美容師による発信と一般生活者による発信に分け、それぞれで多い推奨理由や髪悩み（うねり、白髪、ボリューム等）を比較して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">美容室専売ヘアケア市場における競合ブランドと比較し、ミルボンがSNS上で強い支持を得ている年代・悩み領域と、逆に言及が薄い領域を特定して。</p>
+          <p class="prompt-text">ミルボン・オージュアに言及した国内SNS投稿を、美容師による発信と一般生活者による発信に分け、それぞれで多い推奨理由や髪悩み（うねり、白髪、ボリューム等）を比較して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="40代〜50代の髪悩み（ボリューム・白髪・うねり等）に関する美容メディア記事とSNS口コミのギャップを分析し、新商品・PR企画の切り口を提案して。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【PR・広報／リスク管理向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="2026年12月22日に報じられたミルボン「エデュケーションiD」の美容室関連情報漏えいについて、報道とSNSの反応の推移、取引先美容室への言及、今後注意すべき論点をまとめて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">40代〜50代の髪悩み（ボリューム・白髪・うねり等）に関する美容メディア記事とSNS口コミのギャップを分析し、新商品・PR企画の切り口を提案して。</p>
+          <p class="prompt-text">2026年12月22日に報じられたミルボン「エデュケーションiD」の美容室関連情報漏えいについて、報道とSNSの反応の推移、取引先美容室への言及、今後注意すべき論点をまとめて。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">ヘアケア・化粧品メーカー（サロン専売）の直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">ブランドマーケティング部門</div>
+          <p>オージュア（クエンチ、ミラジェリィ等）や冬のスペシャルコフレへの生活者・美容師の反応を商品別に整理し、春の新商品・リニューアル訴求に活かす。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">SNS・口コミ分析担当</div>
+          <p>美容師アカウントと一般生活者アカウントで推奨理由や指名買いの言葉がどう違うかを比較し、乾燥・静電気シーズンのヘアケア需要を捉える。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">PR・広報／サロン営業部門</div>
+          <p>「エデュケーションiD」情報漏えい報道（12/22）の続報と取引先美容室への影響を監視し、美容師向け教育イベント（MILBON BEAUTY FEST、DA-LINK）の発信効果とあわせて評価する。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>乾燥・静電気シーズン（1〜2月）におけるヘアオイル・集中トリートメント関連の口コミ急増ポイント</li>
-<li>美容師アカウントと一般生活者アカウントそれぞれでの推奨理由・指名買いキーワードの違い</li>
-<li>春夏向け新商品・リニューアル発表に向けた競合ヘアケアブランドの先行プロモーション動向</li>
-        </ul>
+          <li>「エデュケーションiD」情報漏えい報道（2026/12/22）の続報と、美容室・美容師コミュニティでの反応</li>
+<li>乾燥・静電気シーズン（1〜2月）におけるオージュア等のヘアケア口コミの増減と推奨理由</li>
+<li>春夏向け新商品・リニューアル発表に向けた競合サロン専売ヘアケアブランドの先行プロモーション</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>&quot;ミルボン&quot; OR &quot;Milbon&quot; OR &quot;オージュア&quot; OR &quot;Aujua&quot; OR &quot;エルジューダ&quot; OR &quot;Elujuda&quot;</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -694,7 +703,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "株式会社ミルボン", "company_en": "Milbon Co., Ltd.", "palette": {"primary": "#5C4B43", "secondary": "#26211F", "accent": "#C49A82", "tint": "#FAF6F3"}, "media_series": [{"date": "2026-09-21", "count": 11}, {"date": "2026-09-28", "count": 63}, {"date": "2026-10-05", "count": 66}, {"date": "2026-10-12", "count": 128}, {"date": "2026-10-19", "count": 125}, {"date": "2026-10-26", "count": 70}, {"date": "2026-11-02", "count": 81}, {"date": "2026-11-09", "count": 120}, {"date": "2026-11-16", "count": 161}, {"date": "2026-11-23", "count": 89}, {"date": "2026-11-30", "count": 79}, {"date": "2026-12-07", "count": 71}, {"date": "2026-12-14", "count": 165}, {"date": "2026-12-21", "count": 34}], "social_series": [{"date": "2026-09-21", "count": 386}, {"date": "2026-09-28", "count": 987}, {"date": "2026-10-05", "count": 1067}, {"date": "2026-10-12", "count": 858}, {"date": "2026-10-19", "count": 1065}, {"date": "2026-10-26", "count": 1027}, {"date": "2026-11-02", "count": 3019}, {"date": "2026-11-09", "count": 1273}, {"date": "2026-11-16", "count": 1256}, {"date": "2026-11-23", "count": 1311}, {"date": "2026-11-30", "count": 1151}, {"date": "2026-12-07", "count": 1023}, {"date": "2026-12-14", "count": 2359}, {"date": "2026-12-21", "count": 524}], "media_peak": {"date": "2026-12-14", "count": 165}, "social_peak": {"date": "2026-11-02", "count": 3019}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 1,263 件（14週平均 90 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"ミルボン\" OR \"Milbon\" OR \"オージュア\" OR \"Aujua\" OR \"エルジューダ\" OR \"Elujuda\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 17,306 件（X（旧Twitter）構成比 70.4%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"ミルボン\" OR \"Milbon\" OR \"オージュア\" OR \"Aujua\" OR \"エルジューダ\" OR \"Elujuda\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（6,664 件） ÷ SNS総投稿数（17,306 件） × 100 = 38.5%（参考：ネガティブ 1.9% / 327 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"ミルボン\" OR \"Milbon\" OR \"オージュア\" OR \"Aujua\" OR \"エルジューダ\" OR \"Elujuda\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（1,263 件・6.8%） + SNS投稿（17,306 件・93.2%） = 合計 18,569 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"ミルボン\" OR \"Milbon\" OR \"オージュア\" OR \"Aujua\" OR \"エルジューダ\" OR \"Elujuda\""}}};
+  var DATA = {"company_ja": "株式会社ミルボン", "company_en": "Milbon Co., Ltd.", "palette": {"primary": "#5C4B43", "secondary": "#26211F", "accent": "#C49A82", "tint": "#FAF6F3"}, "media_series": [{"date": "2026-09-21", "count": 11}, {"date": "2026-09-28", "count": 63}, {"date": "2026-10-05", "count": 66}, {"date": "2026-10-12", "count": 128}, {"date": "2026-10-19", "count": 125}, {"date": "2026-10-26", "count": 70}, {"date": "2026-11-02", "count": 81}, {"date": "2026-11-09", "count": 120}, {"date": "2026-11-16", "count": 161}, {"date": "2026-11-23", "count": 89}, {"date": "2026-11-30", "count": 79}, {"date": "2026-12-07", "count": 71}, {"date": "2026-12-14", "count": 165}, {"date": "2026-12-21", "count": 34}], "social_series": [{"date": "2026-09-21", "count": 386}, {"date": "2026-09-28", "count": 987}, {"date": "2026-10-05", "count": 1067}, {"date": "2026-10-12", "count": 858}, {"date": "2026-10-19", "count": 1065}, {"date": "2026-10-26", "count": 1027}, {"date": "2026-11-02", "count": 3019}, {"date": "2026-11-09", "count": 1273}, {"date": "2026-11-16", "count": 1256}, {"date": "2026-11-23", "count": 1311}, {"date": "2026-11-30", "count": 1151}, {"date": "2026-12-07", "count": 1023}, {"date": "2026-12-14", "count": 2359}, {"date": "2026-12-21", "count": 524}], "media_peak": {"date": "2026-12-14", "count": 165}, "social_peak": {"date": "2026-11-02", "count": 3019}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 1,263 件（14週平均 90 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"ミルボン\" OR \"Milbon\" OR \"オージュア\" OR \"Aujua\" OR \"エルジューダ\" OR \"Elujuda\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 17,306 件（X（旧Twitter）構成比 70.4%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"ミルボン\" OR \"Milbon\" OR \"オージュア\" OR \"Aujua\" OR \"エルジューダ\" OR \"Elujuda\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（6,664 件） ÷ センチメント判定済みSNS投稿数（17,307 件 ＝ ポジティブ 6,664 ＋ ニュートラル 10,316 ＋ ネガティブ 327） × 100 = 38.5%（参考：ネガティブ 327 件 ÷ 17,307 件 = 1.9%。SNS総投稿数は 17,306 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"ミルボン\" OR \"Milbon\" OR \"オージュア\" OR \"Aujua\" OR \"エルジューダ\" OR \"Elujuda\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（1,263 件・6.8%） + SNS投稿（17,306 件・93.2%） = 合計 18,569 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"ミルボン\" OR \"Milbon\" OR \"オージュア\" OR \"Aujua\" OR \"エルジューダ\" OR \"Elujuda\""}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -833,7 +842,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -851,7 +860,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

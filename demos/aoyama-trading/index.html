@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>アパレル・紳士服小売（洋服の青山）</span>
+      <span>アパレル・紳士服小売（洋服の青山）｜ブランドマーケ／店舗販促・EC／広報・IR部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">3,414<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-12-07（391 件）</div>
+      <div class="kpi-note">ピーク週：2026/12/07（391 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">7,445<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（87.5%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">22.3<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 1,658 件 / ネガティブ 3.5%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">10,859<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 31.4% ／ Social 68.6%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 3,414 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 3,399 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）。判定対象外 15 件は除外</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:7.1%;background:var(--pos)" title="ポジティブ 7.1%"></span>
           <span style="width:92.6%;background:var(--neu)" title="ニュートラル 92.6%"></span>
@@ -338,16 +344,16 @@ html, body {
         </div>
         <div class="legend">
           <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 7.1%（242件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 92.6%（3,163件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 92.6%（3,148件）</span>
           <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 0.3%（9件）</span>
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 3,414 件のオンライン報道を確認。最大ピークは 2026-12-07 週の 391 件（週平均 244 件の約 1.6 倍）でした。</li>
-<li>主要掲載媒体のトップは「Infoseekニュース」（97 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 7.1%（242 件）・ニュートラル 92.6%・ネガティブ 0.3%（9 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 3,414 件。最大ピークは 2026/12/07週の 391 件で、「くるっと回せば休日仕様、ブリーフケースとトートが“背中合わせ”」（12/9、洋服の青山×BEAMS DESIGNのバッグ）など、ビジネス小物・機能性商品の紹介記事が掲載された週です。</li>
+<li>主要掲載媒体は「Infoseekニュース」（97 件）、「Excite エキサイト」（92 件）、「みんなの経済新聞ネットワーク」（85 件）など。商品文脈では、生見愛瑠さんを起用した「洋服の青山 美ジ楽スーツ」（10/8〜20）、「出張カバンに丸めてもシワにならない」みんなのスーツ（10/19）、「青山、“近所に行ける”デザインのリカバリーウェア」（11/13）など、機能性とレディース・ビジカジ需要に関する記事が中心です。</li>
+<li>報道センチメントはポジティブ 7.1%（242 件）・ニュートラル 92.6%（3,148 件）・ネガティブ 0.3%（9 件）。一方、SVTインデックス等の株式市況記事での言及も含まれるため、広報・IR部門は商品報道と市況記事を分けて評価するのが適切です。競合ではAOKIホールディングスの業界首位に関する記事も見られます。</li>
+</ul>
       </div>
     </div>
 
@@ -392,7 +398,7 @@ html, body {
           <div class="hbar-val">65 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="PR TIMES - Powered by Dow Jones">PR TIMES - Powered by Dow Jones</div>
+          <div class="hbar-label" title="PR TIMES">PR TIMES</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:61.9%"></div></div>
           <div class="hbar-val">60 件</div>
         </div>
@@ -400,18 +406,14 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">スーツ</span>
-<span class="tag">商品概要</span>
 <span class="tag">ジャケット</span>
-<span class="tag">本商品</span>
-<span class="tag">商品ページ</span>
 <span class="tag">ビジネスシーン</span>
 <span class="tag">ヒット商品</span>
 <span class="tag">機能性</span>
 <span class="tag">ビジネスウエア</span>
-<span class="tag">[画像</span>
         </div>
       </div>
     </div>
@@ -424,48 +426,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-29 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+                <span class="doc-meta">2026/10/20 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
               </div>
-              <div class="doc-title">ワコールHDが2日続落で下落率トップに しまむらは決算発表翌日に2.76％高｜「SVT インデックス」12,6028ポイント（9月29日）</div>
-              <p class="doc-excerpt">2026年9月29日の「SVT インデックス」は前日比0.04％高の12,602.8ポイントとなり、ファーストリテイリングの上昇が指数を押し上げた。青山商事は4.52％安でコタと並び、下落率2位だった。百貨店、スポーツ、ビューティ関連にも売りが広がった。</p>
-              <a class="doc-link" href="https://article.yahoo.co.jp/detail/dabddc10c8e3f427830d2947195e9dcc20c36006" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">生見愛瑠が着こなす「洋服の青山」美ジ楽スーツ！ 前年度は完売続出で投入数1.5倍、“美しく楽に”大進化</div>
+              <p class="doc-excerpt">青山商事株式会社は、きれいなシルエットと抜群のストレッチ性を兼ね備えた「美ジ楽スーツ」をアップデートし、2026年10月8日から洋服の青山全店および公式オンラインストアで販売を開始した。 イメージキャラクターには、若い世代を中心に絶大な支持を集めている生見愛瑠さんを起用。20代、30代の働く女性に向けたプロモーションが展開される。 ■一部店舗で完売した人気シリーズ、今季は投…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/e7da7165b5aab3593cc54ec209f69a7be7d13403" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-30 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/10/08 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">そりゃ客が減っても売上が伸びるわけだ…｢アパレル初の1兆円｣ユニクロが都心に｢超巨大店舗｣を増やすワケ</div>
-              <p class="doc-excerpt">記事は、ユニクロが2025年8月期に国内売上高1兆260億円を達成し、国内で出店余地が限られる中、都心店舗を大型の旗艦店にして客単価を高めようとしていると解説する。旗艦店では全身のコーディネートを提案しやすくなるという。ヒートテックやエアリズム、感動ジャケットなどが広く普及し、筆者自身も含めてカジュアル服の購入先がユニクロなど少数のブランドに集中している。青山商事株式会社（洋服の青山）についての記述はない。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/879cabe065ecf10050115ba81318bc9b94b6cf94" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">生見愛瑠、秋冬スーツ姿で大人の魅力 『美ジ楽スーツ』イメージキャラクターに起用</div>
+              <p class="doc-excerpt">モデルで俳優の生見愛瑠が、青山商事のビジネスウエア『美ジ楽スーツ』のイメージキャラクターに起用され、8日に新ビジュアルが公開された。生見がスタイリッシュなスーツ姿を披露し、20代、30代の働く女性に向けて、きちんとした見た目と快適な着心地を両立するシリーズの魅力を発信する。 公開されたビジュアルでは、生見が落ち着いたカラーのスーツを着こなし、洗練された大人の雰囲気を演出。ジ…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/2cadc00b4ebfe961d4da345b32ffaefa2d6d9ddf" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-01 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/10/19 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">キレイめ読者が証言「いつ誰に会っても大丈夫」な自信を纏える【機能服】って？｜CLASSY.</div>
-              <p class="doc-excerpt">CLASSY.が、通勤服にきちんと感と快適さを求めるコンサル関連勤務の鈴木絵理子さんを紹介。急な客先対応にも備え、シワになりにくいなどの機能服を選ぶことが、身だしなみへの自信と仕事に集中する余裕につながるという。愛用アイテムとして、ORIHICAのノンアイロンシャツと洋服の青山のウォッシャブルパンツを挙げている。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/938370eb9a5ca8b5c6790bcede5410c099633bba" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">「出張カバンに丸めてもシワにならない！」洋服の青山の「みんなのジャケット」はカーディガン感覚で羽織れて丸洗いもOK</div>
+              <p class="doc-excerpt">オフィスカジュアルが定着した今でも、商談や対面の会議、出張先では「やっぱりジャケットは必要だな」と感じる場面はある。でも正直なところ、重くて肩がこる、カバンに入れるとシワだらけ、クリーニングに出すのも面倒……と、ジャケットにまつわる小さなストレスを抱えている人は多いのではないだろうか。そんなジャケットの「あるある」に応える1着が、洋服の青山から登場した。 ■カーディガンのよ…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/0e0d07174aaa4a294e1ad0aafa82eea5453ac8af" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-05 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/11/13 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">未来に選ばれる製品・サービス・ブランド「サステナブル★セレクション2026」アワード、24件を選定</div>
-              <p class="doc-excerpt">「サステナブル★セレクション2026」は、持続可能な理念・手法で開発された製品やサービス24件を選定し、青山商事株式会社の「WEAR SHiFT」（洋服の青山・スーツスクエア）を三つ星に選びました。三つ星は特に大きな社会的インパクトが評価され、オリックス資源循環、宝酒造、中川、菱華産業も選ばれました。2020年の創設以来、累計249件を選定しています。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/a5c348e881e7bac522bb92ab9a7268398a30bc55" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">スーツ離れのなか“復権”なるか？ 「みんなのスーツ」が発売1年で12万着のヒット、ついにフォーマルにも進出</div>
+              <p class="doc-excerpt">青山商事の『みんなのスーツ』が好調な売れ行きを見せている。2025年11月の発売から約1年で累計販売着数は12万着を突破し、「日経トレンディ」の2026年ヒット商品・ファッション部門にも選出。今回、ブランドの世界観を体感できる専用コーナーが新橋店などに設置され、専用コーナーの内覧会が開催され、ヒットの背景や商品開発に込めた思い、さらに新たに加わるラインナップなどが紹介された…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/53ad80e1771eb3c4958c8ad71fe4e12325acc429" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-04 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/11/13 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">【結婚式のお呼ばれ服】自分らしくて華やかな「普段の服ベースのドレスアップスタイル」7選｜CLASSY.</div>
-              <p class="doc-excerpt">CLASSY.は、普段着をベースに自分らしく華やぐ結婚式のお呼ばれスタイル7選を提案。紹介された3例では、スモーキーカーキのセットアップにレースキャミを合わせる装い、アイスブルーとペールグレーの寒色コーデ、ジャケットからレースをのぞかせる着こなしを紹介しています。ビジネスにも使えるジャケットやセットアップを活用し、華やかさとハンサムさを両立する内容です。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/51a81da00af4f2f3a2b03a1e646196719eb6300f" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">青山、“近所に行ける“デザインのリカバリーウェア</div>
+              <p class="doc-excerpt">青山商事は、オリジナルリカバリーウェアの新製品「SUGOCARE(スゴケア)ワンマイルリカバリーウェア」を発売した。「洋服の青山」全店と公式オンラインストアで販売されている。価格はトップスが5,390円、ボトムスが4,290円。 人気が続くリカバリーウェアの新製品で、「ちょっとそこまで出かけられるデザインがほしい」という声に応え、オンオフ兼用の機能性とデザイン性を兼ね備える…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/433d6e1598c41eb9e495e300d2d18076272f6bbc" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +478,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-11-30 週（1,115 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/11/30週（1,115 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +486,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 7,445 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 7,445 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:22.3%;background:var(--pos)" title="ポジティブ 22.3%"></span>
           <span style="width:74.2%;background:var(--neu)" title="ニュートラル 74.2%"></span>
@@ -497,7 +499,8 @@ html, body {
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">90日間でメディア報道3,414件・SNS投稿7,445件、SNSポジティブ比率は22.3%と好意的な反応が優勢です。フレッシャーズ商戦を控えるQ1に向けて、新成人・就活生・親世代それぞれのSNS上の関心事や、SUIT SQUAREを含むブランド横断の認知状況を把握することが販促ROI向上の鍵となります。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 7,445 件。最多は 2026/11/30週の 1,115 件で、青山商事を舞台にしたアニメコント動画（「取引先にもプリキュアだと思われてた有能新入社員」11/30）や、LINE登録で冬コートをプレゼントするキャンペーン告知（12/5）が話題になった週です。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSでは「スーツ」「ベストバイ」「ランドリーネット」などが頻出。公式レディースアカウントの「美ジ楽スーツ」投稿（10/16）、母親が買ってくれた就活スーツの思い出（10/1）、月刊ホークス編集部とのタイアップ（11/25）など、生活者の実体験と公式発信が混在しています。ブランドマーケ部門は就活・新生活シーズン（1〜3月）に向け、スーツ・コート・レディースの反応を分けて把握するのが有効です。</p>
       </div>
     </div>
 
@@ -527,7 +530,7 @@ html, body {
           <div class="hbar-val">102 件 (1.4%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">85 件 (1.1%)</div>
         </div>
@@ -537,7 +540,7 @@ html, body {
           <div class="hbar-val">57 件 (0.8%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">little_red_book</div>
+          <div class="hbar-label">RED（小紅書）</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">26 件 (0.3%)</div>
         </div>
@@ -550,19 +553,13 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">スーツ</span>
-<span class="tag">: 洋服</span>
 <span class="tag">ベストバイ</span>
 <span class="tag">ワンピース</span>
 <span class="tag">ランドリーネット</span>
-<span class="tag">ご参加</span>
-<span class="tag">大変重宝</span>
 <span class="tag">青山さん</span>
-<span class="tag">デモカレンダー</span>
-<span class="tag">- 株式掲示板 -</span>
-<span class="tag">掲示板</span>
 <span class="tag">森づくり</span>
         </div>
       </div>
@@ -576,48 +573,43 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-02 · Instagram · 一般ユーザー · ENG 9,457</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
+                <span class="doc-meta">2026/11/02 · Instagram · 一般ユーザー · ENG 9,457</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
               </div>
-              
               <p class="doc-excerpt">3.zuki2さんが洋服の青山（aoyama_girls）のパンフレットに出演。初めて着たスーツを「可愛くてわくわくした」と振り返り、撮影現場や共演者との撮影も楽しかったと紹介しています。 #洋服の青山 #運命スーツ #はじめてのスーツ</p>
               <a class="doc-link" href="https://www.instagram.com/p/DfO-l5Qn6PE/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-21 · X（旧Twitter） · 一般ユーザー · ENG 4,244</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+                <span class="doc-meta">2026/10/16 · Instagram · 一般ユーザー · ENG 1,754</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
               </div>
-              
-              <p class="doc-excerpt">おとさんのベストバイは、洋服の青山で購入したランドリーネット。ロリィタ服のワンピースも畳んで入れやすく、優しく固定できるため、シワになりにくいと紹介しています。洗濯時は服を裏返し、おしゃれ着洗剤を使うのがおすすめです。</p>
-              <a class="doc-link" href="https://x.com/noto_lolita/status/2134926010202341431" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-01 · Instagram · 一般ユーザー · ENG 2,384</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              
-              <p class="doc-excerpt">大学入学時に母が洋服の青山で買ってくれたスーツを、就活などでは使わず撮影用衣装にしていることへの申し訳なさを添えた投稿。 #メガネの日</p>
-              <a class="doc-link" href="https://www.instagram.com/p/Dd8ys5HE0F0/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-16 · Instagram · 一般ユーザー · ENG 1,754</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
-              </div>
-              
               <p class="doc-excerpt">洋服の青山【aoyama_ladies】が、生見愛瑠さん着用の「美ジ楽スーツ」を紹介。きちんと感とシルエット、着心地にこだわり、ジャケット×パンツとジャケット×スカートの着こなしを提案しています。働く日の装いを、より自由に自分らしく楽しむ新しいスーツスタイルとして、動画の確認を呼びかけています。</p>
               <a class="doc-link" href="https://www.instagram.com/reel/DeihOP1DGRX/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-16 · Instagram · 一般ユーザー · ENG 1,595</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
+                <span class="doc-meta">2026/10/01 · Instagram · 一般ユーザー · ENG 2,384</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">洋服の青山の公式レディースアカウントが、生見愛瑠さん出演の「美ジ楽スーツ」新作ムービーを公開。上質で楽に着られ、動いても美しい立体的なシルエットのスーツを紹介し、働く日の装いを自分らしく楽しむ新しいスタイルを提案しています。掲載商品は一部店舗で取り扱い、詳細は店舗やコメント・DMで問い合わせできます。</p>
-              <a class="doc-link" href="https://www.instagram.com/reel/DeiTmU_B2tP/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">大学入学時に母が洋服の青山で買ってくれたスーツを、就活などでは使わず撮影用衣装にしていることへの申し訳なさを添えた投稿。 #メガネの日</p>
+              <a class="doc-link" href="https://www.instagram.com/p/Dd8ys5HE0F0/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/25 · X（旧Twitter） · 月刊ホークス編集部 · ENG 1,439</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
+              </div>
+              <p class="doc-excerpt">月刊ホークス編集部は、毎年恒例の洋服の青山とのタイアップで、2027年1月号の表紙撮影とインタビューを実施。表紙を飾るのは新人王に輝いた前田悠伍投手で、パーマをかけたばかりのスーツ姿も披露します。</p>
+              <a class="doc-link" href="https://x.com/ghawks_jp/status/2125533534605676810" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/12/21 · X（旧Twitter） · 一般ユーザー · ENG 4,244</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <p class="doc-excerpt">おとさんのベストバイは、洋服の青山で購入したランドリーネット。ロリィタ服のワンピースも畳んで入れやすく、優しく固定できるため、シワになりにくいと紹介しています。洗濯時は服を裏返し、おしゃれ着洗剤を使うのがおすすめです。</p>
+              <a class="doc-link" href="https://x.com/noto_lolita/status/2134926010202341431" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
     </div>
@@ -631,41 +623,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="洋服の青山・SUIT SQUAREそれぞれに対するSNS上のブランドイメージ（価格・機能性・デザイン・接客）を比較し、強みと課題を整理して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【ブランドマーケ向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="洋服の青山の「美ジ楽スーツ」「みんなのスーツ」「BEAMS DESIGN」コラボ商品について、過去90日間の国内報道とSNSでの評価ポイントを商品別に整理して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">洋服の青山・SUIT SQUAREそれぞれに対するSNS上のブランドイメージ（価格・機能性・デザイン・接客）を比較し、強みと課題を整理して。</p>
+          <p class="prompt-text">洋服の青山の「美ジ楽スーツ」「みんなのスーツ」「BEAMS DESIGN」コラボ商品について、過去90日間の国内報道とSNSでの評価ポイントを商品別に整理して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="1〜3月のフレッシャーズ・就活スーツ商戦に向けて、学生および親世代がXやInstagramで気にしている購入ポイント・悩みの上位5つを抽出して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【店舗販促・EC向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="洋服の青山に関する国内SNS投稿から、就活・入学式・通勤など購入シーン別の声と、価格・機能性・サイズへの満足・不満を抽出して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">1〜3月のフレッシャーズ・就活スーツ商戦に向けて、学生および親世代がXやInstagramで気にしている購入ポイント・悩みの上位5つを抽出して。</p>
+          <p class="prompt-text">洋服の青山に関する国内SNS投稿から、就活・入学式・通勤など購入シーン別の声と、価格・機能性・サイズへの満足・不満を抽出して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="機能性ビジネスウェア（洗える・ストレッチ・ゼロプレッシャー等）に関する報道と口コミの伸びを競合他社と比較し、PR強化テーマを提案して。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【広報・IR向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="青山商事に関する国内報道・SNSのうち、株式・投資家向けの言及（大量保有報告、決算等）と、AOKI・スーツスクエアなど競合との比較を整理して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">機能性ビジネスウェア（洗える・ストレッチ・ゼロプレッシャー等）に関する報道と口コミの伸びを競合他社と比較し、PR強化テーマを提案して。</p>
+          <p class="prompt-text">青山商事に関する国内報道・SNSのうち、株式・投資家向けの言及（大量保有報告、決算等）と、AOKI・スーツスクエアなど競合との比較を整理して。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">アパレル・紳士服小売（洋服の青山）の直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">ブランドマーケティング部門</div>
+          <p>美ジ楽スーツ、みんなのスーツ、BEAMS DESIGNコラボなど商品別のメディア露出とSNS反応を整理し、春の新生活・入学式シーズンの訴求軸を決める。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">店舗販促・EC部門</div>
+          <p>就活スーツ、冬コート、レディース商品に関する生活者の購入体験や「ベストバイ」投稿を把握し、店舗・ECのキャンペーン設計に反映する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">広報・IR部門</div>
+          <p>株式市況記事やBlackRock大量保有報告など投資家向けの言及と、AOKI・スーツスクエア等の競合動向を分けてモニタリングする。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>1月の成人式・フレッシャーズCM投下に伴うSNS上の好感度・話題量の立ち上がり</li>
-<li>SUIT SQUAREへのブランド統合・リブランディングに関する若年層の認知と受容度</li>
-<li>競合紳士服・ファストファッション各社のビジネスカジュアル訴求とのシェア・オブ・ボイス比較</li>
-        </ul>
+          <li>1〜3月の就活・入学式・新生活シーズンに向けたスーツ需要と、レディース商品の反応</li>
+<li>冬物コート・リカバリーウェアなど季節商品のSNS上の購入体験</li>
+<li>AOKIホールディングス等の競合の販促・商品戦略に関する報道</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>&quot;青山商事&quot; OR &quot;洋服の青山&quot; OR &quot;SUIT SQUARE&quot; OR &quot;スーツスクエア&quot; OR &quot;THE SUIT COMPANY&quot;</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -694,7 +705,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "青山商事株式会社", "company_en": "Aoyama Trading Co., Ltd.", "palette": {"primary": "#0D2B52", "secondary": "#1F2937", "accent": "#B91C1C", "tint": "#F1F5F9"}, "media_series": [{"date": "2026-09-21", "count": 27}, {"date": "2026-09-28", "count": 269}, {"date": "2026-10-05", "count": 386}, {"date": "2026-10-12", "count": 358}, {"date": "2026-10-19", "count": 205}, {"date": "2026-10-26", "count": 120}, {"date": "2026-11-02", "count": 93}, {"date": "2026-11-09", "count": 307}, {"date": "2026-11-16", "count": 328}, {"date": "2026-11-23", "count": 339}, {"date": "2026-11-30", "count": 275}, {"date": "2026-12-07", "count": 391}, {"date": "2026-12-14", "count": 192}, {"date": "2026-12-21", "count": 124}], "social_series": [{"date": "2026-09-21", "count": 161}, {"date": "2026-09-28", "count": 258}, {"date": "2026-10-05", "count": 466}, {"date": "2026-10-12", "count": 525}, {"date": "2026-10-19", "count": 392}, {"date": "2026-10-26", "count": 228}, {"date": "2026-11-02", "count": 322}, {"date": "2026-11-09", "count": 514}, {"date": "2026-11-16", "count": 725}, {"date": "2026-11-23", "count": 718}, {"date": "2026-11-30", "count": 1115}, {"date": "2026-12-07", "count": 665}, {"date": "2026-12-14", "count": 701}, {"date": "2026-12-21", "count": 655}], "media_peak": {"date": "2026-12-07", "count": 391}, "social_peak": {"date": "2026-11-30", "count": 1115}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 3,414 件（14週平均 244 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"青山商事\" OR \"洋服の青山\" OR \"SUIT SQUARE\" OR \"スーツスクエア\" OR \"THE SUIT COMPANY\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 7,445 件（X（旧Twitter）構成比 87.5%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"青山商事\" OR \"洋服の青山\" OR \"SUIT SQUARE\" OR \"スーツスクエア\" OR \"THE SUIT COMPANY\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（1,658 件） ÷ SNS総投稿数（7,445 件） × 100 = 22.3%（参考：ネガティブ 3.5% / 261 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"青山商事\" OR \"洋服の青山\" OR \"SUIT SQUARE\" OR \"スーツスクエア\" OR \"THE SUIT COMPANY\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（3,414 件・31.4%） + SNS投稿（7,445 件・68.6%） = 合計 10,859 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"青山商事\" OR \"洋服の青山\" OR \"SUIT SQUARE\" OR \"スーツスクエア\" OR \"THE SUIT COMPANY\""}}};
+  var DATA = {"company_ja": "青山商事株式会社", "company_en": "Aoyama Trading Co., Ltd.", "palette": {"primary": "#0D2B52", "secondary": "#1F2937", "accent": "#B91C1C", "tint": "#F1F5F9"}, "media_series": [{"date": "2026-09-21", "count": 27}, {"date": "2026-09-28", "count": 269}, {"date": "2026-10-05", "count": 386}, {"date": "2026-10-12", "count": 358}, {"date": "2026-10-19", "count": 205}, {"date": "2026-10-26", "count": 120}, {"date": "2026-11-02", "count": 93}, {"date": "2026-11-09", "count": 307}, {"date": "2026-11-16", "count": 328}, {"date": "2026-11-23", "count": 339}, {"date": "2026-11-30", "count": 275}, {"date": "2026-12-07", "count": 391}, {"date": "2026-12-14", "count": 192}, {"date": "2026-12-21", "count": 124}], "social_series": [{"date": "2026-09-21", "count": 161}, {"date": "2026-09-28", "count": 258}, {"date": "2026-10-05", "count": 466}, {"date": "2026-10-12", "count": 525}, {"date": "2026-10-19", "count": 392}, {"date": "2026-10-26", "count": 228}, {"date": "2026-11-02", "count": 322}, {"date": "2026-11-09", "count": 514}, {"date": "2026-11-16", "count": 725}, {"date": "2026-11-23", "count": 718}, {"date": "2026-11-30", "count": 1115}, {"date": "2026-12-07", "count": 665}, {"date": "2026-12-14", "count": 701}, {"date": "2026-12-21", "count": 655}], "media_peak": {"date": "2026-12-07", "count": 391}, "social_peak": {"date": "2026-11-30", "count": 1115}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 3,414 件（14週平均 244 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"青山商事\" OR \"洋服の青山\" OR \"SUIT SQUARE\" OR \"スーツスクエア\" OR \"THE SUIT COMPANY\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 7,445 件（X（旧Twitter）構成比 87.5%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"青山商事\" OR \"洋服の青山\" OR \"SUIT SQUARE\" OR \"スーツスクエア\" OR \"THE SUIT COMPANY\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（1,658 件） ÷ センチメント判定済みSNS投稿数（7,445 件 ＝ ポジティブ 1,658 ＋ ニュートラル 5,526 ＋ ネガティブ 261） × 100 = 22.3%（参考：ネガティブ 261 件 ÷ 7,445 件 = 3.5%。SNS総投稿数は 7,445 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"青山商事\" OR \"洋服の青山\" OR \"SUIT SQUARE\" OR \"スーツスクエア\" OR \"THE SUIT COMPANY\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（3,414 件・31.4%） + SNS投稿（7,445 件・68.6%） = 合計 10,859 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"青山商事\" OR \"洋服の青山\" OR \"SUIT SQUARE\" OR \"スーツスクエア\" OR \"THE SUIT COMPANY\""}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -833,7 +844,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -851,7 +862,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

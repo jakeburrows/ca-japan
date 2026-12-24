@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>不動産開発・資産運用（城南3区・GranDuo）</span>
+      <span>不動産開発・資産運用（城南3区・GranDuo）｜広報・IR／リーシング・ブランド／法人営業・事業開発部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">659<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-11-23（112 件）</div>
+      <div class="kpi-note">ピーク週：2026/11/23（112 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">1,393<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（81.6%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">39.3<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 548 件 / ネガティブ 3.4%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">2,052<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 32.1% ／ Social 67.9%</div>
@@ -330,24 +336,24 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 659 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 645 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）。判定対象外 14 件は除外</p>
         <div class="sentbar" aria-label="報道センチメント比率">
-          <span style="width:12.7%;background:var(--pos)" title="ポジティブ 12.7%"></span>
-          <span style="width:87.1%;background:var(--neu)" title="ニュートラル 87.1%"></span>
+          <span style="width:13.0%;background:var(--pos)" title="ポジティブ 13.0%"></span>
+          <span style="width:86.8%;background:var(--neu)" title="ニュートラル 86.8%"></span>
           <span style="width:0.2%;background:var(--neg)" title="ネガティブ 0.2%"></span>
         </div>
         <div class="legend">
-          <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 12.7%（84件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 87.1%（574件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 13.0%（84件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 86.8%（560件）</span>
           <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 0.2%（1件）</span>
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 659 件のオンライン報道を確認。最大ピークは 2026-11-23 週の 112 件（週平均 47 件の約 2.4 倍）でした。</li>
-<li>主要掲載媒体のトップは「みんなの経済新聞ネットワーク」（53 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 12.7%（84 件）・ニュートラル 87.1%・ネガティブ 0.2%（1 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 659 件。最大ピークは 2026/11/23週の 112 件で、「GranDuo」「THE GRANDUO」全戸にファイテンと共同開発した『健光浴LEDダウンライト』を標準採用（11/26）の発表が複数媒体に配信されたほか、「IR分析まとめ」など個人投資家向けの日次まとめ記事での言及も含まれました。</li>
+<li>主要掲載媒体は「みんなの経済新聞ネットワーク」（53 件）、「BtoBプラットフォーム 業界チャネル」（26 件）、「PR TIMES」（26 件）。事業面では、開発プロジェクト10件の「2026年度グッドデザイン賞」受賞（10/15）、都市型テナントビルブランド「TOKYO MODULE」のサイト公開（10/20）、設立25周年記念作品集（11/30）、オーダーメイド型社宅ブランド「GranDuo One」（12/15）、「GranDuo三軒茶屋12」のZEH-M Oriented認定（10/23）などが報じられています。</li>
+<li>報道センチメントはポジティブ 13.0%（84 件）・ニュートラル 86.8%（560 件）・ネガティブ 0.2%（1 件）。なお「グランデュオ蒲田」「グランデュオ立川」はJR東日本の商業施設であり、同社のレジデンスブランド「GranDuo」とは別物のため、広報・IR部門は両者を分けて露出を評価する必要があります。</li>
+</ul>
       </div>
     </div>
 
@@ -372,7 +378,7 @@ html, body {
           <div class="hbar-val">26 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="PR TIMES - Powered by Dow Jones">PR TIMES - Powered by Dow Jones</div>
+          <div class="hbar-label" title="PR TIMES">PR TIMES</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:47.2%"></div></div>
           <div class="hbar-val">25 件</div>
         </div>
@@ -400,10 +406,9 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">東京都</span>
-<span class="tag">竣工棟</span>
+          <span class="tag">竣工棟</span>
 <span class="tag">東京 城南</span>
 <span class="tag">レジデンス開発</span>
 <span class="tag">物件管理</span>
@@ -411,7 +416,7 @@ html, body {
 <span class="tag">不動産投資支援事業</span>
 <span class="tag">一級建築士</span>
 <span class="tag">物件販売</span>
-<span class="tag">株式会社フェイスネットワーク 会社</span>
+<span class="tag">株式会社フェイスネットワーク</span>
         </div>
       </div>
     </div>
@@ -424,48 +429,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-15 · Yahoo!ニュース Japan · リーチ 121,048,735</span>
+                <span class="doc-meta">2026/11/26 · PR TIMES · リーチ 28,439,761</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">【本日発売】減配･無配知らず！「四季報」今期配当利回りTOP50 いま株主還元に積極的な企業はここだ！</div>
-              <p class="doc-excerpt">記事は、過去10期に5回以上増配し減配がなく、今期純利益予想も増益・1億円以上の企業を対象にした配当利回りランキングを紹介している。首位は株式会社フェイスネットワーク（3489）で、利回りは7％超。東京・城南を中心に投資家向けRC賃貸物件の一棟売りを手がけ、配当性向35％を目標に原則累進配当を掲げ、2021年3月期以降6期連続で増配している。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/7ccc9870b8117ad7fa95ff97c40c529093d8a2d5" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">フェイスネットワーク、「GranDuo」「THE GRANDUO」全戸にファイテンと共同開発した照明『健光浴®LEDダウンライト』を標準採用し、「コンディショニング環境」の実装を推進</div>
+              <p class="doc-excerpt">東京の城南３区エリア（世田谷区、目黒区、渋谷区）を中心に収益不動産の開発を手掛けるデベロッパーの株式会社フェイスネットワーク（本社：東京都渋谷区、代表取締役社長：蜂谷二郎）は、レジデンスにおけるあらたな価値創造として、「コンディショニング環境」の実装を推進しています。このたび、当社は、その取り組みを「FULNESS 2.0」と位置づけ、2027年３月以降竣工物件より順次、賃…</p>
+              <a class="doc-link" href="https://prtimes.jp/main/html/rd/p/000000432.000026725.html" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-11 · Note · リーチ 60,502,443</span>
-                <span class="pill" style="color:#64748B;background:#F1F5F9">判定外</span>
+                <span class="doc-meta">2026/10/15 · オリコン ORICON NEWS · リーチ 41,335,681</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">&quot;【IR分析まとめ】11/11 ｜1社5秒で読む目次 ｜本日3社更新／1484社&quot;</div>
-              <p class="doc-excerpt">この記事は、増益予想で市場評価が安定した銘柄を中心に、企業のIR情報を基に投資上の要点をまとめた分析記事の目次です。株式会社フェイスネットワーク（3489）は不動産業に分類され、東京城南3区（世田谷・目黒・渋谷）を中心に新築一棟RCマンション「GranDuo」シリーズを展開する企業として掲載されています。</p>
-              <a class="doc-link" href="https://note.com/happy_hebe580/n/n2ea14bd695b5" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">フェイスネットワーク、開発プロジェクト10件が「2026年度グッドデザイン賞」を受賞！ 住宅・産業/商業空間分野でデベロッパー単独*３年連続最多受賞を達成</div>
+              <p class="doc-excerpt">東京の城南３区エリア（世田谷区、目黒区、渋谷区）を中心に高級賃貸レジデンスなどの開発を手掛けるデベロッパーの株式会社フェイスネットワーク（本社：東京都渋谷区、代表取締役社長：蜂谷二郎、以下「当社」）は、当社開発プロジェクト10件が、公益財団法人日本デザイン振興会主催の「2026年度グッドデザイン賞」を受賞したことをお知らせいたします。なお、デベロッパーとして*３年連続最多の…</p>
+              <a class="doc-link" href="https://www.oricon.co.jp/pressrelease/3039158/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-07 · Note · リーチ 60,502,443</span>
-                <span class="pill" style="color:#64748B;background:#F1F5F9">判定外</span>
+                <span class="doc-meta">2026/10/20 · オリコン ORICON NEWS · リーチ 41,335,681</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">&quot;【IR分析まとめ】11/7 ｜1社5秒で読む目次 ｜本日3社更新／1476社&quot;</div>
-              <p class="doc-excerpt">この記事は、企業のIR資料を基に投資向けの要点を短くまとめた銘柄別分析の目次です。株式会社フェイスネットワーク（3489）は不動産業に分類され、東京城南3区（世田谷・目黒・渋谷）を中心に、新築一棟RCマンション「GranDuo」シリーズを展開する企業として紹介されています。</p>
-              <a class="doc-link" href="https://note.com/happy_hebe580/n/n918216d4a35c" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">フェイスネットワーク、都市型テナントビルブランド「TOKYO MODULE」のブランドサイトをローンチ 〜著名建築家とのコラボレーションにより、デザイン性に優れたオフィス・リテール空間を展開〜</div>
+              <p class="doc-excerpt">収益不動産の開発を手掛けるデベロッパーの株式会社フェイスネットワーク（本社：東京都渋谷区、代表取締役社長：蜂谷二郎、以下「当社」）は、10月20日より、次世代オフィス・テナントビルの新ブランド「TOKYO MODULE（トーキョーモジュール）」の展開を開始し、ブランドサイトを公開したことをお知らせいたします。 ブランドサイトURL：</p>
+              <a class="doc-link" href="https://www.oricon.co.jp/pressrelease/3045729/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-14 · Note · リーチ 60,502,443</span>
-                <span class="pill" style="color:#64748B;background:#F1F5F9">判定外</span>
+                <span class="doc-meta">2026/11/30 · オリコン ORICON NEWS · リーチ 40,063,621</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">&quot;【IR分析まとめ】11/14 ｜1社5秒で読む目次 ｜本日3社更新／1490社&quot;</div>
-              <p class="doc-excerpt">「IR分析まとめ」11月14日版は、増益予想で市場評価が安定した銘柄を中心に、企業のIR資料から投資に役立つ要点を短時間で紹介する目次記事です。株式会社フェイスネットワーク（3489）は不動産業の掲載銘柄で、東京城南3区（世田谷・目黒・渋谷）を中心に新築一棟RCマンション「GranDuo」シリーズを手掛ける企業として紹介されています。記事では、東証33業種別・銘柄コード順に分析記事へのリンクを掲載しています。</p>
-              <a class="doc-link" href="https://note.com/happy_hebe580/n/n9ee26ec0331c" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">フェイスネットワーク、設立25周年記念 332棟の開発実績を収録した作品集『FAITHNETWORK WORKS 2001-2026』を発刊 〜建築と不動産価値創造の歩みを振り返る〜</div>
+              <p class="doc-excerpt">東京の城南３区エリア（世田谷区、目黒区、渋谷区）を中心に収益不動産の開発を手掛けるデベロッパーの株式会社フェイスネットワーク（本社：東京都渋谷区、代表取締役社長：蜂谷二郎、以下「当社」）は、設立25周年を記念し、これまで手掛けてきた開発物件の実績と歩みをまとめた作品集『FAITHNETWORK WORKS 2001-2026』を発刊しましたので、お知らせいたします。 【『F…</p>
+              <a class="doc-link" href="https://www.oricon.co.jp/pressrelease/3109710/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-13 · Note · リーチ 60,502,443</span>
-                <span class="pill" style="color:#64748B;background:#F1F5F9">判定外</span>
+                <span class="doc-meta">2026/12/15 · PR TIMES · リーチ 25,759,244</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">&quot;【IR分析まとめ】11/13 ｜1社5秒で読む目次 ｜本日3社更新／1488社&quot;</div>
-              <p class="doc-excerpt">本記事は、株式会社フェイスネットワーク（3489）を含む1,488社のIR分析記事を業種別・銘柄コード順に並べた目次です。フェイスネットワークは不動産業に掲載され、東京城南3区（世田谷・目黒・渋谷）を中心に新築一棟RCマンション「GranDuo」シリーズを展開する企業として紹介されています。記事全体では、企業のIR資料から投資に役立つ要点をまとめ、原則として増益予想で市場評価が安定した銘柄を株価調整局面で取り上げる方針を説明しています。</p>
-              <a class="doc-link" href="https://note.com/happy_hebe580/n/nf36b56a93da9" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">フェイスネットワーク、オーダーメイド型 社宅ブランド「GranDuo One」を展開 ～採用力向上・人材定着・企業価値向上を支える新たなワークライフレジデンスを提案～</div>
+              <p class="doc-excerpt">東京の城南３区（世田谷区、目黒区、渋谷区）を中心に高級賃貸レジデンスなどの開発を手掛けるデベロッパーの株式会社フェイスネットワーク（本社：東京都渋谷区、代表取締役社長：蜂谷二郎、以下「当社」）は、2026年12月15日より、 オーダーメイド型 社宅ブランド 「 GranDuo One（グランデュオ ワン） 」の展開を開始したことをお知らせいたします。GranDuo Oneは…</p>
+              <a class="doc-link" href="https://prtimes.jp/main/html/rd/p/000000438.000026725.html" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +481,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-10-12 週（287 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/10/12週（287 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +489,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 1,393 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 1,393 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:39.3%;background:var(--pos)" title="ポジティブ 39.3%"></span>
           <span style="width:57.2%;background:var(--neu)" title="ニュートラル 57.2%"></span>
@@ -497,7 +502,8 @@ html, body {
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">高配当・株主還元銘柄としての経済メディア露出と、城南3区（世田谷・目黒・渋谷）を中心とした投資用不動産「GranDuo」のブランド評価が両輪となっています。SNSポジティブ比率は39.3%と非常に高く、IR・投資家向け情報発信と不動産市況トレンドの双方を継続観測することでブランド信頼性を一層高められます。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 1,393 件。最多は 2026/10/12週の 287 件で、同社主催の「せたがや夢コンテスト 2026 FINAL」に関する投稿（KID PHENOMENON、CIRRAのパフォーマンス等）が広がりました。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSでは「夢コンテスト」「フェイスネットワーク」「Granduo」が頻出。賃貸仲介アカウントによる「GranDuo Shimokitazawa 12」「GRANDUO Kamimeguro 402」の物件紹介や、「THE GRANDUO SAKURASHINMACHI」「THE GRANDUO GAKUGEIDAIGAKU」の物件投稿も見られます。一方で高配当株ランキングなど投資家投稿も多く、リーシング・ブランド部門は入居検討者の反応と投資家の言及を分けて分析するのが有効です。</p>
       </div>
     </div>
 
@@ -527,7 +533,7 @@ html, body {
           <div class="hbar-val">9 件 (0.6%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">7 件 (0.5%)</div>
         </div>
@@ -540,20 +546,13 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">granduoさん</span>
+          <span class="tag">GranDuo</span>
 <span class="tag">夢コンテスト</span>
 <span class="tag">公式サイト</span>
 <span class="tag">フェイスネットワーク</span>
-<span class="tag">パフォーマンス</span>
-<span class="tag">お願い</span>
 <span class="tag">表現力</span>
-<span class="tag">- 株式掲示板 -</span>
-<span class="tag">掲示板</span>
-<span class="tag">kid phenomenon from exile</span>
-<span class="tag">ファイナンス</span>
-<span class="tag">リポート</span>
         </div>
       </div>
     </div>
@@ -566,48 +565,43 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-22 · Instagram · 一般ユーザー · ENG 672</span>
+                <span class="doc-meta">2026/10/12 · X（旧Twitter） · 一般ユーザー · ENG 471</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">這篇貼文介紹東京澀谷的必比登推薦餐廳「かつお食堂（鰹食堂）」，分享營業時間、地址與週三、四公休資訊。作者也推薦 Tabelog 搜尋日本在地餐廳，並邀請留言「貓飯」索取下載連結；內容未提及株式会社フェイスネットワーク。</p>
-              <a class="doc-link" href="https://www.instagram.com/reel/DhPUM-vpOsa/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-12 · X（旧Twitter） · 一般ユーザー · ENG 471</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              
               <p class="doc-excerpt">Scketto（スケット）は、「せたがや夢コンテスト 2026 FINAL」第二弾リポートを公開しました。主催は株式会社フェイスネットワークで、KID PHENOMENON from EXILE TRIBEが力強いパフォーマンスで会場を魅了。7人のステージを撮り下ろし写真20枚とともに紹介し、南菜々子がリポーターを務めました。</p>
               <a class="doc-link" href="https://x.com/scketto1/status/2109519096996053149" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-24 · Instagram · ehousing.jp · ENG 346</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+                <span class="doc-meta">2026/10/12 · X（旧Twitter） · 一般ユーザー · ENG 296</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
               </div>
-              
-              <p class="doc-excerpt">ehousing.jp features GranDuo Shimokitazawa 12 #801, a newly built 91.98㎡, 2LDK maisonette in Setagaya with a roof balcony, available now for ¥470,000/month plus a ¥25,000 management fee. The pet-friendly apartment has tw</p>
-              <a class="doc-link" href="https://www.instagram.com/reel/DgHHCbZP-OI/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-12 · X（旧Twitter） · 一般ユーザー · ENG 296</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
-              </div>
-              
-              <p class="doc-excerpt">株式会社フェイスネットワーク主催の「せたがや夢コンテスト 2026 FINAL」が盛大に開催され、若者の夢を応援しました。夢音楽部門はDestiny Hope Tiara、夢ダンス部門はTKGが最優秀賞を受賞。スペシャルゲストの中務裕太（GENERATIONS）が出場者のダンスを絶賛し、KID PHENOMENONも力強いパフォーマンスで会場を魅了しました。Sckettoは、全20組の演技を紹介する写真40枚の第一弾と、KID PHEN</p>
+              <p class="doc-excerpt">株式会社フェイスネットワーク主催の「せたがや夢コンテスト 2026 FINAL」が盛大に開催され、若者の夢を応援しました。夢音楽部門はDestiny Hope Tiara、夢ダンス部門はTKGが最優秀賞を受賞。スペシャルゲストの中務裕太（GENERATIONS）が出場者のダンスを絶賛し、KID PHENOMENONも力強いパフォーマンスで会場を魅了しました。Sckettoは、全20組の演技を紹…</p>
               <a class="doc-link" href="https://x.com/scketto1/status/2109517265410629647" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-02 · X（旧Twitter） · 一般ユーザー · ENG 278</span>
+                <span class="doc-meta">2026/11/12 · Instagram · 一般ユーザー · ENG 126</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">投稿は、利回り4％以上の累進配当株70社から、今期も増配と営業増益を予想する27社を紹介。1位は利回り7.10％のフェイスネットワークで、27社中7社が不動産株という偏りにも触れています。デンヨーは配当を100円から170円へ増やす予想です。会社予想ベースの普通配当で、投資助言ではないとしています。</p>
-              <a class="doc-link" href="https://x.com/Raditre_FX/status/2128232749983211561" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">株式会社フェイスネットワークの「THE GRANDUO SAKURASHINMACHI」は、桜新町駅から徒歩7分の閑静な住宅街にある、入居者募集中の住まいです。都心の喧騒を忘れられる静かな時間や、光と風を感じる開放的な空間を「都心の別荘」として紹介しています。</p>
+              <a class="doc-link" href="https://www.instagram.com/p/DfophxvGDpe/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/12/14 · Instagram · 一般ユーザー · ENG 116</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <p class="doc-excerpt">株式会社フェイスネットワークの「THE GRANDUO GAKUGEIDAIGAKU」は、建築家・永山祐子が設計した、街にほどよく開きながらプライバシーと安心感も保つ住まいです。商店街とのつながりや180度連なる窓、住居と仕事が自然に共存する間取りを通じ、学芸大学ならではの魅力を暮らしに取り入れています。永山が設計の意図と想定した暮らしを公式YouTubeで紹介しています。</p>
+              <a class="doc-link" href="https://www.instagram.com/reel/Dg6zTwqPRVB/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/24 · Instagram · ehousing.jp · ENG 346</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <p class="doc-excerpt">ehousing.jp features GranDuo Shimokitazawa 12 #801, a newly built 91.98㎡, 2LDK maisonette in Setagaya with a roof balcony, available now for ¥470,000/month plus a ¥25,000 management fee. The pet-fri…</p>
+              <a class="doc-link" href="https://www.instagram.com/reel/DgHHCbZP-OI/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
     </div>
@@ -621,41 +615,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="過去90日間のフェイスネットワークに関するメディア・SNS言及を「IR・株主還元」「GranDuo物件・開発」「城南エリア市況」に分け、投資家・顧客の評価ポイントを整理して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【広報・IR向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="フェイスネットワークの過去90日間の国内報道を、グッドデザイン賞受賞、設立25周年、個人投資家向け発信、配当・高配当株の文脈に分けて整理し、代表的な記事を挙げて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">過去90日間のフェイスネットワークに関するメディア・SNS言及を「IR・株主還元」「GranDuo物件・開発」「城南エリア市況」に分け、投資家・顧客の評価ポイントを整理して。</p>
+          <p class="prompt-text">フェイスネットワークの過去90日間の国内報道を、グッドデザイン賞受賞、設立25周年、個人投資家向け発信、配当・高配当株の文脈に分けて整理し、代表的な記事を挙げて。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="都心・城南3区の投資用マンション市場に対するSNS上の関心事（金利動向・家賃相場・相続対策等）を抽出し、2027年Q1の情報発信テーマを提案して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【リーシング・ブランド向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="フェイスネットワークのレジデンスブランド「GranDuo」「THE GRANDUO」について、国内SNS・報道での物件紹介や入居者目線の反応を整理し、健光浴LEDダウンライトなど付加価値への言及を教えて。なお「グランデュオ蒲田」「グランデュオ立川」は除外して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">都心・城南3区の投資用マンション市場に対するSNS上の関心事（金利動向・家賃相場・相続対策等）を抽出し、2027年Q1の情報発信テーマを提案して。</p>
+          <p class="prompt-text">フェイスネットワークのレジデンスブランド「GranDuo」「THE GRANDUO」について、国内SNS・報道での物件紹介や入居者目線の反応を整理し、健光浴LEDダウンライトなど付加価値への言及を教えて。なお「グランデュオ蒲田」「グランデュオ立川」は除外して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="競合する上場不動産デベロッパーと比較し、フェイスネットワークの広報露出や好意度で優位に立っている点と強化余地を分析して。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【法人営業・事業開発向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="フェイスネットワークの新ブランド「GranDuo One」（オーダーメイド型社宅）と「TOKYO MODULE」について、国内報道・SNSでの紹介内容と反応をまとめ、法人向け提案に使えるポイントを抽出して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">競合する上場不動産デベロッパーと比較し、フェイスネットワークの広報露出や好意度で優位に立っている点と強化余地を分析して。</p>
+          <p class="prompt-text">フェイスネットワークの新ブランド「GranDuo One」（オーダーメイド型社宅）と「TOKYO MODULE」について、国内報道・SNSでの紹介内容と反応をまとめ、法人向け提案に使えるポイントを抽出して。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">不動産開発・資産運用（城南3区・GranDuo）の直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">広報・IR部門</div>
+          <p>グッドデザイン賞、25周年作品集、個人投資家向け説明会など企業ブランドの露出と、配当・高配当株文脈での投資家の言及を整理し、IR発信に活かす。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">リーシング・ブランド部門</div>
+          <p>GranDuo／THE GRANDUOの物件紹介投稿や、健光浴LEDダウンライト・ZEH-M認定など付加価値の訴求が、入居検討者や仲介事業者にどう受け止められているかを把握する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">法人営業・事業開発部門</div>
+          <p>新ブランド「GranDuo One」（オーダーメイド型社宅）や「TOKYO MODULE」について、法人顧客・テナント企業の関心や反応を確認し、提案活動に反映する。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>2027年3月期の本決算に向けたIR・配当・業績予想に関する投資家SNSおよび経済メディアの反応</li>
-<li>国内金利動向や都内不動産価格に関するニュースが自社ブランド言及に与える影響</li>
-<li>GranDuoシリーズの新規竣工・デザイン受賞等に伴う富裕層・投資家層での認知拡大</li>
-        </ul>
+          <li>「GranDuo One」や「TOKYO MODULE」など新ブランドの年明け以降の報道・SNSでの広がり</li>
+<li>GranDuo／THE GRANDUOの入居・リーシング時期（1〜3月）における物件紹介投稿の反応</li>
+<li>配当・高配当株文脈での投資家投稿の推移と、決算発表時の反応</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>&quot;フェイスネットワーク&quot; OR &quot;FaithNetwork&quot; OR &quot;GranDuo&quot;</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -684,7 +697,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "株式会社フェイスネットワーク", "company_en": "FaithNetwork Co., Ltd.", "palette": {"primary": "#2C3539", "secondary": "#14213D", "accent": "#B89758", "tint": "#F8FAFC"}, "media_series": [{"date": "2026-09-21", "count": 36}, {"date": "2026-09-28", "count": 69}, {"date": "2026-10-05", "count": 38}, {"date": "2026-10-12", "count": 61}, {"date": "2026-10-19", "count": 48}, {"date": "2026-10-26", "count": 17}, {"date": "2026-11-02", "count": 53}, {"date": "2026-11-09", "count": 36}, {"date": "2026-11-16", "count": 75}, {"date": "2026-11-23", "count": 112}, {"date": "2026-11-30", "count": 27}, {"date": "2026-12-07", "count": 25}, {"date": "2026-12-14", "count": 60}, {"date": "2026-12-21", "count": 2}], "social_series": [{"date": "2026-09-21", "count": 26}, {"date": "2026-09-28", "count": 87}, {"date": "2026-10-05", "count": 100}, {"date": "2026-10-12", "count": 287}, {"date": "2026-10-19", "count": 75}, {"date": "2026-10-26", "count": 75}, {"date": "2026-11-02", "count": 85}, {"date": "2026-11-09", "count": 102}, {"date": "2026-11-16", "count": 126}, {"date": "2026-11-23", "count": 114}, {"date": "2026-11-30", "count": 118}, {"date": "2026-12-07", "count": 70}, {"date": "2026-12-14", "count": 83}, {"date": "2026-12-21", "count": 45}], "media_peak": {"date": "2026-11-23", "count": 112}, "social_peak": {"date": "2026-10-12", "count": 287}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 659 件（14週平均 47 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"フェイスネットワーク\" OR \"FaithNetwork\" OR \"GranDuo\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 1,393 件（X（旧Twitter）構成比 81.6%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"フェイスネットワーク\" OR \"FaithNetwork\" OR \"GranDuo\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（548 件） ÷ SNS総投稿数（1,393 件） × 100 = 39.3%（参考：ネガティブ 3.4% / 48 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"フェイスネットワーク\" OR \"FaithNetwork\" OR \"GranDuo\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（659 件・32.1%） + SNS投稿（1,393 件・67.9%） = 合計 2,052 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"フェイスネットワーク\" OR \"FaithNetwork\" OR \"GranDuo\""}}};
+  var DATA = {"company_ja": "株式会社フェイスネットワーク", "company_en": "FaithNetwork Co., Ltd.", "palette": {"primary": "#2C3539", "secondary": "#14213D", "accent": "#B89758", "tint": "#F8FAFC"}, "media_series": [{"date": "2026-09-21", "count": 36}, {"date": "2026-09-28", "count": 69}, {"date": "2026-10-05", "count": 38}, {"date": "2026-10-12", "count": 61}, {"date": "2026-10-19", "count": 48}, {"date": "2026-10-26", "count": 17}, {"date": "2026-11-02", "count": 53}, {"date": "2026-11-09", "count": 36}, {"date": "2026-11-16", "count": 75}, {"date": "2026-11-23", "count": 112}, {"date": "2026-11-30", "count": 27}, {"date": "2026-12-07", "count": 25}, {"date": "2026-12-14", "count": 60}, {"date": "2026-12-21", "count": 2}], "social_series": [{"date": "2026-09-21", "count": 26}, {"date": "2026-09-28", "count": 87}, {"date": "2026-10-05", "count": 100}, {"date": "2026-10-12", "count": 287}, {"date": "2026-10-19", "count": 75}, {"date": "2026-10-26", "count": 75}, {"date": "2026-11-02", "count": 85}, {"date": "2026-11-09", "count": 102}, {"date": "2026-11-16", "count": 126}, {"date": "2026-11-23", "count": 114}, {"date": "2026-11-30", "count": 118}, {"date": "2026-12-07", "count": 70}, {"date": "2026-12-14", "count": 83}, {"date": "2026-12-21", "count": 45}], "media_peak": {"date": "2026-11-23", "count": 112}, "social_peak": {"date": "2026-10-12", "count": 287}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 659 件（14週平均 47 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"フェイスネットワーク\" OR \"FaithNetwork\" OR \"GranDuo\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 1,393 件（X（旧Twitter）構成比 81.6%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"フェイスネットワーク\" OR \"FaithNetwork\" OR \"GranDuo\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（548 件） ÷ センチメント判定済みSNS投稿数（1,393 件 ＝ ポジティブ 548 ＋ ニュートラル 797 ＋ ネガティブ 48） × 100 = 39.3%（参考：ネガティブ 48 件 ÷ 1,393 件 = 3.4%。SNS総投稿数は 1,393 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"フェイスネットワーク\" OR \"FaithNetwork\" OR \"GranDuo\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（659 件・32.1%） + SNS投稿（1,393 件・67.9%） = 合計 2,052 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"フェイスネットワーク\" OR \"FaithNetwork\" OR \"GranDuo\""}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -823,7 +836,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -841,7 +854,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

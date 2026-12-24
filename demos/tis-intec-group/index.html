@@ -22,7 +22,8 @@
     --radius: 14px;
     --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
   }
-  * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
   a { color: var(--brand); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -155,6 +156,17 @@
     .kpi-grid { grid-template-columns: 1fr; }
     .topbar-inner { flex-wrap: wrap; }
   }
+
+
+  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
+  .dept-name { font-size: 0.86rem; font-weight: 800; color: var(--brand-dark); margin-bottom: 6px; }
+  .dept-text { margin: 0; font-size: 0.86rem; color: #334155; }
+  .dept-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--brand-dark); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+  .hero-pill-dept { background: rgba(255,255,255,0.26); }
+  .note-small { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
+  @media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -177,20 +189,18 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-meta">
-      <span class="hero-pill">業界：ITサービス・SIer</span>
+      <span class="hero-pill hero-pill-dept">ITサービス・SIer｜広報・PR／経営企画・IR／人事・採用ブランディング部門向け</span>
       <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（直近90日間）</span>
       <span class="hero-pill">データ：Meltwater MCP</span>
     </div>
     <h1>TISインテックグループ メディア＆ソーシャル動向レポート</h1>
-    <p class="hero-lead">新CM「最適なAI」篇や社債ST提携・カスハラ分析など先端DX発信が奏功し、10月26日週にメディア236件・SNS1,956件の同時ピークを記録。</p>
+    <p class="hero-lead">メディア報道 1,662件（最大 10/26週 236件）・SNS言及 4,082件（最大 10/26週 1,956件）。SNS好意度 9.8%、SNS言及の中心はX（旧Twitter）（4,018件）。</p>
   </div>
 </section>
 
 <main class="wrap">
-  
   <div class="section-title">要点（直近90日間の主要KPI・各カードの ⓘ で算出式を表示）</div>
   <section class="kpi-grid" aria-label="主要KPI">
-    
         <article class="kpi-card">
           <div class="kpi-head">
             <span class="kpi-label">メディア報道件数</span>
@@ -198,9 +208,9 @@
           </div>
           <div class="kpi-value">1,662件</div>
           <div class="kpi-sub">推定リーチ 131.1億</div>
-          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出詳細" hidden>
+          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出根拠" hidden>
             <div class="pop-title">メディア報道件数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のオンラインニュース・印刷・放送（news / broadcast）で検索条件に一致した記事・番組の総件数（doc count）。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（13,112,261,657）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のニュース・放送で検索条件に一致した記事・番組の総件数（doc count）＝1,662件。週次バケット14週の合計（1,662件）と一致。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（13,112,261,657）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -210,9 +220,9 @@
           </div>
           <div class="kpi-value">4,082件</div>
           <div class="kpi-sub">総エンゲージメント 58,950</div>
-          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出詳細" hidden>
+          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出根拠" hidden>
             <div class="pop-title">ソーシャル言及数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（58,950件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数＝4,082件。週次バケット14週の合計（4,082件）と一致。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（58,950件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -221,10 +231,10 @@
             <button type="button" class="info-btn" aria-label="ソーシャル好意度の算出方法" aria-expanded="false" data-info-target="pop-2">ⓘ</button>
           </div>
           <div class="kpi-value">9.8%</div>
-          <div class="kpi-sub">ポジ 401 / ネガ 1.2%</div>
-          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出詳細" hidden>
+          <div class="kpi-sub">ポジ 401件 / ネガ 1.2%</div>
+          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出根拠" hidden>
             <div class="pop-title">ソーシャル好意度の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ投稿数（401件）÷ センチメント判定総数（4,082件）× 100 ＝ 9.8%。<br><strong>内訳：</strong>ポジティブ 9.8%（401件）／ニュートラル 89.0%（3,633件）／ネガティブ 1.2%（47件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
+            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ401件 ÷ センチメント判定済み件数（ポジ401＋ニュートラル3,633＋ネガ47＝4,081件）× 100 ＝ 9.8%。<br><strong>内訳：</strong>ポジティブ 9.8%（401件）／ニュートラル 89.0%（3,633件）／ネガティブ 1.2%（47件）。<br><strong>判定対象外：</strong>センチメント判定なし（unknown）1件は分母から除外。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -232,11 +242,11 @@
             <span class="kpi-label">最大話題ピーク週</span>
             <button type="button" class="info-btn" aria-label="最大話題ピーク週の算出方法" aria-expanded="false" data-info-target="pop-3">ⓘ</button>
           </div>
-          <div class="kpi-value">09:00週</div>
-          <div class="kpi-sub">SNS 1,956件（メディア最大：09:00週 236件）</div>
-          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出詳細" hidden>
+          <div class="kpi-value">10/26週</div>
+          <div class="kpi-sub">SNS 1,956件（メディア最大：10/26週 236件）</div>
+          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出根拠" hidden>
             <div class="pop-title">最大話題ピーク週の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）からソーシャル言及数が最大となった週を抽出。最大週は 0:00+09:00週（1,956件、SNS全体の47.9%）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。</div>
+            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）のうち、ソーシャル言及数が最大の週を抽出。最大は 2026/10/26週（1,956件、SNS全体 4,082件の47.9%）。メディア報道の最大週は 2026/10/26週（236件）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。</div>
           </div>
         </article>
   </section>
@@ -247,29 +257,27 @@
     <button type="button" class="tab-btn" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">3. MCP活用＆年明けアクション</button>
   </nav>
 
-  <!-- TAB 1: MEDIA -->
   <section class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media">
     <div class="card">
       <h2>週次メディア報道推移（ニュース・放送）</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/10/26週 236件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-media-trend" role="img" aria-label="週次メディア報道推移チャート"></svg>
         <div class="chart-tooltip" id="tip-media"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>メディア論調（センチメント構成）</h2>
-        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳</p>
+        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳（判定済み 1,645件）</p>
         <div class="sent-bar" aria-label="メディアセンチメント比率">
-          <div class="sent-seg-pos" style="width:2.5%"></div>
-          <div class="sent-seg-neu" style="width:96.4%"></div>
+          <div class="sent-seg-pos" style="width:2.6%"></div>
+          <div class="sent-seg-neu" style="width:97.4%"></div>
           <div class="sent-seg-neg" style="width:0.1%"></div>
         </div>
         <div class="sent-legend">
-          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>2.5%</strong>（42件）</span>
-          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>96.4%</strong>（1,602件）</span>
+          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>2.6%</strong>（42件）</span>
+          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>97.4%</strong>（1,602件）</span>
           <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>0.1%</strong>（1件）</span>
         </div>
         <div style="margin-top:16px">
@@ -277,17 +285,15 @@
           <div class="chips" id="media-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>主要掲載媒体ランキング</h2>
-        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体</p>
+        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体（配信元表記を統一して合算）</p>
         <div class="rank-list" id="media-sources"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>メディア分析の主要インサイト</h2>
-      <ul class="takeaways"><li>10月26日週にメディア236件のピーク。地域企業の社債ST活用拡大に向けた提携や、アグレックスの「カスタマーハラスメント傾向分析サービス」提供開始など、社会課題×金融／AIのニュースがBtoB媒体で広く報じられた。</li><li>メディア報道1,662件のうちネガティブはわずか1件。PR TIMES・BtoBプラットフォーム業界チャネル・みんなの経済新聞を通じた堅実な法人認知形成が進んでいる。</li><li>AI・決済・セキュリティ・地域DXといった成長領域でのソートリーダーシップ記事化がさらなる差別化ポイント。</li></ul>
+      <h2>メディア分析の主要インサイト（広報・PR／経営企画・IR／人事・採用ブランディング部門向け）</h2>
+      <ul class="takeaways"><li>メディア報道は90日間で1,662件、最大ピークは2026/10/26週の236件（報道全体の14.2%）。SNS言及の最大ピークは2026/10/26週の1,956件。</li><li>根拠欄には、JDAとの社債ST提携（複数媒体）、インテリジェント ウェイブの完全子会社化、アグレックスのカスハラ分析サービス、TISIとAWSの記事がある。TISと関係のない記事は除外した。</li><li>報道センチメントはポジティブ 2.6%（42件）／ニュートラル 97.4%（1,602件）／ネガティブ 0.1%（1件）。最も掲載が多かった媒体は「PR TIMES」（129件）。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-media-ev" aria-expanded="false" aria-controls="media-ev-panel">
           <span>根拠と事例を見る（実記事 5件）</span>
@@ -298,17 +304,15 @@
     </div>
   </section>
 
-  <!-- TAB 2: SOCIAL -->
   <section class="tab-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
     <div class="card">
       <h2>週次ソーシャル言及推移</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/10/26週 1,956件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-social-trend" role="img" aria-label="週次ソーシャル言及推移チャート"></svg>
         <div class="chart-tooltip" id="tip-social"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>ソーシャルセンチメント構成</h2>
@@ -328,17 +332,15 @@
           <div class="chips" id="social-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>プラットフォーム別シェア</h2>
         <p class="card-sub">言及数・エンゲージメントの多い主要SNSプラットフォーム</p>
         <div class="rank-list" id="social-platforms"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>広報・マーケティングへの示唆</h2>
-      <ul class="takeaways"><li>SNSでも10月26日週に1,956件のピークを形成。新CM『その願い、ほっとけない。最適なAI』篇の放映告知がInstagram・X双方で安定したエンゲージメントを獲得。</li><li>ポジティブ9.8%・ネガティブ1.2%と堅調。企業ブランドCMの反響だけでなく、エンドクライアント業界（金融・流通・製造）のAI／DX課題トレンドをMeltwaterで先取りし、PoC提案へ活かす運用が効果的。</li></ul>
+      <h2>想定活用部門への示唆（広報・PR／経営企画・IR／人事・採用ブランディング部門向け）</h2>
+      <ul class="takeaways"><li>SNS言及は90日間で4,082件、最大ピークは2026/10/26週の1,956件（SNS全体の47.9%）。X（旧Twitter）が4,018件（98.4%）で最多。</li><li>SNS事例には、新CM放映の告知（公式・出演者事務所）、就活Tier表での評価がある。</li><li>SNSセンチメントはポジティブ 9.8%（401件）／ニュートラル 89.0%（3,633件）／ネガティブ 1.2%（47件）。想定活用部門：広報・PR／経営企画・IR／人事・採用ブランディング部門。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-social-ev" aria-expanded="false" aria-controls="social-ev-panel">
           <span>根拠と事例を見る（実投稿 5件・個人名は匿名化済）</span>
@@ -349,26 +351,34 @@
     </div>
   </section>
 
-  <!-- TAB 3: MCP & ACTION -->
   <section class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
     <div class="card">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">ITサービス・SIer｜広報・PR／経営企画・IR／人事・採用ブランディング部門向け　｜　直近90日間の実データ（メディア最大 2026/10/26週・SNS最大 2026/10/26週）に基づく部門別の活用ポイント</p>
+      <div class="dept-grid">
+        <div class="dept-card"><div class="dept-name">広報・PR部門</div><p class="dept-text">メディア報道は10/26週に最大236件。12月後半はTISIとJDAのデジタル社債（セキュリティトークン）での業務提携、アグレックスのカスタマーハラスメント傾向分析サービス開始、TISIとAWSによる次世代IT基盤の記事などが露出した。</p></div>
+        <div class="dept-card"><div class="dept-name">経営企画・IR部門</div><p class="dept-text">TISIによるインテリジェント ウェイブの完全子会社化（約465億円）に関する報道があり、グループ再編への市場の受け止めを把握する材料になる。</p></div>
+        <div class="dept-card"><div class="dept-name">人事・採用ブランディング部門</div><p class="dept-text">SNS言及は10/26週に最大1,956件。上位語は新CM「その願い、ほっとけない。最適なAI」篇（草彅剛出演、11月1日〜全国放映）関連が中心。就活系アカウントの企業ランキングでの言及も多い。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
       <h2>Meltwater MCP × 生成AI（Claude / ChatGPT）実践プロンプト例</h2>
-      <p class="card-sub">Meltwater MCPを接続したAIにそのまま聞くだけで、最新データに基づく分析・レポート化を数分で実行できます</p>
+      <p class="card-sub">部門別に、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです</p>
       <div class="prompt-grid">
-        
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 1</div>
-        <p class="prompt-text" id="mcp-p-0">TISインテックグループの新CM「最適なAI」篇および直近90日間のAI・決済・ST関連ニュースに対するメディア・SNSの反響を総括して。</p>
+        <div><span class="dept-tag">【広報・PR部向け】</span><div class="prompt-num">MCP活用例 1</div></div>
+        <p class="prompt-text" id="mcp-p-0">直近90日間のTISインテックグループ（TISI、アグレックスなど）に関する報道を、事業提携・サービス開始・M&amp;A・CMに分類し、主要媒体と論調をまとめて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-0">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 2</div>
-        <p class="prompt-text" id="mcp-p-1">国内主要SIer（NTTデータ・野村総研・SCSK・富士通等）とTISインテックグループの直近3ヶ月の「生成AI・DX」文脈でのメディア露出シェアと論調を比較して。</p>
+        <div><span class="dept-tag">【経営企画・IR向け】</span><div class="prompt-num">MCP活用例 2</div></div>
+        <p class="prompt-text" id="mcp-p-1">TISIによるインテリジェント ウェイブ完全子会社化に関する報道とSNS・掲示板の反応を時系列で整理して。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-1">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 3</div>
-        <p class="prompt-text" id="mcp-p-2">2027年Q1のエンタープライズ向けPoC・営業提案に向けて、金融・流通業界の意思決定層がメディアやSNSで注目しているAI導入課題TOP5を抽出して。</p>
+        <div><span class="dept-tag">【人事・採用ブランディング向け】</span><div class="prompt-num">MCP活用例 3</div></div>
+        <p class="prompt-text" id="mcp-p-2">TISインテックグループの新CM「最適なAI」篇に関するSNS投稿の反応と、就活関連投稿での企業評価をまとめて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-2">プロンプトをコピー</button>
       </div>
       </div>
@@ -376,16 +386,18 @@
 
     <div class="card">
       <h2>今後の注目点（2027年Q1に向けた優先ウォッチ項目）</h2>
-      <ul class="takeaways"><li>1月以降のPoC設計・エンドクライアント業界別トレンドのリアルタイム調査活用</li><li>新CM「最適なAI」篇の継続放映に伴う企業認知・採用ブランド（学生・エンジニア層）のSNS反響</li><li>社債ST・カスハラ対策など新規ソリューション発表時の競合比較とメディア獲得効率</li></ul>
+      <ul class="takeaways"><li>インテリジェント ウェイブへの公開買付け（2027年2月2日まで）の報道</li><li>デジタル社債・セキュリティトークン関連の続報</li><li>採用広報シーズンのSNS上の企業イメージ</li></ul>
     </div>
 
     <div class="card">
       <h2>調査方法と出典</h2>
       <table class="method-table">
-        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由でライブ集計）</td></tr>
+        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由で集計）</td></tr>
         <tr><th>集計期間</th><td>2026年9月25日 00:00 〜 2026年12月24日 23:59（JST・直近90日間）</td></tr>
         <tr><th>対象スコープ</th><td>日本市場・ブランド言及（直近90日間）</td></tr>
         <tr><th>検索条件（Boolean）</th><td><span class="code-pill">(&quot;TISインテック&quot; OR &quot;TIS株式会社&quot; OR &quot;TIS Intec&quot; OR (&quot;TIS&quot; AND (&quot;DX&quot; OR &quot;AI&quot; OR &quot;決済&quot; OR &quot;クラウド&quot; OR &quot;システム&quot;)))</span></td></tr>
+        <tr><th>週次の定義</th><td>週次バケットは月曜始まり（JST）。グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」。</td></tr>
+        <tr><th>根拠事例</th><td>根拠欄はブランドとの関連が確認できる実記事・実投稿から選定しています（期間内の話題量上位とは限りません）。</td></tr>
         <tr><th>プライバシー配慮</th><td>ソーシャル投稿事例における個人アカウント名はすべて「一般ユーザー」として匿名化しています。</td></tr>
       </table>
     </div>
@@ -396,8 +408,9 @@
   <div class="wrap">データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</div>
 </footer>
 
-<script id="report-data" type="application/json">{"slug": "tis-intec-group", "company_ja": "TISインテックグループ", "company_en": "TIS INTEC Group", "palette": {"primary": "#005BAC", "dark": "#0B2545", "accent": "#009FE3", "soft": "#EBF4FC", "ink": "#0B2545"}, "media": {"count": 1662, "reach": 13112261657, "sentiment": {"positive": 42, "neutral": 1602, "negative": 1, "unknown": 17}, "sentPct": {"pos": 2.5, "neu": 96.4, "neg": 0.1}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 34}, {"week": "0:00+09:00", "label": "09:00", "count": 148}, {"week": "0:00+09:00", "label": "09:00", "count": 74}, {"week": "0:00+09:00", "label": "09:00", "count": 65}, {"week": "0:00+09:00", "label": "09:00", "count": 53}, {"week": "0:00+09:00", "label": "09:00", "count": 236}, {"week": "0:00+09:00", "label": "09:00", "count": 126}, {"week": "0:00+09:00", "label": "09:00", "count": 122}, {"week": "0:00+09:00", "label": "09:00", "count": 158}, {"week": "0:00+09:00", "label": "09:00", "count": 149}, {"week": "0:00+09:00", "label": "09:00", "count": 115}, {"week": "0:00+09:00", "label": "09:00", "count": 165}, {"week": "0:00+09:00", "label": "09:00", "count": 149}, {"week": "0:00+09:00", "label": "09:00", "count": 68}], "sources": [{"name": "みんなの経済新聞ネットワーク", "count": 100, "reach": 234145348}, {"name": "BtoBプラットフォーム 業界チャネル", "count": 86, "reach": 10161134}, {"name": "PR TIMES - Powered by Dow Jones", "count": 80, "reach": 145763729}, {"name": "産経新聞ニュース", "count": 54, "reach": 587194521}, {"name": "Excite エキサイト", "count": 53, "reach": 174689685}, {"name": "iza：イザ！", "count": 52, "reach": 171296324}, {"name": "Infoseekニュース", "count": 49, "reach": 118129729}, {"name": "PR TIMES", "count": 49, "reach": 1434817846}], "keyphrases": [{"phrase": "サービス", "count": 679}, {"phrase": "提供開始", "count": 354}, {"phrase": "ai活用", "count": 262}, {"phrase": "システム", "count": 216}, {"phrase": "利用者", "count": 174}, {"phrase": "業務プロセス", "count": 174}, {"phrase": "itサービス", "count": 170}, {"phrase": "データ", "count": 165}], "evidence": [{"title": "TISIとJDA、地域企業の社債ST活用拡大へ提携。2027年12月の発行目指す", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "年間12件・100億円規模のST発行を目標に\n\nTISインテックグループのTISIとジャパンデジタルアセット（JDA）が、地域企業の資金調達を支援するため、業務提携契約を締結したと12月21日に発表した。両社は、セキュリティトークン（ST）を活用した社債（以下、社債ST）の普及に取り組む。 両社は、…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/6390f1dce1200db6db851338b88613c10045452d"}, {"title": "地元企業の資金調達を支援、不動産を裏付けにした債券で", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "TISIとジャパンデジタルアセット（JDA）は12月21日、地域企業がデジタル社債で資金を調達できるよう支援するため、業務提携契約を結んだと発表した。 両社は2027年12月の発行を目指す。 社債は不動産を裏付けとし、ブロックチェーン上で権利を管理するセキュリティ・トークン（ST）として発行する。…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/833370fb952b13a8074af7bb5f93d43165a1d2b8"}, {"title": "アグレックス、カスハラ対策義務化に対応する「カスタマーハラスメント傾向分析サービス」を提供開始", "source": "TBS NEWS DIG", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "TISインテックグループ\n\nTISインテックグループ ～応対記録を分析したレポートを最短2週間で提供し、実態把握を起点に企業のカスハラ対策を支援～\n\nTISインテックグループの株式会社アグレックス（本社：東京都新宿区、代表取締役社長：柳井 城作、以下：アグレックス）は、コンタクトセンターなどの顧客対…", "reach": 31193490, "url": "https://newsdig.tbs.co.jp/articles/prtimes/3175452?display=1"}, {"title": "TISIとJDA、地域企業の社債セキュリティトークン活用拡大に向けた業務提携契約を締結", "source": "TBS NEWS DIG", "date": "2026/12/21", "sentiment": "neutral", "excerpt": "TISインテックグループ\n\nTISインテックグループ ～地域企業の新たな資金調達の選択肢として、2027年12月の社債STの発行を目指す～\n\nTISインテックグループのTISI株式会社（本社：東京都新宿区、代表取締役 社長執行役員：岡本 安史、以下：TISI）とジャパンデジタルアセット株式会社（本社…", "reach": 31193490, "url": "https://newsdig.tbs.co.jp/articles/prtimes/3172224?display=1"}, {"title": "TISI、インテリジェント ウェイブを465億円で完全子会社化へ 大日本印刷は応募せず", "source": "Yahoo!ニュース Japan", "date": "2026/12/15", "sentiment": "neutral", "excerpt": "TISI（旧TIS）は12月15日、東証プライム上場のインテリジェント ウェイブに対する公開買付けを16日に始めると発表した。1株3,623円で、買付総額は約465億円。完全子会社化して非公開化する。50.73％を持つ親会社の大日本印刷は応募せず、同社の自己株式取得に応じて全株を売却する。\n\nTIS…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/a4e8ecc9735f5cd644919a6679beff01ce922852"}]}, "social": {"count": 4082, "engagement": 58950, "reach": 49860829, "sentiment": {"positive": 401, "neutral": 3633, "negative": 47, "unknown": 1}, "sentPct": {"pos": 9.8, "neu": 89.0, "neg": 1.2}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 13}, {"week": "0:00+09:00", "label": "09:00", "count": 515}, {"week": "0:00+09:00", "label": "09:00", "count": 106}, {"week": "0:00+09:00", "label": "09:00", "count": 138}, {"week": "0:00+09:00", "label": "09:00", "count": 142}, {"week": "0:00+09:00", "label": "09:00", "count": 1956}, {"week": "0:00+09:00", "label": "09:00", "count": 261}, {"week": "0:00+09:00", "label": "09:00", "count": 116}, {"week": "0:00+09:00", "label": "09:00", "count": 75}, {"week": "0:00+09:00", "label": "09:00", "count": 107}, {"week": "0:00+09:00", "label": "09:00", "count": 47}, {"week": "0:00+09:00", "label": "09:00", "count": 85}, {"week": "0:00+09:00", "label": "09:00", "count": 442}, {"week": "0:00+09:00", "label": "09:00", "count": 79}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 4018, "engagement": 48808}, {"key": "youtube", "name": "YouTube", "count": 28, "engagement": 65}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 20, "engagement": 0}, {"key": "instagram", "name": "Instagram", "count": 7, "engagement": 10074}, {"key": "social_blogs", "name": "ブログ", "count": 6, "engagement": 0}, {"key": "bluesky", "name": "Bluesky", "count": 3, "engagement": 3}], "keyphrases": [{"phrase": "新cm", "count": 1323}, {"phrase": "チェック", "count": 1031}, {"phrase": "全国放映スタート", "count": 1007}, {"phrase": "放映決定", "count": 1007}, {"phrase": "吉村さん", "count": 796}, {"phrase": "放映開始", "count": 785}, {"phrase": "お待ち", "count": 781}, {"phrase": "クライアント", "count": 781}], "evidence": [{"platform": "Instagram", "author": "一般ユーザー", "date": "2026/10/28", "sentiment": "neutral", "engagement": 9796, "excerpt": "TISインテックグループの新CM 「その願い、ほっとけない。最適なAI」篇 放映決定✨ 11月1日（日）より全国放映スタート！ 皆さま、ぜひチェックしてみてください！ 🔗http ://youtu.be/42VTGyOvWqY #草彅剛 #新しい地図", "url": "https://www.instagram.com/p/DfBUJ8mJ3rS/"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/12/16", "sentiment": "negative", "engagement": 5508, "excerpt": "QT @ tudy_ju t2020: 完全に氷河期2で終わった しかもAI失業なら下がり続けたまま二度と回復しない可能性あるわけで… http ://t.co/zK7igrVrhx ; 【2026年冬】 就職氷河期に突入！？ 採用減・募集見送り企業 完全版 【27卒予定・内定／26年比】 クボタ 大卒院卒 179人減…", "url": "https://x.com/electlone/status/2133186073757118571"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/28", "sentiment": "neutral", "engagement": 3453, "excerpt": "／ 新CM放映決定📺✨ ＼ 11月1日(日)より #TISインテックグループ 新CM放映がスタートします🌈 ある日クライアントを訪問するTISインテックグループの部長 #草彅剛 さん。 食堂で会った部下の #吉村界人 さんは、クライアントの現場でAIを使った課題解決に取り組むAIエンジニアです🤖 2人が一緒にランチをし…", "url": "https://x.com/tisintecgroup/status/2115264789597630732"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/12", "sentiment": "neutral", "engagement": 2345, "excerpt": "QT @ tudy_ju t2020: 【2026年版】 入社難易度のわりに「待遇が良すぎる」企業Tier完全版 【SSS】入社難易度との比較で特に有力 三菱HCキャピタル、三井住友ファイナンス＆リース、電源開発 【SS】同程度の難易度なら優先して検討したい 東京センチュリー、芙蓉総合リース、オリックス、みずほリース、…", "url": "https://x.com/study_just2020/status/2109479599902187728"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/12/16", "sentiment": "neutral", "engagement": 2255, "excerpt": "QT @ tudy_ju t2020: 【2026年冬】 就職氷河期に突入！？ 採用減・募集見送り企業 完全版 【27卒予定・内定／26年比】 クボタ 大卒院卒 179人減 三菱電機 210人減 JR東海 163人減 パナソニックグループ 約200人減 マツダ 技術・事務 52人減 日鉄ソリューションズ 42人減 日本…", "url": "https://x.com/study_just2020/status/2133122989386576290"}]}}</script>
+<script id="report-data" type="application/json">{"slug": "tis-intec-group", "company_ja": "TISインテックグループ", "company_en": "TIS INTEC Group", "palette": {"primary": "#005BAC", "dark": "#0B2545", "accent": "#009FE3", "soft": "#EBF4FC", "ink": "#0B2545"}, "media": {"count": 1662, "reach": 13112261657, "sentiment": {"positive": 42, "neutral": 1602, "negative": 1, "unknown": 17}, "sentimentDenominator": 1645, "sentPct": {"pos": 2.6, "neu": 97.4, "neg": 0.1}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 34}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 148}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 74}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 65}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 53}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 236}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 126}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 122}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 158}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 149}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 115}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 165}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 149}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 68}], "sources": [{"name": "PR TIMES", "count": 129, "reach": 1580581575}, {"name": "みんなの経済新聞ネットワーク", "count": 100, "reach": 234145348}, {"name": "BtoBプラットフォーム 業界チャネル", "count": 86, "reach": 10161134}, {"name": "産経新聞ニュース", "count": 54, "reach": 587194521}, {"name": "Excite エキサイト", "count": 53, "reach": 174689685}, {"name": "iza：イザ！", "count": 52, "reach": 171296324}, {"name": "Infoseekニュース", "count": 49, "reach": 118129729}, {"name": "@DIME", "count": 47, "reach": 76765030}], "keyphrases": [{"phrase": "提供開始", "count": 354}, {"phrase": "ai活用", "count": 262}, {"phrase": "システム", "count": 216}, {"phrase": "業務プロセス", "count": 174}, {"phrase": "itサービス", "count": 170}, {"phrase": "業務効率", "count": 165}, {"phrase": "社会課題", "count": 158}], "evidence": [{"title": "TISIとJDA、地域企業の社債ST活用拡大へ提携。2027年12月の発行目指す", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "TISインテックグループのTISIとジャパンデジタルアセット（JDA）は、地域企業の資金調達を支援するため、セキュリティトークンを活用した社債の普及に向けて業務提携した。両社は不動産を裏付けとする仕組みを設計し、TISIのデジタル証券プラットフォーム「STLINK」などを活用して、2027年12月の発行を目指す。地域企業や中小規模プロジェ…", "url": "https://news.yahoo.co.jp/articles/6390f1dce1200db6db851338b88613c10045452d"}, {"title": "TISIとJDA、地域企業の社債セキュリティトークン活用拡大に向けた業務提携契約を締結", "source": "TBS NEWS DIG", "date": "2026/12/21", "sentiment": "neutral", "excerpt": "TISI株式会社とジャパンデジタルアセット（JDA）は、地域企業の資金調達手段を広げるため、セキュリティトークン社債（社債ST）の発行・普及に向けた業務提携を締結した。TISIはデジタル証券プラットフォーム「STLINK」と金融機関向けシステムの知見を生かして基盤を整備し、JDAは不動産証券化やファンド組成の知見を生かして仕組みを設計する…", "url": "https://newsdig.tbs.co.jp/articles/prtimes/3172224?display=1"}, {"title": "TISI、インテリジェント ウェイブを465億円で完全子会社化へ 大日本印刷は応募せず", "source": "Yahoo!ニュース Japan", "date": "2026/12/15", "sentiment": "neutral", "excerpt": "TISI（旧TIS）は、インテリジェント ウェイブを完全子会社化して非公開化するため、12月16日に公開買付けを開始すると発表した。買付価格は1株3,623円、総額は約465億円で、期間は2027年2月2日まで。大日本印刷は保有する50.73％の株式を公開買付けに応募せず、非公開化後に自己株式取得へ全株を売却する。TISIは同社の決済関連…", "url": "https://news.yahoo.co.jp/articles/a4e8ecc9735f5cd644919a6679beff01ce922852"}, {"title": "アグレックス、カスハラ対策義務化に対応する「カスタマーハラスメント傾向分析サービス」を提供開始", "source": "TBS NEWS DIG", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "TISインテックグループのアグレックスは、顧客対応記録からカスタマーハラスメントの実態や傾向を分析するサービスを2026年12月22日に開始する。テキストマイニングツール「VextMiner」を使い、課題をまとめたレポートをデータ受領後最短2週間で提供し、予防・防止策の立案も支援する。料金は1レポート50万円から（税抜き）。年間20社への…", "url": "https://newsdig.tbs.co.jp/articles/prtimes/3175452?display=1"}, {"title": "レガシー移行からAI時代のセキュリティまで TISIとAWSが築く次世代IT基盤", "source": "ITmediaビジネスオンライン", "date": "2026/12/16", "sentiment": "neutral", "excerpt": "TISとインテックの合併で発足したTISIは、AWSの最上位パートナーとして700件超の導入実績を持ち、金融・製造業の基幹系で培った知見を生かして、レガシーやVMware環境の移行から運用まで一貫して支援する。厳格なセキュリティ基準に対応し、AWSやサードパーティー製品を組み合わせた対策に加え、生成AIを安全に業務活用する環境づくりにも取…", "url": "https://www.itmedia.co.jp/enterprise/articles/2612/16/news001.html"}], "peak": {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 236}}, "social": {"count": 4082, "engagement": 58950, "reach": 49860829, "sentiment": {"positive": 401, "neutral": 3633, "negative": 47, "unknown": 1}, "sentimentDenominator": 4081, "sentPct": {"pos": 9.8, "neu": 89.0, "neg": 1.2}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 13}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 515}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 106}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 138}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 142}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 1956}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 261}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 116}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 75}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 107}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 47}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 85}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 442}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 79}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 4018, "engagement": 48808}, {"key": "youtube", "name": "YouTube", "count": 28, "engagement": 65}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 20, "engagement": 0}, {"key": "instagram", "name": "Instagram", "count": 7, "engagement": 10074}, {"key": "social_blogs", "name": "ブログ", "count": 6, "engagement": 0}, {"key": "bluesky", "name": "Bluesky", "count": 3, "engagement": 3}], "keyphrases": [{"phrase": "新cm", "count": 1323}, {"phrase": "全国放映スタート", "count": 1007}, {"phrase": "放映決定", "count": 1007}, {"phrase": "吉村さん", "count": 796}, {"phrase": "放映開始", "count": 785}, {"phrase": "クライアント", "count": 781}, {"phrase": "aiエンジニア", "count": 780}, {"phrase": "草彅さん", "count": 780}], "evidence": [{"platform": "Instagram", "author": "一般ユーザー", "date": "2026/10/28", "sentiment": "neutral", "engagement": 9796, "excerpt": "TISインテックグループの新CM 「その願い、ほっとけない。最適なAI」篇 放映決定✨ 11月1日（日）より全国放映スタート！ 皆さま、ぜひチェックしてみてください！ 🔗 #草彅剛 #新しい地図", "url": "https://www.instagram.com/p/DfBUJ8mJ3rS/"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/28", "sentiment": "neutral", "engagement": 5659, "excerpt": "TISインテックグループの新CM 「その願い、ほっとけない。最適なAI」篇 放映決定✨ 11月1日（日）より全国放映スタート！ 皆さま、ぜひチェックしてみてください！ 🔗 #草彅剛 #新しい地図", "url": "https://x.com/atarashiichizu/status/2115262596953915392"}, {"platform": "X（旧Twitter）", "author": "TISインテックグループ公式アカウント", "date": "2026/10/28", "sentiment": "neutral", "engagement": 3453, "excerpt": "／ 新CM放映決定📺✨ ＼ 11月1日(日)より #TISインテックグループ 新CM放映がスタートします🌈 ある日クライアントを訪問するTISインテックグループの部長 #草彅剛 さん。 食堂で会った部下の #吉村界人 さんは、クライアントの現場でAIを使った課題解決に取り組むAIエンジニアです🤖 2人が一緒にランチをしていると、どうやら草彅さんが箸で豆をうま…", "url": "https://x.com/tisintecgroup/status/2115264789597630732"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/12", "sentiment": "neutral", "engagement": 2345, "excerpt": "投稿は、待遇と入社難易度を比較した2026年版企業Tier表を紹介し、TISI（旧TIS・インテック）を待遇面で「S+」、入社難易度で「A+」に位置づけている。表では、S+を「難関だが待遇との釣り合いが良い」、A+を「難関」と説明。ランキングの参考資料として大学通信オンライン、東洋経済オンラインなどを挙げている。", "url": "https://x.com/study_just2020/status/2109479599902187728"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/01", "sentiment": "neutral", "engagement": 1521, "excerpt": "個人的SIer Tier表 SS：データ／チュア／IBM S：NRI／日立／CTC／電通総研 A：富士通／NEC／NSOL／農中システム／オリックスシステム B：JSOL／日本総研／MUIT／ドコモソリューションズ C：SCSK／TIS／BIPROGY 異論大歓迎です笑 #28卒 #28卒と繋がりたい", "url": "https://x.com/sierfy25xxx/status/2105639365418569893"}], "peak": {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 1956}}}<\/script>
 <script>
+
 (function() {
   const DATA = JSON.parse(document.getElementById("report-data").textContent);
 
@@ -499,7 +512,7 @@
         const idx = Number(c.getAttribute("data-idx"));
         const p = pts[idx];
         const share = total > 0 ? ((p.d.count / total) * 100).toFixed(1) : "0.0";
-        tip.innerHTML = esc(p.d.week) + "週：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
+        tip.innerHTML = esc(p.d.weekLabel) + "：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
         const rect = svg.getBoundingClientRect();
         const leftPct = p.x / W;
         const leftPx = Math.min(Math.max(leftPct * rect.width - 70, 8), Math.max(8, rect.width - 210));
@@ -620,6 +633,7 @@
     });
   });
 })();
-</script>
+
+<\/script>
 </body>
 </html>

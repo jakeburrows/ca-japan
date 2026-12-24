@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>日本酒・発酵食品・飲料（八海山）</span>
+      <span>日本酒・発酵食品・飲料（八海山）｜ブランドマーケ／広報・PR／販促・海外・観光部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">1,465<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-11-30（217 件）</div>
+      <div class="kpi-note">ピーク週：2026/11/30（217 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">7,604<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（89.7%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">47.1<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 3,580 件 / ネガティブ 1.3%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">9,069<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 16.2% ／ Social 83.8%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 1,465 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 1,465 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:14.2%;background:var(--pos)" title="ポジティブ 14.2%"></span>
           <span style="width:85.8%;background:var(--neu)" title="ニュートラル 85.8%"></span>
@@ -344,10 +350,10 @@ html, body {
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 1,465 件のオンライン報道を確認。最大ピークは 2026-11-30 週の 217 件（週平均 105 件の約 2.1 倍）でした。</li>
-<li>主要掲載媒体のトップは「Note」（72 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 14.2%（208 件）・ニュートラル 85.8%・ネガティブ 0.0%（0 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 1,465 件。最大ピークは 2026/11/30週の 217 件で、「そばも地酒も半額【藍屋】『半額クーポンキャンペーン』12/3より開催。『作』『八海山』など地酒5種」（12/3）や、「ドジャース専属カメラマン、日本訪問を報告 滞在したのは日本有数の酒蔵」（12/5）など、飲食チェーンでの露出や酒蔵訪問の記事が重なりました。</li>
+<li>主要掲載媒体は「Note」（72 件）、「みんなの経済新聞ネットワーク」（70 件）、「Excite エキサイト」（43 件）。ブランド施策では「八海山×ユナイテッドアローズ、伝統の酒造り、装いは新しく、新ユニフォーム」（10/1）、「ドジャース公式日本酒『八海山』がMLB日本人選手を応援！10球団のロゴ入り限定ボトルを発売」（10/23）、「『八海山』の酒粕と枝豆がお好み焼きに」（10/19）などが報じられています。</li>
+<li>報道センチメントはポジティブ 14.2%（208 件）・ニュートラル 85.8%（1,257 件）・ネガティブ 0.0%（0 件）。なお「八海山ロープウェー」「八海山」紅葉特集など同名の山・観光地の記事も含まれるため、広報・PR部門は酒造・商品の文脈と観光の文脈を分けて評価するのが適切です。</li>
+</ul>
       </div>
     </div>
 
@@ -400,18 +406,11 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">ご用意</span>
-<span class="tag">ご利用</span>
-<span class="tag">ご提供</span>
-<span class="tag">日本酒</span>
+          <span class="tag">日本酒</span>
 <span class="tag">飲食店</span>
-<span class="tag">ご予約</span>
-<span class="tag">新潟県</span>
 <span class="tag">数量限定</span>
-<span class="tag">ご堪能</span>
-<span class="tag">対象期間</span>
         </div>
       </div>
     </div>
@@ -424,48 +423,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-01 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/10/01 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">八海山×ユナイテッドアローズ、伝統の酒造り、装いは新しく、新ユニフォーム</div>
-              <p class="doc-excerpt">八海醸造株式会社グループは、ユナイテッドアローズの「ID UNITED ARROWS」と協力し、製造所や各拠点で着用する新ユニフォームを制作した。約2年かけて試作・改良し、ブルゾン、パンツ、ポロシャツの3種類に、酒造りや蒸留の現場に必要な機能性と洗練されたデザインを取り入れた。魚沼の里を訪れる一般客にも蔵人の姿が見えることから、親しみや好感を持たれる装いも目指した。両社は2025年に日本酒ブランド「唎酒 Rishu」のコラボ酒を共同開発</p>
+              <p class="doc-excerpt">八海醸造株式会社グループは、ユナイテッドアローズの「ID UNITED ARROWS」と協力し、製造所や各拠点で着用する新ユニフォームを制作した。約2年かけて試作・改良し、ブルゾン、パンツ、ポロシャツの3種類に、酒造りや蒸留の現場に必要な機能性と洗練されたデザインを取り入れた。魚沼の里を訪れる一般客にも蔵人の姿が見えることから、親しみや好感を持たれる装いも目指した。両社は2025年に日本酒ブラ…</p>
               <a class="doc-link" href="https://article.yahoo.co.jp/detail/3b7ae025390cb7d9aef5227b383b9df8228fce23" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-19 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="doc-meta">2026/10/23 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
+              </div>
+              <div class="doc-title">ドジャース公式日本酒「八海山」がMLB日本人選手を応援！10球団のロゴ入り限定ボトルを発売</div>
+              <p class="doc-excerpt">八海醸造株式会社グループは2026年11月中旬から、MLBでプレーした日本人選手の所属球団ロゴを配した「特別本醸造 八海山 MLB日本人選手応援ボトル」全10種類を数量限定で発売する。720ml、税込1,540円で、酒販店や百貨店、スーパー、公式オンラインストアなどで販売予定。商品は2026年シーズンの選手たちの健闘と挑戦をたたえる企画で、すっきり淡麗な味わいが特徴。八海醸造は2025年にロサ…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/1b2a91bf9014d7589d99c0e3ac5557efe1a11983" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/10/23 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">【八海山が大リーグ日本人選手を応援】10球団の限定ボトル発売</div>
+              <p class="doc-excerpt">八海醸造グループは、MLBでプレーした日本人選手を応援する「特別本醸造 八海山 MLB日本人選手応援ボトル」を11月中旬から全国で数量限定発売する。日本人選手が所属する10球団のロゴを配した全10種類で、720ml、税込1,540円。全国の酒販店や百貨店、スーパー、公式オンラインストアなどで販売する。対象商品を税込1,650円以上購入すると賞品が当たるキャンペーンも、2027年1月15日まで実…</p>
+              <a class="doc-link" href="https://article.yahoo.co.jp/detail/650e04a67cc3d36aac1424e7da6169123dc6b159" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/10/19 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">「八海山」の酒粕と枝豆がお好み焼きに 63チームの頂点に立った新潟中央高のレシピを商品化 10月31日まで販売</div>
               <p class="doc-excerpt">新潟中央高校2年生が考案し、「お好み焼甲子園」で63チームの頂点に立ったレシピが商品化されました。八海山の酒粕や枝豆を使い、「酒とおつまみを一緒に楽しめる」地産地消のお好み焼きです。県内のウオロク（一部店舗を除く）で10月31日まで販売されています。</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/821fd2db05e3b15466bbc7c03b87d62e28dd0867" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-03 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
-              </div>
-              <div class="doc-title">「シャンパンと並ぶ世界の乾杯酒に」 awa酒協会、10周年記念式典盛大に</div>
-              <p class="doc-excerpt">awa酒協会は設立10周年記念式典を都内で開き、加盟34蔵が200人超にスパークリング日本酒を振る舞った。永井則吉理事長は、awa酒をシャンパンと並ぶ世界の乾杯酒にする目標を掲げ、品質向上と普及への取り組みを語った。G20大阪サミットやG7広島サミットで乾杯酒に採用され、加盟蔵の八海醸造も協会の一員。協会は厳格な品質基準と第三者機関の検査を通じて認定・普及を進めている。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/515422ffd08ec87206ff6c1565d3d4f32c1ce4c8" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-21 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="doc-meta">2026/12/05 · Yahoo!ニュース Japan · リーチ 125,448,306</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">【そろそろ紅葉の見頃!】ロープウェイで登れるスリル満点の岩峰ルート「八海山」＜新潟県・南魚沼市＞</div>
-              <p class="doc-excerpt">新潟県南魚沼市の八海山は標高1,778m、8つの岩峰からなる「八ツ峰」で、越後三山の一つとして知られる。紅葉期が登山のハイシーズンで、六日町八海山スキー場のロープウェイを使えば山頂駅まで一気に登れる。展望台や女人堂への約2〜2時間半の散策から、千本檜小屋往復約4時間、八ツ峰を越えて入道岳を目指す約6時間の上級者向けコースまで楽しめる。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/48ad6d6a7ee82617be865aeadaca772bb33f81dd" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-21 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              <div class="doc-title">山頂を目指さない秘境へ。新潟「裏巻機渓谷」の秋色回廊トレッキング</div>
-              <p class="doc-excerpt">新潟県南魚沼市の巻機山北麓にある裏巻機渓谷は、山頂を目指さずに大岩壁や澄んだ渓流の絶景を楽しめるトレッキングコース。五十沢キャンプ場で受付し、入場料500円を支払って登山口へ向かいます。滝や階段、ハシゴ、八海山の眺望など変化に富み、エメラルドグリーンの水面や奇岩も見どころです。紅葉の見頃は10月下旬から11月上旬で、色づくカエデやブナと岩肌の対比が楽しめます。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/58f36e8c6c6a1b469c92cfd04f1f9b0d914835b1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">ドジャース専属カメラマン、日本訪問を報告 滞在したのは日本有数の酒蔵</div>
+              <p class="doc-excerpt">ドジャースの専属カメラマン、ジョン・スーフー氏が5日までにインスタグラムを更新。日本を訪れていたことを報告した。 投稿では「スーフー・スクラップブック」と題し、「ニイガタを訪問中。ありがとう、ハッカイサン」というタイトルとともに、冠雪の山々や秋深まる山里、紅葉する木々などの写真を掲載した。 最初に上げた1枚には、日本各地を代表する酒だるが並んだ。中心は、新潟を代表する名酒「…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/5cc971d4511be7db6859a04c70af47bea9c93411" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +475,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-11-09 週（1,464 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/11/09週（1,464 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +483,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 7,604 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 7,604 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:47.1%;background:var(--pos)" title="ポジティブ 47.1%"></span>
           <span style="width:51.6%;background:var(--neu)" title="ニュートラル 51.6%"></span>
@@ -497,7 +496,8 @@ html, body {
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSポジティブ比率47.1%・ネガティブ1.3%という突出した好意度を誇り、ユナイテッドアローズとの新ユニフォーム協業報道や著名人・生活者の晩酌投稿など、伝統とモダンさが両立したブランド愛着が形成されています。年末年始の贈答・飲用ピークから春の新酒シーズンにかけて、日本酒・あまさけ・魚沼の里それぞれのファン層を可視化することで国内外のブランディングに活かせます。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 7,604 件。最多は 2026/11/09週の 1,464 件で、タレントの佐藤二朗さんがコンビニで八海山を手にした際の店員との会話を紹介した投稿（11/13、エンゲージメント約1.7万）や、「本当にうまい地酒47都道府県」で八海山を挙げた投稿（11/12）が拡散した週です。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSでは「日本酒」「八海山」「味わい」に加え、森伊蔵・獺祭など他の銘柄との比較も見られます。ポジティブ比率は 47.1%（3,580 件）と高く、飲食店での飲用体験や地酒ランキングでの定番評価が中心です。ブランドマーケ部門は年末年始の贈答・乾杯需要に向け、飲用シーン（刺身、鍋、贈答）ごとの語られ方を把握するのが有効です。</p>
       </div>
     </div>
 
@@ -527,7 +527,7 @@ html, body {
           <div class="hbar-val">62 件 (0.8%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">45 件 (0.6%)</div>
         </div>
@@ -537,12 +537,12 @@ html, body {
           <div class="hbar-val">45 件 (0.6%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">social_reviews</div>
+          <div class="hbar-label">レビューサイト</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">15 件 (0.2%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">little_red_book</div>
+          <div class="hbar-label">RED（小紅書）</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">9 件 (0.1%)</div>
         </div>
@@ -550,14 +550,11 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">日本酒</span>
-<span class="tag">同世代</span>
 <span class="tag">女性店員さん</span>
-<span class="tag">: コンビニ</span>
 <span class="tag">八海山</span>
-<span class="tag">カッコ</span>
 <span class="tag">森伊蔵</span>
 <span class="tag">三芳菊</span>
 <span class="tag">赤霧島</span>
@@ -576,48 +573,43 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-13 · X（旧Twitter） · 一般ユーザー · ENG 16,897</span>
+                <span class="doc-meta">2026/11/13 · X（旧Twitter） · 一般ユーザー · ENG 16,897</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
               <p class="doc-excerpt">佐藤二朗さんがコンビニで八海山を見た女性店員と酒の話を交わした。店員は前日に「界」を刺身と楽しみ、佐藤さんは今夜、八海山をセコガニに合わせる予定だという。晩酌を楽しみにする、和やかなやりとりを綴った投稿。</p>
               <a class="doc-link" href="https://x.com/actor_satojiro/status/2121119819424817468" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-12 · X（旧Twitter） · 一般ユーザー · ENG 7,901</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
+                <span class="doc-meta">2026/11/12 · X（旧Twitter） · 一般ユーザー · ENG 7,901</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
               </div>
-              
               <p class="doc-excerpt">きよは、47都道府県の本当にうまい地酒を紹介し、八海山（新潟）を「酒好きの定番」として挙げています。</p>
               <a class="doc-link" href="https://x.com/kiyo_money28/status/2120713206096388535" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-12 · X（旧Twitter） · 一般ユーザー · ENG 7,177</span>
+                <span class="doc-meta">2026/12/10 · X（旧Twitter） · 一般ユーザー · ENG 1,288</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">日本各地の「飲めたら自慢の特別な1本」と「今日買える1本」を、筆者の独断で都道府県ごとに紹介。新潟は鶴齢（〆張鶴）、福井は黒龍 石田屋（梵）など、各地の銘柄を挙げています。八海山は「誰に渡しても外さない」定番として触れられています。地元ならではのおすすめがあれば教えてほしいと呼びかけています。</p>
-              <a class="doc-link" href="https://x.com/kiyo_money28/status/2120713207535087776" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-11-12 · X（旧Twitter） · 一般ユーザー · ENG 4,089</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
-              </div>
-              
-              <p class="doc-excerpt">新潟県内の酒を飲み比べた投稿者は、北雪を「衝撃的なおいしさ」で新潟一番の酒と評価し、正月には北雪YK35を父親と飲むという。北雪の上位銘柄は新潟県民が奮発して飲みたがる一方、八海山は日常の定番酒として挙げられている。</p>
-              <a class="doc-link" href="https://x.com/makoto_les_paul/status/2120847426307408124" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-12-10 · X（旧Twitter） · 一般ユーザー · ENG 1,288</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              
-              <p class="doc-excerpt">酒のディアーズによると、八海醸造株式会社の八海山の原酒は、ほぼ神奈川県限定で販売されており、販売してよいか確認したところ許可されたとのことです。 https://t.co/SBuJ7ixEY0</p>
+              <p class="doc-excerpt">酒のディアーズによると、八海醸造株式会社の八海山の原酒は、ほぼ神奈川県限定で販売されており、販売してよいか確認したところ許可されたとのことです。</p>
               <a class="doc-link" href="https://x.com/dears0601/status/2130948172319281266" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/19 · Instagram · 一般ユーザー · ENG 1,148</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
+              </div>
+              <p class="doc-excerpt">大船駅徒歩1分の蕎麦酒場「くげ庵」で、新潟のへぎそばや炭火焼き厚切り牛タン、つくね、前菜7点盛りなどを満喫。新潟の日本酒「八海山」（990円）や越乃寒梅と料理を楽しめる店として紹介しています。</p>
+              <a class="doc-link" href="https://www.instagram.com/reel/Df7C9CzxENc/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/12 · X（旧Twitter） · 一般ユーザー · ENG 7,892</span>
+                <span class="pill" style="color:#166534;background:#DCFCE7">ポジティブ</span>
+              </div>
+              <p class="doc-excerpt">きよさんは、47都道府県の「本当にうまい地酒」を紹介。八海醸造の「八海山」は、新潟の酒好き定番として黒龍（福井）と並べられている。</p>
+              <a class="doc-link" href="https://x.com/kiyo_money28/status/2120713206096388535" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
     </div>
@@ -631,41 +623,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="過去90日間で「八海山」のSNSポジティブ投稿（47.1%）を生み出している主な飲用シーン（贈答・外食・家飲み・あまさけ等）と共起キーワードを整理して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【ブランドマーケ向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="八海醸造の「八海山」について、過去90日間の国内SNSでの飲用シーン（食事との相性、贈答、乾杯）と評価表現を整理し、獺祭・久保田など他の日本酒との比較も教えて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">過去90日間で「八海山」のSNSポジティブ投稿（47.1%）を生み出している主な飲用シーン（贈答・外食・家飲み・あまさけ等）と共起キーワードを整理して。</p>
+          <p class="prompt-text">八海醸造の「八海山」について、過去90日間の国内SNSでの飲用シーン（食事との相性、贈答、乾杯）と評価表現を整理し、獺祭・久保田など他の日本酒との比較も教えて。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="ユナイテッドアローズとの協業などライフスタイル領域でのPR施策が、従来の日本酒ファン以外の層にどれだけ波及したかメディア・SNS双方で分析して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【広報・PR部向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="八海醸造・八海山の国内報道のうち、商品・酒造り・コラボレーションに関するものと、山やロープウェーなど観光に関するものを分けて件数と代表記事を示して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">ユナイテッドアローズとの協業などライフスタイル領域でのPR施策が、従来の日本酒ファン以外の層にどれだけ波及したかメディア・SNS双方で分析して。</p>
+          <p class="prompt-text">八海醸造・八海山の国内報道のうち、商品・酒造り・コラボレーションに関するものと、山やロープウェーなど観光に関するものを分けて件数と代表記事を示して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="他の有力日本酒ブランドと比較したとき、八海醸造が国内および海外（インバウンド含む）で高く評価されている独自価値と今後の伸びしろを提案して。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【販促・海外／観光向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="ドジャース公式日本酒としての八海山やMLB日本人選手応援ボトル、飲食チェーンでの取り扱いに関する国内報道・SNSの反応を整理して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">他の有力日本酒ブランドと比較したとき、八海醸造が国内および海外（インバウンド含む）で高く評価されている独自価値と今後の伸びしろを提案して。</p>
+          <p class="prompt-text">ドジャース公式日本酒としての八海山やMLB日本人選手応援ボトル、飲食チェーンでの取り扱いに関する国内報道・SNSの反応を整理して。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">日本酒・発酵食品・飲料（八海山）の直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">ブランドマーケティング部門</div>
+          <p>ユナイテッドアローズとのユニフォーム協業、MLB日本人選手応援ボトルなど話題性のある施策への反応を整理し、年末年始・春節の贈答需要に向けた訴求に活かす。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">広報・PR部門</div>
+          <p>酒蔵訪問、地域連携、商品化（酒粕レシピ等）の報道露出を追い、同名の山・ロープウェーの観光記事と分けてブランド露出を評価する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">販促・海外／観光部門</div>
+          <p>飲食チェーンでの取り扱い、ドジャース公式日本酒としての海外展開、魚沼の里など蔵元周辺の観光に関する言及を把握し、販促・インバウンド施策に反映する。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>年末年始の贈答・おせち合わせ需要におけるSNS上の購入・飲用レポートの盛り上がり</li>
-<li>「麹だけでつくったあまさけ」等のノンアルコール・発酵食品領域における健康関心層の口コミ推移</li>
-<li>異業種コラボレーションや「魚沼の里」観光文脈でのライフスタイル・旅行メディア露出</li>
-        </ul>
+          <li>年末年始・春節の贈答・乾杯需要期における八海山のSNS言及と飲用シーン</li>
+<li>MLBシーズン開幕（3月）に向けたドジャース公式日本酒・応援ボトルの露出</li>
+<li>冬季の魚沼エリア観光（スキー場開業等）と酒蔵見学に関する言及</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>&quot;八海醸造&quot; OR (&quot;八海山&quot; AND (&quot;日本酒&quot; OR &quot;酒&quot; OR &quot;あまさけ&quot; OR &quot;甘酒&quot; OR &quot;ビール&quot; OR &quot;魚沼&quot; OR &quot;蔵&quot; OR &quot;醸造&quot; OR &quot;清酒&quot;)) OR &quot;魚沼の里&quot;</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -694,7 +705,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "八海醸造株式会社", "company_en": "Hakkaisan Brewery Co., Ltd.", "palette": {"primary": "#1B365D", "secondary": "#1C1917", "accent": "#B48A3E", "tint": "#F8FAFC"}, "media_series": [{"date": "2026-09-21", "count": 11}, {"date": "2026-09-28", "count": 141}, {"date": "2026-10-05", "count": 21}, {"date": "2026-10-12", "count": 17}, {"date": "2026-10-19", "count": 212}, {"date": "2026-10-26", "count": 202}, {"date": "2026-11-02", "count": 62}, {"date": "2026-11-09", "count": 13}, {"date": "2026-11-16", "count": 197}, {"date": "2026-11-23", "count": 19}, {"date": "2026-11-30", "count": 217}, {"date": "2026-12-07", "count": 179}, {"date": "2026-12-14", "count": 127}, {"date": "2026-12-21", "count": 47}], "social_series": [{"date": "2026-09-21", "count": 174}, {"date": "2026-09-28", "count": 617}, {"date": "2026-10-05", "count": 439}, {"date": "2026-10-12", "count": 584}, {"date": "2026-10-19", "count": 635}, {"date": "2026-10-26", "count": 466}, {"date": "2026-11-02", "count": 453}, {"date": "2026-11-09", "count": 1464}, {"date": "2026-11-16", "count": 575}, {"date": "2026-11-23", "count": 447}, {"date": "2026-11-30", "count": 515}, {"date": "2026-12-07", "count": 627}, {"date": "2026-12-14", "count": 471}, {"date": "2026-12-21", "count": 137}], "media_peak": {"date": "2026-11-30", "count": 217}, "social_peak": {"date": "2026-11-09", "count": 1464}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 1,465 件（14週平均 105 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"八海醸造\" OR (\"八海山\" AND (\"日本酒\" OR \"酒\" OR \"あまさけ\" OR \"甘酒\" OR \"ビール\" OR \"魚沼\" OR \"蔵\" OR \"醸造\" OR \"清酒\")) OR \"魚沼の里\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 7,604 件（X（旧Twitter）構成比 89.7%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"八海醸造\" OR (\"八海山\" AND (\"日本酒\" OR \"酒\" OR \"あまさけ\" OR \"甘酒\" OR \"ビール\" OR \"魚沼\" OR \"蔵\" OR \"醸造\" OR \"清酒\")) OR \"魚沼の里\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（3,580 件） ÷ SNS総投稿数（7,604 件） × 100 = 47.1%（参考：ネガティブ 1.3% / 101 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"八海醸造\" OR (\"八海山\" AND (\"日本酒\" OR \"酒\" OR \"あまさけ\" OR \"甘酒\" OR \"ビール\" OR \"魚沼\" OR \"蔵\" OR \"醸造\" OR \"清酒\")) OR \"魚沼の里\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（1,465 件・16.2%） + SNS投稿（7,604 件・83.8%） = 合計 9,069 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"八海醸造\" OR (\"八海山\" AND (\"日本酒\" OR \"酒\" OR \"あまさけ\" OR \"甘酒\" OR \"ビール\" OR \"魚沼\" OR \"蔵\" OR \"醸造\" OR \"清酒\")) OR \"魚沼の里\""}}};
+  var DATA = {"company_ja": "八海醸造株式会社", "company_en": "Hakkaisan Brewery Co., Ltd.", "palette": {"primary": "#1B365D", "secondary": "#1C1917", "accent": "#B48A3E", "tint": "#F8FAFC"}, "media_series": [{"date": "2026-09-21", "count": 11}, {"date": "2026-09-28", "count": 141}, {"date": "2026-10-05", "count": 21}, {"date": "2026-10-12", "count": 17}, {"date": "2026-10-19", "count": 212}, {"date": "2026-10-26", "count": 202}, {"date": "2026-11-02", "count": 62}, {"date": "2026-11-09", "count": 13}, {"date": "2026-11-16", "count": 197}, {"date": "2026-11-23", "count": 19}, {"date": "2026-11-30", "count": 217}, {"date": "2026-12-07", "count": 179}, {"date": "2026-12-14", "count": 127}, {"date": "2026-12-21", "count": 47}], "social_series": [{"date": "2026-09-21", "count": 174}, {"date": "2026-09-28", "count": 617}, {"date": "2026-10-05", "count": 439}, {"date": "2026-10-12", "count": 584}, {"date": "2026-10-19", "count": 635}, {"date": "2026-10-26", "count": 466}, {"date": "2026-11-02", "count": 453}, {"date": "2026-11-09", "count": 1464}, {"date": "2026-11-16", "count": 575}, {"date": "2026-11-23", "count": 447}, {"date": "2026-11-30", "count": 515}, {"date": "2026-12-07", "count": 627}, {"date": "2026-12-14", "count": 471}, {"date": "2026-12-21", "count": 137}], "media_peak": {"date": "2026-11-30", "count": 217}, "social_peak": {"date": "2026-11-09", "count": 1464}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 1,465 件（14週平均 105 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"八海醸造\" OR (\"八海山\" AND (\"日本酒\" OR \"酒\" OR \"あまさけ\" OR \"甘酒\" OR \"ビール\" OR \"魚沼\" OR \"蔵\" OR \"醸造\" OR \"清酒\")) OR \"魚沼の里\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 7,604 件（X（旧Twitter）構成比 89.7%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"八海醸造\" OR (\"八海山\" AND (\"日本酒\" OR \"酒\" OR \"あまさけ\" OR \"甘酒\" OR \"ビール\" OR \"魚沼\" OR \"蔵\" OR \"醸造\" OR \"清酒\")) OR \"魚沼の里\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（3,580 件） ÷ センチメント判定済みSNS投稿数（7,604 件 ＝ ポジティブ 3,580 ＋ ニュートラル 3,923 ＋ ネガティブ 101） × 100 = 47.1%（参考：ネガティブ 101 件 ÷ 7,604 件 = 1.3%。SNS総投稿数は 7,604 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"八海醸造\" OR (\"八海山\" AND (\"日本酒\" OR \"酒\" OR \"あまさけ\" OR \"甘酒\" OR \"ビール\" OR \"魚沼\" OR \"蔵\" OR \"醸造\" OR \"清酒\")) OR \"魚沼の里\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（1,465 件・16.2%） + SNS投稿（7,604 件・83.8%） = 合計 9,069 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"八海醸造\" OR (\"八海山\" AND (\"日本酒\" OR \"酒\" OR \"あまさけ\" OR \"甘酒\" OR \"ビール\" OR \"魚沼\" OR \"蔵\" OR \"醸造\" OR \"清酒\")) OR \"魚沼の里\""}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -833,7 +844,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -851,7 +862,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

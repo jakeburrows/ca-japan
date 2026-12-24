@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>空港運営・交通インフラ・観光ハブ</span>
+      <span>空港運営・交通インフラ・観光ハブ｜広報・PR／商業施設・観光誘致／リスク管理・施設運営部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">8,110<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-10-26（932 件）</div>
+      <div class="kpi-note">ピーク週：2026/10/26（932 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">180,206<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（97.3%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">15.4<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 27,780 件 / ネガティブ 16.6%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">188,316<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 4.3% ／ Social 95.7%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 8,110 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 8,106 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）。判定対象外 4 件は除外</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:8.7%;background:var(--pos)" title="ポジティブ 8.7%"></span>
           <span style="width:85.9%;background:var(--neu)" title="ニュートラル 85.9%"></span>
@@ -338,16 +344,16 @@ html, body {
         </div>
         <div class="legend">
           <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 8.7%（708件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 85.9%（6,966件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 85.9%（6,962件）</span>
           <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 5.4%（436件）</span>
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 8,110 件のオンライン報道を確認。最大ピークは 2026-10-26 週の 932 件（週平均 579 件の約 1.6 倍）でした。</li>
-<li>主要掲載媒体のトップは「Note」（394 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 8.7%（708 件）・ニュートラル 85.9%・ネガティブ 5.4%（436 件）。一部にネガティブ論調が見られるため、トピック別の早期把握が有効です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 8,110 件。最大ピークは 2026/10/26週の 932 件で、「福岡空港の新施設は『タビジア』 国内線ターミナル直結、来夏開業」（10/27）、「名称は『TABISIA』（タビジア）に 福岡空港国内線の新複合施設」など、新複合施設の名称発表が複数媒体で報じられた週です。</li>
+<li>主要掲載媒体は「Note」（394 件）、「みんなの経済新聞ネットワーク」（315 件）、「Yahoo!ニュース Japan」（305 件）。運航面では「JAL機が福岡空港で機体トラブルか」（9/26）、「日航機、福岡の誘導路で立ち往生 滑走路一時閉鎖」、インバウンド面では「福岡空港を利用するマレーシア人やインドネシア人」の増加に関する記事、商業面では「Stray Kids」福岡公演記念の限定コラボ商品（10/15）などが見られます。</li>
+<li>報道センチメントはポジティブ 8.7%（708 件）・ニュートラル 85.9%（6,962 件）・ネガティブ 5.4%（436 件）。なお、上位エンゲージメントの報道には密輸・事件など空港を舞台とした事件報道も含まれるため、広報・PR部門は空港運営に関する報道と事件報道を分けて評価するのが適切です。</li>
+</ul>
       </div>
     </div>
 
@@ -372,7 +378,7 @@ html, body {
           <div class="hbar-val">305 件</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label" title="smt.docomo.ne.jp">smt.docomo.ne.jp</div>
+          <div class="hbar-label" title="dメニューニュース">dメニューニュース</div>
           <div class="hbar-track"><div class="hbar-fill" style="width:63.5%"></div></div>
           <div class="hbar-val">250 件</div>
         </div>
@@ -400,18 +406,14 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
-          <span class="tag">福岡市</span>
-<span class="tag">博多区</span>
-<span class="tag">ご用意</span>
-<span class="tag">福岡県</span>
-<span class="tag">ご利用</span>
-<span class="tag">ホテル</span>
-<span class="tag">ご予約</span>
-<span class="tag">ご確認</span>
-<span class="tag">ご提供</span>
-<span class="tag">サービス</span>
+          <span class="tag">ホテル</span>
+<span class="tag">福岡空港</span>
+<span class="tag">TABISIA（タビジア）</span>
+<span class="tag">国内線ターミナル</span>
+<span class="tag">インバウンド</span>
+<span class="tag">訪日客</span>
         </div>
       </div>
     </div>
@@ -424,48 +426,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-06 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/10/27 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">基山町に大型物流施設 200～500人雇用想定 人手不足や自動化対応想定した設計に【佐賀県】</div>
-              <p class="doc-excerpt">佐賀県基山町に、延床面積約6万6000平方メートルの「ESR基山町ディストリビューションセンター」が完成し、内覧会が開かれた。最大8社が入居でき、鳥栖ICから約5キロ、福岡空港や博多港へ車で約30分の立地にある。人手不足や自動化に備え、天井高5.5メートル以上、床の耐荷重は最大1平方メートル当たり2.5トンとし、大型ロボットや機械の導入を想定。ネット通販や半導体関連の物流需要に対応し、200～500人の雇用を見込む。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/4be9dbd5118b21e8936dc1bb9bffcc09aaa766bb" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">福岡空港の新施設は「タビジア」 国内線ターミナル直結、来夏開業</div>
+              <p class="doc-excerpt">福岡国際空港は27日、運営する福岡空港に来年夏にオープンする複合施設の名称を「タビジア」に決めたと発表した。「旅」や「アジア」などの言葉を組み合わせたという。国内線ターミナルに直結し、商業施設のほか、ホテルやバスターミナルの機能も備える。 施設は、飲食やサービス関連など約180店舗が入る。商業面積は約1.1ヘクタールで、国内線ビルと合わせると約2ヘクタールになる。総事業費は…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/dddebb5125c8e58b45f51ee62649c35ed320f628" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-29 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#B91C1C;background:#FEE2E2">ネガティブ</span>
-              </div>
-              <div class="doc-title">外国人の「レンタカー事故増加」をどう見るか？「通行帯」「標識」の違い、そして実効性ある対策</div>
-              <p class="doc-excerpt">訪日外国人によるレンタカーの人身事故は、国交省の集計で2023年の120件から2025年の212件へ増加した一方、訪日客数も同期間に2507万人から4268万人へ増えており、事故率の上昇とは断定できない。山梨県警の集計でも、物損・自損を含む事故は2023年の461件から2025年の1047件に増え、今年は半年で600件を超えた。2024年度に外国人がレンタカーを返却した空港では、福岡空港が24万550人で2位だった。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/3136a7e532e008e87c8663815af7094ab79e1e5a" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-10-04 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/10/27 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">交通渋滞、鉄道網のラッシュ…「元気な福岡」演出も見え始めた“ひずみ” 福岡市長・高島氏の在任4期16年</div>
-              <p class="doc-excerpt">高島宗一郎市長は福岡空港の民間委託に伴う市の出資を巡り、市議会の出資要求を再議で退け、民間活力を重視した。16年の市政では、天神ビッグバンや博多コネクティッドなど都心再開発を進めた一方、ユニコーン企業の創出を掲げたスタートアップ政策は実現していない。記事は、高島市政の成果と未達の課題、強まる市長の影響力を振り返っている。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/4c659c53fc45ca48b24187fae86ed65153574933" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">名称は「TABISIA」（タビジア）に 福岡空港国内線の新複合施設 アジアの食を楽しめるフロアやホテルも 2027年夏ごろオープン予定</div>
+              <p class="doc-excerpt">福岡市の福岡空港国内線ターミナルビルに直結する新たな複合施設の名称が27日、発表されました。 ◆福岡国際空港 田川真司 社長 「複合施設の名称は『TABISIA（タビジア）』です。『TABISIA』は、『旅』と『アジア』、そして、創造や幻想を意味する『ファンタジア』を組み合わせた造語です」 現在、国内線ターミナルの北東側のエリアで整備が進められている「TABISIA」は、ホ…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/eb9418a072f59d91dcf3edf32a5972a3c02f3279" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-02 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/09/26 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">「天ぷらおでん定期券」でお得に！最大34日間、うどん1杯ごとに天ぷら・おでんが毎日無料【はなまるうどん】</div>
-              <p class="doc-excerpt">はなまるうどんは、2026年9月24日から数量限定で「天ぷらおでん定期券」を販売し、500円で10月1日から11月3日まで、対象メニュー1品ごとに天ぷらかおでん1品が無料になります。福岡空港国内ターミナルビル店は定期券の販売はありませんが、他店で購入した券を使用できます。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/2674e357f11c4e5a7fef741c3dabf7a8d3e4400e" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">JAL機が福岡空港で機体トラブルか 着陸後に誘導路で立ち往生 乗客乗員にけがなし</div>
+              <p class="doc-excerpt">RKB毎日放送 26日午後、福岡空港に着陸した日本航空の航空機で機体トラブルが発生し、誘導路で立ち往生しています。 日本航空によりますと、26日午後2時45分ごろ、松山発の日本航空3596便が福岡空港に着陸後、ギアの不具合が生じて滑走路脇の誘導路で停止しました。 航空機はエンブラエルE70型機で、乗客乗員78人にけがはないということです。 現場には消防車などが出動し、トラブ…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/38c3b574301806593f86a7865575a0beccf0cebe" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-27 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
-                <span class="pill" style="color:#15803D;background:#DCFCE7">ポジティブ</span>
+                <span class="doc-meta">2026/10/15 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">「神ってますね」 40代が選ぶ“ステーキが最高においしいファミレスチェーン”ランキング1位に「満腹感と背徳感しかない」「ハンバーグもオススメ」</div>
-              <p class="doc-excerpt">福岡空港で1951年に機内食搭載と喫茶営業を始めたロイヤルグループは、ロイヤルホストを運営しています。40代を対象にした「ステーキがおいしいファミレス」調査では、ロイヤルホストが得票率11.5％で2位でした。1位はステーキ宮（11.9％）で、特製の「宮のたれ」や肉の厚さ、豊富なメニューが好評でした。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/928d2702564af7d3d6810c7198fc26adbc6b4db6" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">「Stray Kids」福岡公演記念！FUQUOKKA限定コラボ“かたぬきバウム”が博多デイトス・福岡空港で発売</div>
+              <p class="doc-excerpt">K-POPボーイズグループ「Stray Kids（ストレイキッズ）」のワールドツアー『Stray Kids World Tour 』みずほPayPayドーム福岡公演の開催を記念し、福岡発のギフトスイーツブランド「FUQUOKKA（フクオッカ）」とのコラボレーション商品が限定発売されます。 「STEP OUT」ポーズのフクオッカをプリント！特典ステッカー付きの「あまおう苺バウ…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/95178e8508396ee6bea8322c9e76ce937359b527" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/10/01 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <div class="doc-title">福岡空港を利用するマレーシア人やインドネシア人が大きく伸びている…九州の訪日客拡大に向けた方策議論</div>
+              <p class="doc-excerpt">観光関係者らが九州の訪日客拡大に向けた方策などについて議論を交わす「九州インバウンドカンファレンス」が福岡市で開かれ、近年の旅行者のトレンドをはじめ、アジアに近接した九州の強みなどが紹介された。 福岡空港の運営会社「福岡国際空港」などの主催で開かれ、約１６０人が参加した。 講演では、同社の担当者が福岡空港を利用するマレーシア人やインドネシア人が大きく伸びていることを挙げ、「…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/7d2e989c0737b6d48718593192805681e8d1c59b" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +478,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-11-30 週（73,520 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/11/30週（73,520 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +486,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 180,206 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 180,199 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）。判定対象外 11 件は除外</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:15.4%;background:var(--pos)" title="ポジティブ 15.4%"></span>
           <span style="width:67.9%;background:var(--neu)" title="ニュートラル 67.9%"></span>
@@ -492,12 +494,13 @@ html, body {
         </div>
         <div class="legend">
           <span class="leg-item"><span class="leg-dot" style="background:var(--pos)"></span>ポジティブ 15.4%（27,780件）</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 67.9%（122,427件）</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--neu)"></span>ニュートラル 67.9%（122,416件）</span>
           <span class="leg-item"><span class="leg-dot" style="background:var(--neg)"></span>ネガティブ 16.6%（30,003件）</span>
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">90日間でメディア報道8,110件・SNS投稿18万件超と九州の玄関口として極めて高い注目度があり、インバウンド・新規就航・グルメ等の明るい話題（ポジティブ15.4%）と同時に、工事品質・混雑・保安・運航遅延といったインフラ固有のリスク報道（ネガティブ16.6%）も即座に拡散します。平時の魅力発信と有事の初動検知を両立するモニタリング体制が大きな価値を生みます。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 180,206 件。最多は 2026/11/30週の 73,520 件で、12/4に「麻生コンクリート工業」のJIS不適合の生コンクリートが福岡空港の新しい管制塔などの建設現場に出荷されていたとの報道がNHK福岡・47NEWS等から拡散した週です。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNS頻出語は「管制塔」「管制塔建設現場」「不適合生コンクリート」「不正コンクリート」で、SNSネガティブ比率は 16.6%（30,003 件）と高めです。一方で、福岡空港公式による「Stray Kids」福岡公演記念の限定コラボ告知（10/8）など、商業・イベント面のポジティブな投稿もあります。リスク管理・施設運営部門は不適合生コン問題の続報と安全性への懸念の推移を、商業施設部門はTABISIA開業に向けた期待の醸成を、それぞれ分けて追うのが有効です。</p>
       </div>
     </div>
 
@@ -527,7 +530,7 @@ html, body {
           <div class="hbar-val">864 件 (0.5%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">452 件 (0.3%)</div>
         </div>
@@ -550,20 +553,18 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">管制塔</span>
 <span class="tag">管制塔建設現場</span>
 <span class="tag">建設現場</span>
 <span class="tag">出荷先</span>
-<span class="tag">不適合生</span>
+<span class="tag">不適合生コンクリート</span>
 <span class="tag">生コンクリート製造会社</span>
 <span class="tag">生コンクリート</span>
-<span class="tag">[総合]＜福岡</span>
-<span class="tag">jis不適合生</span>
+<span class="tag">JIS不適合生コンクリート</span>
 <span class="tag">不正コンクリート</span>
 <span class="tag">捜査機関</span>
-<span class="tag">ぉおおお</span>
         </div>
       </div>
     </div>
@@ -576,47 +577,42 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-04 · X（旧Twitter） · 一般ユーザー · ENG 34,528</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+                <span class="doc-meta">2026/12/04 · X（旧Twitter） · 47NEWS · ENG 29,331</span>
+                <span class="pill" style="color:#991B1B;background:#FEE2E2">ネガティブ</span>
               </div>
-              
-              <p class="doc-excerpt">麻生コンクリート工業が、計画と異なる生コンクリートを福岡空港の管制塔建設現場などに出荷していたことが判明。NHK福岡が「ロクいち福岡」で詳しく報じると告知しました。</p>
-              <a class="doc-link" href="https://x.com/nhk_fukuoka/status/2128764851766108463" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-12-04 · X（旧Twitter） · 一般ユーザー · ENG 33,428</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              
-              <p class="doc-excerpt">麻生コンクリート工業が、計画と異なる生コンクリートを福岡空港の管制塔建設現場などに出荷していたことが分かり、各社が報道を始めた。</p>
-              <a class="doc-link" href="https://x.com/himuroReborn398/status/2128789077629776194" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-12-04 · X（旧Twitter） · 47NEWS · ENG 29,331</span>
-                <span class="pill" style="color:#B91C1C;background:#FEE2E2">ネガティブ</span>
-              </div>
-              
               <p class="doc-excerpt">福岡空港のビルに、不正なコンクリートが使用されていたことが速報で報じられた。47NEWSが記事を公開した。</p>
               <a class="doc-link" href="https://x.com/47news_official/status/2128807035814936928" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-08 · Instagram · 一般ユーザー · ENG 27,675</span>
+                <span class="doc-meta">2026/12/04 · X（旧Twitter） · NHKニュース · ENG 24,739</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
+              <p class="doc-excerpt">NHKニュースによると、福岡空港の新しい管制塔などの建設現場で、JIS規格に適合しない生コンクリートが使用されていました。</p>
+              <a class="doc-link" href="https://x.com/nhk_news/status/2128773067887509883" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/12/04 · X（旧Twitter） · 一般ユーザー · ENG 34,528</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
+              <p class="doc-excerpt">麻生コンクリート工業が、計画と異なる生コンクリートを福岡空港の管制塔建設現場などに出荷していたことが判明。NHK福岡が「ロクいち福岡」で詳しく報じると告知しました。</p>
+              <a class="doc-link" href="https://x.com/nhk_fukuoka/status/2128764851766108463" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/10/08 · Instagram · 一般ユーザー · ENG 27,675</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
               <p class="doc-excerpt">福岡空港は、Stray Kidsの福岡公演を記念した「フクオッカのかたぬきバウム あまおう3個セット」を、2026年10月23日から国内線ターミナル2階催事場で販売します。価格は税込2,000円で、コラボ限定デザインのバウム3個と、全2種からランダムで1枚のオリジナルステッカーが付きます。販売はなくなり次第終了し、1日の販売数にも限りがあります。</p>
               <a class="doc-link" href="https://www.instagram.com/p/DeOj-oqn2n4/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-12-04 · X（旧Twitter） · 一般ユーザー · ENG 27,418</span>
-                <span class="pill" style="color:#B91C1C;background:#FEE2E2">ネガティブ</span>
+                <span class="doc-meta">2026/12/04 · X（旧Twitter） · 一般ユーザー · ENG 27,410</span>
+                <span class="pill" style="color:#991B1B;background:#FEE2E2">ネガティブ</span>
               </div>
-              
-              <p class="doc-excerpt">ぺろ子は、麻生コンクリートの不適合生コンが福岡空港の管制塔など重要施設の建設現場に出荷され、管制塔はすでに運用中だと指摘。安全性が不明なまま、出荷先の全面公表や十分な説明がなく、調査も当事者企業が進めているとして懸念を示した。全容解明、出荷先の全面公表、独立した第三者機関による安全性検証を求めている。</p>
+              <p class="doc-excerpt">投稿者は、麻生コンクリートの不適合生コンが福岡空港の管制塔など公共性の高い施設に出荷され、運用中の管制塔の安全性も未確認だと指摘。出荷先の全面公表や企業の説明、捜査・報道が不十分だとして、全容解明と第三者機関による安全性検証を求めている。</p>
               <a class="doc-link" href="https://x.com/ponpokochan820/status/2128744312062259613" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
@@ -631,41 +627,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="過去90日間の福岡空港に関するSNSネガティブ投稿（16.6%）を「運航・遅延」「保安検査・混雑」「工事・安全」「アクセス」に分類し、最も改善インパクトが大きい論点を特定して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【広報・PR部向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="福岡空港の新複合施設「TABISIA（タビジア）」について、2026年10月の名称発表以降の国内報道とSNSの反応を整理し、来夏開業に向けて期待されている点と懸念点を教えて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">過去90日間の福岡空港に関するSNSネガティブ投稿（16.6%）を「運航・遅延」「保安検査・混雑」「工事・安全」「アクセス」に分類し、最も改善インパクトが大きい論点を特定して。</p>
+          <p class="prompt-text">福岡空港の新複合施設「TABISIA（タビジア）」について、2026年10月の名称発表以降の国内報道とSNSの反応を整理し、来夏開業に向けて期待されている点と懸念点を教えて。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="訪日外国人・国内旅行者が福岡空港の飲食・お土産・国際線リニューアルについてポジティブに語っている具体的な魅力ポイントを抽出して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【商業施設・観光誘致向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="福岡空港の商業施設・限定商品・インバウンド利用に関する過去90日間の国内報道とSNS投稿から、訪日客や利用者の関心が高いテーマを抽出して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">訪日外国人・国内旅行者が福岡空港の飲食・お土産・国際線リニューアルについてポジティブに語っている具体的な魅力ポイントを抽出して。</p>
+          <p class="prompt-text">福岡空港の商業施設・限定商品・インバウンド利用に関する過去90日間の国内報道とSNS投稿から、訪日客や利用者の関心が高いテーマを抽出して。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="関西国際空港・新千歳空港など他の国際拠点空港と比較し、福岡空港のメディア露出テーマと強み（都心アクセス・アジア路線網等）を整理して。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【リスク管理・施設運営向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="福岡空港の管制塔建設現場における不適合生コンクリート問題について、国内報道とSNSの反応の推移、安全性への懸念の内容、空港運営への影響に関する論点をまとめて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">関西国際空港・新千歳空港など他の国際拠点空港と比較し、福岡空港のメディア露出テーマと強み（都心アクセス・アジア路線網等）を整理して。</p>
+          <p class="prompt-text">福岡空港の管制塔建設現場における不適合生コンクリート問題について、国内報道とSNSの反応の推移、安全性への懸念の内容、空港運営への影響に関する論点をまとめて。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">空港運営・交通インフラ・観光ハブの直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">広報・PR部門</div>
+          <p>新複合施設「TABISIA（タビジア）」の名称発表以降の報道露出と論調を追い、来夏開業に向けた情報発信の到達度を確認する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">商業施設・観光誘致部門</div>
+          <p>空港内の限定コラボ商品やインバウンド利用客の動向に関する報道・SNS反応を把握し、訪日客向け施策や商業施設の集客企画に活かす。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">リスク管理・施設運営部門</div>
+          <p>管制塔建設現場の不適合生コンクリート問題や、機体トラブル・滑走路閉鎖など運航への影響に関する報道・SNSの反応を監視し、説明・安全対策の発信に備える。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>年末年始・春節（1〜2月）のインバウンドピーク時における保安検査待ち時間・混雑に関するSNSリアルタイム検知</li>
-<li>国際線ターミナル整備・新路線就航に伴う地元メディアおよび全国紙・経済誌の報道反響</li>
-<li>関連工事・保安・運航トラブル発生時の初期30分〜2時間での拡散ルート把握と広報初動</li>
-        </ul>
+          <li>不適合生コンクリート問題の続報と、管制塔など施設の安全性に関する説明への反応</li>
+<li>新複合施設「TABISIA」来夏開業に向けたテナント・施設情報の発表と報道露出</li>
+<li>春節（2月）を含むインバウンド需要期の利用客動向と空港アクセス・混雑に関する言及</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>&quot;福岡国際空港&quot; OR &quot;福岡空港&quot; OR &quot;Fukuoka Airport&quot;</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -694,7 +709,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "福岡国際空港株式会社", "company_en": "Fukuoka International Airport Co., Ltd.", "palette": {"primary": "#0068B7", "secondary": "#0B2545", "accent": "#F97316", "tint": "#F0F9FF"}, "media_series": [{"date": "2026-09-21", "count": 277}, {"date": "2026-09-28", "count": 754}, {"date": "2026-10-05", "count": 438}, {"date": "2026-10-12", "count": 404}, {"date": "2026-10-19", "count": 744}, {"date": "2026-10-26", "count": 932}, {"date": "2026-11-02", "count": 615}, {"date": "2026-11-09", "count": 470}, {"date": "2026-11-16", "count": 416}, {"date": "2026-11-23", "count": 441}, {"date": "2026-11-30", "count": 746}, {"date": "2026-12-07", "count": 779}, {"date": "2026-12-14", "count": 892}, {"date": "2026-12-21", "count": 202}], "social_series": [{"date": "2026-09-21", "count": 2756}, {"date": "2026-09-28", "count": 4155}, {"date": "2026-10-05", "count": 6573}, {"date": "2026-10-12", "count": 5817}, {"date": "2026-10-19", "count": 8272}, {"date": "2026-10-26", "count": 8109}, {"date": "2026-11-02", "count": 6192}, {"date": "2026-11-09", "count": 9483}, {"date": "2026-11-16", "count": 12010}, {"date": "2026-11-23", "count": 6705}, {"date": "2026-11-30", "count": 73520}, {"date": "2026-12-07", "count": 24579}, {"date": "2026-12-14", "count": 8621}, {"date": "2026-12-21", "count": 3414}], "media_peak": {"date": "2026-10-26", "count": 932}, "social_peak": {"date": "2026-11-30", "count": 73520}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 8,110 件（14週平均 579 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"福岡国際空港\" OR \"福岡空港\" OR \"Fukuoka Airport\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 180,206 件（X（旧Twitter）構成比 97.3%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"福岡国際空港\" OR \"福岡空港\" OR \"Fukuoka Airport\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（27,780 件） ÷ SNS総投稿数（180,206 件） × 100 = 15.4%（参考：ネガティブ 16.6% / 30,003 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"福岡国際空港\" OR \"福岡空港\" OR \"Fukuoka Airport\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（8,110 件・4.3%） + SNS投稿（180,206 件・95.7%） = 合計 188,316 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"福岡国際空港\" OR \"福岡空港\" OR \"Fukuoka Airport\""}}};
+  var DATA = {"company_ja": "福岡国際空港株式会社", "company_en": "Fukuoka International Airport Co., Ltd.", "palette": {"primary": "#0068B7", "secondary": "#0B2545", "accent": "#F97316", "tint": "#F0F9FF"}, "media_series": [{"date": "2026-09-21", "count": 277}, {"date": "2026-09-28", "count": 754}, {"date": "2026-10-05", "count": 438}, {"date": "2026-10-12", "count": 404}, {"date": "2026-10-19", "count": 744}, {"date": "2026-10-26", "count": 932}, {"date": "2026-11-02", "count": 615}, {"date": "2026-11-09", "count": 470}, {"date": "2026-11-16", "count": 416}, {"date": "2026-11-23", "count": 441}, {"date": "2026-11-30", "count": 746}, {"date": "2026-12-07", "count": 779}, {"date": "2026-12-14", "count": 892}, {"date": "2026-12-21", "count": 202}], "social_series": [{"date": "2026-09-21", "count": 2756}, {"date": "2026-09-28", "count": 4155}, {"date": "2026-10-05", "count": 6573}, {"date": "2026-10-12", "count": 5817}, {"date": "2026-10-19", "count": 8272}, {"date": "2026-10-26", "count": 8109}, {"date": "2026-11-02", "count": 6192}, {"date": "2026-11-09", "count": 9483}, {"date": "2026-11-16", "count": 12010}, {"date": "2026-11-23", "count": 6705}, {"date": "2026-11-30", "count": 73520}, {"date": "2026-12-07", "count": 24579}, {"date": "2026-12-14", "count": 8621}, {"date": "2026-12-21", "count": 3414}], "media_peak": {"date": "2026-10-26", "count": 932}, "social_peak": {"date": "2026-11-30", "count": 73520}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 8,110 件（14週平均 579 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"福岡国際空港\" OR \"福岡空港\" OR \"Fukuoka Airport\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 180,206 件（X（旧Twitter）構成比 97.3%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"福岡国際空港\" OR \"福岡空港\" OR \"Fukuoka Airport\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（27,780 件） ÷ センチメント判定済みSNS投稿数（180,199 件 ＝ ポジティブ 27,780 ＋ ニュートラル 122,416 ＋ ネガティブ 30,003） × 100 = 15.4%（参考：ネガティブ 30,003 件 ÷ 180,199 件 = 16.6%、判定対象外 11 件は分母から除外。SNS総投稿数は 180,206 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"福岡国際空港\" OR \"福岡空港\" OR \"Fukuoka Airport\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（8,110 件・4.3%） + SNS投稿（180,206 件・95.7%） = 合計 188,316 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"福岡国際空港\" OR \"福岡空港\" OR \"Fukuoka Airport\""}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -833,7 +848,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -851,7 +866,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

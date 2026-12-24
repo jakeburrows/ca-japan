@@ -22,7 +22,8 @@
     --radius: 14px;
     --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
   }
-  * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
   a { color: var(--brand); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -155,6 +156,17 @@
     .kpi-grid { grid-template-columns: 1fr; }
     .topbar-inner { flex-wrap: wrap; }
   }
+
+
+  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
+  .dept-name { font-size: 0.86rem; font-weight: 800; color: var(--brand-dark); margin-bottom: 6px; }
+  .dept-text { margin: 0; font-size: 0.86rem; color: #334155; }
+  .dept-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--brand-dark); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+  .hero-pill-dept { background: rgba(255,255,255,0.26); }
+  .note-small { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
+  @media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -177,20 +189,18 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-meta">
-      <span class="hero-pill">業界：航空・空港インフラ</span>
+      <span class="hero-pill hero-pill-dept">空港・観光インフラ｜広報・PR／路線誘致・インバウンドマーケ／商業施設運営部門向け</span>
       <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（直近90日間）</span>
       <span class="hero-pill">データ：Meltwater MCP</span>
     </div>
     <h1>中部国際空港株式会社（セントレア） メディア＆ソーシャル動向レポート</h1>
-    <p class="hero-lead">直通バス再開や空港島内合同説明会など地域・就航ニュースが堅調。SNSは121万エンゲージメント超・好意度23.6%と旅行者体験の熱量が高い。</p>
+    <p class="hero-lead">メディア報道 7,024件（最大 11/30週 730件）・SNS言及 92,683件（最大 11/2週 9,913件）。SNS好意度 23.6%、SNS言及の中心はX（旧Twitter）（89,127件）。</p>
   </div>
 </section>
 
 <main class="wrap">
-  
   <div class="section-title">要点（直近90日間の主要KPI・各カードの ⓘ で算出式を表示）</div>
   <section class="kpi-grid" aria-label="主要KPI">
-    
         <article class="kpi-card">
           <div class="kpi-head">
             <span class="kpi-label">メディア報道件数</span>
@@ -198,9 +208,9 @@
           </div>
           <div class="kpi-value">7,024件</div>
           <div class="kpi-sub">推定リーチ 690.2億</div>
-          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出詳細" hidden>
+          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出根拠" hidden>
             <div class="pop-title">メディア報道件数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のオンラインニュース・印刷・放送（news / broadcast）で検索条件に一致した記事・番組の総件数（doc count）。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（69,020,118,348）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のニュース・放送で検索条件に一致した記事・番組の総件数（doc count）＝7,024件。週次バケット14週の合計（7,024件）と一致。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（69,020,118,348）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -210,9 +220,9 @@
           </div>
           <div class="kpi-value">92,683件</div>
           <div class="kpi-sub">総エンゲージメント 1,210,183</div>
-          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出詳細" hidden>
+          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出根拠" hidden>
             <div class="pop-title">ソーシャル言及数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（1,210,183件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数＝92,683件。週次バケット14週の合計（92,683件）と一致。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（1,210,183件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -221,10 +231,10 @@
             <button type="button" class="info-btn" aria-label="ソーシャル好意度の算出方法" aria-expanded="false" data-info-target="pop-2">ⓘ</button>
           </div>
           <div class="kpi-value">23.6%</div>
-          <div class="kpi-sub">ポジ 21,904 / ネガ 4.1%</div>
-          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出詳細" hidden>
+          <div class="kpi-sub">ポジ 21,904件 / ネガ 4.1%</div>
+          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出根拠" hidden>
             <div class="pop-title">ソーシャル好意度の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ投稿数（21,904件）÷ センチメント判定総数（92,683件）× 100 ＝ 23.6%。<br><strong>内訳：</strong>ポジティブ 23.6%（21,904件）／ニュートラル 72.3%（66,967件）／ネガティブ 4.1%（3,812件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
+            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ21,904件 ÷ センチメント判定済み件数（ポジ21,904＋ニュートラル66,967＋ネガ3,812＝92,683件）× 100 ＝ 23.6%。<br><strong>内訳：</strong>ポジティブ 23.6%（21,904件）／ニュートラル 72.3%（66,967件）／ネガティブ 4.1%（3,812件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -232,11 +242,11 @@
             <span class="kpi-label">最大話題ピーク週</span>
             <button type="button" class="info-btn" aria-label="最大話題ピーク週の算出方法" aria-expanded="false" data-info-target="pop-3">ⓘ</button>
           </div>
-          <div class="kpi-value">09:00週</div>
-          <div class="kpi-sub">SNS 9,913件（メディア最大：09:00週 730件）</div>
-          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出詳細" hidden>
+          <div class="kpi-value">11/2週</div>
+          <div class="kpi-sub">SNS 9,913件（メディア最大：11/30週 730件）</div>
+          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出根拠" hidden>
             <div class="pop-title">最大話題ピーク週の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）からソーシャル言及数が最大となった週を抽出。最大週は 0:00+09:00週（9,913件、SNS全体の10.7%）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。</div>
+            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）のうち、ソーシャル言及数が最大の週を抽出。最大は 2026/11/02週（9,913件、SNS全体 92,683件の10.7%）。メディア報道の最大週は 2026/11/30週（730件）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。</div>
           </div>
         </article>
   </section>
@@ -247,28 +257,26 @@
     <button type="button" class="tab-btn" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">3. MCP活用＆年明けアクション</button>
   </nav>
 
-  <!-- TAB 1: MEDIA -->
   <section class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media">
     <div class="card">
       <h2>週次メディア報道推移（ニュース・放送）</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/11/30週 730件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-media-trend" role="img" aria-label="週次メディア報道推移チャート"></svg>
         <div class="chart-tooltip" id="tip-media"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>メディア論調（センチメント構成）</h2>
-        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳</p>
+        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳（判定済み 7,019件）</p>
         <div class="sent-bar" aria-label="メディアセンチメント比率">
-          <div class="sent-seg-pos" style="width:6.6%"></div>
+          <div class="sent-seg-pos" style="width:6.7%"></div>
           <div class="sent-seg-neu" style="width:89.8%"></div>
           <div class="sent-seg-neg" style="width:3.5%"></div>
         </div>
         <div class="sent-legend">
-          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>6.6%</strong>（467件）</span>
+          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>6.7%</strong>（467件）</span>
           <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>89.8%</strong>（6,306件）</span>
           <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>3.5%</strong>（246件）</span>
         </div>
@@ -277,17 +285,15 @@
           <div class="chips" id="media-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>主要掲載媒体ランキング</h2>
-        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体</p>
+        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体（配信元表記を統一して合算）</p>
         <div class="rank-list" id="media-sources"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>メディア分析の主要インサイト</h2>
-      <ul class="takeaways"><li>11月30日週に最大ピーク（730件）を記録。四日市〜中部国際空港の直通バス再開や空港島内18社による合同企業説明会など、アクセス改善・地域雇用関連の報道が中部経済新聞を中心に広がった。</li><li>報道センチメントはニュートラル中心ながらポジティブがネガティブの約1.9倍。代替着陸受け入れなどの運航報道でも空港機能の重要性が言及された。</li><li>全国ネットニュース（Infoseek・Excite）と地元経済紙の両輪で報道露出が維持されており、訪日需要・新規就航ニュースの波及力が高い構造。</li></ul>
+      <h2>メディア分析の主要インサイト（広報・PR／路線誘致・インバウンドマーケ／商業施設運営部門向け）</h2>
+      <ul class="takeaways"><li>メディア報道は90日間で7,024件、最大ピークは2026/11/30週の730件（報道全体の10.4%）。SNS言及の最大ピークは2026/11/02週の9,913件。</li><li>直近の報道事例（根拠欄）では、直通バス再開、合同企業説明会、女性活躍推進の企業横断メンタリングへの参画、「セントレア道民割」キャンペーンが確認できる。一方、本文中で一度触れられるだけの記事も混ざるため、主要媒体ランキングは転載媒体を含めて読む。</li><li>報道センチメントはポジティブ 6.7%（467件）／ニュートラル 89.8%（6,306件）／ネガティブ 3.5%（246件）。最も掲載が多かった媒体は「中部経済新聞」（225件）。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-media-ev" aria-expanded="false" aria-controls="media-ev-panel">
           <span>根拠と事例を見る（実記事 5件）</span>
@@ -298,17 +304,15 @@
     </div>
   </section>
 
-  <!-- TAB 2: SOCIAL -->
   <section class="tab-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
     <div class="card">
       <h2>週次ソーシャル言及推移</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/11/02週 9,913件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-social-trend" role="img" aria-label="週次ソーシャル言及推移チャート"></svg>
         <div class="chart-tooltip" id="tip-social"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>ソーシャルセンチメント構成</h2>
@@ -328,17 +332,15 @@
           <div class="chips" id="social-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>プラットフォーム別シェア</h2>
         <p class="card-sub">言及数・エンゲージメントの多い主要SNSプラットフォーム</p>
         <div class="rank-list" id="social-platforms"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>広報・マーケティングへの示唆</h2>
-      <ul class="takeaways"><li>SNS言及はX（旧Twitter）とInstagramが中心。空港内ショップ・限定グッズ・グルメ体験の投稿が高いエンゲージメントを生んでおり、商業施設としての発信強化が有効。</li><li>ポジティブ比率23.6%に対しネガティブは4.1%と健全。保安検査待ち時間やアクセス混雑などCS直結の不満シグナルを早期検知する運用で、広報・CS部門横断の改善サイクルを回せる。</li></ul>
+      <h2>想定活用部門への示唆（広報・PR／路線誘致・インバウンドマーケ／商業施設運営部門向け）</h2>
+      <ul class="takeaways"><li>SNS言及は90日間で92,683件、最大ピークは2026/11/02週の9,913件（SNS全体の10.7%）。X（旧Twitter）が89,127件（96.2%）で最多。</li><li>エンゲージメント上位の投稿には、公式アカウントによる約20年前のボーイング747LCFドリームリフター写真の紹介、国内線ペア往復航空券のプレゼントキャンペーン、JALによる「フライト・オブ・ドリームズ」紹介などがある。</li><li>SNSセンチメントはポジティブ 23.6%（21,904件）／ニュートラル 72.3%（66,967件）／ネガティブ 4.1%（3,812件）。想定活用部門：広報・PR／路線誘致・インバウンドマーケ／商業施設運営部門。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-social-ev" aria-expanded="false" aria-controls="social-ev-panel">
           <span>根拠と事例を見る（実投稿 5件・個人名は匿名化済）</span>
@@ -349,26 +351,34 @@
     </div>
   </section>
 
-  <!-- TAB 3: MCP & ACTION -->
   <section class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
     <div class="card">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">空港・観光インフラ｜広報・PR／路線誘致・インバウンドマーケ／商業施設運営部門向け　｜　直近90日間の実データ（メディア最大 2026/11/30週・SNS最大 2026/11/02週）に基づく部門別の活用ポイント</p>
+      <div class="dept-grid">
+        <div class="dept-card"><div class="dept-name">広報・PR部門</div><p class="dept-text">メディア報道は11/30週に最大730件。12月後半は四日市〜中部国際空港の直通バス再開（2027年4月運行開始予定）や空港島内18社の合同企業説明会など、アクセス改善・地域連携の話題が中心。発表内容がどの媒体にどう転載されたかを追い、地域経済紙と全国ニュースでの露出差を把握する。</p></div>
+        <div class="dept-card"><div class="dept-name">路線誘致・インバウンドマーケティング部門</div><p class="dept-text">SNS言及は11/2週に最大9,913件。SNS好意度は23.6%。「セントレア道民割2026-2027」など誘客キャンペーンや「フライト・オブ・ドリームズ」紹介投稿への反応を見て、春節（2027年1〜2月）前の訴求軸を決める。</p></div>
+        <div class="dept-card"><div class="dept-name">商業施設・旅客サービス部門</div><p class="dept-text">SNS上位投稿には空港内ショップ・飲食店の商品紹介や、空港名物「NINJA」への批評も含まれる。好意的な体験投稿と批判的な声を分けて拾い、館内体験・接遇の改善テーマを抽出する。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
       <h2>Meltwater MCP × 生成AI（Claude / ChatGPT）実践プロンプト例</h2>
-      <p class="card-sub">Meltwater MCPを接続したAIにそのまま聞くだけで、最新データに基づく分析・レポート化を数分で実行できます</p>
+      <p class="card-sub">部門別に、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです</p>
       <div class="prompt-grid">
-        
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 1</div>
-        <p class="prompt-text" id="mcp-p-0">直近90日間のセントレアに関するSNS投稿から、保安検査・アクセス・商業施設それぞれに対する利用者の不満と好評ポイントを抽出し、広報とCS部門で優先対応すべきTOP5を整理して。</p>
+        <div><span class="dept-tag">【広報・PR部向け】</span><div class="prompt-num">MCP活用例 1</div></div>
+        <p class="prompt-text" id="mcp-p-0">直近90日間の「セントレア」「中部国際空港」に関する日本国内の報道を週次で整理し、11/30週の報道ピーク時に多かったテーマと主要掲載媒体を、広報発表ごとにまとめて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-0">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 2</div>
-        <p class="prompt-text" id="mcp-p-1">中部国際空港と関西国際空港・成田空港の直近3ヶ月のメディア報道量とインバウンド関連の論調を比較し、セントレアの強みが最も語られている文脈をまとめて。</p>
+        <div><span class="dept-tag">【路線誘致・インバウンドマーケティング担当向け】</span><div class="prompt-num">MCP活用例 2</div></div>
+        <p class="prompt-text" id="mcp-p-1">「セントレア道民割」や国際線・訪日旅行に関するSNS投稿を抽出し、好意的な反応と不満の声を分けて、春節シーズンに向けた訴求ポイントを提案して。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-1">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 3</div>
-        <p class="prompt-text" id="mcp-p-2">年末〜春節シーズンに向けて、セントレアに関する訪日旅行者・国内旅行者の注目トピック（グルメ・限定商品・イベント）をSNSエンゲージメント上位から提案して。</p>
+        <div><span class="dept-tag">【商業施設・旅客サービス向け】</span><div class="prompt-num">MCP活用例 3</div></div>
+        <p class="prompt-text" id="mcp-p-2">セントレアの空港内ショップ・飲食・名物展示に関するSNS投稿から、よく褒められている点と不満点をTOP5ずつ挙げ、改善優先度を付けて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-2">プロンプトをコピー</button>
       </div>
       </div>
@@ -376,16 +386,18 @@
 
     <div class="card">
       <h2>今後の注目点（2027年Q1に向けた優先ウォッチ項目）</h2>
-      <ul class="takeaways"><li>春節（2027年1〜2月）に向けた国際線復便・増便報道とインバウンド旅客のSNS反響モニタリング</li><li>四日市直通バス再開を含む二次交通アクセス改善に対する利用者の声（CS連携）</li><li>空港島内イベント・商業施設リニューアル時のInstagram/XでのUGC拡散効果測定</li></ul>
+      <ul class="takeaways"><li>春節（2027年1〜2月）の国際線利用・訪日旅客に関する報道とSNS反応</li><li>四日市〜中部国際空港の直通バス再開（2027年4月予定）に関する報道の広がり</li><li>空港島内イベント・商業施設の施策に対するInstagram/X上のUGC反応</li></ul>
     </div>
 
     <div class="card">
       <h2>調査方法と出典</h2>
       <table class="method-table">
-        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由でライブ集計）</td></tr>
+        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由で集計）</td></tr>
         <tr><th>集計期間</th><td>2026年9月25日 00:00 〜 2026年12月24日 23:59（JST・直近90日間）</td></tr>
         <tr><th>対象スコープ</th><td>日本市場・ブランド言及（直近90日間）</td></tr>
         <tr><th>検索条件（Boolean）</th><td><span class="code-pill">(&quot;中部国際空港&quot; OR &quot;セントレア&quot; OR &quot;Centrair&quot;)</span></td></tr>
+        <tr><th>週次の定義</th><td>週次バケットは月曜始まり（JST）。グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」。</td></tr>
+        <tr><th>根拠事例</th><td>根拠欄はブランドとの関連が確認できる実記事・実投稿から選定しています（期間内の話題量上位とは限りません）。</td></tr>
         <tr><th>プライバシー配慮</th><td>ソーシャル投稿事例における個人アカウント名はすべて「一般ユーザー」として匿名化しています。</td></tr>
       </table>
     </div>
@@ -396,8 +408,9 @@
   <div class="wrap">データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</div>
 </footer>
 
-<script id="report-data" type="application/json">{"slug": "centrair", "company_ja": "中部国際空港株式会社（セントレア）", "company_en": "Central Japan International Airport (Centrair)", "palette": {"primary": "#0072CE", "dark": "#003B73", "accent": "#00A9E0", "soft": "#EBF5FC", "ink": "#0F1E2E"}, "media": {"count": 7024, "reach": 69020118348, "sentiment": {"positive": 467, "neutral": 6306, "negative": 246, "unknown": 5}, "sentPct": {"pos": 6.6, "neu": 89.8, "neg": 3.5}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 157}, {"week": "0:00+09:00", "label": "09:00", "count": 630}, {"week": "0:00+09:00", "label": "09:00", "count": 471}, {"week": "0:00+09:00", "label": "09:00", "count": 285}, {"week": "0:00+09:00", "label": "09:00", "count": 459}, {"week": "0:00+09:00", "label": "09:00", "count": 601}, {"week": "0:00+09:00", "label": "09:00", "count": 664}, {"week": "0:00+09:00", "label": "09:00", "count": 557}, {"week": "0:00+09:00", "label": "09:00", "count": 617}, {"week": "0:00+09:00", "label": "09:00", "count": 627}, {"week": "0:00+09:00", "label": "09:00", "count": 730}, {"week": "0:00+09:00", "label": "09:00", "count": 437}, {"week": "0:00+09:00", "label": "09:00", "count": 487}, {"week": "0:00+09:00", "label": "09:00", "count": 302}], "sources": [{"name": "中部経済新聞 - PDF版 - Powered by Dow Jones", "count": 225, "reach": 322943315}, {"name": "Infoseekニュース", "count": 202, "reach": 487849999}, {"name": "Excite エキサイト", "count": 201, "reach": 668727223}, {"name": "BtoBプラットフォーム 業界チャネル", "count": 200, "reach": 23817016}, {"name": "みんなの経済新聞ネットワーク", "count": 200, "reach": 519448844}, {"name": "Yahoo!ニュース Japan", "count": 183, "reach": 22919425006}, {"name": "Note", "count": 177, "reach": 10560844956}, {"name": "産経新聞ニュース", "count": 159, "reach": 1738525428}], "keyphrases": [{"phrase": "国際展示場", "count": 457}, {"phrase": "名古屋市", "count": 414}, {"phrase": "旅行者", "count": 399}, {"phrase": "愛知県", "count": 398}, {"phrase": "利用者", "count": 392}, {"phrase": "サービス", "count": 386}], "evidence": [{"title": "四日市～中部国際空港の直通バスが再開へ、3社で運行、バスタ整備やビジネス需要などにらみ", "source": "Yahoo!ニュース Japan", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "再開される直通バスの路線図（記事中の図は3社による発表資料から）\n\n三重交通株式会社、名阪近鉄バス株式会社、三岐鉄道株式会社の3社は12月23日、四日市と中部国際空港を結ぶ空港アクセスバスの再開に向け、国土交通省中部運輸局に認可申請をしたと発表した。バスタ四日市の整備の進展、製造業の集積を背景とした…", "reach": 121048735, "url": "https://article.yahoo.co.jp/detail/4cf0e5e46a5233f9ae22ef7fb6e580998b91e8b5"}, {"title": "中部国際空港で「セントレア空港事業者合同企業説明会」を開催！空港島内の18社が集結し、300人以上の参加者に対し、空を支える仕事を紹介しました。", "source": "朝日新聞", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "2026年12月19日（土）、今年で6回目となる「セントレア空港事業者合同企業説明会」を開催。中部国際空港内でさまざまな業務を担う企業が、参加者に対し、仕事内容や職場環境、採用情報などを説明しました。\n\n各企業のブースの様子 中部国際空港株式会社（所在：愛知県常滑市、代表：籠橋寛典）は、2026年1…", "reach": 21886604, "url": "https://www.asahi.com/and/pressrelease/17156120"}, {"title": "【愛知県岡崎市】来年もやります！「おかざき文具・クリエーター博2027」", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "文房具ブロガーの猪口フミヒロです。 愛知県岡崎市は日本の真ん中あたりに位置するのに意外に不便な場所だ。新幹線の名古屋駅から30分から45分くらいかかる。中部国際空港セントレアからだと1時間弱かかってしまう。 住みやすいのであまり気にしたことはないけれど、イベントなどには向いていないと思います。でも、…", "reach": 121048735, "url": "https://news.yahoo.co.jp/expert/articles/34700542ed436a52a06932d5e90b8ec7fc8a6eea"}, {"title": "三菱UFJ・三井住友・みずほの12月31日から1月3日、窓口とATM、「ダイレクト」の年末年始の営業を3行分まとめて一覧で確認", "source": "Yahoo!ニュース Japan", "date": "2026/12/24", "sentiment": "neutral", "excerpt": "年末年始の銀行は、窓口が休みでも、ATMやインターネットバンキングは動いています。ただ、使える時間や手数料の扱いは、銀行ごとに少しずつ違います。 三菱UFJ銀行は2026年12月3日現在、みずほ銀行は2026年12月16日現在、三井住友銀行は公式サイトの「年末年始営業のご案内」で、2026年12月3…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/d652067c4db3d8254baabd536b577e71997e95a6"}, {"title": "四日市―中部国際空港の高速バス復活へ 来年4月にも、キオクシア正門前などに停留所", "source": "中日新聞Web", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "2024年4月に休止された四日市市と中部国際空港（愛知県常滑市）を結ぶ高速バスが、来年4月にも復活する見通しとなった。三重交通（津市）と名阪近鉄バス（名古屋市）、三岐鉄道（四日市市）の3社が23日、国土交通省に路線の認可申請をした。\n\n発表によると、来年4月23日に運行を開始。四日市市内では近鉄四日…", "reach": 13401431, "url": "https://www.chunichi.co.jp/article/1357454"}]}, "social": {"count": 92683, "engagement": 1210183, "reach": 917220323, "sentiment": {"positive": 21904, "neutral": 66967, "negative": 3812, "unknown": 0}, "sentPct": {"pos": 23.6, "neu": 72.3, "neg": 4.1}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 2501}, {"week": "0:00+09:00", "label": "09:00", "count": 9369}, {"week": "0:00+09:00", "label": "09:00", "count": 4467}, {"week": "0:00+09:00", "label": "09:00", "count": 4903}, {"week": "0:00+09:00", "label": "09:00", "count": 7755}, {"week": "0:00+09:00", "label": "09:00", "count": 6477}, {"week": "0:00+09:00", "label": "09:00", "count": 9913}, {"week": "0:00+09:00", "label": "09:00", "count": 7684}, {"week": "0:00+09:00", "label": "09:00", "count": 7779}, {"week": "0:00+09:00", "label": "09:00", "count": 6274}, {"week": "0:00+09:00", "label": "09:00", "count": 5644}, {"week": "0:00+09:00", "label": "09:00", "count": 7622}, {"week": "0:00+09:00", "label": "09:00", "count": 6699}, {"week": "0:00+09:00", "label": "09:00", "count": 5596}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 89127, "engagement": 775683}, {"key": "instagram", "name": "Instagram", "count": 1195, "engagement": 381488}, {"key": "bluesky", "name": "Bluesky", "count": 990, "engagement": 2697}, {"key": "youtube", "name": "YouTube", "count": 626, "engagement": 50312}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 491, "engagement": 0}, {"key": "social_blogs", "name": "ブログ", "count": 248, "engagement": 0}, {"key": "reddit", "name": "Reddit", "count": 4, "engagement": 3}], "keyphrases": [{"phrase": "お願い", "count": 5050}, {"phrase": "セントレア発", "count": 3727}, {"phrase": "フォロー ②", "count": 3386}, {"phrase": "オリジナルグッズ", "count": 3224}, {"phrase": "航空券", "count": 3223}, {"phrase": "スポット", "count": 3178}, {"phrase": "エアライン紹介", "count": 3172}, {"phrase": "セントレア空旅キャンペーン", "count": 3161}], "evidence": [{"platform": "Instagram", "author": "一般ユーザー", "date": "2026/11/24", "sentiment": "neutral", "engagement": 24738, "excerpt": "あの雪見だいふくが ビッグサイズのスクイーズになったよ❣️ もっちもち触感で大ボリュームな 雪見だいふくスクイーズには あまい香りもついているよ✨ 大きな雪見だいふくは MOOOSH店舗・ブルーム公式オンラインショップで、2026年11月26日(木)より順次発売予定です。 ※中部国際空港店・梅田HEP FIVE店・福岡…", "url": "https://www.instagram.com/p/DgHljpegpU-/"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/03", "sentiment": "neutral", "engagement": 18793, "excerpt": "QT @chairaficionado: 貸せ、消火設備のデザイン化ってのはこうやるんだよ、兄弟😠 (中部国際空港セントレアにて) http ://t.co/wS6zUOl ZU http ://t.co/oaSZhVK9pt ; @L truere The Apple Store on 5th Ave i  fill…", "url": "https://x.com/komakom24459384/status/2106292566144819330"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/10/31", "sentiment": "neutral", "engagement": 17546, "excerpt": "手打ち蕎麦は江戸時代から続く歴史ある和食文化です🍲 紗羅餐の十割蕎麦は湯ごねではなく、そばがきと蕎麦湯の中間ほどゆるい【ともつなぎ】の手法で打ちます。 ともつなぎを冷やしてから入れることで、お湯の熱による香りを飛ばさず、風味よく出来る限り細打ちの十割蕎麦が紗羅餐らしい十割蕎麦と言えます。 蕎麦の生地感を触りながら追加の…", "url": "https://www.instagram.com/reel/DfJUiiPTYz_/"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/09/29", "sentiment": "positive", "engagement": 12928, "excerpt": "中部国際空港名物、外国人はこういうの置いとけば喜ぶんだろみたいな安直な発想のNINJA http ://t.co/9hpXASPbS7", "url": "https://x.com/oumi_channel/status/2104881266810339714"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/10/14", "sentiment": "neutral", "engagement": 8030, "excerpt": "＼この写真、約20年前！👀✈️／ 写真に写っている機体は何かわかりますか？ 実は、約20年前のドリームリフターなんです！📸 ボーイング747LCFドリームリフターは、2026年で初飛行から20周年を迎えました🎉 当時は現在とは見た目が大きく異なり、ずいぶん印象が違いますね👀✨ ボーイング787の主要部品を運ぶドリームリ…", "url": "https://www.instagram.com/p/DeeSi_iFHfc/"}]}}</script>
+<script id="report-data" type="application/json">{"slug": "centrair", "company_ja": "中部国際空港株式会社（セントレア）", "company_en": "Central Japan International Airport (Centrair)", "palette": {"primary": "#0072CE", "dark": "#003B73", "accent": "#00A9E0", "soft": "#EBF5FC", "ink": "#0F1E2E"}, "media": {"count": 7024, "reach": 69020118348, "sentiment": {"positive": 467, "neutral": 6306, "negative": 246, "unknown": 5}, "sentimentDenominator": 7019, "sentPct": {"pos": 6.7, "neu": 89.8, "neg": 3.5}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 157}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 630}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 471}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 285}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 459}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 601}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 664}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 557}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 617}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 627}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 730}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 437}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 487}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 302}], "sources": [{"name": "中部経済新聞", "count": 225, "reach": 322943315}, {"name": "Infoseekニュース", "count": 202, "reach": 487849999}, {"name": "Excite エキサイト", "count": 201, "reach": 668727223}, {"name": "BtoBプラットフォーム 業界チャネル", "count": 200, "reach": 23817016}, {"name": "みんなの経済新聞ネットワーク", "count": 200, "reach": 519448844}, {"name": "Yahoo!ニュース Japan", "count": 183, "reach": 22919425006}, {"name": "Note", "count": 177, "reach": 10560844956}, {"name": "産経新聞ニュース", "count": 159, "reach": 1738525428}], "keyphrases": [{"phrase": "国際展示場", "count": 457}, {"phrase": "名古屋市", "count": 414}, {"phrase": "旅行者", "count": 399}, {"phrase": "愛知県", "count": 398}], "evidence": [{"title": "四日市～中部国際空港の直通バスが再開へ、3社で運行、バスタ整備やビジネス需要などにらみ", "source": "Yahoo!ニュース Japan", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "三重交通、名阪近鉄バス、三岐鉄道の3社は、四日市～中部国際空港の直通バス再開に向け認可申請し、2027年4月23日の運行開始を目指す。乗務員不足で2024年3月に休止した路線を、空港行きの事前予約制などを導入して共同運行する。四日市～空港と長島温泉～空港の2系統を設け、一部便は金城ふ頭を経由する。再開記念運賃は四日市市内・長島温泉～空港が…", "url": "https://article.yahoo.co.jp/detail/4cf0e5e46a5233f9ae22ef7fb6e580998b91e8b5"}, {"title": "中部国際空港で「セントレア空港事業者合同企業説明会」を開催！空港島内の18社が集結し、300人以上の参加者に対し、空を支える仕事を紹介しました。", "source": "朝日新聞", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "中部国際空港は2026年12月19日、セントレア第1ターミナルで6回目となる空港事業者合同企業説明会を開催しました。航空会社やグランドハンドリング、旅客サービス、保安、施設管理など18社が出展し、300人を超える求職者に仕事内容や職場環境、採用情報を紹介しました。新卒・第二新卒から転職希望者まで幅広い参加者を対象に、個別相談や理系向け相談…", "url": "https://www.asahi.com/and/pressrelease/17156120"}, {"title": "四日市―中部国際空港の高速バス復活へ 来年4月にも、キオクシア正門前などに停留所", "source": "中日新聞Web", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "2024年3月末に運転手不足で休止した四日市市―中部国際空港の高速バスが、2025年4月23日に運行を再開する見通しとなった。三重交通、名阪近鉄バス、三岐鉄道の3社が路線認可を申請した。近鉄四日市駅、生桑車庫、キオクシア正門前、垂坂駐車場に停留所を設け、近鉄四日市駅から空港まで約1時間20分。2028年3月までのキャンペーン運賃は片道2,…", "url": "https://www.chunichi.co.jp/article/1357454"}, {"title": "東邦ガス・名古屋鉄道・中部国際空港の女性活躍推進を支援 中部地域の3社が企業横断型「クロスメンタリング」に参画", "source": "TBS NEWS DIG", "date": "2026/12/21", "sentiment": "positive", "excerpt": "パーソルテンプスタッフが女性のキャリア形成を支援する企業横断型「クロスメンタリング」を立ち上げ、東邦ガス、名古屋鉄道、中部国際空港の3社が参画しました。2026年10月から2027年2月まで、女性メンター5人とメンティー5人が交流や研修、3回のメンタリングに参加します。異なる企業の経験や価値観に触れ、キャリアの視野や選択肢を広げるとともに…", "url": "https://newsdig.tbs.co.jp/articles/prtimes/3171597?display=1"}, {"title": "HAMBURGER BOYS・金田ヒデミさんに聞く！「セントレア道民割」キャンペーンと中部旅の魅力", "source": "Yahoo!ニュース Japan", "date": "2026/12/16", "sentiment": "neutral", "excerpt": "HAMBURGER BOYSの金田ヒデミさんが、セントレア公式応援サポーターとしてPRする「セントレア道民割2026-2027」を紹介。北海道在住者が対象路線の直行便を往復利用すると、中部地方の名産品や愛知県内の賛同施設で使える特典が受けられる。期間は2026年12月1日から2027年5月31日までで、前回は約1万人が利用した。金田さんは…", "url": "https://article.yahoo.co.jp/detail/bf026e1143d371dfa6d8ad5b70e4558e8c319b97"}], "peak": {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 730}}, "social": {"count": 92683, "engagement": 1210183, "reach": 917220323, "sentiment": {"positive": 21904, "neutral": 66967, "negative": 3812, "unknown": 0}, "sentimentDenominator": 92683, "sentPct": {"pos": 23.6, "neu": 72.3, "neg": 4.1}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 2501}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 9369}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 4467}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 4903}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 7755}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 6477}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 9913}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 7684}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 7779}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 6274}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 5644}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 7622}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 6699}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 5596}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 89127, "engagement": 775683}, {"key": "instagram", "name": "Instagram", "count": 1195, "engagement": 381488}, {"key": "bluesky", "name": "Bluesky", "count": 990, "engagement": 2697}, {"key": "youtube", "name": "YouTube", "count": 626, "engagement": 50312}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 491, "engagement": 0}, {"key": "social_blogs", "name": "ブログ", "count": 248, "engagement": 0}, {"key": "reddit", "name": "Reddit", "count": 4, "engagement": 3}], "keyphrases": [{"phrase": "セントレア発", "count": 3727}, {"phrase": "オリジナルグッズ", "count": 3224}, {"phrase": "航空券", "count": 3223}, {"phrase": "スポット", "count": 3178}, {"phrase": "エアライン紹介", "count": 3172}, {"phrase": "セントレア空旅キャンペーン", "count": 3161}, {"phrase": "プレゼントキャンペーン", "count": 3160}], "evidence": [{"platform": "Instagram", "author": "セントレア【公式】", "date": "2026/10/14", "sentiment": "neutral", "engagement": 8030, "excerpt": "＼この写真、約20年前！👀✈️／ 写真に写っている機体は何かわかりますか？ 実は、約20年前のドリームリフターなんです！📸 ボーイング747LCFドリームリフターは、2026年で初飛行から20周年を迎えました🎉 当時は現在とは見た目が大きく異なり、ずいぶん印象が違いますね👀✨ ボーイング787の主要部品を運ぶドリームリフター✈️ 世界にわずか4機しかない、と…", "url": "https://www.instagram.com/p/DeeSi_iFHfc/"}, {"platform": "YouTube", "author": "一般ユーザー", "date": "2026/12/07", "sentiment": "neutral", "engagement": 7099, "excerpt": "✈️セントレア発着の国内線ペア往復航空券が抽選で5組10名様に！12/15(火)まで。 応募はInstagram「公式アカウント」をフォロー＆キャンペーン投稿にクイズ回答！ ※上限・利用条件あり。詳細は同Instagramのハイライトへ。TikTokのコメントは応募対象外です。 ==いつかまた== ［出演］ 山本栞 根井深考 早坂架威 石川翔鈴 吉田叡史…", "url": "https://www.youtube.com/watch?v=x-aJEpfAPSs"}, {"platform": "Instagram", "author": "JAL公式アカウント", "date": "2026/11/13", "sentiment": "positive", "engagement": 6486, "excerpt": "＼行ってみたい！と思った方は「✈️」でコメントしてください🎵／ JALが提案する観光ガイド「 #OnTripJAL 」から、今回は“空港から出ずに楽しめるスポット5選”をご紹介🙌 フライトまで少し時間があるなら、空港内のスポットを楽しんでみませんか？✨ 飛行機を間近で楽しめるスポットから、チョコレート工場の見学、ワインや沖縄文化を満喫できる場所まで、空港での…", "url": "https://www.instagram.com/p/DfrUE9NEwVh/"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/09/29", "sentiment": "positive", "engagement": 12928, "excerpt": "中部国際空港名物、外国人はこういうの置いとけば喜ぶんだろみたいな安直な発想のNINJA", "url": "https://x.com/oumi_channel/status/2104881266810339714"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/03", "sentiment": "neutral", "engagement": 18793, "excerpt": "中部国際空港セントレアで、消火設備をデザインに溶け込ませた事例を紹介する投稿。Apple Store 5番街の、消火器を隠す小さな扉の写真も引用されている。", "url": "https://x.com/komakom24459384/status/2106292566144819330"}], "peak": {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 9913}}}<\/script>
 <script>
+
 (function() {
   const DATA = JSON.parse(document.getElementById("report-data").textContent);
 
@@ -499,7 +512,7 @@
         const idx = Number(c.getAttribute("data-idx"));
         const p = pts[idx];
         const share = total > 0 ? ((p.d.count / total) * 100).toFixed(1) : "0.0";
-        tip.innerHTML = esc(p.d.week) + "週：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
+        tip.innerHTML = esc(p.d.weekLabel) + "：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
         const rect = svg.getBoundingClientRect();
         const leftPct = p.x / W;
         const leftPx = Math.min(Math.max(leftPct * rect.width - 70, 8), Math.max(8, rect.width - 210));
@@ -620,6 +633,7 @@
     });
   });
 })();
-</script>
+
+<\/script>
 </body>
 </html>

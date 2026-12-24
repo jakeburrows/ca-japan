@@ -244,6 +244,12 @@ html, body {
   font-size: 12px; color: var(--muted);
 }
 .muted { color: var(--muted); font-size: 13px; }
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+.dept-card { border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--tint); }
+.dept-name { font-weight: 700; color: var(--secondary); font-size: 13.5px; margin-bottom: 6px; }
+.dept-card p { margin: 0; font-size: 13px; }
+.dept-tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 </style>
 </head>
 <body>
@@ -264,7 +270,7 @@ html, body {
 <main class="wrap">
   <section class="hero">
     <div class="hero-kicker">
-      <span>オーガニックコスメ・ヘアケア・ギフト</span>
+      <span>オーガニックヘアケア・ボディケア・フレグランス｜ブランドマーケ／SNS・EC／PR・リテール部門向け</span>
       <span>・</span>
       <span>集計期間：2026年9月25日〜12月24日（90日間）</span>
     </div>
@@ -277,16 +283,16 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">メディア報道件数</span>
-        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="media" aria-label="メディア報道件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">1,059<span class="kpi-unit">件</span></div>
-      <div class="kpi-note">ピーク週：2026-11-30（168 件）</div>
+      <div class="kpi-note">ピーク週：2026/11/30（168 件）</div>
     </div>
 
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNS投稿件数</span>
-        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="social" aria-label="SNS投稿件数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">11,199<span class="kpi-unit">件</span></div>
       <div class="kpi-note">最多媒体：X（旧Twitter）（96.4%）</div>
@@ -295,7 +301,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">SNSポジティブ比率</span>
-        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="pos" aria-label="SNSポジティブ比率の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">9.8<span class="kpi-unit">%</span></div>
       <div class="kpi-note">ポジティブ 1,096 件 / ネガティブ 0.2%</div>
@@ -304,7 +310,7 @@ html, body {
     <div class="kpi">
       <div class="kpi-top">
         <span class="kpi-label">90日間の総言及数</span>
-        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">i</button>
+        <button type="button" class="info-btn" data-pop="total" aria-label="総言及数の算出式を表示" aria-expanded="false">ⓘ</button>
       </div>
       <div class="kpi-val">12,258<span class="kpi-unit">件</span></div>
       <div class="kpi-note">Media 8.6% ／ Social 91.4%</div>
@@ -330,7 +336,7 @@ html, body {
       </div>
       <div class="card">
         <h3>報道センチメント構成</h3>
-        <p class="card-sub">オンラインニュース 1,059 件の論調バランス</p>
+        <p class="card-sub">オンラインニュースのうちセンチメント判定済み 1,059 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="報道センチメント比率">
           <span style="width:7.5%;background:var(--pos)" title="ポジティブ 7.5%"></span>
           <span style="width:92.5%;background:var(--neu)" title="ニュートラル 92.5%"></span>
@@ -344,10 +350,10 @@ html, body {
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>報道の主なポイント</h3>
         <ul class="takeaways">
-          <li>過去90日間で合計 1,059 件のオンライン報道を確認。最大ピークは 2026-11-30 週の 168 件（週平均 76 件の約 2.2 倍）でした。</li>
-<li>主要掲載媒体のトップは「ライブドアニュース」（33 件）で、上位8媒体を中心にニュース波及が広がっています。</li>
-<li>報道センチメントはポジティブ 7.5%（79 件）・ニュートラル 92.5%・ネガティブ 0.0%（0 件）。ネガティブ報道は極めて低く、安定した報道環境です。</li>
-        </ul>
+          <li>過去90日間のオンライン報道は 1,059 件。最大ピークは 2026/11/30週の 168 件で、「【john masters organics】12月2日よりCIBONE(表参道)で期間限定POP UPを開催」（12/1）や、「人気のブラシ刻印にホリデーシーズン限定のデザインが登場。心に刻むパーソナルなギフトを。」（12/4）など、ホリデーギフト施策に関するリリースが複数媒体で配信されました。</li>
+<li>主要掲載媒体は「ライブドアニュース」（33 件）、「TRILL」（28 件）、「BtoBプラットフォーム 業界チャネル」（26 件）。商品面では「【ジョンマスター・ユナイテッドアローズ】大注目の新ブランド誕生！」（9/28）、「『ジョンマスターオーガニック』がフレグランス ヘア＆ボディ コレクションを発売 NYの街をテーマにした5つの香り」（10/15）、「【ジョンマスターオーガニック・クリスマスコフレ】この冬、心地よいケアを楽しめる限定コフレ」（10/24）が報じられています。</li>
+<li>報道センチメントはポジティブ 7.5%（79 件）・ニュートラル 92.5%（980 件）・ネガティブ 0.0%（0 件）。ヘアケアのまとめ記事（ホームケア、頭皮ケア等）の中でブランドが紹介されるケースも多いため、PR・リテール部門は自社リリース由来の露出とまとめ記事での紹介を分けて評価するのが有効です。</li>
+</ul>
       </div>
     </div>
 
@@ -400,18 +406,13 @@ html, body {
       </div>
       <div class="card">
         <h3>報道内の頻出キーワード</h3>
-        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ</p>
+        <p class="card-sub">記事本文から自動抽出された主要共起フレーズ（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">ヘアケア</span>
 <span class="tag">フレグランス ヘア</span>
 <span class="tag">ブランド</span>
 <span class="tag">ボディ コレクション</span>
 <span class="tag">ボディケア</span>
-<span class="tag">good for us ,</span>
-<span class="tag">ご購入</span>
-<span class="tag">セット</span>
-<span class="tag">アイテム</span>
-<span class="tag">阪急うめ</span>
         </div>
       </div>
     </div>
@@ -424,48 +425,48 @@ html, body {
       <div id="media-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-09-28 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/09/28 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">【ジョンマスター・ユナイテッドアローズ】大注目の新ブランド誕生！展示会で見つけたおすすめを厳選レポート【どこで買える？】</div>
-              <p class="doc-excerpt">ジョンマスターオーガニックとユナイテッドアローズの協業ブランド「john masters UNITED ARROWS」が、2026年9月17日にデビュー。美容の知見と洗練された日常着の感性を融合し、ラウンジウェアやシティウェアなどを展開する。注目の「モイスチャーリブ」シリーズは、保湿成分のビタミンE（酢酸トコフェロール）を練り込んだ素材が特徴。商品はオンラインとユナイテッドアローズ グリーンレーベルリラクシングの一部店舗で販売され、20</p>
+              <p class="doc-excerpt">ジョンマスターオーガニックとユナイテッドアローズの協業ブランド「john masters UNITED ARROWS」が、2026年9月17日にデビュー。美容の知見と洗練された日常着の感性を融合し、ラウンジウェアやシティウェアなどを展開する。注目の「モイスチャーリブ」シリーズは、保湿成分のビタミンE（酢酸トコフェロール）を練り込んだ素材が特徴。商品はオンラインとユナイテッドアローズ グリーンレ…</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/23507acd3548895a43ce869c75bd98fe92364617" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-05 · Yahoo!ニュース Japan · リーチ 129,518,229</span>
+                <span class="doc-meta">2026/10/15 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">髪はオヤジの命♡ ホームケアにもこだわって、サロン帰りのヘアを再現！【12選】</div>
-              <p class="doc-excerpt">ヘアスタイルをサロン帰りのように保つには、毎日のホームケアが重要と紹介。株式会社ジョンマスターオーガニックグループのジョンマスターオーガニックからは、髪内部に潤いとハリを与えてうねりを抑える「ボンドレイヤースムースヘアセラム」（150㎖、4950円）が掲載されている。記事では、パーマ後のダメージケアやボリュームアップ、カラーの色落ち対策など、計12点のヘアケア商品を取り上げている。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/f70467d9185d27c9457fd68b4d7ab0a8049c6ee4" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">「ジョンマスターオーガニック」がフレグランス ヘア＆ボディ コレクションを発売 NYの街をテーマにした5つの香り</div>
+              <p class="doc-excerpt">ジョンマスターオーガニックは、NYの街に着想を得た5つの香りを展開する、ブランド初のフレグランス ヘア＆ボディ コレクションを10月22日から順次発売する。ヘアミスト、ハンドクリーム、マルチオイルなど全6アイテムで、阪急うめだ本店のポップアップストアでは10月14日から先行販売する。調香はNY在住の調香師ルーク・マルヴィーが担当。紹介された香りには、23時のハドソン川、朝のイーストビレッジ、午…</p>
+              <a class="doc-link" href="https://news.yahoo.co.jp/articles/856f9b989486462840b4a78766f75191b0db3515" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-24 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="doc-meta">2026/10/24 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
               <div class="doc-title">【ジョンマスターオーガニック・クリスマスコフレ】この冬、心地よいケアを楽しめる限定コフレ</div>
               <p class="doc-excerpt">ジョンマスターオーガニックは、ホリデーシーズン限定コフレ第2弾を11月5日に発売。ヘアグロースエッセンス3本セット（16,038円）、選べるシャンプー・コンディショナーとヘアケア小物のコフレ（5,940円〜10,010円〜）、香りを選べるハンドケアセット（7,150円）を展開する。いずれもギフトバッグやボックス付きで、自分へのご褒美や贈り物に向けた限定商品。</p>
               <a class="doc-link" href="https://news.yahoo.co.jp/articles/b2a3a9a8796d33783d2c7bbbe81840dcd50699bc" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-15 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="doc-meta">2026/12/01 · オリコン ORICON NEWS · リーチ 40,063,621</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">「ジョンマスターオーガニック」がフレグランス ヘア＆ボディ コレクションを発売 NYの街をテーマにした5つの香り</div>
-              <p class="doc-excerpt">ジョンマスターオーガニックは、NYの街に着想を得た5つの香りを展開する、ブランド初のフレグランス ヘア＆ボディ コレクションを10月22日から順次発売する。ヘアミスト、ハンドクリーム、マルチオイルなど全6アイテムで、阪急うめだ本店のポップアップストアでは10月14日から先行販売する。調香はNY在住の調香師ルーク・マルヴィーが担当。紹介された香りには、23時のハドソン川、朝のイーストビレッジ、午前9時のノリータを表現したものがある。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/856f9b989486462840b4a78766f75191b0db3515" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">【john masters organics】12月2日よりCIBONE(表参道)で期間限定POP UPを開催</div>
+              <p class="doc-excerpt">NYの5つの街と5つ時間を表現した「First Fragrance Hair＆Body Collection」を中心に、香りとデザインが日常を彩る新たな世界観を提案 ジョンマスターオーガニックは、2026年12月2日（水）から12月27日（日）まで、表参道・CIBONEにて期間限定POP UPを開催します。 1994年、NY・SoHoで誕生したジョンマスターオーガニック。 …</p>
+              <a class="doc-link" href="https://beauty.oricon.co.jp/pressrelease/3111413/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-10-12 · Yahoo!ニュース Japan · リーチ 125,527,061</span>
+                <span class="doc-meta">2026/12/04 · オリコン ORICON NEWS · リーチ 40,063,621</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              <div class="doc-title">ハリコシのないペタンコ髪を解消するには？美プロおすすめヘアケアコスメ＆テク</div>
-              <p class="doc-excerpt">美プロが、髪のハリ・コシ不足は加齢だけでなくストレスや過剰なコーティング、頭皮環境の悪化、ダメージも原因になると解説。頭皮ケアやボリュームアップに役立つアイテムとして、ジョンマスターオーガニックのボタニカルコンセントレイト クリームシャンプー（300g、9,900円、10月8日発売）を紹介している。頭皮と髪の汚れを浮かせながら潤いを補う商品で、インナーケアにはタンパク質の吸収を助ける酢の物やレモンも勧めている。</p>
-              <a class="doc-link" href="https://news.yahoo.co.jp/articles/4ff31cd12c5293d421d7348242270a0a0f88b75a" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
+              <div class="doc-title">人気のブラシ刻印にホリデーシーズン限定のデザインが登場。心に刻むパーソナルなギフトを。</div>
+              <p class="doc-excerpt">ジョンマスターオーガニックより、大切な想いや思い出を刻むパーソナルな贈り物として人気のブラシ刻印ギフトに、新たなデザインが2026年12月5日（土）より登場します。 ※画像はイメージです 「自然の力で、人の未来をひらく。」をコンセプトに掲げるジョンマスターオーガニックでは、公式オンラインストアおよび一部直営店舗にて、対象のヘアブラシにお好きな文字を刻印できる「ブラシ刻印サー…</p>
+              <a class="doc-link" href="https://beauty.oricon.co.jp/pressrelease/3119328/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>
             </article>
       </div>
     </div>
@@ -476,7 +477,7 @@ html, body {
     <div class="grid2">
       <div class="card">
         <h2>週別SNS投稿推移（過去90日間）</h2>
-        <p class="card-sub">ピーク週は 2026-11-02 週（4,087 件）。タップ・ホバーで週別件数を確認できます。</p>
+        <p class="card-sub">ピーク週は 2026/11/02週（4,087 件）。タップ・ホバーで週別件数を確認できます。</p>
         <div class="chart-wrap" id="social-chart-wrap">
           <div class="chart-tooltip" id="social-tip"></div>
           <svg class="chart-svg" id="social-svg" viewBox="0 0 640 240" role="img" aria-label="週別SNS投稿推移グラフ"></svg>
@@ -484,7 +485,7 @@ html, body {
       </div>
       <div class="card">
         <h3>SNSセンチメント構成</h3>
-        <p class="card-sub">SNS投稿 11,199 件の感情分布</p>
+        <p class="card-sub">SNS投稿のうちセンチメント判定済み 11,199 件の構成比（ポジティブ＋ニュートラル＋ネガティブ＝100%）</p>
         <div class="sentbar" aria-label="SNSセンチメント比率">
           <span style="width:9.8%;background:var(--pos)" title="ポジティブ 9.8%"></span>
           <span style="width:90.0%;background:var(--neu)" title="ニュートラル 90.0%"></span>
@@ -497,7 +498,8 @@ html, body {
         </div>
         <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
         <h3>PR・マーケティングへの示唆</h3>
-        <p style="margin:0;font-size:13.5px;color:var(--ink)">90日間でメディア報道1,059件（ネガティブ0.0%）、SNS投稿11,199件（ネガティブわずか0.2%）と極めてクリーンで上質なブランド評価を維持しています。ユナイテッドアローズとの新ブランド展開やホリデーギフト・フレグランスコレクションが話題を牽引しており、ギフト需要とリピート購入者の声を分けて捉えることで年間販促の精度が高まります。</p>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)">SNS投稿は 11,199 件。最多は 2026/11/02週の 4,087 件で、ブランド初の「Fragrance Hair &amp; Body Collection」のアンバサダーに「原因は自分にある。」の大倉空人さん・杢代和人さんが就任した発表（11/2）と特設ページ公開が大きな反応を集めました。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink)">SNSでは「アンバサダー」「和人さん」「ボディ コレクション」「公式オンラインストア」「直営店舗」「限定セット」が頻出。10/22発売のフレグランス ヘア＆ボディ コレクションは、NYの5つの街と時間をテーマにした5種の香りとして紹介され、アンバサダー関連の投稿が継続しています。SNS・EC部門は、アンバサダー施策が公式オンラインストアや直営店舗への関心にどうつながったかを把握するのが有効です。</p>
       </div>
     </div>
 
@@ -517,7 +519,7 @@ html, body {
           <div class="hbar-val">312 件 (2.8%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">bluesky</div>
+          <div class="hbar-label">Bluesky</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">26 件 (0.2%)</div>
         </div>
@@ -532,7 +534,7 @@ html, body {
           <div class="hbar-val">13 件 (0.1%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">little_red_book</div>
+          <div class="hbar-label">RED（小紅書）</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">11 件 (0.1%)</div>
         </div>
@@ -542,7 +544,7 @@ html, body {
           <div class="hbar-val">10 件 (0.1%)</div>
         </div>
 <div class="hbar">
-          <div class="hbar-label">social_reviews</div>
+          <div class="hbar-label">レビューサイト</div>
           <div class="hbar-track"><div class="hbar-fill alt" style="width:2%"></div></div>
           <div class="hbar-val">7 件 (0.1%)</div>
         </div>
@@ -550,17 +552,14 @@ html, body {
       </div>
       <div class="card">
         <h3>SNS頻出テーマ・キーワード</h3>
-        <p class="card-sub">投稿内で多く言及されている関連語句</p>
+        <p class="card-sub">投稿内で多く言及されている関連語句（定型句・ノイズ語句は表示対象外）</p>
         <div class="tags">
           <span class="tag">限定セット</span>
 <span class="tag">公式オンラインストア</span>
 <span class="tag">和人さん</span>
 <span class="tag">アンバサダー</span>
 <span class="tag">ボディ コレクション</span>
-<span class="tag">アーティスト</span>
-<span class="tag">限定コンテンツ</span>
 <span class="tag">ブランド</span>
-<span class="tag">フォロー</span>
 <span class="tag">直営店舗</span>
 <span class="tag">限定短期企画</span>
 <span class="tag">悪ノリコラボプレゼント企画</span>
@@ -576,48 +575,43 @@ html, body {
       <div id="social-evidence" class="evidence-list" hidden>
         <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-24 · Instagram · 一般ユーザー · ENG 43,219</span>
+                <span class="doc-meta">2026/11/02 · X（旧Twitter） · ジョンマスターオーガニック · ENG 7,681</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">takato.okura412が、ジョンマスターオーガニックの「Fragrance Hair &amp; Body Collection」アンバサダー第2弾コラボを紹介。12月8日から限定セット第2弾が発売されると告知しています。 #ジョンマスターオーガニック #ジョンマスターフレグランス #PR</p>
-              <a class="doc-link" href="https://www.instagram.com/p/DgHYmIIHzz4/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">ジョンマスターオーガニックから、NYの5つの街と時間をテーマにしたブランド初のフレグランス ヘア＆ボディコレクションが2026年10月22日に登場。大倉空人さんと杢代和人さんがアンバサダーを務め、直営店舗では限定セット第1弾の事前予約を受付中。公式オンラインストアでは11月5日から限定コンテンツを展開し、店舗とオンラインで特典付き限定セットも販売します。</p>
+              <a class="doc-link" href="https://x.com/johnmasters_jp/status/2117097113863455054" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-24 · Instagram · 一般ユーザー · ENG 38,331</span>
+                <span class="doc-meta">2026/11/02 · Instagram · 一般ユーザー · ENG 31,258</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">mokudai520_kが、johnmastersorganics_japanの「Fragrance Hair ＆ Body Collection」アンバサダー企画第2弾を紹介。12月8日から限定セット第2弾が発売されると告知し、描いたイラストも見てほしいと呼びかけています。#PR #ジョンマスターオーガニック #ジョンマスターフレグランス</p>
-              <a class="doc-link" href="https://www.instagram.com/p/DgICT8GGBvc/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
-            </article>
-<article class="doc-card">
-              <div class="doc-head">
-                <span class="doc-meta">2026-11-02 · Instagram · 一般ユーザー · ENG 31,258</span>
-                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
-              </div>
-              
-              <p class="doc-excerpt">mokudai520_kが、john masters organicsのFragrance Hair ＆ Body Collectionアンバサダーに就任。初登場のフレグランスコレクションと、11月5日発売の限定セットを紹介し、チェックを呼びかけています。 #PR #ジョンマスターオーガニック #ジョンマスターフレグランス</p>
+              <p class="doc-excerpt">mokudai520_kがjohn masters organicsの「Fragrance Hair &amp; Body Collection」アンバサダーに就任。ブランド初のフレグランスコレクションが登場し、11月5日から限定セットも発売されると紹介した。 #PR #ジョンマスターオーガニック #ジョンマスターフレグランス</p>
               <a class="doc-link" href="https://www.instagram.com/p/DfPB0cNmGgu/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-02 · X（旧Twitter） · 一般ユーザー · ENG 7,706</span>
+                <span class="doc-meta">2026/11/05 · X（旧Twitter） · 大倉空人 STAFF【公式】 · ENG 4,157</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
+              <p class="doc-excerpt">11月2日の注目投稿では、大倉空人と杢代和人がjohn masters organicsのFragrance Hair ＆ Body Collectionアンバサダーに就任したと発表。特設ページが公開され、直営店と公式オンラインストアで特典付き限定セット第1弾も販売された。</p>
+              <a class="doc-link" href="https://x.com/okura_takato412/status/2118292383372861625" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+            </article>
+            <article class="doc-card">
+              <div class="doc-head">
+                <span class="doc-meta">2026/11/02 · X（旧Twitter） · 一般ユーザー · ENG 7,706</span>
+                <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
+              </div>
               <p class="doc-excerpt">ジョンマスターオーガニック初のフレグランス ヘア＆ボディコレクションが、2026年10月22日より発売。NYの5つの街と時間をテーマにした5種の香りを展開し、大倉空人さんと杢代和人さんがアンバサダーを務めます。直営店舗では特典付き限定セット第1弾の事前予約を受付中で、公式オンラインストアでは11月5日より限定コンテンツを公開予定です。</p>
               <a class="doc-link" href="https://x.com/johnmasters_jp/status/2117097113863455054" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
-<article class="doc-card">
+            <article class="doc-card">
               <div class="doc-head">
-                <span class="doc-meta">2026-11-24 · X（旧Twitter） · 一般ユーザー · ENG 6,997</span>
+                <span class="doc-meta">2026/11/04 · Instagram · 一般ユーザー · ENG 6,280</span>
                 <span class="pill" style="color:#475569;background:#F1F5F9">ニュートラル</span>
               </div>
-              
-              <p class="doc-excerpt">杢代和人が、john masters organicsの「Fragrance Hair ＆ Body Collection」アンバサダー第2弾コラボの公開を告知。限定セット第2弾は12月8日発売で、詳細は公式URLから確認できる。 #ジョンマスターオーガニック #ジョンマスターフレグランス</p>
-              <a class="doc-link" href="https://x.com/mokudai_kazuto/status/2125163661127790981" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
+              <p class="doc-excerpt">john masters organicsは、NYの5つの街と時間をテーマにしたブランド初のフレグランス ヘア＆ボディコレクションを2026年10月22日より発売。アンバサダーは俳優・アーティストの大倉空人さんと杢代和人さんで、香りを楽しみながら撮影する1日のVlogを公開しました。公式オンラインストアでは11月5日から限定コンテンツを展開し、直営店舗と同ストアでは特典付き限定セット第1弾も販…</p>
+              <a class="doc-link" href="https://www.instagram.com/reel/DfUaHT5icvz/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a>
             </article>
       </div>
     </div>
@@ -631,41 +625,60 @@ html, body {
       <div class="prompt-list">
         <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 1</span>
-            <button type="button" class="copy-btn" data-copy="過去90日間のジョンマスターオーガニックに関するSNS投稿を「ギフト・プレゼント需要」と「自分用リピート（ヘアケア・リップ等）」に分け、人気アイテムと評価表現を比較して。">質問をコピー</button>
+            <span class="prompt-num">質問 1　<span class="dept-tag">【ブランドマーケ向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="john masters organicsの「フレグランス ヘア＆ボディ コレクション」と、ユナイテッドアローズとの新ブランドについて、過去90日間の国内報道とSNSでの反応を整理し、ブランドイメージへの影響を教えて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">過去90日間のジョンマスターオーガニックに関するSNS投稿を「ギフト・プレゼント需要」と「自分用リピート（ヘアケア・リップ等）」に分け、人気アイテムと評価表現を比較して。</p>
+          <p class="prompt-text">john masters organicsの「フレグランス ヘア＆ボディ コレクション」と、ユナイテッドアローズとの新ブランドについて、過去90日間の国内報道とSNSでの反応を整理し、ブランドイメージへの影響を教えて。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 2</span>
-            <button type="button" class="copy-btn" data-copy="ユナイテッドアローズとの新展開やホリデーコレクションに対する美容メディア・Instagramの反響を分析し、新規顧客層への波及度を評価して。">質問をコピー</button>
+            <span class="prompt-num">質問 2　<span class="dept-tag">【SNS・EC担当向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="john masters organicsのフレグランスコレクションのアンバサダー（大倉空人さん、杢代和人さん）に関する国内SNS投稿を整理し、公式オンラインストアや直営店舗への関心につながっているかを教えて。">質問をコピー</button>
           </div>
-          <p class="prompt-text">ユナイテッドアローズとの新展開やホリデーコレクションに対する美容メディア・Instagramの反響を分析し、新規顧客層への波及度を評価して。</p>
+          <p class="prompt-text">john masters organicsのフレグランスコレクションのアンバサダー（大倉空人さん、杢代和人さん）に関する国内SNS投稿を整理し、公式オンラインストアや直営店舗への関心につながっているかを教えて。</p>
         </div>
 <div class="prompt-card">
           <div class="prompt-head">
-            <span class="prompt-num">質問 3</span>
-            <button type="button" class="copy-btn" data-copy="競合するオーガニック・ボタニカル系ビューティーブランドと比較し、春のギフトシーズン（送別・ホワイトデー・新生活）に訴求すべき差別化ポイントを3つ提案して。">質問をコピー</button>
+            <span class="prompt-num">質問 3　<span class="dept-tag">【PR・リテール向け】</span></span>
+            <button type="button" class="copy-btn" data-copy="john masters organicsのホリデー施策（CIBONE表参道のPOP UP、ブラシ刻印の限定デザイン、クリスマスコフレ）に関する国内報道・SNSでの露出と反応を整理して。">質問をコピー</button>
           </div>
-          <p class="prompt-text">競合するオーガニック・ボタニカル系ビューティーブランドと比較し、春のギフトシーズン（送別・ホワイトデー・新生活）に訴求すべき差別化ポイントを3つ提案して。</p>
+          <p class="prompt-text">john masters organicsのホリデー施策（CIBONE表参道のPOP UP、ブラシ刻印の限定デザイン、クリスマスコフレ）に関する国内報道・SNSでの露出と反応を整理して。</p>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px" id="dept-q1">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">オーガニックヘアケア・ボディケア・フレグランスの直近90日間の話題をもとに、想定される活用部門ごとの活用ポイントを整理しています。</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">ブランドマーケティング部門</div>
+          <p>フレグランス ヘア＆ボディ コレクション、ユナイテッドアローズとの新ブランドなど新領域への展開について、報道・SNSでの反応を整理し、ブランドの広がりを評価する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">SNS・EC部門</div>
+          <p>大倉空人さん・杢代和人さんのアンバサダー就任以降の投稿の広がりと、公式オンラインストア・限定セットへの言及を把握し、SNS起点の購買導線を強化する。</p>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">PR・リテール部門</div>
+          <p>CIBONE（表参道）でのPOP UP、ブラシ刻印のホリデー限定デザイン、クリスマスコフレなどギフト施策の露出を整理し、直営店舗・百貨店での販促に活かす。</p>
+        </div>
+        </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>今後の注目点（2027年Q1に向けた3つの視点）</h3>
         <ul class="takeaways">
-          <li>ホリデーギフト購入者・受取手の年末年始レビューと、バレンタイン・ホワイトデー・送別ギフトへの接続</li>
-<li>ヘアケア・フレグランス領域での美容インフルエンサーおよびファッション誌メディアの掲載トレンド</li>
-<li>オーガニック・サステナブル文脈でのブランド信頼性維持と新ラインの認知拡大</li>
-        </ul>
+          <li>年明けのスキンケア・ヘアケア需要期における新商品・限定セットへの関心</li>
+<li>フレグランス ヘア＆ボディ コレクションの継続的な話題化と、アンバサダー施策の次の展開</li>
+<li>オーガニック・ナチュラル系ヘアケア競合の新商品・コラボレーション動向</li>
+</ul>
       </div>
       <div class="card method-box">
         <h3>調査方法と出典</h3>
         <p style="margin:0 0 6px"><strong>対象期間：</strong>2026年9月25日〜2026年12月24日（90日間・JST）</p>
-        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）</p>
+        <p style="margin:0 0 6px"><strong>対象範囲：</strong>日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）</p>
         <p style="margin:0 0 6px"><strong>検索クエリ：</strong></p>
         <code>&quot;ジョンマスターオーガニック&quot; OR &quot;john masters organics&quot; OR &quot;John Masters Organics&quot;</code>
         <p style="margin:8px 0 0"><strong>留意事項：</strong>本ページはMeltwaterの最新データを用いたサンプルレポートです。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。</p>
@@ -694,7 +707,7 @@ html, body {
 
 <script>
 (function() {
-  var DATA = {"company_ja": "株式会社ジョンマスターオーガニックグループ", "company_en": "John Masters Organics Group (Styla Inc.)", "palette": {"primary": "#4A5D3F", "secondary": "#2E2620", "accent": "#C28840", "tint": "#F7FEE7"}, "media_series": [{"date": "2026-09-21", "count": 8}, {"date": "2026-09-28", "count": 56}, {"date": "2026-10-05", "count": 137}, {"date": "2026-10-12", "count": 61}, {"date": "2026-10-19", "count": 125}, {"date": "2026-10-26", "count": 87}, {"date": "2026-11-02", "count": 72}, {"date": "2026-11-09", "count": 43}, {"date": "2026-11-16", "count": 66}, {"date": "2026-11-23", "count": 99}, {"date": "2026-11-30", "count": 168}, {"date": "2026-12-07", "count": 71}, {"date": "2026-12-14", "count": 19}, {"date": "2026-12-21", "count": 47}], "social_series": [{"date": "2026-09-21", "count": 32}, {"date": "2026-09-28", "count": 78}, {"date": "2026-10-05", "count": 115}, {"date": "2026-10-12", "count": 73}, {"date": "2026-10-19", "count": 2332}, {"date": "2026-10-26", "count": 236}, {"date": "2026-11-02", "count": 4087}, {"date": "2026-11-09", "count": 174}, {"date": "2026-11-16", "count": 69}, {"date": "2026-11-23", "count": 2201}, {"date": "2026-11-30", "count": 212}, {"date": "2026-12-07", "count": 1222}, {"date": "2026-12-14", "count": 143}, {"date": "2026-12-21", "count": 225}], "media_peak": {"date": "2026-11-30", "count": 168}, "social_peak": {"date": "2026-11-02", "count": 4087}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 1,059 件（14週平均 76 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"ジョンマスターオーガニック\" OR \"john masters organics\" OR \"John Masters Organics\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 11,199 件（X（旧Twitter）構成比 96.4%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"ジョンマスターオーガニック\" OR \"john masters organics\" OR \"John Masters Organics\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（1,096 件） ÷ SNS総投稿数（11,199 件） × 100 = 9.8%（参考：ネガティブ 0.2% / 24 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"ジョンマスターオーガニック\" OR \"john masters organics\" OR \"John Masters Organics\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（1,059 件・8.6%） + SNS投稿（11,199 件・91.4%） = 合計 12,258 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026-09-25〜2026-12-24）", "query": "\"ジョンマスターオーガニック\" OR \"john masters organics\" OR \"John Masters Organics\""}}};
+  var DATA = {"company_ja": "株式会社ジョンマスターオーガニックグループ", "company_en": "John Masters Organics Group (Styla Inc.)", "palette": {"primary": "#4A5D3F", "secondary": "#2E2620", "accent": "#C28840", "tint": "#F7FEE7"}, "media_series": [{"date": "2026-09-21", "count": 8}, {"date": "2026-09-28", "count": 56}, {"date": "2026-10-05", "count": 137}, {"date": "2026-10-12", "count": 61}, {"date": "2026-10-19", "count": 125}, {"date": "2026-10-26", "count": 87}, {"date": "2026-11-02", "count": 72}, {"date": "2026-11-09", "count": 43}, {"date": "2026-11-16", "count": 66}, {"date": "2026-11-23", "count": 99}, {"date": "2026-11-30", "count": 168}, {"date": "2026-12-07", "count": 71}, {"date": "2026-12-14", "count": 19}, {"date": "2026-12-21", "count": 47}], "social_series": [{"date": "2026-09-21", "count": 32}, {"date": "2026-09-28", "count": 78}, {"date": "2026-10-05", "count": 115}, {"date": "2026-10-12", "count": 73}, {"date": "2026-10-19", "count": 2332}, {"date": "2026-10-26", "count": 236}, {"date": "2026-11-02", "count": 4087}, {"date": "2026-11-09", "count": 174}, {"date": "2026-11-16", "count": 69}, {"date": "2026-11-23", "count": 2201}, {"date": "2026-11-30", "count": 212}, {"date": "2026-12-07", "count": 1222}, {"date": "2026-12-14", "count": 143}, {"date": "2026-12-21", "count": 225}], "media_peak": {"date": "2026-11-30", "count": 168}, "social_peak": {"date": "2026-11-02", "count": 4087}, "popovers": {"media": {"title": "メディア報道件数の算出方法", "formula": "集計対象期間のニュース記事総数 = 1,059 件（14週平均 76 件/週）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater オンラインニュース（sourceTypes: news） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"ジョンマスターオーガニック\" OR \"john masters organics\" OR \"John Masters Organics\""}, "social": {"title": "SNS投稿件数の算出方法", "formula": "ニュース・放送・RSSを除くSNS総投稿数 = 11,199 件（X（旧Twitter）構成比 96.4%）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater ソーシャルデータ（X・Instagram・掲示板・ブログ等） / 日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"ジョンマスターオーガニック\" OR \"john masters organics\" OR \"John Masters Organics\""}, "pos": {"title": "SNSポジティブ比率の算出方法", "formula": "SNSポジティブ投稿数（1,096 件） ÷ センチメント判定済みSNS投稿数（11,199 件 ＝ ポジティブ 1,096 ＋ ニュートラル 10,079 ＋ ネガティブ 24） × 100 = 9.8%（参考：ネガティブ 24 件 ÷ 11,199 件 = 0.2%。SNS総投稿数は 11,199 件）", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "Meltwater AIセンチメント自動判定（Positive / Neutral / Negative）", "query": "\"ジョンマスターオーガニック\" OR \"john masters organics\" OR \"John Masters Organics\""}, "total": {"title": "総言及ボリュームの算出方法", "formula": "メディア報道（1,059 件・8.6%） + SNS投稿（11,199 件・91.4%） = 合計 12,258 件", "period": "2026年9月25日 〜 2026年12月24日（90日間）", "scope": "日本国内（JP）・過去90日間（2026/09/25〜2026/12/24）", "query": "\"ジョンマスターオーガニック\" OR \"john masters organics\" OR \"John Masters Organics\""}}};
 
   // Tabs
   var tabs = document.querySelectorAll(".tab");
@@ -833,7 +846,7 @@ html, body {
 
       function showTip(evt) {
         rect.setAttribute("opacity", "1");
-        tip.textContent = d.date + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
+        tip.textContent = d.date.replace(/-/g, "/") + "週：" + d.count.toLocaleString() + " 件" + (isPeak ? "（ピーク）" : "");
         var wr = wrap.getBoundingClientRect();
         var rr = rect.getBoundingClientRect();
         tip.style.left = (rr.left - wr.left + rr.width / 2) + "px";
@@ -851,7 +864,7 @@ html, body {
       // X-axis labels (every 2nd week)
       if (idx % 2 === 0 || idx === series.length - 1) {
         var xl = el("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: "#64748B" }, svg);
-        xl.textContent = d.date.slice(5);
+        xl.textContent = String(Number(d.date.slice(5, 7))) + "/" + String(Number(d.date.slice(8, 10)));
       }
     });
   }

@@ -22,7 +22,8 @@
     --radius: 14px;
     --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
   }
-  * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
   a { color: var(--brand); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -155,6 +156,17 @@
     .kpi-grid { grid-template-columns: 1fr; }
     .topbar-inner { flex-wrap: wrap; }
   }
+
+
+  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
+  .dept-name { font-size: 0.86rem; font-weight: 800; color: var(--brand-dark); margin-bottom: 6px; }
+  .dept-text { margin: 0; font-size: 0.86rem; color: #334155; }
+  .dept-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--brand-dark); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+  .hero-pill-dept { background: rgba(255,255,255,0.26); }
+  .note-small { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
+  @media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -177,20 +189,18 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-meta">
-      <span class="hero-pill">業界：人材サービス・HRテック</span>
+      <span class="hero-pill hero-pill-dept">人材サービス・HRテック｜広報・PR／サービスマーケ／経営企画・リスク管理部門向け</span>
       <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（直近90日間）</span>
       <span class="hero-pill">データ：Meltwater MCP</span>
     </div>
     <h1>エン・ジャパン株式会社 メディア＆ソーシャル動向レポート</h1>
-    <p class="hero-lead">メディア1,777件・SNS1,655件と均等な露出構造。『エン転職』会員1,300万人突破など確かな実績報道に加え、年末の転職検討期（12月7日週）にSNS言及が上昇。</p>
+    <p class="hero-lead">メディア報道 1,777件（最大 10/26週 241件）・SNS言及 1,655件（最大 12/7週 190件）。SNS好意度 14.2%、SNS言及の中心はX（旧Twitter）（1,095件）。</p>
   </div>
 </section>
 
 <main class="wrap">
-  
   <div class="section-title">要点（直近90日間の主要KPI・各カードの ⓘ で算出式を表示）</div>
   <section class="kpi-grid" aria-label="主要KPI">
-    
         <article class="kpi-card">
           <div class="kpi-head">
             <span class="kpi-label">メディア報道件数</span>
@@ -198,9 +208,9 @@
           </div>
           <div class="kpi-value">1,777件</div>
           <div class="kpi-sub">推定リーチ 139.8億</div>
-          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出詳細" hidden>
+          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出根拠" hidden>
             <div class="pop-title">メディア報道件数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のオンラインニュース・印刷・放送（news / broadcast）で検索条件に一致した記事・番組の総件数（doc count）。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（13,982,296,838）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のニュース・放送で検索条件に一致した記事・番組の総件数（doc count）＝1,777件。週次バケット14週の合計（1,777件）と一致。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（13,982,296,838）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -210,9 +220,9 @@
           </div>
           <div class="kpi-value">1,655件</div>
           <div class="kpi-sub">総エンゲージメント 35,984</div>
-          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出詳細" hidden>
+          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出根拠" hidden>
             <div class="pop-title">ソーシャル言及数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（35,984件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数＝1,655件。週次バケット14週の合計（1,655件）と一致。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（35,984件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -221,10 +231,10 @@
             <button type="button" class="info-btn" aria-label="ソーシャル好意度の算出方法" aria-expanded="false" data-info-target="pop-2">ⓘ</button>
           </div>
           <div class="kpi-value">14.2%</div>
-          <div class="kpi-sub">ポジ 235 / ネガ 4.5%</div>
-          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出詳細" hidden>
+          <div class="kpi-sub">ポジ 235件 / ネガ 4.5%</div>
+          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出根拠" hidden>
             <div class="pop-title">ソーシャル好意度の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ投稿数（235件）÷ センチメント判定総数（1,655件）× 100 ＝ 14.2%。<br><strong>内訳：</strong>ポジティブ 14.2%（235件）／ニュートラル 81.3%（1,345件）／ネガティブ 4.5%（75件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
+            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ235件 ÷ センチメント判定済み件数（ポジ235＋ニュートラル1,345＋ネガ75＝1,655件）× 100 ＝ 14.2%。<br><strong>内訳：</strong>ポジティブ 14.2%（235件）／ニュートラル 81.3%（1,345件）／ネガティブ 4.5%（75件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -232,11 +242,11 @@
             <span class="kpi-label">最大話題ピーク週</span>
             <button type="button" class="info-btn" aria-label="最大話題ピーク週の算出方法" aria-expanded="false" data-info-target="pop-3">ⓘ</button>
           </div>
-          <div class="kpi-value">09:00週</div>
-          <div class="kpi-sub">メディア 241件（SNS最大：09:00週 190件）</div>
-          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出詳細" hidden>
+          <div class="kpi-value">10/26週</div>
+          <div class="kpi-sub">メディア 241件（SNS最大：12/7週 190件）</div>
+          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出根拠" hidden>
             <div class="pop-title">最大話題ピーク週の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）からメディア報道数が最大となった週を抽出。最大週は 0:00+09:00週（241件、メディア全体の13.6%）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。</div>
+            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）のうち、メディア報道数が最大の週を抽出。最大は 2026/10/26週（241件、メディア全体 1,777件の13.6%）。ソーシャル言及の最大週は 2026/12/07週（190件）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。</div>
           </div>
         </article>
   </section>
@@ -247,29 +257,27 @@
     <button type="button" class="tab-btn" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">3. MCP活用＆年明けアクション</button>
   </nav>
 
-  <!-- TAB 1: MEDIA -->
   <section class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media">
     <div class="card">
       <h2>週次メディア報道推移（ニュース・放送）</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/10/26週 241件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-media-trend" role="img" aria-label="週次メディア報道推移チャート"></svg>
         <div class="chart-tooltip" id="tip-media"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>メディア論調（センチメント構成）</h2>
-        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳</p>
+        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳（判定済み 1,758件）</p>
         <div class="sent-bar" aria-label="メディアセンチメント比率">
-          <div class="sent-seg-pos" style="width:1.2%"></div>
-          <div class="sent-seg-neu" style="width:97.7%"></div>
+          <div class="sent-seg-pos" style="width:1.3%"></div>
+          <div class="sent-seg-neu" style="width:98.7%"></div>
           <div class="sent-seg-neg" style="width:0.0%"></div>
         </div>
         <div class="sent-legend">
-          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>1.2%</strong>（22件）</span>
-          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>97.7%</strong>（1,736件）</span>
+          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>1.3%</strong>（22件）</span>
+          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>98.7%</strong>（1,736件）</span>
           <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>0.0%</strong>（0件）</span>
         </div>
         <div style="margin-top:16px">
@@ -277,17 +285,15 @@
           <div class="chips" id="media-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>主要掲載媒体ランキング</h2>
-        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体</p>
+        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体（配信元表記を統一して合算）</p>
         <div class="rank-list" id="media-sources"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>メディア分析の主要インサイト</h2>
-      <ul class="takeaways"><li>10月26日週にメディア241件のピーク。総合満足度No.1転職サイト『エン転職』の会員数1,300万人突破ニュースや、ミドル・シニア層のキャリア・転職実態を扱うビジネス記事がBtoB媒体・ポータルニュースで広く読まれた。</li><li>メディア報道1,777件でネガティブ報道は0件。HRデータ・調査リリースを起点とした編集記事での引用力が高い。</li><li>新春の転職繁忙期（1〜3月）に向けて、働き方・賃上げ・フルリモート動向に関する独自調査リリースの報道ポテンシャルが大きい。</li></ul>
+      <h2>メディア分析の主要インサイト（広報・PR／サービスマーケ／経営企画・リスク管理部門向け）</h2>
+      <ul class="takeaways"><li>メディア報道は90日間で1,777件、最大ピークは2026/10/26週の241件（報道全体の13.6%）。SNS言及の最大ピークは2026/12/07週の190件。</li><li>根拠欄には、エン転職会員数1,300万人突破、派遣会社満足度ランキング、セクハラ防止対策義務化の調査、年収相場レポート2026（2媒体）、ミドルの転職に関するシニア人材の記事、情報流出のおそれに関する報道がある。</li><li>報道センチメントはポジティブ 1.3%（22件）／ニュートラル 98.7%（1,736件）／ネガティブ 0.0%（0件）。最も掲載が多かった媒体は「BtoBプラットフォーム 業界チャネル」（74件）。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-media-ev" aria-expanded="false" aria-controls="media-ev-panel">
           <span>根拠と事例を見る（実記事 5件）</span>
@@ -298,17 +304,15 @@
     </div>
   </section>
 
-  <!-- TAB 2: SOCIAL -->
   <section class="tab-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
     <div class="card">
       <h2>週次ソーシャル言及推移</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/12/07週 190件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-social-trend" role="img" aria-label="週次ソーシャル言及推移チャート"></svg>
         <div class="chart-tooltip" id="tip-social"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>ソーシャルセンチメント構成</h2>
@@ -328,17 +332,15 @@
           <div class="chips" id="social-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>プラットフォーム別シェア</h2>
         <p class="card-sub">言及数・エンゲージメントの多い主要SNSプラットフォーム</p>
         <div class="rank-list" id="social-platforms"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>広報・マーケティングへの示唆</h2>
-      <ul class="takeaways"><li>SNSは1,655件・約3.6万エンゲージメント。12月7日週に190件のピークを迎え、「フルリモートに強い求人サイト比較」など年末に翌年のキャリアを見直す求職者の比較・検討投稿が増加。</li><li>ポジティブ14.2%・ネガティブ4.5%。主要競合転職サービスと比較された際の「選ばれる理由・離脱理由」をSNSから抽出することで、1〜3月繁忙期のマーケティング・商品改善に直結する。</li></ul>
+      <h2>想定活用部門への示唆（広報・PR／サービスマーケ／経営企画・リスク管理部門向け）</h2>
+      <ul class="takeaways"><li>SNS言及は90日間で1,655件、最大ピークは2026/12/07週の190件（SNS全体の11.5%）。X（旧Twitter）が1,095件（66.2%）で最多。</li><li>SNS事例には、フルリモート求人サイト比較での紹介、転職活動での利用体験、メガベンチャー出身者のキャリアに関する投稿、過去の社内失業調査を引用した動画がある。</li><li>SNSセンチメントはポジティブ 14.2%（235件）／ニュートラル 81.3%（1,345件）／ネガティブ 4.5%（75件）。想定活用部門：広報・PR／サービスマーケ／経営企画・リスク管理部門。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-social-ev" aria-expanded="false" aria-controls="social-ev-panel">
           <span>根拠と事例を見る（実投稿 5件・個人名は匿名化済）</span>
@@ -349,26 +351,34 @@
     </div>
   </section>
 
-  <!-- TAB 3: MCP & ACTION -->
   <section class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
     <div class="card">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">人材サービス・HRテック｜広報・PR／サービスマーケ／経営企画・リスク管理部門向け　｜　直近90日間の実データ（メディア最大 2026/10/26週・SNS最大 2026/12/07週）に基づく部門別の活用ポイント</p>
+      <div class="dept-grid">
+        <div class="dept-card"><div class="dept-name">広報・PR部門</div><p class="dept-text">メディア報道は10/26週に最大241件。12月は「エン転職」会員数1,300万人突破、「年収相場レポート2026」、派遣会社満足度ランキング2026、セクハラ防止対策義務化に関する調査など、調査・データ発表が露出の中心。</p></div>
+        <div class="dept-card"><div class="dept-name">サービスマーケティング部門</div><p class="dept-text">SNS言及は12/7週に最大190件。SNS上位語は「エン転職」「中途採用」「マイナビ転職」など。フルリモート求人サイトの比較記事や転職体験の投稿で、他社サービスと並べて言及されることが多い。</p></div>
+        <div class="dept-card"><div class="dept-name">経営企画・リスク管理部門</div><p class="dept-text">12月17日には開発環境への不正アクセスによる情報流出のおそれ（過去サービスの利用者23,371件など）が報じられた。信頼に関わる報道の広がりを確認する。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
       <h2>Meltwater MCP × 生成AI（Claude / ChatGPT）実践プロンプト例</h2>
-      <p class="card-sub">Meltwater MCPを接続したAIにそのまま聞くだけで、最新データに基づく分析・レポート化を数分で実行できます</p>
+      <p class="card-sub">部門別に、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです</p>
       <div class="prompt-grid">
-        
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 1</div>
-        <p class="prompt-text" id="mcp-p-0">直近90日間のSNS投稿から、求職者が『エン転職』『エンゲージ』を競合転職サイト（リクナビNEXT・doda・ビズリーチ等）と比較する際に挙げている強み・弱みを整理して。</p>
+        <div><span class="dept-tag">【広報・PR部向け】</span><div class="prompt-num">MCP活用例 1</div></div>
+        <p class="prompt-text" id="mcp-p-0">直近90日間のエン・ジャパン（エン転職、ミドルの転職など）の調査・データ発表に関する報道を一覧にし、掲載媒体と転載状況をまとめて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-0">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 2</div>
-        <p class="prompt-text" id="mcp-p-1">2027年1〜3月の転職繁忙期に向けて、直近3ヶ月でSNS・ニュース双方で急上昇している求職者ニーズ（フルリモート・年収交渉・AIスキル等）TOP5を抽出して。</p>
+        <div><span class="dept-tag">【サービスマーケティング向け】</span><div class="prompt-num">MCP活用例 2</div></div>
+        <p class="prompt-text" id="mcp-p-1">転職サイトに関するSNS投稿で、エン転職がマイナビ転職・dodaなどと比較されている投稿を抽出し、評価されている点と課題を整理して。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-1">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 3</div>
-        <p class="prompt-text" id="mcp-p-2">『エン転職』会員1,300万人突破をはじめとするエン・ジャパンの調査リリース報道を分析し、メディア転載率が最も高い調査テーマの傾向をまとめて。</p>
+        <div><span class="dept-tag">【経営企画・リスク管理向け】</span><div class="prompt-num">MCP活用例 3</div></div>
+        <p class="prompt-text" id="mcp-p-2">エン・ジャパンの情報流出のおそれに関する報道とSNS投稿を時系列で整理し、論調と拡散状況をまとめて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-2">プロンプトをコピー</button>
       </div>
       </div>
@@ -376,16 +386,18 @@
 
     <div class="card">
       <h2>今後の注目点（2027年Q1に向けた優先ウォッチ項目）</h2>
-      <ul class="takeaways"><li>1月仕事始め〜3月年度末の転職繁忙期におけるSNS上のサービス比較・口コミ推移</li><li>フルリモート・賃上げ・リスキリング関連の独自調査リリースに対するメディア獲得効率</li><li>法人採用担当者（HR）コミュニティにおける『エンゲージ』等の評価・競合スイッチ動向</li></ul>
+      <ul class="takeaways"><li>1〜3月の転職・新卒採用シーズンの話題量</li><li>情報流出事案の続報</li><li>調査リリースのメディア掲載状況</li></ul>
     </div>
 
     <div class="card">
       <h2>調査方法と出典</h2>
       <table class="method-table">
-        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由でライブ集計）</td></tr>
+        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由で集計）</td></tr>
         <tr><th>集計期間</th><td>2026年9月25日 00:00 〜 2026年12月24日 23:59（JST・直近90日間）</td></tr>
         <tr><th>対象スコープ</th><td>日本市場・ブランド言及（直近90日間）</td></tr>
         <tr><th>検索条件（Boolean）</th><td><span class="code-pill">(&quot;エン・ジャパン&quot; OR &quot;エンジャパン&quot; OR &quot;エン転職&quot; OR &quot;en-japan&quot;)</span></td></tr>
+        <tr><th>週次の定義</th><td>週次バケットは月曜始まり（JST）。グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」。</td></tr>
+        <tr><th>根拠事例</th><td>根拠欄はブランドとの関連が確認できる実記事・実投稿から選定しています（期間内の話題量上位とは限りません）。</td></tr>
         <tr><th>プライバシー配慮</th><td>ソーシャル投稿事例における個人アカウント名はすべて「一般ユーザー」として匿名化しています。</td></tr>
       </table>
     </div>
@@ -396,8 +408,9 @@
   <div class="wrap">データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</div>
 </footer>
 
-<script id="report-data" type="application/json">{"slug": "en-japan", "company_ja": "エン・ジャパン株式会社", "company_en": "en Japan Inc.", "palette": {"primary": "#008ED6", "dark": "#003B66", "accent": "#F58220", "soft": "#EBF7FD", "ink": "#0C2233"}, "media": {"count": 1777, "reach": 13982296838, "sentiment": {"positive": 22, "neutral": 1736, "negative": 0, "unknown": 19}, "sentPct": {"pos": 1.2, "neu": 97.7, "neg": 0.0}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 4}, {"week": "0:00+09:00", "label": "09:00", "count": 115}, {"week": "0:00+09:00", "label": "09:00", "count": 81}, {"week": "0:00+09:00", "label": "09:00", "count": 122}, {"week": "0:00+09:00", "label": "09:00", "count": 119}, {"week": "0:00+09:00", "label": "09:00", "count": 241}, {"week": "0:00+09:00", "label": "09:00", "count": 197}, {"week": "0:00+09:00", "label": "09:00", "count": 126}, {"week": "0:00+09:00", "label": "09:00", "count": 128}, {"week": "0:00+09:00", "label": "09:00", "count": 104}, {"week": "0:00+09:00", "label": "09:00", "count": 121}, {"week": "0:00+09:00", "label": "09:00", "count": 122}, {"week": "0:00+09:00", "label": "09:00", "count": 158}, {"week": "0:00+09:00", "label": "09:00", "count": 139}], "sources": [{"name": "BtoBプラットフォーム 業界チャネル", "count": 74, "reach": 8429484}, {"name": "Excite エキサイト", "count": 72, "reach": 237762644}, {"name": "みんなの経済新聞ネットワーク", "count": 70, "reach": 161489200}, {"name": "Infoseekニュース", "count": 69, "reach": 167576701}, {"name": "Note", "count": 69, "reach": 4121009056}, {"name": "PR TIMES - Powered by Dow Jones", "count": 69, "reach": 125988254}, {"name": "iza：イザ！", "count": 68, "reach": 221090595}, {"name": "産経新聞ニュース", "count": 67, "reach": 721695795}], "keyphrases": [{"phrase": "e-mail:", "count": 555}, {"phrase": "プロジェクト", "count": 342}, {"phrase": "本プロジェクト概要", "count": 301}, {"phrase": "入職者", "count": 294}, {"phrase": "集客支援", "count": 276}, {"phrase": "採用支援サービス", "count": 268}, {"phrase": "求人情報", "count": 215}, {"phrase": "人材採用", "count": 211}], "evidence": [{"title": "サステナ施策を、IRだけで終わらせない。戦略から表現までを一貫して担う新事業「UPDATER CRAFT」を開始", "source": "朝日新聞", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "第一弾は、サステナビリティ活動を採用力に変える「採用に効くサステナページ」\n\nビジネスを通じて社会課題の解決を目指す株式会社UPDATER（本社：東京都世田谷区、代表取締役：大石英司）は、企業のサステナビリティの取り組みを採用・ブランディング・広報・教育・事業成長につなげるため、戦略設計からクリエイ…", "reach": 21886604, "url": "https://www.asahi.com/and/pressrelease/17157073"}, {"title": "高年収に惹かれて転職した58歳の元営業本部長 わずか1年で契約を打ち切られた理由とは", "source": "smt.docomo.ne.jp", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "（Jayakri/Shutter tock.com）\n\n2024年1月、シニア専門のヘッドハンティング会社を立ち上げたとき、私の周囲の反応は冷ややかだった。それから約3年。生成AIが仕事のあり方を塗り替えるなかで、経験に裏打ちされた判断力を持つシニアの価値は急速に見直され、転職市場はかつてない活況を…", "reach": 23248518, "url": "https://topics.smt.docomo.ne.jp/article/dailyshincho/business/dailyshincho-1537695"}, {"title": "エンが運営する、総合満足度No.1転職サイト『エン転職』会員数1,300万人突破！", "source": "オリコン  -  ORICON NEWS", "date": "2026/12/14", "sentiment": "neutral", "excerpt": "「しごとタイプ診断」新設と「面接対策レポート」対象拡大で、自己分析から面接準備まで一貫支援\n\nエン株式会社（本社：東京都新宿区、代表取締役会長兼社長：越智通勝）が運営する8年連続満足度No.1（※）の総合転職サイト『エン転職』（ http ://employment.en-japan.com/ ）は…", "reach": 37566893, "url": "https://www.oricon.co.jp/pressrelease/3133467/"}, {"title": "派遣の働き方研究所「派遣会社満足度ランキング2026」を発表", "source": "TBS NEWS DIG", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "エン株式会社\n\nエン株式会社 派遣スタッフ2600人の声から、満足度の高い派遣会社ベスト5が決定\n\nエン株式会社（本社：東京都新宿区、代表取締役会長兼社長：越智通勝）が運営する、派遣ビジネスと派遣労働者のキャリア形成を調査・研究する専門組織『派遣の働き方研究所』で、「派遣会社満足度調査（ http…", "reach": 31193490, "url": "https://newsdig.tbs.co.jp/articles/prtimes/3175350?display=1"}, {"title": "「求職者等へのセクハラ防止対策義務化」に関する調査。「知っている・聞いたことはある」人は6割弱。対策義務化について、8割超が肯定。「法改正に敏感な企業は信頼できる」など、企業側に期…", "source": "朝日新聞", "date": "2026/12/14", "sentiment": "neutral", "excerpt": "ー『エン転職』ユーザーアンケートー\n\nエン株式会社（本社：東京都新宿区、代表取締役会長兼社長：越智通勝）が運営する8年連続満足度No.1（※）の総合転職サイト『エン転職』（ http ://employment.en-japan.com/ ）上で、「求職者等へのセクハラ防止対策義務化」についてアンケ…", "reach": 21886604, "url": "https://www.asahi.com/and/pressrelease/17131552"}]}, "social": {"count": 1655, "engagement": 35984, "reach": 91079173, "sentiment": {"positive": 235, "neutral": 1345, "negative": 75, "unknown": 0}, "sentPct": {"pos": 14.2, "neu": 81.3, "neg": 4.5}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 23}, {"week": "0:00+09:00", "label": "09:00", "count": 79}, {"week": "0:00+09:00", "label": "09:00", "count": 67}, {"week": "0:00+09:00", "label": "09:00", "count": 68}, {"week": "0:00+09:00", "label": "09:00", "count": 99}, {"week": "0:00+09:00", "label": "09:00", "count": 73}, {"week": "0:00+09:00", "label": "09:00", "count": 160}, {"week": "0:00+09:00", "label": "09:00", "count": 151}, {"week": "0:00+09:00", "label": "09:00", "count": 160}, {"week": "0:00+09:00", "label": "09:00", "count": 148}, {"week": "0:00+09:00", "label": "09:00", "count": 140}, {"week": "0:00+09:00", "label": "09:00", "count": 190}, {"week": "0:00+09:00", "label": "09:00", "count": 181}, {"week": "0:00+09:00", "label": "09:00", "count": 116}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 1095, "engagement": 19312}, {"key": "instagram", "name": "Instagram", "count": 420, "engagement": 13727}, {"key": "youtube", "name": "YouTube", "count": 101, "engagement": 2934}, {"key": "bluesky", "name": "Bluesky", "count": 14, "engagement": 11}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 14, "engagement": 0}, {"key": "social_blogs", "name": "ブログ", "count": 11, "engagement": 0}], "keyphrases": [{"phrase": "エン転職", "count": 667}, {"phrase": "中途採用", "count": 415}, {"phrase": "ご連絡", "count": 412}, {"phrase": "ご応募お待ち", "count": 409}, {"phrase": "マイナビ転職", "count": 409}, {"phrase": "新卒採用", "count": 399}, {"phrase": "ご興味", "count": 395}, {"phrase": "採用エントリーフォーム", "count": 395}], "evidence": [{"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/24", "sentiment": "neutral", "engagement": 2239, "excerpt": "正社員でフルリモートの仕事をしたいなら… 【フルリモートに強い求人サイト8選】 ①ReWork （リワークス） →フルリモート正社員の求人に特化 ②Reworker（リワーカー） →リモート求人専門の求人サイト ③Remoful（リモフル） →営業・マーケティング職に強い ④リラシク →ITエンジニアのリモート転職に強…", "url": "https://x.com/zaitaku_work_/status/2125056812000932305"}, {"platform": "YouTube", "author": "一般ユーザー", "date": "2026/12/05", "sentiment": "neutral", "engagement": 1828, "excerpt": "職場でいちばん働かないあのおじさんは、かつて誰よりも働いていたのかもしれない──。\n\n終電を逃すほどの残業も、突然の転勤も、休日を返上しての接待も、「いつか報われる」と信じて飲み込んできた。ところがある時期を境に、まるで別人のように働かなくなってしまう。\n\n世間は彼らを「窓際族」や「妖精さん」と呼び怠け者だと嗤う。だが…", "url": "https://www.youtube.com/watch?v=Lgy7hiDVmcY"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/12/08", "sentiment": "neutral", "engagement": 1273, "excerpt": "フルリモートの正社員を探すなら、求人サイトはこの8つだ↓ ①ReWork →フルリモ正社員に特化 ②Reworker→リモート求人だけ ③Remoful→ビジネス職の専門 ④リラシク→ITエンジニアの専門 ⑤NoTrain→フルリモ正社員だけ ⑥エン転職→完全在宅の特集あり ⑦type→事務・営業も探せる ⑧リクルート…", "url": "https://x.com/hatake_tensyoku/status/2130180574245785888"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/17", "sentiment": "neutral", "engagement": 1228, "excerpt": "基本はﾏｲﾅﾋﾞ、ｴﾝ転職、dodaの3つです◎ 私は業界は特にこだわりないので給与や福利厚生、休暇の欄、会社の口コミを見て最低限クリアしてたらとりあえず応募するようにしています🥲(そうじゃないとやりた… (残り21文字) #mond_naitei_deru http ://t.co/XSJGIcqhuG", "url": "https://x.com/naitei_deru/status/2122658460722675948"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/07", "sentiment": "neutral", "engagement": 1219, "excerpt": "レバレジーズ、サイバーエージェント、楽天、ネオキャリア、Speee、エン・ジャパンあたりのメガベンチャー若手から裁量求めて行く人いるけど、実際は激務の割に薄給で疲弊して、いざ転職しようにも書類選考で落ちまくっている友達が結構いるので、激務大好き人間以外は大手一択🥹", "url": "https://x.com/motenohonyaku/status/2118932758018011535"}]}}</script>
+<script id="report-data" type="application/json">{"slug": "en-japan", "company_ja": "エン・ジャパン株式会社", "company_en": "en Japan Inc.", "palette": {"primary": "#008ED6", "dark": "#003B66", "accent": "#F58220", "soft": "#EBF7FD", "ink": "#0C2233"}, "media": {"count": 1777, "reach": 13982296838, "sentiment": {"positive": 22, "neutral": 1736, "negative": 0, "unknown": 19}, "sentimentDenominator": 1758, "sentPct": {"pos": 1.3, "neu": 98.7, "neg": 0.0}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 4}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 115}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 81}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 122}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 119}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 241}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 197}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 126}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 128}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 104}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 121}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 122}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 158}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 139}], "sources": [{"name": "BtoBプラットフォーム 業界チャネル", "count": 74, "reach": 8429484}, {"name": "Excite エキサイト", "count": 72, "reach": 237762644}, {"name": "みんなの経済新聞ネットワーク", "count": 70, "reach": 161489200}, {"name": "Infoseekニュース", "count": 69, "reach": 167576701}, {"name": "Note", "count": 69, "reach": 4121009056}, {"name": "PR TIMES", "count": 69, "reach": 125988254}, {"name": "iza：イザ！", "count": 68, "reach": 221090595}, {"name": "産経新聞ニュース", "count": 67, "reach": 721695795}], "keyphrases": [{"phrase": "プロジェクト", "count": 342}, {"phrase": "本プロジェクト概要", "count": 301}, {"phrase": "入職者", "count": 294}, {"phrase": "集客支援", "count": 276}, {"phrase": "採用支援サービス", "count": 268}, {"phrase": "求人情報", "count": 215}, {"phrase": "人材採用", "count": 211}, {"phrase": "前月比", "count": 211}], "evidence": [{"title": "エンが運営する、総合満足度No.1転職サイト『エン転職』会員数1,300万人突破！", "source": "オリコン ORICON NEWS", "date": "2026/12/14", "sentiment": "neutral", "excerpt": "エン株式会社が運営する転職サイト「エン転職」は、会員数が1,300万人を突破したと発表した。2018～2025年のオリコン顧客満足度調査で、8年連続総合1位を獲得している。2026年7月にキャリア価値観などを把握できる「しごとタイプ診断」を開始し、10月からは応募者全員が「面接対策レポート」を閲覧できるようにした。自己分析から面接準備まで…", "url": "https://www.oricon.co.jp/pressrelease/3133467/"}, {"title": "エン転職、「年収相場レポート2026」を発表。", "source": "朝日新聞", "date": "2026/12/09", "sentiment": "neutral", "excerpt": "エン株式会社が運営する『エン転職』は、2025年11月～2026年10月掲載の求人データを分析した「年収相場レポート2026」を発表。職種別の平均年収は「エンジニア系」が689.1万円で最高、「専門職系」は上限・下限年収の平均差が最大の348.1万円でした。業種別では「金融・保険」が681.7万円で最高となり、上限年収の平均も866.6万…", "url": "https://www.asahi.com/and/pressrelease/17118710"}, {"title": "派遣の働き方研究所「派遣会社満足度ランキング2026」を発表", "source": "TBS NEWS DIG", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "エン株式会社が運営する「派遣の働き方研究所」は、派遣スタッフ約2,600人の声をもとに「派遣会社満足度ランキング2026」を発表しました。調査結果では、満足度の高い派遣会社ベスト5を選出。ランキングの詳細は研究所のウェブサイトで公開されています。", "url": "https://newsdig.tbs.co.jp/articles/prtimes/3175350?display=1"}, {"title": "「求職者等へのセクハラ防止対策義務化」に関する調査。「知っている・聞いたことはある」人は6割弱。対策義務化について、8割超が肯定。「法改正に敏感な企業は信頼できる」など、企業側に期待する声多数。", "source": "朝日新聞", "date": "2026/12/14", "sentiment": "neutral", "excerpt": "エン株式会社が運営する『エン転職』の利用者365名を対象にした調査で、求職者へのセクハラ防止対策義務化を59%が認知・聞いたことがあり、83%が義務化を肯定しました。就職・転職活動中にセクハラ的な言動を受けた、または見聞きした人は40%で、最多は結婚・出産予定など私生活に関する質問（44%）でした。防止方針や相談窓口の明示が応募先選びの安…", "url": "https://www.asahi.com/and/pressrelease/17131552"}, {"title": "昨日と今日の情報漏洩46件。ゴールドウイン最大約744万件、名鉄は約60万件", "source": "Note", "date": "2026/12/17", "sentiment": "neutral", "excerpt": "エン・ジャパンは12月17日、開発環境への不正アクセスにより、10年以上前のサービスの利用者23,371件や企業1,722社などの情報が流出したおそれがあると発表しました。対象は本番環境ではなく、開発環境に残っていた過去データで、確認できた対象者には個別に連絡しています。住所や電話番号、メールアドレス、職歴などが含まれる可能性があります。…", "url": "https://note.com/ai_robo_note/n/nd1fde46af1b6"}], "peak": {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 241}}, "social": {"count": 1655, "engagement": 35984, "reach": 91079173, "sentiment": {"positive": 235, "neutral": 1345, "negative": 75, "unknown": 0}, "sentimentDenominator": 1655, "sentPct": {"pos": 14.2, "neu": 81.3, "neg": 4.5}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 23}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 79}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 67}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 68}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 99}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 73}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 160}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 151}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 160}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 148}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 140}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 190}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 181}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 116}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 1095, "engagement": 19312}, {"key": "instagram", "name": "Instagram", "count": 420, "engagement": 13727}, {"key": "youtube", "name": "YouTube", "count": 101, "engagement": 2934}, {"key": "bluesky", "name": "Bluesky", "count": 14, "engagement": 11}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 14, "engagement": 0}, {"key": "social_blogs", "name": "ブログ", "count": 11, "engagement": 0}], "keyphrases": [{"phrase": "エン転職", "count": 667}, {"phrase": "中途採用", "count": 415}, {"phrase": "マイナビ転職", "count": 409}, {"phrase": "新卒採用", "count": 399}, {"phrase": "採用エントリーフォーム", "count": 395}, {"phrase": "職務経験", "count": 179}], "evidence": [{"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/24", "sentiment": "neutral", "engagement": 2239, "excerpt": "正社員でフルリモートの仕事をしたいなら… 【フルリモートに強い求人サイト8選】 ①ReWorks（リワークス） →フルリモート正社員の求人に特化 ②Reworker（リワーカー） →リモート求人専門の求人サイト ③Remoful（リモフル） →営業・マーケティング職に強い ④リラシク →ITエンジニアのリモート転職に強い ⑤NoTrain →フルリモート正社…", "url": "https://x.com/zaitaku_work_/status/2125056812000932305"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/17", "sentiment": "neutral", "engagement": 1228, "excerpt": "基本はﾏｲﾅﾋﾞ、ｴﾝ転職、dodaの3つです◎ 私は業界は特にこだわりないので給与や福利厚生、休暇の欄、会社の口コミを見て最低限クリアしてたらとりあえず応募するようにしています🥲(そうじゃないとやりた… (残り21文字) #mond_naitei_deru", "url": "https://x.com/naitei_deru/status/2122658460722675948"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/12/08", "sentiment": "neutral", "engagement": 1273, "excerpt": "フルリモートの正社員を探すなら、求人サイトはこの8つだ↓ ①ReWorks→フルリモ正社員に特化 ②Reworker→リモート求人だけ ③Remoful→ビジネス職の専門 ④リラシク→ITエンジニアの専門 ⑤NoTrain→フルリモ正社員だけ ⑥エン転職→完全在宅の特集あり ⑦type→事務・営業も探せる ⑧リクルートエージェント→在宅OKで絞れる 全部に登…", "url": "https://x.com/hatake_tensyoku/status/2130180574245785888"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/07", "sentiment": "neutral", "engagement": 1219, "excerpt": "レバレジーズ、サイバーエージェント、楽天、ネオキャリア、Speee、エン・ジャパンあたりのメガベンチャー若手から裁量求めて行く人いるけど、実際は激務の割に薄給で疲弊して、いざ転職しようにも書類選考で落ちまくっている友達が結構いるので、激務大好き人間以外は大手一択🥹", "url": "https://x.com/motenohonyaku/status/2118932758018011535"}, {"platform": "YouTube", "author": "一般ユーザー", "date": "2026/12/05", "sentiment": "neutral", "engagement": 1828, "excerpt": "職場でいちばん働かないあのおじさんは、かつて誰よりも働いていたのかもしれない──。 終電を逃すほどの残業も、突然の転勤も、休日を返上しての接待も、「いつか報われる」と信じて飲み込んできた。ところがある時期を境に、まるで別人のように働かなくなってしまう。 世間は彼らを「窓際族」や「妖精さん」と呼び怠け者だと嗤う。だが最初から楽をしたかっただけなら、なぜ何十年も…", "url": "https://www.youtube.com/watch?v=Lgy7hiDVmcY"}], "peak": {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 190}}}<\/script>
 <script>
+
 (function() {
   const DATA = JSON.parse(document.getElementById("report-data").textContent);
 
@@ -499,7 +512,7 @@
         const idx = Number(c.getAttribute("data-idx"));
         const p = pts[idx];
         const share = total > 0 ? ((p.d.count / total) * 100).toFixed(1) : "0.0";
-        tip.innerHTML = esc(p.d.week) + "週：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
+        tip.innerHTML = esc(p.d.weekLabel) + "：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
         const rect = svg.getBoundingClientRect();
         const leftPct = p.x / W;
         const leftPx = Math.min(Math.max(leftPct * rect.width - 70, 8), Math.max(8, rect.width - 210));
@@ -620,6 +633,7 @@
     });
   });
 })();
-</script>
+
+<\/script>
 </body>
 </html>

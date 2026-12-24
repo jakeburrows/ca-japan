@@ -22,7 +22,8 @@
     --radius: 14px;
     --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
   }
-  * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
   a { color: var(--brand); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -155,6 +156,17 @@
     .kpi-grid { grid-template-columns: 1fr; }
     .topbar-inner { flex-wrap: wrap; }
   }
+
+
+  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
+  .dept-name { font-size: 0.86rem; font-weight: 800; color: var(--brand-dark); margin-bottom: 6px; }
+  .dept-text { margin: 0; font-size: 0.86rem; color: #334155; }
+  .dept-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--brand-dark); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+  .hero-pill-dept { background: rgba(255,255,255,0.26); }
+  .note-small { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
+  @media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -177,20 +189,18 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-meta">
-      <span class="hero-pill">業界：百貨店・小売</span>
+      <span class="hero-pill hero-pill-dept">百貨店・小売｜販促・催事企画／広報・PR／デジタルマーケ・SNS運用部門向け</span>
       <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（直近90日間）</span>
       <span class="hero-pill">データ：Meltwater MCP</span>
     </div>
     <h1>株式会社東武百貨店 メディア＆ソーシャル動向レポート</h1>
-    <p class="hero-lead">90日間でメディア7,500件・SNS7.5万件と高い話題性を維持。催事・福袋・テレビ露出が好意度25.6%（ネガティブわずか0.7%）を生み出している。</p>
+    <p class="hero-lead">メディア報道 7,500件（最大 11/16週 796件）・SNS言及 75,490件（最大 11/2週 14,120件）。SNS好意度 25.6%、SNS言及の中心はX（旧Twitter）（72,242件）。</p>
   </div>
 </section>
 
 <main class="wrap">
-  
   <div class="section-title">要点（直近90日間の主要KPI・各カードの ⓘ で算出式を表示）</div>
   <section class="kpi-grid" aria-label="主要KPI">
-    
         <article class="kpi-card">
           <div class="kpi-head">
             <span class="kpi-label">メディア報道件数</span>
@@ -198,9 +208,9 @@
           </div>
           <div class="kpi-value">7,500件</div>
           <div class="kpi-sub">推定リーチ 472.1億</div>
-          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出詳細" hidden>
+          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出根拠" hidden>
             <div class="pop-title">メディア報道件数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のオンラインニュース・印刷・放送（news / broadcast）で検索条件に一致した記事・番組の総件数（doc count）。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（47,214,785,610）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のニュース・放送で検索条件に一致した記事・番組の総件数（doc count）＝7,500件。週次バケット14週の合計（7,500件）と一致。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（47,214,785,610）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -210,9 +220,9 @@
           </div>
           <div class="kpi-value">75,490件</div>
           <div class="kpi-sub">総エンゲージメント 994,993</div>
-          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出詳細" hidden>
+          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出根拠" hidden>
             <div class="pop-title">ソーシャル言及数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（994,993件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数＝75,490件。週次バケット14週の合計（75,490件）と一致。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（994,993件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -221,10 +231,10 @@
             <button type="button" class="info-btn" aria-label="ソーシャル好意度の算出方法" aria-expanded="false" data-info-target="pop-2">ⓘ</button>
           </div>
           <div class="kpi-value">25.6%</div>
-          <div class="kpi-sub">ポジ 19,348 / ネガ 0.7%</div>
-          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出詳細" hidden>
+          <div class="kpi-sub">ポジ 19,348件 / ネガ 0.7%</div>
+          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出根拠" hidden>
             <div class="pop-title">ソーシャル好意度の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ投稿数（19,348件）÷ センチメント判定総数（75,490件）× 100 ＝ 25.6%。<br><strong>内訳：</strong>ポジティブ 25.6%（19,348件）／ニュートラル 73.7%（55,645件）／ネガティブ 0.7%（497件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
+            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ19,348件 ÷ センチメント判定済み件数（ポジ19,348＋ニュートラル55,645＋ネガ497＝75,490件）× 100 ＝ 25.6%。<br><strong>内訳：</strong>ポジティブ 25.6%（19,348件）／ニュートラル 73.7%（55,645件）／ネガティブ 0.7%（497件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -232,11 +242,11 @@
             <span class="kpi-label">最大話題ピーク週</span>
             <button type="button" class="info-btn" aria-label="最大話題ピーク週の算出方法" aria-expanded="false" data-info-target="pop-3">ⓘ</button>
           </div>
-          <div class="kpi-value">09:00週</div>
-          <div class="kpi-sub">SNS 14,120件（メディア最大：09:00週 796件）</div>
-          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出詳細" hidden>
+          <div class="kpi-value">11/2週</div>
+          <div class="kpi-sub">SNS 14,120件（メディア最大：11/16週 796件）</div>
+          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出根拠" hidden>
             <div class="pop-title">最大話題ピーク週の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）からソーシャル言及数が最大となった週を抽出。最大週は 0:00+09:00週（14,120件、SNS全体の18.7%）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。</div>
+            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）のうち、ソーシャル言及数が最大の週を抽出。最大は 2026/11/02週（14,120件、SNS全体 75,490件の18.7%）。メディア報道の最大週は 2026/11/16週（796件）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。</div>
           </div>
         </article>
   </section>
@@ -247,21 +257,19 @@
     <button type="button" class="tab-btn" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">3. MCP活用＆年明けアクション</button>
   </nav>
 
-  <!-- TAB 1: MEDIA -->
   <section class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media">
     <div class="card">
       <h2>週次メディア報道推移（ニュース・放送）</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/11/16週 796件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-media-trend" role="img" aria-label="週次メディア報道推移チャート"></svg>
         <div class="chart-tooltip" id="tip-media"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>メディア論調（センチメント構成）</h2>
-        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳</p>
+        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳（判定済み 7,498件）</p>
         <div class="sent-bar" aria-label="メディアセンチメント比率">
           <div class="sent-seg-pos" style="width:11.2%"></div>
           <div class="sent-seg-neu" style="width:88.7%"></div>
@@ -277,17 +285,15 @@
           <div class="chips" id="media-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>主要掲載媒体ランキング</h2>
-        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体</p>
+        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体（配信元表記を統一して合算）</p>
         <div class="rank-list" id="media-sources"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>メディア分析の主要インサイト</h2>
-      <ul class="takeaways"><li>11月16日週に796件のメディアピーク。木村屋總本店など人気ブランドの2027年福袋企画や「第25回 日本の職人展」など、池袋・船橋各店の催事・限定商品報道が途切れず続いた。</li><li>メディアポジティブ837件に対しネガティブはわずか9件。百貨店ならではの季節催事・グルメ企画がメディアから高い編集価値を認められている。</li><li>みんなの経済新聞ネットワーク（579件）を筆頭に地域・ライフスタイル系ニュースでの拡散力が強く、週末の来店動機形成に直結している。</li></ul>
+      <h2>メディア分析の主要インサイト（販促・催事企画／広報・PR／デジタルマーケ・SNS運用部門向け）</h2>
+      <ul class="takeaways"><li>メディア報道は90日間で7,500件、最大ピークは2026/11/16週の796件（報道全体の10.6%）。SNS言及の最大ピークは2026/11/02週の14,120件。</li><li>根拠欄には、日本の職人展、初夢福袋、木村屋總本店の福袋（池袋東武店・船橋店を含む）、池袋本店の催事に関連した記事がある。</li><li>報道センチメントはポジティブ 11.2%（837件）／ニュートラル 88.7%（6,652件）／ネガティブ 0.1%（9件）。最も掲載が多かった媒体は「みんなの経済新聞ネットワーク」（579件）。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-media-ev" aria-expanded="false" aria-controls="media-ev-panel">
           <span>根拠と事例を見る（実記事 5件）</span>
@@ -298,17 +304,15 @@
     </div>
   </section>
 
-  <!-- TAB 2: SOCIAL -->
   <section class="tab-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
     <div class="card">
       <h2>週次ソーシャル言及推移</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/11/02週 14,120件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-social-trend" role="img" aria-label="週次ソーシャル言及推移チャート"></svg>
         <div class="chart-tooltip" id="tip-social"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>ソーシャルセンチメント構成</h2>
@@ -328,17 +332,15 @@
           <div class="chips" id="social-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>プラットフォーム別シェア</h2>
         <p class="card-sub">言及数・エンゲージメントの多い主要SNSプラットフォーム</p>
         <div class="rank-list" id="social-platforms"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>広報・マーケティングへの示唆</h2>
-      <ul class="takeaways"><li>SNSは75,490件・約99.5万エンゲージメント。11月2日週に14,120件のピークを記録し、テレビ番組（「ノンストップ！」等）の放送連動投稿が大きく拡散した。</li><li>ポジティブ比率25.6%・ネガティブ0.7%と極めて健全。催事別のSNS拡散スピードと来店者の写真投稿を分析することで、人気催事の再現性向上と在庫・行列対策に活かせる。</li></ul>
+      <h2>想定活用部門への示唆（販促・催事企画／広報・PR／デジタルマーケ・SNS運用部門向け）</h2>
+      <ul class="takeaways"><li>SNS言及は90日間で75,490件、最大ピークは2026/11/02週の14,120件（SNS全体の18.7%）。X（旧Twitter）が72,242件（95.7%）で最多。</li><li>SNS事例には、「新・ハンバーグEXPO」のテレビ出演告知、催事でのスコーン購入の感想、船橋東武のコラボイベント・開店記念キャンペーンがある。場所の目印として店名が出るだけの投稿は除外した。</li><li>SNSセンチメントはポジティブ 25.6%（19,348件）／ニュートラル 73.7%（55,645件）／ネガティブ 0.7%（497件）。想定活用部門：販促・催事企画／広報・PR／デジタルマーケ・SNS運用部門。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-social-ev" aria-expanded="false" aria-controls="social-ev-panel">
           <span>根拠と事例を見る（実投稿 5件・個人名は匿名化済）</span>
@@ -349,26 +351,34 @@
     </div>
   </section>
 
-  <!-- TAB 3: MCP & ACTION -->
   <section class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
     <div class="card">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">百貨店・小売｜販促・催事企画／広報・PR／デジタルマーケ・SNS運用部門向け　｜　直近90日間の実データ（メディア最大 2026/11/16週・SNS最大 2026/11/02週）に基づく部門別の活用ポイント</p>
+      <div class="dept-grid">
+        <div class="dept-card"><div class="dept-name">販促・催事企画部門</div><p class="dept-text">メディア報道は11/16週に最大796件。12月後半は「第25回 日本の職人展」（池袋本店、12月17日〜2027年1月5日）や応募抽選型の「初夢福袋」、テナントの福袋情報など年末年始商戦の話題が中心。</p></div>
+        <div class="dept-card"><div class="dept-name">広報・PR部門</div><p class="dept-text">報道の好意度は11.2%、ネガティブは0.1%。催事・福袋・テレビ露出に関する記事が好意的な報道を支えている。</p></div>
+        <div class="dept-card"><div class="dept-name">デジタルマーケ・SNS運用部門</div><p class="dept-text">SNS言及は90日間で75,490件、11/2週に最大14,120件、好意度25.6%。上位投稿にはフジテレビ「ノンストップ！」による「新・ハンバーグEXPO」潜入企画の告知や、池袋東武の催事での購入体験投稿がある。テレビ連動企画のSNS波及を測る。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
       <h2>Meltwater MCP × 生成AI（Claude / ChatGPT）実践プロンプト例</h2>
-      <p class="card-sub">Meltwater MCPを接続したAIにそのまま聞くだけで、最新データに基づく分析・レポート化を数分で実行できます</p>
+      <p class="card-sub">部門別に、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです</p>
       <div class="prompt-grid">
-        
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 1</div>
-        <p class="prompt-text" id="mcp-p-0">直近90日間の東武百貨店（池袋・船橋）の催事・物産展・福袋企画のうち、SNSエンゲージメントが最も高かった企画TOP5と拡散要因を分析して。</p>
+        <div><span class="dept-tag">【販促・催事企画向け】</span><div class="prompt-num">MCP活用例 1</div></div>
+        <p class="prompt-text" id="mcp-p-0">直近90日間の東武百貨店（池袋本店・船橋店）の催事・福袋に関する報道とSNS投稿を催事ごとに整理し、話題量が多かった催事を教えて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-0">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 2</div>
-        <p class="prompt-text" id="mcp-p-1">池袋エリアの競合百貨店・商業施設と東武百貨店の直近3ヶ月のSNS言及量・好意度・話題ジャンル（グルメ／コスメ／催事）を比較して。</p>
+        <div><span class="dept-tag">【広報・PR部向け】</span><div class="prompt-num">MCP活用例 2</div></div>
+        <p class="prompt-text" id="mcp-p-1">東武百貨店に関する報道のうちテレビ番組・メディア露出に関連するものを抽出し、掲載媒体と論調をまとめて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-1">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 3</div>
-        <p class="prompt-text" id="mcp-p-2">2027年バレンタイン・春催事に向けて、テレビ露出からSNS拡散へ最もスムーズに繋がる告知タイミングとキーワードを提案して。</p>
+        <div><span class="dept-tag">【デジタルマーケ・SNS運用担当向け】</span><div class="prompt-num">MCP活用例 3</div></div>
+        <p class="prompt-text" id="mcp-p-2">東武百貨店に関するSNSキャンペーン投稿（プレゼント・リポスト企画）のエンゲージメント上位を挙げ、参加が集まった企画の共通点を整理して。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-2">プロンプトをコピー</button>
       </div>
       </div>
@@ -376,16 +386,18 @@
 
     <div class="card">
       <h2>今後の注目点（2027年Q1に向けた優先ウォッチ項目）</h2>
-      <ul class="takeaways"><li>初売り・2027年福袋およびバレンタイン商戦における催事別SNS反響のリアルタイム比較</li><li>テレビ情報番組での紹介直後のSNSバズ持続時間と来店レビューの定量化</li><li>池袋・船橋それぞれの商圏における若年層・インバウンド客の口コミトレンド把握</li></ul>
+      <ul class="takeaways"><li>初売り・福袋商戦（2027年1月）の報道とSNS反応</li><li>バレンタイン商戦（2027年2月）の催事露出</li><li>テレビ連動企画のSNS波及</li></ul>
     </div>
 
     <div class="card">
       <h2>調査方法と出典</h2>
       <table class="method-table">
-        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由でライブ集計）</td></tr>
+        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由で集計）</td></tr>
         <tr><th>集計期間</th><td>2026年9月25日 00:00 〜 2026年12月24日 23:59（JST・直近90日間）</td></tr>
         <tr><th>対象スコープ</th><td>日本市場・ブランド言及（直近90日間）</td></tr>
         <tr><th>検索条件（Boolean）</th><td><span class="code-pill">(&quot;東武百貨店&quot; OR &quot;池袋東武&quot; OR &quot;船橋東武&quot; OR &quot;Tobu Department Store&quot;)</span></td></tr>
+        <tr><th>週次の定義</th><td>週次バケットは月曜始まり（JST）。グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」。</td></tr>
+        <tr><th>根拠事例</th><td>根拠欄はブランドとの関連が確認できる実記事・実投稿から選定しています（期間内の話題量上位とは限りません）。</td></tr>
         <tr><th>プライバシー配慮</th><td>ソーシャル投稿事例における個人アカウント名はすべて「一般ユーザー」として匿名化しています。</td></tr>
       </table>
     </div>
@@ -396,8 +408,9 @@
   <div class="wrap">データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</div>
 </footer>
 
-<script id="report-data" type="application/json">{"slug": "tobu-department-store", "company_ja": "株式会社東武百貨店", "company_en": "Tobu Department Store Co., Ltd.", "palette": {"primary": "#003E8C", "dark": "#002454", "accent": "#B8860B", "soft": "#EEF3FA", "ink": "#101E33"}, "media": {"count": 7500, "reach": 47214785610, "sentiment": {"positive": 837, "neutral": 6652, "negative": 9, "unknown": 2}, "sentPct": {"pos": 11.2, "neu": 88.7, "neg": 0.1}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 184}, {"week": "0:00+09:00", "label": "09:00", "count": 624}, {"week": "0:00+09:00", "label": "09:00", "count": 656}, {"week": "0:00+09:00", "label": "09:00", "count": 323}, {"week": "0:00+09:00", "label": "09:00", "count": 551}, {"week": "0:00+09:00", "label": "09:00", "count": 730}, {"week": "0:00+09:00", "label": "09:00", "count": 615}, {"week": "0:00+09:00", "label": "09:00", "count": 741}, {"week": "0:00+09:00", "label": "09:00", "count": 796}, {"week": "0:00+09:00", "label": "09:00", "count": 733}, {"week": "0:00+09:00", "label": "09:00", "count": 492}, {"week": "0:00+09:00", "label": "09:00", "count": 457}, {"week": "0:00+09:00", "label": "09:00", "count": 327}, {"week": "0:00+09:00", "label": "09:00", "count": 271}], "sources": [{"name": "みんなの経済新聞ネットワーク", "count": 579, "reach": 1438434660}, {"name": "Excite エキサイト", "count": 200, "reach": 662117070}, {"name": "ライブドアニュース", "count": 181, "reach": 1921375705}, {"name": "PR TIMES - Powered by Dow Jones", "count": 176, "reach": 306563792}, {"name": "Infoseekニュース", "count": 165, "reach": 398412762}, {"name": "BtoBプラットフォーム 業界チャネル", "count": 160, "reach": 18992188}, {"name": "iza：イザ！", "count": 159, "reach": 524846425}, {"name": "PR TIMES", "count": 157, "reach": 4632594111}], "keyphrases": [{"phrase": "販売店舗", "count": 505}, {"phrase": "東京都", "count": 504}, {"phrase": "ご紹介", "count": 491}, {"phrase": "ご購入", "count": 473}, {"phrase": "販売期間", "count": 454}, {"phrase": "オンラインショップ", "count": 394}, {"phrase": "百貨店", "count": 366}], "evidence": [{"title": "木村屋總本店「2027年福袋」直営店限定で販売。酒種あんぱん/菓子パンなど10種入りで2500円", "source": "Yahoo!ニュース Japan", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "木村屋總本店は、直営店24店舗限定の「2027年福袋」を、2027年1月1日～3日に数量限定で販売する。価格は2500円。 看板商品である伝統の酒種あんぱん5種類、しっとりとしたくちどけが自慢の食パン「完熟6枚」、王道人気の「カレーパン」や「クリームメロン」「プレミアムむしケーキ（プレーン）」など、…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/9c5ac858b496d24518f66094623c5b7cd80f774c"}, {"title": "木村屋總本店、2500円の「2027年福袋」発売 酒種あんぱんやカレーパン、食パンなど10点入り", "source": "Yahoo!ニュース Japan", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "木村屋總本店は2027年1月1日から、直営店24店舗で「2027年福袋」（税込2,500円）を数量限定で順次発売する。関東近郊の百貨店や駅ナカ店舗で取り扱う。\n\n福袋には、看板商品の「酒種あんぱん」5種類（桜・小倉・けし・うぐいす・白）をはじめ、食パン「完熟6枚」、カレーパン、クリームメロン、シュガ…", "reach": 121048735, "url": "https://news.yahoo.co.jp/articles/593b514ba6af1c93751e0ea2f685f0cf7b620abe"}, {"title": "第25回 日本の職人展", "source": "smt.docomo.ne.jp", "date": "2026/12/24", "sentiment": "neutral", "excerpt": "東武百貨店 池袋本店 8階催事場 「第25回 日本の職人展」\n\n技を育む、日本の手仕事。 12月17日(木)から1月5日(木)までの期間、8階催事場にて「第25回日本の職人展」が開催される。全国の職人の手仕事が光るこだわりの品が集まり、ジュエリーやバッグ、衣類などの装いから、鉄瓶や包丁、漆器などの暮…", "reach": 23248518, "url": "https://topics.smt.docomo.ne.jp/article/eventbank/region/eventbank-10660815"}, {"title": "シルバニアファミリーのバレンタイン商品が順次発売！限定ショコラや缶入りギフトのラインナップまとめ", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "new _image_001\n\n株式会社レガロは、シルバニアファミリーのバレンタインコレクション「Sylvanian Familie  2027 CHOCOLAT COLLECTION」を発表しました。2027年1月15日より、全国の百貨店やバラエティショップなどで順次発売します。絵本のようなBOO…", "reach": 121048735, "url": "https://article.yahoo.co.jp/detail/843cdd617f2c4d0e887511b4c84d43faf3b56c56"}, {"title": "東武池袋・船橋で応募抽選型の「初夢福袋」が受付スタート", "source": "マイナビニュース", "date": "2026/12/24", "sentiment": "neutral", "excerpt": "東武百貨店 池袋本店・船橋店ではこのほど、応募抽選型の「初夢福袋」の応募受付を開始した。\n\n「羊の毛刈り体験! 東武動物公園 飼育係おしごと体験福袋」\n\n「初夢福袋」では、\"いざ、出(ひつ)陣！夢(ユメェ)〜ふく(福)ラム1年に!\"をテーマとした、2027年の干支「未(ひつじ)」にちなんだ体験福袋や…", "reach": 6486835, "url": "https://news.mynavi.jp/article/20261224-5586708/"}]}, "social": {"count": 75490, "engagement": 994993, "reach": 287498958, "sentiment": {"positive": 19348, "neutral": 55645, "negative": 497, "unknown": 0}, "sentPct": {"pos": 25.6, "neu": 73.7, "neg": 0.7}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 1126}, {"week": "0:00+09:00", "label": "09:00", "count": 4393}, {"week": "0:00+09:00", "label": "09:00", "count": 7541}, {"week": "0:00+09:00", "label": "09:00", "count": 3861}, {"week": "0:00+09:00", "label": "09:00", "count": 8095}, {"week": "0:00+09:00", "label": "09:00", "count": 7043}, {"week": "0:00+09:00", "label": "09:00", "count": 14120}, {"week": "0:00+09:00", "label": "09:00", "count": 3525}, {"week": "0:00+09:00", "label": "09:00", "count": 8991}, {"week": "0:00+09:00", "label": "09:00", "count": 2698}, {"week": "0:00+09:00", "label": "09:00", "count": 2475}, {"week": "0:00+09:00", "label": "09:00", "count": 8405}, {"week": "0:00+09:00", "label": "09:00", "count": 2239}, {"week": "0:00+09:00", "label": "09:00", "count": 978}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 72242, "engagement": 512947}, {"key": "instagram", "name": "Instagram", "count": 2911, "engagement": 473296}, {"key": "youtube", "name": "YouTube", "count": 106, "engagement": 8491}, {"key": "bluesky", "name": "Bluesky", "count": 92, "engagement": 259}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 81, "engagement": 0}, {"key": "social_blogs", "name": "ブログ", "count": 53, "engagement": 0}, {"key": "social_reviews", "name": "レビュー", "count": 4, "engagement": 0}], "keyphrases": [{"phrase": "プレゼント", "count": 14891}, {"phrase": "ご応募お待ち", "count": 14104}, {"phrase": "応募完了", "count": 11044}, {"phrase": "チェック", "count": 8653}, {"phrase": "オープンチラシ", "count": 8448}, {"phrase": "アマギフ", "count": 8333}, {"phrase": "キャンペーン開催", "count": 8257}, {"phrase": "リポスト ハッシュタグ", "count": 8192}], "evidence": [{"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/16", "sentiment": "neutral", "engagement": 20920, "excerpt": "★番組出演情報 フジテレビ系「#ノンストップ！」 11月20日（金）9:00-放送フジテレビ系「ノンストップ！」に #原因は自分にある。が出演させていただきます。 東武百貨店池袋本店で開催中の新・ハンバーグEXPOへ潜入してきました！ ぜひご覧ください。 ▼放送日時 11月20日（金）9:00-11:30 ※生放送のた…", "url": "https://x.com/genjibu_sdr/status/2122162353722757420"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/19", "sentiment": "neutral", "engagement": 18750, "excerpt": "QT @non top_fujitv: ★番組出演情報 フジテレビ系「#ノンストップ！」 明日、11月20日（金）9:00-放送 フジテレビ系「ノンストップ！」に #原因は自分にある。が出演させていただきます。 東武百貨店池袋本店で開催中の新・ハンバーグEXPOへ潜入してきました！ ぜひご覧ください。 ▼放送日時 11…", "url": "https://x.com/genjibu_sdr/status/2123408455675326688"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/19", "sentiment": "positive", "engagement": 16623, "excerpt": "🟢あす20日9時50分〜 【#ノンストップ！タブロイド📷】 紅白初出場で話題✨人気急上昇中！ #EBiDAN 所属 #原因は自分にある。 #ゲンジブ #東武百貨店池袋店 で開催中 新・ハンバーグEXPOに潜入！ #ハンバーグ師匠 🤠と食リポに挑戦！ おいしさの #原因 を探ってもらいました！ http ://t.co/…", "url": "https://x.com/nonstop_fujitv/status/2123359567002444180"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/02", "sentiment": "positive", "engagement": 13973, "excerpt": "池袋東武の催事でスコーン買ったんだけど美味すぎる...たまには変り種も良いね🥹特に干し柿とラム酒のが美味しかった😋 http ://t.co/XI0x6fCHZF", "url": "https://x.com/mayu0825hamu/status/2117260385149723079"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/10/04", "sentiment": "neutral", "engagement": 12861, "excerpt": "・ 🎉フォロー＆いいねで当たる🎉 ⁡ #インスタ懸賞 、今月の賞品は ／  #ノラネコぐんだん  乳白耐熱マグ  3柄セットを3名に🎁 ＼ ✨豪華賞品✨ やさしい乳白色が魅力の、ホウケイ酸ガラス製耐熱マグカップ。熱に強く、軽くて口当たりもなめらか。 約350ml／電子レンジ使用可／日本製／各2,970円 オンライン通販…", "url": "https://www.instagram.com/p/DeElTqnI0sk/"}]}}</script>
+<script id="report-data" type="application/json">{"slug": "tobu-department-store", "company_ja": "株式会社東武百貨店", "company_en": "Tobu Department Store Co., Ltd.", "palette": {"primary": "#003E8C", "dark": "#002454", "accent": "#B8860B", "soft": "#EEF3FA", "ink": "#101E33"}, "media": {"count": 7500, "reach": 47214785610, "sentiment": {"positive": 837, "neutral": 6652, "negative": 9, "unknown": 2}, "sentimentDenominator": 7498, "sentPct": {"pos": 11.2, "neu": 88.7, "neg": 0.1}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 184}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 624}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 656}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 323}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 551}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 730}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 615}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 741}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 796}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 733}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 492}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 457}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 327}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 271}], "sources": [{"name": "みんなの経済新聞ネットワーク", "count": 579, "reach": 1438434660}, {"name": "PR TIMES", "count": 333, "reach": 4939157903}, {"name": "Excite エキサイト", "count": 200, "reach": 662117070}, {"name": "ライブドアニュース", "count": 181, "reach": 1921375705}, {"name": "Infoseekニュース", "count": 165, "reach": 398412762}, {"name": "BtoBプラットフォーム 業界チャネル", "count": 160, "reach": 18992188}, {"name": "iza：イザ！", "count": 159, "reach": 524846425}, {"name": "産経新聞ニュース", "count": 155, "reach": 1688877390}], "keyphrases": [{"phrase": "販売店舗", "count": 505}, {"phrase": "販売期間", "count": 454}, {"phrase": "オンラインショップ", "count": 394}, {"phrase": "百貨店", "count": 366}], "evidence": [{"title": "第25回 日本の職人展", "source": "smt.docomo.ne.jp", "date": "2026/12/24", "sentiment": "neutral", "excerpt": "東武百貨店 池袋本店8階催事場で、2026年12月17日〜2027年1月5日に「第25回 日本の職人展」を開催。全国の職人によるジュエリーや衣類、鉄瓶、包丁、漆器、縁起物、郷土玩具などを販売する。入場無料で、営業時間は通常10時〜19時。12月31日は18時閉場、1月1・2日は休業、1月3日は9時30分開場。", "url": "https://topics.smt.docomo.ne.jp/article/eventbank/region/eventbank-10660815"}, {"title": "東武池袋・船橋で応募抽選型の「初夢福袋」が受付スタート", "source": "マイナビニュース", "date": "2026/12/24", "sentiment": "neutral", "excerpt": "東武百貨店池袋本店・船橋店で、2027年の干支「未」にちなんだ体験福袋や食福袋など、応募抽選型の「初夢福袋」の受付が始まった。東武動物公園での羊の毛刈り体験、執事喫茶の買い物・ティータイム、特殊メイク体験などを用意。食福袋には約5万円相当の全国の特産魚の海鮮盛りや、約49万9,000円相当のワインセットがある。北野エース、叙々苑、三崎豊魚…", "url": "https://news.mynavi.jp/article/20261224-5586708/"}, {"title": "木村屋總本店「2027年福袋」直営店限定で販売。酒種あんぱん/菓子パンなど10種入りで2500円", "source": "Yahoo!ニュース Japan", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "木村屋總本店は、東武百貨店池袋店・船橋店を含む直営店24店舗で、2027年1月1日～3日に数量限定の福袋を販売する。価格は2500円で、酒種あんぱん5種や菓子パン、食パン、蒸しケーキなど全10種入り。販売期間や商品は店舗によって異なる。", "url": "https://news.yahoo.co.jp/articles/9c5ac858b496d24518f66094623c5b7cd80f774c"}, {"title": "「Z世代が愛する高田みづえ」紅白42年ぶり復活 ゼロ年代生まれの学生も注目「歌声に衝撃…心のふるさと」", "source": "Yahoo!ニュース Japan", "date": "2026/12/19", "sentiment": "neutral", "excerpt": "東武百貨店池袋本店で10月に開催された「昭和・平成レトロな世界展」で、早稲田大学レトロ研究会が高田みづえの研究パネルを展示した。紅白に42年ぶりに出場する高田は、確かな歌唱力や幅広いジャンルへの挑戦で、2000年代生まれの学生にも支持されている。2004年生まれの古橋昌征さんは「私はピアノ」に衝撃を受け、高田の歌を「心のふるさと」と語った…", "url": "https://news.yahoo.co.jp/articles/0124deca21c79cb147ebd5e58dbe73041fff5dc2"}, {"title": "木村屋總本店、2500円の「2027年福袋」発売 酒種あんぱんやカレーパン、食パンなど10点入り", "source": "Yahoo!ニュース Japan", "date": "2026/12/23", "sentiment": "neutral", "excerpt": "木村屋總本店は2027年1月1～3日、直営店24店舗で「2027年福袋」を数量限定で販売する。税込2,500円で、酒種あんぱん5種類や食パン、カレーパンなど全10点入り。販売店舗には池袋東武店と東武百貨店船橋店が含まれる。福袋とは別に、税込420円の「ひつじパン」も1月1～30日に販売する。", "url": "https://news.yahoo.co.jp/articles/593b514ba6af1c93751e0ea2f685f0cf7b620abe"}], "peak": {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 796}}, "social": {"count": 75490, "engagement": 994993, "reach": 287498958, "sentiment": {"positive": 19348, "neutral": 55645, "negative": 497, "unknown": 0}, "sentimentDenominator": 75490, "sentPct": {"pos": 25.6, "neu": 73.7, "neg": 0.7}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 1126}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 4393}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 7541}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 3861}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 8095}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 7043}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 14120}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 3525}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 8991}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 2698}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 2475}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 8405}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 2239}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 978}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 72242, "engagement": 512947}, {"key": "instagram", "name": "Instagram", "count": 2911, "engagement": 473296}, {"key": "youtube", "name": "YouTube", "count": 106, "engagement": 8491}, {"key": "bluesky", "name": "Bluesky", "count": 92, "engagement": 259}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 81, "engagement": 0}, {"key": "social_blogs", "name": "ブログ", "count": 53, "engagement": 0}, {"key": "social_reviews", "name": "レビュー", "count": 4, "engagement": 0}], "keyphrases": [{"phrase": "プレゼント", "count": 14891}, {"phrase": "オープンチラシ", "count": 8448}, {"phrase": "アマギフ", "count": 8333}, {"phrase": "キャンペーン開催", "count": 8257}, {"phrase": "リポスト ハッシュタグ", "count": 8192}], "evidence": [{"platform": "X（旧Twitter）", "author": "フジテレビ「ノンストップ！」", "date": "2026/11/19", "sentiment": "positive", "engagement": 16623, "excerpt": "🟢あす20日9時50分〜 【#ノンストップ！タブロイド📷】 紅白初出場で話題✨人気急上昇中！ #EBiDAN 所属 #原因は自分にある。 #ゲンジブ #東武百貨店池袋店 で開催中 新・ハンバーグEXPOに潜入！ #ハンバーグ師匠 🤠と食リポに挑戦！ おいしさの #原因 を探ってもらいました！", "url": "https://x.com/nonstop_fujitv/status/2123359567002444180"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/02", "sentiment": "positive", "engagement": 13973, "excerpt": "池袋東武の催事でスコーン買ったんだけど美味すぎる...たまには変り種も良いね🥹特に干し柿とラム酒のが美味しかった😋", "url": "https://x.com/mayu0825hamu/status/2117260385149723079"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/04", "sentiment": "neutral", "engagement": 10361, "excerpt": "🏢🎈🏢🎈🏢🎈🏢🎈🏢🎈🏢🎈 11/5(木) ✨東武百貨店船橋店オープン記念✨ フォロー＆RPでアマギフが当たる 🏢🎈🏢🎈🏢🎈🏢🎈🏢🎈🏢🎈 「ユザワヤのオープンチラシ」キャンペーン開催！🎁 ▼応募方法 1⃣公式アカウント をフォロー 2⃣この投稿を11/22(日)までにリポスト ハッシュタグ「ユザワヤのオープンチラシ」を付けて引用RPで当選確率🆙💡 詳細はリプ…", "url": "https://x.com/yuzawaya_hobby/status/2117889589117612327"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/10/04", "sentiment": "neutral", "engagement": 12861, "excerpt": "・ 🎉フォロー＆いいねで当たる🎉 #インスタ懸賞 、今月の賞品は ／ #ノラネコぐんだん 乳白耐熱マグ 3柄セットを3名に🎁 ＼ ✨豪華賞品✨ やさしい乳白色が魅力の、ホウケイ酸ガラス製耐熱マグカップ。熱に強く、軽くて口当たりもなめらか。 約350ml／電子レンジ使用可／日本製／各2,970円 オンライン通販サイトkodomoe shopで購入もできます g…", "url": "https://www.instagram.com/p/DeElTqnI0sk/"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/11/12", "sentiment": "neutral", "engagement": 10766, "excerpt": "・ 🎉フォロー＆いいねで当たる🎉 #インスタ懸賞 、今月の賞品は ／ #マーミーちゃん ちょきんばこ を3名に🎁 ＼ ✨豪華賞品✨ はんせいちょきんばこ、ほっかむりちょきんばこに続き、マーミーちゃんちょきんばこが新登場！ 約H130×W85×D111mm 各2,420円 こちらで購入もできます↓ または コドモエショップ で検索🔍 📢応募しめきり 2026年…", "url": "https://www.instagram.com/p/DfpPb7Bo3sP/"}], "peak": {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 14120}}}<\/script>
 <script>
+
 (function() {
   const DATA = JSON.parse(document.getElementById("report-data").textContent);
 
@@ -499,7 +512,7 @@
         const idx = Number(c.getAttribute("data-idx"));
         const p = pts[idx];
         const share = total > 0 ? ((p.d.count / total) * 100).toFixed(1) : "0.0";
-        tip.innerHTML = esc(p.d.week) + "週：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
+        tip.innerHTML = esc(p.d.weekLabel) + "：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
         const rect = svg.getBoundingClientRect();
         const leftPct = p.x / W;
         const leftPx = Math.min(Math.max(leftPct * rect.width - 70, 8), Math.max(8, rect.width - 210));
@@ -620,6 +633,7 @@
     });
   });
 })();
-</script>
+
+<\/script>
 </body>
 </html>

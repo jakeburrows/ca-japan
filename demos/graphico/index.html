@@ -22,7 +22,8 @@
     --radius: 14px;
     --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
   }
-  * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
   a { color: var(--brand); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -155,6 +156,17 @@
     .kpi-grid { grid-template-columns: 1fr; }
     .topbar-inner { flex-wrap: wrap; }
   }
+
+
+  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
+  .dept-name { font-size: 0.86rem; font-weight: 800; color: var(--brand-dark); margin-bottom: 6px; }
+  .dept-text { margin: 0; font-size: 0.86rem; color: #334155; }
+  .dept-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--brand-dark); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+  .hero-pill-dept { background: rgba(255,255,255,0.26); }
+  .note-small { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
+  @media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -177,20 +189,18 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-meta">
-      <span class="hero-pill">業界：ヘルスケア・日用品企画販売</span>
+      <span class="hero-pill hero-pill-dept">ヘルスケア・日用品メーカー｜ブランドマーケ／広報・PR／EC・リテール販促部門向け</span>
       <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（直近90日間）</span>
       <span class="hero-pill">データ：Meltwater MCP</span>
     </div>
     <h1>株式会社グラフィコ メディア＆ソーシャル動向レポート</h1>
-    <p class="hero-lead">主力『オキシクリーン』のSNS熱量（2.28万件・40.9万エンゲージメント）が圧倒的。ちいかわ限定品や大掃除川柳・コストコ新発売が年末需要を後押し。</p>
+    <p class="hero-lead">メディア報道 1,614件（最大 11/16週 257件）・SNS言及 22,886件（最大 9/21週 7,468件）。SNS好意度 17.5%、SNS言及の中心はX（旧Twitter）（22,238件）。</p>
   </div>
 </section>
 
 <main class="wrap">
-  
   <div class="section-title">要点（直近90日間の主要KPI・各カードの ⓘ で算出式を表示）</div>
   <section class="kpi-grid" aria-label="主要KPI">
-    
         <article class="kpi-card">
           <div class="kpi-head">
             <span class="kpi-label">メディア報道件数</span>
@@ -198,9 +208,9 @@
           </div>
           <div class="kpi-value">1,614件</div>
           <div class="kpi-sub">推定リーチ 295.3億</div>
-          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出詳細" hidden>
+          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出根拠" hidden>
             <div class="pop-title">メディア報道件数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のオンラインニュース・印刷・放送（news / broadcast）で検索条件に一致した記事・番組の総件数（doc count）。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（29,531,989,125）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のニュース・放送で検索条件に一致した記事・番組の総件数（doc count）＝1,614件。週次バケット14週の合計（1,614件）と一致。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（29,531,989,125）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -210,9 +220,9 @@
           </div>
           <div class="kpi-value">22,886件</div>
           <div class="kpi-sub">総エンゲージメント 409,382</div>
-          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出詳細" hidden>
+          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出根拠" hidden>
             <div class="pop-title">ソーシャル言及数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（409,382件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
+            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数＝22,886件。週次バケット14週の合計（22,886件）と一致。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（409,382件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -221,10 +231,10 @@
             <button type="button" class="info-btn" aria-label="ソーシャル好意度の算出方法" aria-expanded="false" data-info-target="pop-2">ⓘ</button>
           </div>
           <div class="kpi-value">17.5%</div>
-          <div class="kpi-sub">ポジ 4,013 / ネガ 3.2%</div>
-          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出詳細" hidden>
+          <div class="kpi-sub">ポジ 4,013件 / ネガ 3.2%</div>
+          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出根拠" hidden>
             <div class="pop-title">ソーシャル好意度の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ投稿数（4,013件）÷ センチメント判定総数（22,886件）× 100 ＝ 17.5%。<br><strong>内訳：</strong>ポジティブ 17.5%（4,013件）／ニュートラル 79.3%（18,144件）／ネガティブ 3.2%（729件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
+            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ4,013件 ÷ センチメント判定済み件数（ポジ4,013＋ニュートラル18,144＋ネガ729＝22,886件）× 100 ＝ 17.5%。<br><strong>内訳：</strong>ポジティブ 17.5%（4,013件）／ニュートラル 79.3%（18,144件）／ネガティブ 3.2%（729件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
           </div>
         </article>
         <article class="kpi-card">
@@ -232,11 +242,11 @@
             <span class="kpi-label">最大話題ピーク週</span>
             <button type="button" class="info-btn" aria-label="最大話題ピーク週の算出方法" aria-expanded="false" data-info-target="pop-3">ⓘ</button>
           </div>
-          <div class="kpi-value">09:00週</div>
-          <div class="kpi-sub">SNS 7,468件（メディア最大：09:00週 257件）</div>
-          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出詳細" hidden>
+          <div class="kpi-value">9/21週</div>
+          <div class="kpi-sub">SNS 7,468件（メディア最大：11/16週 257件）</div>
+          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出根拠" hidden>
             <div class="pop-title">最大話題ピーク週の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）からソーシャル言及数が最大となった週を抽出。最大週は 0:00+09:00週（7,468件、SNS全体の32.6%）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。</div>
+            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）のうち、ソーシャル言及数が最大の週を抽出。最大は 2026/09/21週（7,468件、SNS全体 22,886件の32.6%）。メディア報道の最大週は 2026/11/16週（257件）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。</div>
           </div>
         </article>
   </section>
@@ -247,21 +257,19 @@
     <button type="button" class="tab-btn" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">3. MCP活用＆年明けアクション</button>
   </nav>
 
-  <!-- TAB 1: MEDIA -->
   <section class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media">
     <div class="card">
       <h2>週次メディア報道推移（ニュース・放送）</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/11/16週 257件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-media-trend" role="img" aria-label="週次メディア報道推移チャート"></svg>
         <div class="chart-tooltip" id="tip-media"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>メディア論調（センチメント構成）</h2>
-        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳</p>
+        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳（判定済み 1,613件）</p>
         <div class="sent-bar" aria-label="メディアセンチメント比率">
           <div class="sent-seg-pos" style="width:1.6%"></div>
           <div class="sent-seg-neu" style="width:98.3%"></div>
@@ -277,17 +285,15 @@
           <div class="chips" id="media-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>主要掲載媒体ランキング</h2>
-        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体</p>
+        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体（配信元表記を統一して合算）</p>
         <div class="rank-list" id="media-sources"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>メディア分析の主要インサイト</h2>
-      <ul class="takeaways"><li>11月16日週にメディア257件のピーク。マウスウォッシュ『ザ・ブレスコ』コストコ全37倉庫店発売や『第6回 大掃除あるある川柳コンテスト』結果発表など、季節性と販路拡大を組み合わせたPRが奏功。</li><li>年末の「本当に使った洗剤・オーラルケア名品」系レビュー記事での選出も目立ち、主力ブランド群の商品力が編集記事でも評価されている。</li><li>メディア論調はネガティブわずか1件とクリーン。今後は主力製品名と企業名「グラフィコ」の結び付きをさらに強めるPR設計が有効。</li></ul>
+      <h2>メディア分析の主要インサイト（ブランドマーケ／広報・PR／EC・リテール販促部門向け）</h2>
+      <ul class="takeaways"><li>メディア報道は90日間で1,614件、最大ピークは2026/11/16週の257件（報道全体の15.9%）。SNS言及の最大ピークは2026/09/21週の7,468件。</li><li>根拠欄には、ザ・ブレスコのコストコ発売とLIPS受賞、大掃除あるある川柳コンテスト結果、年末大掃除調査、オキシクリーンの紹介記事がある。</li><li>報道センチメントはポジティブ 1.6%（26件）／ニュートラル 98.3%（1,586件）／ネガティブ 0.1%（1件）。最も掲載が多かった媒体は「ITmediaビジネスオンライン」（682件）。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-media-ev" aria-expanded="false" aria-controls="media-ev-panel">
           <span>根拠と事例を見る（実記事 5件）</span>
@@ -298,17 +304,15 @@
     </div>
   </section>
 
-  <!-- TAB 2: SOCIAL -->
   <section class="tab-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
     <div class="card">
       <h2>週次ソーシャル言及推移</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（点にカーソルを合わせると件数と構成比を表示）</p>
+      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/09/21週 7,468件。点にカーソルを合わせると件数と構成比を表示</p>
       <div class="chart-wrap">
         <svg class="chart-svg" id="svg-social-trend" role="img" aria-label="週次ソーシャル言及推移チャート"></svg>
         <div class="chart-tooltip" id="tip-social"></div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
         <h2>ソーシャルセンチメント構成</h2>
@@ -328,17 +332,15 @@
           <div class="chips" id="social-kps"></div>
         </div>
       </div>
-
       <div class="card">
         <h2>プラットフォーム別シェア</h2>
         <p class="card-sub">言及数・エンゲージメントの多い主要SNSプラットフォーム</p>
         <div class="rank-list" id="social-platforms"></div>
       </div>
     </div>
-
     <div class="card">
-      <h2>広報・マーケティングへの示唆</h2>
-      <ul class="takeaways"><li>SNSは22,886件・40.9万エンゲージメント。9月21日週（7,468件）のスパイクをはじめ、『オキシクリーン 1500g ちいかわパッケージ』発売や洗濯・掃除の裏ワザ投稿がXで高い拡散力を発揮。</li><li>ポジティブ比率17.5%・ネガティブ3.2%。消費者が自発的に共有する「オキシ漬け活用レシピ」や新パッケージへの反応を分析し、SNS広告・店頭POPのコピー開発へ直結できる。</li></ul>
+      <h2>想定活用部門への示唆（ブランドマーケ／広報・PR／EC・リテール販促部門向け）</h2>
+      <ul class="takeaways"><li>SNS言及は90日間で22,886件、最大ピークは2026/09/21週の7,468件（SNS全体の32.6%）。X（旧Twitter）が22,238件（97.2%）で最多。</li><li>SNS事例には、ちいかわパッケージのオキシクリーン告知、洗濯へのオキシクリーン活用の感想、水回り掃除の方法紹介、オキシ漬けと過炭酸ナトリウムの価格比較がある。オキシクリーンと関係のない投稿は除外した。</li><li>SNSセンチメントはポジティブ 17.5%（4,013件）／ニュートラル 79.3%（18,144件）／ネガティブ 3.2%（729件）。想定活用部門：ブランドマーケ／広報・PR／EC・リテール販促部門。</li></ul>
       <div style="margin-top:18px">
         <button type="button" class="ev-toggle" id="btn-social-ev" aria-expanded="false" aria-controls="social-ev-panel">
           <span>根拠と事例を見る（実投稿 5件・個人名は匿名化済）</span>
@@ -349,26 +351,34 @@
     </div>
   </section>
 
-  <!-- TAB 3: MCP & ACTION -->
   <section class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
     <div class="card">
+      <h2>想定活用部門別・Q1活用ポイント</h2>
+      <p class="card-sub">ヘルスケア・日用品メーカー｜ブランドマーケ／広報・PR／EC・リテール販促部門向け　｜　直近90日間の実データ（メディア最大 2026/11/16週・SNS最大 2026/09/21週）に基づく部門別の活用ポイント</p>
+      <div class="dept-grid">
+        <div class="dept-card"><div class="dept-name">ブランドマーケティング部門</div><p class="dept-text">SNS言及は9/21週に最大7,468件。SNS上位語は「オキシクリーン」が中心で、上位投稿には「オキシクリーン 1500g ちいかわパッケージ」（10月2日発売）の告知や、オキシ漬け・水回り掃除の活用投稿が並ぶ。</p></div>
+        <div class="dept-card"><div class="dept-name">広報・PR部門</div><p class="dept-text">メディア報道は11/16週に最大257件。マウスウォッシュ「ザ・ブレスコ」のコストコ全37倉庫店での発売、LIPSベストコスメ受賞、「大掃除あるある川柳コンテスト」結果発表、年末大掃除調査など、自社発信の企画が露出を支えている。</p></div>
+        <div class="dept-card"><div class="dept-name">EC・リテール販促部門</div><p class="dept-text">楽天の日用品お得記事やESSE読者の名品紹介など、第三者メディアの商品紹介にも掲載されている。年末大掃除シーズンの売り場・EC施策の効果測定に使える。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
       <h2>Meltwater MCP × 生成AI（Claude / ChatGPT）実践プロンプト例</h2>
-      <p class="card-sub">Meltwater MCPを接続したAIにそのまま聞くだけで、最新データに基づく分析・レポート化を数分で実行できます</p>
+      <p class="card-sub">部門別に、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです</p>
       <div class="prompt-grid">
-        
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 1</div>
-        <p class="prompt-text" id="mcp-p-0">直近90日間の『オキシクリーン』に関するSNS投稿から、ユーザーがよく実践している掃除・洗濯シーンTOP10と、ちいかわコラボ等限定パッケージへの反響をまとめて。</p>
+        <div><span class="dept-tag">【ブランドマーケティング向け】</span><div class="prompt-num">MCP活用例 1</div></div>
+        <p class="prompt-text" id="mcp-p-0">直近90日間の「オキシクリーン」に関するSNS投稿から、よく紹介されている使い方（洗濯・水回り・オキシ漬け）と好意的・否定的な声を整理して。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-0">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 2</div>
-        <p class="prompt-text" id="mcp-p-1">オーラルケア（『ザ・ブレスコ』）およびフットケア（『フットメジ』）領域のSNS口コミを抽出し、購入者が評価しているポイントと競合製品との比較文脈を整理して。</p>
+        <div><span class="dept-tag">【広報・PR部向け】</span><div class="prompt-num">MCP活用例 2</div></div>
+        <p class="prompt-text" id="mcp-p-1">グラフィコの「ザ・ブレスコ」「大掃除あるある川柳コンテスト」「年末大掃除調査」に関する報道の掲載媒体と転載状況をまとめて。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-1">プロンプトをコピー</button>
       </div>
       <div class="prompt-card">
-        <div class="prompt-num">MCP活用例 3</div>
-        <p class="prompt-text" id="mcp-p-2">2027年春〜梅雨シーズンに向けて、洗濯・消臭・除菌ニーズが高まるSNSキーワードを過去傾向から洗い出し、PR企画案を3本提案して。</p>
+        <div><span class="dept-tag">【EC・リテール販促担当向け】</span><div class="prompt-num">MCP活用例 3</div></div>
+        <p class="prompt-text" id="mcp-p-2">年末大掃除シーズンにおけるオキシクリーン関連の報道・SNS言及の週次推移を出し、売れ筋施策のヒントを提案して。</p>
         <button type="button" class="copy-btn" data-copy-target="mcp-p-2">プロンプトをコピー</button>
       </div>
       </div>
@@ -376,16 +386,18 @@
 
     <div class="card">
       <h2>今後の注目点（2027年Q1に向けた優先ウォッチ項目）</h2>
-      <ul class="takeaways"><li>年末大掃除ピークにおける『オキシクリーン』活用UGCの収集と春・梅雨シーズンへの二次活用</li><li>『ザ・ブレスコ』コストコ展開後の購入レビュー・SNS拡散スピードの定点観測</li><li>キャラクターコラボパッケージ施策のリピート購買・新規層獲得効果の定量評価</li></ul>
+      <ul class="takeaways"><li>年末年始の大掃除需要に伴うSNS言及</li><li>ザ・ブレスコの販路拡大（コストコ等）の報道</li><li>春の新生活シーズンに向けた掃除・洗濯用品の話題</li></ul>
     </div>
 
     <div class="card">
       <h2>調査方法と出典</h2>
       <table class="method-table">
-        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由でライブ集計）</td></tr>
+        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由で集計）</td></tr>
         <tr><th>集計期間</th><td>2026年9月25日 00:00 〜 2026年12月24日 23:59（JST・直近90日間）</td></tr>
         <tr><th>対象スコープ</th><td>日本市場・ブランド言及（直近90日間）</td></tr>
         <tr><th>検索条件（Boolean）</th><td><span class="code-pill">(&quot;グラフィコ&quot; OR &quot;GRAPHICO&quot; OR &quot;オキシクリーン&quot; OR &quot;フットメジ&quot; OR &quot;優月美人&quot;)</span></td></tr>
+        <tr><th>週次の定義</th><td>週次バケットは月曜始まり（JST）。グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」。</td></tr>
+        <tr><th>根拠事例</th><td>根拠欄はブランドとの関連が確認できる実記事・実投稿から選定しています（期間内の話題量上位とは限りません）。</td></tr>
         <tr><th>プライバシー配慮</th><td>ソーシャル投稿事例における個人アカウント名はすべて「一般ユーザー」として匿名化しています。</td></tr>
       </table>
     </div>
@@ -396,8 +408,9 @@
   <div class="wrap">データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</div>
 </footer>
 
-<script id="report-data" type="application/json">{"slug": "graphico", "company_ja": "株式会社グラフィコ", "company_en": "GRAPHICO, Inc.", "palette": {"primary": "#E5005A", "dark": "#3B0A24", "accent": "#FF5C8D", "soft": "#FFF0F5", "ink": "#2A0A18"}, "media": {"count": 1614, "reach": 29531989125, "sentiment": {"positive": 26, "neutral": 1586, "negative": 1, "unknown": 1}, "sentPct": {"pos": 1.6, "neu": 98.3, "neg": 0.1}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 83}, {"week": "0:00+09:00", "label": "09:00", "count": 113}, {"week": "0:00+09:00", "label": "09:00", "count": 29}, {"week": "0:00+09:00", "label": "09:00", "count": 45}, {"week": "0:00+09:00", "label": "09:00", "count": 39}, {"week": "0:00+09:00", "label": "09:00", "count": 16}, {"week": "0:00+09:00", "label": "09:00", "count": 72}, {"week": "0:00+09:00", "label": "09:00", "count": 132}, {"week": "0:00+09:00", "label": "09:00", "count": 257}, {"week": "0:00+09:00", "label": "09:00", "count": 251}, {"week": "0:00+09:00", "label": "09:00", "count": 142}, {"week": "0:00+09:00", "label": "09:00", "count": 218}, {"week": "0:00+09:00", "label": "09:00", "count": 144}, {"week": "0:00+09:00", "label": "09:00", "count": 73}], "sources": [{"name": "ITmediaビジネスオンライン", "count": 682, "reach": 16924033502}, {"name": "Note", "count": 64, "reach": 3806742876}, {"name": "Infoseekニュース", "count": 33, "reach": 79856069}, {"name": "Yahoo!ニュース Japan", "count": 32, "reach": 4047112185}, {"name": "Excite エキサイト", "count": 29, "reach": 97790081}, {"name": "LINE NEWS", "count": 27, "reach": 76538831}, {"name": "Rakuten Blog", "count": 21, "reach": 36850079}, {"name": "TRILL", "count": 21, "reach": 522650262}], "keyphrases": [{"phrase": "フェイス] ピレネーショルダー", "count": 561}, {"phrase": "】[オキシクリーン]", "count": 560}, {"phrase": "記事執筆時点", "count": 482}, {"phrase": "[キタムラ] 斜め", "count": 460}, {"phrase": "amazon調べ", "count": 312}, {"phrase": "】[ザ", "count": 245}, {"phrase": "投稿者", "count": 175}, {"phrase": "大掃除", "count": 171}], "evidence": [{"title": "ベスコス受賞のマウスウォッシュ『ザ・ブレスコ』コストコ全37倉庫店で新発売", "source": "TBS NEWS DIG", "date": "2026/12/10", "sentiment": "neutral", "excerpt": "グラフィコ\n\nグラフィコ お得な大容量１Lのボトルの2本セット！\n\n株式会社グラフィコ（代表取締役：マイケル・リード）が展開する、 アメリカの歯科医が開発した全米No.1ノンアルコールマウスウォッシュブランド※「The Breath Co.（ザ・ブレスコ） 」は、クリアな清涼感のフレーバー「ザ・ブレ…", "reach": 31193490, "url": "https://newsdig.tbs.co.jp/articles/prtimes/3147627?display=1"}, {"title": "今日ほんとに安い楽天の日用品5選", "source": "Note", "date": "2026/12/09", "sentiment": "neutral", "excerpt": "スマートフォンアプリをリリースしたよ。 毎日の楽天の最安値を いつでもジャンル別に調べられるよ。 下のリンクから入れられるよ。 よかったら使ってみてね。\n\n▶ iPhone のアプリ（App Store）\n\n▶ Android のアプリ（Google Play）\n\n今日ほんとに安い日用品5選\n\n45…", "reach": 58429815, "url": "https://note.com/nekkoro_cat/n/ne7c79610f1d0"}, {"title": "2026年、本当に使った「洗剤・オーラルケア」名品8つ。口の中のねばつき対策の歯みがき粉も", "source": "ライブドアニュース", "date": "2026/12/21", "sentiment": "neutral", "excerpt": "ESSE読者約400人の口コミから選ばれる、毎年恒例の「ESSE読者流行大賞」。ここでは洗剤とオーラルケアでとくに人気だったものを8選ご紹介します。「気になるにおいが消えた」「虫歯知らずで歯茎が強くなった気がする」など、愛用者のリアルなコメントをもとにお気に入りを見つけてみませんか。 洗剤部門の名品…", "reach": 8656898, "url": "https://news.livedoor.com/article/detail/33118150/"}, {"title": "あの定番商品も、かつては新商品だった！ 45年の歴史を持つ『サミット 新商品人気コンクール』、2026年のノミネート商品を発表", "source": "PR TIMES", "date": "2026/12/09", "sentiment": "neutral", "excerpt": "サミット株式会社は、2026年に発売された新商品を対象とした、「第47回新商品人気コンクール」のノミネート商品を発表します。\n\n1981年に始まった本コンクールは、毎年登場する新商品をお客様モニターの皆様に実際に試していただき、その評価をもとに入賞商品を決定するサミット独自の取り組みです。 これまで…", "reach": 25759244, "url": "https://prtimes.jp/main/html/rd/p/000000467.000047928.html"}, {"title": "第6回 大掃除あるある川柳コンテスト 結果発表！大掃除で大切なぬいぐるみから厳選する一句", "source": "PR TIMES", "date": "2026/12/07", "sentiment": "neutral", "excerpt": "株式会社グラフィコ（代表取締役：マイケル・リード）は、2026年11月16日(月)～11月30日(月)にかけて「第6回 大掃除あるある川柳コンテスト 2026 オキシクリーン年末キャンペーン」を開催いたしましたので、結果をお知らせいたします。\n\n審査員コメント 大賞には大切なぬいぐるみを厳選して大掃…", "reach": 28439761, "url": "https://prtimes.jp/main/html/rd/p/000000335.000009939.html"}]}, "social": {"count": 22886, "engagement": 409382, "reach": 170657925, "sentiment": {"positive": 4013, "neutral": 18144, "negative": 729, "unknown": 0}, "sentPct": {"pos": 17.5, "neu": 79.3, "neg": 3.2}, "weekly": [{"week": "0:00+09:00", "label": "09:00", "count": 7468}, {"week": "0:00+09:00", "label": "09:00", "count": 4013}, {"week": "0:00+09:00", "label": "09:00", "count": 817}, {"week": "0:00+09:00", "label": "09:00", "count": 1835}, {"week": "0:00+09:00", "label": "09:00", "count": 625}, {"week": "0:00+09:00", "label": "09:00", "count": 454}, {"week": "0:00+09:00", "label": "09:00", "count": 464}, {"week": "0:00+09:00", "label": "09:00", "count": 1356}, {"week": "0:00+09:00", "label": "09:00", "count": 1636}, {"week": "0:00+09:00", "label": "09:00", "count": 1001}, {"week": "0:00+09:00", "label": "09:00", "count": 914}, {"week": "0:00+09:00", "label": "09:00", "count": 1265}, {"week": "0:00+09:00", "label": "09:00", "count": 791}, {"week": "0:00+09:00", "label": "09:00", "count": 247}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 22238, "engagement": 255815}, {"key": "youtube", "name": "YouTube", "count": 163, "engagement": 15522}, {"key": "instagram", "name": "Instagram", "count": 158, "engagement": 137551}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 157, "engagement": 0}, {"key": "bluesky", "name": "Bluesky", "count": 88, "engagement": 176}, {"key": "social_blogs", "name": "ブログ", "count": 55, "engagement": 0}, {"key": "social_reviews", "name": "レビュー", "count": 26, "engagement": 0}], "keyphrases": [{"phrase": "オキシクリーン", "count": 11525}, {"phrase": "パッケージ", "count": 7315}, {"phrase": "スーパー", "count": 7212}, {"phrase": "ecサイト", "count": 7178}, {"phrase": "新商品", "count": 6942}, {"phrase": "マーケット", "count": 6825}, {"phrase": "取り扱い", "count": 6586}, {"phrase": "ドラッグストア", "count": 5980}], "evidence": [{"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/09/25", "sentiment": "neutral", "engagement": 47704, "excerpt": "＼新商品／ 『オキシクリーン 1500g ちいかわパッケージ』 オキシクリーン 1500gに ちいかわパッケージが数量限定で登場✨ 10月2日(金)より ちいかわマーケット、ちいかわらんど、 全国のドラッグストア・ホームセンター・スーパー、 ECサイト（Amazon・楽天・Yahoo！・Qoo10）などにて発売🙌 ※店…", "url": "https://x.com/chiikawa_kouhou/status/2103318588304343206"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/15", "sentiment": "positive", "engagement": 46325, "excerpt": "最近洗濯時にオキシクリーンを混ぜるというワザを覚えましたが、洗い上がりのいい香りがずっと続いていてつまり今までは生乾き臭等で相殺されていたというやめようこの話は", "url": "https://x.com/4goldenstars/status/2110396716952514780"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/01", "sentiment": "neutral", "engagement": 22164, "excerpt": "🌱#ちいかわ 新商品🌱 『オキシクリーン 1500g』 1,650円(税込) がんこ汚れも やな気持ちも 酸素パワーで ごっそり落とす🧼 決意をかためて オキシ漬け🫧チャプ #ちいかわマーケット（公式通販）では 10/2(金)11時発売🌱 http ://t.co/Xqx59c KMW", "url": "https://x.com/chiikawa_market/status/2105586055764377681"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/09/28", "sentiment": "positive", "engagement": 18112, "excerpt": "˗ˏˋ 放置した水回り、一気にリセット🛁✨ ˎˊ˗ 他の投稿は▶️ obimama_ikuji フォローやいいねが大変励みになります🫶 今日の投稿は… 「まとめてやりたい水回り掃除6選✨」 気づけば増えてる 水垢・カビ・排水口の汚れ🥹 あとでやろう…って放置すると大変だから 気になるところをまとめてお掃除🙌 ① シャワ…", "url": "https://www.instagram.com/reel/Dd1FZGftp9D/"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/11/02", "sentiment": "neutral", "engagement": 16523, "excerpt": "⁡どれやる？年末掃除は… 氷ぶっかけるだけ🧊 matchbou_re tart ☝️これから年末掃除の裏技 どんどん投稿していくからフォローしてチェック🧹  シンクもトイレもお風呂も、 水回りがピカピカになる裏技✨ ▼シンク 氷と、ダイソーのクレンザーをぶっかけて混ぜる。 追い重曹して、お湯300mLとクエン酸大さじ2…", "url": "https://www.instagram.com/reel/DfO1AO1BENA/"}]}}</script>
+<script id="report-data" type="application/json">{"slug": "graphico", "company_ja": "株式会社グラフィコ", "company_en": "GRAPHICO, Inc.", "palette": {"primary": "#E5005A", "dark": "#3B0A24", "accent": "#FF5C8D", "soft": "#FFF0F5", "ink": "#2A0A18"}, "media": {"count": 1614, "reach": 29531989125, "sentiment": {"positive": 26, "neutral": 1586, "negative": 1, "unknown": 1}, "sentimentDenominator": 1613, "sentPct": {"pos": 1.6, "neu": 98.3, "neg": 0.1}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 83}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 113}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 29}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 45}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 39}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 16}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 72}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 132}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 257}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 251}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 142}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 218}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 144}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 73}], "sources": [{"name": "ITmediaビジネスオンライン", "count": 682, "reach": 16924033502}, {"name": "Note", "count": 64, "reach": 3806742876}, {"name": "Infoseekニュース", "count": 33, "reach": 79856069}, {"name": "Yahoo!ニュース Japan", "count": 32, "reach": 4047112185}, {"name": "Excite エキサイト", "count": 29, "reach": 97790081}, {"name": "LINE NEWS", "count": 27, "reach": 76538831}, {"name": "Rakuten Blog", "count": 21, "reach": 36850079}, {"name": "TRILL", "count": 21, "reach": 522650262}], "keyphrases": [{"phrase": "オキシクリーン", "count": 560}, {"phrase": "大掃除", "count": 171}, {"phrase": "酸素系", "count": 149}], "evidence": [{"title": "ベスコス受賞のマウスウォッシュ『ザ・ブレスコ』コストコ全37倉庫店で新発売", "source": "TBS NEWS DIG", "date": "2026/12/10", "sentiment": "neutral", "excerpt": "グラフィコは、マウスウォッシュブランド「ザ・ブレスコ」の「オーラルリンス アイシーミント 1L×2」を、2026年12月16日から全国のコストコ37倉庫店で順次発売する。価格は税込4,998円。ノンアルコールで刺激が少なく、クリアな清涼感と長時間の口臭予防を特長とする。ザ・ブレスコは1993年に米国の歯科医Dr.ハロルド・カッツが開発した…", "url": "https://newsdig.tbs.co.jp/articles/prtimes/3147627?display=1"}, {"title": "『ザ・ブレスコ』LIPS ベストコスメ2026 下半期こだわりアワード オーラルケア部門口臭ケア賞１位を受賞", "source": "TBS NEWS DIG", "date": "2026/11/26", "sentiment": "neutral", "excerpt": "グラフィコが展開するマウスウォッシュ「ザ・ブレスコ」は、LIPSベストコスメ2026下半期こだわりアワードのオーラルケア部門「口臭ケア賞」で1位を受賞した。米国の歯科医ハロルド・カッツが開発したノンアルコール製品で、世界50カ国以上で販売され、日本では2025年10月から全国のドラッグストアなどで展開している。日本の洗口液市場が前年同期比…", "url": "https://newsdig.tbs.co.jp/articles/prtimes/3114924?display=1"}, {"title": "第6回 大掃除あるある川柳コンテスト 結果発表！大掃除で大切なぬいぐるみから厳選する一句", "source": "PR TIMES", "date": "2026/12/07", "sentiment": "neutral", "excerpt": "株式会社グラフィコは、2026年11月に「第6回 大掃除あるある川柳コンテスト」を開催し、応募作品1,637点（前年比126％）から大賞と入賞5作品を選びました。大賞は、大切なぬいぐるみを選ぶ様子を「ドラフト会議」にたとえた一句で、AIや傘などをテーマにした作品も入賞しました。コンテストは2021年から、年末の大掃除でのオキシクリーンの認…", "url": "https://prtimes.jp/main/html/rd/p/000000335.000009939.html"}, {"title": "【2026 年末大掃除調査】「する派」「しない派」を徹底比較「する派」は幸福度15.3点高く、友人6人以上の割合は約2倍！一方「しない派」は忘れたいことが「特にない」が約1.5倍", "source": "オリコン ORICON NEWS", "date": "2026/11/26", "sentiment": "neutral", "excerpt": "株式会社グラフィコは、20〜69歳の男女879人を対象に2026年末の大掃除に関する調査を実施した。大掃除をする予定の人は、しない予定の人より幸福度が15.3点高く、友人や趣味を持つ割合も高かったが、調査は因果関係を示すものではない。しない派の30.7％は「短時間で終わるなら」実施を検討し、頑固な汚れにはする派の48.0％が漬け置き洗い、…", "url": "https://www.oricon.co.jp/pressrelease/3104482/"}, {"title": "2026年、本当に使った「洗剤・オーラルケア」名品8つ。口の中のねばつき対策の歯みがき粉も", "source": "ライブドアニュース", "date": "2026/12/21", "sentiment": "neutral", "excerpt": "ESSE読者約400人の口コミから、洗剤・オーラルケアの人気商品8点を紹介。洗剤部門では、オキシ漬けで上履きの汚れや衣類のにおいを落とせる酸素系漂白剤、グラフィコ「オキシクリーン」が殿堂入りし、500g・748円（編集部調べ）。ほかにキュキュット、レノア クエン酸in、NANOX oneが選ばれた。オーラルケア部門では、歯みがき粉や歯ブラ…", "url": "https://news.livedoor.com/article/detail/33118150/"}], "peak": {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 257}}, "social": {"count": 22886, "engagement": 409382, "reach": 170657925, "sentiment": {"positive": 4013, "neutral": 18144, "negative": 729, "unknown": 0}, "sentimentDenominator": 22886, "sentPct": {"pos": 17.5, "neu": 79.3, "neg": 3.2}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 7468}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 4013}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 817}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 1835}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 625}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 454}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 464}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 1356}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 1636}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 1001}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 914}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 1265}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 791}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 247}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 22238, "engagement": 255815}, {"key": "youtube", "name": "YouTube", "count": 163, "engagement": 15522}, {"key": "instagram", "name": "Instagram", "count": 158, "engagement": 137551}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 157, "engagement": 0}, {"key": "bluesky", "name": "Bluesky", "count": 88, "engagement": 176}, {"key": "social_blogs", "name": "ブログ", "count": 55, "engagement": 0}, {"key": "social_reviews", "name": "レビュー", "count": 26, "engagement": 0}], "keyphrases": [{"phrase": "オキシクリーン", "count": 11525}, {"phrase": "パッケージ", "count": 7315}, {"phrase": "スーパー", "count": 7212}, {"phrase": "ecサイト", "count": 7178}, {"phrase": "新商品", "count": 6942}, {"phrase": "マーケット", "count": 6825}, {"phrase": "取り扱い", "count": 6586}, {"phrase": "ドラッグストア", "count": 5980}], "evidence": [{"platform": "X（旧Twitter）", "author": "ちいかわグッズ公式", "date": "2026/09/25", "sentiment": "neutral", "engagement": 47704, "excerpt": "＼新商品／ 『オキシクリーン 1500g ちいかわパッケージ』 オキシクリーン 1500gに ちいかわパッケージが数量限定で登場✨ 10月2日(金)より ちいかわマーケット、ちいかわらんど、 全国のドラッグストア・ホームセンター・スーパー、 ECサイト（Amazon・楽天・Yahoo！・Qoo10）などにて発売🙌 ※店舗により取り扱いがない場合がございます。…", "url": "https://x.com/chiikawa_kouhou/status/2103318588304343206"}, {"platform": "X（旧Twitter）", "author": "ちいかわマーケット公式", "date": "2026/10/01", "sentiment": "neutral", "engagement": 22164, "excerpt": "🌱#ちいかわ 新商品🌱 『オキシクリーン 1500g』 1,650円(税込) がんこ汚れも やな気持ちも 酸素パワーで ごっそり落とす🧼 決意をかためて オキシ漬け🫧チャプ #ちいかわマーケット（公式通販）では 10/2(金)11時発売🌱", "url": "https://x.com/chiikawa_market/status/2105586055764377681"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/10/15", "sentiment": "positive", "engagement": 46325, "excerpt": "最近洗濯時にオキシクリーンを混ぜるというワザを覚えましたが、洗い上がりのいい香りがずっと続いていてつまり今までは生乾き臭等で相殺されていたというやめようこの話は", "url": "https://x.com/4goldenstars/status/2110396716952514780"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/09/28", "sentiment": "positive", "engagement": 18112, "excerpt": "˗ˏˋ 放置した水回り、一気にリセット🛁✨ ˎˊ˗ 他の投稿は▶️ obimama_ikuji フォローやいいねが大変励みになります🫶 今日の投稿は… 「まとめてやりたい水回り掃除6選✨」 気づけば増えてる 水垢・カビ・排水口の汚れ🥹 あとでやろう…って放置すると大変だから 気になるところをまとめてお掃除🙌 ① シャワーヘッド 食器用洗剤＋クエン酸水に 1時…", "url": "https://www.instagram.com/reel/Dd1FZGftp9D/"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/15", "sentiment": "neutral", "engagement": 14556, "excerpt": "オキシ漬けっていうのやってみたくてオキシクリーン買ってみたんだけど、もしかしてこれ、ホームセンターで過炭酸ナトリウム買ったほうが安かったんじゃ。", "url": "https://x.com/kamo_kamos/status/2121834789921853695"}], "peak": {"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 7468}}}<\/script>
 <script>
+
 (function() {
   const DATA = JSON.parse(document.getElementById("report-data").textContent);
 
@@ -499,7 +512,7 @@
         const idx = Number(c.getAttribute("data-idx"));
         const p = pts[idx];
         const share = total > 0 ? ((p.d.count / total) * 100).toFixed(1) : "0.0";
-        tip.innerHTML = esc(p.d.week) + "週：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
+        tip.innerHTML = esc(p.d.weekLabel) + "：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
         const rect = svg.getBoundingClientRect();
         const leftPct = p.x / W;
         const leftPx = Math.min(Math.max(leftPct * rect.width - 70, 8), Math.max(8, rect.width - 210));
@@ -620,6 +633,7 @@
     });
   });
 })();
-</script>
+
+<\/script>
 </body>
 </html>
