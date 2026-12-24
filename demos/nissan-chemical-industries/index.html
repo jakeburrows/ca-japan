@@ -1,619 +1,632 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>日産化学株式会社 | メディア＆ソーシャル動向レポート（Meltwater MCP）</title>
+<meta name="robots" content="noindex, nofollow">
+<title>日産化学（4021）報道・言説インテリジェンス｜Meltwater 直近90日分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root {
-  --brand: #003F7F;
-  --brand-deep: #12263F;
-  --accent: #008C95;
-  --soft: #EEF5FA;
-  --tint: #D8E8F4;
-  --ink: #0F172A;
-  --muted: #475569;
-  --line: #E2E8F0;
-  --bg: #F8FAFC;
-  --card: #FFFFFF;
-  --pos: #15803D;
-  --pos-bg: #DCFCE7;
-  --neu: #475569;
-  --neu-bg: #F1F5F9;
-  --neg: #B91C1C;
-  --neg-bg: #FEE2E2;
+:root{
+  --navy:#0A2540; --navy2:#12365D; --lab:#F4F8FB; --paper:#FFFFFF; --ink:#15283C; --sub:#52667A;
+  --line:#D3DEE9; --cyan:#00A3C4; --cyan-d:#00788F; --em:#0E9F7E; --em-d:#0A7A60; --steel:#7389AB; --risk:#CF4B3A; --amber:#B7791F;
+  --t1:#00A3C4; --t2:#0E9F7E; --t3:#7389AB; --t4:#0A2540;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-.topbar {
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  backdrop-filter: blur(8px);
-}
-.topbar-in {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 64px;
-  gap: 12px;
-  padding: 10px 0;
-}
-.co-brand { display: flex; align-items: center; gap: 12px; }
-.co-dot {
-  width: 12px; height: 34px; border-radius: 6px;
-  background: linear-gradient(180deg, var(--brand), var(--accent));
-  flex-shrink: 0;
-}
-.co-ja { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
-.co-en { font-size: 11.5px; color: var(--muted); font-weight: 500; }
-.top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.sample-badge {
-  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-  background: var(--soft); color: var(--brand); border: 1px solid var(--tint);
-}
-.mw-mark {
-  font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: #111827;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.mw-mark::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%; background: #28BBBB; display: inline-block;
-}
-.hero {
-  background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand) 68%, var(--accent) 140%);
-  color: #FFFFFF;
-  padding: 34px 0 38px;
-}
-.hero-meta {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px;
-}
-.hero-pill {
-  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
-  padding: 3px 10px; border-radius: 999px; color: #FFFFFF; font-weight: 600;
-}
-.hero h1 {
-  font-size: clamp(22px, 3.2vw, 31px); font-weight: 800; line-height: 1.3; margin-bottom: 10px; letter-spacing: -0.02em;
-}
-.hero-sub {
-  font-size: 14.5px; color: rgba(255,255,255,0.9); max-width: 780px;
-}
-.kpi-section { margin-top: -22px; position: relative; z-index: 10; }
-.section-eyebrow {
-  font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--brand);
-  text-transform: uppercase; margin-bottom: 10px;
-}
-.kpi-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-}
-.kpi-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 18px 18px 16px; box-shadow: 0 6px 20px rgba(15,23,42,0.05);
-  position: relative;
-}
-.kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
-.kpi-label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-.info-btn {
-  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line);
-  background: var(--soft); color: var(--brand); font-size: 12px; font-weight: 800;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  transition: all 0.15s ease; flex-shrink: 0;
-}
-.info-btn:hover, .info-btn[aria-expanded="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
-.kpi-val { font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; }
-.kpi-val small { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 3px; }
-.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
-.popover {
-  display: none; position: absolute; left: 12px; right: 12px; top: 44px; z-index: 40;
-  background: #0F172A; color: #F8FAFC; border-radius: 10px; padding: 12px 13px;
-  font-size: 11.8px; line-height: 1.55; box-shadow: 0 12px 28px rgba(15,23,42,0.28);
-}
-.popover.open { display: block; }
-.popover strong { color: #7DD3FC; display: block; margin-bottom: 3px; }
-.pop-close {
-  position: absolute; top: 6px; right: 8px; background: none; border: none;
-  color: #94A3B8; font-size: 14px; cursor: pointer;
-}
-.tabs-wrap { margin-top: 26px; }
-.tab-bar {
-  display: flex; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 0; overflow-x: auto;
-}
-.tab-btn {
-  appearance: none; border: none; background: transparent; cursor: pointer;
-  padding: 12px 18px; font-size: 14px; font-weight: 700; color: var(--muted);
-  border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
-  transition: color 0.15s, border-color 0.15s;
-}
-.tab-btn:hover { color: var(--ink); }
-.tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); }
-.tab-panel { display: none; padding: 24px 0 40px; }
-.tab-panel.active { display: block; }
-.grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
-.card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 20px 22px; box-shadow: 0 2px 10px rgba(15,23,42,0.03);
-}
-.card + .card { margin-top: 18px; }
-.card-title {
-  font-size: 15.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-}
-.card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
-.chart-box { position: relative; }
-.trend-svg { width: 100%; height: auto; display: block; }
-.chart-tip {
-  position: absolute; pointer-events: none; background: #0F172A; color: #fff;
-  font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 6px;
-  opacity: 0; transition: opacity 0.12s; transform: translate(-50%, -120%); white-space: nowrap;
-}
-.sent-bar {
-  display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 10px 0 10px;
-}
-.sent-pos { background: #16A34A; }
-.sent-neu { background: #94A3B8; }
-.sent-neg { background: #DC2626; }
-.sent-legend {
-  display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted);
-}
-.sent-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.bar-row { margin-bottom: 11px; }
-.bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; gap: 8px; }
-.bar-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bar-val { font-weight: 700; color: var(--muted); flex-shrink: 0; }
-.bar-track { height: 8px; background: #F1F5F9; border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; background: var(--brand); border-radius: 999px; }
-.bar-fill.accent { background: var(--accent); }
-.takeaways { list-style: none; display: grid; gap: 10px; margin-top: 8px; }
-.takeaways li {
-  background: var(--soft); border-left: 4px solid var(--brand);
-  padding: 11px 14px; border-radius: 0 10px 10px 0; font-size: 13.5px; color: var(--ink);
-}
-.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-.chip {
-  background: var(--soft); color: var(--brand-deep); border: 1px solid var(--tint);
-  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-}
-.chip small { opacity: 0.72; margin-left: 3px; }
-.ev-toggle {
-  margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
-  background: var(--brand); color: #FFFFFF; border: none; border-radius: 10px;
-  padding: 10px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-  transition: opacity 0.15s;
-}
-.ev-toggle:hover { opacity: 0.92; }
-.ev-drawer { display: none; margin-top: 16px; }
-.ev-drawer.open { display: block; }
-.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-.ev-card {
-  border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; background: #FFFFFF;
-  display: flex; flex-direction: column; gap: 7px;
-}
-.ev-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
-.ev-src { font-weight: 700; color: var(--brand); }
-.ev-date { color: var(--muted); }
-.pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: auto; }
-.pill.pos { background: var(--pos-bg); color: var(--pos); }
-.pill.neu { background: var(--neu-bg); color: var(--neu); }
-.pill.neg { background: var(--neg-bg); color: var(--neg); }
-.ev-title { font-size: 13.5px; font-weight: 700; line-height: 1.45; color: var(--ink); }
-.ev-excerpt { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
-.ev-link { font-size: 12px; font-weight: 700; color: var(--brand); text-decoration: none; margin-top: auto; }
-.ev-link:hover { text-decoration: underline; }
-.mcp-grid { display: grid; gap: 12px; margin-top: 10px; }
-.mcp-card {
-  display: flex; gap: 14px; align-items: flex-start;
-  background: var(--soft); border: 1px solid var(--tint); border-radius: 12px; padding: 15px 16px;
-}
-.mcp-num {
-  width: 34px; height: 34px; border-radius: 10px; background: var(--brand); color: #fff;
-  font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.mcp-body { flex: 1; }
-.mcp-q { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
-.copy-btn {
-  background: #FFFFFF; color: var(--brand); border: 1px solid var(--brand);
-  border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
-}
-.copy-btn:hover { background: var(--brand); color: #FFFFFF; }
-.watch-list { padding-left: 20px; display: grid; gap: 8px; font-size: 13.8px; color: var(--ink); margin-top: 8px; }
-.method-box {
-  background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
-  font-size: 12.5px; color: var(--muted); margin-top: 14px;
-}
-.method-box code {
-  display: block; margin-top: 6px; padding: 8px 10px; background: #FFFFFF;
-  border: 1px solid var(--line); border-radius: 8px; color: var(--ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; word-break: break-all;
-}
-footer {
-  border-top: 1px solid var(--line); background: #FFFFFF; padding: 20px 0;
-  font-size: 12px; color: var(--muted);
-}
-.foot-in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 860px) {
-  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  .grid-2 { grid-template-columns: 1fr; }
-}
-@media (max-width: 520px) {
-  .kpi-grid { grid-template-columns: 1fr; }
-  .topbar-in { flex-direction: column; align-items: flex-start; }
-}
-</style>
-<style>
-  .hero-pill-dept { background: rgba(255,255,255,0.24); font-weight: 800; }
-  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
-  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
-  .dept-name { font-size: 0.9rem; font-weight: 800; color: var(--brand-deep); margin-bottom: 6px; }
-  .dept-text { margin: 0; font-size: 13px; color: #334155; line-height: 1.65; }
-  .dept-tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--brand-deep); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 8px; }
-  .note-small { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
-  .chip-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-  @media (max-width: 860px) { .dept-grid { grid-template-columns: 1fr; } }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--lab);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:14px;line-height:1.75;font-variant-numeric:tabular-nums}
+a{color:var(--cyan-d)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:28px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1{font-size:26px;line-height:1.4;margin:0 0 6px;font-weight:900;letter-spacing:.01em}
+.hero p.lead{margin:0;color:#B9CCE0;max-width:780px;font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chip{border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:3px 10px;font-size:12px;color:#DCE8F3}
+.chip b{color:#fff}
+.scope{background:rgba(255,255,255,.06);border-left:3px solid var(--cyan);padding:8px 14px;font-size:12px;color:#C8D8E8;margin-bottom:12px}
+.scope-chart{margin:0 -4px}
+.scope-chart svg{width:100%;height:auto;display:block}
+.scope-cap{font-size:11.5px;color:#9FB6CE;padding:4px 0 14px}
+
+/* tabs */
+.tabbar{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+.tab{appearance:none;border:0;background:none;padding:13px 16px;font:inherit;font-weight:700;color:var(--sub);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+.tab[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--cyan)}
+.tab:hover{color:var(--navy)}
+.panel{display:none;padding:26px 0 40px}
+.panel.on{display:block}
+h2{font-size:20px;margin:0 0 4px;color:var(--navy);font-weight:900}
+h3{font-size:15px;margin:0 0 8px;color:var(--navy);font-weight:700}
+.sec-sub{color:var(--sub);margin:0 0 18px;font-size:13px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g6{grid-template-columns:repeat(6,1fr)}
+@media(max-width:980px){.g6{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.g6,.g4,.g3,.g2{grid-template-columns:1fr}.hero h1{font-size:21px}}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.box.flat{border-radius:2px}
+
+/* KPI */
+.kpi{position:relative;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--cyan);border-radius:2px;padding:12px 14px 12px}
+.kpi.em{border-top-color:var(--em)} .kpi.rk{border-top-color:var(--risk)} .kpi.nv{border-top-color:var(--navy)}
+.kpi .l{font-size:12px;color:var(--sub);font-weight:700;padding-right:22px}
+.kpi .v{font-size:28px;font-weight:900;color:var(--navy);line-height:1.2;margin:4px 0 2px}
+.kpi .v small{font-size:13px;font-weight:700;margin-left:2px}
+.kpi .d{font-size:11.5px;color:var(--sub)}
+.up{color:var(--em-d);font-weight:700}.dn{color:var(--risk);font-weight:700}
+.info{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--cyan-d);font-size:12px;line-height:1;cursor:pointer;padding:0}
+.info:hover{background:var(--cyan);color:#fff;border-color:var(--cyan)}
+.inline-info{position:static;display:inline-block;vertical-align:middle;margin-left:6px}
+#pop{position:absolute;z-index:60;max-width:360px;background:var(--navy);color:#fff;border-radius:4px;padding:12px 14px;font-size:12.5px;line-height:1.65;box-shadow:0 8px 24px rgba(10,37,64,.28);display:none}
+#pop b{display:block;margin-bottom:4px;color:#7FE0F5}
+
+/* findings */
+.finding{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.finding:last-child{border-bottom:0}
+.finding .n{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.finding p{margin:0}
+
+/* element tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:980px){.tiles{grid-template-columns:1fr 1fr}} @media(max-width:560px){.tiles{grid-template-columns:1fr}}
+.tile{background:var(--paper);border:2px solid var(--c);border-radius:3px;padding:12px 14px;position:relative;min-height:190px}
+.tile .no{position:absolute;top:8px;left:12px;font-size:12px;font-weight:700;color:var(--c)}
+.tile .sym{font-size:46px;font-weight:900;color:var(--c);line-height:1;margin:18px 0 4px}
+.tile .nm{font-weight:700;font-size:13px;line-height:1.4;min-height:38px}
+.tile .pc{font-size:26px;font-weight:900;color:var(--navy)}
+.tile .ct{font-size:12px;color:var(--sub)}
+.tile .info{top:6px}
+
+/* bars */
+.bar-row{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.bar-row .tr{height:16px;background:#E8EFF6;border-radius:2px;overflow:hidden}
+.bar-row .fl{height:100%;border-radius:2px}
+.bar-row .vv{text-align:right;font-weight:700}
+@media(max-width:560px){.bar-row{grid-template-columns:100px 1fr 60px}}
+.stack{display:flex;height:44px;border-radius:2px;overflow:hidden;font-weight:700;color:#fff;font-size:13px}
+.stack div{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:#EDF3F9;color:var(--navy);font-weight:700;position:sticky;top:0}
+tr.me td{background:#E7F7FB;font-weight:700}
+.heat{border-radius:2px;color:#fff;font-weight:700;text-align:center}
+.note{font-size:12px;color:var(--sub);margin-top:8px}
+.badge{display:inline-block;padding:1px 8px;border-radius:3px;font-size:11.5px;font-weight:700;color:#fff;background:var(--navy);vertical-align:middle}
+.badge.t1{background:var(--t1)}.badge.t2{background:var(--t2)}.badge.t3{background:var(--t3)}.badge.t4{background:var(--t4)}.badge.ir{background:var(--amber)}.badge.rk{background:var(--risk)}
+
+/* cards */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.fbtn{border:1px solid var(--line);background:#fff;border-radius:3px;padding:6px 14px;font:inherit;font-weight:700;color:var(--sub);cursor:pointer}
+.fbtn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:980px){.cards{grid-template-columns:1fr 1fr}} @media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.card .th{height:150px;background:repeating-linear-gradient(135deg,#E8F0F7 0 8px,#F1F6FA 8px 16px);display:flex;align-items:center;justify-content:center;color:#8AA0B6;font-size:12px;overflow:hidden}
+.card .th img{width:100%;height:150px;object-fit:cover;display:block}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .mt{font-size:11.5px;color:var(--sub)}
+.card h4{margin:0;font-size:14px;line-height:1.55}
+.card h4 a{color:var(--navy);text-decoration:none}
+.card h4 a:hover{text-decoration:underline}
+.card p{margin:0;font-size:12.5px;color:#34495E}
+.card .ft{margin-top:auto;font-size:11.5px;color:var(--sub);border-top:1px dashed var(--line);padding-top:6px}
+.nolink{font-size:11.5px;color:var(--sub)}
+.list-plain{margin:0;padding-left:18px}
+.list-plain li{margin:4px 0}
+
+/* q1 */
+.act{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--cyan);padding:14px 16px;margin-bottom:12px}
+.act .h{font-weight:900;color:var(--navy)}
+.act ul{margin:6px 0 0;padding-left:18px}
+@media(max-width:640px){.act{grid-template-columns:1fr}}
+.prompt{background:#0E2A47;color:#E4EEF8;border-radius:4px;padding:14px 16px;font-size:13px;line-height:1.75;white-space:pre-wrap}
+.copy{margin-top:8px;border:0;background:var(--cyan);color:#00222B;font:inherit;font-weight:700;padding:6px 14px;border-radius:3px;cursor:pointer}
+.funnel{display:flex;flex-direction:column;gap:6px}
+.funnel div{background:var(--navy);color:#fff;padding:8px 12px;font-weight:700;border-radius:2px;display:flex;justify-content:space-between;gap:10px}
+footer{border-top:1px solid var(--line);background:#fff;padding:18px 0;font-size:12px;color:var(--sub)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <div class="co-brand">
-      <div class="co-dot"></div>
-      <div>
-        <div class="co-ja">日産化学株式会社</div>
-        <div class="co-en">Nissan Chemical Corporation</div>
-      </div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>日産化学（4021）報道・言説インテリジェンス<br>直近90日 Meltwater 実データ分析</h1>
+    <p class="lead">コーポレートコミュニケーション部・IR広報・経営企画ご担当者様向け。AI半導体関連株としての投資家露出と、技術・事業ブランドの露出を、同一スコープの実測値で診断します。</p>
+    <div class="chips">
+      <span class="chip">対象期間 <b>2026/09/25〜12/24（JST）</b></span>
+      <span class="chip">地域・言語 <b>日本・日本語</b></span>
+      <span class="chip">言及数 <b id="chipN"></b></span>
+      <span class="chip">同音異義ノイズ <b>日産自動車等 314件を除外済み</b></span>
     </div>
-    <div class="top-right">
-      <span class="sample-badge">サンプル</span>
-      <span class="mw-mark">Meltwater</span>
-    </div>
+    <div class="scope">日次の言及推移（実測）。ピーク日は件数の多い順に注釈を付けています。12/5は同一投稿のリポストが約260件を占めるため、個別の報道量ではなく拡散の勢いとして読んでください。</div>
+    <div class="scope-chart" id="scope"></div>
+    <div class="scope-cap">出典：Meltwater／保存検索「日産化学 clean（自動車ノイズ除外）」ID 29548017／日本・日本語／2026/09/25〜12/24（12/24は取得時点の途中日）</div>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-meta">
-      <span class="hero-pill hero-pill-dept">化学・半導体材料／農業化学品・医薬品｜コーポレート広報／IR・経営企画／人事・採用ブランディング部門向け</span>
-      <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（90日間）</span>
-      <span class="hero-pill">対象市場：日本市場（JP）</span>
+<div class="tabbar"><div class="wrap">
+  <div class="tabs" role="tablist" aria-label="分析セクション">
+    <button class="tab" role="tab" aria-selected="true" data-p="p1">サマリー</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p2">テーマ別SOV</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p3">株式IR vs 非株式</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p4">競合比較</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p5">注目記事・投稿</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p6">Q1アクション・プロンプト</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p7">定義・留意点</button>
+  </div>
+</div></div>
+
+<main class="wrap">
+
+<!-- P1 -->
+<section class="panel on" id="p1" role="tabpanel">
+  <h2>サマリー</h2>
+  <p class="sec-sub">前期は直前90日（2026/06/26〜09/24）。同一の保存検索・同一の絞り込み条件で比較しています。</p>
+  <div class="grid g6" id="kpis"></div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="box">
+      <h3>主要な発見</h3>
+      <div id="findings"></div>
     </div>
-    <h1>日産化学株式会社様<br>直近90日間 メディア・SNS動向インサイト</h1>
-    <p class="hero-sub">Meltwaterのリアルタイムデータ（MCP連携）をもとに、日産化学株式会社様に関する国内ニュース報道・SNS発話トレンド、論調構成、およびコーポレート広報／IR・経営企画／人事・採用ブランディングに向けた2027年Q1の活用テーマをまとめました。</p>
+    <div class="box">
+      <h3>週次の言及数</h3>
+      <div id="weekly"></div>
+      <p class="note">9/21週は9/25〜27、12/21週は12/21〜24のみの部分週です。</p>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="box">
+      <h3>センチメント内訳（Meltwater自動判定）</h3>
+      <div id="sent"></div>
+      <p class="note">中立が大半を占めるのは、開示・株価系の事実報道が多いためです。</p>
+    </div>
+    <div class="box">
+      <h3>月別の言及数</h3>
+      <div id="monthly"></div>
+      <p class="note">9月は25〜30日、12月は1〜24日の部分月です。</p>
+    </div>
   </div>
 </section>
 
-<main class="wrap">
-  <section class="kpi-section" aria-label="要点KPI">
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点① ニュース報道件数</span>
-          <button type="button" class="info-btn" data-pop="pop1" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="media">840<small>件</small></div>
-        <div class="kpi-sub">全体の21.0% ・ 最大 2026/10/12週（111件）</div>
-        <div class="popover" id="pop1">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ニュース報道件数）</strong>
-          2026/09/25〜2026/12/24（JST）の90日間に、Meltwaterの日本国内ニュース・放送・RSS・ブログ等（メディア区分）で検索条件に一致した記事件数（doc count）＝840件。週次バケット14週の合計（840件）と一致。全体比＝840 ÷ 4,005 × 100 ＝ 21.0%。
-        </div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点② ソーシャル言及件数</span>
-          <button type="button" class="info-btn" data-pop="pop2" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="social">3,165<small>件</small></div>
-        <div class="kpi-sub">全体の79.0% ・ 主力 X (旧Twitter)（89.9%）</div>
-        <div class="popover" id="pop2">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ソーシャル言及件数）</strong>
-          同90日間に、日本国内の主要SNS（X・Instagram・YouTube・TikTok・ブログ・掲示板/Q&amp;A等）で検索条件に一致した公開投稿件数＝3,165件。週次バケット14週の合計（3,165件）と一致。主力プラットフォーム比率＝2,844 ÷ 3,165 × 100 ＝ 89.9%。
-        </div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点③ 総合センチメント</span>
-          <button type="button" class="info-btn" data-pop="pop3" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="pos">10.2<small>% ポジティブ</small></div>
-        <div class="kpi-sub">中立 86.6% ／ ネガティブ 3.1%</div>
-        <div class="popover" id="pop3">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（総合センチメント比率）</strong>
-          ニュース＋SNSのセンチメント判定済み件数（ポジティブ407＋ニュートラル3,452＋ネガティブ125＝3,984件）を分母とします。<br>
-          ポジティブ＝407 ÷ 3,984 × 100 ＝ 10.2%<br>
-          ニュートラル＝3,452 ÷ 3,984 × 100 ＝ 86.6%<br>
-          ネガティブ＝125 ÷ 3,984 × 100 ＝ 3.1%<br>判定なし（unknown）21件は分母から除外。
-        </div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点④ 最大話題ピーク週</span>
-          <button type="button" class="info-btn" data-pop="pop4" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="peak">11/30<small>週</small></div>
-        <div class="kpi-sub">合計 655件（90日総計 4,005件）</div>
-        <div class="popover" id="pop4">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（最大話題ピーク週）</strong>
-          週次バケット（月曜始まり・JST）ごとにニュース件数＋SNS件数を合算し、最大の週を抽出。最大は2026/11/30週（655件、90日総計4,005件の16.4%）。ニュース単独の最大は2026/10/12週（111件）、SNS単独の最大は2026/11/30週（591件）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。
-        </div>
-      </div>
+<!-- P2 -->
+<section class="panel" id="p2" role="tabpanel">
+  <h2>B2B技術・事業ポートフォリオ別 テーマSOV</h2>
+  <p class="sec-sub">ソースタイプ別の切り分けは行わず、会話の内容（どの事業・論点が語られたか）で分類しています。</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="box">
+      <h3>テーマ別SOV（4テーマ合計に占める比率）<button class="info inline-info" data-k="sov" aria-label="算出式を表示">ⓘ</button></h3>
+      <div id="sovbars"></div>
+      <p class="note">1件の記事が複数テーマに該当するため、件数は重複を含みます。</p>
     </div>
-  </section>
-
-  <section class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" data-tab="media" aria-selected="true">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="social" aria-selected="false">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="mcp" aria-selected="false">3. MCP活用＆年明けアクション</button>
+    <div class="box">
+      <h3>テーマ別ネットセンチメント<button class="info inline-info" data-k="net" aria-label="算出式を表示">ⓘ</button></h3>
+      <div id="netbars"></div>
+      <p class="note">経営・サステナ・採用テーマが最も良好、半導体材料は株価・投資情報が多く伸びが小さい点に注意が必要です。</p>
     </div>
+  </div>
+  <div class="box" style="margin-top:14px">
+    <h3>分類の網羅度</h3>
+    <div id="cover"></div>
+    <p class="note">4テーマのいずれにも該当しない言及は、株価掲示板・銘柄一覧・採用まとめなど、事業内容に触れない言及が中心です。</p>
+  </div>
+</section>
 
-    <div class="tab-panel active" id="tab-media">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">ニュース露出 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/10/12週 111件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-media" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#003F7F" stop-opacity="0.24"/><stop offset="100%" stop-color="#003F7F" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">31</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">62</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">93</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">124</text><path d="M44.0,149.9 L91.5,116.4 L139.1,40.6 L186.6,38.1 L234.2,85.3 L281.7,65.5 L329.2,117.6 L376.8,38.1 L424.3,138.7 L471.8,141.2 L519.4,96.5 L566.9,126.3 L614.5,158.6 L662.0,107.7 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-media)"/><path d="M44.0,149.9 L91.5,116.4 L139.1,40.6 L186.6,38.1 L234.2,85.3 L281.7,65.5 L329.2,117.6 L376.8,38.1 L424.3,138.7 L471.8,141.2 L519.4,96.5 L566.9,126.3 L614.5,158.6 L662.0,107.7" fill="none" stroke="#003F7F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="149.9" r="4.5" fill="#fff" stroke="#003F7F" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="21件"/><circle class="pt" cx="91.5" cy="116.4" r="4.5" fill="#fff" stroke="#003F7F" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="48件"/><circle class="pt" cx="139.1" cy="40.6" r="4.5" fill="#fff" stroke="#003F7F" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="109件"/><circle class="pt" cx="186.6" cy="38.1" r="4.5" fill="#fff" stroke="#003F7F" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="111件"/><circle class="pt" cx="234.2" cy="85.3" r="4.5" fill="#fff" stroke="#003F7F" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="73件"/><circle class="pt" cx="281.7" cy="65.5" r="4.5" fill="#fff" stroke="#003F7F" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="89件"/><circle class="pt" cx="329.2" cy="117.6" r="4.5" fill="#fff" stroke="#003F7F" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="47件"/><circle class="pt" cx="376.8" cy="38.1" r="4.5" fill="#fff" stroke="#003F7F" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="111件"/><circle class="pt" cx="424.3" cy="138.7" r="4.5" fill="#fff" stroke="#003F7F" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="30件"/><circle class="pt" cx="471.8" cy="141.2" r="4.5" fill="#fff" stroke="#003F7F" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="28件"/><circle class="pt" cx="519.4" cy="96.5" r="4.5" fill="#fff" stroke="#003F7F" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="64件"/><circle class="pt" cx="566.9" cy="126.3" r="4.5" fill="#fff" stroke="#003F7F" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="40件"/><circle class="pt" cx="614.5" cy="158.6" r="4.5" fill="#fff" stroke="#003F7F" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="14件"/><circle class="pt" cx="662.0" cy="107.7" r="4.5" fill="#fff" stroke="#003F7F" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="55件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道センチメント構成（判定済み 819件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:2.0%"></div>
-              <div class="sent-neu" style="width:97.8%"></div>
-              <div class="sent-neg" style="width:0.2%"></div>
-            </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 2.0%（16件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 97.8%（801件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 0.2%（2件）</span>
-            </div><div class="chip-note">センチメント判定なし（unknown）21件は分母から除外</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">主要掲載メディア Top 6</div>
-          <div class="card-sub">直近90日間で露出の多かった掲載元（配信元表記の違いを統一して合算）</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">トレーダーズダイレクト</span><span class="bar-val">72件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Yahoo!ファイナンス</span><span class="bar-val">70件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:97%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Kabutan.jp</span><span class="bar-val">49件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:68%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">フィスコ日本株ストラテジー</span><span class="bar-val">39件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:54%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">StartHome Kingsoft</span><span class="bar-val">32件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:44%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Note</span><span class="bar-val">30件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:42%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道の主なキーワード</div>
-            <div class="chips"><span class="chip">日経平均構成銘柄 <small>164</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">メディア分析の主要インサイト（コーポレート広報／IR・経営企画／人事・採用ブランディング向け）</div>
-        <ul class="takeaways"><li>ニュース報道は90日間で<strong>840件</strong>、最大週は<strong>2026/10/12週（111件）</strong>。報道センチメントはポジティブ 2.0%（16件）／ニュートラル 97.8%（801件）／ネガティブ 0.2%（2件）（判定済み819件が分母）。</li><li>ニュース露出のピークは<strong>10/12週（111件）</strong>。日経平均の寄与度ランキングなど市況記事での銘柄掲載が多く、経済産業省の「スマート保安実証支援事業」採択（10/16）なども報じられました。</li><li>主要掲載元の最多は<strong>トレーダーズダイレクト（72件）</strong>で、株価・投資情報系メディアが上位です。12月には「日産化学が農薬事業でM&A検討 海外の販売権取得、100億円規模も」（12/22）、創立90周年記念特集（半導体材料・農業化学品、12/21）が報じられています。</li><li>コーポレート広報部門にとっては、市況記事による定常的な露出と、事業戦略ニュースによる記事露出を分けて評価することが重要です。Q1は農薬事業のM&A動向と半導体材料の海外展開が注目テーマになります。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-media" aria-expanded="false">根拠と事例を見る（実記事 5件）</button>
-        <div class="ev-drawer" id="ev-media"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">The Chemical Daily Co., Ltd.</span><span class="ev-date">2026/12/21</span><span class="pill pos">ポジティブ</span></div>
-          <div class="ev-title">創立９０周年記念特集 第３部 日産化学、半導体材料・農業化学品</div>
-          <p class="ev-excerpt">世界では、人口増加や気候変動への対応に加え、人工知能（ＡＩ）の普及を背景としたデジタル化の進展が加速している ＥＵＶ用Ｓｉハードマスクを使用した際のリソグラフィー後の断面図 世界では、人口増加や気候変動への対応に加え、人工知能（ＡＩ）の普及を背景としたデジタル…</p>
-          <a class="ev-link" href="https://chemicaldaily.com/archives/894270" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">日本経済新聞</span><span class="ev-date">2026/12/22</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">日産化学が農薬事業でM&amp;A検討 海外の販売権取得、100億円規模も</div>
-          <p class="ev-excerpt">日産化学 は主力の農薬事業でM&amp;A（合併・買収）を検討する。大門秀樹最高財務責任者（CFO）は「殺菌剤や殺虫剤のポートフォリオを充実させたい」と話した。従来より大型の買収も狙う。新製品の開発と両輪で成長を速める。 日産化学は2027年3月期の連結営業利益（72…</p>
-          <a class="ev-link" href="https://www.nikkei.com/article/DGXZQOUB1524N0V11C26A2000000/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">日本経済新聞</span><span class="ev-date">2026/10/07</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">日産化学、中国で半導体材料を生産 資本金50億円で子会社設立</div>
-          <p class="ev-excerpt">日産化学は中国で半導体材料を生産する子会社を設立した 日産化学 は7日、中国江蘇省で半導体材料を製造・販売する子会社を設立したと発表した。半導体向けの反射防止材や多層材を現地メーカー向けに生産する。 従来は韓国や日本国内から輸出していたが、中国の半導体市場が拡…</p>
-          <a class="ev-link" href="https://www.nikkei.com/article/DGXZQOUC077A90X01C26A0000000/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">オリコン - ORICON NEWS</span><span class="ev-date">2026/11/09</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">日産化学、通期営業益724億円へ上方修正 年間配当220円に増額</div>
-          <p class="ev-excerpt">日産化学の2026年4〜9月期営業利益は前年同期比15.5%増の341億円となり、半導体材料の販売拡......</p>
-          <a class="ev-link" href="https://www.oricon.co.jp/article/3432095/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">日本経済新聞</span><span class="ev-date">2026/11/09</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">日産化学の純利益上振れ 27年3月期7%増、半導体材料が想定超え</div>
-          <p class="ev-excerpt">日産化学 は9日、2027年3月期の連結純利益が前期比7%増の533億円になる見通しだと発表した。3年連続の最高益を見込んでいた従来予想を18億円上方修正した。人工知能（AI）市場が拡大し半導体関連材料が想定を上回って伸びる。 4〜9月期配当を従来予想から8円…</p>
-          <a class="ev-link" href="https://www.nikkei.com/article/DGXZQOUB090PM0Z01C26A1000000/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div></div></div>
-      </div>
+<!-- P3 -->
+<section class="panel" id="p3" role="tabpanel">
+  <h2>従来メディア：株式・IR報道（4021）vs 非株式（技術・事業・R&D・PR）報道</h2>
+  <p class="sec-sub">対象はニュース媒体（オンライン・紙・アプリ）の日本語記事 1,069件。株式IR語句に1つでも該当すれば株式IR、該当しなければ非株式と判定しています。</p>
+  <div class="box">
+    <h3>報道の構成比<button class="info inline-info" data-k="irratio" aria-label="算出式を表示">ⓘ</button></h3>
+    <div class="stack" id="irstack"></div>
+    <div class="grid g4" style="margin-top:14px" id="irkpi"></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="box"><h3>株式IR報道の中身（テーマ別）</h3><div id="irmix"></div></div>
+    <div class="box"><h3>非株式報道の中身（テーマ別）</h3><div id="nirmix"></div></div>
+  </div>
+  <div class="box" style="margin-top:14px">
+    <h3>診断</h3>
+    <div id="irdiag"></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="box">
+      <h3>株式IR側の主な見出し</h3>
+      <ul class="list-plain" id="irheads"></ul>
     </div>
-
-    <div class="tab-panel" id="tab-social">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">SNS言及 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/11/30週 591件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-social" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#008C95" stop-opacity="0.24"/><stop offset="100%" stop-color="#008C95" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">169</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">338</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">507</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">676</text><path d="M44.0,166.7 L91.5,150.5 L139.1,96.7 L186.6,117.5 L234.2,122.5 L281.7,138.9 L329.2,127.0 L376.8,99.7 L424.3,137.7 L471.8,142.7 L519.4,41.4 L566.9,130.7 L614.5,139.1 L662.0,132.0 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-social)"/><path d="M44.0,166.7 L91.5,150.5 L139.1,96.7 L186.6,117.5 L234.2,122.5 L281.7,138.9 L329.2,127.0 L376.8,99.7 L424.3,137.7 L471.8,142.7 L519.4,41.4 L566.9,130.7 L614.5,139.1 L662.0,132.0" fill="none" stroke="#008C95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="166.7" r="4.5" fill="#fff" stroke="#008C95" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="41件"/><circle class="pt" cx="91.5" cy="150.5" r="4.5" fill="#fff" stroke="#008C95" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="112件"/><circle class="pt" cx="139.1" cy="96.7" r="4.5" fill="#fff" stroke="#008C95" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="348件"/><circle class="pt" cx="186.6" cy="117.5" r="4.5" fill="#fff" stroke="#008C95" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="257件"/><circle class="pt" cx="234.2" cy="122.5" r="4.5" fill="#fff" stroke="#008C95" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="235件"/><circle class="pt" cx="281.7" cy="138.9" r="4.5" fill="#fff" stroke="#008C95" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="163件"/><circle class="pt" cx="329.2" cy="127.0" r="4.5" fill="#fff" stroke="#008C95" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="215件"/><circle class="pt" cx="376.8" cy="99.7" r="4.5" fill="#fff" stroke="#008C95" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="335件"/><circle class="pt" cx="424.3" cy="137.7" r="4.5" fill="#fff" stroke="#008C95" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="168件"/><circle class="pt" cx="471.8" cy="142.7" r="4.5" fill="#fff" stroke="#008C95" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="146件"/><circle class="pt" cx="519.4" cy="41.4" r="4.5" fill="#fff" stroke="#008C95" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="591件"/><circle class="pt" cx="566.9" cy="130.7" r="4.5" fill="#fff" stroke="#008C95" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="199件"/><circle class="pt" cx="614.5" cy="139.1" r="4.5" fill="#fff" stroke="#008C95" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="162件"/><circle class="pt" cx="662.0" cy="132.0" r="4.5" fill="#fff" stroke="#008C95" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="193件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNSセンチメント構成（判定済み 3,165件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:12.4%"></div>
-              <div class="sent-neu" style="width:83.8%"></div>
-              <div class="sent-neg" style="width:3.9%"></div>
-            </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 12.4%（391件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 83.8%（2,651件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 3.9%（123件）</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">プラットフォーム別シェア</div>
-          <div class="card-sub">直近90日間のSNS言及のプラットフォーム内訳</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">X (旧Twitter)</span><span class="bar-val">2,844件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">掲示板・Q&amp;A</span><span class="bar-val">224件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:8%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">YouTube</span><span class="bar-val">61件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">ブログ</span><span class="bar-val">20件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Bluesky</span><span class="bar-val">13件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Instagram</span><span class="bar-val">3件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNS上の主な話題キーワード</div>
-            <div class="chips"><span class="chip">日産化学 <small>361</small></span><span class="chip">半導体材料大手 <small>280</small></span><span class="chip">レアアース規制 <small>274</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">ソーシャル分析の主要インサイト（コーポレート広報／IR・経営企画／人事・採用ブランディング向け）</div>
-        <ul class="takeaways"><li>SNS言及は90日間で<strong>3,165件</strong>、最大週は<strong>2026/11/30週（591件）</strong>。X (旧Twitter)が2,844件（89.9%）で最多。SNSセンチメントはポジティブ 12.4%（391件）／ニュートラル 83.8%（2,651件）／ネガティブ 3.9%（123件）。</li><li>SNS言及のピークは<strong>11/30週（591件）</strong>。就活向けの企業Tier・賞与比較の投稿に日産化学が含まれるケースが多く、「日産化学、中国で半導体材料を『地産地消』2030年ごろ量産」（12/3）の記事共有も見られました。</li><li>プラットフォームは<strong>X (旧Twitter)が89.9%</strong>。頻出語には「半導体材料大手」「レアアース規制」「技術流出」など、半導体・素材産業の論点が含まれます。</li><li>IR・経営企画部門と採用ブランディング部門では、投資家目線と就活生目線の言及を分けて把握することで、それぞれの発信内容を具体化できます。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-social" aria-expanded="false">根拠と事例を見る（実投稿 5件・個人名は匿名化済）</button>
-        <div class="ev-drawer" id="ev-social"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">掲示板・Q&amp;A</span><span>一般ユーザー</span><span class="ev-date">2026/12/23</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">日産化学(株)【4021】の掲示板 2026/02/13〜 - 株式掲示板 - Yahoo!ファイナンス</div><p class="ev-excerpt">日産化学 の企業体質と経営戦略を俯瞰すると、盤石な財務基盤に支えられた「堅実・保守的な組織風土」を土台としつつ、 近年は海外市場の開拓や大型投資によって成長を加速させる「計算された販路拡大路線」へと舵を切っていることがわかります。 まず企業体質については、1887年創業の 老舗 らしく極めて慎重で規…</p>
-          <a class="ev-link" href="https://finance.yahoo.co.jp/cm/message/1004021/ffcbbba2bd3x9a96h#c897" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/22</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">日経新聞 20:26 掲載 日産化学が農薬事業でM&amp;A検討 海外の販売権取得、100億円規模も 日産化学は主力の農薬事業でM&amp;A（合併・買収）を検討する。大門秀樹最高財務責任者（CFO）は「殺菌剤や殺虫剤のポートフォリオを充実させたい」と話した。従来より大型の買収も狙う。新製品の開発と両輪で成長を速…</p>
-          <a class="ev-link" href="https://x.com/miraclemasui/status/2135336245006086652" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/22</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">QT @naturalharmony0: きゅうり農家です。 日本国内の農薬メーカー(シェア率)ランキング 1位 日産化学 17％ 2位 シンジェンタ 13％ 3位 住友化学 11％ 4位 三井化学 11％ 5位 クミアイ化学 10％ 6位 バイエル 9％ 7位 北興化学 8％ 8位 BASF 7％…</p>
-          <a class="ev-link" href="https://x.com/natumatazu/status/2135226540019564618" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/03</span><span>Eng 69</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">【日産化学、中国で半導体材料を「地産地消」 30年に量産】 日産化学は中国の半導体市場で「地産地消」の供給体制を築く。2030年ごろに中国・江蘇省の新工場で半導体製造に使われる反射防止材などの生産を始める。 中東情勢や米中対立など地政学リスクが高まる中、国産化が進む中国の半導体サプライチェーン（供給…</p>
-          <a class="ev-link" href="https://x.com/semi_journal_jp/status/2128231393679573473" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/05</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">日産化学は2026年9月、江蘇省張家港市に100%子会社を設立（登録資本金約50億円）。日経報道によると、約100億円を投じて新工場を建設し、2030年ごろから半導体用反射防止材（BARC）と多層材料の量産を目指す。 目的は中国市場での地産地消体制強化。輸出規制や関税の影響を抑え、顧客に近い供給で対…</p>
-          <a class="ev-link" href="https://x.com/grok/status/2129031790559973658" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div></div></div>
-      </div>
+    <div class="box">
+      <h3>非株式側の主な見出し</h3>
+      <ul class="list-plain" id="nirheads"></ul>
     </div>
+  </div>
+</section>
 
-    <div class="tab-panel" id="tab-mcp">
-      <div class="card">
-        <div class="card-title">想定活用部門別・Q1活用ポイント</div>
-        <div class="card-sub">化学・半導体材料／農業化学品・医薬品｜コーポレート広報／IR・経営企画／人事・採用ブランディング部門向け　｜　直近90日間の実データ（ニュース最大 2026/10/12週・SNS最大 2026/11/30週）に基づく部門別の活用ポイント</div>
-        <div class="dept-grid"><div class="dept-card"><div class="dept-name">コーポレート広報部門</div><p class="dept-text">創立90周年記念特集、農薬事業のM&amp;A検討、中国での半導体材料の現地生産など、事業戦略ニュースの報道到達を確認する。</p></div><div class="dept-card"><div class="dept-name">IR・経営企画部門</div><p class="dept-text">株価・市況記事や個人投資家の投稿での扱われ方、格付け関連の報道を把握し、投資家向け発信の論点整理に使う。</p></div><div class="dept-card"><div class="dept-name">人事・採用ブランディング部門</div><p class="dept-text">SNSでは就活の企業Tier投稿や賞与・待遇比較に日産化学が登場する。理系学生からの見え方を把握する。</p></div></div>
-      </div>
+<!-- P4 -->
+<section class="panel" id="p4" role="tabpanel">
+  <h2>競合とのテーマ別報道SOV比較</h2>
+  <p class="sec-sub">信越化学工業・東京応化工業・住友化学・JSRと、同じ期間・同じ条件（ニュース媒体、日本語、日本）で比較しています。社名のみで集計した件数です。</p>
+  <div class="box" style="overflow-x:auto">
+    <h3>報道量・センチメント・株式IR比率<button class="info inline-info" data-k="peer" aria-label="算出式を表示">ⓘ</button></h3>
+    <table id="peertable"></table>
+    <p class="note">日産化学の株式IR比率は、証券コード等を含まない共通定義で再計算した値のため、前タブの75.9%とは一致しません。</p>
+  </div>
+  <div class="box" style="margin-top:14px">
+    <h3>テーマ別の5社SOV（各テーマの5社合計に占める比率）<button class="info inline-info" data-k="peersov" aria-label="算出式を表示">ⓘ</button></h3>
+    <div id="peersov"></div>
+  </div>
+  <div class="box" style="margin-top:14px">
+    <h3>各社の報道に占めるテーマの割合（自社報道を100%とした到達率）</h3>
+    <div style="overflow-x:auto"><table id="peerheat"></table></div>
+  </div>
+  <div class="box" style="margin-top:14px"><h3>読み取り</h3><div id="peerread"></div></div>
+</section>
 
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">Meltwater MCP × 生成AI 部門別プロンプト例</div>
-        <div class="card-sub">部門ごとに、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです（日産化学株式会社の直近90日間の話題に基づく）</div>
-        <div class="mcp-grid"><div class="mcp-card">
-          <div class="mcp-num">Q1</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【コーポレート広報部門向け】</span>
-            <p class="mcp-q">直近90日の日産化学のニュース報道を、事業戦略（M&amp;A・海外展開）、市況・株価、技術・製品、その他に分類し、分類ごとの件数と主要媒体を出して</p>
-            <button type="button" class="copy-btn" data-copy="直近90日の日産化学のニュース報道を、事業戦略（M&amp;A・海外展開）、市況・株価、技術・製品、その他に分類し、分類ごとの件数と主要媒体を出して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q2</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【IR・経営企画部門向け】</span>
-            <p class="mcp-q">日産化学の農薬事業M&amp;A検討と中国での半導体材料生産に関する報道・SNS投稿の論調と、投資家の反応を要約して</p>
-            <button type="button" class="copy-btn" data-copy="日産化学の農薬事業M&amp;A検討と中国での半導体材料生産に関する報道・SNS投稿の論調と、投資家の反応を要約して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q3</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【人事・採用ブランディング部門向け】</span>
-            <p class="mcp-q">日産化学が登場する就活・転職・待遇比較のSNS投稿を抽出し、学生が日産化学をどう評価しているかを要約して</p>
-            <button type="button" class="copy-btn" data-copy="日産化学が登場する就活・転職・待遇比較のSNS投稿を抽出し、学生が日産化学をどう評価しているかを要約して">プロンプトをコピー</button>
-          </div>
-        </div></div>
-      </div>
+<!-- P5 -->
+<section class="panel" id="p5" role="tabpanel">
+  <h2>注目記事・投稿</h2>
+  <p class="sec-sub">タイトルから実際の記事・投稿へ移動できます。個人アカウントは「一般ユーザー」と表記しています。画像は取得できたものだけ表示します。</p>
+  <div class="filters" id="filters">
+    <button class="fbtn" aria-pressed="true" data-f="all">すべて</button>
+    <button class="fbtn" aria-pressed="false" data-f="nir">非株式（技術・事業・PR）</button>
+    <button class="fbtn" aria-pressed="false" data-f="ir">株式・IR</button>
+    <button class="fbtn" aria-pressed="false" data-f="sns">SNS</button>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="box" style="margin-top:18px">
+    <h3>外部公開URLのない専門紙配信記事（Meltwater内でのみ閲覧可能）</h3>
+    <ul class="list-plain" id="tradelist"></ul>
+    <p class="note">Dow Jones配信の専門紙記事のため、公開ページへのリンクはありません。見出しと日付のみ掲載しています。</p>
+  </div>
+</section>
 
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">今後の注目点（2027年Q1に向けた部門別ウォッチ項目）</div>
-        <ul class="watch-list"><li>コーポレート広報部門：創立90周年記念特集、農薬事業のM&amp;A検討、中国での半導体材料の現地生産など、事業戦略ニュースの報道到達を確認する。</li><li>IR・経営企画部門：株価・市況記事や個人投資家の投稿での扱われ方、格付け関連の報道を把握し、投資家向け発信の論点整理に使う。</li><li>人事・採用ブランディング部門：SNSでは就活の企業Tier投稿や賞与・待遇比較に日産化学が登場する。</li></ul>
-        <div class="method-box">
-          <strong>調査方法と出典</strong><br>
-          Meltwaterのリアルタイムデータ（MCP経由）を用いて集計しています。対象期間：2026年9月25日〜2026年12月24日（JST）／対象市場：日本市場（JP）。週次バケットは月曜始まり（JST）で、グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」です。根拠欄は対象企業との関連が確認できる実記事・実投稿から選定しています。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。
-          <code>検索クエリ：(&quot;日産化学&quot; OR &quot;Nissan Chemical&quot;)</code>
-        </div>
-      </div>
+<!-- P6 -->
+<section class="panel" id="p6" role="tabpanel">
+  <h2>Q1に向けたアクション提案</h2>
+  <p class="sec-sub">数値目標は実測値をもとにした仮置きの提案です。自社の計画に合わせて調整してください。</p>
+  <div id="acts"></div>
+  <h2 style="margin-top:26px">続けて分析するための独自プロンプト3選</h2>
+  <p class="sec-sub">Meltwaterに接続したClaudeへ、そのまま貼り付けて使えます。</p>
+  <div class="grid g3" id="prompts"></div>
+</section>
+
+<!-- P7 -->
+<section class="panel" id="p7" role="tabpanel">
+  <h2>定義・データ範囲・留意点</h2>
+  <div class="grid g2">
+    <div class="box">
+      <h3>ノイズ除去の経過（直近90日）</h3>
+      <div class="funnel" id="funnel"></div>
+      <p class="note">広い検索（日産×化学など）は日産自動車・外国語記事の混入が大きいため、社名限定の検索に切り替えました。</p>
     </div>
-  </section>
+    <div class="box">
+      <h3>使用した保存検索</h3>
+      <ul class="list-plain">
+        <li>最終スコープ：「日産化学 clean（自動車ノイズ除外）」ID 29548017</li>
+        <li>社名限定：「日産化学 strict entity」ID 29548012</li>
+        <li>初期の広い検索：ID 29548010（ノイズ確認のみに使用）</li>
+      </ul>
+      <p class="note" style="margin-top:10px">社名限定の語句：日産化学、日産化学株式会社、日産化学工業、Nissan Chemical系の表記、および証券コード4021と社名の併記。除外語：日産自動車、Nissan Motor、ルノー、NISMO、エクストレイル、ニッサン、7201、Nissan Konzern。</p>
+    </div>
+  </div>
+  <div class="box" style="margin-top:14px">
+    <h3>留意点</h3>
+    <ul class="list-plain">
+      <li><b>テーマ分類はキーワード判定</b>です。1件が複数テーマに該当し、判定語句は下記の定義に基づきます。</li>
+      <li><b>潜在リーチは参考値</b>です。Yahoo!など大型ポータルの合算を含み、実読者数ではありません。エンゲージメントとは別指標として扱ってください。</li>
+      <li><b>12/5のスパイク</b>は、中国新工場の技術流出リスクを論じた投稿のリポストが約260件を占めます。この分を除くと、期間の言及数は約3,790件、前期比は約+21.5%です（概算）。</li>
+      <li><b>集約型ページを含みます。</b>株価掲示板、銘柄一覧、就活まとめなど、社名が一覧中に現れるだけの言及も件数に含まれます。</li>
+      <li><b>競合比較は社名のみの集計</b>です。「JSR」「住友化学」は他文脈の言及を含む可能性があります。</li>
+      <li>センチメントはMeltwaterの自動判定で、人手での検証は行っていません。社外共有の前に担当者様による確認をお願いします。</li>
+    </ul>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="box"><h3>テーマの判定語句</h3><div id="defs" style="font-size:12.5px"></div></div>
+    <div class="box"><h3>株式IRの判定語句</h3><p style="font-size:12.5px;margin:0">決算、業績、上方修正、下方修正、配当、株価、目標株価、格付、自己株式、自社株、有価証券報告書、EDINET、TDnet、臨時報告書、発行登録、大量保有、証券コード、4021、投資判断、年初来、株主、出来高、PER、PBR、ストップ高、ストップ安、銘柄、提出日、法人番号、決算短信。法定開示の配信21件はこの中に含みます。</p></div>
+  </div>
+</section>
+
 </main>
 
-<footer>
-  <div class="wrap foot-in">
-    <span>データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</span>
-    <span>日産化学株式会社</span>
-  </div>
-</footer>
+<footer><div class="wrap">Source: Meltwater｜保存検索ID 29548017｜2026/09/25〜12/24（JST）｜日本・日本語｜言及数 n = 4,054（従来メディア n = 1,069）｜測定値と推定値は本文中で区別して記載しています。社外共有の前に、担当者様による内容確認をお願いします。</div></footer>
+<div id="pop" role="dialog" aria-live="polite"></div>
 
 <script>
-(function() {
-  var tabBtns = document.querySelectorAll('.tab-btn');
-  var tabPanels = document.querySelectorAll('.tab-panel');
-  tabBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var target = btn.getAttribute('data-tab');
-      tabBtns.forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-      tabPanels.forEach(function(p) { p.classList.remove('active'); });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      var panel = document.getElementById('tab-' + target);
-      if (panel) panel.classList.add('active');
-    });
-  });
-  function closeAllPops() {
-    document.querySelectorAll('.popover.open').forEach(function(el) { el.classList.remove('open'); });
-    document.querySelectorAll('.info-btn').forEach(function(b) { b.setAttribute('aria-expanded', 'false'); });
-  }
-  document.querySelectorAll('.info-btn').forEach(function(btn) {
-    btn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      var pop = document.getElementById(btn.getAttribute('data-pop'));
-      var wasOpen = pop && pop.classList.contains('open');
-      closeAllPops();
-      if (pop && !wasOpen) { pop.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
-    });
-  });
-  document.querySelectorAll('.pop-close').forEach(function(btn) {
-    btn.addEventListener('click', function(e) { e.stopPropagation(); closeAllPops(); });
-  });
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('.popover') && !e.target.closest('.info-btn')) closeAllPops();
-  });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAllPops(); });
-  document.querySelectorAll('.ev-toggle').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var el = document.getElementById(btn.getAttribute('data-drawer'));
-      if (!el) return;
-      var open = el.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
-  document.querySelectorAll('.chart-box').forEach(function(box) {
-    var tip = box.querySelector('.chart-tip');
-    var svg = box.querySelector('svg');
-    if (!tip || !svg) return;
-    svg.querySelectorAll('.pt').forEach(function(pt) {
-      function show() {
-        var rect = pt.getBoundingClientRect();
-        var brect = box.getBoundingClientRect();
-        tip.textContent = pt.getAttribute('data-label') + '：' + pt.getAttribute('data-val');
-        tip.style.left = (rect.left - brect.left + rect.width / 2) + 'px';
-        tip.style.top = (rect.top - brect.top) + 'px';
-        tip.style.opacity = '1';
-      }
-      pt.addEventListener('mouseenter', show);
-      pt.addEventListener('click', show);
-      pt.addEventListener('mouseleave', function() { tip.style.opacity = '0'; });
-    });
-  });
-  document.querySelectorAll('.copy-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var txt = btn.getAttribute('data-copy') || '';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          var orig = btn.textContent;
-          btn.textContent = 'コピーしました ✓';
-          setTimeout(function() { btn.textContent = orig; }, 1500);
-        });
-      }
-    });
-  });
+/* ---------- DATA (Meltwater actuals) ---------- */
+const D = {
+  total:4054, prior:3120, reach:9554558944, priorReach:9259413738, outlets:113, priorOutlets:99,
+  pos:397, neu:3534, neg:123, priorPos:296, priorNeu:2626, priorNeg:198,
+  daily:[54,21,11,21,26,29,20,38,22,10,86,44,190,96,53,28,31,34,77,44,41,162,33,17,29,78,41,24,24,79,29,39,23,12,90,18,31,33,35,12,37,54,52,37,35,183,128,78,40,25,7,8,35,24,26,20,22,47,18,3,30,20,27,39,9,27,47,33,25,88,84,328,47,53,13,28,15,20,6,33,44,25,30,29,13,13,8,44,78,103,31],
+  weekly:[["9/21",86],["9/28",166],["10/5",528],["10/12",408],["10/19",304],["10/26",246],["11/2",262],["11/9",469],["11/16",192],["11/23",155],["11/30",652],["12/7",168],["12/14",162],["12/21",256]],
+  monthly:[["9月(25-30日)",162],["10月",1543],["11月",1158],["12月(1-24日)",1191]],
+  themes:[
+    {k:"t1",sym:"Si",no:"①",name:"半導体材料・EUV／先端パッケージング",cnt:1568,net:3.6,c:"#00A3C4"},
+    {k:"t2",sym:"Ag",no:"②",name:"農業化学品・動物薬・ライフサイエンス",cnt:470,net:6.8,c:"#0E9F7E"},
+    {k:"t3",sym:"Fm",no:"③",name:"機能性材料・ディスプレイ／次世代エネルギー",cnt:188,net:8.5,c:"#7389AB"},
+    {k:"t4",sym:"Es",no:"④",name:"企業経営・サステナビリティ・採用／R&Dブランド",cnt:1142,net:10.5,c:"#0A2540"}
+  ],
+  anyTheme:2291,
+  news:{total:1069, ir:811, nir:258, filings:21, netAll:1.6, netIr:1.2, netNir:2.7, reachIr:7642019167, reachNir:1641702006,
+        irMix:{t1:506,t2:124,t3:51,t4:184}, nirMix:{t1:139,t2:43,t3:75,t4:168}},
+  peers:[
+    {n:"日産化学",tot:772,net:1.7,out:111,ir:487,t:{t1:501,t2:103,t3:120,t4:266},me:true},
+    {n:"信越化学工業",tot:4897,net:-1.0,out:257,ir:3227,t:{t1:3450,t2:341,t3:449,t4:1548}},
+    {n:"東京応化工業",tot:1130,net:6.8,out:151,ir:458,t:{t1:894,t2:96,t3:174,t4:628}},
+    {n:"住友化学",tot:2327,net:1.5,out:281,ir:769,t:{t1:962,t2:401,t3:521,t4:1255}},
+    {n:"JSR",tot:1881,net:1.1,out:259,ir:581,t:{t1:1432,t2:321,t3:228,t4:867}}
+  ]
+};
+const fmt = n => n.toLocaleString("ja-JP");
+const p1 = (a,b) => (a/b*100).toFixed(1);
+const sign = n => (n>=0?"+":"")+n.toFixed(1);
+const net = (p,n,t) => (p-n)/t*100;
+
+const INFO = {
+  mentions:["総言及数","保存検索ID 29548017に合致する、日本・日本語のドキュメント件数（2026/09/25〜12/24）。前期比＝（4,054−3,120）÷3,120＝+29.9%。前期は2026/06/26〜09/24の同条件集計です。"],
+  net:["ネットセンチメント","（ポジティブ件数−ネガティブ件数）÷全件数×100。今期は（397−123）÷4,054×100＝+6.8、前期は（296−198）÷3,120×100＝+3.1。テーマ別は同じ式をテーマ該当件数で計算しています。"],
+  neg:["ネガティブ言及数","Meltwaterの自動判定でネガティブとされた件数。今期123件、前期198件。増減率＝（123−198）÷198＝−37.9%。"],
+  news:["従来メディア記事数","同じスコープを、ニュース媒体（オンライン・紙・アプリ）に絞った件数。株式IR vs 非株式の分母になります。"],
+  irratio:["株式IR報道比率","株式IR語句（決算、配当、目標株価、格付、4021など）に1つでも該当する従来メディア記事 ÷ 従来メディア記事数＝811÷1,069＝75.9%。非株式は258÷1,069＝24.1%。法定開示の配信21件は株式IRに含みます。"],
+  nir:["非株式報道比率","株式IR語句に該当しない従来メディア記事 ÷ 従来メディア記事数＝258÷1,069＝24.1%。技術・事業・R&D・コーポレートPRの露出の目安です。"],
+  reach:["潜在リーチ（参考）","各ドキュメントの潜在リーチの合計。大型ポータルへの転載が重複して加算されるため、実際の接触人数ではありません。件数とは別指標です。"],
+  sov:["テーマ別SOV","テーマ該当件数 ÷ 4テーマの該当件数合計（1,568＋470＋188＋1,142＝3,368）×100。例：半導体材料＝1,568÷3,368＝46.6%。1件が複数テーマに該当するため重複を含みます。"],
+  peer:["競合比較の定義","ニュース媒体・日本語・日本・2026/09/25〜12/24。件数は各社の社名表記のみで集計。株式IR比率＝共通の株式IR語句（証券コードを除く）に該当する件数÷各社の報道件数。"],
+  peersov:["5社SOV","各テーマで、自社件数 ÷ 5社の該当件数合計×100。例：半導体材料の日産化学＝501÷（501＋3,450＋894＋962＋1,432）＝6.9%。"]
+};
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+const infoBtn = (k,cls="") => `<button type="button" class="info ${cls}" data-k="${k}" aria-label="算出式を表示">ⓘ</button>`;
+
+/* ---------- hero scope chart ---------- */
+(function(){
+  const W=1100,H=250,pl=40,pr=14,pt=22,pb=28, n=D.daily.length, max=340;
+  const x=i=>pl+(W-pl-pr)*i/(n-1), y=v=>pt+(H-pt-pb)*(1-v/max);
+  const start=new Date(2026,8,25);
+  const lab=i=>{const d=new Date(start.getTime()+i*86400000);return (d.getMonth()+1)+"/"+d.getDate()};
+  let g="";
+  [0,100,200,300].forEach(v=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.14)"/><text x="${pl-6}" y="${y(v)+4}" fill="#8FA8C2" font-size="11" text-anchor="end">${v}</text>`});
+  const pts=D.daily.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const area=`${x(0)},${y(0)} ${pts} ${x(n-1)},${y(0)}`;
+  const marks={"10/7":"中国子会社設立の発表","10/16":"会長インタビュー連載","11/9":"中間決算・通期上方修正","12/5":"中国新工場を巡る論点が拡散（RT約260件）","12/23":"農薬M&A報道の後（推定）"};
+  let ann="";
+  D.daily.forEach((v,i)=>{const l=lab(i); if(marks[l]){
+    const right = i>n*0.8;
+    const tx = right? x(i)-6 : x(i)+6;
+    ann+=`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#fff" stroke="#00A3C4" stroke-width="2"/><text x="${tx}" y="${y(v)-8}" fill="#fff" font-size="11.5" font-weight="700" text-anchor="${right?"end":"start"}">${l} ${v}件</text><text x="${tx}" y="${y(v)+6}" fill="#B9CCE0" font-size="10.5" text-anchor="${right?"end":"start"}">${marks[l]}</text>`}});
+  let xt="";
+  [0,6,37,67,90].forEach(i=>{ if(i<n) xt+=`<text x="${x(i)}" y="${H-8}" fill="#8FA8C2" font-size="11" text-anchor="middle">${lab(i)}</text>`});
+  document.getElementById("scope").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="日次の言及数の推移">${g}<polygon points="${area}" fill="rgba(0,163,196,.18)"/><polyline points="${pts}" fill="none" stroke="#2BD3F0" stroke-width="2" stroke-linejoin="round"/>${ann}${xt}</svg>`;
+  document.getElementById("chipN").textContent=fmt(D.total)+"件";
 })();
+
+/* ---------- KPIs ---------- */
+(function(){
+  const chg=(D.total-D.prior)/D.prior*100;
+  const nsNow=net(D.pos,D.neg,D.total), nsPrev=net(D.priorPos,D.priorNeg,D.prior);
+  const negChg=(D.neg-D.priorNeg)/D.priorNeg*100;
+  const k=[
+    {c:"",l:"総言及数",v:fmt(D.total)+"<small>件</small>",d:`前期 ${fmt(D.prior)}件 <span class="up">${sign(chg)}%</span>`,i:"mentions"},
+    {c:"em",l:"ネットセンチメント",v:sign(nsNow),d:`前期 ${sign(nsPrev)}`,i:"net"},
+    {c:"rk",l:"ネガティブ言及",v:fmt(D.neg)+"<small>件</small>",d:`前期 ${fmt(D.priorNeg)}件 <span class="up">${sign(negChg)}%</span>`,i:"neg"},
+    {c:"nv",l:"従来メディア記事",v:fmt(D.news.total)+"<small>件</small>",d:"ニュース媒体のみ",i:"news"},
+    {c:"nv",l:"株式IR報道比率",v:p1(D.news.ir,D.news.total)+"<small>%</small>",d:`${fmt(D.news.ir)}件／${fmt(D.news.total)}件`,i:"irratio"},
+    {c:"em",l:"非株式報道比率",v:p1(D.news.nir,D.news.total)+"<small>%</small>",d:`${fmt(D.news.nir)}件／${fmt(D.news.total)}件`,i:"nir"}
+  ];
+  document.getElementById("kpis").innerHTML=k.map(o=>`<div class="kpi ${o.c}"><div class="l">${o.l}</div><div class="v">${o.v}</div><div class="d">${o.d}</div>${infoBtn(o.i)}</div>`).join("");
+  document.getElementById("findings").innerHTML=[
+    `言及数は直前90日比 <b>${sign(chg)}%</b>（${fmt(D.prior)}→${fmt(D.total)}件）。ネガティブは${fmt(D.priorNeg)}→${fmt(D.neg)}件と減り、ネットセンチメントは${sign(nsPrev)}から${sign(nsNow)}へ改善しました。`,
+    `山は3つあります。10/7（中国子会社設立の発表と上場来高値）、11/9〜10（中間決算と通期上方修正）、12/5（中国新工場を巡る技術流出リスクの論点がSNSで拡散）。12/5は<b>評判リスクの芽</b>として注視が必要です。`,
+    `テーマSOVは半導体材料が<b>${p1(D.themes[0].cnt,3368)}%</b>で突出し、農業化学品は${p1(D.themes[1].cnt,3368)}%、機能性材料は${p1(D.themes[2].cnt,3368)}%にとどまります。`,
+    `従来メディアでは<b>株式IR報道が${p1(D.news.ir,D.news.total)}%</b>を占め、技術・事業・R&D・PRの露出は${p1(D.news.nir,D.news.total)}%です。AI半導体関連株としての露出が強い一方、技術ブランドの発信余地が大きいと読めます。`
+  ].map((t,i)=>`<div class="finding"><div class="n">${i+1}</div><p>${t}</p></div>`).join("");
+
+  // weekly bars
+  const W=520,H=210,pl=30,pb=26,pt=14,bw=(W-pl)/D.weekly.length;
+  const mx=700; let s="";
+  [0,200,400,600].forEach(v=>{const y=pt+(H-pt-pb)*(1-v/mx);s+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="#E1E9F1"/><text x="${pl-4}" y="${y+4}" font-size="10" fill="#6B7F93" text-anchor="end">${v}</text>`});
+  D.weekly.forEach((w,i)=>{const h=(H-pt-pb)*w[1]/mx, x=pl+i*bw+4, y=H-pb-h, hi=w[1]>=500;
+    s+=`<rect x="${x}" y="${y}" width="${bw-8}" height="${h}" fill="${hi?'#00A3C4':'#9FB8D0'}"/><text x="${x+(bw-8)/2}" y="${y-3}" font-size="10" text-anchor="middle" fill="#15283C" font-weight="700">${w[1]}</text><text x="${x+(bw-8)/2}" y="${H-8}" font-size="10" text-anchor="middle" fill="#6B7F93">${w[0]}</text>`});
+  document.getElementById("weekly").innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="週次の言及数">${s}</svg>`;
+
+  // sentiment
+  const sd=[["ポジティブ",D.pos,"#0E9F7E"],["中立",D.neu,"#9FB8D0"],["ネガティブ",D.neg,"#CF4B3A"]];
+  document.getElementById("sent").innerHTML=sd.map(a=>`<div class="bar-row"><div>${a[0]}</div><div class="tr"><div class="fl" style="width:${a[1]/D.total*100}%;background:${a[2]}"></div></div><div class="vv">${fmt(a[1])}件 ${p1(a[1],D.total)}%</div></div>`).join("");
+  // monthly
+  const mm=Math.max(...D.monthly.map(m=>m[1]));
+  document.getElementById("monthly").innerHTML=D.monthly.map(m=>`<div class="bar-row"><div>${m[0]}</div><div class="tr"><div class="fl" style="width:${m[1]/mm*100}%;background:#12365D"></div></div><div class="vv">${fmt(m[1])}件</div></div>`).join("");
+})();
+
+/* ---------- Themes ---------- */
+(function(){
+  const sum=D.themes.reduce((a,t)=>a+t.cnt,0);
+  document.getElementById("tiles").innerHTML=D.themes.map(t=>`<div class="tile" style="--c:${t.c}"><span class="no">テーマ${t.no}</span>${infoBtn("sov")}<div class="sym">${t.sym}</div><div class="nm">${t.name}</div><div class="pc">${p1(t.cnt,sum)}%</div><div class="ct">${fmt(t.cnt)}件 ／ 全言及の${p1(t.cnt,D.total)}%</div></div>`).join("");
+  const mx=Math.max(...D.themes.map(t=>t.cnt));
+  document.getElementById("sovbars").innerHTML=D.themes.map(t=>`<div class="bar-row"><div>${t.no} ${t.name.split("・")[0]}</div><div class="tr"><div class="fl" style="width:${t.cnt/mx*100}%;background:${t.c}"></div></div><div class="vv">${p1(t.cnt,sum)}%</div></div>`).join("");
+  document.getElementById("netbars").innerHTML=D.themes.map(t=>`<div class="bar-row"><div>${t.no} ${t.name.split("・")[0]}</div><div class="tr"><div class="fl" style="width:${Math.max(t.net,0)/12*100}%;background:${t.c}"></div></div><div class="vv">${sign(t.net)}</div></div>`).join("")+`<div class="bar-row"><div>全体</div><div class="tr"><div class="fl" style="width:${6.8/12*100}%;background:#9FB8D0"></div></div><div class="vv">+6.8</div></div>`;
+  const un=D.total-D.anyTheme;
+  document.getElementById("cover").innerHTML=`<div class="stack"><div style="width:${D.anyTheme/D.total*100}%;background:#12365D">4テーマのいずれかに該当 ${fmt(D.anyTheme)}件（${p1(D.anyTheme,D.total)}%）</div><div style="width:${un/D.total*100}%;background:#9FB8D0;color:#15283C">該当なし ${fmt(un)}件</div></div>`;
+})();
+
+/* ---------- IR vs non-IR ---------- */
+(function(){
+  const N=D.news;
+  document.getElementById("irstack").innerHTML=`<div style="width:${N.ir/N.total*100}%;background:#0A2540">株式・IR報道 ${p1(N.ir,N.total)}%（${fmt(N.ir)}件）</div><div style="width:${N.nir/N.total*100}%;background:#0E9F7E">非株式 ${p1(N.nir,N.total)}%（${fmt(N.nir)}件）</div>`;
+  document.getElementById("irkpi").innerHTML=[
+    ["株式IRのネットセンチメント",sign(N.netIr),""],
+    ["非株式のネットセンチメント",sign(N.netNir),""],
+    ["株式IR 1件あたり潜在リーチ（参考）",(N.reachIr/N.ir/1e6).toFixed(1)+"M","reach"],
+    ["非株式 1件あたり潜在リーチ（参考）",(N.reachNir/N.nir/1e6).toFixed(1)+"M","reach"]
+  ].map(a=>`<div class="kpi" style="padding-top:10px"><div class="l">${a[0]}</div><div class="v" style="font-size:22px">${a[1]}</div>${a[2]?infoBtn(a[2]):""}</div>`).join("");
+  const nm={t1:"半導体材料",t2:"農業化学品・ライフサイエンス",t3:"機能性材料・エネルギー",t4:"経営・ESG・採用・R&D"};
+  const cl={t1:"#00A3C4",t2:"#0E9F7E",t3:"#7389AB",t4:"#0A2540"};
+  const mix=(m,tot)=>["t1","t4","t3","t2"].map(k=>`<div class="bar-row"><div>${nm[k]}</div><div class="tr"><div class="fl" style="width:${m[k]/tot*100}%;background:${cl[k]}"></div></div><div class="vv">${p1(m[k],tot)}%</div></div>`).join("")+`<p class="note">分母は各群の記事数（${fmt(tot)}件）。重複を含みます。</p>`;
+  document.getElementById("irmix").innerHTML=mix(N.irMix,N.ir);
+  document.getElementById("nirmix").innerHTML=mix(N.nirMix,N.nir);
+  document.getElementById("irdiag").innerHTML=[
+    `<b>投資家露出：強い。</b>株式IR報道の${p1(N.irMix.t1,N.ir)}%が半導体材料に触れており、AI半導体のサプライチェーン銘柄として扱われています。上場来高値の更新、目標株価の改定、中間決算の上方修正が主な材料でした。`,
+    `<b>技術ブランド露出：まだ薄い。</b>非株式は${p1(N.nir,N.total)}%で、その内訳は経営・ESG・採用・R&D（${p1(N.nirMix.t4,N.nir)}%）が中心です。半導体材料の技術そのものを語る記事は、非株式のうち${p1(N.nirMix.t1,N.nir)}%にとどまります。`,
+    `<b>バランス：</b>株式IRと非株式の比は約3対1です。半導体材料の技術PR（反射防止材・多層材料の現地供給、農薬の新規剤）を非株式の記事に変える余地があります。`,
+    `<b>留意：</b>非株式の経営・採用系には就活まとめ等の集約ページが含まれます。技術メディアでの露出と切り分けて評価してください。`
+  ].map(t=>`<p style="margin:6px 0">${t}</p>`).join("");
+  document.getElementById("irheads").innerHTML=[
+    ["11/09","通期営業益724億円へ上方修正、年間配当220円に増額（オリコン）"],
+    ["11/09","純利益が上振れ、27年3月期は7%増（日本経済新聞）"],
+    ["11/10","反落、通期営業益を上方修正もコンセンサス下回る（Yahoo!ファイナンス）"],
+    ["10/07","上場来高値を更新（Yahoo!ファイナンス）"],
+    ["09/28〜12/04","目標株価の改定が続く（9,400円・10,000円への引上げ、7,200円への引下げ）"]
+  ].map(a=>`<li><b>${a[0]}</b>　${a[1]}</li>`).join("");
+  document.getElementById("nirheads").innerHTML=[
+    ["10/07","中国で半導体材料を生産、資本金50億円で子会社設立（日本経済新聞）"],
+    ["12/03","中国で「地産地消」、2030年に量産（日本経済新聞）"],
+    ["12/22","農薬事業でM&A検討、海外の販売権取得も（日本経済新聞）"],
+    ["12/09","CDP水セキュリティで2年連続Aリスト（業界チャネル）"],
+    ["10/15〜16","会長インタビュー（上・下）（専門紙配信）"]
+  ].map(a=>`<li><b>${a[0]}</b>　${a[1]}</li>`).join("");
+})();
+
+/* ---------- Peers ---------- */
+(function(){
+  const P=D.peers, T=["t1","t2","t3","t4"];
+  const nm={t1:"半導体材料",t2:"農業化学品・ライフサイエンス",t3:"機能性材料・エネルギー",t4:"経営・ESG・採用・R&D"};
+  const sumTot=P.reduce((a,p)=>a+p.tot,0);
+  document.getElementById("peertable").innerHTML=`<tr><th>企業</th><th>報道件数</th><th>5社内SOV</th><th>媒体数</th><th>ネットセンチメント</th><th>株式IR比率</th></tr>`+P.map(p=>`<tr class="${p.me?"me":""}"><td>${p.n}</td><td>${fmt(p.tot)}</td><td>${p1(p.tot,sumTot)}%</td><td>${p.out}</td><td>${sign(p.net)}</td><td>${p1(p.ir,p.tot)}%</td></tr>`).join("");
+  const colors=["#00A3C4","#0A2540","#7389AB","#0E9F7E","#B7791F"];
+  document.getElementById("peersov").innerHTML=T.map(k=>{
+    const tot=P.reduce((a,p)=>a+p.t[k],0);
+    const segs=P.map((p,i)=>`<div style="width:${p.t[k]/tot*100}%;background:${colors[i]}" title="${p.n} ${p1(p.t[k],tot)}%">${p.t[k]/tot>0.07?p1(p.t[k],tot)+"%":""}</div>`).join("");
+    return `<div style="margin:12px 0"><div style="font-weight:700;margin-bottom:4px">${nm[k]}（5社計 ${fmt(tot)}件）</div><div class="stack" style="height:34px">${segs}</div></div>`}).join("")+`<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:6px">${P.map((p,i)=>`<span><i style="display:inline-block;width:12px;height:12px;background:${colors[i]};margin-right:5px;vertical-align:-1px"></i>${p.n}</span>`).join("")}</div>`;
+  document.getElementById("peerheat").innerHTML=`<tr><th>企業</th>${T.map(k=>`<th>${nm[k]}</th>`).join("")}</tr>`+P.map(p=>`<tr class="${p.me?"me":""}"><td>${p.n}</td>${T.map(k=>{const v=p.t[k]/p.tot*100;const a=Math.min(1,v/80);return `<td><div class="heat" style="background:rgba(10,37,64,${(0.25+a*0.75).toFixed(2)});padding:4px 0">${v.toFixed(1)}%</div></td>`}).join("")}</tr>`).join("");
+  const sh=k=>{const tot=P.reduce((a,p)=>a+p.t[k],0);return P[0].t[k]/tot*100};
+  document.getElementById("peerread").innerHTML=[
+    `日産化学の報道件数は5社中最少（${p1(P[0].tot,sumTot)}%）です。半導体材料（${sh("t1").toFixed(1)}%）、機能性材料（${sh("t3").toFixed(1)}%）、経営・ESG・採用・R&D（${sh("t4").toFixed(1)}%）の各テーマSOVも5社中で最下位です。`,
+    `農業化学品・ライフサイエンスは${sh("t2").toFixed(1)}%で、東京応化工業を上回る4位です。住友化学（31.8%）と信越化学工業（27.0%）が上位で、12/22のM&A検討報道は追い風になり得ます。`,
+    `報道に占める半導体材料の割合は日産化学が${(P[0].t.t1/P[0].tot*100).toFixed(1)}%で、東京応化工業（79.1%）やJSR（76.1%）に近い水準です。件数の差は、事業の語られ方ではなく<b>露出量そのもの</b>の差です。`,
+    `株式IR比率は日産化学が${p1(P[0].ir,P[0].tot)}%で、信越化学工業（65.9%）と並んで高く、JSR・住友化学・東京応化工業は31〜41%です。<b>投資家向けの露出に偏る点が同業との違い</b>です。`
+  ].map(t=>`<p style="margin:6px 0">${t}</p>`).join("");
+})();
+
+/* ---------- Cards ---------- */
+const CARDS=[
+ {g:"nir",th:"t1",out:"日本経済新聞",dt:"2026/10/07",ti:"日産化学、中国で半導体材料を生産 資本金50億円で子会社設立",u:"https://www.nikkei.com/article/DGXZQOUC077A90X01C26A0000000/",img:"https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO3696228007102026000000-1.jpg?auto=compress&bg=FFFF&crop=focalpoint&fit=crop&fm=jpg&h=630&w=1200&s=f34665101571acdb17278ad6e6e9f190",tx:"江蘇省に反射防止材・多層材の現地供給子会社を設立。輸出規制や高関税に左右されにくい供給体制を狙う内容です。",ft:"潜在リーチ 22.3M（参考）／Xでの共有 10"},
+ {g:"nir",th:"t1",out:"日本経済新聞",dt:"2026/12/03",ti:"日産化学、中国で半導体材料を「地産地消」 30年に量産",u:"https://www.nikkei.com/article/DGXZQOUC118F70R11C26A1000000/",img:"https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO3923157024112026000000-1.jpg?auto=compress&bg=FFFF&crop=focalpoint&fit=crop&fm=jpg&h=630&w=1200&s=ae8f8b2613b4d7e66ba705adaff61df7",tx:"新工場は投資額約100億円規模、2030年ごろの量産を想定。地政学リスクを織り込んだ供給網戦略として報じられました。",ft:"潜在リーチ 21.4M（参考）／Xでの共有 17"},
+ {g:"nir",th:"t2",out:"日本経済新聞",dt:"2026/12/22",ti:"日産化学が農薬事業でM&A検討 海外の販売権取得、100億円規模も",u:"https://www.nikkei.com/article/DGXZQOUB1524N0V11C26A2000000/",img:"https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO4033576015122026000000-1.jpg?auto=compress&bg=FFFF&crop=focalpoint&fit=crop&fm=jpg&fp-x=0.54&fp-y=0.39&h=630&w=1200&s=709e0e1c2cfa72d74fc875a172887c92",tx:"CFOが殺菌剤・殺虫剤の品ぞろえ拡充を示唆。営業利益見通し724億円のうち、農業化学品は4割弱を占める構成と説明されています。",ft:"潜在リーチ 20.6M（参考）／Xでの共有 7"},
+ {g:"nir",th:"t1",out:"Yahoo!ニュース（ニュースイッチ配信）",dt:"2026/11/01",ti:"資本金は約50億円…日産化学、中国に半導体材会社",u:"https://news.yahoo.co.jp/articles/d60e9a8ba00b4c26235f96e65a97aeda985c1350",img:"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261101-00010003-newswitch-000-1-view.jpg?exp=10800",tx:"フォトレジスト用の反射防止材と多層材料を現地で製造・販売する計画。ポータル転載のため潜在リーチは非常に大きく出ます。",ft:"潜在リーチ 125.5M（参考）／Xでの共有 4"},
+ {g:"nir",th:"t4",out:"BtoBプラットフォーム 業界チャネル",dt:"2026/12/09",ti:"CDP水セキュリティにおいて、2年連続で最高評価「Aリスト」に選定",u:"https://b2b-ch.infomart.co.jp/news/detail.page?IMNEWS1=7106241",tx:"環境情報開示の評価に関するリリース配信。サステナビリティ領域の第三者評価を、非株式の露出として活用できる素材です。",ft:"潜在リーチ 121.9K（参考）"},
+ {g:"nir",th:"t4",out:"YouTube 解説チャンネル",dt:"2026/11/30",ti:"【化学】日産化学株式会社（4021）の人的資本開示｜有価証券報告書（2026年3月期）",u:"https://www.youtube.com/watch?v=PaDoRnhwQeE",img:"https://img.youtube.com/vi/PaDoRnhwQeE/hqdefault.jpg",tx:"有価証券報告書の人的資本開示を読み解く動画。挑戦・共創を促す制度への評価と、女性管理職比率など課題の指摘が並びます。",ft:"視聴 38回（推定値）"},
+ {g:"ir",th:"ir",out:"オリコン",dt:"2026/11/09",ti:"日産化学、通期営業益724億円へ上方修正 年間配当220円に増額",u:"https://www.oricon.co.jp/article/3432095/",tx:"中間決算の速報記事。通期の営業利益予想を668億円から724億円へ引き上げ、年間配当予想を212円から220円へ増額しました。",ft:"潜在リーチ 40.1M（参考）"},
+ {g:"ir",th:"ir",out:"日本経済新聞",dt:"2026/11/09",ti:"日産化学の純利益上振れ 27年3月期7%増、半導体材料が想定超え",u:"https://www.nikkei.com/article/DGXZQOUB090PM0Z01C26A1000000/",tx:"半導体材料が想定を上回ったことを上振れの主因と報道。AI半導体関連の成長ストーリーを裏付ける記事です。",ft:"潜在リーチ 21.4M（参考）／Xでの共有 3"},
+ {g:"ir",th:"ir",out:"Yahoo!ファイナンス（DZH）",dt:"2026/11/10",ti:"日産化－反落 通期営業益を上方修正 コンセンサス下回る 上期は16％増",u:"https://finance.yahoo.co.jp/news/detail/8dde3196f3ccdd0b9564fd8226dfd18c5354ea66",tx:"上方修正にもかかわらず市場予想を下回ったと伝え、株価は反落。決算後の期待値調整が論点でした。",ft:"潜在リーチ 10.1M（参考）"},
+ {g:"ir",th:"ir",out:"Yahoo!ファイナンス",dt:"2026/09/28",ti:"【アナリスト評価】日産化学、レーティング中立を据置き、目標株価9,400円に引上げ（米系大手証券）",u:"https://finance.yahoo.co.jp/news/detail/62fdc9626f7ea5d7ac9e5fb092bc6cb96ff8524f",tx:"期初は目標株価の引上げが続きました。10/6には日系中堅証券が強気継続で10,000円へ引上げています。",ft:"潜在リーチ 10.7M（参考）"},
+ {g:"ir",th:"ir",out:"Yahoo!ファイナンス",dt:"2026/12/04",ti:"【アナリスト評価】日産化学、レーティング中立を据置き、目標株価7,200円に引下げ（米系大手証券）",u:"https://finance.yahoo.co.jp/news/detail/8c335305d4ad38a611dfeafd06258731b7d19f1b",tx:"同じ米系大手証券が9月の9,400円から7,200円へ改定。Q3決算前の論点整理が必要な動きです。",ft:"潜在リーチ 10.1M（参考）"},
+ {g:"ir",th:"ir",out:"Yahoo!ファイナンス",dt:"2026/10/07",ti:"本日の【上場来高値更新】 日産化、住友ベなど33銘柄",u:"https://finance.yahoo.co.jp/news/detail/cc4ecf52a49398cdf708711e4c6cf56759207f4d",tx:"中国子会社設立の発表と同じ日に、上場来高値の銘柄として掲載されました。",ft:"潜在リーチ 10.2M（参考）"},
+ {g:"sns",th:"rk",out:"X｜一般ユーザー",dt:"2026/12/05",ti:"中国新工場と技術流出・地政学リスクを論じる投稿のリポスト",u:"https://x.com/azuki_takasaki/status/2129180775325003870",tx:"約100億円の中国投資を、過去の技術流出事例や輸出規制に結びつけて問う長文投稿。12/5に同一投稿のリポストが約260件広がりました。",ft:"このリポストの潜在リーチ 15.2K／拡散の中心はリポスト"},
+ {g:"sns",th:"t1",out:"X｜一般ユーザー",dt:"2026/11/28",ti:"対中輸出規制で注視したい日本株のリスト（日産化学は反射防止膜で言及）",u:"https://x.com/semicon_eng1/status/2126692866852303293",tx:"露光装置の対中規制が材料メーカーへ波及する可能性を整理。日産化学は反射防止膜の供給企業として挙がっています。",ft:"エンゲージメント 236／閲覧 12,938"},
+ {g:"sns",th:"ir",out:"X｜一般ユーザー",dt:"2026/10/14",ti:"先週の化学株の騰落メモ（日産化学 +8.32%）",u:"https://x.com/nikkei_4451/status/2110179072953434356",tx:"化学株の週間騰落を一覧にした投稿。半導体関連の化学株としてまとめて扱われています。",ft:"エンゲージメント 478／閲覧 75,064"},
+ {g:"sns",th:"ir",out:"X｜一般ユーザー",dt:"2026/11/29",ti:"長期保有向け高配当株ランキング（日産化学は配当利回り3.35%）",u:"https://x.com/sorave55/status/2126959151318532186",tx:"Yahoo!ファイナンスの条件に基づく高配当株の一覧。個人投資家層での文脈を示す投稿です。",ft:"エンゲージメント 453／閲覧 74,283"},
+ {g:"sns",th:"ir",out:"X｜一般ユーザー",dt:"2026/12/22",ti:"営業利益率ランキング（日産化学 22.8%）",u:"https://x.com/toushi_kenshou/status/2135480502656061941",tx:"時価総額1,000億円以上の企業を5年平均の営業利益率で並べた投稿。日産化学は72位と紹介されています。",ft:"エンゲージメント 620／閲覧 142,237"},
+ {g:"sns",th:"rk",out:"X｜一般ユーザー",dt:"2026/10/24",ti:"農薬の安全性を巡る動画への反応（農薬事業の公式アカウントへメンション）",u:"https://x.com/uimontyo/status/2113831097457168588",tx:"農薬を巡る動画を批判し、同社の農薬事業アカウントに言及した投稿。農薬の安全性を巡る言説の動向として注視対象です。",ft:"エンゲージメント 301／閲覧 3,045"}
+];
+const TL={t1:["半導体材料","t1"],t2:["農業化学品","t2"],t3:["機能性材料","t3"],t4:["経営・ESG・採用","t4"],ir:["株式・IR","ir"],rk:["要注視","rk"]};
+function renderCards(f){
+  document.getElementById("cards").innerHTML=CARDS.filter(c=>f==="all"||c.g===f).map(c=>{
+    const b=TL[c.th];
+    const img=c.img?`<img src="${c.img}" loading="lazy" alt="" onerror="this.style.display='none'">`:"";
+    return `<article class="card"><div class="th">${img||"画像なし"}</div><div class="bd"><div class="mt"><span class="badge ${b[1]}">${b[0]}</span>　${esc(c.out)}｜${c.dt}</div><h4><a href="${c.u}" target="_blank" rel="noopener">${esc(c.ti)}</a></h4><p>${esc(c.tx)}</p><div class="ft">${esc(c.ft)}</div></div></article>`}).join("");
+}
+renderCards("all");
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest(".fbtn");if(!b)return;document.querySelectorAll(".fbtn").forEach(x=>x.setAttribute("aria-pressed",x===b));renderCards(b.dataset.f)});
+document.getElementById("tradelist").innerHTML=[
+ ["10/29","日刊工業新聞：日産化学、中国に半導体材会社"],
+ ["10/02","再生医療特集：期待の「細胞吸脱着材」上市へ"],
+ ["10/15〜16","会長インタビュー（上）どん底から成長の礎築く／（下）高収益もまだ一流に非ず"],
+ ["11/09","農薬特集：新規水稲用除草剤に期待"],
+ ["11/11","台湾特集：現地法人が不可欠性の高い製品を供給"],
+ ["12/07","SDGs特集：ビオパークで地域交流を深める"],
+ ["12/18","免疫療法向けに細胞を保持する培養バッグ"],
+ ["12/21","創立90周年記念特集 第3部：半導体材料・農業化学品"],
+ ["12/11","日本格付研究所：長期発行体格付AA-／安定的を据置き"]
+].map(a=>`<li><b>${a[0]}</b>　${a[1]}</li>`).join("");
+
+/* ---------- Q1 actions & prompts ---------- */
+document.getElementById("acts").innerHTML=[
+ ["決算説明会\n（Q3決算）","投資家向けの“二本柱”を明確にする",[
+   "冒頭で半導体材料の伸びと、農業化学品のM&A方針（12/22報道）を並べて示し、半導体一本足という見方を和らげる。",
+   "目標株価の改定が割れた局面（9,400円→7,200円の改定など）を踏まえ、アナリスト向けの想定問答に、中国新工場の投資回収と地政学リスクの考え方を加える。",
+   "上方修正でも市場予想を下回って反落した11/10の反応を教訓に、決算当日の見出し案を事前に用意する。"]],
+ ["評判リスク対応\n（技術流出論）","12/5型の拡散に備える",[
+   "中国新工場に関する公式FAQ（技術保護、供給網、リスク管理の考え方）を整え、問い合わせ窓口に共有する。",
+   "同様の論点を含む投稿を週次でモニタリングし、拡散が起きた日の一次情報（日経12/3の記事内容）を社内で共有する。",
+   "統合報告書の更新時に、地政学リスクのガバナンス記述を整理する。"]],
+ ["半導体関連\n展示会・技術PR","非株式の露出を増やす",[
+   "反射防止材・多層材料の技術説明を、専門紙・技術メディア向けの記事素材に変換する。目標の仮置き：非株式比率を24%から30%へ。",
+   "半導体材料の報道SOVは5社中最下位（6.9%）のため、展示会の出展情報と技術トピックを、会期前に専門媒体へ事前配信する。",
+   "対中規制の議論で挙がる『反射防止膜』の位置づけを、事実ベースで説明できる資料にまとめる。"]],
+ ["新卒採用広報","採用・ESGの評価を接点に変える",[
+   "CDP水セキュリティAリスト（12/9）や人的資本の取り組み（10％Challenge等）を、採用サイトと説明会資料に反映する。",
+   "就活まとめ系ページに載る年収・待遇情報の正確性を確認し、公式情報へ誘導する導線を用意する。",
+   "経営・ESG・採用テーマはネットセンチメント+10.5と良好。ポジティブな評価を採用広報の素材に使う。"]]
+].map(a=>`<div class="act"><div class="h">${a[0].replace(/\n/g,"<br>")}</div><div><b>${a[1]}</b><ul>${a[2].map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`).join("");
+
+const PR=[
+ ["① 技術流出論の週次モニタリング","日産化学（4021）の中国・江蘇省の半導体材料工場に関する報道とSNS上の言説を、直近30日で抽出してください。同音異義の日産自動車は除外してください。論点（技術流出、輸出規制、採算性、供給網）ごとに、件数・センチメント・拡散のきっかけとなった投稿を整理し、IR広報向けの想定問答案を作成してください。個人名は一般ユーザーと匿名化してください。"],
+ ["② 決算説明会前のアナリスト論点整理","日産化学（4021）に関するアナリスト評価（レーティング・目標株価）と決算報道を、直近90日で時系列に整理してください。目標株価が上がった局面と下がった局面の見出しを並べ、論点（半導体材料の成長、為替、農薬の補強）を3つに集約し、次回決算説明会で先回りして説明すべき項目を提案してください。"],
+ ["③ 技術ブランドSOVの競合比較","信越化学工業、東京応化工業、住友化学、JSRと日産化学の、半導体材料・農業化学品・機能性材料・経営ESGの4テーマについて、ニュース媒体の報道SOVを直近90日で比較してください。日産化学の非株式報道を増やすために、どの専門媒体・どの話題を狙うべきかを、根拠の記事とともに提案してください。"]
+];
+document.getElementById("prompts").innerHTML=PR.map((p,i)=>`<div class="box"><h3>${p[0]}</h3><div class="prompt" id="pr${i}">${esc(p[1])}</div><button class="copy" data-c="pr${i}">プロンプトをコピー</button></div>`).join("");
+document.getElementById("prompts").addEventListener("click",e=>{
+  const b=e.target.closest(".copy"); if(!b) return;
+  const el=document.getElementById(b.dataset.c), t=el.textContent;
+  const done=()=>{b.textContent="コピーしました";setTimeout(()=>b.textContent="プロンプトをコピー",1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>{sel(el);})}else{sel(el)}
+  function sel(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");done()}catch(_){b.textContent="テキストを選択しました"}}
+});
+
+/* ---------- Method ---------- */
+document.getElementById("funnel").innerHTML=[
+ ["広い検索（全言語・全地域）","19,092件"],
+ ["社名限定の検索（全言語・全地域）","6,518件"],
+ ["日本 × 日本語","4,368件"],
+ ["日産自動車等のノイズを除外（最終）","4,054件"]
+].map(a=>`<div><span>${a[0]}</span><span>${a[1]}</span></div>`).join("");
+document.getElementById("defs").innerHTML=[
+ ["① 半導体材料","半導体、EUV、先端パッケージ、反射防止、OptiStack、リソグラフィ、フォトレジスト、スノーテックス、研磨剤、AI半導体、ロジック、NAND、HBM"],
+ ["② 農業化学品","農薬、農業化学品、フルララネル、動物用医薬品、除草剤、殺虫剤、殺菌剤、ラウンドアップ、ライメイ、グレーシア、アルテア、ヘルスケア、創薬、医薬品原薬、ライフサイエンス"],
+ ["③ 機能性材料","ディスプレイ、液晶、サンエバー、ポリイミド、配向材、機能性材料、無機コロイド、次世代エネルギー、リチウム、蓄電、水素、ペロブスカイト"],
+ ["④ 経営・採用・R&D","サステナビリティ、採用、新卒、人的資本、研究開発、中期経営計画、Vista2027、統合報告書、ESG、脱炭素、カーボン、ガバナンス、取締役、健康経営、女性活躍"]
+].map(a=>`<p style="margin:5px 0"><b>${a[0]}</b>：${a[1]}</p>`).join("");
+
+/* ---------- tabs ---------- */
+document.querySelector(".tabs").addEventListener("click",e=>{
+  const b=e.target.closest(".tab"); if(!b) return;
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t===b));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===b.dataset.p));
+  window.scrollTo({top:document.querySelector(".tabbar").offsetTop-1});
+});
+
+/* ---------- popover ---------- */
+const pop=document.getElementById("pop");
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".info");
+  if(!b){ if(!e.target.closest("#pop")) pop.style.display="none"; return; }
+  const d=INFO[b.dataset.k]; if(!d) return;
+  pop.innerHTML="<b>"+d[0]+"</b>"+d[1]; pop.style.display="block";
+  const r=b.getBoundingClientRect(), pw=Math.min(360,innerWidth-24);
+  pop.style.maxWidth=pw+"px";
+  let left=r.left+scrollX-pw+r.width; left=Math.max(12,Math.min(left,innerWidth-pw-12+scrollX));
+  pop.style.left=left+"px"; pop.style.top=(r.bottom+scrollY+8)+"px";
+  e.stopPropagation();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")pop.style.display="none"});
 </script>
 </body>
 </html>

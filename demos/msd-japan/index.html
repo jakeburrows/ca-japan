@@ -1,618 +1,465 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>MSD株式会社 | メディア＆ソーシャル動向レポート（Meltwater MCP）</title>
+<meta charset="utf-8">
+<title>MSD Japan メディア・会話分析レポート｜2026年9月25日〜12月24日</title>
+<meta name="claude:search" content="MSD株式会社の広報部門向けに、直近90日（2026年9月25日〜12月24日、日本・日本語）のメディア分析をまとめたレポート。疾患領域・会話テーマ別の発言シェア、親会社上場に伴う株式・IR起点報道と非株式報道の比率、競合外資系製薬とのテーマ別報道比較、注目記事・投稿カード、2027年Q1の広報アクション案をタブで確認できる。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <style>
-:root {
-  --brand: #00857C;
-  --brand-deep: #004D47;
-  --accent: #2BB6A8;
-  --soft: #EDF8F7;
-  --tint: #D4EFEC;
-  --ink: #0F172A;
-  --muted: #475569;
-  --line: #E2E8F0;
-  --bg: #F8FAFC;
-  --card: #FFFFFF;
-  --pos: #15803D;
-  --pos-bg: #DCFCE7;
-  --neu: #475569;
-  --neu-bg: #F1F5F9;
-  --neg: #B91C1C;
-  --neg-bg: #FEE2E2;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-.topbar {
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  backdrop-filter: blur(8px);
-}
-.topbar-in {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 64px;
-  gap: 12px;
-  padding: 10px 0;
-}
-.co-brand { display: flex; align-items: center; gap: 12px; }
-.co-dot {
-  width: 12px; height: 34px; border-radius: 6px;
-  background: linear-gradient(180deg, var(--brand), var(--accent));
-  flex-shrink: 0;
-}
-.co-ja { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
-.co-en { font-size: 11.5px; color: var(--muted); font-weight: 500; }
-.top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.sample-badge {
-  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-  background: var(--soft); color: var(--brand); border: 1px solid var(--tint);
-}
-.mw-mark {
-  font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: #111827;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.mw-mark::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%; background: #28BBBB; display: inline-block;
-}
-.hero {
-  background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand) 68%, var(--accent) 140%);
-  color: #FFFFFF;
-  padding: 34px 0 38px;
-}
-.hero-meta {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px;
-}
-.hero-pill {
-  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
-  padding: 3px 10px; border-radius: 999px; color: #FFFFFF; font-weight: 600;
-}
-.hero h1 {
-  font-size: clamp(22px, 3.2vw, 31px); font-weight: 800; line-height: 1.3; margin-bottom: 10px; letter-spacing: -0.02em;
-}
-.hero-sub {
-  font-size: 14.5px; color: rgba(255,255,255,0.9); max-width: 780px;
-}
-.kpi-section { margin-top: -22px; position: relative; z-index: 10; }
-.section-eyebrow {
-  font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--brand);
-  text-transform: uppercase; margin-bottom: 10px;
-}
-.kpi-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-}
-.kpi-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 18px 18px 16px; box-shadow: 0 6px 20px rgba(15,23,42,0.05);
-  position: relative;
-}
-.kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
-.kpi-label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-.info-btn {
-  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line);
-  background: var(--soft); color: var(--brand); font-size: 12px; font-weight: 800;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  transition: all 0.15s ease; flex-shrink: 0;
-}
-.info-btn:hover, .info-btn[aria-expanded="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
-.kpi-val { font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; }
-.kpi-val small { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 3px; }
-.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
-.popover {
-  display: none; position: absolute; left: 12px; right: 12px; top: 44px; z-index: 40;
-  background: #0F172A; color: #F8FAFC; border-radius: 10px; padding: 12px 13px;
-  font-size: 11.8px; line-height: 1.55; box-shadow: 0 12px 28px rgba(15,23,42,0.28);
-}
-.popover.open { display: block; }
-.popover strong { color: #7DD3FC; display: block; margin-bottom: 3px; }
-.pop-close {
-  position: absolute; top: 6px; right: 8px; background: none; border: none;
-  color: #94A3B8; font-size: 14px; cursor: pointer;
-}
-.tabs-wrap { margin-top: 26px; }
-.tab-bar {
-  display: flex; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 0; overflow-x: auto;
-}
-.tab-btn {
-  appearance: none; border: none; background: transparent; cursor: pointer;
-  padding: 12px 18px; font-size: 14px; font-weight: 700; color: var(--muted);
-  border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
-  transition: color 0.15s, border-color 0.15s;
-}
-.tab-btn:hover { color: var(--ink); }
-.tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); }
-.tab-panel { display: none; padding: 24px 0 40px; }
-.tab-panel.active { display: block; }
-.grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
-.card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 20px 22px; box-shadow: 0 2px 10px rgba(15,23,42,0.03);
-}
-.card + .card { margin-top: 18px; }
-.card-title {
-  font-size: 15.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-}
-.card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
-.chart-box { position: relative; }
-.trend-svg { width: 100%; height: auto; display: block; }
-.chart-tip {
-  position: absolute; pointer-events: none; background: #0F172A; color: #fff;
-  font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 6px;
-  opacity: 0; transition: opacity 0.12s; transform: translate(-50%, -120%); white-space: nowrap;
-}
-.sent-bar {
-  display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 10px 0 10px;
-}
-.sent-pos { background: #16A34A; }
-.sent-neu { background: #94A3B8; }
-.sent-neg { background: #DC2626; }
-.sent-legend {
-  display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted);
-}
-.sent-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.bar-row { margin-bottom: 11px; }
-.bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; gap: 8px; }
-.bar-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bar-val { font-weight: 700; color: var(--muted); flex-shrink: 0; }
-.bar-track { height: 8px; background: #F1F5F9; border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; background: var(--brand); border-radius: 999px; }
-.bar-fill.accent { background: var(--accent); }
-.takeaways { list-style: none; display: grid; gap: 10px; margin-top: 8px; }
-.takeaways li {
-  background: var(--soft); border-left: 4px solid var(--brand);
-  padding: 11px 14px; border-radius: 0 10px 10px 0; font-size: 13.5px; color: var(--ink);
-}
-.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-.chip {
-  background: var(--soft); color: var(--brand-deep); border: 1px solid var(--tint);
-  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-}
-.chip small { opacity: 0.72; margin-left: 3px; }
-.ev-toggle {
-  margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
-  background: var(--brand); color: #FFFFFF; border: none; border-radius: 10px;
-  padding: 10px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-  transition: opacity 0.15s;
-}
-.ev-toggle:hover { opacity: 0.92; }
-.ev-drawer { display: none; margin-top: 16px; }
-.ev-drawer.open { display: block; }
-.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-.ev-card {
-  border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; background: #FFFFFF;
-  display: flex; flex-direction: column; gap: 7px;
-}
-.ev-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
-.ev-src { font-weight: 700; color: var(--brand); }
-.ev-date { color: var(--muted); }
-.pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: auto; }
-.pill.pos { background: var(--pos-bg); color: var(--pos); }
-.pill.neu { background: var(--neu-bg); color: var(--neu); }
-.pill.neg { background: var(--neg-bg); color: var(--neg); }
-.ev-title { font-size: 13.5px; font-weight: 700; line-height: 1.45; color: var(--ink); }
-.ev-excerpt { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
-.ev-link { font-size: 12px; font-weight: 700; color: var(--brand); text-decoration: none; margin-top: auto; }
-.ev-link:hover { text-decoration: underline; }
-.mcp-grid { display: grid; gap: 12px; margin-top: 10px; }
-.mcp-card {
-  display: flex; gap: 14px; align-items: flex-start;
-  background: var(--soft); border: 1px solid var(--tint); border-radius: 12px; padding: 15px 16px;
-}
-.mcp-num {
-  width: 34px; height: 34px; border-radius: 10px; background: var(--brand); color: #fff;
-  font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.mcp-body { flex: 1; }
-.mcp-q { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
-.copy-btn {
-  background: #FFFFFF; color: var(--brand); border: 1px solid var(--brand);
-  border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
-}
-.copy-btn:hover { background: var(--brand); color: #FFFFFF; }
-.watch-list { padding-left: 20px; display: grid; gap: 8px; font-size: 13.8px; color: var(--ink); margin-top: 8px; }
-.method-box {
-  background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
-  font-size: 12.5px; color: var(--muted); margin-top: 14px;
-}
-.method-box code {
-  display: block; margin-top: 6px; padding: 8px 10px; background: #FFFFFF;
-  border: 1px solid var(--line); border-radius: 8px; color: var(--ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; word-break: break-all;
-}
-footer {
-  border-top: 1px solid var(--line); background: #FFFFFF; padding: 20px 0;
-  font-size: 12px; color: var(--muted);
-}
-.foot-in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 860px) {
-  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  .grid-2 { grid-template-columns: 1fr; }
-}
-@media (max-width: 520px) {
-  .kpi-grid { grid-template-columns: 1fr; }
-  .topbar-in { flex-direction: column; align-items: flex-start; }
-}
-</style>
-<style>
-  .hero-pill-dept { background: rgba(255,255,255,0.24); font-weight: 800; }
-  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
-  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
-  .dept-name { font-size: 0.9rem; font-weight: 800; color: var(--brand-deep); margin-bottom: 6px; }
-  .dept-text { margin: 0; font-size: 13px; color: #334155; line-height: 1.65; }
-  .dept-tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--brand-deep); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 8px; }
-  .note-small { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
-  .chip-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-  @media (max-width: 860px) { .dept-grid { grid-template-columns: 1fr; } }
+:root{--bg:#ffffff;--surface:#ffffff;--soft:#f3f8f8;--ink:#17262b;--muted:#566a71;--line:#dfe8ea;--teal:#00857C;--teal-ink:#006a63;--teal-soft:#e4f3f2;--neg:#b42318;--pos:#00857C;--neu:#7b8d93;--grid:#e6eded;--shadow:none;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a1d;--surface:#122328;--soft:#152a2f;--ink:#e7f0f1;--muted:#9fb3b8;--line:#25393f;--teal:#2bb7ac;--teal-ink:#6fd8cf;--teal-soft:#123532;--neg:#ff8a7a;--pos:#2bb7ac;--neu:#8fa3a9;--grid:#203338}}
+:root[data-theme="dark"]{--bg:#0d1a1d;--surface:#122328;--soft:#152a2f;--ink:#e7f0f1;--muted:#9fb3b8;--line:#25393f;--teal:#2bb7ac;--teal-ink:#6fd8cf;--teal-soft:#123532;--neg:#ff8a7a;--pos:#2bb7ac;--neu:#8fa3a9;--grid:#203338}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px);height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.hero{border-bottom:1px solid var(--line);padding:28px 0 22px}
+.eyebrow{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--teal-ink);font-weight:700;letter-spacing:.04em}
+.eyebrow i{display:inline-block;width:28px;height:4px;background:var(--teal);border-radius:2px}
+h1{font-size:26px;line-height:1.4;margin:10px 0 6px;letter-spacing:.01em}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.draft{display:inline-block;margin-top:12px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;color:var(--muted);background:var(--soft)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:0 0 auto;border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:14px 14px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--teal-ink);border-bottom-color:var(--teal)}
+nav.tabs button:focus-visible,.info:focus-visible,.chip:focus-visible,.copy:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+main{padding:26px 0 56px}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:19px;margin:0 0 6px}
+h3{font-size:15px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 18px;font-size:13.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin:0 0 22px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px;background:var(--surface)}
+.kl{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.kv{font-size:26px;font-weight:700;line-height:1.3;margin-top:2px;letter-spacing:.01em}
+.kv small{font-size:13px;font-weight:600;color:var(--muted);margin-left:2px}
+.ks{font-size:11.5px;color:var(--muted);line-height:1.5}
+.neg{color:var(--neg)}.pos{color:var(--pos)}.neu{color:var(--neu)}
+.info{border:1px solid var(--line);background:var(--soft);color:var(--teal-ink);width:19px;height:19px;border-radius:50%;font-size:11px;line-height:1;padding:0;cursor:pointer;flex:0 0 auto}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 18px;background:var(--surface)}
+.box h3{display:flex;align-items:center;gap:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}h1{font-size:22px}}
+svg{width:100%;height:auto;display:block;overflow:visible}
+svg .grid{stroke:var(--grid);stroke-width:1}
+svg .ax{fill:var(--muted);font-size:10px}
+svg .vl{fill:var(--ink);font-size:10.5px;font-weight:600}
+svg .lb{fill:var(--ink);font-size:11.5px}
+svg .wh{fill:#fff;font-size:10.5px;font-weight:700}
+.note{font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+.findings{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.findings li{border-left:3px solid var(--teal);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.tag.m{background:var(--teal);color:#fff}.tag.i{background:transparent;color:var(--muted);border:1px solid var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:11.5px;white-space:nowrap}
+.tw{overflow-x:auto}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px;padding:5px 13px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+a.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;background:var(--surface)}
+a.card:hover{border-color:var(--teal)}
+.thumb{position:relative;aspect-ratio:1200/630;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;color:var(--teal-ink);font-size:12px;font-weight:700;padding:8px;text-align:center}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta{font-size:11.5px;color:var(--muted)}
+.cb h4{margin:0;font-size:13.5px;line-height:1.55}
+.cb p{margin:0;font-size:12px;color:var(--muted);line-height:1.6}
+.stats{margin-top:auto;font-size:11.5px;color:var(--teal-ink);font-weight:600;padding-top:4px}
+.thbadge{position:absolute;left:8px;top:8px;z-index:1;font-size:10.5px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:1px 8px;border-radius:999px}
+.acts{display:grid;gap:12px}
+.act{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.act b.n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;align-items:center;justify-content:center;font-size:12px;margin-right:8px}
+.act h4{margin:0 0 4px;font-size:14px}
+.act p{margin:3px 0;font-size:12.5px;color:var(--muted)}
+.act p strong{color:var(--ink)}
+pre.prompt{white-space:pre-wrap;word-break:break-word;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px;font:12.5px/1.7 inherit;margin:8px 0}
+.copy{border:1px solid var(--teal);color:var(--teal-ink);background:transparent;border-radius:6px;font:inherit;font-size:12px;padding:3px 12px;cursor:pointer}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px;background:var(--surface)}
+summary{cursor:pointer;font-weight:600}
+details p,details li{font-size:12.5px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:11.5px;color:var(--muted)}
+.pop{position:absolute;z-index:50;width:min(330px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--teal);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.7;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.pop b{display:block;margin-bottom:4px;color:var(--teal-ink)}
+.pop p{margin:0}
+@media print{nav.tabs{display:none}.panel{display:block!important;page-break-inside:avoid}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <div class="co-brand">
-      <div class="co-dot"></div>
-      <div>
-        <div class="co-ja">MSD株式会社</div>
-        <div class="co-en">MSD K.K.</div>
-      </div>
-    </div>
-    <div class="top-right">
-      <span class="sample-badge">サンプル</span>
-      <span class="mw-mark">Meltwater</span>
-    </div>
-  </div>
-</header>
+<header class="hero"><div class="wrap">
+<div class="eyebrow"><i></i>MSD株式会社 広報部門向け｜Meltwater 特別分析</div>
+<h1>MSD Japan メディア・会話分析レポート</h1>
+<p class="sub">対象期間：2026年9月25日〜12月24日（JST・最終日は部分日）／日本・日本語／ニュース・放送・SNS等を横断。疾患領域・会話テーマ別に分析しています。</p>
+<span class="draft">社内レビュー前ドラフト：外部共有の前に担当者による事実確認・薬機法／プロモーションコード観点の確認をお願いします</span>
+</div></header>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-meta">
-      <span class="hero-pill hero-pill-dept">製薬・ライフサイエンス｜コーポレートコミュニケーション／メディカルアフェアーズ・マーケットアクセス／リスク管理・コンプライアンス部門向け</span>
-      <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（90日間）</span>
-      <span class="hero-pill">対象市場：日本市場（JP）</span>
-    </div>
-    <h1>MSD株式会社様<br>直近90日間 メディア・SNS動向インサイト</h1>
-    <p class="hero-sub">Meltwaterのリアルタイムデータ（MCP連携）をもとに、MSD株式会社様に関する国内ニュース報道・SNS発話トレンド、論調構成、およびコーポレートコミュニケーション／メディカルアフェアーズ・マーケットアクセス／リスク管理・コンプライアンスに向けた2027年Q1の活用テーマをまとめました。</p>
-  </div>
+<nav class="tabs" aria-label="レポートの章"><div class="wrap" role="tablist">
+<button role="tab" data-tab="summary" aria-selected="true">① サマリー</button>
+<button role="tab" data-tab="themes" aria-selected="false">② 会話テーマ別SOV</button>
+<button role="tab" data-tab="ir" aria-selected="false">③ 親会社上場：報道構造</button>
+<button role="tab" data-tab="compete" aria-selected="false">④ 競合テーマ比較</button>
+<button role="tab" data-tab="cards" aria-selected="false">⑤ 注目記事・投稿</button>
+<button role="tab" data-tab="actions" aria-selected="false">⑥ Q1アクション・プロンプト</button>
+</div></nav>
+
+<main><div class="wrap">
+
+<!-- ① SUMMARY -->
+<section class="panel on" id="p-summary">
+<h2>エグゼクティブサマリー</h2>
+<p class="lead">社名・主力製品の言及から、住宅PR・BJD／ガンプラ・ドラマ・「MSDマニュアル」引用などの同音異義ノイズを除外した、実測値のみで構成しています。</p>
+<div class="kpis">
+<div class="kpi"><div class="kl">総メンション<button class="info" data-k="mentions" aria-label="算出式">ⓘ</button></div><div class="kv">12,534</div><div class="ks">投稿者 約4,830／媒体 約215</div></div>
+<div class="kpi"><div class="kl">推定リーチ（延べ）<button class="info" data-k="reach" aria-label="算出式">ⓘ</button></div><div class="kv">119.4<small>億</small></div><div class="ks">11,937,688,195（ポテンシャル値）</div></div>
+<div class="kpi"><div class="kl">エンゲージメント<button class="info" data-k="eng" aria-label="算出式">ⓘ</button></div><div class="kv">89,974</div><div class="ks">うちワクチン関連 61.0%</div></div>
+<div class="kpi"><div class="kl">ネットセンチメント<button class="info" data-k="net" aria-label="算出式">ⓘ</button></div><div class="kv neg">−28.1</div><div class="ks">中立61.7%／否定33.2%／肯定5.1%</div></div>
+<div class="kpi"><div class="kl">伝統メディア記事<button class="info" data-k="news" aria-label="算出式">ⓘ</button></div><div class="kv">1,755<small>件</small></div><div class="ks">ニュース・放送｜Net +1.9</div></div>
+<div class="kpi"><div class="kl">株式・IR起点の比率<button class="info" data-k="ir" aria-label="算出式">ⓘ</button></div><div class="kv">45.6<small>%</small></div><div class="ks">伝統メディア内 801件</div></div>
+</div>
+
+<div class="grid2">
+<div class="box"><h3>週次メンション数<button class="info" data-k="weekly" aria-label="算出式">ⓘ</button></h3><div id="c-weekly"></div><p class="note">月曜起点の週。初週（9/25〜）と最終週（12/21〜24）は部分週のため薄色で表示しています。</p></div>
+<div class="box"><h3>週次ネットセンチメント<button class="info" data-k="netweekly" aria-label="算出式">ⓘ</button></h3><div id="c-net"></div><p class="note">自動センチメントに基づく指標です。負の値が大きいほど否定的な言及が優勢です。</p></div>
+</div>
+
+<div class="box"><h3>5つの発見</h3>
+<ul class="findings">
+<li><span class="tag m">実測</span><b>会話の6割はワクチン領域。</b>ワクチン・予防医療が7,556件（60.3%）でエンゲージメントの61.0%を占め、ネット−44.1。全体の−28.1はこのテーマが押し下げており、オンコロジーは−1.0、R&amp;D・提携は−6.2、企業ブランドは+4.3でした。</li>
+<li><span class="tag m">実測</span><b>ピークは11月第1週（1,520件・ネット−49.8）。</b>HPVワクチンの男性接種を巡る動きと、シルガード9の適応追加に関する言及が重なった週です。10月第3週（10/12週）もネット−45.2と大きく低下しました。</li>
+<li><span class="tag m">実測</span><b>伝統メディアは中立〜好意的、ただし45.6%は株式・IR起点。</b>ニュース・放送1,755件のネットは+1.9。株価・決算・M&amp;A・提携発表が起点の記事が801件、非株式が916件（52.2%）です。ペプチドリームの契約拡大関連だけで85件ありました。</li>
+<li><span class="tag m">実測</span><b>競合比較ではワクチンが強み、オンコロジーとR&amp;Dが課題。</b>4社比のワクチン報道SOVは37.1%（ファイザー44.2%に次ぐ2位）。一方、オンコロジー16.8%・R&amp;D・提携8.8%はいずれも4社中最下位でした。</li>
+<li><span class="tag i">解釈</span><b>企業ブランド報道は小さいが最も安定。</b>D&amp;I Award 6年連続・PRIDE指標ゴールド8年連続は、シェアこそ4.6%ながらネット+4.3。Q1の採用期に向けて露出を重ねる価値があります。</li>
+</ul></div>
 </section>
 
-<main class="wrap">
-  <section class="kpi-section" aria-label="要点KPI">
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点① ニュース報道件数</span>
-          <button type="button" class="info-btn" data-pop="pop1" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="media">716<small>件</small></div>
-        <div class="kpi-sub">全体の18.9% ・ 最大 2026/11/30週（96件）</div>
-        <div class="popover" id="pop1">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ニュース報道件数）</strong>
-          2026/09/25〜2026/12/24（JST）の90日間に、Meltwaterの日本国内ニュース・放送・RSS・ブログ等（メディア区分）で検索条件に一致した記事件数（doc count）＝716件。週次バケット14週の合計（716件）と一致。全体比＝716 ÷ 3,789 × 100 ＝ 18.9%。
-        </div>
-      </div>
+<!-- ② THEMES -->
+<section class="panel" id="p-themes">
+<h2>疾患領域・会話テーマ別 SOV</h2>
+<p class="lead">全メンション12,534件を、優先順位（企業ブランド → ワクチン → オンコロジー → R&amp;D）で排他的に割り当てています。ソースタイプ別ではなく、「何について語られているか」で切り分けています。</p>
+<div class="grid2">
+<div class="box"><h3>テーマ別メンション構成比<button class="info" data-k="themeSOV" aria-label="算出式">ⓘ</button></h3><div id="c-themes"></div></div>
+<div class="box"><h3>テーマ別ネットセンチメント<button class="info" data-k="themeNet" aria-label="算出式">ⓘ</button></h3><div id="c-themenet"></div><p class="note">肯定−否定の差（−100〜+100）。未分類は算出していません。</p></div>
+</div>
+<div class="box"><h3>テーマ別の実測値</h3><div class="tw"><table id="t-themes"></table></div>
+<p class="note">推定リーチはテーマ間で重複しない排他割当の延べ値です。エンゲージメントとリーチは別指標のため合算していません。</p></div>
 
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点② ソーシャル言及件数</span>
-          <button type="button" class="info-btn" data-pop="pop2" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="social">3,073<small>件</small></div>
-        <div class="kpi-sub">全体の81.1% ・ 主力 X (旧Twitter)（95.2%）</div>
-        <div class="popover" id="pop2">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ソーシャル言及件数）</strong>
-          同90日間に、日本国内の主要SNS（X・Instagram・YouTube・TikTok・ブログ・掲示板/Q&amp;A等）で検索条件に一致した公開投稿件数＝3,073件。週次バケット14週の合計（3,073件）と一致。主力プラットフォーム比率＝2,925 ÷ 3,073 × 100 ＝ 95.2%。
-        </div>
-      </div>
+<div class="box"><h3>入口別の構成（重複あり）<button class="info" data-k="entry" aria-label="算出式">ⓘ</button></h3><div class="tw"><table>
+<tr><th>入口</th><th>メンション</th><th>エンゲージメント</th><th>ネット</th></tr>
+<tr><td>シルガード／ガーダシル言及</td><td>5,805</td><td>43,286</td><td class="neg">−52.1</td></tr>
+<tr><td>社名明記（MSD株式会社・米メルク等）</td><td>3,401</td><td>15,525</td><td class="neg">−26.0</td></tr>
+<tr><td>キイトルーダ／キイジェクト言及</td><td>3,396</td><td>29,361</td><td class="neg">−2.4</td></tr>
+<tr><td>その他主力製品（ラゲブリオ・ウェリレグ・ウィンレベア）</td><td>1,266</td><td>7,592</td><td class="neg">−30.2</td></tr></table></div>
+<p class="note">1件が複数の入口に該当するため合計は総メンションと一致しません。</p></div>
 
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点③ 総合センチメント</span>
-          <button type="button" class="info-btn" data-pop="pop3" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="pos">2.0<small>% ポジティブ</small></div>
-        <div class="kpi-sub">中立 61.0% ／ ネガティブ 37.0%</div>
-        <div class="popover" id="pop3">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（総合センチメント比率）</strong>
-          ニュース＋SNSのセンチメント判定済み件数（ポジティブ77＋ニュートラル2,308＋ネガティブ1,400＝3,785件）を分母とします。<br>
-          ポジティブ＝77 ÷ 3,785 × 100 ＝ 2.0%<br>
-          ニュートラル＝2,308 ÷ 3,785 × 100 ＝ 61.0%<br>
-          ネガティブ＝1,400 ÷ 3,785 × 100 ＝ 37.0%<br>判定なし（unknown）4件は分母から除外。
-        </div>
-      </div>
+<div class="box"><h3>テーマ別の読み解き</h3>
+<ul class="findings">
+<li><span class="tag i">解釈</span><b>ワクチン：</b>上位エンゲージメント投稿のレビューでは、論点は主に①男性へのHPVワクチン定期接種化の是非、②子宮頸がん死亡の年齢分布とワクチン効果の評価、③安全性・救済制度、④「MSD」を名指しする利益相反的な言説、に分かれていました。一方で、日経（10/9）の「子宮頸がんの死者ゼロは可能」など事実報道や、厚労省部会の議論報道も併走しています。</li>
+<li><span class="tag i">解釈</span><b>オンコロジー：</b>キイトルーダ関連の承認申請・承認ニュース（子宮体がん申請 11/26、膀胱癌の周術期併用承認 12/18）に加え、国内売上首位（IQVIA 2026年7〜9月 589億円と報道）、競合の台頭（サミット社 12/1、モデルナ 10/22〜）が話題の中心。ネットは−1.0とほぼ中立でした。</li>
+<li><span class="tag i">解釈</span><b>R&amp;D・提携：</b>京大病院・NTTプレシジョンメディシンとのRWD協定（12/1）、ペプチドリームとの契約拡大（12/21〜22）、モデルナとの共同開発がんワクチン関連が中心です。</li>
+<li><span class="tag i">解釈</span><b>企業ブランド：</b>D&amp;I Award・PRIDE指標の受賞、企業分析・年収・外資系比較といった就職・転職文脈、社長と国会議員のドラッグ・ロス意見交換などが含まれます。</li>
+</ul></div>
+</section>
 
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点④ 最大話題ピーク週</span>
-          <button type="button" class="info-btn" data-pop="pop4" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="peak">10/12<small>週</small></div>
-        <div class="kpi-sub">合計 584件（90日総計 3,789件）</div>
-        <div class="popover" id="pop4">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（最大話題ピーク週）</strong>
-          週次バケット（月曜始まり・JST）ごとにニュース件数＋SNS件数を合算し、最大の週を抽出。最大は2026/10/12週（584件、90日総計3,789件の15.4%）。ニュース単独の最大は2026/11/30週（96件）、SNS単独の最大は2026/10/12週（573件）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- ③ IR STRUCTURE -->
+<section class="panel" id="p-ir">
+<h2>親会社上場：伝統メディアの報道構造</h2>
+<p class="lead">米国Merck &amp; Co.（NYSE: MRK）が上場しているため、伝統メディア（ニュース・放送）の約半数が株式・IR・M&amp;A・提携発表起点です。中立・事実ベースの疾患啓発トーンを維持するため、この構造を分けて把握します。</p>
+<div class="kpis">
+<div class="kpi"><div class="kl">対象記事<button class="info" data-k="news" aria-label="算出式">ⓘ</button></div><div class="kv">1,755<small>件</small></div><div class="ks">ニュース・放送／Net +1.9</div></div>
+<div class="kpi"><div class="kl">株式・IR起点<button class="info" data-k="ir" aria-label="算出式">ⓘ</button></div><div class="kv">801<small>件</small></div><div class="ks">45.6%（リーチ基準 48.2%）</div></div>
+<div class="kpi"><div class="kl">非株式報道<button class="info" data-k="nonir" aria-label="算出式">ⓘ</button></div><div class="kv">916<small>件</small></div><div class="ks">52.2%（残り2.2%は未分類）</div></div>
+<div class="kpi"><div class="kl">ペプチドリーム関連<button class="info" data-k="pd" aria-label="算出式">ⓘ</button></div><div class="kv">85<small>件</small></div><div class="ks">伝統メディアの4.8%</div></div>
+</div>
+<div class="box"><h3>株式・IR起点 vs 非株式（テーマ別）<button class="info" data-k="struct" aria-label="算出式">ⓘ</button></h3><div id="c-struct"></div><div class="legend" id="l-struct"></div></div>
+<div class="grid2">
+<div class="box"><h3>構成の実測値</h3><div class="tw"><table id="t-struct"></table></div><p class="note">件数基準とリーチ基準は別指標です。リーチは媒体ごとの想定到達数の延べ値で、ユニーク人数ではありません。</p></div>
+<div class="box"><h3>見出しに社名・製品名がある「主題記事」の確認<button class="info" data-k="main" aria-label="算出式">ⓘ</button></h3>
+<div class="tw"><table>
+<tr><td>主題記事（見出しに社名・製品名）</td><td><b>416件</b>／121媒体</td></tr>
+<tr><td>ネットセンチメント</td><td><b class="pos">+8.4</b>（肯定38／中立375／否定3）</td></tr>
+<tr><td>株式・IR起点</td><td><b>184件（44.2%）</b></td></tr>
+<tr><td>承認・申請・適応追加を含む</td><td><b>143件（34.4%）</b></td></tr>
+<tr><td>うちペプチドリーム関連</td><td><b>34件</b></td></tr></table></div>
+<p class="note">本文中の付随的な言及を除いた絞り込みでも、IR起点は44.2%と全体（45.6%）に近い水準でした。構造は頑健と判断できます。</p></div>
+</div>
+<div class="box"><h3>主題記事の上位媒体（件数）<button class="info" data-k="outlets" aria-label="算出式">ⓘ</button></h3><div id="c-outlets"></div>
+<p class="note">通信社配信（ダウ・ジョーンズ系）と金融ポータルが上位を占め、医薬専門紙（日刊薬業・医薬通信社・BioToday）が続きます。</p></div>
+<div class="box"><h3>示唆</h3><ul class="findings">
+<li><span class="tag i">解釈</span>株式・IR起点の記事は、承認・疾患啓発・社会貢献といった非株式の発信とは別の文脈で流通しています。非株式の比率（現状52.2%）を、四半期ごとの定点指標として管理することを推奨します。</li>
+<li><span class="tag i">解釈</span>ペプチドリームのような提携先起点の記事は、MSDの発信とは無関係に株価材料として拡散します。提携先との共同メッセージを事前にすり合わせておくと、国内での意義を伝えやすくなります。</li>
+</ul></div>
+</section>
 
-  <section class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" data-tab="media" aria-selected="true">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="social" aria-selected="false">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="mcp" aria-selected="false">3. MCP活用＆年明けアクション</button>
-    </div>
+<!-- ④ COMPETE -->
+<section class="panel" id="p-compete">
+<h2>競合外資系製薬とのテーマ別報道 SOV</h2>
+<p class="lead">ニュース・放送（日本語・日本）を、MSDと同一の辞書で4テーマ＋株式・IR起点に分類し、4社合計に対する各社の比率を算出しました（文書数基準）。</p>
+<div class="box"><h3>テーマ別 SOV（4社合計＝100%）<button class="info" data-k="compete" aria-label="算出式">ⓘ</button></h3><div id="c-compete"></div><div class="legend" id="l-compete"></div></div>
+<div class="box"><h3>各社の報道ミックス（各社の記事数＝100%）</h3><div class="tw"><table id="t-compete"></table></div>
+<p class="note">比較スコープ：MSD＝社名＋主力製品、ファイザー＝社名＋コミナティ・プレベナー等、アストラゼネカ＝社名＋タグリッソ・イミフィンジ等、ロシュ／中外製薬＝ロシュ・中外・テセントリク等。ロシュ／中外はグループ名の言及範囲が広く、「その他」が大きくなります。厳密な同一条件の比較ではない点にご留意ください。</p></div>
+<div class="box"><h3>Q1に向けた読み取り</h3><ul class="findings">
+<li><span class="tag m">実測</span>ワクチン報道SOVはMSD 37.1%でファイザー44.2%に次ぐ2位。HPV関連の事実報道を第三者の専門家・自治体と連携して厚くする余地があります。</li>
+<li><span class="tag m">実測</span>オンコロジー16.8%（ロシュ／中外34.9%、ファイザー25.5%、アストラゼネカ22.8%）は4社中最下位。キイトルーダの承認ニュースが多い一方、競合の話題に押されています。</li>
+<li><span class="tag m">実測</span>R&amp;D・提携は8.8%で最下位、企業ブランドは17.3%で3位（アストラゼネカ17.2%をわずかに上回る）。RWD協定のような取り組みを継続的に発信する余地があります。</li>
+</ul></div>
+</section>
 
-    <div class="tab-panel active" id="tab-media">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">ニュース露出 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/11/30週 96件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-media" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00857C" stop-opacity="0.24"/><stop offset="100%" stop-color="#00857C" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">27</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">54</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">81</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">108</text><path d="M44.0,110.4 L91.5,104.7 L139.1,146.1 L186.6,160.3 L234.2,93.3 L281.7,93.3 L329.2,81.9 L376.8,104.7 L424.3,150.3 L471.8,63.4 L519.4,39.1 L566.9,73.3 L614.5,133.2 L662.0,89.0 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-media)"/><path d="M44.0,110.4 L91.5,104.7 L139.1,146.1 L186.6,160.3 L234.2,93.3 L281.7,93.3 L329.2,81.9 L376.8,104.7 L424.3,150.3 L471.8,63.4 L519.4,39.1 L566.9,73.3 L614.5,133.2 L662.0,89.0" fill="none" stroke="#00857C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="110.4" r="4.5" fill="#fff" stroke="#00857C" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="46件"/><circle class="pt" cx="91.5" cy="104.7" r="4.5" fill="#fff" stroke="#00857C" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="50件"/><circle class="pt" cx="139.1" cy="146.1" r="4.5" fill="#fff" stroke="#00857C" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="21件"/><circle class="pt" cx="186.6" cy="160.3" r="4.5" fill="#fff" stroke="#00857C" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="11件"/><circle class="pt" cx="234.2" cy="93.3" r="4.5" fill="#fff" stroke="#00857C" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="58件"/><circle class="pt" cx="281.7" cy="93.3" r="4.5" fill="#fff" stroke="#00857C" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="58件"/><circle class="pt" cx="329.2" cy="81.9" r="4.5" fill="#fff" stroke="#00857C" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="66件"/><circle class="pt" cx="376.8" cy="104.7" r="4.5" fill="#fff" stroke="#00857C" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="50件"/><circle class="pt" cx="424.3" cy="150.3" r="4.5" fill="#fff" stroke="#00857C" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="18件"/><circle class="pt" cx="471.8" cy="63.4" r="4.5" fill="#fff" stroke="#00857C" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="79件"/><circle class="pt" cx="519.4" cy="39.1" r="4.5" fill="#fff" stroke="#00857C" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="96件"/><circle class="pt" cx="566.9" cy="73.3" r="4.5" fill="#fff" stroke="#00857C" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="72件"/><circle class="pt" cx="614.5" cy="133.2" r="4.5" fill="#fff" stroke="#00857C" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="30件"/><circle class="pt" cx="662.0" cy="89.0" r="4.5" fill="#fff" stroke="#00857C" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="61件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道センチメント構成（判定済み 712件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:5.8%"></div>
-              <div class="sent-neu" style="width:92.3%"></div>
-              <div class="sent-neg" style="width:2.0%"></div>
-            </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 5.8%（41件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 92.3%（657件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 2.0%（14件）</span>
-            </div><div class="chip-note">センチメント判定なし（unknown）4件は分母から除外</div>
-          </div>
-        </div>
+<!-- ⑤ CARDS -->
+<section class="panel" id="p-cards">
+<h2>注目記事・投稿</h2>
+<p class="lead">実際の記事・投稿へのリンクです（クリックで外部サイトが別タブで開きます）。SNS投稿は個人名を「一般ユーザー」に匿名化し、内容は要約です。自動センチメントと投稿内容の真偽は別であり、事実関係は未検証です。</p>
+<div class="chips" id="chips" role="group" aria-label="テーマで絞り込み"></div>
+<div class="cards" id="cards"></div>
+<p class="note" id="imgnote">サムネイルは取得できた画像のみ表示します。外部画像の読み込みが制限される環境では、プレースホルダ表示になります。</p>
+</section>
 
-        <div class="card">
-          <div class="card-title">主要掲載メディア Top 6</div>
-          <div class="card-sub">直近90日間で露出の多かった掲載元（配信元表記の違いを統一して合算）</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">Note</span><span class="bar-val">36件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">薬事ニュース</span><span class="bar-val">30件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:83%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">BigGo ファイナンス</span><span class="bar-val">25件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:69%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">日刊薬業</span><span class="bar-val">22件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:61%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">みんなの経済新聞ネットワーク</span><span class="bar-val">20件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:56%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">BtoBプラットフォーム 業界チャネル</span><span class="bar-val">19件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:53%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道の主なキーワード</div>
-            <div class="chips"><span class="chip">データベース研究 <small>59</small></span><span class="chip">リアルワールドデータ <small>57</small></span><span class="chip">予防手段 <small>45</small></span><span class="chip">hiv感染 <small>43</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
-      </div>
+<!-- ⑥ ACTIONS -->
+<section class="panel" id="p-actions">
+<h2>2027年Q1に向けた広報アクション案</h2>
+<p class="lead">実測値に基づく提案（解釈を含みます）。HPVワクチン等の年度末の接種検討期、春季の主要学会、新年度の疾患啓発・採用シーズンを想定しています。日程・制度は最新の公的情報で確認のうえ、薬機法・プロモーションコードに沿って運用してください。</p>
+<div class="acts">
+<div class="act"><h4><b class="n">1</b>HPVワクチンの「事実ベース情報ハブ」と第三者連携</h4>
+<p><strong>根拠：</strong>ワクチン会話は60.3%、ネット−44.1、エンゲージメントの61.0%。論点は男性接種化・効果評価・安全性・MSD名指しに分散。</p>
+<p><strong>施策：</strong>中立的な疾患啓発（ブランド名を出さない枠）と、産婦人科・小児科医、自治体、学校・職場を通じた第三者発信を軸に、論点別のFAQを整備。個人投稿への直接反論は避け、事実情報の提供に徹する。</p>
+<p><strong>指標：</strong>ワクチン会話のネット（基準−44.1）、事実報道・専門家解説の比率、FAQ到達数。</p></div>
+<div class="act"><h4><b class="n">2</b>年度末（2〜3月）の接種検討期に向けた啓発の前倒し</h4>
+<p><strong>根拠：</strong>11月の啓発月間では自社PR（子宮頸がん予防啓発月間）が出稿された一方、会話ピークは批判・論争側に偏った。</p>
+<p><strong>施策：</strong>接種対象・期限は厚労省・自治体の最新情報に準拠した案内を、医療機関・自治体経由で。患者・家族の体験談は本人同意と倫理審査を前提に。</p></div>
+<div class="act"><h4><b class="n">3</b>誤情報・ブランド悪用の早期検知と対応ルール</h4>
+<p><strong>根拠：</strong>MSD名指しの批判投稿がコーパス内エンゲージメント最大（36,899）。「Merck製」を名乗る偽造品販売への注意喚起も1,309のエンゲージメント。</p>
+<p><strong>施策：</strong>エンゲージメント・拡散速度の閾値でアラート化し、法務・薬事・コミュニケーションの三者で対応方針（訂正情報の提供／プラットフォーム通報／静観）を事前に決めておく。</p></div>
+<div class="act"><h4><b class="n">4</b>オンコロジー承認ニュースの二次発信設計</h4>
+<p><strong>根拠：</strong>オンコロジーのSOVは4社中最下位（16.8%）。膀胱癌承認（12/18）・子宮体がん申請（11/26）は専門紙・日経で報じられたが、一般メディアへの波及は限定的。</p>
+<p><strong>施策：</strong>次の承認・学会発表（春季学会は想定、要確認）に向け、承認直後72時間の発信（医療メディア・患者団体・SNS）と、競合ニュース（サミット社、モデルナ）への中立的なQ&amp;Aを準備。</p></div>
+<div class="act"><h4><b class="n">5</b>IR起点報道に「国内アングル」を添える</h4>
+<p><strong>根拠：</strong>伝統メディアの45.6%が株式・IR起点。提携先（ペプチドリーム等）経由の記事がMSD発信と切り離して拡散。</p>
+<p><strong>施策：</strong>米国本社の決算・提携発表時に、日本での意義（創薬エコシステム、RWD活用、ドラッグ・ロス対策）を1枚のファクト資料にして同時展開。非株式比率（現状52.2%）を四半期で追跡。</p></div>
+<div class="act"><h4><b class="n">6</b>R&amp;D・デジタル／RWDと採用ブランドの露出強化</h4>
+<p><strong>根拠：</strong>R&amp;D・提携SOVは8.8%で最下位。企業ブランドはネット+4.3と最も安定。</p>
+<p><strong>施策：</strong>RWD協定を患者価値の文脈で発信。D&amp;I Award 6年連続・PRIDE指標ゴールド8年連続を、新卒・中途採用シーズン前に露出。ドラッグ・ロス政策対話は継続的に可視化。</p></div>
+</div>
 
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">メディア分析の主要インサイト（コーポレートコミュニケーション／メディカルアフェアーズ・マーケットアクセス／リスク管理・コンプライアンス向け）</div>
-        <ul class="takeaways"><li>ニュース報道は90日間で<strong>716件</strong>、最大週は<strong>2026/11/30週（96件）</strong>。報道センチメントはポジティブ 5.8%（41件）／ニュートラル 92.3%（657件）／ネガティブ 2.0%（14件）（判定済み712件が分母）。</li><li>ニュース露出のピークは<strong>11/30週（96件）</strong>。MSD、京大病院、NTTプレシジョンメディシンによるオンコロジー領域のリアルワールドデータ活用に向けたパートナーシップ協定（12/1）が複数媒体で報じられました。</li><li>主要掲載元の最多は<strong>Note（36件）</strong>で、薬事ニュース・日刊薬業など業界専門媒体も上位です。11〜12月には「キイトルーダ」の子宮体がん一次治療への承認申請、膀胱がんの術前・術後補助療法での承認取得も報じられています。</li><li>コーポレートコミュニケーション部門にとっては、承認関連ニュースとデータ活用・D&Iなどの企業姿勢の発信が報道の柱です。専門媒体と一般媒体で扱いがどう違うかを分けて評価すると、Q1の発信設計に活かせます。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-media" aria-expanded="false">根拠と事例を見る（実記事 5件）</button>
-        <div class="ev-drawer" id="ev-media"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">朝日新聞</span><span class="ev-date">2026/12/01</span><span class="pill pos">ポジティブ</span></div>
-          <div class="ev-title">MSD、京大病院、NTTプレシジョンメディシンが オンコロジー領域におけるリアルワールドデータ活用に向けた パートナーシップ協定を締結</div>
-          <p class="ev-excerpt">2026年12月1日 NTTプレシジョンメディシン株式会社 左側より、プラシャント・ニカム、髙折 晃史・武藤 学、是川 幸士 English version available here: MSD株式会社（本社：東京都千代田区、代表取締役社長：プラシャント・ニ…</p>
-          <a class="ev-link" href="https://www.asahi.com/and/pressrelease/17095250" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">PR TIMES</span><span class="ev-date">2026/12/07</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">MSD株式会社、「D&amp;I Award 2026」で 最上位の「ベストワークプレイス」に6年連続で認定</div>
-          <p class="ev-excerpt">MSD株式会社（本社：東京都千代田区、代表取締役社長：プラシャント・ニカム、以下「MSD」）は、株式会社JobRainbowの「D&amp;I Award」*1において、6年連続で最上位の「ベストワークプレイス」に認定されましたので、お知らせいたします。 最上位の「ベ…</p>
-          <a class="ev-link" href="https://prtimes.jp/main/html/rd/p/000000020.000021129.html" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">日本経済新聞</span><span class="ev-date">2026/11/26</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">MSD、「キイトルーダ」と「キイジェクト」について進行・再発の子宮体がんに対する一次治療における単剤療法として承認を申請</div>
-          <p class="ev-excerpt">【プレスリリース】発表日:2026年11月26日 抗PD-1抗体/抗悪性腫瘍剤「キイトルーダ(R)」「キイジェクト(R)」進行・再発の子宮体がんに対する一次治療における単剤療法として承認を申請 MSD株式会社（本社 : 東京都千代田区、代表取締役社長 : プラ…</p>
-          <a class="ev-link" href="https://www.nikkei.com/article/DGXZRSP715805_W6A121C2000000/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">日本経済新聞</span><span class="ev-date">2026/12/18</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">MSD、「キイトルーダ」・「キイジェクト」と「パドセブ」の併用療法について膀胱癌の術前・術後補助療法として承認を取得</div>
-          <p class="ev-excerpt">【プレスリリース】発表日:2026年12月18日 抗PD-1抗体/抗悪性腫瘍剤「キイトルーダ(R)」「キイジェクト(R)」「パドセブ(TM)」との併用療法について膀胱癌における術前・術後補助療法としての承認を取得 MSD株式会社（本社 : 東京都千代田区、代表…</p>
-          <a class="ev-link" href="https://www.nikkei.com/article/DGXZRSP716920_Y6A211C2000000/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">朝日新聞</span><span class="ev-date">2026/11/25</span><span class="pill pos">ポジティブ</span></div>
-          <div class="ev-title">MSD株式会社、職場におけるLGBTQ+への取り組みを評価する「PRIDE指標2026」でダブル受賞を達成 「ゴールド」8年連続受賞および「レインボー認定」獲得</div>
-          <p class="ev-excerpt">MSD株式会社（本社：東京都千代田区、代表取締役社長：プラシャント・ニカム、以下「MSD」）は、一般社団法人work with Pride が策定した、職場におけるLGBTQ+などの性的マイノリティに関する取り組み評価指標「PRIDE指標2026」*1で、最高…</p>
-          <a class="ev-link" href="https://www.asahi.com/and/pressrelease/17080523" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div></div></div>
-      </div>
-    </div>
+<div class="box" style="margin-top:22px"><h3>明日から使えるMeltwater独自プロンプト3選</h3>
+<p class="note" style="margin-top:0">Meltwaterのアシスタントにそのまま貼り付けて使えます。個人名・患者情報は匿名化する前提です。</p>
+<p><b>1. 週次：ワクチン会話の論点分解とリスク検知</b></p>
+<pre class="prompt" id="pr1">直近7日間（日本・日本語）の「MSD」「シルガード」「HPVワクチン」に関する投稿・記事を、①承認・制度・自治体助成などの事実報道 ②医療者・専門家の解説 ③安全性や効果を巡る批判 ④MSDを名指しする批判 ⑤MSD・Merck名義の悪用が疑われる投稿 の5分類で集計し、各分類の件数・エンゲージメント上位3件（URL付き）・前週差を表にしてください。個人名は「一般ユーザー」に匿名化し、事実関係が未確認のものはその旨を明記してください。</pre><button class="copy" data-c="pr1">コピー</button>
+<p><b>2. 月次：親会社IR起点報道の分解</b></p>
+<pre class="prompt" id="pr2">「MSD」「米メルク」「Merck &amp; Co」に関する日本語のニュース・放送を直近30日で取得し、株価・決算・M&amp;A・提携発表が起点の記事と、承認・疾患啓発・社会貢献・採用などの非株式記事に分けて、件数比率とテーマ別内訳を算出してください。提携先企業名（例：ペプチドリーム）別の件数と、見出しに社名・製品名がある主題記事の比率も併記し、定義と検索式を明示してください。</pre><button class="copy" data-c="pr2">コピー</button>
+<p><b>3. 四半期：競合4社のテーマ別報道SOV</b></p>
+<pre class="prompt" id="pr3">MSD・ファイザー・アストラゼネカ・ロシュ／中外製薬の日本語ニュースを直近90日で、オンコロジー／ワクチン／R&amp;D・提携／企業ブランド／株式・IR起点の5テーマに分類し、4社合計に対する各社のSOVを算出してください。MSDが4社中で下位のテーマ、競合が突出した記事（URL付き）、各社のスコープの違いによる注意点をまとめ、次四半期に伸ばすべきテーマを3つ提案してください。</pre><button class="copy" data-c="pr3">コピー</button>
+</div>
 
-    <div class="tab-panel" id="tab-social">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">SNS言及 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/10/12週 573件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-social" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2BB6A8" stop-opacity="0.24"/><stop offset="100%" stop-color="#2BB6A8" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">164</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">328</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">492</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">656</text><path d="M44.0,159.3 L91.5,143.6 L139.1,148.1 L186.6,41.5 L234.2,127.9 L281.7,106.0 L329.2,107.0 L376.8,116.1 L424.3,126.7 L471.8,123.2 L519.4,135.4 L566.9,134.7 L614.5,117.5 L662.0,155.6 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-social)"/><path d="M44.0,159.3 L91.5,143.6 L139.1,148.1 L186.6,41.5 L234.2,127.9 L281.7,106.0 L329.2,107.0 L376.8,116.1 L424.3,126.7 L471.8,123.2 L519.4,135.4 L566.9,134.7 L614.5,117.5 L662.0,155.6" fill="none" stroke="#2BB6A8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="159.3" r="4.5" fill="#fff" stroke="#2BB6A8" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="71件"/><circle class="pt" cx="91.5" cy="143.6" r="4.5" fill="#fff" stroke="#2BB6A8" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="138件"/><circle class="pt" cx="139.1" cy="148.1" r="4.5" fill="#fff" stroke="#2BB6A8" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="119件"/><circle class="pt" cx="186.6" cy="41.5" r="4.5" fill="#fff" stroke="#2BB6A8" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="573件"/><circle class="pt" cx="234.2" cy="127.9" r="4.5" fill="#fff" stroke="#2BB6A8" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="205件"/><circle class="pt" cx="281.7" cy="106.0" r="4.5" fill="#fff" stroke="#2BB6A8" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="298件"/><circle class="pt" cx="329.2" cy="107.0" r="4.5" fill="#fff" stroke="#2BB6A8" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="294件"/><circle class="pt" cx="376.8" cy="116.1" r="4.5" fill="#fff" stroke="#2BB6A8" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="255件"/><circle class="pt" cx="424.3" cy="126.7" r="4.5" fill="#fff" stroke="#2BB6A8" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="210件"/><circle class="pt" cx="471.8" cy="123.2" r="4.5" fill="#fff" stroke="#2BB6A8" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="225件"/><circle class="pt" cx="519.4" cy="135.4" r="4.5" fill="#fff" stroke="#2BB6A8" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="173件"/><circle class="pt" cx="566.9" cy="134.7" r="4.5" fill="#fff" stroke="#2BB6A8" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="176件"/><circle class="pt" cx="614.5" cy="117.5" r="4.5" fill="#fff" stroke="#2BB6A8" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="249件"/><circle class="pt" cx="662.0" cy="155.6" r="4.5" fill="#fff" stroke="#2BB6A8" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="87件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNSセンチメント構成（判定済み 3,073件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:1.2%"></div>
-              <div class="sent-neu" style="width:53.7%"></div>
-              <div class="sent-neg" style="width:45.1%"></div>
-            </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 1.2%（36件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 53.7%（1,651件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 45.1%（1,386件）</span>
-            </div>
-          </div>
-        </div>
+<details><summary>分析定義・計測条件（クリックで展開）</summary>
+<ul>
+<li><b>期間・範囲：</b>2026/09/25 00:00〜12/24 23:59（JST）。日本・日本語。Meltwater general index。</li>
+<li><b>対象コーパス：</b>「MSD株式会社」「MSD Japan」「エムエスディ」「MSD製薬」「MSD社」「Merck Sharp」「Merck &amp; Co」「米メルク」「米MSD」、近接条件付きの「MSD」（製薬・社長・ワクチン・承認等と2語以内）、および主力製品名（キイトルーダ、キイジェクト、シルガード、ガーダシル、ラゲブリオ、ウェリレグ、ウィンレベア）。</li>
+<li><b>除外ノイズ：</b>注文住宅・リフォーム等のPR配信、BJD／ガンプラ／ドラマ等の同音異義、「MSDマニュアル」引用。除外は113件。「MSD」単独語の検索は同音異義が多いため採用していません。</li>
+<li><b>テーマ辞書：</b>排他割当（企業ブランド・採用・DE&amp;I → ワクチン・予防医療 → オンコロジー → R&amp;D・提携）。ブランド・採用・DE&amp;Iを先に割り当てるのは、PR記事が研究・開発系の語を含みやすく、R&amp;Dに吸収されるのを避けるためです。</li>
+<li><b>株式・IR辞書：</b>株価、銘柄、急騰・急伸・急落、反発、日経平均、決算、業績、四半期、時価総額、M&amp;A、投資家、NYSE、MRK、配当、目標株価、格付け、注目株、増配、買収、株式市場、株主、ペプチドリーム。「株式」単独は「株式会社」に一致するため除外しています。</li>
+<li><b>競合比較：</b>同一辞書をニュース・放送に適用。各社のスコープは④章の注記を参照。</li>
+<li><b>制約：</b>センチメントは自動判定です。リーチは延べ値でユニーク人数ではありません。SNSは引用投稿を含みます。「メルク」単独の見出し表記は主題記事の確認でのみ使用しています。</li>
+</ul></details>
+</section>
 
-        <div class="card">
-          <div class="card-title">プラットフォーム別シェア</div>
-          <div class="card-sub">直近90日間のSNS言及のプラットフォーム内訳</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">X (旧Twitter)</span><span class="bar-val">2,925件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">YouTube</span><span class="bar-val">85件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">掲示板・Q&amp;A</span><span class="bar-val">37件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">ブログ</span><span class="bar-val">16件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Instagram</span><span class="bar-val">8件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Bluesky</span><span class="bar-val">2件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNS上の主な話題キーワード</div>
-            <div class="chips"><span class="chip">知覚障害 <small>828</small></span><span class="chip">ｈｐｖワクチン <small>810</small></span><span class="chip">全国弁護団 <small>792</small></span><span class="chip">副作用被害救済制度 <small>788</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
-      </div>
+</div></main>
 
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">ソーシャル分析の主要インサイト（コーポレートコミュニケーション／メディカルアフェアーズ・マーケットアクセス／リスク管理・コンプライアンス向け）</div>
-        <ul class="takeaways"><li>SNS言及は90日間で<strong>3,073件</strong>、最大週は<strong>2026/10/12週（573件）</strong>。X (旧Twitter)が2,925件（95.2%）で最多。SNSセンチメントはポジティブ 1.2%（36件）／ニュートラル 53.7%（1,651件）／ネガティブ 45.1%（1,386件）。</li><li>SNS言及のピークは<strong>10/12週（573件）</strong>。HPVワクチンの副反応をめぐる訴訟・救済を求める投稿や、それに反論する投稿が応酬し、議論が集中しました。</li><li>SNSのネガティブ比率は<strong>45.1%</strong>で、頻出語には「全国弁護団」「副作用被害救済制度」「知覚障害」などが並びます。プラットフォームはX (旧Twitter)が95.2%です。</li><li>リスク管理・コンプライアンス部門にとっては、製品・疾患啓発の発信時にこうした議論が再燃しやすい点を前提に、論点と発信源を定点で把握しておくことが重要です。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-social" aria-expanded="false">根拠と事例を見る（実投稿 5件・個人名は匿名化済）</button>
-        <div class="ev-drawer" id="ev-social"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/23</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">HIV治療薬「イスラトラビル／レナカパビル配合剤」 FDAが承認申請受理、EMAも販売承認申請審査開始 MSD #MSD #HIV治療薬 #イスラトラビル #レナカパビル #FDA #承認申請受 #EMA #審査開始 #ギリアド #医薬通信社</p>
-          <a class="ev-link" href="https://x.com/ishikigm/status/2135707373646074328" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/22</span><span>Eng 17</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">ADCの抗体に代わって、ペプチドを使って薬物を標的に届けるPDCという創薬技術があるんだよね🧚 12月21日、ペプチドリームがMSDとのPDC創薬に関する契約拡大を発表したよ❢ 両社の役割分担は… 🔹ペプチドリーム：標的に結合するペプチドの探索・最適化 🔹MSD：細胞傷害性薬物との結合・製品開発 ペ…</p>
-          <a class="ev-link" href="https://x.com/mrnetinfo/status/2135117924017095146" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/15</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">💊 🇺🇸米製薬大手Merck、潰瘍性大腸炎の新薬候補で第3相臨床試験に成功 米製薬大手Merck（日本ではMSD）は15日、潰瘍性大腸炎の新薬候補「Tulisokibart（MK-7240）」が、第3相臨床試験で主要評価項目を達成したと発表しました。 潰瘍性大腸炎は、大腸の粘膜に炎症や潰瘍が生じ、腹…</p>
-          <a class="ev-link" href="https://x.com/Ichizen_ojisan/status/2132813628000915535" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/03</span><span>Eng 21</span><span class="pill neg">ネガティブ</span></div>
-          <p class="ev-excerpt">「子宮頸がん予防ワクチン」被害の真の救済を求めて 「子宮頸がん予防ワクチン」とのふれこみで接種されたＨＰＶワクチン（グラクソ・スミスクライン社製のサーバリックスとMSD社製のガーダシル）によって、全身の疼痛、知覚障害、運動障害、記憶障害等の深刻な副作用被害が発生し、全国の多くの被害者が今なお苦しんで…</p>
-          <a class="ev-link" href="https://x.com/LearnDrugSafety/status/2128407205699567948" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/11/12</span><span>Eng 173</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">QT @McCulloughFund: 遺族と厚労大臣の面談を求める署名3,184名 鵜川和久さん 11月21日全国一斉 11月13日（金）朝5時からの配信 深掘り 1 鵜川和久さんが呼びかける署名 死亡と認定された方の遺族と上野厚生労働大臣の面談を求める 11月12日の桶川駅ではご遺族も加わり31…</p>
-          <a class="ev-link" href="https://x.com/kharaguchi/status/2120884752756723751" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div></div></div>
-      </div>
-    </div>
-
-    <div class="tab-panel" id="tab-mcp">
-      <div class="card">
-        <div class="card-title">想定活用部門別・Q1活用ポイント</div>
-        <div class="card-sub">製薬・ライフサイエンス｜コーポレートコミュニケーション／メディカルアフェアーズ・マーケットアクセス／リスク管理・コンプライアンス部門向け　｜　直近90日間の実データ（ニュース最大 2026/11/30週・SNS最大 2026/10/12週）に基づく部門別の活用ポイント</div>
-        <div class="dept-grid"><div class="dept-card"><div class="dept-name">コーポレートコミュニケーション部門</div><p class="dept-text">キイトルーダ関連の承認申請・承認、京大病院・NTTプレシジョンメディシンとのリアルワールドデータ活用協定、D&amp;I Award 6年連続認定などの企業ニュースの報道到達を確認する。</p></div><div class="dept-card"><div class="dept-name">メディカルアフェアーズ・マーケットアクセス部門</div><p class="dept-text">がん領域の承認動向やデータ活用の動きについて、専門媒体（薬事ニュース、日刊薬業）での扱われ方を追う。</p></div><div class="dept-card"><div class="dept-name">リスク管理・コンプライアンス部門</div><p class="dept-text">SNSのネガティブ比率が高い背景にあるHPVワクチン副反応訴訟に関する投稿を継続監視し、誤解を招く情報の拡散を早期に把握する。</p></div></div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">Meltwater MCP × 生成AI 部門別プロンプト例</div>
-        <div class="card-sub">部門ごとに、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです（MSD株式会社の直近90日間の話題に基づく）</div>
-        <div class="mcp-grid"><div class="mcp-card">
-          <div class="mcp-num">Q1</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【コーポレートコミュニケーション部門向け】</span>
-            <p class="mcp-q">直近90日のMSD（日本）に関するニュース報道を、承認・申請、研究開発/データ活用、企業姿勢（D&amp;I等）、その他に分類して件数と主要媒体を出して</p>
-            <button type="button" class="copy-btn" data-copy="直近90日のMSD（日本）に関するニュース報道を、承認・申請、研究開発/データ活用、企業姿勢（D&amp;I等）、その他に分類して件数と主要媒体を出して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q2</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【メディカルアフェアーズ・マーケットアクセス部門向け】</span>
-            <p class="mcp-q">キイトルーダ関連の承認・申請ニュースについて、専門媒体と一般媒体それぞれの見出しと論調を整理して</p>
-            <button type="button" class="copy-btn" data-copy="キイトルーダ関連の承認・申請ニュースについて、専門媒体と一般媒体それぞれの見出しと論調を整理して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q3</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【リスク管理・コンプライアンス部門向け】</span>
-            <p class="mcp-q">MSDとHPVワクチンに関するSNS投稿を週別に集計し、ネガティブ投稿の主な論点と拡散のきっかけを要約して</p>
-            <button type="button" class="copy-btn" data-copy="MSDとHPVワクチンに関するSNS投稿を週別に集計し、ネガティブ投稿の主な論点と拡散のきっかけを要約して">プロンプトをコピー</button>
-          </div>
-        </div></div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">今後の注目点（2027年Q1に向けた部門別ウォッチ項目）</div>
-        <ul class="watch-list"><li>コーポレートコミュニケーション部門：キイトルーダ関連の承認申請・承認、京大病院・NTTプレシジョンメディシンとのリアルワールドデータ活用協定、D&amp;I Award 6年連続認定などの企業ニュースの報道到達を確認する。</li><li>メディカルアフェアーズ・マーケットアクセス部門：がん領域の承認動向やデータ活用の動きについて、専門媒体（薬事ニュース、日刊薬業）での扱われ方を追う。</li><li>リスク管理・コンプライアンス部門：SNSのネガティブ比率が高い背景にあるHPVワクチン副反応訴訟に関する投稿を継続監視し、誤解を招く情報の拡散を早期に把握する。</li></ul>
-        <div class="method-box">
-          <strong>調査方法と出典</strong><br>
-          Meltwaterのリアルタイムデータ（MCP経由）を用いて集計しています。対象期間：2026年9月25日〜2026年12月24日（JST）／対象市場：日本市場（JP）。週次バケットは月曜始まり（JST）で、グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」です。根拠欄は対象企業との関連が確認できる実記事・実投稿から選定しています。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。<br>検索条件の精査：同名のリフォーム会社（仙台）に関する記事を除外するため、検索条件に除外語（リフォーム・ショールーム・注文住宅等）を追加して再集計しています。
-          <code>検索クエリ：((&quot;MSD株式会社&quot; OR (&quot;MSD&quot; AND (&quot;製薬&quot; OR &quot;キイトルーダ&quot; OR &quot;ワクチン&quot; OR &quot;治験&quot; OR &quot;医薬&quot; OR &quot;HPV&quot; OR &quot;がん&quot;)))) AND NOT (リフォーム OR ショールーム OR msd-group OR 双葉ケ丘 OR 注文住宅)</code>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap foot-in">
-    <span>データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</span>
-    <span>MSD株式会社</span>
-  </div>
-</footer>
+<footer><div class="wrap">Source: Meltwater｜日本・日本語｜2026/09/25〜12/24（JST）｜総メンション n=12,534、伝統メディア n=1,755｜本レポートは分析ドラフトであり、公開・実施前に人による確認が必要です。</div></footer>
 
 <script>
-(function() {
-  var tabBtns = document.querySelectorAll('.tab-btn');
-  var tabPanels = document.querySelectorAll('.tab-panel');
-  tabBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var target = btn.getAttribute('data-tab');
-      tabBtns.forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-      tabPanels.forEach(function(p) { p.classList.remove('active'); });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      var panel = document.getElementById('tab-' + target);
-      if (panel) panel.classList.add('active');
-    });
-  });
-  function closeAllPops() {
-    document.querySelectorAll('.popover.open').forEach(function(el) { el.classList.remove('open'); });
-    document.querySelectorAll('.info-btn').forEach(function(b) { b.setAttribute('aria-expanded', 'false'); });
-  }
-  document.querySelectorAll('.info-btn').forEach(function(btn) {
-    btn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      var pop = document.getElementById(btn.getAttribute('data-pop'));
-      var wasOpen = pop && pop.classList.contains('open');
-      closeAllPops();
-      if (pop && !wasOpen) { pop.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
-    });
-  });
-  document.querySelectorAll('.pop-close').forEach(function(btn) {
-    btn.addEventListener('click', function(e) { e.stopPropagation(); closeAllPops(); });
-  });
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('.popover') && !e.target.closest('.info-btn')) closeAllPops();
-  });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAllPops(); });
-  document.querySelectorAll('.ev-toggle').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var el = document.getElementById(btn.getAttribute('data-drawer'));
-      if (!el) return;
-      var open = el.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
-  document.querySelectorAll('.chart-box').forEach(function(box) {
-    var tip = box.querySelector('.chart-tip');
-    var svg = box.querySelector('svg');
-    if (!tip || !svg) return;
-    svg.querySelectorAll('.pt').forEach(function(pt) {
-      function show() {
-        var rect = pt.getBoundingClientRect();
-        var brect = box.getBoundingClientRect();
-        tip.textContent = pt.getAttribute('data-label') + '：' + pt.getAttribute('data-val');
-        tip.style.left = (rect.left - brect.left + rect.width / 2) + 'px';
-        tip.style.top = (rect.top - brect.top) + 'px';
-        tip.style.opacity = '1';
-      }
-      pt.addEventListener('mouseenter', show);
-      pt.addEventListener('click', show);
-      pt.addEventListener('mouseleave', function() { tip.style.opacity = '0'; });
-    });
-  });
-  document.querySelectorAll('.copy-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var txt = btn.getAttribute('data-copy') || '';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          var orig = btn.textContent;
-          btn.textContent = 'コピーしました ✓';
-          setTimeout(function() { btn.textContent = orig; }, 1500);
-        });
-      }
-    });
-  });
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+function S(tag,at,txt){var e=document.createElementNS(NS,tag);for(var k in at){e.setAttribute(k,at[k]);}if(txt!==undefined){e.textContent=txt;}return e;}
+function f(n){return n.toLocaleString("ja-JP");}
+function pc(a,b){return (a/b*100).toFixed(1);}
+function netCls(v){return v>2?"pos":(v<-2?"neg":"neu");}
+function netTxt(v){return (v>0?"+":(v<0?"−":""))+Math.abs(v).toFixed(1);}
+
+var TOTAL=12534;
+var C={onc:"#1d5f8a",vac:"#00857C",rnd:"#c27c1a",brand:"#5e7a85",ir:"#9aa8ad",oth:"#cfd8db"};
+var WK=[{l:"9/25〜",v:208,n:-21.6,p:1},{l:"9/28",v:675,n:-22.7},{l:"10/5",v:617,n:-30.3},{l:"10/12",v:941,n:-45.2},{l:"10/19",v:852,n:-33.6},{l:"10/26",v:1155,n:-33.8},{l:"11/2",v:1520,n:-49.8},{l:"11/9",v:1181,n:-18.1},{l:"11/16",v:1019,n:-21.2},{l:"11/23",v:996,n:-17.6},{l:"11/30",v:984,n:-17.7},{l:"12/7",v:939,n:-22.5},{l:"12/14",v:843,n:-25.5},{l:"12/21〜",v:604,n:-13.2,p:1}];
+var TH=[
+{l:"① オンコロジー・がん免疫療法",n:2716,eng:26202,reach:3303031156,net:-1.0,c:C.onc},
+{l:"② ワクチン・予防医療",n:7556,eng:54891,reach:4442523591,net:-44.1,c:C.vac},
+{l:"③ R&D・治験・提携・デジタル",n:787,eng:3751,reach:1963588427,net:-6.2,c:C.rnd},
+{l:"④ 企業ブランド・採用・DE&I",n:575,eng:957,reach:2151407429,net:4.3,c:C.brand}];
+var NEWS={total:1755,parts:[
+{l:"株式・IR・M&A・提携発表起点",n:801,reach:5553854585,c:C.ir},
+{l:"企業ブランド・採用・DE&I",n:267,reach:1238574606,c:C.brand},
+{l:"オンコロジー",n:264,reach:1891529751,c:C.onc},
+{l:"ワクチン・公衆衛生",n:211,reach:1972757656,c:C.vac},
+{l:"R&D・治験・パートナーシップ",n:174,reach:807234324,c:C.rnd},
+{l:"その他・未分類",n:38,reach:null,c:C.oth}]};
+var CO=[
+{k:"MSD",total:1755,ir:801,brand:267,onc:264,vac:211,rnd:174,oth:38,c:"#00857C"},
+{k:"ファイザー",total:3822,ir:1490,brand:344,onc:401,vac:251,rnd:529,oth:807,c:"#1d5f8a"},
+{k:"アストラゼネカ",total:2221,ir:1288,brand:264,onc:358,vac:48,rnd:186,oth:77,c:"#b04a6a"},
+{k:"ロシュ／中外製薬",total:9444,ir:4400,brand:664,onc:548,vac:58,rnd:1085,oth:2689,c:"#c27c1a"}];
+var COT=[["onc","オンコロジー"],["vac","ワクチン・公衆衛生"],["rnd","R&D・提携"],["brand","企業ブランド・採用"],["ir","株式・IR起点"]];
+var OUT=[["ダウ・ジョーンズ日本語ニュースワイヤーズ",32],["Yahoo!ファイナンス",18],["BigGo ファイナンス",15],["薬事ニュース（Dow Jones）",15],["日刊薬業（Dow Jones配信）",14],["トレーダーズダイレクト（Dow Jones配信）",10],["BtoBプラットフォーム 業界チャネル",10],["Infoseekニュース",10],["BioToday",9],["医薬通信社",8],["Yahoo!ニュース Japan",8]];
+
+var INFO={
+mentions:{t:"総メンション",f:"対象期間内に条件に一致した投稿・記事の件数（1件＝1メンション）。<br>＝ 社名・主力製品の一致件数 − 同音異義ノイズ除外語に該当する件数。<br>実測値：12,534件（除外113件）。"},
+reach:{t:"推定リーチ（延べ）",f:"各ドキュメントのリーチ（媒体の想定到達数と投稿者フォロワー数のうち大きい方）の合計。<br>重複する閲覧者を含むポテンシャル値で、ユニーク人数ではありません。エンゲージメントとは別指標です。"},
+eng:{t:"エンゲージメント",f:"いいね・返信・共有・リポスト等、プラットフォームが計測する反応数の合計。<br>ワクチン関連の構成比＝ 54,891 ÷ 89,974 ＝ 61.0%。"},
+net:{t:"ネットセンチメント",f:"（肯定件数 − 否定件数）÷ 全メンション × 100。Meltwaterの自動判定。<br>＝ （635 − 4,163）÷ 12,534 × 100 ＝ −28.1。"},
+news:{t:"伝統メディア記事",f:"ニュース（オンライン・紙・アプリ）と放送（TV・音声）に分類された記事の件数。<br>同一スコープでのネット＝ +1.9。"},
+ir:{t:"株式・IR起点の比率",f:"株価・決算・M&amp;A・投資家向け・提携発表等の語を含む記事 ÷ 伝統メディア記事総数。<br>＝ 801 ÷ 1,755 ＝ 45.6%（リーチ基準：5,553,854,585 ÷ 11,514,328,778 ＝ 48.2%）。<br>件数基準とリーチ基準は別々に表示しています。"},
+nonir:{t:"非株式報道",f:"株式・IR辞書に該当せず、ブランド・ワクチン・オンコロジー・R&amp;Dのいずれかに分類された記事。<br>＝ 267 + 264 + 211 + 174 ＝ 916件 ÷ 1,755 ＝ 52.2%。"},
+pd:{t:"ペプチドリーム関連",f:"「ペプチドリーム」「ペプドリ」を含む伝統メディア記事の件数（85件）÷ 1,755件 ＝ 4.8%。提携先起点の株式報道の指標です。"},
+weekly:{t:"週次メンション数",f:"月曜起点の週ごとのメンション件数（日本時間）。初週は9/25から、最終週は12/24までの部分週。<br>14週の合計＝ 12,534件。"},
+netweekly:{t:"週次ネットセンチメント",f:"各週について（肯定件数 − 否定件数）÷ メンション × 100。部分週は参考値です。"},
+themeSOV:{t:"テーマ別SOV",f:"テーマ別メンション ÷ 総メンション（12,534）。<br>排他割当の優先順位：企業ブランド・採用・DE&amp;I → ワクチン → オンコロジー → R&amp;D・提携。未分類＝ 12,534 − 4テーマ合計 ＝ 900件（7.2%）。"},
+themeNet:{t:"テーマ別ネット",f:"テーマごとに（肯定 − 否定）÷ メンション × 100。自動センチメントのため、疾患の描写が否定判定に寄る場合があります。"},
+entry:{t:"入口別の構成",f:"社名明記・各製品名の言及単位で集計した重複あり分類。1件が複数に該当し得るため合計は総メンションと一致しません。"},
+struct:{t:"報道構造",f:"伝統メディア1,755件を、株式・IR辞書に該当する記事と、非株式のテーマ別（ブランド→ワクチン→オンコロジー→R&amp;D）に排他的に割当。<br>未分類＝ 1,755 − 801 − 916 ＝ 38件。"},
+main:{t:"主題記事",f:"見出しに社名・製品名（MSD、キイトルーダ、シルガード、ガーダシル、米メルク、メルク等）を含み、MSDマニュアル・独メルク等を除いた記事。本文中の付随的言及を除く頑健性チェックとして使用。"},
+outlets:{t:"上位媒体",f:"主題記事416件を媒体別に集計した件数。配信元表記は媒体の登録名に準じます。"},
+compete:{t:"競合テーマ別SOV",f:"各社のテーマ別記事数 ÷ 4社のテーマ別記事数の合計。<br>例）ワクチン：211 ÷ （211 + 251 + 48 + 58）＝ 37.1%。<br>各社のスコープ（社名＋主力製品）は異なるため参考値です。"}
+};
+
+function weekly(){
+var W=720,H=250,l=46,r=12,t=20,b=40,max=1600,n=WK.length,sw=(W-l-r)/n;
+var s=S("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"週次メンション数の棒グラフ"});
+[0,400,800,1200,1600].forEach(function(v){var y=t+(H-t-b)*(1-v/max);s.appendChild(S("line",{x1:l,x2:W-r,y1:y,y2:y,"class":"grid"}));s.appendChild(S("text",{x:l-6,y:y+3,"class":"ax","text-anchor":"end"},f(v)));});
+WK.forEach(function(d,i){var h=(H-t-b)*d.v/max,x=l+i*sw+sw*0.18,w=sw*0.64,y=H-b-h;
+s.appendChild(S("rect",{x:x,y:y,width:w,height:h,rx:3,fill:"var(--teal)","fill-opacity":d.p?0.45:1}));
+s.appendChild(S("text",{x:x+w/2,y:y-5,"class":"vl","text-anchor":"middle"},f(d.v)));
+s.appendChild(S("text",{x:x+w/2,y:H-b+16,"class":"ax","text-anchor":"middle"},d.l));});
+document.getElementById("c-weekly").appendChild(s);}
+
+function netLine(){
+var W=720,H=250,l=46,r=14,t=20,b=40,n=WK.length,sw=(W-l-r)/n,rng=60;
+var s=S("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"週次ネットセンチメントの折れ線グラフ"});
+[0,-20,-40,-60].forEach(function(v){var y=t+(H-t-b)*(-v/rng);s.appendChild(S("line",{x1:l,x2:W-r,y1:y,y2:y,"class":"grid"}));s.appendChild(S("text",{x:l-6,y:y+3,"class":"ax","text-anchor":"end"},v===0?"0":"−"+Math.abs(v)));});
+var pts=WK.map(function(d,i){return [l+(i+0.5)*sw,t+(H-t-b)*(-d.n/rng),d];});
+s.appendChild(S("polyline",{points:pts.map(function(p){return p[0]+","+p[1];}).join(" "),fill:"none",stroke:"var(--neg)","stroke-width":2}));
+pts.forEach(function(p){s.appendChild(S("circle",{cx:p[0],cy:p[1],r:3.5,fill:"var(--neg)","fill-opacity":p[2].p?0.45:1}));s.appendChild(S("text",{x:p[0],y:p[1]+(p[2].n<-40?14:-8),"class":"vl","text-anchor":"middle"},netTxt(p[2].n)));s.appendChild(S("text",{x:p[0],y:H-b+16,"class":"ax","text-anchor":"middle"},p[2].l));});
+document.getElementById("c-net").appendChild(s);}
+
+function hbars(id,rows,o){
+var W=720,rh=o.rh||38,l=o.l||230,r=o.r||70,H=rows.length*rh+8;
+var s=S("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":o.aria});
+rows.forEach(function(d,i){var y=i*rh+4,w=(W-l-r)*d.v/o.max;
+var lab=S("text",{x:l-10,y:y+rh/2+4,"class":"lb","text-anchor":"end"},d.l);s.appendChild(lab);
+s.appendChild(S("rect",{x:l,y:y+6,width:Math.max(w,2),height:rh-14,rx:3,fill:d.c}));
+s.appendChild(S("text",{x:l+w+7,y:y+rh/2+4,"class":"vl"},d.t));});
+document.getElementById(id).appendChild(s);}
+
+function themes(){
+hbars("c-themes",TH.concat([{l:"未分類",n:900,c:C.oth}]).map(function(d){return {l:d.l,v:d.n,c:d.c,t:f(d.n)+"件（"+pc(d.n,TOTAL)+"%）"};}),{max:8200,l:210,r:120,aria:"テーマ別メンション構成比"});
+hbars("c-themenet",TH.map(function(d){return {l:d.l,v:Math.abs(d.net)||0.5,c:d.net>=0?"var(--pos)":"var(--neg)",t:netTxt(d.net)};}),{max:50,l:210,r:60,aria:"テーマ別ネットセンチメント"});
+var h="<tr><th>テーマ</th><th>メンション</th><th>構成比</th><th>エンゲージメント</th><th>EG構成比</th><th>推定リーチ（延べ）</th><th>ネット</th></tr>";
+TH.forEach(function(d){h+="<tr><td><span class=\"sw\" style=\"background:"+d.c+"\"></span>"+d.l+"</td><td>"+f(d.n)+"</td><td>"+pc(d.n,TOTAL)+"%</td><td>"+f(d.eng)+"</td><td>"+pc(d.eng,89974)+"%</td><td>"+(d.reach/1e8).toFixed(1)+"億</td><td class=\""+netCls(d.net)+"\">"+netTxt(d.net)+"</td></tr>";});
+h+="<tr><td><span class=\"sw\" style=\"background:"+C.oth+"\"></span>未分類</td><td>900</td><td>7.2%</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>";
+h+="<tr><td><b>合計</b></td><td><b>12,534</b></td><td>100%</td><td><b>89,974</b></td><td>—</td><td><b>119.4億</b></td><td class=\"neg\"><b>−28.1</b></td></tr>";
+document.getElementById("t-themes").innerHTML=h;}
+
+function stackBar(svg,x,y,w,h,parts,total){var cx=x;parts.forEach(function(p){var pw=w*p.n/total;svg.appendChild(S("rect",{x:cx,y:y,width:pw,height:h,fill:p.c}));if(pw>38){svg.appendChild(S("text",{x:cx+pw/2,y:y+h/2+4,"class":"wh","text-anchor":"middle"},pc(p.n,total)+"%"));}cx+=pw;});}
+function struct(){
+var W=720,H=110,s=S("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"伝統メディアの報道構造"});
+s.appendChild(S("text",{x:0,y:16,"class":"ax"},"件数基準（1,755件＝100%）"));
+stackBar(s,0,24,W,34,NEWS.parts,NEWS.total);
+var rp=NEWS.parts.filter(function(p){return p.reach;}),rt=11514328778,cx=0;
+s.appendChild(S("text",{x:0,y:80,"class":"ax"},"リーチ基準（延べ・別指標）"));
+var tmp=0;rp.forEach(function(p){tmp+=p.reach;});
+rp.forEach(function(p){var pw=W*p.reach/rt;s.appendChild(S("rect",{x:cx,y:88,width:pw,height:16,fill:p.c}));cx+=pw;});
+document.getElementById("c-struct").appendChild(s);
+document.getElementById("l-struct").innerHTML=NEWS.parts.map(function(p){return "<span><span class=\"sw\" style=\"background:"+p.c+"\"></span>"+p.l+" "+f(p.n)+"件</span>";}).join("");
+var h="<tr><th>区分</th><th>件数</th><th>構成比</th><th>推定リーチ（延べ）</th></tr>";
+NEWS.parts.forEach(function(p){h+="<tr><td><span class=\"sw\" style=\"background:"+p.c+"\"></span>"+p.l+"</td><td>"+f(p.n)+"</td><td>"+pc(p.n,NEWS.total)+"%</td><td>"+(p.reach?(p.reach/1e8).toFixed(1)+"億（"+pc(p.reach,11514328778)+"%）":"—")+"</td></tr>";});
+document.getElementById("t-struct").innerHTML=h;
+hbars("c-outlets",OUT.map(function(d){return {l:d[0],v:d[1],c:"var(--teal)",t:d[1]+"件"};}),{max:34,l:270,r:50,rh:30,aria:"主題記事の上位媒体"});}
+
+function compete(){
+var W=720,rh=50,l=150,H=COT.length*rh+10,s=S("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"テーマ別SOVの100%積み上げ棒グラフ"});
+COT.forEach(function(t,i){var y=i*rh+6,sum=0;CO.forEach(function(c){sum+=c[t[0]];});
+s.appendChild(S("text",{x:l-10,y:y+rh/2,"class":"lb","text-anchor":"end"},t[1]));
+var cx=l,bw=W-l-4;
+CO.forEach(function(c){var pw=bw*c[t[0]]/sum;s.appendChild(S("rect",{x:cx,y:y+6,width:pw,height:rh-20,fill:c.c}));if(pw>34){s.appendChild(S("text",{x:cx+pw/2,y:y+rh/2+1,"class":"wh","text-anchor":"middle"},pc(c[t[0]],sum)+"%"));}cx+=pw;});});
+document.getElementById("c-compete").appendChild(s);
+document.getElementById("l-compete").innerHTML=CO.map(function(c){return "<span><span class=\"sw\" style=\"background:"+c.c+"\"></span>"+c.k+"（記事"+f(c.total)+"件）</span>";}).join("");
+var h="<tr><th>テーマ</th>"+CO.map(function(c){return "<th>"+c.k+"</th>";}).join("")+"</tr>";
+COT.concat([["oth","その他・未分類"]]).forEach(function(t){h+="<tr><td>"+t[1]+"</td>"+CO.map(function(c){return "<td>"+pc(c[t[0]],c.total)+"%<br><span class=\"neu\" style=\"font-size:11px\">"+f(c[t[0]])+"件</span></td>";}).join("")+"</tr>";});
+document.getElementById("t-compete").innerHTML=h;}
+
+var CARDS=[
+{th:"onc",src:"日本経済新聞",d:"2026/12/18",t:"MSD、「キイトルーダ」・「キイジェクト」と「パドセブ」の併用療法について膀胱癌の術前・術後補助療法として承認を取得",u:"https://www.nikkei.com/article/DGXZRSP716920_Y6A211C2000000/",n:"膀胱癌の周術期治療で承認を取得したとの報道。承認ニュースの典型例です。",s:"推定リーチ 20,616,230"},
+{th:"onc",src:"日本経済新聞",d:"2026/11/26",t:"MSD、「キイトルーダ」と「キイジェクト」について進行・再発の子宮体がんに対する一次治療における単剤療法として承認を申請",u:"https://www.nikkei.com/article/DGXZRSP715805_W6A121C2000000/",n:"子宮体がんの一次治療での承認申請。次の承認ニュースの先行指標です。",s:"推定リーチ 21,439,290"},
+{th:"onc",src:"日本経済新聞",d:"2026/9/28",t:"エーザイとMerck & Co.、「レンビマ」と「ウェリレグ」の併用療法をccRCC成人患者治療として米国FDAが承認",u:"https://www.nikkei.com/article/DGXZRSP713009_Y6A920C2000000/",n:"米国での承認。提携先（エーザイ）の発表経由で報じられました。",s:"推定リーチ 22,312,582"},
+{th:"onc",src:"Yahoo!ニュース（ロイター）",d:"2026/12/1",t:"米サミットの肺がん治療薬、後期試験主要項目でキイトルーダに優越",u:"https://news.yahoo.co.jp/articles/2924e634268ada4eee9a5ec6e54f75a8168a66c6",n:"競合の後期試験結果。キイトルーダが比較対象として言及されました。",s:"推定リーチ 125,448,306",img:"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261201-00000089-reut-000-1-view.jpg?exp=10800"},
+{th:"onc",src:"Answers（note）",d:"2026/10/22",t:"【2025年度 国内医薬品売上高ランキング】キイトルーダ、2000億円突破で3年連続トップ…マンジャロが1000億円超え8位に",u:"https://note.com/answers_news/n/n475cd19eea36",n:"業界専門メディアによる国内売上ランキング記事。",s:"推定リーチ 59,693,784"},
+{th:"vac",src:"PR TIMES（MSD）",d:"2026/11/5",t:"11月は子宮頸がん予防啓発月間 子宮頸がん経験を描いたエッセイ漫画『さよならしきゅう』 期間限定で公開",u:"https://prtimes.jp/main/html/rd/p/000000018.000021129.html",n:"自社運営の啓発サイトでエッセイ漫画を期間限定公開。疾患啓発型の発信です。",s:"推定リーチ 29,866,613｜エンゲージメント 15",img:"https://prcdn.freetls.fastly.net/release_image/21129/18/21129-18-016f617a26fb2e69c6fef8591948f5ce-616x337.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"},
+{th:"vac",src:"日本経済新聞",d:"2026/10/9",t:"「子宮頸がんの死者ゼロ」は可能、ワクチンが予想以上の実績",u:"https://www.nikkei.com/article/DGXZQOSG248HJ0U6A920C2000000/",n:"ワクチンの実績を伝える事実報道。SNSでの共有が多い記事です。",s:"推定リーチ 22,312,582｜ソーシャル共有 3,499"},
+{th:"vac",src:"日本経済新聞",d:"2026/12/14",t:"おたふくかぜワクチンを定期接種に、厚労省部会が了承 空白解消へ",u:"https://www.nikkei.com/article/DGXZQOUA145JB0U6A211C2000000/",n:"定期接種化に関する制度報道。",s:"推定リーチ 20,616,230"},
+{th:"vac",src:"Yahoo!ニュース（共同通信）",d:"2026/10/22",t:"RSウイルス薬、公費投与へ前進 予防へ27年度にも小児定期接種",u:"https://news.yahoo.co.jp/articles/f6547bd1b707313c2bfc6812617f1298dde4180f",n:"予防領域の制度動向。",s:"推定リーチ 125,527,061"},
+{th:"vac",src:"厚生労働省",d:"2026/11/9",t:"第114回厚生科学審議会 予防接種・ワクチン分科会 副反応検討部会 議事録",u:"https://www.mhlw.go.jp/stf/newpage_77195.html",n:"公的機関の議事録。安全性評価の議論の一次情報です。",s:"閲覧推定 447,437"},
+{th:"rnd",src:"Yahoo!ニュース（NTTプレシジョンメディシン）",d:"2026/12/2",t:"MSD、京大病院、NTTプレシジョンメディシンがオンコロジー領域におけるリアルワールドデータ活用に向けたパートナーシップ協定を締結",u:"https://news.yahoo.co.jp/articles/809f8c685614246c9b72a84503754ce1b36860e0",n:"がん領域のRWD活用に関する3者協定。R&D・提携テーマの代表例です。",s:"推定リーチ 125,448,306",img:"https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261202-00010004-yjnewspr-000-1-view.jpg?exp=10800"},
+{th:"rnd",src:"Yahoo!ニュース",d:"2026/10/23",t:"モデルナとメルク開発のがんワクチン、メラノーマ再発・死亡リスク42％低減",u:"https://news.yahoo.co.jp/articles/a8c0c9e8ca8469bdf5715420548b7267f8c90716",n:"共同開発の個別化がんワクチンの試験結果。",s:"推定リーチ 125,527,061"},
+{th:"ir",src:"日本経済新聞",d:"2026/12/21",t:"ペプチドリーム、米メルクとの創薬契約を拡大 ペプチド薬を開発",u:"https://www.nikkei.com/article/DGXZQOUC217Q80R21C26A2000000/",n:"提携先起点の報道。株価材料として拡散しました。",s:"推定リーチ 22,312,582"},
+{th:"ir",src:"Yahoo!ファイナンス",d:"2026/12/22",t:"ペプチドリーム－急騰 米ＭＳＤとペプチド薬物複合体の共同研究・ライセンス契約を拡大",u:"https://finance.yahoo.co.jp/news/detail/25a900a0c527479bc0ca517a2b7e436f03ea3489",n:"株価動向の記事。MSDの発信とは別文脈で流通します。",s:"推定リーチ 9,991,588"},
+{th:"ir",src:"Yahoo!ニュース",d:"2026/10/23",t:"データ流出でモデルナ株26％安、メルクと開発のがんワクチン情報が拡散",u:"https://news.yahoo.co.jp/articles/ec0e543b19113af26f17a4ec8d92ad6d878d7960",n:"共同開発品の情報流出が株価に波及した報道。",s:"推定リーチ 125,527,061"},
+{th:"brand",src:"PR TIMES（MSD）",d:"2026/12/7",t:"MSD株式会社、「D&I Award 2026」で 最上位の「ベストワークプレイス」に6年連続で認定",u:"https://prtimes.jp/main/html/rd/p/000000020.000021129.html",n:"自社発信のD&I認定ニュース。ネットは肯定寄りです。",s:"推定リーチ 28,439,761｜エンゲージメント 9",img:"https://prcdn.freetls.fastly.net/release_image/21129/20/21129-20-fbb6f623d002882340e6c5f7d4515101-570x570.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"},
+{th:"brand",src:"朝日新聞（企業プレスリリース）",d:"2026/11/25",t:"MSD株式会社、職場におけるLGBTQ+への取り組みを評価する「PRIDE指標2026」でダブル受賞を達成 「ゴールド」8年連続受賞および「レインボー認定」獲得",u:"https://www.asahi.com/and/pressrelease/17080523",n:"PRIDE指標でゴールド8年連続、レインボー認定も獲得。",s:"推定リーチ 23,556,398"},
+{th:"brand",src:"note",d:"2026/11/25",t:"【企業分析 #004】MSD｜財務・年収と主力製品、パイプラインと開発職の観点",u:"https://note.com/deep_2731/n/n61a7dd5f1717",n:"就職・転職文脈の第三者による企業分析記事。",s:"推定リーチ 60,502,443"},
+{th:"vac",src:"X｜一般ユーザー",d:"2026/10/15",t:"子宮頸がん死亡の年齢分布を巡る論争の中で、MSDを名指しで批判する投稿",u:"https://x.com/georgebest1969/status/2110598281877467195",n:"コーパス内でエンゲージメント最大の投稿。個人の見解で、内容の真偽は未検証。自動判定はネガティブ。",s:"エンゲージメント 36,899｜閲覧 1,116,894",soc:1},
+{th:"vac",src:"X｜一般ユーザー",d:"2026/11/4",t:"HPVワクチンの男性への定期接種化に反対を呼びかける投稿（安全性に関する主張を含む）",u:"https://x.com/toshie_fujisan/status/2117730585842258025",n:"個人の主張であり、事実関係は未検証。男性接種を巡る論点の拡散例です。",s:"エンゲージメント 10,093｜閲覧 98,182",soc:1},
+{th:"vac",src:"X｜一般ユーザー",d:"2026/10/23",t:"シルガード9を自費接種した経験と、子宮頸がんの深刻さを語る投稿",u:"https://x.com/EOWHN4g04mSVo4R/status/2113470648895017230",n:"予防啓発に好意的な内容ですが、自動センチメントはネガティブ判定。疾患描写に引きずられた可能性があります。",s:"エンゲージメント 2,455｜閲覧 520,496",soc:1},
+{th:"onc",src:"X｜AnswersNews（業界メディア）",d:"2026/11/12",t:"IQVIA：2026年7〜9月の国内医療用医薬品売上、MSDのがん免疫療法薬が589億円で首位",u:"https://x.com/answers_news/status/2120849088946319871",n:"業界メディアによる市場データの紹介。事実ベースの肯定的文脈です。",s:"エンゲージメント 72｜閲覧 17,721",soc:1},
+{th:"vac",src:"X｜一般ユーザー",d:"2026/10/14",t:"「Merck製」を名乗る偽造イベルメクチン販売アカウントへの注意喚起",u:"https://x.com/hikaru1032/status/2110125315888717969",n:"MSD／Merck名義が悪用されるブランドリスクの例。商標・薬事の観点で要モニタリング。",s:"エンゲージメント 1,309｜閲覧 33,434",soc:1},
+{th:"brand",src:"X｜国会議員アカウント",d:"2026/11/23",t:"MSD代表取締役社長とドラッグ・ロスの課題について意見交換したとの投稿",u:"https://x.com/iwasaki_hina_/status/2124668722401169697",n:"政策対話の可視化例。公人アカウントの投稿です。",s:"エンゲージメント 71｜閲覧 1,714",soc:1}
+];
+var TL={all:"すべて",onc:"オンコロジー",vac:"ワクチン・予防医療",rnd:"R&D・提携",ir:"株式・IR起点",brand:"企業ブランド・DE&I"};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+function renderCards(flt){
+var el=document.getElementById("cards"),h="";
+CARDS.forEach(function(c){if(flt!=="all"&&c.th!==flt){return;}
+h+="<a class=\"card\" href=\""+esc(c.u)+"\" target=\"_blank\" rel=\"noopener\"><div class=\"thumb\"><span class=\"thbadge\">"+TL[c.th]+"</span>"+(c.img?"<img src=\""+esc(c.img)+"\" alt=\"\" loading=\"lazy\" onerror=\"this.style.display='none'\">":"")+"<span>"+esc(c.src)+"</span></div><div class=\"cb\"><div class=\"meta\">"+esc(c.src)+"・"+c.d+"</div><h4>"+esc(c.t)+"</h4><p>"+esc(c.n)+"</p><div class=\"stats\">"+esc(c.s)+"</div></div></a>";});
+el.innerHTML=h;
+Array.prototype.forEach.call(el.querySelectorAll("img"),function(im){im.addEventListener("error",function(){im.style.display="none";});});}
+function chips(){
+var box=document.getElementById("chips");
+Object.keys(TL).forEach(function(k){var b=document.createElement("button");b.className="chip";b.textContent=TL[k];b.setAttribute("aria-pressed",k==="all"?"true":"false");b.addEventListener("click",function(){Array.prototype.forEach.call(box.children,function(x){x.setAttribute("aria-pressed","false");});b.setAttribute("aria-pressed","true");renderCards(k);});box.appendChild(b);});
+renderCards("all");}
+
+var pop=null;
+function closePop(){if(pop){pop.remove();pop=null;}}
+document.addEventListener("click",function(e){
+var b=e.target.closest&&e.target.closest(".info");
+if(b){e.stopPropagation();var same=pop&&pop._b===b;closePop();if(same){return;}
+var d=INFO[b.getAttribute("data-k")];if(!d){return;}
+pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","dialog");pop.innerHTML="<b>"+d.t+"：算出式</b><p>"+d.f+"</p>";pop._b=b;document.body.appendChild(pop);
+var r=b.getBoundingClientRect(),w=pop.offsetWidth,x=Math.min(Math.max(r.left+window.scrollX-12,12),window.scrollX+document.documentElement.clientWidth-w-12);
+pop.style.left=x+"px";pop.style.top=(r.bottom+window.scrollY+8)+"px";
+}else if(!(e.target.closest&&e.target.closest(".pop"))){closePop();}
+var cp=e.target.closest&&e.target.closest(".copy");
+if(cp){var src=document.getElementById(cp.getAttribute("data-c")),txt=src.textContent;
+var done=function(){var o=cp.textContent;cp.textContent="コピーしました";setTimeout(function(){cp.textContent=o;},1500);};
+try{navigator.clipboard.writeText(txt).then(done,function(){sel(src);});}catch(er){sel(src);}}
+});
+function sel(node){var r=document.createRange();r.selectNodeContents(node);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closePop();}});
+
+var TABS=["summary","themes","ir","compete","cards","actions"];
+function show(name){if(TABS.indexOf(name)<0){name="summary";}closePop();
+TABS.forEach(function(t){document.getElementById("p-"+t).classList.toggle("on",t===name);});
+Array.prototype.forEach.call(document.querySelectorAll("nav.tabs button"),function(b){b.setAttribute("aria-selected",b.getAttribute("data-tab")===name?"true":"false");});
+window.scrollTo(0,0);}
+Array.prototype.forEach.call(document.querySelectorAll("nav.tabs button"),function(b){b.addEventListener("click",function(){var t=b.getAttribute("data-tab");try{if(location.hash!=="#"+t){location.hash=t;}else{show(t);}}catch(e){show(t);}});});
+window.addEventListener("hashchange",function(){show(location.hash.replace("#",""));});
+
+weekly();netLine();themes();struct();compete();chips();
+if(location.hash){show(location.hash.replace("#",""));}
 })();
 </script>
 </body>

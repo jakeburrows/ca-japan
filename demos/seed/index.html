@@ -1,619 +1,280 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>株式会社シード | メディア＆ソーシャル動向レポート（Meltwater MCP）</title>
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>シード（SEED）90日 Meltwater特別分析｜CEP別SOVと株式・IR報道比率</title>
+<meta name="claude:search" content="日本のコンタクトレンズメーカー、株式会社シード（SEED、ワンデーピュア、アイコフレ）の直近90日のメディア分析レポート。会話シーン別（CEP）のシェアオブボイス、メニコン・アキュビュー等との比較、TOBと上場廃止に伴う株式・IR報道と非株式報道の比率、注目記事と投稿を、タブで切り替えて閲覧できる。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
 <style>
-:root {
-  --brand: #0072BC;
-  --brand-deep: #0B3954;
-  --accent: #38A3D1;
-  --soft: #EEF7FC;
-  --tint: #D6ECF8;
-  --ink: #0F172A;
-  --muted: #475569;
-  --line: #E2E8F0;
-  --bg: #F8FAFC;
-  --card: #FFFFFF;
-  --pos: #15803D;
-  --pos-bg: #DCFCE7;
-  --neu: #475569;
-  --neu-bg: #F1F5F9;
-  --neg: #B91C1C;
-  --neg-bg: #FEE2E2;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-.topbar {
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  backdrop-filter: blur(8px);
-}
-.topbar-in {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 64px;
-  gap: 12px;
-  padding: 10px 0;
-}
-.co-brand { display: flex; align-items: center; gap: 12px; }
-.co-dot {
-  width: 12px; height: 34px; border-radius: 6px;
-  background: linear-gradient(180deg, var(--brand), var(--accent));
-  flex-shrink: 0;
-}
-.co-ja { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
-.co-en { font-size: 11.5px; color: var(--muted); font-weight: 500; }
-.top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.sample-badge {
-  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-  background: var(--soft); color: var(--brand); border: 1px solid var(--tint);
-}
-.mw-mark {
-  font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: #111827;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.mw-mark::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%; background: #28BBBB; display: inline-block;
-}
-.hero {
-  background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand) 68%, var(--accent) 140%);
-  color: #FFFFFF;
-  padding: 34px 0 38px;
-}
-.hero-meta {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px;
-}
-.hero-pill {
-  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
-  padding: 3px 10px; border-radius: 999px; color: #FFFFFF; font-weight: 600;
-}
-.hero h1 {
-  font-size: clamp(22px, 3.2vw, 31px); font-weight: 800; line-height: 1.3; margin-bottom: 10px; letter-spacing: -0.02em;
-}
-.hero-sub {
-  font-size: 14.5px; color: rgba(255,255,255,0.9); max-width: 780px;
-}
-.kpi-section { margin-top: -22px; position: relative; z-index: 10; }
-.section-eyebrow {
-  font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--brand);
-  text-transform: uppercase; margin-bottom: 10px;
-}
-.kpi-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-}
-.kpi-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 18px 18px 16px; box-shadow: 0 6px 20px rgba(15,23,42,0.05);
-  position: relative;
-}
-.kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
-.kpi-label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-.info-btn {
-  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line);
-  background: var(--soft); color: var(--brand); font-size: 12px; font-weight: 800;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  transition: all 0.15s ease; flex-shrink: 0;
-}
-.info-btn:hover, .info-btn[aria-expanded="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
-.kpi-val { font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; }
-.kpi-val small { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 3px; }
-.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
-.popover {
-  display: none; position: absolute; left: 12px; right: 12px; top: 44px; z-index: 40;
-  background: #0F172A; color: #F8FAFC; border-radius: 10px; padding: 12px 13px;
-  font-size: 11.8px; line-height: 1.55; box-shadow: 0 12px 28px rgba(15,23,42,0.28);
-}
-.popover.open { display: block; }
-.popover strong { color: #7DD3FC; display: block; margin-bottom: 3px; }
-.pop-close {
-  position: absolute; top: 6px; right: 8px; background: none; border: none;
-  color: #94A3B8; font-size: 14px; cursor: pointer;
-}
-.tabs-wrap { margin-top: 26px; }
-.tab-bar {
-  display: flex; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 0; overflow-x: auto;
-}
-.tab-btn {
-  appearance: none; border: none; background: transparent; cursor: pointer;
-  padding: 12px 18px; font-size: 14px; font-weight: 700; color: var(--muted);
-  border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
-  transition: color 0.15s, border-color 0.15s;
-}
-.tab-btn:hover { color: var(--ink); }
-.tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); }
-.tab-panel { display: none; padding: 24px 0 40px; }
-.tab-panel.active { display: block; }
-.grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
-.card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 20px 22px; box-shadow: 0 2px 10px rgba(15,23,42,0.03);
-}
-.card + .card { margin-top: 18px; }
-.card-title {
-  font-size: 15.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-}
-.card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
-.chart-box { position: relative; }
-.trend-svg { width: 100%; height: auto; display: block; }
-.chart-tip {
-  position: absolute; pointer-events: none; background: #0F172A; color: #fff;
-  font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 6px;
-  opacity: 0; transition: opacity 0.12s; transform: translate(-50%, -120%); white-space: nowrap;
-}
-.sent-bar {
-  display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 10px 0 10px;
-}
-.sent-pos { background: #16A34A; }
-.sent-neu { background: #94A3B8; }
-.sent-neg { background: #DC2626; }
-.sent-legend {
-  display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted);
-}
-.sent-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.bar-row { margin-bottom: 11px; }
-.bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; gap: 8px; }
-.bar-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bar-val { font-weight: 700; color: var(--muted); flex-shrink: 0; }
-.bar-track { height: 8px; background: #F1F5F9; border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; background: var(--brand); border-radius: 999px; }
-.bar-fill.accent { background: var(--accent); }
-.takeaways { list-style: none; display: grid; gap: 10px; margin-top: 8px; }
-.takeaways li {
-  background: var(--soft); border-left: 4px solid var(--brand);
-  padding: 11px 14px; border-radius: 0 10px 10px 0; font-size: 13.5px; color: var(--ink);
-}
-.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-.chip {
-  background: var(--soft); color: var(--brand-deep); border: 1px solid var(--tint);
-  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-}
-.chip small { opacity: 0.72; margin-left: 3px; }
-.ev-toggle {
-  margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
-  background: var(--brand); color: #FFFFFF; border: none; border-radius: 10px;
-  padding: 10px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-  transition: opacity 0.15s;
-}
-.ev-toggle:hover { opacity: 0.92; }
-.ev-drawer { display: none; margin-top: 16px; }
-.ev-drawer.open { display: block; }
-.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-.ev-card {
-  border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; background: #FFFFFF;
-  display: flex; flex-direction: column; gap: 7px;
-}
-.ev-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
-.ev-src { font-weight: 700; color: var(--brand); }
-.ev-date { color: var(--muted); }
-.pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: auto; }
-.pill.pos { background: var(--pos-bg); color: var(--pos); }
-.pill.neu { background: var(--neu-bg); color: var(--neu); }
-.pill.neg { background: var(--neg-bg); color: var(--neg); }
-.ev-title { font-size: 13.5px; font-weight: 700; line-height: 1.45; color: var(--ink); }
-.ev-excerpt { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
-.ev-link { font-size: 12px; font-weight: 700; color: var(--brand); text-decoration: none; margin-top: auto; }
-.ev-link:hover { text-decoration: underline; }
-.mcp-grid { display: grid; gap: 12px; margin-top: 10px; }
-.mcp-card {
-  display: flex; gap: 14px; align-items: flex-start;
-  background: var(--soft); border: 1px solid var(--tint); border-radius: 12px; padding: 15px 16px;
-}
-.mcp-num {
-  width: 34px; height: 34px; border-radius: 10px; background: var(--brand); color: #fff;
-  font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.mcp-body { flex: 1; }
-.mcp-q { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
-.copy-btn {
-  background: #FFFFFF; color: var(--brand); border: 1px solid var(--brand);
-  border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
-}
-.copy-btn:hover { background: var(--brand); color: #FFFFFF; }
-.watch-list { padding-left: 20px; display: grid; gap: 8px; font-size: 13.8px; color: var(--ink); margin-top: 8px; }
-.method-box {
-  background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
-  font-size: 12.5px; color: var(--muted); margin-top: 14px;
-}
-.method-box code {
-  display: block; margin-top: 6px; padding: 8px 10px; background: #FFFFFF;
-  border: 1px solid var(--line); border-radius: 8px; color: var(--ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; word-break: break-all;
-}
-footer {
-  border-top: 1px solid var(--line); background: #FFFFFF; padding: 20px 0;
-  font-size: 12px; color: var(--muted);
-}
-.foot-in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 860px) {
-  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  .grid-2 { grid-template-columns: 1fr; }
-}
-@media (max-width: 520px) {
-  .kpi-grid { grid-template-columns: 1fr; }
-  .topbar-in { flex-direction: column; align-items: flex-start; }
-}
+:root{--aqua:#0095D9;--aqua-ink:#00618D;--aqua-soft:#E3F4FC;--crystal:#F5FAFD;--paper:#FFFFFF;--ink:#10222D;--gray:#566874;--line:#D3E3EC;
+--ir:#27465A;--pos:#1A9E86;--neu:#B3C2CC;--neg:#D2554C;--b1:#0095D9;--b2:#2A4C60;--b3:#7DA2B8;--b4:#B7CAD6;--b5:#E1EAF0;--onb1:#FFFFFF;--warn-bg:#FFF6E3;--warn-line:#E9C46A;--shadow:0 1px 0 rgba(16,34,45,.04),0 10px 30px -18px rgba(0,100,150,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--aqua:#38B6EA;--aqua-ink:#8ED6F6;--aqua-soft:#0E2A38;--crystal:#0B1820;--paper:#102431;--ink:#E7F1F7;--gray:#9DB2BF;--line:#25414F;--ir:#7C9BB0;--pos:#3CC2A9;--neu:#4C6575;--neg:#EE7A71;--b1:#38B6EA;--b2:#9FB9C9;--b3:#5E8197;--b4:#3C5767;--b5:#2A404C;--onb1:#06212E;--warn-bg:#2B2410;--warn-line:#8A6D1E;--shadow:none}}
+:root[data-theme="dark"]{--aqua:#38B6EA;--aqua-ink:#8ED6F6;--aqua-soft:#0E2A38;--crystal:#0B1820;--paper:#102431;--ink:#E7F1F7;--gray:#9DB2BF;--line:#25414F;--ir:#7C9BB0;--pos:#3CC2A9;--neu:#4C6575;--neg:#EE7A71;--b1:#38B6EA;--b2:#9FB9C9;--b3:#5E8197;--b4:#3C5767;--b5:#2A404C;--onb1:#06212E;--warn-bg:#2B2410;--warn-line:#8A6D1E;--shadow:none}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);-webkit-text-size-adjust:100%}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--crystal);color:var(--ink);font:400 15px/1.8 "Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;letter-spacing:.01em}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--crystal);z-index:30}
+h1,h2,h3,h4{font-family:"Zen Kaku Gothic New","Noto Sans JP","Hiragino Sans",sans-serif;line-height:1.4;margin:0}
+a{color:var(--aqua-ink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--aqua);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.hero{padding:44px 0 30px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero h1{font-size:clamp(26px,4.2vw,40px);font-weight:900;letter-spacing:.02em}
+.hero .sub{color:var(--gray);margin:14px 0 0;max-width:34em}
+.hero .meta{margin:18px 0 0;font-size:13px;color:var(--gray)}
+.lens{position:relative;aspect-ratio:1;max-width:340px;width:100%;margin-inline:auto}
+.lens svg{width:100%;height:100%;display:block}
+.lens .r1{fill:none;stroke:var(--aqua);stroke-width:1.2;opacity:.9}.lens .r2{fill:none;stroke:var(--aqua);stroke-width:1;opacity:.5}.lens .r3{fill:none;stroke:var(--aqua);stroke-width:.8;opacity:.28}
+.lens .core{fill:var(--aqua-soft);stroke:var(--aqua);stroke-width:2}
+.lens .gl{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:.85}
+.lens .n{font:900 54px "Zen Kaku Gothic New","Noto Sans JP",sans-serif;fill:var(--aqua-ink)}.lens .t{font:500 13px "Noto Sans JP",sans-serif;fill:var(--gray)}
+.notice{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:16px 20px;margin:0 0 22px}
+.notice h2{font-size:16px;margin-bottom:6px}.notice p{margin:4px 0;font-size:14px}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--crystal) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding-block:8px}
+.tab{appearance:none;border:1px solid transparent;background:none;color:var(--gray);font:600 14px "Noto Sans JP",sans-serif;padding:9px 15px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--aqua);color:#fff}
+.tab:not([aria-selected="true"]):hover{border-color:var(--line);color:var(--ink)}
+main{padding:30px 0 60px}
+.panel[hidden]{display:none}
+h2.sec{font-size:24px;font-weight:900;margin:0 0 6px}
+.lead{color:var(--gray);margin:0 0 22px;max-width:46em}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow);margin:0 0 20px}
+.box h3{font-size:17px;margin-bottom:4px}.box .cap{color:var(--gray);font-size:13px;margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kl{font-size:13px;color:var(--gray);display:flex;align-items:center;gap:4px}.kv{font:900 30px/1.3 "Zen Kaku Gothic New","Noto Sans JP",sans-serif;color:var(--aqua-ink);margin-top:2px}.ks{font-size:12.5px;color:var(--gray)}
+.ibox{position:relative;display:inline-block}
+.info{appearance:none;border:1px solid var(--line);background:var(--aqua-soft);color:var(--aqua-ink);width:22px;height:22px;border-radius:50%;font:600 12px/1 "Noto Sans JP",sans-serif;cursor:pointer;padding:0}
+.info[aria-expanded="true"]{background:var(--aqua);color:#fff;border-color:var(--aqua)}
+.pop{position:absolute;z-index:20;left:-8px;top:30px;width:min(340px,82vw);background:var(--paper);color:var(--ink);border:1px solid var(--aqua);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.7;box-shadow:0 14px 36px -12px rgba(0,60,100,.45);text-align:left;font-weight:400}
+.pop[hidden]{display:none}.pop b{display:block;margin-bottom:4px;font-size:13px}
+.chart{width:100%;height:auto;display:block}
+.chart .grid{stroke:var(--line);stroke-width:1}.chart .axl{stroke:var(--gray);stroke-width:1.2}
+.chart .ax{font:400 12px "Noto Sans JP",sans-serif;fill:var(--gray)}.chart .vl{font:700 12px "Noto Sans JP",sans-serif;fill:var(--ink)}.chart .vl2{font:500 13px "Noto Sans JP",sans-serif;fill:var(--ink)}
+.chart .rl{font:600 13px "Noto Sans JP",sans-serif;fill:var(--ink)}.chart .segt{font:700 12.5px "Noto Sans JP",sans-serif}.chart .evt{font:500 12px "Noto Sans JP",sans-serif;fill:var(--ink)}
+.chart .bar{fill:var(--aqua)}.chart .bar.peak{fill:var(--aqua-ink)}.chart .bar.partial{fill:url(#hatch);stroke:var(--aqua);stroke-width:1}
+.chart .irl{stroke:var(--ir);stroke-width:1.2}.chart .prl{stroke:var(--aqua);stroke-width:1.2}
+.dns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dn{text-align:center}.dn svg{width:100%;max-width:150px;height:auto}.dl{font-size:12.5px;color:var(--gray);line-height:1.5;margin-top:2px}
+.dn-bg{fill:none;stroke:var(--b5);stroke-width:13}.dn-fg{fill:none;stroke:var(--aqua);stroke-width:13;stroke-linecap:butt}.dn-hi{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.9}
+.dn-v{font:900 20px "Zen Kaku Gothic New","Noto Sans JP",sans-serif;fill:var(--ink)}.dn-s{font:500 10.5px "Noto Sans JP",sans-serif;fill:var(--gray)}
+.tw{overflow-x:auto}
+table.tb{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
+.tb th,.tb td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tb thead th{font-weight:600;color:var(--gray);font-size:12.5px;background:var(--crystal)}
+.tb .n{text-align:right;font-variant-numeric:tabular-nums}.tb tr.me td{background:var(--aqua-soft);font-weight:600}
+.tb th.cg{background:var(--paper);font-weight:400;border-right:1px solid var(--line);width:210px;font-size:12.5px;line-height:1.5}
+.insights{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.insights li{padding:12px 16px;border-left:4px solid var(--aqua);background:var(--paper);border-radius:0 10px 10px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.insights li b{color:var(--aqua-ink)}
+.mx{font-size:12.5px;color:var(--gray)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:104px minmax(0,1fr)}
+.card.ir{border-top:3px solid var(--ir)}.card.pr,.card.sns{border-top:3px solid var(--aqua)}
+.thumb{display:block;background:radial-gradient(circle at 34% 30%,#fff 0 7%,transparent 8%),radial-gradient(circle at 50% 50%,var(--aqua-soft) 0 54%,var(--aqua) 56% 58%,var(--aqua-soft) 60%);min-height:104px;position:relative}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cb{padding:14px 16px;min-width:0}.cm{font-size:12px;color:var(--gray)}
+.card h4{font-size:14.5px;line-height:1.5;margin:3px 0 6px;font-weight:700;overflow-wrap:anywhere}.card h4 a{color:var(--ink)}.card h4 a:hover{color:var(--aqua-ink)}
+.card p{margin:0 0 6px;font-size:13px;line-height:1.7}.card .cn{color:var(--gray);font-size:12px}
+.cf{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.tg{font-size:11.5px;background:var(--aqua-soft);color:var(--aqua-ink);border-radius:999px;padding:2px 9px}.mt{font-size:11.5px;color:var(--gray)}
+.pc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 16px}
+.pc h4{font-size:16px;margin-bottom:4px}.pc p{margin:0 0 10px;color:var(--gray);font-size:13.5px}
+.pc pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--crystal);border:1px solid var(--line);border-radius:10px;padding:14px;font:400 13px/1.8 "Noto Sans JP",sans-serif;margin:0 0 10px}
+.cp{appearance:none;border:0;background:var(--aqua);color:#fff;font:600 13px "Noto Sans JP",sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer}
+.act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.act .box{margin:0}.act h3{font-size:16px}.act ul{margin:8px 0 0;padding-left:1.2em}.act li{margin:4px 0}
+.src{font-size:12.5px;color:var(--gray);border-top:1px solid var(--line);padding-top:14px;margin-top:26px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--gray);font-size:12.5px}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.lens{max-width:250px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cards,.act{grid-template-columns:1fr}.dns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.card{grid-template-columns:78px minmax(0,1fr)}.kv{font-size:24px}.wrap{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
-<style>
-  .hero-pill-dept { background: rgba(255,255,255,0.24); font-weight: 800; }
-  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
-  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
-  .dept-name { font-size: 0.9rem; font-weight: 800; color: var(--brand-deep); margin-bottom: 6px; }
-  .dept-text { margin: 0; font-size: 13px; color: #334155; line-height: 1.65; }
-  .dept-tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--brand-deep); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 8px; }
-  .note-small { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
-  .chip-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-  @media (max-width: 860px) { .dept-grid { grid-template-columns: 1fr; } }
-</style>
-</head>
-<body>
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <div class="co-brand">
-      <div class="co-dot"></div>
-      <div>
-        <div class="co-ja">株式会社シード</div>
-        <div class="co-en">SEED Co., Ltd.</div>
-      </div>
-    </div>
-    <div class="top-right">
-      <span class="sample-badge">サンプル</span>
-      <span class="mw-mark">Meltwater</span>
-    </div>
-  </div>
-</header>
+</head><body>
+<header class="hero"><div class="wrap">
+<div>
+<h1>シード（SEED）<br>90日 Meltwater特別分析</h1>
+<p class="sub">会話のシーン（CEP）ごとに、シードがどれだけ語られているかを競合と並べて測り、TOB・上場廃止の報道が製品・ブランド報道にどれだけ影響したかを確かめました。</p>
+<p class="meta">分析期間 2026年9月25日〜12月24日／日本・日本語／想定読者 マーケティング部・ブランドPR・広報ご担当者様</p>
+</div>
+<div class="lens" role="img" aria-label="総言及数2,017件">
+<svg viewBox="0 0 300 300"><circle class="r3" cx="150" cy="150" r="146"/><circle class="r2" cx="150" cy="150" r="128"/><circle class="r1" cx="150" cy="150" r="108"/><circle class="core" cx="150" cy="150" r="90"/>
+<path class="gl" d="M92 112 A66 66 0 0 1 134 80"/><text class="n" x="150" y="160" text-anchor="middle">2,017</text><text class="t" x="150" y="186" text-anchor="middle">90日間の総言及（件）</text></svg>
+</div></div></header>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-meta">
-      <span class="hero-pill hero-pill-dept">医療機器・コンタクトレンズ｜マーケティング・ブランド／広報・サステナビリティ／お客様相談・品質部門向け</span>
-      <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（90日間）</span>
-      <span class="hero-pill">対象市場：日本市場（JP）</span>
-    </div>
-    <h1>株式会社シード様<br>直近90日間 メディア・SNS動向インサイト</h1>
-    <p class="hero-sub">Meltwaterのリアルタイムデータ（MCP連携）をもとに、株式会社シード様に関する国内ニュース報道・SNS発話トレンド、論調構成、およびマーケティング・ブランド／広報・サステナビリティ／お客様相談・品質に向けた2027年Q1の活用テーマをまとめました。</p>
-  </div>
+<nav class="tabs" aria-label="レポートの章"><div class="wrap" role="tablist">
+<button class="tab" role="tab" data-t="summary" aria-selected="true">全体像</button>
+<button class="tab" role="tab" data-t="cep" aria-selected="false">CEP別シェア</button>
+<button class="tab" role="tab" data-t="ir" aria-selected="false">株式・IR報道</button>
+<button class="tab" role="tab" data-t="compare" aria-selected="false">競合との比較</button>
+<button class="tab" role="tab" data-t="cards" aria-selected="false">注目記事・投稿</button>
+<button class="tab" role="tab" data-t="q1" aria-selected="false">Q1の施策</button>
+<button class="tab" role="tab" data-t="prompts" aria-selected="false">プロンプト3選</button>
+<button class="tab" role="tab" data-t="method" aria-selected="false">算出方法</button>
+</div></nav>
+
+<main><div class="wrap">
+
+<section class="panel" id="p-summary">
+<div class="notice"><h2>最初にご確認ください：上場区分と現在の状況</h2>
+<p>取得した報道では、シードはラックスシェア・プレシジョン・ケイマン（立訊精密工業傘下）によるTOB（1株795円）が10月に成立し、株式併合を経て、<b>2026年12月21日に東証スタンダード市場から上場廃止</b>となりました。依頼文の「東証プライム上場」とは異なるため、本レポートは実態に合わせ、株式・IR報道を「TOBから上場廃止までの開示報道」として分析しています。</p>
+<p>出典：日本M&Aセンター（10/14）、東証開示の掲載記事（12/2）。いずれも第4章のカードからご確認いただけます。</p></div>
+<h2 class="sec">90日間の全体像</h2>
+<p class="lead">ノイズ除外後の総言及は2,017件、センチメントは中立が大半でした。ピークは12/7週の216件で、期間後半の12月に再び増えています。</p>
+<div class="kpis"><div class="kpi"><div class="kl">総言及数<span class="ibox"><button class="info" type="button" aria-expanded="false" aria-label="総言及数の算出式" data-pop="k1">ⓘ</button><span class="pop" id="pop-k1" role="note" hidden><b>総言及数</b>2026/09/25〜12/24（JST）に公開された日本語・日本発のニュース、SNS、掲示板等のうち、シード関連語を含み、ノイズ語を除いたドキュメントの件数。<br>算出：Meltwater集計の件数（doc）。同音異義（ガンダムSEED、シード投資・シード権、別会社のシード・プランニング、別ブランドのOLENS）を除外。</span></span></div><div class="kv">2,017</div><div class="ks">2026/9/25〜12/24（90日）日本・日本語</div></div><div class="kpi"><div class="kl">推定リーチ（潜在到達）<span class="ibox"><button class="info" type="button" aria-expanded="false" aria-label="推定リーチ（潜在到達）の算出式" data-pop="k2">ⓘ</button><span class="pop" id="pop-k2" role="note" hidden><b>推定リーチ（潜在到達）</b>各ドキュメントのリーチ（媒体の想定読者数と投稿者のフォロワー数の大きい方）の合計。<br>ニュースポータルの転載で大きく膨らむため、エンゲージメントとは合算・同軸比較できません。</span></span></div><div class="kv">104.7億</div><div class="ks">10,469,399,072</div></div><div class="kpi"><div class="kl">エンゲージメント<span class="ibox"><button class="info" type="button" aria-expanded="false" aria-label="エンゲージメントの算出式" data-pop="k3">ⓘ</button><span class="pop" id="pop-k3" role="note" hidden><b>エンゲージメント</b>投稿への反応（いいね、コメント、共有、Redditでの共有等）の合計。<br>算出：Meltwaterのengagement指標。ニュース記事は反応が取得できないため大半が0です。</span></span></div><div class="kv">8,959</div><div class="ks">いいね・コメント・共有等の合計</div></div><div class="kpi"><div class="kl">純センチメント<span class="ibox"><button class="info" type="button" aria-expanded="false" aria-label="純センチメントの算出式" data-pop="k4">ⓘ</button><span class="pop" id="pop-k4" role="note" hidden><b>純センチメント</b>算出式：（ポジティブ件数 − ネガティブ件数）÷ 全言及件数 × 100。<br>（251 − 40）÷ 2,017 × 100 ≒ +10.5。中立が85.5%を占めるため、絶対値は小さく出ます。</span></span></div><div class="kv">+10.5</div><div class="ks">ポジ251／ネガ40／中立1,724</div></div><div class="kpi"><div class="kl">ユニーク投稿者<span class="ibox"><button class="info" type="button" aria-expanded="false" aria-label="ユニーク投稿者の算出式" data-pop="k5">ⓘ</button><span class="pop" id="pop-k5" role="note" hidden><b>ユニーク投稿者</b>異なる投稿者（アカウント）の概算数。Meltwaterのunique_authors指標。複数媒体で同一人物が重複する場合があります。</span></span></div><div class="kv">580</div><div class="ks">概算の投稿者数</div></div><div class="kpi"><div class="kl">ユニーク媒体<span class="ibox"><button class="info" type="button" aria-expanded="false" aria-label="ユニーク媒体の算出式" data-pop="k6">ⓘ</button><span class="pop" id="pop-k6" role="note" hidden><b>ユニーク媒体</b>異なる掲載媒体（アウトレット）の概算数。Meltwaterのunique_outlets指標。</span></span></div><div class="kv">110</div><div class="ks">概算の掲載媒体数</div></div></div>
+<div class="box"><h3>週次の言及数<span class="ibox"><button class="info" type="button" aria-expanded="false" aria-label="週次の言及数の算出式" data-pop="w1">ⓘ</button><span class="pop" id="pop-w1" role="note" hidden><b>週次の言及数</b>各週（月曜起点）に公開された言及の件数。期間は9/25〜12/24のため、最初と最後の週は部分週（斜線）です。14週の合計＝2,017件で総言及数と一致します。</span></span></h3><p class="cap">斜線は期間端の部分週です。濃い棒がピークの週です。</p><svg class="chart" viewBox="0 0 780 290" role="img" aria-label="週次の総言及数（14週）"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--aqua-soft)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--aqua)" stroke-width="2.4"/></pattern></defs><line x1="44" x2="774" y1="246.0" y2="246.0" class="grid"/><text x="36" y="250.0" class="ax" text-anchor="end">0</text><line x1="44" x2="774" y1="190.5" y2="190.5" class="grid"/><text x="36" y="194.5" class="ax" text-anchor="end">60</text><line x1="44" x2="774" y1="135.0" y2="135.0" class="grid"/><text x="36" y="139.0" class="ax" text-anchor="end">120</text><line x1="44" x2="774" y1="79.5" y2="79.5" class="grid"/><text x="36" y="83.5" class="ax" text-anchor="end">180</text><line x1="44" x2="774" y1="24.0" y2="24.0" class="grid"/><text x="36" y="28.0" class="ax" text-anchor="end">240</text><rect x="52.3" y="211.8" width="35.3" height="34.2" rx="3" class="bar partial"/><text x="69.9" y="205.8" class="vl" text-anchor="middle">37</text><text x="69.9" y="264" class="ax" text-anchor="middle">9/21*</text><rect x="104.2" y="69.3" width="35.3" height="176.7" rx="3" class="bar"/><text x="121.8" y="63.3" class="vl" text-anchor="middle">191</text><text x="121.8" y="264" class="ax" text-anchor="middle">9/28</text><rect x="156.0" y="72.1" width="35.3" height="173.9" rx="3" class="bar"/><text x="173.6" y="66.1" class="vl" text-anchor="middle">188</text><text x="173.6" y="264" class="ax" text-anchor="middle">10/5</text><rect x="207.9" y="131.3" width="35.3" height="114.7" rx="3" class="bar"/><text x="225.5" y="125.3" class="vl" text-anchor="middle">124</text><text x="225.5" y="264" class="ax" text-anchor="middle">10/12</text><rect x="259.7" y="169.2" width="35.3" height="76.8" rx="3" class="bar"/><text x="277.4" y="163.2" class="vl" text-anchor="middle">83</text><text x="277.4" y="264" class="ax" text-anchor="middle">10/19</text><rect x="311.6" y="103.6" width="35.3" height="142.4" rx="3" class="bar"/><text x="329.2" y="97.6" class="vl" text-anchor="middle">154</text><text x="329.2" y="264" class="ax" text-anchor="middle">10/26</text><rect x="363.4" y="80.4" width="35.3" height="165.6" rx="3" class="bar"/><text x="381.1" y="74.4" class="vl" text-anchor="middle">179</text><text x="381.1" y="264" class="ax" text-anchor="middle">11/2</text><rect x="415.3" y="125.8" width="35.3" height="120.2" rx="3" class="bar"/><text x="432.9" y="119.8" class="vl" text-anchor="middle">130</text><text x="432.9" y="264" class="ax" text-anchor="middle">11/9</text><rect x="467.2" y="105.4" width="35.3" height="140.6" rx="3" class="bar"/><text x="484.8" y="99.4" class="vl" text-anchor="middle">152</text><text x="484.8" y="264" class="ax" text-anchor="middle">11/16</text><rect x="519.0" y="130.4" width="35.3" height="115.6" rx="3" class="bar"/><text x="536.6" y="124.4" class="vl" text-anchor="middle">125</text><text x="536.6" y="264" class="ax" text-anchor="middle">11/23</text><rect x="570.9" y="143.3" width="35.3" height="102.7" rx="3" class="bar"/><text x="588.5" y="137.3" class="vl" text-anchor="middle">111</text><text x="588.5" y="264" class="ax" text-anchor="middle">11/30</text><rect x="622.7" y="46.2" width="35.3" height="199.8" rx="3" class="bar peak"/><text x="640.4" y="40.2" class="vl" text-anchor="middle">216</text><text x="640.4" y="264" class="ax" text-anchor="middle">12/7</text><rect x="674.6" y="54.5" width="35.3" height="191.5" rx="3" class="bar"/><text x="692.2" y="48.5" class="vl" text-anchor="middle">207</text><text x="692.2" y="264" class="ax" text-anchor="middle">12/14</text><rect x="726.4" y="135.0" width="35.3" height="111.0" rx="3" class="bar partial"/><text x="744.1" y="129.0" class="vl" text-anchor="middle">120</text><text x="744.1" y="264" class="ax" text-anchor="middle">12/21*</text><text x="44" y="282" class="ax">週の起点（月曜）。*は期間端の部分週（9/25〜9/27、12/21〜12/24）。縦軸は件数。</text></svg></div>
+<div class="box"><h3>センチメントの構成<span class="ibox"><button class="info" type="button" aria-expanded="false" aria-label="センチメント構成の算出式" data-pop="s1">ⓘ</button><span class="pop" id="pop-s1" role="note" hidden><b>センチメント構成</b>Meltwaterの文書単位センチメント（ポジティブ／ニュートラル／ネガティブ）の件数を、判定不能2件を除いた2,015件で割った構成比。</span></span></h3><svg class="chart" viewBox="0 0 780 96" role="img" aria-label="センチメント構成"><rect x="0.0" y="10" width="97.2" height="30" fill="var(--pos)"/><rect x="97.2" y="10" width="667.4" height="30" fill="var(--neu)"/><rect x="764.5" y="10" width="15.5" height="30" fill="var(--neg)"/><text x="0" y="66" class="vl2">ポジティブ 251件（12.5%）</text><text x="390" y="66" class="vl2" text-anchor="middle">ニュートラル 1,724件（85.6%）</text><text x="780" y="66" class="vl2" text-anchor="end">ネガティブ 40件（2.0%）</text><text x="0" y="88" class="ax">判定不能2件を除く2,015件を100%とした構成比。</text></svg></div>
+<ul class="insights">
+<li><b>ネガティブは40件（2.0%）にとどまります。</b>買収・TOB・上場廃止に触れた、ニュース以外のチャネルの言及は26件で、すべて中立、エンゲージメントは合計15でした。現時点で生活者側の不安の広がりは確認できません。</li>
+<li><b>言及の大半はニュースです。</b>総言及2,017件のうちニュースは781件（38.7%）で、推定リーチの98.3%を占めます。反応（エンゲージメント）はSNS側に集中します。</li>
+</ul>
+<p class="src">Source：Meltwater／2026/09/25〜12/24／日本・日本語／n=2,017。出力は人による確認のうえでご利用ください。</p>
 </section>
 
-<main class="wrap">
-  <section class="kpi-section" aria-label="要点KPI">
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点① ニュース報道件数</span>
-          <button type="button" class="info-btn" data-pop="pop1" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="media">635<small>件</small></div>
-        <div class="kpi-sub">全体の11.1% ・ 最大 2026/10/26週（94件）</div>
-        <div class="popover" id="pop1">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ニュース報道件数）</strong>
-          2026/09/25〜2026/12/24（JST）の90日間に、Meltwaterの日本国内ニュース・放送・RSS・ブログ等（メディア区分）で検索条件に一致した記事件数（doc count）＝635件。週次バケット14週の合計（635件）と一致。全体比＝635 ÷ 5,703 × 100 ＝ 11.1%。
-        </div>
-      </div>
+<section class="panel" id="p-cep" hidden>
+<h2 class="sec">会話シーン（CEP）別のシェアオブボイス</h2>
+<p class="lead">コンタクトレンズを選ぶ・使う場面を4つに分け、シード、メニコン、アキュビュー、アルコン、ボシュロムの5社で言及数のシェアを出しました。生活者の会話に絞るため、株式・IRとCSR（空ケース回収等）の記事は除外しています。</p>
+<div class="box"><h3>CEPごとの5社シェア<span class="ibox"><button class="info" type="button" aria-expanded="false" aria-label="CEP別シェアの算出式" data-pop="c1">ⓘ</button><span class="pop" id="pop-c1" role="note" hidden><b>CEP別シェア</b>算出式：（そのブランドのCEP該当言及数）÷（CEP内の5ブランド言及数の合計）×100。<br>1件の投稿が複数ブランドやCEPに当てはまる場合は重複して数える（多重ラベル）ため、CEPをまたぐ合計は総言及数と一致しません。CEPはキーワード判定で、推測を含みます。</span></span></h3><p class="cap">棒の中の数値はCEP内シェアです。棒にカーソルを合わせると件数が出ます。</p><svg class="chart" viewBox="0 0 780 318" role="img" aria-label="CEP別シェアオブボイス（5ブランド）"><text x="0" y="34" class="rl">1　国産・品質・安心／乾燥・装用感</text><rect x="190.0" y="18" width="132.2" height="30" fill="var(--b1)"><title>シード 547件（25.4%）</title></rect><text x="256.1" y="38" class="segt" text-anchor="middle" fill="var(--onb1)">25.4%</text><rect x="322.2" y="18" width="122.8" height="30" fill="var(--b2)"><title>メニコン 508件（23.6%）</title></rect><text x="383.6" y="38" class="segt" text-anchor="middle" fill="var(--onb1)">23.6%</text><rect x="445.0" y="18" width="163.4" height="30" fill="var(--b3)"><title>アキュビュー(J&amp;J) 676件（31.4%）</title></rect><text x="526.8" y="38" class="segt" text-anchor="middle" fill="var(--ink)">31.4%</text><rect x="608.5" y="18" width="60.9" height="30" fill="var(--b4)"><title>アルコン 252件（11.7%）</title></rect><text x="638.9" y="38" class="segt" text-anchor="middle" fill="var(--ink)">11.7%</text><rect x="669.4" y="18" width="40.6" height="30" fill="var(--b5)"><title>ボシュロム 168件（7.8%）</title></rect><text x="689.7" y="38" class="segt" text-anchor="middle" fill="var(--ink)">7.8%</text><text x="780" y="38" class="ax" text-anchor="end">n=2,151</text><text x="0" y="96" class="rl">2　カラコン・自然盛り</text><rect x="190.0" y="80" width="117.5" height="30" fill="var(--b1)"><title>シード 115件（22.6%）</title></rect><text x="248.7" y="100" class="segt" text-anchor="middle" fill="var(--onb1)">22.6%</text><rect x="307.5" y="80" width="165.5" height="30" fill="var(--b2)"><title>メニコン 162件（31.8%）</title></rect><text x="390.2" y="100" class="segt" text-anchor="middle" fill="var(--onb1)">31.8%</text><rect x="473.0" y="80" width="195.1" height="30" fill="var(--b3)"><title>アキュビュー(J&amp;J) 191件（37.5%）</title></rect><text x="570.6" y="100" class="segt" text-anchor="middle" fill="var(--ink)">37.5%</text><rect x="668.1" y="80" width="24.5" height="30" fill="var(--b4)"><title>アルコン 24件（4.7%）</title></rect><rect x="692.6" y="80" width="17.4" height="30" fill="var(--b5)"><title>ボシュロム 17件（3.3%）</title></rect><text x="780" y="100" class="ax" text-anchor="end">n=509</text><text x="0" y="158" class="rl">3　遠近両用・乱視・近視抑制</text><rect x="190.0" y="142" width="101.7" height="30" fill="var(--b1)"><title>シード 187件（19.6%）</title></rect><text x="240.9" y="162" class="segt" text-anchor="middle" fill="var(--onb1)">19.6%</text><rect x="291.7" y="142" width="214.3" height="30" fill="var(--b2)"><title>メニコン 394件（41.2%）</title></rect><text x="398.9" y="162" class="segt" text-anchor="middle" fill="var(--onb1)">41.2%</text><rect x="506.0" y="142" width="107.2" height="30" fill="var(--b3)"><title>アキュビュー(J&amp;J) 197件（20.6%）</title></rect><text x="559.6" y="162" class="segt" text-anchor="middle" fill="var(--ink)">20.6%</text><rect x="613.2" y="142" width="53.3" height="30" fill="var(--b4)"><title>アルコン 98件（10.3%）</title></rect><text x="639.8" y="162" class="segt" text-anchor="middle" fill="var(--ink)">10.3%</text><rect x="666.5" y="142" width="43.5" height="30" fill="var(--b5)"><title>ボシュロム 80件（8.4%）</title></rect><text x="688.2" y="162" class="segt" text-anchor="middle" fill="var(--ink)">8.4%</text><text x="780" y="162" class="ax" text-anchor="end">n=956</text><text x="0" y="220" class="rl">4　処方・価格・配送・トラブル</text><rect x="190.0" y="204" width="101.3" height="30" fill="var(--b1)"><title>シード 457件（19.5%）</title></rect><text x="240.6" y="224" class="segt" text-anchor="middle" fill="var(--onb1)">19.5%</text><rect x="291.3" y="204" width="167.7" height="30" fill="var(--b2)"><title>メニコン 757件（32.3%）</title></rect><text x="375.1" y="224" class="segt" text-anchor="middle" fill="var(--onb1)">32.3%</text><rect x="459.0" y="204" width="138.9" height="30" fill="var(--b3)"><title>アキュビュー(J&amp;J) 627件（26.7%）</title></rect><text x="528.4" y="224" class="segt" text-anchor="middle" fill="var(--ink)">26.7%</text><rect x="597.9" y="204" width="58.3" height="30" fill="var(--b4)"><title>アルコン 263件（11.2%）</title></rect><text x="627.0" y="224" class="segt" text-anchor="middle" fill="var(--ink)">11.2%</text><rect x="656.2" y="204" width="53.8" height="30" fill="var(--b5)"><title>ボシュロム 243件（10.4%）</title></rect><text x="683.1" y="224" class="segt" text-anchor="middle" fill="var(--ink)">10.4%</text><text x="780" y="224" class="ax" text-anchor="end">n=2,347</text><rect x="190" y="290" width="12" height="12" rx="2" fill="var(--b1)" stroke="var(--line)"/><text x="208" y="301" class="ax">シード</text><rect x="269" y="290" width="12" height="12" rx="2" fill="var(--b2)" stroke="var(--line)"/><text x="287" y="301" class="ax">メニコン</text><rect x="361" y="290" width="12" height="12" rx="2" fill="var(--b3)" stroke="var(--line)"/><text x="379" y="301" class="ax">アキュビュー(J&amp;J)</text><rect x="596" y="290" width="12" height="12" rx="2" fill="var(--b4)" stroke="var(--line)"/><text x="614" y="301" class="ax">アルコン</text><rect x="688" y="290" width="12" height="12" rx="2" fill="var(--b5)" stroke="var(--line)"/><text x="706" y="301" class="ax">ボシュロム</text></svg></div>
+<div class="box"><h3>シードのシェアと順位<span class="ibox"><button class="info" type="button" aria-expanded="false" aria-label="シードのCEP内シェアと順位の算出式" data-pop="c2">ⓘ</button><span class="pop" id="pop-c2" role="note" hidden><b>シードのCEP内シェアと順位</b>算出式：シードの言及数÷CEP内5社合計。順位は言及数の多い順。<br>例：CEP1 547÷2,151＝25.4%（676のアキュビューに次ぐ2位）。</span></span></h3><p class="cap">リング内は5社中のシェアと順位です。</p><div class="dns"><div class="dn"><svg viewBox="0 0 110 110" role="img" aria-label="CEP1のシードのシェア25.4%"><circle cx="55" cy="55" r="40" class="dn-bg"/><circle cx="55" cy="55" r="40" class="dn-fg" stroke-dasharray="63.9 251.3" transform="rotate(-90 55 55)"/><path d="M30 40 A32 32 0 0 1 52 23" class="dn-hi"/><text x="55" y="53" text-anchor="middle" class="dn-v">25.4%</text><text x="55" y="70" text-anchor="middle" class="dn-s">2位／5社</text></svg><div class="dl">国産・品質・安心／乾燥・装用感</div></div><div class="dn"><svg viewBox="0 0 110 110" role="img" aria-label="CEP2のシードのシェア22.6%"><circle cx="55" cy="55" r="40" class="dn-bg"/><circle cx="55" cy="55" r="40" class="dn-fg" stroke-dasharray="56.8 251.3" transform="rotate(-90 55 55)"/><path d="M30 40 A32 32 0 0 1 52 23" class="dn-hi"/><text x="55" y="53" text-anchor="middle" class="dn-v">22.6%</text><text x="55" y="70" text-anchor="middle" class="dn-s">3位／5社</text></svg><div class="dl">カラコン・自然盛り</div></div><div class="dn"><svg viewBox="0 0 110 110" role="img" aria-label="CEP3のシードのシェア19.6%"><circle cx="55" cy="55" r="40" class="dn-bg"/><circle cx="55" cy="55" r="40" class="dn-fg" stroke-dasharray="49.2 251.3" transform="rotate(-90 55 55)"/><path d="M30 40 A32 32 0 0 1 52 23" class="dn-hi"/><text x="55" y="53" text-anchor="middle" class="dn-v">19.6%</text><text x="55" y="70" text-anchor="middle" class="dn-s">3位／5社</text></svg><div class="dl">遠近両用・乱視・近視抑制</div></div><div class="dn"><svg viewBox="0 0 110 110" role="img" aria-label="CEP4のシードのシェア19.5%"><circle cx="55" cy="55" r="40" class="dn-bg"/><circle cx="55" cy="55" r="40" class="dn-fg" stroke-dasharray="48.9 251.3" transform="rotate(-90 55 55)"/><path d="M30 40 A32 32 0 0 1 52 23" class="dn-hi"/><text x="55" y="53" text-anchor="middle" class="dn-v">19.5%</text><text x="55" y="70" text-anchor="middle" class="dn-s">3位／5社</text></svg><div class="dl">処方・価格・配送・トラブル</div></div></div></div>
+<ul class="insights">
+<li><b>最も強いのはCEP1（国産・品質・安心／装用感）です。</b>シードは25.4%で2位。1位のアキュビューとは129件差で、メニコン（508件）を上回ります。</li>
+<li><b>最も遅れているのはCEP3（遠近両用・乱視・近視抑制）です。</b>シードは19.6%で3位、メニコンは41.2%（394件）と、シードの約2.1倍です。</li>
+<li><b>CEP4（処方・価格・配送・トラブル）は件数こそ457件ありますが、反応が弱い領域です。</b>1件あたりのエンゲージメントは0.7で、メニコンの6.5、アキュビューの9.7を大きく下回ります。純センチメントも+7.7とシードの4CEPで最も低くなっています。</li>
+<li><b>CEP2（カラコン）は件数が少ないものの、好意度が高い領域です。</b>シードの純センチメントは+23.5で4CEP中最高。一方でエンゲージメントはシード499に対し、アキュビュー4,285、メニコン2,791と差があります。</li>
+</ul>
+<p class="src">Source：Meltwater／2026/09/25〜12/24／日本・日本語。5ブランド合算のコンタクトレンズ文脈の言及。シード1,396件（IR・CSR・OLENS除外）。</p>
+</section>
 
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点② ソーシャル言及件数</span>
-          <button type="button" class="info-btn" data-pop="pop2" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="social">5,068<small>件</small></div>
-        <div class="kpi-sub">全体の88.9% ・ 主力 X (旧Twitter)（97.3%）</div>
-        <div class="popover" id="pop2">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ソーシャル言及件数）</strong>
-          同90日間に、日本国内の主要SNS（X・Instagram・YouTube・TikTok・ブログ・掲示板/Q&amp;A等）で検索条件に一致した公開投稿件数＝5,068件。週次バケット14週の合計（5,068件）と一致。主力プラットフォーム比率＝4,931 ÷ 5,068 × 100 ＝ 97.3%。
-        </div>
-      </div>
+<section class="panel" id="p-ir" hidden>
+<h2 class="sec">株式・IR報道と非株式報道の比率（伝統メディア）</h2>
+<p class="lead">ニュース媒体のシード関連報道781件を、タイトルをもとに「株式・IR」と「製品・アイケア啓発・医療・ブランドPR等」に分けました。</p>
+<div class="box"><h3>件数とリーチの比率<span class="ibox"><button class="info" type="button" aria-expanded="false" aria-label="株式・IR比率の算出式" data-pop="i1">ⓘ</button><span class="pop" id="pop-i1" role="note" hidden><b>株式・IR比率</b>算出式：株式・IR報道件数÷ニュース報道件数。66÷781＝8.5%（リーチは309,120,359÷10,290,699,176＝3.0%）。<br>株式・IRはタイトルに「7743」「TOB」「公開買付」「株式併合」「上場廃止」「大量保有」「変更報告書」「5%ルール」「決算」「臨時報告書」「ラックスシェア」「株価」等を含むものと定義。非株式＝全体−株式・IR。</span></span></h3><svg class="chart" viewBox="0 0 780 190" role="img" aria-label="伝統メディアにおける株式・IR報道と非株式報道の比率"><text x="0" y="33" class="rl">報道件数</text><rect x="150" y="14" width="53.2" height="30" fill="var(--ir)"/><rect x="203.2" y="14" width="576.8" height="30" fill="var(--aqua)"/><text x="211.2" y="34" class="segt" fill="var(--onb1)">株式・IR 8.5%（66件）</text><text x="772" y="34" class="segt" fill="var(--onb1)" text-anchor="end">非株式 91.5%（715件）</text><text x="0" y="89" class="rl">推定リーチ</text><rect x="150" y="70" width="18.9" height="30" fill="var(--ir)"/><rect x="168.9" y="70" width="611.1" height="30" fill="var(--aqua)"/><text x="176.9" y="90" class="segt" fill="var(--onb1)">3.0%</text><text x="772" y="90" class="segt" fill="var(--onb1)" text-anchor="end">非株式 97.0%（99.8億）</text><text x="0" y="146" class="ax">伝統メディア（ニュース）781件、推定リーチ102.9億。株式・IRはタイトル判定。リーチは潜在到達で件数と別指標です。</text><rect x="0" y="160" width="12" height="12" rx="2" fill="var(--ir)"/><text x="18" y="171" class="ax">株式・IR・業績・株主報道</text><rect x="190" y="160" width="12" height="12" rx="2" fill="var(--aqua)"/><text x="208" y="171" class="ax">製品・アイケア啓発・医療・ブランドPR・CSR（非株式）</text></svg></div>
+<div class="box"><h3>株式・IR報道の内訳<span class="ibox"><button class="info" type="button" aria-expanded="false" aria-label="株式・IR内訳の算出式" data-pop="i2">ⓘ</button><span class="pop" id="pop-i2" role="note" hidden><b>株式・IR内訳</b>タイトル判定の下位分類：企業行動（TOB・株式併合・上場廃止）23件、大量保有・変更報告書22件、決算・臨時報告書等16件。「その他」は66−61＝5件（差分算出）。</span></span></h3><svg class="chart" viewBox="0 0 780 172" role="img" aria-label="株式・IR報道の内訳"><text x="0" y="25" class="rl">TOB・株式併合・上場廃止</text><rect x="260" y="6" width="398.1" height="26" rx="3" fill="var(--ir)"/><text x="666.1" y="25" class="vl2">23件</text><text x="0" y="65" class="rl">大量保有・変更報告書（5%ルール）</text><rect x="260" y="46" width="380.8" height="26" rx="3" fill="var(--ir)"/><text x="648.8" y="65" class="vl2">22件</text><text x="0" y="105" class="rl">決算・臨時報告書・開示</text><rect x="260" y="86" width="276.9" height="26" rx="3" fill="var(--ir)"/><text x="544.9" y="105" class="vl2">16件</text><text x="0" y="145" class="rl">その他の株式関連（差分）</text><rect x="260" y="126" width="86.5" height="26" rx="3" fill="var(--ir)"/><text x="354.5" y="145" class="vl2">5件</text></svg><p class="mx">本文にTOB・株式併合・上場廃止・ラックスシェア等を含むニュースは53件（6.8%）で、タイトル判定の企業行動より広い範囲を示します。</p></div>
+<div class="box"><h3>月別のニュース件数</h3><svg class="chart" viewBox="0 0 780 190" role="img" aria-label="月別ニュース件数"><rect x="70" y="134.0" width="120" height="16.0" rx="3" class="bar partial"/><text x="130.0" y="128.0" class="vl" text-anchor="middle">40</text><text x="130.0" y="172" class="ax" text-anchor="middle">9月(25-30日)</text><rect x="250" y="53.2" width="120" height="96.8" rx="3" class="bar"/><text x="310.0" y="47.2" class="vl" text-anchor="middle">242</text><text x="310.0" y="172" class="ax" text-anchor="middle">10月</text><rect x="430" y="41.6" width="120" height="108.4" rx="3" class="bar"/><text x="490.0" y="35.6" class="vl" text-anchor="middle">271</text><text x="490.0" y="172" class="ax" text-anchor="middle">11月</text><rect x="610" y="58.8" width="120" height="91.2" rx="3" class="bar"/><text x="670.0" y="52.8" class="vl" text-anchor="middle">228</text><text x="670.0" y="172" class="ax" text-anchor="middle">12月(1-24日)</text></svg></div>
+<div class="box"><h3>株式・IRとブランド広報の時系列</h3><p class="cap">日付は報道とプレスリリースで確認できたものです。</p><svg class="chart" viewBox="0 0 780 300" role="img" aria-label="株式・IRイベントとブランドPRの時系列"><line x1="20" x2="760" y1="150" y2="150" class="axl"/><line x1="69.3" x2="69.3" y1="144" y2="156" class="axl"/><text x="73.3" y="168" class="ax">10月</text><line x1="324.2" x2="324.2" y1="144" y2="156" class="axl"/><text x="328.2" y="168" class="ax">11月</text><line x1="570.9" x2="570.9" y1="144" y2="156" class="axl"/><text x="574.9" y="168" class="ax">12月</text><line x1="176.2" x2="176.2" y1="26" y2="150" class="irl"/><circle cx="176.2" cy="150" r="5" fill="var(--ir)"/><text x="182.2" y="24" class="evt" text-anchor="start">10/14 TOB成立</text><line x1="225.6" x2="225.6" y1="60" y2="150" class="irl"/><circle cx="225.6" cy="150" r="5" fill="var(--ir)"/><text x="231.6" y="58" class="evt" text-anchor="start">10/20 決済開始</text><line x1="357.1" x2="357.1" y1="94" y2="150" class="irl"/><circle cx="357.1" cy="150" r="5" fill="var(--ir)"/><text x="363.1" y="92" class="evt" text-anchor="start">11/5 株式併合を発表</text><line x1="579.1" x2="579.1" y1="26" y2="150" class="irl"/><circle cx="579.1" cy="150" r="5" fill="var(--ir)"/><text x="585.1" y="24" class="evt" text-anchor="start">12/2 株主総会承認・上場廃止決定</text><line x1="735.3" x2="735.3" y1="60" y2="150" class="irl"/><circle cx="735.3" cy="150" r="5" fill="var(--ir)"/><text x="729.3" y="58" class="evt" text-anchor="end">12/21 上場廃止</text><line x1="110.4" x2="110.4" y1="150" y2="270" class="prl"/><circle cx="110.4" cy="150" r="5" fill="var(--aqua)"/><text x="116.4" y="282" class="evt" text-anchor="start">10/6 鴻巣市へ寄付</text><line x1="283.1" x2="283.1" y1="150" y2="236" class="prl"/><circle cx="283.1" cy="150" r="5" fill="var(--aqua)"/><text x="289.1" y="248" class="evt" text-anchor="start">10/27 アイコフレClear発表</text><line x1="365.3" x2="365.3" y1="150" y2="202" class="prl"/><circle cx="365.3" cy="150" r="5" fill="var(--aqua)"/><text x="371.3" y="214" class="evt" text-anchor="start">11/6 Clear発売</text><line x1="464.0" x2="464.0" y1="150" y2="270" class="prl"/><circle cx="464.0" cy="150" r="5" fill="var(--aqua)"/><text x="470.0" y="282" class="evt" text-anchor="start">11/18 遠近両用 新色</text><line x1="570.9" x2="570.9" y1="150" y2="236" class="prl"/><circle cx="570.9" cy="150" r="5" fill="var(--aqua)"/><text x="576.9" y="248" class="evt" text-anchor="start">12/1 東京GB支援</text><line x1="702.4" x2="702.4" y1="150" y2="202" class="prl"/><circle cx="702.4" cy="150" r="5" fill="var(--aqua)"/><text x="696.4" y="214" class="evt" text-anchor="end">12/17 浜田市協定</text><text x="20" y="14" class="ax">上段 株式・IR（報道で確認できた日付）</text><text x="20" y="296" class="ax">下段 ブランド・CSR（プレスリリース等の日付）</text></svg></div>
+<ul class="insights">
+<li><b>ニュース報道の91.5%は株式・IR以外です。</b>TOBと上場廃止という大きな出来事がありながら、報道の主役は新製品（アイコフレClear、遠近両用の新色）、スポーツ支援、自治体との資源循環協定でした。</li>
+<li><b>株式・IR報道は件数では少数ですが、確実に存在します。</b>うち約3分の1（23件）が企業行動、約3分の1（22件）が大量保有の報告書で、定型的な開示が中心です。</li>
+<li><b>上場廃止（12/21）以降、株式・IR報道は構造的に減る見込みです。</b>今後の報道量は、ブランド・CSRの発信がそのまま左右することになります。</li>
+</ul>
+<p class="src">Source：Meltwater／2026/09/25〜12/24／日本・日本語／ニュース（オンライン・紙）n=781。分類はタイトルのキーワード判定で、推測を含みます。</p>
+</section>
 
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点③ 総合センチメント</span>
-          <button type="button" class="info-btn" data-pop="pop3" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="pos">4.1<small>% ポジティブ</small></div>
-        <div class="kpi-sub">中立 95.5% ／ ネガティブ 0.4%</div>
-        <div class="popover" id="pop3">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（総合センチメント比率）</strong>
-          ニュース＋SNSのセンチメント判定済み件数（ポジティブ235＋ニュートラル5,446＋ネガティブ20＝5,701件）を分母とします。<br>
-          ポジティブ＝235 ÷ 5,701 × 100 ＝ 4.1%<br>
-          ニュートラル＝5,446 ÷ 5,701 × 100 ＝ 95.5%<br>
-          ネガティブ＝20 ÷ 5,701 × 100 ＝ 0.4%<br>判定なし（unknown）2件は分母から除外。
-        </div>
-      </div>
+<section class="panel" id="p-compare" hidden>
+<h2 class="sec">競合とのCEP別の文脈比較</h2>
+<p class="lead">各CEPで、言及数、反応（エンゲージメント）、好意度（純センチメント）を並べました。シードの行を強調しています。</p>
+<div class="box"><h3>コンタクトレンズ文脈の総量<span class="ibox"><button class="info" type="button" aria-expanded="false" aria-label="ブランド総量の算出式" data-pop="p1">ⓘ</button><span class="pop" id="pop-p1" role="note" hidden><b>ブランド総量</b>各ブランド名とコンタクト／カラコンの語が同時に出る言及の件数。IR・CSRは除外。シェア＝ブランド件数÷5社合計（9,583件）。</span></span></h3><div class="tw"><table class="tb"><thead><tr><th scope="col">ブランド</th><th scope="col" class="n">コンタクトレンズ文脈の言及数</th><th scope="col" class="n">5社内シェア</th><th scope="col" class="n">エンゲージメント</th><th scope="col" class="n">純センチメント</th></tr></thead><tbody><tr><td>メニコン</td><td class="n">4,544</td><td class="n">47.4%</td><td class="n">37,158</td><td class="n">+22.4</td></tr><tr><td>アキュビュー(J&amp;J)</td><td class="n">2,817</td><td class="n">29.4%</td><td class="n">25,507</td><td class="n">+12.6</td></tr><tr class=me><td>シード</td><td class="n">1,396</td><td class="n">14.6%</td><td class="n">7,495</td><td class="n">+13.4</td></tr><tr><td>ボシュロム</td><td class="n">439</td><td class="n">4.6%</td><td class="n">826</td><td class="n">+26.7</td></tr><tr><td>アルコン</td><td class="n">387</td><td class="n">4.0%</td><td class="n">2,402</td><td class="n">+9.6</td></tr></tbody></table></div></div>
+<div class="box"><h3>CEP×ブランドの詳細<span class="ibox"><button class="info" type="button" aria-expanded="false" aria-label="1件あたりと純センチメントの算出式" data-pop="p2">ⓘ</button><span class="pop" id="pop-p2" role="note" hidden><b>1件あたりと純センチメント</b>1件あたり＝エンゲージメント÷言及数。純センチメント＝（ポジ−ネガ）÷言及数×100。セルの色の濃さは絶対値に比例します。</span></span></h3><div class="tw"><table class="tb"><thead><tr><th scope="col">CEP</th><th scope="col">ブランド</th><th scope="col" class="n">言及数</th><th scope="col" class="n">CEP内シェア</th><th scope="col" class="n">エンゲージメント</th><th scope="col" class="n">1件あたり</th><th scope="col" class="n">純センチメント</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="5" class="cg"><b>CEP1</b><br>国産・品質・安心／乾燥・装用感</th><td>アキュビュー(J&amp;J)</td><td class="n">676</td><td class="n">31.4%</td><td class="n">7,413</td><td class="n">11.0</td><td class="n" style="background:color-mix(in srgb, var(--pos) 18%, transparent)">+23.2</td></tr><tr class="me"><td>シード</td><td class="n">547</td><td class="n">25.4%</td><td class="n">1,151</td><td class="n">2.1</td><td class="n" style="background:color-mix(in srgb, var(--pos) 9%, transparent)">+11.5</td></tr><tr><td>メニコン</td><td class="n">508</td><td class="n">23.6%</td><td class="n">1,283</td><td class="n">2.5</td><td class="n" style="background:color-mix(in srgb, var(--pos) 15%, transparent)">+19.1</td></tr><tr><td>アルコン</td><td class="n">252</td><td class="n">11.7%</td><td class="n">366</td><td class="n">1.5</td><td class="n" style="background:color-mix(in srgb, var(--pos) 6%, transparent)">+8.3</td></tr><tr><td>ボシュロム</td><td class="n">168</td><td class="n">7.8%</td><td class="n">274</td><td class="n">1.6</td><td class="n" style="background:color-mix(in srgb, var(--pos) 5%, transparent)">+7.1</td></tr><tr><th scope="rowgroup" rowspan="5" class="cg"><b>CEP2</b><br>カラコン・自然盛り</th><td>アキュビュー(J&amp;J)</td><td class="n">191</td><td class="n">37.5%</td><td class="n">4,285</td><td class="n">22.4</td><td class="n" style="background:color-mix(in srgb, var(--pos) 16%, transparent)">+20.4</td></tr><tr><td>メニコン</td><td class="n">162</td><td class="n">31.8%</td><td class="n">2,791</td><td class="n">17.2</td><td class="n" style="background:color-mix(in srgb, var(--pos) 25%, transparent)">+32.7</td></tr><tr class="me"><td>シード</td><td class="n">115</td><td class="n">22.6%</td><td class="n">499</td><td class="n">4.3</td><td class="n" style="background:color-mix(in srgb, var(--pos) 18%, transparent)">+23.5</td></tr><tr><td>アルコン</td><td class="n">24</td><td class="n">4.7%</td><td class="n">17</td><td class="n">0.7</td><td class="n" style="background:color-mix(in srgb, var(--pos) 3%, transparent)">+4.2</td></tr><tr><td>ボシュロム</td><td class="n">17</td><td class="n">3.3%</td><td class="n">1</td><td class="n">0.1</td><td class="n" style="background:color-mix(in srgb, var(--pos) 0%, transparent)">+0.0</td></tr><tr><th scope="rowgroup" rowspan="5" class="cg"><b>CEP3</b><br>遠近両用・乱視・近視抑制</th><td>メニコン</td><td class="n">394</td><td class="n">41.2%</td><td class="n">2,007</td><td class="n">5.1</td><td class="n" style="background:color-mix(in srgb, var(--pos) 38%, transparent)">+49.5</td></tr><tr><td>アキュビュー(J&amp;J)</td><td class="n">197</td><td class="n">20.6%</td><td class="n">3,259</td><td class="n">16.5</td><td class="n" style="background:color-mix(in srgb, var(--pos) 6%, transparent)">+8.1</td></tr><tr class="me"><td>シード</td><td class="n">187</td><td class="n">19.6%</td><td class="n">960</td><td class="n">5.1</td><td class="n" style="background:color-mix(in srgb, var(--pos) 9%, transparent)">+11.8</td></tr><tr><td>アルコン</td><td class="n">98</td><td class="n">10.3%</td><td class="n">51</td><td class="n">0.5</td><td class="n" style="background:color-mix(in srgb, var(--pos) 6%, transparent)">+8.2</td></tr><tr><td>ボシュロム</td><td class="n">80</td><td class="n">8.4%</td><td class="n">52</td><td class="n">0.7</td><td class="n" style="background:color-mix(in srgb, var(--pos) 2%, transparent)">+2.5</td></tr><tr><th scope="rowgroup" rowspan="5" class="cg"><b>CEP4</b><br>処方・価格・配送・トラブル</th><td>メニコン</td><td class="n">757</td><td class="n">32.3%</td><td class="n">4,906</td><td class="n">6.5</td><td class="n" style="background:color-mix(in srgb, var(--pos) 27%, transparent)">+35.4</td></tr><tr><td>アキュビュー(J&amp;J)</td><td class="n">627</td><td class="n">26.7%</td><td class="n">6,090</td><td class="n">9.7</td><td class="n" style="background:color-mix(in srgb, var(--pos) 9%, transparent)">+11.8</td></tr><tr class="me"><td>シード</td><td class="n">457</td><td class="n">19.5%</td><td class="n">309</td><td class="n">0.7</td><td class="n" style="background:color-mix(in srgb, var(--pos) 6%, transparent)">+7.7</td></tr><tr><td>アルコン</td><td class="n">263</td><td class="n">11.2%</td><td class="n">2,187</td><td class="n">8.3</td><td class="n" style="background:color-mix(in srgb, var(--pos) 5%, transparent)">+6.1</td></tr><tr><td>ボシュロム</td><td class="n">243</td><td class="n">10.4%</td><td class="n">319</td><td class="n">1.3</td><td class="n" style="background:color-mix(in srgb, var(--pos) 4%, transparent)">+5.8</td></tr></tbody></table></div></div>
+<ul class="insights">
+<li><b>メニコンは遠近両用・近視抑制（CEP3）で突出しています。</b>シェア41.2%に加え、純センチメントは+49.5と全セルで最高です。高付加価値の医療寄り領域での信頼が厚いことがうかがえます。</li>
+<li><b>アキュビューは反応の大きさで先行します。</b>CEP2のエンゲージメントは4,285、1件あたり22.4。同じカラコン領域のシード（4.3）と比べ、投稿1件あたりの反応が約5.2倍です。</li>
+<li><b>シードは「量はあるが反応が薄い」構図です。</b>CEP1・CEP4で件数は2位・3位の水準ですが、1件あたりの反応は競合上位の約1/5〜1/14にとどまります（CEP1：2.1対アキュビュー11.0）。</li>
+<li><b>アルコン・ボシュロムは言及量が小さく、CEP2はどちらも30件未満です。</b>カラコンの競争はシード、メニコン、アキュビューの3社が中心です。</li>
+</ul>
+<p class="src">Source：Meltwater／2026/09/25〜12/24／日本・日本語。CEPと競合の判定はキーワードによる推測を含みます。ジョンソン・エンド・ジョンソンは「アキュビュー」関連で集計しています。</p>
+</section>
 
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点④ 最大話題ピーク週</span>
-          <button type="button" class="info-btn" data-pop="pop4" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="peak">12/14<small>週</small></div>
-        <div class="kpi-sub">合計 3,793件（90日総計 5,703件）</div>
-        <div class="popover" id="pop4">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（最大話題ピーク週）</strong>
-          週次バケット（月曜始まり・JST）ごとにニュース件数＋SNS件数を合算し、最大の週を抽出。最大は2026/12/14週（3,793件、90日総計5,703件の66.5%）。ニュース単独の最大は2026/10/26週（94件）、SNS単独の最大は2026/12/14週（3,755件）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="panel" id="p-cards" hidden>
+<h2 class="sec">注目記事・投稿</h2>
+<p class="lead">実在の記事・投稿へのリンク付きです（新しいタブで開きます）。個人は「一般ユーザー」として匿名化し、個人の顔写真が写る画像は表示していません。</p>
+<h3 style="margin:8px 0 10px">株式・IR報道</h3><div class="cards"><article class="card ir"><a class="thumb ph" href="https://www.nihon-ma.co.jp/news/20261014_7743-7/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><div class="cb"><div class="cm">日本M&amp;Aセンター M&amp;A Magazine／2026/10/14</div><h4><a href="https://www.nihon-ma.co.jp/news/20261014_7743-7/" target="_blank" rel="noopener">中国・立訊精密工業傘下のラックスシェア・プレシジョン・ケイマンによるシードへのTOBが成立</a></h4><p>買付価格は1株795円、買付け後の所有割合は43.29%、決済開始日は10月20日と報じられています。全株を取得できなかったため、株主を2者のみとする手続きに進み、所定の手続き後に上場廃止となる見込みと伝えています。</p><div class="cf"><span class="tg">TOB</span><span class="tg">株式・IR</span><span class="mt">ニュース／ニュートラル／推定リーチ 127,660</span></div></div></article><article class="card ir"><a class="thumb ph" href="https://kabutan.jp/news/marketnews/?&amp;b=n202611051296" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><div class="cb"><div class="cm">株探 Kabutan／2026/11/05</div><h4><a href="https://kabutan.jp/news/marketnews/?&amp;b=n202611051296" target="_blank" rel="noopener">【速報】シード、株式併合を発表</a></h4><p>株式併合、単元株式数の定めの廃止及び定款の一部変更に関する適時開示を速報した記事です。</p><div class="cf"><span class="tg">株式併合</span><span class="tg">株式・IR</span><span class="mt">ニュース／ニュートラル／推定リーチ 2,255,046</span></div></div></article><article class="card ir"><a class="thumb ph" href="https://finance.yahoo.co.jp/news/detail/ee393698387c79ab7e846fb198c6cd336f4e0c6a" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><div class="cb"><div class="cm">Yahoo!ファイナンス／2026/12/02</div><h4><a href="https://finance.yahoo.co.jp/news/detail/ee393698387c79ab7e846fb198c6cd336f4e0c6a" target="_blank" rel="noopener">シード、株式併合を発表（承認決議）</a></h4><p>株式併合等に係る承認決議のお知らせを伝える速報記事。今回の取得記事の中でリーチが最も大きい株式・IR報道です。</p><div class="cf"><span class="tg">株式併合</span><span class="tg">株式・IR</span><span class="mt">ニュース／ニュートラル／推定リーチ 10,086,344</span></div></div></article><article class="card ir"><a class="thumb ph" href="https://b2b-ch.infomart.co.jp/news/detail.page?IMNEWS1=7089742" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><div class="cb"><div class="cm">BtoBプラットフォーム 業界チャネル（東証開示の掲載）／2026/12/02</div><h4><a href="https://b2b-ch.infomart.co.jp/news/detail.page?IMNEWS1=7089742" target="_blank" rel="noopener">上場廃止等の決定：（株）シード</a></h4><p>東証の開示として、コード7743（スタンダード市場）の整理銘柄指定期間は12月2日〜20日、上場廃止日は12月21日と掲載されています。株主総会で株式併合の議案が承認されたことが理由です。</p><div class="cf"><span class="tg">上場廃止</span><span class="tg">株式・IR</span><span class="mt">ニュース／ニュートラル／推定リーチ 154,113</span></div></div></article></div>
+<h3 style="margin:26px 0 10px">非株式の報道（製品・ブランドPR・CSR）</h3><div class="cards"><article class="card pr"><a class="thumb ph" href="https://beauty.oricon.co.jp/pressrelease/3055256/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><div class="cb"><div class="cm">ORICON STYLE（プレスリリース転載）／2026/10/27</div><h4><a href="https://beauty.oricon.co.jp/pressrelease/3055256/" target="_blank" rel="noopener">アイコフレからクリアレンズ誕生。澄んだうるおいと快適な装用感を提供</a></h4><p>「シード Eye coffret 1day UV M」から近視用・乱視用のクリアレンズが11月6日に新発売。今回の取得記事で最大リーチの非株式報道です。</p><div class="cf"><span class="tg">CEP1 装用感</span><span class="tg">CEP3 乱視用</span><span class="tg">新製品</span><span class="mt">ニュース／ニュートラル／推定リーチ 41,335,681</span></div></div></article><article class="card pr"><a class="thumb ph" href="https://news.toremaga.com/sports/pro/4387573.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><div class="cb"><div class="cm">トレたま（スポーツメディア）／2026/12/02</div><h4><a href="https://news.toremaga.com/sports/pro/4387573.html" target="_blank" rel="noopener">東京グレートベアーズの選手にコンタクトレンズ提供 シードのスポーツ支援</a></h4><p>「SEED Projects Of Road To Sports」として、プロバレーボールチームへコンタクトレンズの提供を開始したと報じています。</p><div class="cf"><span class="tg">スポーツ支援</span><span class="tg">ブランドPR</span><span class="mt">ニュース／ニュートラル／推定リーチ 2,812</span></div></div></article><article class="card pr"><a class="thumb ph" href="https://news.dellows.jp/1366746/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><div class="cb"><div class="cm">dellows／2026/11/26</div><h4><a href="https://news.dellows.jp/1366746/" target="_blank" rel="noopener">株式会社シード、「第2回NAGOMi大賞」で特別賞を受賞</a></h4><p>外国人材の共生支援に関する表彰で「成長を支える企業賞」を受賞したと伝えています。</p><div class="cf"><span class="tg">表彰</span><span class="tg">企業ブランド</span><span class="mt">ニュース／ニュートラル／推定リーチ 40,121</span></div></div></article><article class="card pr"><a class="thumb ph" href="https://news.3rd-in.co.jp/article/d164e476-fe95-11f1-99b2-9ca3ba09c411" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><div class="cb"><div class="cm">3rd-in（ローカルニュース）／2026/12/23</div><h4><a href="https://news.3rd-in.co.jp/article/d164e476-fe95-11f1-99b2-9ca3ba09c411" target="_blank" rel="noopener">株式会社シードによる浜田市との資源循環推進への協力体制「BLUE SEED PROJECT」</a></h4><p>コンタクトレンズ空ケースの回収に関する協定を12月17日に締結。自治体との連携が続いています。</p><div class="cf"><span class="tg">CSR</span><span class="tg">資源循環</span><span class="mt">ニュース／ニュートラル／推定リーチ 133,525</span></div></div></article></div>
+<h3 style="margin:26px 0 10px">SNS・動画の投稿（エンゲージメント上位から選定）</h3><div class="cards"><article class="card sns"><a class="thumb" href="https://www.instagram.com/p/DfZDfuYINgF/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://scontent-lhr11-1.cdninstagram.com/v/t51.82787-15/891673491_18415429186082684_2549266198594197107_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=u96mNZWzVvAQ7kNvwE4sisr&_nc_oc=AdrcsVKRHbYgMyjigxLPl4pVFm5XkwshccTIfXsaahjOWUnKg7vRwNPHp_iuCsanG_E&_nc_zt=23&_nc_ht=scontent-lhr11-1.cdninstagram.com&edm=AL-3X8kEAAAA&_nc_gid=YjbEikHUPzxSQdmSZjcFGg&oh=00_AQRYpMUU602O4I_2Vjc-wTs2vh5tL4e6bTGQ97Wi0fsfnQ&oe=6AF44D5B" loading="lazy" alt="" onerror="this.style.display='none'"></a><div class="cb"><div class="cm">公式アカウント（アイコフレ）／Instagram／2026/11/06</div><h4><a href="https://www.instagram.com/p/DfZDfuYINgF/" target="_blank" rel="noopener">アイコフレ公式：クリアレンズ（近視用・乱視用）新発売の告知</a></h4><p>サークルレンズとオン・オフで使い分ける提案。あえて盛らない日やフォーマルな場面での活用を訴求しています。</p><div class="cf"><span class="tg">CEP2</span><span class="tg">CEP3 乱視用</span><span class="mt">エンゲージメント71／閲覧3,213／推定リーチ21,420／ポジティブ</span></div></div></article><article class="card sns"><a class="thumb" href="https://www.instagram.com/p/Df4IisLoKR8/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://scontent-lhr6-1.cdninstagram.com/v/t51.82787-15/910778376_18417131845082684_511721676860420689_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ufLvnw4ULeAQ7kNvwGuLm7l&_nc_oc=AdqrdB4D4tvJVQ0omAdYuJ_-wOBWtelQ8eC_fqRwRZyKSLLE-_x6nh_NBOhgRbl_yig&_nc_zt=23&_nc_ht=scontent-lhr6-1.cdninstagram.com&edm=AL-3X8kEAAAA&_nc_gid=QbBXKMzionbVUX5HGMNaxw&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQSKz2xwb0xrDP5GAkumBJsnE_H80JsLxtFc-dpA1HUqUQ&oe=6B03F384" loading="lazy" alt="" onerror="this.style.display='none'"></a><div class="cb"><div class="cm">公式アカウント（アイコフレ）／Instagram／2026/11/18</div><h4><a href="https://www.instagram.com/p/Df4IisLoKR8/" target="_blank" rel="noopener">アイコフレ公式：遠近両用サークルレンズに新色2色（11/18発売）</a></h4><p>老眼対策とおしゃれの両立を訴求。5枚入り・30枚入りの選択肢も案内しています。</p><div class="cf"><span class="tg">CEP3 遠近両用</span><span class="tg">CEP2</span><span class="mt">エンゲージメント29／閲覧3,208／推定リーチ21,393／ニュートラル</span></div></div></article><article class="card sns"><a class="thumb" href="https://www.instagram.com/p/DeyvI5moGPT/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://scontent-lhr6-1.cdninstagram.com/v/t51.82787-15/861649978_18413005654082684_7392069020937332048_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=2S0BAxZLtSgQ7kNvwHzEOQ-&_nc_oc=Adp0iSqzoi2i_vtdBTN_1JEFUdt9rrXL59aF7XD_5VuzwCmDPDVafrEgbk3xmiFUCFk&_nc_zt=23&_nc_ht=scontent-lhr6-1.cdninstagram.com&edm=AL-3X8kEAAAA&_nc_gid=zEiZFKM3P1ykDkX6OZTESw&oh=00_AQMqMZT5TCOFOXmOVsLn2VC-DeRIsRppWwaihjoze9udjA&oe=6AE0EA7B" loading="lazy" alt="" onerror="this.style.display='none'"></a><div class="cb"><div class="cm">公式アカウント（アイコフレ）／Instagram／2026/10/22</div><h4><a href="https://www.instagram.com/p/DeyvI5moGPT/" target="_blank" rel="noopener">アイコフレ公式：ブラウン系3種の比較（選び方の投稿）</a></h4><p>着色部外径や色の重なりで印象が変わることを比較。保存を促す設計の教育型コンテンツです。</p><div class="cf"><span class="tg">CEP2</span><span class="mt">エンゲージメント22／閲覧3,230／推定リーチ21,539／ポジティブ</span></div></div></article><article class="card sns"><a class="thumb ph" href="https://www.instagram.com/p/DeD4lg-iUso/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><div class="cb"><div class="cm">一般ユーザー／Instagram／2026/10/04</div><h4><a href="https://www.instagram.com/p/DeD4lg-iUso/" target="_blank" rel="noopener">一般ユーザー：「アイコフレはコスパが良いのに盛れる」</a></h4><p>黒カラコンとしてナチュラルメイクを推奨し、価格面の満足も述べる自発的な好意投稿です。</p><p class="cn">個人の顔写真が写るため画像は非表示にしています。</p><div class="cf"><span class="tg">CEP2</span><span class="tg">CEP4 価格</span><span class="mt">エンゲージメント27／ポジティブ</span></div></div></article><article class="card sns"><a class="thumb ph" href="https://x.com/saku93cosplay/status/2129594324317036576" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><div class="cb"><div class="cm">一般ユーザー／X／2026/12/06</div><h4><a href="https://x.com/saku93cosplay/status/2129594324317036576" target="_blank" rel="noopener">一般ユーザー：シードのコンタクトは「付けていることを忘れる」ほど快適</a></h4><p>装用感の良さを強調する自発投稿。続くポストでは、外し忘れの経験にも触れています。</p><div class="cf"><span class="tg">CEP1 装用感</span><span class="mt">エンゲージメント20／推定リーチ15,213／ポジティブ</span></div></div></article><article class="card sns"><a class="thumb ph" href="https://x.com/Mousse_Anime2/status/2130862395367342142" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><div class="cb"><div class="cm">一般ユーザー／X／2026/12/10</div><h4><a href="https://x.com/Mousse_Anime2/status/2130862395367342142" target="_blank" rel="noopener">一般ユーザー：「カラコンは眼科医と相談して購入を」（シードを正規メーカーとして言及）</a></h4><p>格安カラコンのリスクに触れ、シードやJ&amp;Jなど通常のコンタクトメーカーもカラコンを出していると紹介する引用投稿です。</p><div class="cf"><span class="tg">CEP4 眼科</span><span class="tg">CEP2</span><span class="mt">エンゲージメント21／推定リーチ851／ニュートラル</span></div></div></article><article class="card sns"><a class="thumb" href="https://www.youtube.com/watch?v=leL1IqmyJMI" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="data:image/jpeg;base64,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" loading="lazy" alt="" onerror="this.style.display='none'"></a><div class="cb"><div class="cm">一般ユーザー／YouTube／2026/11/23</div><h4><a href="https://www.youtube.com/watch?v=leL1IqmyJMI" target="_blank" rel="noopener">一般ユーザー（YouTube）：Amazon購入品紹介に「ワンデーピュア うるおいプラス（乱視用）」</a></h4><p>日用品の購入品動画の中の1アイテムとして登場。今回の取得投稿の中でエンゲージメントが最も大きい事例です（言及は一部）。</p><div class="cf"><span class="tg">CEP1</span><span class="tg">CEP3 乱視用</span><span class="tg">CEP4 通販</span><span class="mt">エンゲージメント669／視聴38,399／推定リーチ96,800</span></div></div></article></div>
+<p class="src">サムネイルは、Meltwaterで取得できた画像のみを表示しています。Instagramの画像リンクは有効期限付きのため、期限切れの場合は自動で非表示になり、投稿へのリンクはそのまま使えます。ニュース記事は画像情報を取得していません。</p>
+</section>
 
-  <section class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" data-tab="media" aria-selected="true">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="social" aria-selected="false">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="mcp" aria-selected="false">3. MCP活用＆年明けアクション</button>
-    </div>
+<section class="panel" id="p-q1" hidden>
+<h2 class="sec">Q1（卒業・入学・新生活）に向けたSNS・PRの施策案</h2>
+<p class="lead">コンタクトデビューが集中する1〜4月に向け、4つのCEPごとに、今回の実測から導いた打ち手を整理しました。施策案は提案であり、効果の保証ではありません。</p>
+<div class="act">
+<div class="box"><h3>CEP1 国産・品質・安心／装用感（守りの主力）</h3><p class="cap">シェア25.4%で2位</p><ul>
+<li>「付けていることを忘れる」といった装用感の自発投稿（12/6）を、許諾のうえ公式で二次利用するUGC施策。</li>
+<li>公式Instagramは推定リーチ約2.1万でも反応は20〜70台です。保存・コメントを促す「選び方」型の投稿を、新生活の時期に合わせて増やします。</li>
+<li>資本変更後も「品質管理・国内製造」の説明を、FAQとして先に用意しておきます。</li></ul></div>
+<div class="box"><h3>CEP2 カラコン・自然盛り（成長の主戦場）</h3><p class="cap">好意度は高いが反応が薄い</p><ul>
+<li>11/6発売のクリアレンズを、「卒業式・入学式のフォーマルな日」「あえて盛らない日」で訴求し、サークルレンズとの使い分けを提案します。</li>
+<li>公式の12/14投稿のようなコメント募集型は、コメントが1件にとどまりました。「初カラコン」など答えやすい問いに絞ります。</li>
+<li>「価格のわりに盛れる」というUGCの語り口を、新生活の予算感に結びつけます。</li></ul></div>
+<div class="box"><h3>CEP3 遠近両用・乱視・近視抑制（巻き返し領域）</h3><p class="cap">メニコンが41.2%を押さえる</p><ul>
+<li>11/18発売の遠近両用サークルレンズ（Multistage）新色は、保護者世代・老眼世代向けの啓発とセットで展開します。</li>
+<li>眼科・販売店との連携コンテンツ（相談の流れ、乱視用の選び方）を制作し、医療領域の信頼を厚くします。</li>
+<li>新生活の時期は、子どもの近視進行や乱視の相談も増えるとみられます。専門家監修の記事を先行させます（仮説）。</li></ul></div>
+<div class="box"><h3>CEP4 処方・価格・配送・トラブル（信頼の土台）</h3><p class="cap">件数は多いが反応は弱い</p><ul>
+<li>「カラコンは眼科で相談して購入」という声（12/10）に沿い、正しい購入導線（処方・受診）を公式が先に示します。</li>
+<li>価格やトラブルの質問に答える短い解説（FAQ型のリール・ショート動画）を用意します。</li>
+<li>通販での購入事例（動画での紹介等）が出る場面では、処方箋・眼科受診を促す注記を検討します。</li></ul></div>
+</div>
+<div class="box" style="margin-top:18px"><h3>広報体制：上場廃止後の切り替え</h3><ul style="margin:6px 0 0;padding-left:1.2em">
+<li>株式・IR報道は12/21以降、構造的に減る見込みです。IR広報の枠は、取引先・生活者向けのステークホルダー広報へ重心を移すことをご検討ください。</li>
+<li>TOB関連の言及はニュース以外で26件（すべて中立）でした。週次で件数とセンチメントを監視し、増加の兆しがあれば先手でQ&Aを出せるようにします（プロンプト2）。</li></ul></div>
+</section>
 
-    <div class="tab-panel active" id="tab-media">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">ニュース露出 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/10/26週 94件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-media" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0072BC" stop-opacity="0.24"/><stop offset="100%" stop-color="#0072BC" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">27</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">54</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">81</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">108</text><path d="M44.0,167.4 L91.5,109.0 L139.1,54.8 L186.6,151.8 L234.2,137.5 L281.7,42.0 L329.2,128.9 L376.8,160.3 L424.3,103.3 L471.8,77.6 L519.4,121.8 L566.9,67.6 L614.5,121.8 L662.0,114.7 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-media)"/><path d="M44.0,167.4 L91.5,109.0 L139.1,54.8 L186.6,151.8 L234.2,137.5 L281.7,42.0 L329.2,128.9 L376.8,160.3 L424.3,103.3 L471.8,77.6 L519.4,121.8 L566.9,67.6 L614.5,121.8 L662.0,114.7" fill="none" stroke="#0072BC" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="167.4" r="4.5" fill="#fff" stroke="#0072BC" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="6件"/><circle class="pt" cx="91.5" cy="109.0" r="4.5" fill="#fff" stroke="#0072BC" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="47件"/><circle class="pt" cx="139.1" cy="54.8" r="4.5" fill="#fff" stroke="#0072BC" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="85件"/><circle class="pt" cx="186.6" cy="151.8" r="4.5" fill="#fff" stroke="#0072BC" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="17件"/><circle class="pt" cx="234.2" cy="137.5" r="4.5" fill="#fff" stroke="#0072BC" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="27件"/><circle class="pt" cx="281.7" cy="42.0" r="4.5" fill="#fff" stroke="#0072BC" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="94件"/><circle class="pt" cx="329.2" cy="128.9" r="4.5" fill="#fff" stroke="#0072BC" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="33件"/><circle class="pt" cx="376.8" cy="160.3" r="4.5" fill="#fff" stroke="#0072BC" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="11件"/><circle class="pt" cx="424.3" cy="103.3" r="4.5" fill="#fff" stroke="#0072BC" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="51件"/><circle class="pt" cx="471.8" cy="77.6" r="4.5" fill="#fff" stroke="#0072BC" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="69件"/><circle class="pt" cx="519.4" cy="121.8" r="4.5" fill="#fff" stroke="#0072BC" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="38件"/><circle class="pt" cx="566.9" cy="67.6" r="4.5" fill="#fff" stroke="#0072BC" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="76件"/><circle class="pt" cx="614.5" cy="121.8" r="4.5" fill="#fff" stroke="#0072BC" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="38件"/><circle class="pt" cx="662.0" cy="114.7" r="4.5" fill="#fff" stroke="#0072BC" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="43件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道センチメント構成（判定済み 633件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:7.9%"></div>
-              <div class="sent-neu" style="width:91.8%"></div>
-              <div class="sent-neg" style="width:0.3%"></div>
-            </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 7.9%（50件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 91.8%（581件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 0.3%（2件）</span>
-            </div><div class="chip-note">センチメント判定なし（unknown）2件は分母から除外</div>
-          </div>
-        </div>
+<section class="panel" id="p-prompts" hidden>
+<h2 class="sec">独自プロンプト3選</h2>
+<p class="lead">Meltwaterと連携したClaudeに貼り付けて、次回以降も同じ物差しで分析を再現できるプロンプトです。</p>
+<article class="pc"><h4>プロンプト1：四半期CEP・SOVの再計測</h4><p>Q1の施策前後で、シードの会話シェアが動いたかを同じ物差しで測り直します。</p><pre id="pr0">あなたはコンタクトレンズ業界のメディア分析担当です。Meltwaterで、直近90日（日本・日本語）について次を実行してください。
+1) シード（ワンデーピュア、アイコフレ等）、メニコン、アキュビュー、アルコン、ボシュロムの言及を、同音異義ノイズ（ガンダムSEED、シード投資、シード権、シード・プランニング、OLENS等）を除いて取得。
+2) 会話を4つのCEP（国産・品質・安心／装用感、カラコン・自然盛り、遠近両用・乱視・近視抑制、処方・価格・配送・トラブル）に分類し、CEPごとのブランド別シェア、エンゲージメント、純センチメントを表で提示。
+3) 前回（2026/09/25〜12/24：シード1,396件）との差分を示し、動いたCEPとその要因となった投稿をURL付きで3件挙げる。
+出力は、実測値と推測を分けて記載してください。</pre><button class="cp" type="button" data-copy="pr0">コピーする</button></article><article class="pc"><h4>プロンプト2：資本変更後のブランド信頼ウォッチ</h4><p>TOB・上場廃止後に、生活者の「国産・安心」の文脈が揺れていないかを早期に検知します。</p><pre id="pr1">Meltwaterで、シードのコンタクトレンズ関連の投稿・記事のうち、買収、TOB、上場廃止、海外資本、国産、品質、安心といった語を含むものを、ニュース以外のチャネルを中心に週次で集計してください。
+件数、エンゲージメント、センチメントの推移、増加した投稿の論点を要約し、ネガティブが週5件を超えた場合や、エンゲージメント50以上の投稿が出た場合は注意喚起として列挙してください。
+そのうえで、広報が準備しておくべきQ&amp;A（品質管理体制、国内製造、製品の継続性）の論点を3つ提案してください。</pre><button class="cp" type="button" data-copy="pr1">コピーする</button></article><article class="pc"><h4>プロンプト3：新生活期コンタクトデビューの先読み</h4><p>1〜4月の「初めてのコンタクト／カラコン」需要期に向け、競合の発信と自社の空白を洗い出します。</p><pre id="pr2">Meltwaterで、昨年と今年の1月1日〜4月30日の「初めてのコンタクト」「コンタクトデビュー」「卒業式」「入学式」「新生活」「カラコン デビュー」の会話を取得し、シード、メニコン、アキュビューの言及量とエンゲージメントを比較してください。
+(a)どのCEPで競合が先行しているか、(b)Instagram・X・YouTubeで反応の高かった投稿の型（教育型、UGC、新製品告知）、(c)シードが取れていない問いや不安を挙げ、12月下旬から3月までの週次の投稿テーマ案を、公式アカウントとUGC施策に分けて提案してください。
+眼科受診・処方の正しい情報を損なわない表現にしてください。</pre><button class="cp" type="button" data-copy="pr2">コピーする</button></article>
+</section>
 
-        <div class="card">
-          <div class="card-title">主要掲載メディア Top 6</div>
-          <div class="card-sub">直近90日間で露出の多かった掲載元（配信元表記の違いを統一して合算）</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">Excite エキサイト</span><span class="bar-val">32件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">PR TIMES</span><span class="bar-val">32件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">BtoBプラットフォーム 業界チャネル</span><span class="bar-val">21件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:66%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Ameba Blog</span><span class="bar-val">19件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:59%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Infoseekニュース</span><span class="bar-val">19件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:59%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">とれまがニュース</span><span class="bar-val">17件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:53%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道の主なキーワード</div>
-            <div class="chips"><span class="chip">コンタクトレンズ <small>267</small></span><span class="chip">コンタクトレンズメーカー <small>92</small></span><span class="chip">シード eye coffret <small>78</small></span><span class="chip">コンタクトレンズ販売店 <small>69</small></span><span class="chip">空ケース <small>68</small></span><span class="chip">乱視用 <small>49</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
-      </div>
+<section class="panel" id="p-method" hidden>
+<h2 class="sec">算出方法と注意事項</h2>
+<div class="box"><h3>分析スコープ</h3><ul style="margin:6px 0 0;padding-left:1.2em">
+<li>期間：2026/09/25〜12/24（JST）。日本・日本語に限定。</li>
+<li>対象語：「株式会社シード」「シードコンタクト」「ワンデーピュア」「1dayPure」「アイコフレ」「Eye Coffret」、「シード」「SEED」とコンタクト関連語の近接、「シード」と「7743」。</li>
+<li>除外語：ガンダム、シード権、シード投資、シードラウンド、シードVC、シード・プランニング／シードプランニング（別会社）、OLENS／オーレンズ（別ブランドの「1DAY PURE」）。</li>
+</ul></div>
+<div class="box"><h3>ノイズ除外の効果（実測）</h3><div class="tw"><table class="tb"><thead><tr><th>段階</th><th class="n">全体</th><th class="n">ニュース</th></tr></thead><tbody>
+<tr><td>初回クエリ（同音異義のみ除外）</td><td class="n">2,620</td><td class="n">1,359</td></tr>
+<tr><td>別会社（シード・プランニング）を除外</td><td class="n">2,021</td><td class="n">781</td></tr>
+<tr class="me"><td>別ブランド（OLENS）を除外＝最終</td><td class="n">2,017</td><td class="n">781</td></tr></tbody></table></div>
+<p class="mx">全体で603件（23.0%）がノイズでした。特にニュースは、別会社（シード・プランニング）関連の記事が578件を占めていました。</p></div>
+<div class="box"><h3>集計の定義</h3><ul style="margin:6px 0 0;padding-left:1.2em">
+<li><b>CEP別SOV：</b>5ブランドのコンタクトレンズ文脈の言及を対象に、IR・CSR記事（TOB、大量保有、決算、空ケース回収等）を除外。シード1,396件、メニコン4,544件、アキュビュー2,817件、ボシュロム439件、アルコン387件。多重ラベルです。</li>
+<li><b>株式・IR比率：</b>ニュース781件のタイトル判定。</li>
+<li><b>リーチ：</b>潜在到達。エンゲージメントとは別指標で、合算しません。</li>
+<li><b>センチメント：</b>Meltwaterの自動判定。</li></ul></div>
+<div class="box"><h3>制約</h3><ul style="margin:6px 0 0;padding-left:1.2em">
+<li>CEPと競合の判定はキーワードによるため、取りこぼしと誤判定を含みます。</li>
+<li>ニュース記事にはエンゲージメントが付かないため、反応の比較はSNS・動画が中心です。</li>
+<li>Meltwater上に保存検索は作成していません。</li>
+<li>本レポートの内容は、人による確認・検証のうえで実施にお使いください。</li></ul></div>
+</section>
 
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">メディア分析の主要インサイト（マーケティング・ブランド／広報・サステナビリティ／お客様相談・品質向け）</div>
-        <ul class="takeaways"><li>ニュース報道は90日間で<strong>635件</strong>、最大週は<strong>2026/10/26週（94件）</strong>。報道センチメントはポジティブ 7.9%（50件）／ニュートラル 91.8%（581件）／ネガティブ 0.3%（2件）（判定済み633件が分母）。</li><li>ニュース露出のピークは<strong>10/26週（94件）</strong>。シードと埼玉県桶川市の資源循環に向けた連携（コンタクトレンズ空ケース回収の協定、10/28）や、遠近両用サークルレンズ「シード Eye coffret 1day UV M Multistage」の新色追加、クリアレンズの登場が報じられました。</li><li>主要掲載元の最多は<strong>Excite エキサイト（32件）</strong>。12月には島根県浜田市との空ケース回収協定（12/17締結）や、ガンダムSEEDとのコラボキャンペーンが報じられています。</li><li>広報・サステナビリティ部門にとっては、自治体との資源循環の取り組みが継続的に報道されている点が強みです。マーケティング部門は、商品ニュースとコラボ施策の報道を分けて評価できます。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-media" aria-expanded="false">根拠と事例を見る（実記事 5件）</button>
-        <div class="ev-drawer" id="ev-media"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">TBS NEWS DIG</span><span class="ev-date">2026/12/23</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">シードと島根県浜田市が資源循環の推進に向け連携 2026年12月17日（木）、コンタクトレンズ空ケース回収に関する協定を締結</div>
-          <p class="ev-excerpt">株式会社シード 株式会社シード コンタクトレンズの製造販売を行う株式会社シード（本社：東京都文京区、代表取締役社長：佐藤 隆郎）は、島根県浜田市（市長：三浦 大紀、以下、「浜田市」）と、「浜田市と株式会社シードとのブリスター回収活動における連携と協力に関する協…</p>
-          <a class="ev-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3177707?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">Yahoo!ニュース Japan</span><span class="ev-date">2026/12/14</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">「ガンダムSEED FREEDOM ZERO」と、コンタクトレンズ「シード」が衝撃コラボ！ 声優直筆サイン入りパネル＆ガンプラセットなど、豪華プレゼントに注目</div>
-          <p class="ev-excerpt">シードは、映画「機動戦士ガンダムSEED FREEDOM ZERO」とのコラボキャンペーンを開催します。 ◆描き下ろしグッズがもらえるキャンペーン！ コンタクトレンズの「シード」が映画「機動戦士ガンダムSEED FREEDOM ZERO」とコラボレーション。…</p>
-          <a class="ev-link" href="https://news.yahoo.co.jp/articles/2447be13f514c0b2e312026ce6bb535c31405cff" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">TBS NEWS DIG</span><span class="ev-date">2026/11/26</span><span class="pill pos">ポジティブ</span></div>
-          <div class="ev-title">一般財団法人外国人材共生支援全国協会主催の第2回NAGOMi大賞にてシードが「特別賞（成長を支える企業賞）」を受賞</div>
-          <p class="ev-excerpt">株式会社シード 株式会社シード コンタクトレンズの製造販売を行う株式会社シード（本社：東京都文京区、代表取締役社長：佐藤 隆郎）は、一般財団法人外国人材共生支援全国協会（通称：NAGOMi）主催の「第2回NAGOMi大賞」において、「特別賞（成長を支える企業賞…</p>
-          <a class="ev-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3113518?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">オリコン - ORICON NEWS</span><span class="ev-date">2026/12/01</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">「SEED Projects Of Road To Sports」 スポーツ選手の「みえる」を応援します！プロバレーボールチーム「東京グレートベアーズ」へコンタクトレンズの提供を開…</div>
-          <p class="ev-excerpt">コンタクトレンズの製造販売を行う株式会社シード（本社：東京都文京区、代表取締役社長：佐藤 隆郎）は、アスリートを応援するスポーツ支援プロジェクト「SEED Projects Of Road To Sports」の一環として、プロバレーボールチーム「東京グレート…</p>
-          <a class="ev-link" href="https://www.oricon.co.jp/pressrelease/3112520/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">TBS NEWS DIG</span><span class="ev-date">2026/10/29</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">シードと埼玉県桶川市が資源循環の推進に向け連携 2026年10月28日（水）、コンタクトレンズ空ケース回収に関する協定を締結</div>
-          <p class="ev-excerpt">株式会社シード 株式会社シード コンタクトレンズの製造販売を行う株式会社シード（本社：東京都文京区、代表取締役社長：佐藤 隆郎）は、埼玉県桶川市（市長：小野 克典、以下、「桶川市」）と、「桶川市と株式会社シードによる資源循環の推進に向けたブリスター回収活動に関…</p>
-          <a class="ev-link" href="https://newsdig.tbs.co.jp/articles/prtimes/3047072?display=1" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div></div></div>
-      </div>
-    </div>
-
-    <div class="tab-panel" id="tab-social">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">SNS言及 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/12/14週 3,755件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-social" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38A3D1" stop-opacity="0.24"/><stop offset="100%" stop-color="#38A3D1" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">1,079</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">2,158</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">3,237</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">4,316</text><path d="M44.0,175.5 L91.5,174.6 L139.1,174.8 L186.6,175.3 L234.2,175.0 L281.7,174.6 L329.2,173.9 L376.8,174.0 L424.3,173.7 L471.8,174.2 L519.4,173.3 L566.9,174.8 L614.5,42.0 L662.0,147.6 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-social)"/><path d="M44.0,175.5 L91.5,174.6 L139.1,174.8 L186.6,175.3 L234.2,175.0 L281.7,174.6 L329.2,173.9 L376.8,174.0 L424.3,173.7 L471.8,174.2 L519.4,173.3 L566.9,174.8 L614.5,42.0 L662.0,147.6" fill="none" stroke="#38A3D1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="175.5" r="4.5" fill="#fff" stroke="#38A3D1" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="13件"/><circle class="pt" cx="91.5" cy="174.6" r="4.5" fill="#fff" stroke="#38A3D1" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="40件"/><circle class="pt" cx="139.1" cy="174.8" r="4.5" fill="#fff" stroke="#38A3D1" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="34件"/><circle class="pt" cx="186.6" cy="175.3" r="4.5" fill="#fff" stroke="#38A3D1" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="20件"/><circle class="pt" cx="234.2" cy="175.0" r="4.5" fill="#fff" stroke="#38A3D1" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="27件"/><circle class="pt" cx="281.7" cy="174.6" r="4.5" fill="#fff" stroke="#38A3D1" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="40件"/><circle class="pt" cx="329.2" cy="173.9" r="4.5" fill="#fff" stroke="#38A3D1" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="60件"/><circle class="pt" cx="376.8" cy="174.0" r="4.5" fill="#fff" stroke="#38A3D1" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="56件"/><circle class="pt" cx="424.3" cy="173.7" r="4.5" fill="#fff" stroke="#38A3D1" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="65件"/><circle class="pt" cx="471.8" cy="174.2" r="4.5" fill="#fff" stroke="#38A3D1" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="51件"/><circle class="pt" cx="519.4" cy="173.3" r="4.5" fill="#fff" stroke="#38A3D1" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="75件"/><circle class="pt" cx="566.9" cy="174.8" r="4.5" fill="#fff" stroke="#38A3D1" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="35件"/><circle class="pt" cx="614.5" cy="42.0" r="4.5" fill="#fff" stroke="#38A3D1" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="3,755件"/><circle class="pt" cx="662.0" cy="147.6" r="4.5" fill="#fff" stroke="#38A3D1" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="797件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNSセンチメント構成（判定済み 5,068件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:3.7%"></div>
-              <div class="sent-neu" style="width:96.0%"></div>
-              <div class="sent-neg" style="width:0.4%"></div>
-            </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 3.7%（185件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 96.0%（4,865件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 0.4%（18件）</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">プラットフォーム別シェア</div>
-          <div class="card-sub">直近90日間のSNS言及のプラットフォーム内訳</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">X (旧Twitter)</span><span class="bar-val">4,931件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Instagram</span><span class="bar-val">48件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">YouTube</span><span class="bar-val">44件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">ブログ</span><span class="bar-val">15件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">掲示板・Q&amp;A</span><span class="bar-val">14件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">レビューサイト</span><span class="bar-val">9件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNS上の主な話題キーワード</div>
-            <div class="chips"><span class="chip">シードちゃん <small>4,425</small></span><span class="chip">オリジナルコラボグッズ <small>4,386</small></span><span class="chip">チャーム <small>4,417</small></span><span class="chip">株式会社シード <small>170</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">ソーシャル分析の主要インサイト（マーケティング・ブランド／広報・サステナビリティ／お客様相談・品質向け）</div>
-        <ul class="takeaways"><li>SNS言及は90日間で<strong>5,068件</strong>、最大週は<strong>2026/12/14週（3,755件）</strong>。X (旧Twitter)が4,931件（97.3%）で最多。SNSセンチメントはポジティブ 3.7%（185件）／ニュートラル 96.0%（4,865件）／ネガティブ 0.4%（18件）。</li><li>SNS言及のピークは<strong>12/14週（3,755件）</strong>。コンタクトレンズのSEED×『機動戦士ガンダムSEED FREEDOM ZERO』冬のおでかけキャンペーン開始（12/14）と、公式キャラクター「シードちゃん」とハロのコラボ、めじるしチャームの応募企画が拡散しました。</li><li>プラットフォームは<strong>X (旧Twitter)が97.3%</strong>。頻出語には「オリジナルコラボグッズ」「シードちゃん」「参加step」が並び、キャンペーン応募の導線に関する投稿が中心です。</li><li>マーケティング・ブランド部門では、作品コラボが短期間で大きな話題を生む一方、会話がキャンペーン応募に集中している点を踏まえ、商品理解やブランド好意へのつながりを別途確認することが有効です。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-social" aria-expanded="false">根拠と事例を見る（実投稿 5件・個人名は匿名化済）</button>
-        <div class="ev-drawer" id="ev-social"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">YouTube</span><span>一般ユーザー</span><span class="ev-date">2026/12/13</span><span>Eng 10</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">【SEED×機動戦士ガンダムSEED FREEDOM ZERO】描き下ろしグッズが当たるコラボキャンペーン第二弾！12月14日より開催</div><p class="ev-excerpt">株式会社シードは、映画『機動戦士ガンダムSEED FREEDOM ZERO』とのコラボレーション企画「SEED×『機動戦士ガンダムSEED FREEDOM ZERO』～冬のおでかけキャンペーン！～」を2026年12月14日から2027年2月15日まで実施します。本企画は2024年に実施されたコラボレ…</p>
-          <a class="ev-link" href="https://www.youtube.com/watch?v=0RtFFHnv5ws" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/23</span><span>Eng 19</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">公式note「SEED」で記事を投稿しました📖 全6回にわたり、シードの歴史物語をお届けしています✍ 今回は、会社の存亡の危機とその危機を乗り越えて誕生した「シード」という社名の由来、1990年代に日本のコンタクトレンズ業界を揺るがした大激変についてです🌱 ぜひご覧ください👀 noteでのスキ＆フォ…</p>
-          <a class="ev-link" href="https://x.com/SEED_koho/status/2135537621292163540" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/21</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">QT @SEED_koho: ハロとやさシードちゃんのコラボが可愛すぎます！✨ お出かけの目印にぴったりなハロめじるしチャーム、ぜひ手に入れたいです！ガンダムファンにはたまらない特別なコラボですね😊 #冬のおでかけはSEEDで #SEEDFREEDOMZERO #ガンダム  ; コンタクトレンズのS…</p>
-          <a class="ev-link" href="https://x.com/P89425303/status/2134967321269797223" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">ブログ</span><span>一般ユーザー</span><span class="ev-date">2026/12/22</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">コンタクトレンズのシード SEED 株式上場廃止</div><p class="ev-excerpt">シード上場廃止となる理由 コンタクトレンズメーカーの株式会社シードに対し、 中国の巨大精密・電子機器メーカーである Luxshare Precision Industryのグループ会社が TOB（株式... The post コンタクトレンズのシード SEED 株式上場廃止 first appear…</p>
-          <a class="ev-link" href="https://mazba.com/158876/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=%25e3%2582%25b7%25e3%2583%25bc%25e3%2583%2589%25e3%2580%2580seed%25e3%2580%2580%25e6%25a0%25aa%25e5%25bc%258f%25e4%25b8%258a%25e5%25a0%25b4%25e5%25bb%2583%25e6%25ad%25a2" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/22</span><span>Eng 78</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">QT @SEED_koho: ＼めじるしチャームの応募は終了いたしました⛄️／ たくさんのご応募ありがとうございました！ コンタクトレンズのSEED×『機動戦士ガンダムSEED FREEDOM ZERO』～冬のおでかけキャンペーン！～ #冬のおでかけはSEEDで #SEEDFREEDOMZERO #…</p>
-          <a class="ev-link" href="https://x.com/SEED_koho/status/2135208721143787873" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div></div></div>
-      </div>
-    </div>
-
-    <div class="tab-panel" id="tab-mcp">
-      <div class="card">
-        <div class="card-title">想定活用部門別・Q1活用ポイント</div>
-        <div class="card-sub">医療機器・コンタクトレンズ｜マーケティング・ブランド／広報・サステナビリティ／お客様相談・品質部門向け　｜　直近90日間の実データ（ニュース最大 2026/10/26週・SNS最大 2026/12/14週）に基づく部門別の活用ポイント</div>
-        <div class="dept-grid"><div class="dept-card"><div class="dept-name">マーケティング・ブランド部門</div><p class="dept-text">「機動戦士ガンダムSEED FREEDOM ZERO」とのコラボキャンペーン（12/14開始）によるSNSの急増を分析し、コラボ施策の効果測定に使う。</p></div><div class="dept-card"><div class="dept-name">広報・サステナビリティ部門</div><p class="dept-text">コンタクトレンズ空ケース回収に関する自治体連携（埼玉県桶川市、島根県浜田市）や「BLUE SEED PROJECT」、NAGOMi大賞受賞などの報道到達を確認する。</p></div><div class="dept-card"><div class="dept-name">お客様相談・品質部門</div><p class="dept-text">上場廃止（12月）に関する投稿や製品の装用感に関する口コミを把握し、利用者の不安や疑問を拾う。</p></div></div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">Meltwater MCP × 生成AI 部門別プロンプト例</div>
-        <div class="card-sub">部門ごとに、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです（株式会社シードの直近90日間の話題に基づく）</div>
-        <div class="mcp-grid"><div class="mcp-card">
-          <div class="mcp-num">Q1</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【マーケティング・ブランド部門向け】</span>
-            <p class="mcp-q">コンタクトレンズのSEED×ガンダムSEEDコラボキャンペーン（12/14開始）に関するSNS投稿の日別推移と、ポジティブな反応・応募に関する声を要約して</p>
-            <button type="button" class="copy-btn" data-copy="コンタクトレンズのSEED×ガンダムSEEDコラボキャンペーン（12/14開始）に関するSNS投稿の日別推移と、ポジティブな反応・応募に関する声を要約して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q2</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【広報・サステナビリティ部門向け】</span>
-            <p class="mcp-q">シードのコンタクトレンズ空ケース回収と自治体連携（BLUE SEED PROJECT）に関するニュース記事と掲載媒体を一覧にし、論調を整理して</p>
-            <button type="button" class="copy-btn" data-copy="シードのコンタクトレンズ空ケース回収と自治体連携（BLUE SEED PROJECT）に関するニュース記事と掲載媒体を一覧にし、論調を整理して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q3</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【お客様相談・品質部門向け】</span>
-            <p class="mcp-q">シードのコンタクトレンズ（ワンデーピュア、アイコフレ）に関する口コミ・投稿から、装用感や購入に関する疑問・不満を抽出して</p>
-            <button type="button" class="copy-btn" data-copy="シードのコンタクトレンズ（ワンデーピュア、アイコフレ）に関する口コミ・投稿から、装用感や購入に関する疑問・不満を抽出して">プロンプトをコピー</button>
-          </div>
-        </div></div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">今後の注目点（2027年Q1に向けた部門別ウォッチ項目）</div>
-        <ul class="watch-list"><li>マーケティング・ブランド部門：「機動戦士ガンダムSEED FREEDOM ZERO」とのコラボキャンペーン（12/14開始）によるSNSの急増を分析し、コラボ施策の効果測定に使う。</li><li>広報・サステナビリティ部門：コンタクトレンズ空ケース回収に関する自治体連携（埼玉県桶川市、島根県浜田市）や「BLUE SEED PROJECT」、NAGOMi大賞受賞などの報道到達を確認する。</li><li>お客様相談・品質部門：上場廃止（12月）に関する投稿や製品の装用感に関する口コミを把握し、利用者の不安や疑問を拾う。</li></ul>
-        <div class="method-box">
-          <strong>調査方法と出典</strong><br>
-          Meltwaterのリアルタイムデータ（MCP経由）を用いて集計しています。対象期間：2026年9月25日〜2026年12月24日（JST）／対象市場：日本市場（JP）。週次バケットは月曜始まり（JST）で、グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」です。根拠欄は対象企業との関連が確認できる実記事・実投稿から選定しています。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。<br>検索条件の精査：同名の調査会社・別法人・スポーツの「シード」など、コンタクトレンズメーカーのシードと無関係な言及を除外する検索条件で再集計しています。
-          <code>検索クエリ：(&quot;株式会社シード&quot; OR &quot;シード株式会社&quot; OR (&quot;シード&quot; AND (&quot;コンタクトレンズ&quot; OR &quot;ワンデーピュア&quot; OR &quot;アイコフレ&quot; OR &quot;カラコン&quot; OR &quot;コンタクト&quot;))) AND NOT (&quot;シード・プランニング&quot; OR &quot;シードプランニング&quot; OR &quot;デジマ部&quot; OR &quot;シード・コーポレーション&quot; OR &quot;シードコーポレーション&quot;) AND NOT ((サントムーン OR &quot;SALAM OMIYAGE&quot; OR 三島駅 OR 絵本エピソードアワード OR シードVC OR &quot;AIO対策&quot;) NOT (&quot;コンタクトレンズ&quot; OR &quot;ワンデーピュア&quot; OR &quot;アイコフレ&quot; OR &quot;カラコン&quot; OR &quot;コンタクト&quot; OR &quot;ブルーシード&quot; OR &quot;BLUE SEED&quot; OR &quot;シードちゃん&quot;)) AND NOT ((&quot;Aシード&quot; OR シード権 OR シード校 OR &quot;第1シード&quot; OR &quot;第7シード&quot; OR ラグビー) NOT コンタクトレンズ)</code>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap foot-in">
-    <span>データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</span>
-    <span>株式会社シード</span>
-  </div>
-</footer>
-
+</div></main>
+<footer><div class="wrap">Source：Meltwater／2026/09/25〜12/24／日本・日本語／出力日 2026/12/24。個人名は匿名化しています。</div></footer>
 <script>
-(function() {
-  var tabBtns = document.querySelectorAll('.tab-btn');
-  var tabPanels = document.querySelectorAll('.tab-panel');
-  tabBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var target = btn.getAttribute('data-tab');
-      tabBtns.forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-      tabPanels.forEach(function(p) { p.classList.remove('active'); });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      var panel = document.getElementById('tab-' + target);
-      if (panel) panel.classList.add('active');
-    });
-  });
-  function closeAllPops() {
-    document.querySelectorAll('.popover.open').forEach(function(el) { el.classList.remove('open'); });
-    document.querySelectorAll('.info-btn').forEach(function(b) { b.setAttribute('aria-expanded', 'false'); });
-  }
-  document.querySelectorAll('.info-btn').forEach(function(btn) {
-    btn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      var pop = document.getElementById(btn.getAttribute('data-pop'));
-      var wasOpen = pop && pop.classList.contains('open');
-      closeAllPops();
-      if (pop && !wasOpen) { pop.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
-    });
-  });
-  document.querySelectorAll('.pop-close').forEach(function(btn) {
-    btn.addEventListener('click', function(e) { e.stopPropagation(); closeAllPops(); });
-  });
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('.popover') && !e.target.closest('.info-btn')) closeAllPops();
-  });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAllPops(); });
-  document.querySelectorAll('.ev-toggle').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var el = document.getElementById(btn.getAttribute('data-drawer'));
-      if (!el) return;
-      var open = el.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
-  document.querySelectorAll('.chart-box').forEach(function(box) {
-    var tip = box.querySelector('.chart-tip');
-    var svg = box.querySelector('svg');
-    if (!tip || !svg) return;
-    svg.querySelectorAll('.pt').forEach(function(pt) {
-      function show() {
-        var rect = pt.getBoundingClientRect();
-        var brect = box.getBoundingClientRect();
-        tip.textContent = pt.getAttribute('data-label') + '：' + pt.getAttribute('data-val');
-        tip.style.left = (rect.left - brect.left + rect.width / 2) + 'px';
-        tip.style.top = (rect.top - brect.top) + 'px';
-        tip.style.opacity = '1';
-      }
-      pt.addEventListener('mouseenter', show);
-      pt.addEventListener('click', show);
-      pt.addEventListener('mouseleave', function() { tip.style.opacity = '0'; });
-    });
-  });
-  document.querySelectorAll('.copy-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var txt = btn.getAttribute('data-copy') || '';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          var orig = btn.textContent;
-          btn.textContent = 'コピーしました ✓';
-          setTimeout(function() { btn.textContent = orig; }, 1500);
-        });
-      }
-    });
-  });
+(function(){
+var tabs=[].slice.call(document.querySelectorAll('.tab')),panels=[].slice.call(document.querySelectorAll('.panel'));
+function show(id,push){var ok=false;tabs.forEach(function(t){var on=t.dataset.t===id;if(on)ok=true;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});
+ if(!ok){id='summary'}
+ panels.forEach(function(p){p.hidden=(p.id!=='p-'+id)});
+ tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.t===id?'true':'false')});
+ closeAll();if(push){try{history.replaceState(null,'','#'+id)}catch(e){}}}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){show(t.dataset.t,true);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})});
+ t.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];if(e.key==='ArrowLeft')n=tabs[(i+tabs.length-1)%tabs.length];if(n){n.focus();show(n.dataset.t,true);e.preventDefault()}})});
+function closeAll(){[].forEach.call(document.querySelectorAll('.pop'),function(p){p.hidden=true});[].forEach.call(document.querySelectorAll('.info'),function(b){b.setAttribute('aria-expanded','false')})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.info');
+ if(b){var p=document.getElementById('pop-'+b.dataset.pop),was=!p.hidden;closeAll();if(!was){p.hidden=false;b.setAttribute('aria-expanded','true')}e.stopPropagation();return}
+ if(!(e.target.closest&&e.target.closest('.pop')))closeAll()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+[].forEach.call(document.querySelectorAll('.cp'),function(b){b.addEventListener('click',function(){var el=document.getElementById(b.dataset.copy),txt=el.innerText;
+ function done(){b.textContent='コピーしました';setTimeout(function(){b.textContent='コピーする'},1800)}
+ function fb(){try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();done()}catch(e){b.textContent='選択して手動でコピーしてください'}}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fb)}else{fb()}}catch(e){fb()}})});
+window.addEventListener('hashchange',function(){show((location.hash||'#summary').slice(1),false)});
+show((location.hash||'#summary').slice(1),false);
 })();
 </script>
-</body>
-</html>
+</body></html>

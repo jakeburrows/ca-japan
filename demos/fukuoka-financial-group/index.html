@@ -1,251 +1,809 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>株式会社ふくおかフィナンシャルグループ | Meltwater MCP メディア＆ソーシャル分析サンプル</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ふくおかFG みんなの銀行DX＆九州金利競争・上場報道分析｜株式会社ふくおかフィナンシャルグループ</title>
 <style>
-:root { --primary:#005BAC; --secondary:#003366; --accent:#009E96; --tint:#F0F7FA; --hero-ink:#FFFFFF; --ink:#1B1F24; --mid:#5A6572; --line:#E2E7ED; --bg:#F8FAFC; --white:#FFFFFF; --pos:#15803D; --neu:#64748B; --neg:#C81E1E; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; -webkit-font-smoothing:antialiased; }
-.container { max-width:1080px; margin:0 auto; padding:0 20px; }
-.topbar { background:var(--white); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-.topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:62px; padding:10px 0; }
-.brand-block { display:flex; align-items:center; gap:12px; min-width:0; }
-.brand-dot { width:14px; height:34px; border-radius:3px; background:linear-gradient(180deg,var(--primary) 0%,var(--accent) 100%); flex:none; }
-.brand-ja { font-size:16px; font-weight:700; color:var(--ink); line-height:1.25; }
-.brand-en { font-size:11px; color:var(--mid); letter-spacing:.04em; }
-.topright { display:flex; align-items:center; gap:12px; flex:none; }
-.badge-sample { border:1px solid var(--ink); padding:2px 10px; font-size:11px; font-weight:600; letter-spacing:.12em; border-radius:2px; }
-.mw-mark { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#1B365D; }
-.mw-mark svg { width:16px; height:16px; }
-.hero { background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%); color:var(--hero-ink); padding:36px 0 32px; }
-.hero-eyebrow { font-size:12px; opacity:.88; letter-spacing:.06em; margin:0 0 8px; }
-.hero h1 { font-size:26px; line-height:1.4; margin:0 0 10px; font-weight:700; }
-.hero-sub { font-size:14px; opacity:.92; margin:0; }
-.hero-meta { display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.22); font-size:12px; opacity:.9; }
-section.summary-sec { padding:26px 0 12px; }
-.sec-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
-.sec-head h2 { font-size:18px; margin:0; font-weight:700; }
-.sec-head .muted { font-size:12px; color:var(--mid); }
-.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-.kpi { background:var(--white); border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:6px; padding:16px; position:relative; transition:box-shadow .15s; }
-.kpi:hover { box-shadow:0 4px 14px rgba(0,0,0,0.06); }
-.kpi-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-.kpi-lbl { font-size:12px; font-weight:600; color:var(--mid); }
-.info-btn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; border:1px solid var(--mid); background:transparent; color:var(--mid); font-size:12px; line-height:1; cursor:pointer; padding:0; flex:none; transition:all .15s; }
-.info-btn:hover,.info-btn:focus-visible { background:var(--primary); border-color:var(--primary); color:var(--hero-ink); outline:none; }
-.kpi-val { font-size:28px; font-weight:700; margin:6px 0 4px; color:var(--ink); line-height:1.2; }
-.kpi-val small { font-size:13px; font-weight:500; margin-left:2px; color:var(--mid); }
-.kpi-note { font-size:12px; color:var(--mid); }
-.tabs-wrap { margin-top:18px; }
-.tab-bar { display:flex; gap:6px; border-bottom:2px solid var(--line); overflow-x:auto; }
-.tab-btn { appearance:none; border:none; background:transparent; padding:12px 18px; font-size:14px; font-weight:600; color:var(--mid); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; white-space:nowrap; font-family:inherit; }
-.tab-btn:hover { color:var(--ink); }
-.tab-btn.active { color:var(--primary); border-bottom-color:var(--primary); }
-.tab-panel { display:none; padding:24px 0 40px; }
-.tab-panel.active { display:block; }
-.grid-2 { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; margin-bottom:18px; }
-.card { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:20px; }
-.card h3 { font-size:15px; margin:0 0 12px; font-weight:700; }
-.chart-box { position:relative; width:100%; }
-.chart-svg { width:100%; height:220px; display:block; }
-.chart-tip { position:absolute; pointer-events:none; display:none; background:rgba(27,31,36,0.94); color:#fff; font-size:12px; padding:6px 10px; border-radius:4px; white-space:nowrap; z-index:10; }
-.sent-bar { display:flex; height:14px; border-radius:7px; overflow:hidden; background:#E2E8F0; margin:10px 0 12px; }
-.sent-seg-pos { background:var(--pos); } .sent-seg-neu { background:var(--neu); } .sent-seg-neg { background:var(--neg); }
-.sent-legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; }
-.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
-.bar-row { display:grid; grid-template-columns:minmax(110px,1.3fr) 1.5fr auto; align-items:center; gap:10px; margin-bottom:9px; font-size:12.5px; }
-.bar-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.bar-track { height:10px; background:#EDF2F7; border-radius:5px; overflow:hidden; }
-.bar-fill { height:100%; background:var(--primary); border-radius:5px; }
-.bar-fill-sec { background:var(--accent); }
-.bar-val { font-variant-numeric:tabular-nums; color:var(--mid); font-size:12px; text-align:right; }
-.takeaways { margin:0; padding-left:18px; } .takeaways li { margin-bottom:10px; font-size:13.5px; }
-.evidence-toggle { margin-top:14px; background:var(--tint); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-.evidence-toggle summary { cursor:pointer; padding:14px 18px; font-weight:700; font-size:14px; list-style:none; display:flex; align-items:center; justify-content:space-between; }
-.evidence-toggle summary::-webkit-details-marker { display:none; }
-.evidence-toggle summary::after { content:"＋ 開く"; font-size:12px; color:var(--primary); font-weight:600; }
-.evidence-toggle[open] summary::after { content:"− 閉じる"; }
-.ev-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px; padding:0 18px 18px; }
-.ev-card { background:var(--white); border:1px solid var(--line); border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:6px; }
-.ev-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:11px; color:var(--mid); }
-.ev-title { margin:0; font-size:13.5px; line-height:1.45; font-weight:700; }
-.ev-excerpt { margin:0; font-size:12.5px; color:#374151; line-height:1.55; }
-.ev-link { margin-top:auto; font-size:12px; font-weight:600; color:var(--primary); text-decoration:none; }
-.ev-link:hover { text-decoration:underline; }
-.sent-pill { padding:1px 7px; border-radius:10px; font-size:10.5px; font-weight:600; }
-.sent-pos { background:#DCFCE7; color:#166534; } .sent-neu { background:#F1F5F9; color:#475569; } .sent-neg { background:#FEE2E2; color:#991B1B; }
-.mcp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
-.mcp-card { background:var(--white); border:1px solid var(--line); border-left:4px solid var(--primary); border-radius:6px; padding:16px; display:flex; flex-direction:column; gap:10px; }
-.mcp-num { font-size:11px; font-weight:700; color:var(--primary); letter-spacing:.06em; }
-.mcp-text { margin:0; font-size:13.5px; line-height:1.55; flex:1; }
-.copy-btn { align-self:flex-start; border:1px solid var(--line); background:var(--tint); color:var(--ink); font-size:12px; font-weight:600; padding:5px 12px; border-radius:4px; cursor:pointer; font-family:inherit; }
-.copy-btn:hover { border-color:var(--primary); color:var(--primary); }
-.method-box { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:18px 20px; font-size:12.5px; color:var(--mid); margin-top:18px; }
-.method-box code { background:#F1F5F9; padding:2px 6px; border-radius:3px; color:var(--ink); font-family:ui-monospace,Menlo,monospace; font-size:11.5px; word-break:break-all; }
-.popover-backdrop { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.42); z-index:100; align-items:center; justify-content:center; padding:16px; }
-.popover-backdrop.open { display:flex; }
-.popover-card { background:var(--white); max-width:500px; width:100%; border-radius:10px; padding:20px 22px; box-shadow:0 18px 40px rgba(0,0,0,0.2); border-top:4px solid var(--primary); }
-.popover-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
-.popover-head h4 { margin:0; font-size:15px; }
-.popover-close { border:none; background:#F1F5F9; width:28px; height:28px; border-radius:50%; cursor:pointer; font-size:16px; color:var(--ink); }
-.popover-body { font-size:13px; color:#334155; white-space:pre-line; line-height:1.65; }
-footer { border-top:1px solid var(--line); background:var(--white); padding:18px 0; font-size:12px; color:var(--mid); }
-.foot-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-@media (max-width:860px) { .kpis { grid-template-columns:repeat(2,1fr); } .grid-2,.mcp-grid { grid-template-columns:1fr; } .hero h1 { font-size:21px; } }
-@media (max-width:520px) { .kpis { grid-template-columns:1fr; } }
-
-.dept-pill { display:inline-flex; align-items:center; gap:6px; margin-top:14px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.35); color:var(--hero-ink); font-size:12.5px; font-weight:600; letter-spacing:0.01em; }
-.dept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
-.dept-card { border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:10px; padding:14px 16px; background:var(--white); }
-.dept-name { font-size:13.5px; font-weight:700; color:var(--primary); margin-bottom:6px; }
-.dept-card p { margin:0; font-size:13px; line-height:1.7; color:var(--ink); }
-.mcp-dept { display:inline-block; font-size:11.5px; font-weight:700; color:var(--primary); background:var(--tint); border-radius:6px; padding:2px 8px; margin-bottom:8px; }
-.peak-note { font-size:12px; color:var(--mid); margin-top:8px; }
-.sent-note { font-size:12px; color:var(--mid); margin-top:8px; }
+:root{
+  --primary:#003366;
+  --secondary:#00897B;
+  --accent:#C69214;
+  --soft:#EFF6FF;
+  --bg:#F6F8FB;
+  --ink:#0F172A;
+  --muted:#526071;
+  --line:#E2E8F0;
+  --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 20px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
+.brand-mark{display:flex;align-items:center;gap:10px}
+.brand-dot{width:14px;height:14px;border-radius:4px;background:var(--primary);display:inline-block}
+.brand-word{font-weight:800;font-size:1.05rem;letter-spacing:.03em;color:var(--ink)}
+.brand-sub{font-size:.78rem;color:var(--muted);padding-left:8px;border-left:1px solid var(--line)}
+.top-right{display:flex;align-items:center;gap:10px}
+.sample-badge{background:var(--soft);color:var(--primary);border:1px solid var(--primary);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.mw-mark{font-size:.75rem;color:#475569;font-weight:700;letter-spacing:.04em}
+.hero{background:linear-gradient(135deg,#001F3F 0%,#003366 60%,#00897B 100%);color:#FFFFFF;margin-bottom:22px}
+.dept-chip{display:inline-block;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);color:#FFFFFF;border:1px solid rgba(255,255,255,.28);font-size:.76rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.hero h1{margin:0 0 10px;font-size:clamp(1.38rem,2.7vw,2rem);line-height:1.3;font-weight:800}
+.hero-sub{margin:0 0 16px;font-size:.94rem;opacity:.92;max-width:820px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;opacity:.88}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi-card{background:var(--card);border:1px solid var(--line);padding:16px 18px;box-shadow:0 2px 10px rgba(15,23,42,.04);position:relative}
+.kpi-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.kpi-label{font-size:.78rem;color:var(--muted);font-weight:700}
+.kpi-val{font-size:1.62rem;font-weight:800;color:var(--ink);line-height:1.2}
+.kpi-note{font-size:.76rem;color:var(--muted);margin-top:4px}
+.info-btn{background:var(--soft);color:var(--primary);border:1px solid rgba(0,0,0,.08);width:22px;height:22px;border-radius:50%;font-size:.76rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s}
+.info-btn:hover{transform:scale(1.1);background:var(--primary);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.tab-btn{background:#fff;border:1px solid var(--line);color:var(--muted);font-size:.86rem;font-weight:700;padding:9px 16px;border-radius:10px;cursor:pointer;transition:all .15s}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.card h3{margin:0;font-size:1.08rem;font-weight:800;color:var(--ink)}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--primary);margin-bottom:6px}
+.pill-listed{background:#EEF2FF;color:#1E3A8A}
+.exec-box{background:var(--soft);border-left:4px solid var(--primary);padding:16px 18px;border-radius:10px;margin-bottom:18px}
+.exec-box h4{margin:0 0 6px;font-size:.96rem;color:var(--primary)}
+.exec-box p{margin:0;font-size:.9rem;color:var(--ink)}
+.chart-wrap{position:relative;width:100%;overflow-x:auto}
+.chart-svg{width:100%;height:auto;display:block;min-width:520px}
+.trend-tooltip{position:absolute;pointer-events:none;background:#0F172A;color:#fff;padding:7px 11px;border-radius:8px;font-size:.78rem;font-weight:700;display:none;z-index:20;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.sent-bar{display:flex;height:18px;border-radius:999px;overflow:hidden;margin:12px 0 10px;background:#E2E8F0}
+.sent-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.cep-list{display:flex;flex-direction:column;gap:12px}
+.cep-row{display:grid;grid-template-columns:230px 1fr 126px;gap:12px;align-items:center}
+.cep-name{font-size:.86rem;font-weight:700;color:var(--ink)}
+.bar-track{height:14px;background:#EEF2F6;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .4s ease}
+.cep-val{font-size:.82rem;font-weight:700;color:var(--muted);text-align:right;white-space:nowrap}
+.two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.tag-wall{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag-chip{background:var(--soft);color:var(--primary);padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:700}
+.outlet-list{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.outlet-list li{display:flex;justify-content:space-between;font-size:.85rem;padding:7px 10px;background:#F8FAFC;border-radius:8px}
+.ir-split-grid{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+.donut-svg{width:176px;height:176px;display:block;margin:0 auto}
+.ir-row{margin-bottom:12px}
+.ir-row-head{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;margin-bottom:5px;gap:8px;flex-wrap:wrap}
+.ir-insight{margin:10px 0 0;font-size:.88rem;color:var(--ink);background:#F8FAFC;padding:12px 14px;border-radius:10px;border-left:3px solid var(--primary)}
+.sowhat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sowhat-card{background:#F8FAFC;border:1px solid var(--line);border-radius:14px;padding:16px}
+.sowhat-card h4{margin:6px 0 8px;font-size:.95rem;color:var(--ink)}
+.sowhat-card p{margin:0 0 10px;font-size:.84rem;color:var(--muted)}
+.now-what{background:#fff;border-left:3px solid var(--accent);padding:8px 10px;border-radius:6px;font-size:.81rem;color:var(--ink);font-weight:600}
+.ev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ev-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.ev-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08)}
+.ev-thumb-wrap{position:relative;height:156px;background:linear-gradient(135deg,var(--soft),#F1F5F9);overflow:hidden}
+.ev-thumb{width:100%;height:100%;object-fit:cover;display:block}
+.ev-thumb-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.12em;color:var(--primary);opacity:.55;font-size:.95rem}
+.ev-badge{position:absolute;top:10px;left:10px;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff}
+.sent-pos{background:#16A34A}.sent-neg{background:#DC2626}.sent-neu{background:#475569}
+.ev-body{padding:14px 16px;display:flex;flex-direction:column;flex:1}
+.ev-meta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:6px}
+.ev-title{margin:0 0 6px;font-size:.92rem;line-height:1.45;color:var(--ink)}
+.ev-excerpt{margin:0 0 10px;font-size:.8rem;color:var(--muted);line-height:1.5}
+.ev-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #F1F5F9;font-size:.78rem}
+.ev-metric{color:var(--muted);font-weight:700}
+.ev-link{color:var(--primary);font-weight:800;text-decoration:none}
+.ev-link:hover{text-decoration:underline}
+.action-list{display:flex;flex-direction:column;gap:12px}
+.action-item{display:grid;grid-template-columns:86px 1fr;gap:14px;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.prio{background:var(--primary);color:#fff;font-size:.74rem;font-weight:800;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;height:fit-content}
+.action-item h4{margin:0 0 4px;font-size:.94rem}
+.action-item p{margin:0 0 6px;font-size:.84rem;color:var(--muted)}
+.action-kpi{font-size:.78rem;color:var(--primary);font-weight:700}
+.prompt-card{background:#0F172A;color:#F8FAFC;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.prompt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.prompt-label{font-size:.78rem;font-weight:700;color:#93C5FD}
+.copy-btn{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:5px 12px;font-size:.76rem;font-weight:700;cursor:pointer}
+.copy-btn:hover{opacity:.9}
+.prompt-text{margin:0 0 8px;font-size:.86rem;line-height:1.6;color:#F1F5F9;font-family:inherit;white-space:pre-wrap}
+.prompt-why{margin:0;font-size:.76rem;color:#94A3B8}
+.popover-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.38);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.popover-backdrop.open{display:flex}
+.popover-box{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:20px 22px;box-shadow:0 20px 50px rgba(15,23,42,.25);border-top:4px solid var(--primary)}
+.popover-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.popover-head strong{font-size:.95rem;color:var(--ink)}
+.popover-close{background:#F1F5F9;border:none;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700}
+.popover-body{font-size:.86rem;color:#334155;line-height:1.68;margin:0}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:22px;font-size:.82rem;color:var(--muted)}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px}
+.footer-grid h4{margin:0 0 8px;font-size:.88rem;color:var(--ink)}
+.footer-grid ul{margin:0;padding-left:18px}
+.footer-grid li{margin-bottom:4px}
+.footer-credit{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.hero{border-radius:14px;padding:30px 34px;border-left:6px solid #C69214}.kpi-card{border-left:4px solid #003366;border-radius:12px}
+@media(max-width:860px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .sowhat-grid,.two-col,.ev-grid,.footer-grid,.ir-split-grid{grid-template-columns:1fr}
+  .cep-row{grid-template-columns:1fr;gap:5px}
+  .cep-val{text-align:left}
+}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="container topbar-inner">
-  <div class="brand-block"><div class="brand-dot" aria-hidden="true"></div><div><div class="brand-ja">株式会社ふくおかフィナンシャルグループ</div><div class="brand-en">Fukuoka Financial Group, Inc. (FFG)</div></div></div>
-  <div class="topright"><span class="badge-sample">サンプル</span><span class="mw-mark" aria-label="Meltwater">Meltwater</span></div>
-</div></header>
-<div class="hero"><div class="container">
-  <p class="hero-eyebrow">MELTWATER MCP LIVE INTELLIGENCE REPORT</p>
-  <h1>株式会社ふくおかフィナンシャルグループ｜過去90日間のメディア＆ソーシャル分析</h1>
-  <p class="hero-sub">九州トップ地銀グループの90日間報道・競合比較＆利用者ボイス分析</p>
-  <div class="hero-meta"><span>分析期間：2026年9月25日〜2026年12月24日（過去90日間）</span><span>対象市場：日本国内（JP）</span><span>総言及数：13,602件（報道 3,056件 ＋ SNS 10,546件）</span></div>
-  <div class="dept-pill">業界 × 想定活用部門：地方銀行グループ（FFG）｜デジタルバンキング・セキュリティ／経営企画・IR／リテール・預金部門向け</div>
-</div></div>
-<main class="container">
-  <section class="summary-sec" aria-label="要点">
-    <div class="sec-head"><h2>要点（90日間ヘッドラインKPI）</h2><span class="muted">各カードの ⓘ をクリックすると算出式・検索条件を表示します</span></div>
-    <div class="kpis">
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">メディア報道総数</span><button type="button" class="info-btn" data-info="media" aria-label="メディア報道総数の算出方法">ⓘ</button></div><div class="kpi-val">3,056<small>件</small></div><div class="kpi-note">週次ピーク：2026/09/28週（311件）</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">ソーシャル投稿総数</span><button type="button" class="info-btn" data-info="social" aria-label="ソーシャル投稿総数の算出方法">ⓘ</button></div><div class="kpi-val">10,546<small>件</small></div><div class="kpi-note">週次ピーク：2026/11/02週（1,458件）</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">報道センチメント</span><button type="button" class="info-btn" data-info="msent" aria-label="報道センチメントの算出方法">ⓘ</button></div><div class="kpi-val">5.5<small>% ポジティブ</small></div><div class="kpi-note">中立 93.3% ／ ネガティブ 1.2%</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">SNSセンチメント</span><button type="button" class="info-btn" data-info="ssent" aria-label="SNSセンチメントの算出方法">ⓘ</button></div><div class="kpi-val">8.1<small>% ポジティブ</small></div><div class="kpi-note">中立 87.4% ／ ネガティブ 4.5%</div></div>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-mark">
+      <span class="brand-dot"></span>
+      <span class="brand-word">FFG</span>
+      <span class="brand-sub">株式会社ふくおかフィナンシャルグループ</span>
     </div>
-    <p class="peak-note">週次グラフは月曜始まりの週単位で集計しています（最初の週 2026/09/21 は分析開始日 9/25 より前の 9/21 から始まるため一部期間のみ、最終週 2026/12/21 は 12/24 までの集計）。</p>
+    <div class="top-right">
+      <span class="sample-badge">サンプル</span>
+      <span class="mw-mark">Meltwater MCP Intelligence</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="dept-chip">広報・経営企画・DX（みんなの銀行）／IR部門向け</span>
+    <h1>ふくおかFG みんなの銀行DX＆九州金利競争・上場報道分析</h1>
+    <p class="hero-sub">4.8万件の言及から、みんなの銀行の熱烈なオーガニック支持、九州の預金金利・金融アプリ競争、上場報道（株式IR 38.9%対非株式61.1%）を立体可視化します。</p>
+    <div class="hero-meta">
+      <span>分析期間：2026年9月25日〜12月24日（90日間）</span>
+      <span>対象言語：日本語（国内報道・SNS）</span>
+      <span>業界：地方銀行・金融グループ（BFSI）</span>
+      <span>区分：東証プライム 8354</span>
+    </div>
   </section>
-  <div class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="media">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="social">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcp">3. MCP活用＆年明けアクション</button>
+
+  <section class="kpi-grid" aria-label="主要KPI">
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">90日間 総言及数</span>
+        <button type="button" class="info-btn" data-info="【総言及数の算出根拠】Meltwater一般インデックスにて2026年9月25日〜12月24日（90日間）・日本語（ja）で貴社関連クエリに一致した全ドキュメント件数。metrics.count = 48,224件（週次バケット合計：48,224件）。" aria-label="総言及数の算出根拠">ⓘ</button>
+      </div>
+      <div class="kpi-val">48,224<span style="font-size:.9rem;font-weight:600"> 件</span></div>
+      <div class="kpi-note">週平均 3,445件（全14週）</div>
     </div>
-    <section id="tab-media" class="tab-panel active" role="tabpanel">
-      <div class="grid-2">
-        <div class="card"><h3>週次報道ボリューム推移（90日間）</h3><div class="chart-box"><svg id="media-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次報道ボリューム推移"></svg><div id="media-tip" class="chart-tip"></div></div></div>
-        <div class="card"><h3>報道センチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:5.5%"></div><div class="sent-seg-neu" style="width:93.3%"></div><div class="sent-seg-neg" style="width:1.2%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 5.5%（167件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 93.3%（2,829件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 1.2%（36件）</span></div><div class="sent-note">構成比は感情判定済み3,032件を分母に算出（判定なし unknown 24件は分母から除外）。</div><h3 style="margin-top:20px">主要掲載メディア（上位）</h3><div class="bar-row"><div class="bar-label" title="Note">Note</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">154件</div></div><div class="bar-row"><div class="bar-label" title="Yahoo!ファイナンス">Yahoo!ファイナンス</div><div class="bar-track"><div class="bar-fill" style="width:79.9%"></div></div><div class="bar-val">123件</div></div><div class="bar-row"><div class="bar-label" title="Yahoo!ニュース Japan">Yahoo!ニュース Japan</div><div class="bar-track"><div class="bar-fill" style="width:64.9%"></div></div><div class="bar-val">100件</div></div><div class="bar-row"><div class="bar-label" title="Infoseekニュース">Infoseekニュース</div><div class="bar-track"><div class="bar-fill" style="width:61.0%"></div></div><div class="bar-val">94件</div></div><div class="bar-row"><div class="bar-label" title="PR TIMES">PR TIMES</div><div class="bar-track"><div class="bar-fill" style="width:59.1%"></div></div><div class="bar-val">91件</div></div><div class="bar-row"><div class="bar-label" title="BtoBプラットフォーム 業界チャネル">BtoBプラットフォーム 業界チャネル</div><div class="bar-track"><div class="bar-fill" style="width:51.9%"></div></div><div class="bar-val">80件</div></div><div class="bar-row"><div class="bar-label" title="みんなの経済新聞ネットワーク">みんなの経済新聞ネットワーク</div><div class="bar-track"><div class="bar-fill" style="width:50.6%"></div></div><div class="bar-val">78件</div></div></div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">最大ピーク週</span>
+        <button type="button" class="info-btn" data-info="【ピーク週の算出根拠】90日間の週次推移バケット（全14週）のうち最大件数を記録した週。2026/09/21週＝7,133件（週平均 3,445件に対し約2.1倍）。" aria-label="最大ピーク週の算出根拠">ⓘ</button>
       </div>
-      <div class="card" style="margin-top:18px"><h3>メディア報道の主要インサイト（業界・企業トピック・活用部門の視点）</h3><ul class="takeaways"><li>報道は90日間で3,056件。週次ピークは9/28週の311件でした。12月22〜23日には、福岡銀行・十八親和銀行・熊本銀行がiPhoneの古いOSでの取引（資金移動）を12月24日から停止することが、不正操作防止の対応として報じられました。</li><li>預金金利では、12月18日に『FFGが普通預金の金利を引き上げへ 来年2月1日から0.50％→0.60％』、12月23日に日本経済新聞が『福岡銀行は金利2.3%、西日本シティ銀行は子供向け3% 預金争奪激化』と報じています。12月22日には『JR九州×SBIの「金融アプリ」は九州最強か？ 王者ふくおかFGに勝る…“2つの武器”』という競合比較記事も掲載されました。</li><li>報道センチメントはポジティブ5.5%・中立93.3%・ネガティブ1.2%（判定済み3,032件ベース）。掲載上位はNote（154件）、Yahoo!ファイナンス（123件）、Yahoo!ニュース（100件）です。</li></ul></div>
-      <details class="evidence-toggle"><summary>根拠と事例を見る（対象企業に関する実収録ニュース記事 5件）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">ふくおかＦＧの福岡・十八親和・熊本銀行、ｉＰｈｏｎｅの古いＯＳでの取引を２４日で停止…不正操作の恐れ</h4><p class="ev-excerpt">ふくおかフィナンシャルグループ（ＦＧ）傘下の福岡、十八親和、熊本銀行は２２日、ｉＰｈｏｎｅ（アイフォーン）の基本ソフト（ＯＳ）が古いバージョンの場合、スマートフォンの口座アプリによる振り込みなどの取引を２４日から停止すると発表した。ＯＳの脆弱（ぜいじゃく）性を悪用した不正操作の恐れがあるためとしている。 「ｉＯＳ１８」…</p><a href="https://news.yahoo.co.jp/articles/6cfef42a5f2e0775d95791dca0de8f5c1f6c8f6c" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-22</span><span class="ev-src">日本経済新聞</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">福岡銀行、古いOSのアプリで資金移動の利用停止 不正送金防ぐ</h4><p class="ev-excerpt">ふくおかフィナンシャルグループ （FG）は22日、基本ソフト（OS）のバージョンが古いスマートフォンの銀行アプリについて24日から一部機能を利用停止にすると発表した。預金の不正送金を防ぐ。 福岡銀行などグループ3行のアプリで、iPhoneの「iOS18」より前のバージョンだと振り込みや振り替えと…</p><a href="https://www.nikkei.com/article/DGXZQOJC228TN0S6A221C2000000/" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">日本経済新聞</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">福岡銀行は金利2.3%、西日本シティ銀行は子供向け3% 預金争奪激化</h4><p class="ev-excerpt">日銀 が政策金利を1.5%に引き上げ、九州の地方銀行で預金獲得競争が一段と激しくなっている。福岡銀行は新規資金を対象とする5年物の定期預金に年2.3%の高金利をつけた。西日本シティ銀行は子ども向けの口座開設需要を狙う。金利の引き上げに加え、営業体制を強化する動きも広がる。 ふくおかフィナンシャルグループ （FG）傘下の…</p><a href="https://www.nikkei.com/article/DGXZQOJC1074Y0Q6A211C2000000/" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-22</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">JR九州×SBIの「金融アプリ」は九州最強か？ 王者ふくおかFGに勝る…“2つの武器”</h4><p class="ev-excerpt">2026年9月、JR九州とSBIグループが、金融スーパーアプリ「JQ BANK」（仮称）の提供に向けて基本合意した。銀行の機能を自社のサービスに組み込む「BaaS」に、証券や保険、暗号資産まで加えるのは鉄道業界で初めてで、約494万のJR九州Web会員が土台になる。鉄道の特典と金融を1つのアプリで束ねる、この「アプリ戦…</p><a href="https://news.yahoo.co.jp/articles/fde5568c5b84e47b14ba24d2d55459edcf9a6481" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-18</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">FFGが普通預金の金利を引き上げへ 来年2月1日から0.50％→0.60％ へ</h4><p class="ev-excerpt">日本銀行は18日、金融政策決定会合で、政策金利を1.25％から1.50％に引き上げました。 FFG ふくおかフィナンシャルグループは、市場金利の状況を踏まえ、グループ傘下の4行（福岡銀行・熊本銀行・十八親和銀行・福岡中央銀行）で普通預金の金利を0.50％から0.60％に引き上げると18日、発表しました。 引き上げは、来…</p><a href="https://news.yahoo.co.jp/articles/7aa14289a9a8abfeb6a00139bd8fc26adeba09ff" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article></div></details>
-    </section>
-    <section id="tab-social" class="tab-panel" role="tabpanel">
-      <div class="grid-2">
-        <div class="card"><h3>週次ソーシャル投稿推移（90日間）</h3><div class="chart-box"><svg id="social-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次ソーシャル投稿推移"></svg><div id="social-tip" class="chart-tip"></div></div></div>
-        <div class="card"><h3>ソーシャルセンチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:8.1%"></div><div class="sent-seg-neu" style="width:87.4%"></div><div class="sent-seg-neg" style="width:4.5%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 8.1%（851件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 87.4%（9,222件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 4.5%（473件）</span></div><div class="sent-note">構成比は感情判定済み10,546件を分母に算出。</div><h3 style="margin-top:20px">プラットフォーム別内訳</h3><div class="bar-row"><div class="bar-label" title="X（旧Twitter）">X（旧Twitter）</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:100.0%"></div></div><div class="bar-val">9,424件（89.4%）</div></div><div class="bar-row"><div class="bar-label" title="掲示板・Q&amp;A">掲示板・Q&amp;A</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:7.0%"></div></div><div class="bar-val">660件（6.3%）</div></div><div class="bar-row"><div class="bar-label" title="YouTube">YouTube</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:2.7%"></div></div><div class="bar-val">257件（2.4%）</div></div><div class="bar-row"><div class="bar-label" title="Instagram">Instagram</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:1.5%"></div></div><div class="bar-val">140件（1.3%）</div></div><div class="bar-row"><div class="bar-label" title="Bluesky">Bluesky</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.4%"></div></div><div class="bar-val">35件（0.3%）</div></div><div class="bar-row"><div class="bar-label" title="ブログ">ブログ</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.3%"></div></div><div class="bar-val">30件（0.3%）</div></div></div>
+      <div class="kpi-val">9/21<span style="font-size:.9rem;font-weight:600"> 週</span></div>
+      <div class="kpi-note">7,133件（週平均の約2.1倍）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">ポジティブ比率</span>
+        <button type="button" class="info-btn" data-info="【ポジティブ比率の算出根拠】センチメント判定済みドキュメント 48,207件を分母（未判定 17件を除外）として算出。ポジティブ 11,313件 ÷ 48,207件 ＝ 23.5%（ニュートラル 74.2%／ネガティブ 2.3%、合計100.0%）。" aria-label="ポジティブ比率の算出根拠">ⓘ</button>
       </div>
-      <div class="card" style="margin-top:18px"><h3>ソーシャルリスニングの主要インサイト（業界・企業トピック・活用部門の視点）</h3><ul class="takeaways"><li>ソーシャルは90日間で10,546件、X（旧Twitter）が89.4%、掲示板が6.3%です。週次ピークは11/2週の1,458件でした。</li><li>日経の預金争奪の記事はXで複数回共有・引用され、旧iOSでの取引停止についても投稿が見られます。12月16日には、年末年始のシステム移行に伴うATM休止に便乗した詐欺を防ぐため、福岡銀行と警察が街頭啓発を行ったことが動画で伝えられました。</li><li>掲示板では支店ATMの手数料に関する質問、Xでは株主優待の地域特産品コースへの好意的な言及もあります。センチメントはポジティブ8.1%・中立87.4%・ネガティブ4.5%。デジタルバンキング・セキュリティ部門では、アプリやセキュリティに関する利用者の声を定点で把握し、案内や注意喚起の改善に活かせます。</li></ul></div>
-      <details class="evidence-toggle"><summary>根拠と事例を見る（対象企業に関する実収録ソーシャル投稿 5件・個人は匿名化済）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">X（旧Twitter） / メディア公式アカウント</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">福岡銀行は金利2.3％、西日本シティ銀行は子供向け3％ 預金争奪激化</p><a href="https://x.com/nikkei/status/2135543857689284685" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">X（旧Twitter） / 一般ユーザー</span><span class="sent-pill sent-neg">ネガティブ</span></div><p class="ev-excerpt">QT @一般ユーザー: ふくおかフィナンシャルグループは「現在、古いバージョンのiOSの脆弱性を悪用し、iPhone端末を不正に操作されるおそれが指摘」として、iOS 18未満で12月24日から一部機能を停止。 iOS 18未満の端末における福岡銀行アプリの一部機能の利用停止について | 福岡銀行 ; 各社の発表をトータルで見ると、ゆうちょ銀行がiOS 18…</p><a href="https://x.com/surblue/status/2135668832404738268" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-16</span><span class="ev-src">YouTube / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">福岡銀行は、新しいシステムへの移行作業を行うため、年末年始の間、ATMなどのサービスを休止します。 休止に便乗した詐欺を防ごうと、福岡銀行と警察は16日、福岡市内で注意を呼びかけました。「福岡銀行です。年末年始ATM休止と詐欺被害防止の案内をしております」福岡銀行は12月30日午後11時から来年1月4日午前7時までの間、ATMやインターネットバンキングなどの…</p><a href="https://www.youtube.com/watch?v=Sd59s_1GNE8" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-11-21</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">福岡銀行の支店内に設置されているatmで、土日に引き出したにもかかわらず手数料無料でした。\n使用したのは福岡銀行のキャッシュカードです。\n\nなぜ110円かからなかったのでしょうか？\n</p><a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10332951040" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">X（旧Twitter） / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">ふくおかフィナンシャルグループの株主優待 地域特産品コースが品揃え豊富で かなり魅力的ですね。 特に気になるのは「長崎卓袱角煮まん」 ふるさと納税でも、長崎卓袱角煮まん ゲットすることができますよ。 [PR] 楽天ふるさと納税</p><a href="https://x.com/sorave55/status/2135742753703358768" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article></div></details>
+      <div class="kpi-val" style="color:#15803D">23.5%</div>
+      <div class="kpi-note">11,313件（判定済 48,207件中）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">ネガティブ比率</span>
+        <button type="button" class="info-btn" data-info="【ネガティブ比率の算出根拠】判定済み 48,207件を分母（未判定 17件を除外）。ネガティブ 1,132件 ÷ 48,207件 ＝ 2.3%。リスク・CX摩擦の早期検知指標として活用します。" aria-label="ネガティブ比率の算出根拠">ⓘ</button>
+      </div>
+      <div class="kpi-val" style="color:var(--ink)">2.3%</div>
+      <div class="kpi-note">1,132件（ニュートラル 74.2%）</div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-0">経営・DXサマリー</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-1">デジタルCEP＆上場報道</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-2">注目報道＆生活者SNS</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-3">Q1施策＆MCPプロンプト</button>
+  </nav>
+
+  <!-- TAB 0: Overview & Trend -->
+  <div id="tab-0" class="tab-panel active" role="tabpanel">
+    <div class="exec-box">
+      <h4>エグゼクティブ要約：報道の38.9%が株式・IR、SNSでは「みんなの銀行」が3.4万件で全体の71%を牽引</h4>
+      <p>90日間で48,224件の言及を記録（ポジティブ23.5%・ネガティブ2.3%の極めて健全な評価）。上場金融グループ（8354）としての伝統メディア報道5,347件のうち、株式・IR報道は38.9%（2,080件）、非株式のDX・金利・地域事業報道は61.1%（3,267件）とバランスが取れています。最大の発見は「みんなの銀行・BaaS・デジタル戦略」（34,213件）の圧倒的牽引力です。海外カード決済規制の文脈で「国内デジタル銀行としてみんなの銀行を応援したい」というクリエイター層の熱い支持（29,249エンゲージメント）が生まれている一方、12月下旬には「JR九州×SBIの金融アプリ」や「西日本シティ銀行との預金金利競争」など九州市場の競争激化報道が浮上しています。</p>
+    </div>
+
+    
+    <section class="card ir-split-card">
+      <div class="card-head">
+        <div>
+          <span class="pill pill-listed">上場企業分析｜東証プライム 8354</span>
+          <h3>伝統メディア報道内訳：株式・IR報道 vs. 非株式ブランド／PR報道</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【上場企業 報道内訳の算出根拠】対象：株式会社ふくおかフィナンシャルグループ（東証プライム 8354）の日本語伝統メディア報道（Webニュース等）合計 5,347件（2026/09/25〜2026/12/24）。うち株式・IR関連キーワード（株価・決算・配当・証券・業績・投資家・適時開示等）を含む報道 2,080件（38.9%）、非株式（事業・商品・ブランド・PR）報道 3,267件（61.1%）。合計100.0%。" aria-label="株式・IR報道の算出根拠">ⓘ</button>
+      </div>
+      <div class="ir-split-grid">
+        <div class="ir-donut-wrap">
+          <svg viewBox="0 0 180 180" class="donut-svg" role="img" aria-label="株式IR対非株式ブランド報道比率">
+            <circle cx="90" cy="90" r="64" fill="none" stroke="#003366" stroke-width="24"
+              stroke-dasharray="245.7 402.1" transform="rotate(-90 90 90)"/>
+            <circle cx="90" cy="90" r="64" fill="none" stroke="#94A3B8" stroke-width="24"
+              stroke-dasharray="156.4 402.1" stroke-dashoffset="-245.7" transform="rotate(-90 90 90)"/>
+            <text x="90" y="84" text-anchor="middle" font-size="11" fill="#64748B">非株式PR比率</text>
+            <text x="90" y="108" text-anchor="middle" font-size="23" font-weight="800" fill="#003366">61.1%</text>
+          </svg>
+        </div>
+        <div class="ir-metrics">
+          <div class="ir-row">
+            <div class="ir-row-head"><span class="dot" style="background:#003366"></span><strong>非株式：事業・商品・ブランド／PR報道</strong><span>3,267件（61.1%）</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:61.1%;background:#003366"></div></div>
+          </div>
+          <div class="ir-row">
+            <div class="ir-row-head"><span class="dot" style="background:#94A3B8"></span><strong>株式・IR報道（株価・決算・配当・証券ニュース）</strong><span>2,080件（38.9%）</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:38.9%;background:#94A3B8"></div></div>
+          </div>
+          <p class="ir-insight">ふくおかフィナンシャルグループ（東証プライム8354）の伝統メディア報道5,347件のうち、株式・IR報道が38.9%（2,080件）、非株式の事業・DX・地域金融報道が61.1%（3,267件）です。金利上昇局面の地銀株注目によりIR報道比率は高めですが、みんなの銀行BaaS提携・フィッシング対策導入・普通預金金利引き上げ（2027年2月〜0.60%）など前向きな事業ニュースが過半を支えています。</p>
+        </div>
+      </div>
     </section>
-    <section id="tab-mcp" class="tab-panel" role="tabpanel">
-      <div class="card" style="margin-bottom:18px"><h3>想定活用部門別・Q1活用ポイント</h3><div class="dept-grid"><div class="dept-card"><div class="dept-name">デジタルバンキング・セキュリティ</div><p>旧iOSでの取引停止やATM休止に伴う詐欺注意喚起など、デジタルチャネルの安全対策に関する報道・利用者の反応を追う。</p></div><div class="dept-card"><div class="dept-name">経営企画・IR</div><p>JR九州×SBIの金融アプリとの比較や株主優待への関心など、競争環境と投資家の視点を整理する。</p></div><div class="dept-card"><div class="dept-name">リテール・預金</div><p>預金金利の引き上げや預金争奪に関する報道・SNSの反応を把握し、預金キャンペーンの訴求を検討する。</p></div></div></div>
-      <div class="card" style="margin-bottom:18px"><h3>Claude / ChatGPT × Meltwater MCP でそのまま聞ける部門別の質問</h3><p style="margin:0 0 16px;font-size:13px;color:var(--mid)">Meltwater MCP を連携すると、以下のような自然言語の質問に対して、最新の報道・SNS実データに基づいた根拠付きレポートを数秒で生成できます。部門ごとの関心に合わせてご利用ください。</p><div class="mcp-grid"><div class="mcp-card"><div class="mcp-dept">【デジタルバンキング・セキュリティ向け】</div><div class="mcp-num">活用プロンプト 1</div><p class="mcp-text" id="mcp-q-1">ふくおかFGの銀行アプリの旧iOS取引停止と年末年始のATM休止に関する報道・SNS投稿の反応を教えて</p><button type="button" class="copy-btn" data-copy="mcp-q-1">コピー</button></div><div class="mcp-card"><div class="mcp-dept">【経営企画・IR向け】</div><div class="mcp-num">活用プロンプト 2</div><p class="mcp-text" id="mcp-q-2">過去90日のふくおかFGとJR九州×SBIなど競合の金融アプリに関する比較報道を整理して</p><button type="button" class="copy-btn" data-copy="mcp-q-2">コピー</button></div><div class="mcp-card"><div class="mcp-dept">【リテール・預金向け】</div><div class="mcp-num">活用プロンプト 3</div><p class="mcp-text" id="mcp-q-3">福岡銀行・西日本シティ銀行などの預金金利に関する報道とSNSの反応を比較し、預金者の関心を教えて</p><button type="button" class="copy-btn" data-copy="mcp-q-3">コピー</button></div></div></div>
-      <div class="card"><h3>今後の注目点（2027年Q1に向けたモニタリング指針）</h3><ul class="takeaways"><li>旧iOS取引停止後の利用者の反応</li><li>2027年2月の普通預金金利引き上げに向けた預金獲得競争</li><li>新規参入の金融アプリとの比較報道</li></ul></div>
-      <div class="method-box"><strong style="color:var(--ink)">調査方法と出典</strong><br>データ：Meltwater（Meltwater MCP 経由で取得・集計）<br>対象期間：2026年9月25日〜2026年12月24日（過去90日間） ／ 対象エリア：日本国内（JP）<br>検索クエリ：<code>(&quot;ふくおかフィナンシャルグループ&quot; OR &quot;ふくおかFG&quot; OR &quot;Fukuoka Financial&quot; OR &quot;福岡銀行&quot;)</code><br>センチメント構成比は感情判定済み件数を分母としています。根拠事例は、対象企業・ブランドを主題とする記事・投稿を選定しています。<br>※本ページは公開メディア記事および公開ソーシャル投稿をもとに集計したサンプルレポートです。個人アカウントは「一般ユーザー」として匿名化しています。</div>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">週次ボリューム推移</span>
+          <h3>90日間の話題量トレンドとスパイク要因</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【ピーク週の算出根拠】90日間の週次推移バケット（全14週）のうち最大件数を記録した週。2026/09/21週＝7,133件（週平均 3,445件に対し約2.1倍）。" aria-label="週次推移の算出根拠">ⓘ</button>
+      </div>
+      <div class="chart-wrap">
+        <div class="trend-tooltip" id="trendTip"></div>
+        
+<svg viewBox="0 0 760 260" class="chart-svg" role="img" aria-label="週次言及推移グラフ">
+  <defs>
+    <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#003366" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#003366" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <line x1="56" y1="218" x2="736" y2="218" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="222" text-anchor="end" font-size="10.5" fill="#64748B">0</text><line x1="56" y1="170.5" x2="736" y2="170.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="174.5" text-anchor="end" font-size="10.5" fill="#64748B">1,783</text><line x1="56" y1="123" x2="736" y2="123" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="127" text-anchor="end" font-size="10.5" fill="#64748B">3,567</text><line x1="56" y1="75.5" x2="736" y2="75.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="79.5" text-anchor="end" font-size="10.5" fill="#64748B">5,350</text><line x1="56" y1="28" x2="736" y2="28" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="32" text-anchor="end" font-size="10.5" fill="#64748B">7,133</text>
+  <path d="M56,28 L108.3,158.7 L160.6,153.2 L212.9,159.4 L265.2,158 L317.5,47.5 L369.8,130.5 L422.2,141.6 L474.5,131 L526.8,160.5 L579.1,32.6 L631.4,157.3 L683.7,145.1 L736,164 L736,218 L56,218 Z" fill="url(#trendGrad)"/>
+  <path d="M56,28 L108.3,158.7 L160.6,153.2 L212.9,159.4 L265.2,158 L317.5,47.5 L369.8,130.5 L422.2,141.6 L474.5,131 L526.8,160.5 L579.1,32.6 L631.4,157.3 L683.7,145.1 L736,164" fill="none" stroke="#003366" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  
+    <g class="trend-pt" data-week="2026/09/21週" data-count="7,133">
+      <circle cx="56" cy="28" r="6" fill="#C69214" stroke="#fff" stroke-width="2"/>
+      <rect x="56" y="4" width="108" height="22" rx="6" fill="#0F172A"/>
+      <text x="110" y="19" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">ピーク 7,133件</text>
+      <text x="56" y="246" text-anchor="middle" font-size="10.5" fill="#003366" font-weight="700">9/21</text>
+    </g>
+    <g class="trend-pt" data-week="2026/09/28週" data-count="2,227">
+      <circle cx="108.3" cy="158.7" r="4" fill="#003366" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/10/05週" data-count="2,432">
+      <circle cx="160.6" cy="153.2" r="4" fill="#003366" stroke="#fff" stroke-width="2"/>
+      
+      <text x="160.6" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">10/5</text>
+    </g>
+    <g class="trend-pt" data-week="2026/10/12週" data-count="2,199">
+      <circle cx="212.9" cy="159.4" r="4" fill="#003366" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/10/19週" data-count="2,253">
+      <circle cx="265.2" cy="158" r="4" fill="#003366" stroke="#fff" stroke-width="2"/>
+      
+      <text x="265.2" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">10/19</text>
+    </g>
+    <g class="trend-pt" data-week="2026/10/26週" data-count="6,401">
+      <circle cx="317.5" cy="47.5" r="4" fill="#003366" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/02週" data-count="3,284">
+      <circle cx="369.8" cy="130.5" r="4" fill="#003366" stroke="#fff" stroke-width="2"/>
+      
+      <text x="369.8" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/2</text>
+    </g>
+    <g class="trend-pt" data-week="2026/11/09週" data-count="2,868">
+      <circle cx="422.2" cy="141.6" r="4" fill="#003366" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/16週" data-count="3,268">
+      <circle cx="474.5" cy="131" r="4" fill="#003366" stroke="#fff" stroke-width="2"/>
+      
+      <text x="474.5" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/16</text>
+    </g>
+    <g class="trend-pt" data-week="2026/11/23週" data-count="2,157">
+      <circle cx="526.8" cy="160.5" r="4" fill="#003366" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/30週" data-count="6,962">
+      <circle cx="579.1" cy="32.6" r="4" fill="#003366" stroke="#fff" stroke-width="2"/>
+      
+      <text x="579.1" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/30</text>
+    </g>
+    <g class="trend-pt" data-week="2026/12/07週" data-count="2,278">
+      <circle cx="631.4" cy="157.3" r="4" fill="#003366" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/12/14週" data-count="2,735">
+      <circle cx="683.7" cy="145.1" r="4" fill="#003366" stroke="#fff" stroke-width="2"/>
+      
+      <text x="683.7" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">12/14</text>
+    </g>
+    <g class="trend-pt" data-week="2026/12/21週" data-count="2,027">
+      <circle cx="736" cy="164" r="4" fill="#003366" stroke="#fff" stroke-width="2"/>
+      
+      <text x="736" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">12/21</text>
+    </g>
+</svg>
+      </div>
+      <div style="margin-top:16px">
+        <div class="card-head" style="margin-bottom:4px">
+          <strong style="font-size:.88rem">センチメント構成（判定済 48,207件／未判定 17件除外）</strong>
+          <button type="button" class="info-btn" data-info="【ポジティブ比率の算出根拠】センチメント判定済みドキュメント 48,207件を分母（未判定 17件を除外）として算出。ポジティブ 11,313件 ÷ 48,207件 ＝ 23.5%（ニュートラル 74.2%／ネガティブ 2.3%、合計100.0%）。" aria-label="センチメント構成の算出根拠">ⓘ</button>
+        </div>
+        <div class="sent-bar" aria-label="センチメント比率バー">
+          <div style="width:23.5%;background:#16A34A" title="ポジティブ 23.5%"></div>
+          <div style="width:74.2%;background:#94A3B8" title="ニュートラル 74.2%"></div>
+          <div style="width:2.3%;background:#DC2626" title="ネガティブ 2.3%"></div>
+        </div>
+        <div class="sent-legend">
+          <span><span class="dot" style="background:#16A34A"></span>ポジティブ 23.5%（11,313件）</span>
+          <span><span class="dot" style="background:#94A3B8"></span>ニュートラル 74.2%（35,762件）</span>
+          <span><span class="dot" style="background:#DC2626"></span>ネガティブ 2.3%（1,132件）</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">So What + Now What</span>
+          <h3>データから浮かび上がる3つの戦略インサイト</h3>
+        </div>
+      </div>
+      <div class="sowhat-grid">
+        
+          <div class="sowhat-card">
+            <span class="pill">熱狂的ファン層</span>
+            <h4>クリエイター経済圏が「みんなの銀行」を自発的に推奨</h4>
+            <p>海外決済規制を背景に「国内サービスとしてみんなの銀行を使いたい」という投稿が29,249エンゲージメント・16,093エンゲージメントと連続拡散。広告では買えない純粋な応援コミュニティが形成されています。</p>
+            <div class="now-what">次の一手：pixiv・DLsite・イラストレーター等のクリエイター層に向けた口座開設・BaaS連携キャンペーンとセキュリティ安心発信を継続強化。</div>
+          </div>
+          <div class="sowhat-card">
+            <span class="pill">九州の競争激化</span>
+            <h4>JR九州×SBI金融アプリ＆預金金利争奪戦が12月下旬に急浮上</h4>
+            <p>12月22〜23日に「JR九州×SBIの金融アプリ vs 王者ふくおかFG」「福岡銀行2.3% vs 西日本シティ銀行3%」など競争記事が集中。金利・利便性の比較報道が加速しています。</p>
+            <div class="now-what">次の一手：2027年2月の普通預金金利0.60%引き上げと「みんなの銀行×グループ3行」の生活圏エコシステムの強みをQ1に分かりやすく対比発信。</div>
+          </div>
+          <div class="sowhat-card">
+            <span class="pill">九州半導体・地域</span>
+            <h4>九州経済・半導体（7,661件）はB2B・IR双方の強力な差別化軸</h4>
+            <p>熊本TSMC関連やスタートアップ支援・地域融資文脈が安定推移。地域金融の枠を超えた「九州成長エンジン」としての認知をさらに高められます。</p>
+            <div class="now-what">次の一手：九州の半導体サプライチェーン支援・脱炭素融資の具体的事例を、全国経済メディアおよびIR資料の柱として定期配信。</div>
+          </div>
+      </div>
     </section>
   </div>
-</main>
-<div id="popover-backdrop" class="popover-backdrop" role="dialog" aria-modal="true" aria-labelledby="popover-title"><div class="popover-card"><div class="popover-head"><h4 id="popover-title">指標の算出方法</h4><button type="button" class="popover-close" id="popover-close" aria-label="閉じる">×</button></div><div class="popover-body" id="popover-body"></div></div></div>
-<footer><div class="container foot-inner"><span>データ：Meltwater（2026年9月25日〜2026年12月24日（過去90日間））</span><span>株式会社ふくおかフィナンシャルグループ 向けサンプルレポート</span></div></footer>
-<script>var REPORT_DATA = {"mediaDates": [{"date": "2026-09-21", "count": 68}, {"date": "2026-09-28", "count": 311}, {"date": "2026-10-05", "count": 179}, {"date": "2026-10-12", "count": 200}, {"date": "2026-10-19", "count": 265}, {"date": "2026-10-26", "count": 209}, {"date": "2026-11-02", "count": 156}, {"date": "2026-11-09", "count": 226}, {"date": "2026-11-16", "count": 249}, {"date": "2026-11-23", "count": 157}, {"date": "2026-11-30", "count": 307}, {"date": "2026-12-07", "count": 291}, {"date": "2026-12-14", "count": 274}, {"date": "2026-12-21", "count": 164}], "socialDates": [{"date": "2026-09-21", "count": 573}, {"date": "2026-09-28", "count": 567}, {"date": "2026-10-05", "count": 761}, {"date": "2026-10-12", "count": 644}, {"date": "2026-10-19", "count": 432}, {"date": "2026-10-26", "count": 836}, {"date": "2026-11-02", "count": 1458}, {"date": "2026-11-09", "count": 852}, {"date": "2026-11-16", "count": 1330}, {"date": "2026-11-23", "count": 853}, {"date": "2026-11-30", "count": 374}, {"date": "2026-12-07", "count": 710}, {"date": "2026-12-14", "count": 664}, {"date": "2026-12-21", "count": 492}], "primary": "#005BAC", "accent": "#009E96", "infos": {"media": "算出方法：Meltwater ニュース・メディア収録記事のうち、対象クエリに一致する90日間の記事総数（doc count）＝ 3,056件。\n週次の合計 3,056件と一致。\n週次ピーク：2026/09/28週 311件（週次バケットの最大値）\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"ふくおかフィナンシャルグループ\" OR \"ふくおかFG\" OR \"Fukuoka Financial\" OR \"福岡銀行\")", "social": "算出方法：X（旧Twitter）・Instagram・YouTube・掲示板・ブログ・口コミ等ソーシャル媒体における90日間の投稿総数（doc count）＝ 10,546件。\n週次の合計 10,546件と一致。\n週次ピーク：2026/11/02週 1,458件（週次バケットの最大値）\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"ふくおかフィナンシャルグループ\" OR \"ふくおかFG\" OR \"Fukuoka Financial\" OR \"福岡銀行\")", "msent": "算出方法：ニュース記事に対するMeltwater AI感情判定の構成比。\nポジティブ 167件 ÷ 3,032件 ＝ 5.5%\n中立 2,829件 ÷ 3,032件 ＝ 93.3%\nネガティブ 36件 ÷ 3,032件 ＝ 1.2%\n分母：感情判定済み件数 3,032件 ＝ 総数 3,056件 − 判定なし（unknown）24件\n式：各感情件数 ÷ 感情判定済み件数 × 100（小数第2位を四捨五入。合計が100.0%になるよう最大剰余法で調整）", "ssent": "算出方法：ソーシャル投稿に対するMeltwater AI感情判定の構成比。\nポジティブ 851件 ÷ 10,546件 ＝ 8.1%\n中立 9,222件 ÷ 10,546件 ＝ 87.4%\nネガティブ 473件 ÷ 10,546件 ＝ 4.5%\n分母：感情判定済み件数 10,546件 ＝ 総数 10,546件\n式：各感情件数 ÷ 感情判定済み件数 × 100（小数第2位を四捨五入。合計が100.0%になるよう最大剰余法で調整）"}};
-function mdLabel(iso) { var p = String(iso).slice(0, 10).split('-'); return String(Number(p[1])) + '/' + String(Number(p[2])); }
-function weekLabel(iso) { return String(iso).slice(0, 10).replace(/-/g, '/') + '週'; }
-function renderChart(svgId, tipId, series, color) {
-  var svg = document.getElementById(svgId);
-  var tip = document.getElementById(tipId);
-  if (!svg || !series || !series.length) return;
-  var W = 600, H = 220, padL = 48, padR = 16, padT = 20, padB = 36;
-  var plotW = W - padL - padR, plotH = H - padT - padB;
-  var maxVal = Math.max.apply(null, series.map(function(d){ return d.count; }).concat([1]));
-  var stepX = series.length > 1 ? plotW / (series.length - 1) : plotW;
-  var out = '';
-  for (var i = 0; i <= 4; i++) {
-    var y = padT + (plotH * i) / 4;
-    var v = Math.round(maxVal * (1 - i / 4));
-    out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-width="1"/>';
-    out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748B">' + v.toLocaleString() + '</text>';
-  }
-  var pts = series.map(function(d, idx) {
-    return { x: padL + idx * stepX, y: padT + plotH - (d.count / maxVal) * plotH, date: d.date, count: d.count };
+
+  <!-- TAB 1: CEP / Category SOV & Stock/IR -->
+  <div id="tab-1" class="tab-panel" role="tabpanel">
+    
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">CEP・会話カテゴリ別 Share of Voice</span>
+          <h3>どの文脈・購買起点（CEP）で語られているか</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【CEP・会話カテゴリSOVの算出根拠】全体コーパス（48,224件）に対し、貴社・業界特有の6つの会話テーマ（Category Entry Points）をカスタムファセットで集計。複数テーマにまたがる投稿は各テーマで重複計上されるため、棒グラフ上の構成比は6カテゴリ延べ件数（81,964件）に対するシェア、カッコ内は全体比を示しています。媒体種別（X対ニュース等）のSOVは除外しています。" aria-label="CEP別SOVの算出根拠">ⓘ</button>
+      </div>
+      <div class="cep-list">
+        
+          <div class="cep-row">
+            <div class="cep-name">みんなの銀行・BaaS・デジタル戦略</div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#003366"></div></div>
+            <div class="cep-val">34,213件（41.7%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">グループ銀行サービス・店舗CX</div>
+            <div class="bar-track"><div class="bar-fill" style="width:81%;background:#00897B"></div></div>
+            <div class="cep-val">27,562件（33.6%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">九州経済・半導体・地域融資</div>
+            <div class="bar-track"><div class="bar-fill" style="width:22%;background:#C69214"></div></div>
+            <div class="cep-val">7,661件（9.3%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">株価・決算・配当・IR</div>
+            <div class="bar-track"><div class="bar-fill" style="width:18%;background:#64748B"></div></div>
+            <div class="cep-val">6,230件（7.6%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">金利・住宅ローン・資産運用</div>
+            <div class="bar-track"><div class="bar-fill" style="width:12%;background:#64748B"></div></div>
+            <div class="cep-val">3,985件（4.9%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">地域共創・ESG・イベント</div>
+            <div class="bar-track"><div class="bar-fill" style="width:7%;background:#64748B"></div></div>
+            <div class="cep-val">2,313件（2.8%）</div>
+          </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill">注目ハッシュタグ</span>
+            <h3>SNS上で拡散を牽引した主要タグ</h3>
+          </div>
+        </div>
+        <div class="tag-wall">
+          <span class="tag-chip">#みんなの銀行 <small>(1,727)</small></span><span class="tag-chip">#ad <small>(1,208)</small></span><span class="tag-chip">#ポイ活 <small>(658)</small></span><span class="tag-chip">#アビスパ福岡 <small>(548)</small></span><span class="tag-chip">#pr <small>(497)</small></span><span class="tag-chip">#好きがつながるキャンペーン <small>(449)</small></span><span class="tag-chip">#節約 <small>(282)</small></span><span class="tag-chip">#お小遣い稼ぎ <small>(279)</small></span>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill">主要掲載メディア</span>
+            <h3>露出を牽引した上位ニュース媒体</h3>
+          </div>
+        </div>
+        <ul class="outlet-list">
+          <li><span>Yahoo!ニュース Japan</span><strong>196件</strong></li><li><span>Note</span><strong>175件</strong></li><li><span>Infoseekニュース</span><strong>171件</strong></li><li><span>BtoBプラットフォーム 業界チャネル</span><strong>135件</strong></li><li><span>Excite エキサイト</span><strong>134件</strong></li><li><span>Yahoo!ファイナンス</span><strong>132件</strong></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- TAB 2: Featured News & Social Evidence -->
+  <div id="tab-2" class="tab-panel" role="tabpanel">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">主要Web報道（クリックで原典記事へ）</span>
+          <h3>期間中の注目ニュース・メディア掲載</h3>
+        </div>
+      </div>
+      <div class="ev-grid">
+        
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261223-00189340-biz_plus-000-1-view.jpg?exp=10800" alt="JR九州×SBIの「金融アプリ」は九州最強か？ 王者ふくおかFGに勝る…“2つの" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/12/22</span>
+        </div>
+        <h4 class="ev-title">JR九州×SBIの「金融アプリ」は九州最強か？ 王者ふくおかFGに勝る…“2つの武器”</h4>
+        <p class="ev-excerpt">2026年9月、JR九州とSBIグループが、金融スーパーアプリ「JQ BANK」（仮称）の提供に向けて基本合意した。銀行の機能を自社のサービスに組み込む「BaaS」に、証券や保険、暗号資産まで加えるのは鉄道業界で初めてで、約494万のJR九州Web会員が土台に…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/fde5568c5b84e47b14ba24d2d55459edcf9a6481" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO4048245017122026000000-1.jpg?auto=compress&amp;bg=FFFF&amp;crop=focalpoint&amp;fit=crop&amp;fm=jpg&amp;h=630&amp;w=1200&amp;s=4fcb92427caa3db48287f1f4152d8f70" alt="福岡銀行は金利2.3%、西日本シティ銀行は子供向け3% 預金争奪激化" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">日本経済新聞</span>
+          <span class="ev-date">2026/12/23</span>
+        </div>
+        <h4 class="ev-title">福岡銀行は金利2.3%、西日本シティ銀行は子供向け3% 預金争奪激化</h4>
+        <p class="ev-excerpt">日銀 が政策金利を1.5%に引き上げ、九州の地方銀行で預金獲得競争が一段と激しくなっている。福岡銀行は新規資金を対象とする5年物の定期預金に年2.3%の高金利をつけた。西日本シティ銀行は子ども向けの口座開設需要を狙う。金利の引き上げに加え、営業体制を強化する動…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://www.nikkei.com/article/DGXZQOJC1074Y0Q6A211C2000000/" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://president.ismcdn.jp/common/icons/1600x900.jpg?rd=202612141010" alt="ACSiON（アクシオン）、フィッシング対策サービスを株式会社みんなの銀行に導入" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">president.jp</span>
+          <span class="ev-date">2026/12/24</span>
+        </div>
+        <h4 class="ev-title">ACSiON（アクシオン）、フィッシング対策サービスを株式会社みんなの銀行に導入</h4>
+        <p class="ev-excerpt">株式会社ACSiON ～フィッシングサイトの早期検知・閉鎖依頼により、お客様の安心・信頼の維持に寄与～ 株式会社ACSiON（本社：東京都中央区、代表取締役：安田 貴紀／瀧下 孝明、以下「アクシオン」）は、株式会社みんなの銀行（本社：福岡県福岡市、取締役頭取：…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://president.jp/ud/pressrelease/6b2c806a7079c8252b000031" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261219-23169174-nbcv-000-1-view.jpg?exp=10800" alt="FFGが普通預金の金利を引き上げへ 来年2月1日から0.50％→0.60％ へ" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/12/18</span>
+        </div>
+        <h4 class="ev-title">FFGが普通預金の金利を引き上げへ 来年2月1日から0.50％→0.60％ へ</h4>
+        <p class="ev-excerpt">日本銀行は18日、金融政策決定会合で、政策金利を1.25％から1.50％に引き上げました。 FFG ふくおかフィナンシャルグループは、市場金利の状況を踏まえ、グループ傘下の4行（福岡銀行・熊本銀行・十八親和銀行・福岡中央銀行）で普通預金の金利を0.50％から0…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/7aa14289a9a8abfeb6a00139bd8fc26adeba09ff" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">主要SNS反響（クリックで原典投稿へ）</span>
+          <h3>高エンゲージメント投稿・生活者のリアルな声</h3>
+        </div>
+      </div>
+      <div class="ev-grid">
+        
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://pbs.twimg.com/media/HTCwHihbMAARGqP.jpg" alt="海外基準の規制を受けない国内サービスとして頑張ろうとしてる「みんなの銀行」を使っ" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/09/25</span>
+        </div>
+        <h4 class="ev-title">海外基準の規制を受けない国内サービスとして頑張ろうとしてる「みんなの銀行」を使ってほしいのです… pixiv系、booth、DMM、DLsite、skeb、fantia等の支払いに使えます… クリエイター側にも振込手数料キャッシュバックとか</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 29,249</span>
+          <a href="https://x.com/keso_poyo/status/2103375976835260706" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://pbs.twimg.com/media/HVwJ9GHa4AALTyE.jpg" alt="QT @anitsundere: DLsiteが約1年前から始めた、海外のクレジ" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/10/28</span>
+        </div>
+        <h4 class="ev-title">QT @anitsundere: DLsiteが約1年前から始めた、海外のクレジットカード会社などを通さない決済サービス「みんなの銀行決済」の月間取引額が１億円を超えたことが発表され、賞賛が集まっています。DLsiteの取引全体からすればま</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 16,093</span>
+          <a href="https://x.com/zkurishi/status/2115579327534469135" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <div class="ev-thumb-fallback">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/12/03</span>
+        </div>
+        <h4 class="ev-title">QT @lalalalack: クリエイターの活動が海外のカード会社の都合に振り回されるのはもう嫌なんで真剣にこういったサービスがどんどん育っていってほしいと思います。 https://t.co/Lvc5qFEHbU ; 【お知らせ】 この</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 11,660</span>
+          <a href="https://x.com/lalalalack/status/2128394716601569572" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://pbs.twimg.com/ext_tw_video_thumb/2128383823431995395/pu/img/naEQFv4oq3G8jbNz.jpg" alt="QT @minnano_ginko: 【お知らせ】 この度「みんなの銀行」様のキ" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/12/03</span>
+        </div>
+        <h4 class="ev-title">QT @minnano_ginko: 【お知らせ】 この度「みんなの銀行」様のキャンペーンにてイラストを制作させていただきました！ カード決済が止まりがちな今、国際ブランドを経由しない口座直結決済が、創作界隈の新しい選択肢になりつつあります</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 9,993</span>
+          <a href="https://x.com/lalalalack/status/2128391994536001888" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 3: Q1 Playbook & Meltwater MCP Prompts -->
+  <div id="tab-3" class="tab-panel" role="tabpanel">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">Q1 実行ロードマップ</span>
+          <h3>明日から動ける部門別アクションプラン</h3>
+        </div>
+      </div>
+      <div class="action-list">
+        
+          <div class="action-item">
+            <div class="prio">最優先</div>
+            <div>
+              <h4>クリエイター＆若年層向け「安心の国内デジタル決済」PR強化 <small style="color:var(--muted);font-weight:600">（担当：みんなの銀行・DX推進）</small></h4>
+              <p>12月24日のACSiONフィッシング対策導入やファミリーテックBaaS合意など最新ニュースを追い風に、利便性と安全性の両立をSNSで発信します。</p>
+              <div class="action-kpi">目標KPI：みんなの銀行ポジティブ言及 前期比+25%</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="prio">高</div>
+            <div>
+              <h4>2027年2月普通預金金利引き上げ（0.60%）に合わせた顧客コミュニケーション <small style="color:var(--muted);font-weight:600">（担当：リテール企画・広報）</small></h4>
+              <p>九州エリアの預金争奪戦・JR九州×SBI参入報道に対し、福岡銀行・熊本銀行・十八親和銀行の安心感とアプリ利便性を統合訴求します。</p>
+              <div class="action-kpi">目標KPI：金利・資産運用CEP言及 6,000件超＆好意度維持</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="prio">中</div>
+            <div>
+              <h4>非株式DX・九州経済報道（61.1%）の成長ストーリー発信 <small style="color:var(--muted);font-weight:600">（担当：経営企画・IR）</small></h4>
+              <p>地銀セクター一括りの金利・株価報道だけでなく、「BaaS×九州半導体経済圏」というFFG固有の成長ドライバーを経済紙へ継続発信します。</p>
+              <div class="action-kpi">目標KPI：BaaS・九州経済関連の全国紙・経済誌掲載 四半期30件超</div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">Meltwater MCP ライブデモ用プロンプト</span>
+          <h3>Claude・ChatGPTからそのまま聞ける業務プロンプト</h3>
+        </div>
+      </div>
+      
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 1｜九州金融競合とのSOV・論調比較</span>
+            <button type="button" class="copy-btn" data-copy="過去90日間の日本語報道・SNSにおいて、ふくおかFG（福岡銀行・みんなの銀行）、西日本シティ銀行、JR九州×SBI金融アプリそれぞれの言及数、主要テーマ（金利・アプリ・ポイント・手数料）、ポジティブ比率を比較してください。">コピー</button>
+          </div>
+          <p class="prompt-text">過去90日間の日本語報道・SNSにおいて、ふくおかFG（福岡銀行・みんなの銀行）、西日本シティ銀行、JR九州×SBI金融アプリそれぞれの言及数、主要テーマ（金利・アプリ・ポイント・手数料）、ポジティブ比率を比較してください。</p>
+          <p class="prompt-why">活用意図：九州市場での新規参入・金利競争に対する的確な差別化メッセージを作るため。</p>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 2｜みんなの銀行・クリエイター層インサイト</span>
+            <button type="button" class="copy-btn" data-copy="「みんなの銀行」に言及しているSNS投稿のうち、クリエイター・イラスト・同人・決済・BaaS文脈の投稿を抽出し、支持されている理由と改善要望（手数料・上限・UI等）をトップ5で整理してください。">コピー</button>
+          </div>
+          <p class="prompt-text">「みんなの銀行」に言及しているSNS投稿のうち、クリエイター・イラスト・同人・決済・BaaS文脈の投稿を抽出し、支持されている理由と改善要望（手数料・上限・UI等）をトップ5で整理してください。</p>
+          <p class="prompt-why">活用意図：自然発生した熱量層を長期ロイヤル顧客へ育てるプロダクト・マーケ施策に活かすため。</p>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 3｜金利引き上げ後の預金者反応モニタリング</span>
+            <button type="button" class="copy-btn" data-copy="福岡銀行・十八親和銀行・熊本銀行の普通預金金利引き上げ（0.50%→0.60%等）や定期預金キャンペーンに対するSNS・ニュースの反応を要約し、顧客が他行と比較しているポイントを挙げてください。">コピー</button>
+          </div>
+          <p class="prompt-text">福岡銀行・十八親和銀行・熊本銀行の普通預金金利引き上げ（0.50%→0.60%等）や定期預金キャンペーンに対するSNS・ニュースの反応を要約し、顧客が他行と比較しているポイントを挙げてください。</p>
+          <p class="prompt-why">活用意図：2月金利改定時のプロモーションと窓口・アプリ案内を最適化するため。</p>
+        </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>今後の注目点</h4>
+        <ul><li>2027年2月1日の普通預金金利0.60%引き上げ前後の預金者反応と九州地銀間の比較報道</li><li>JR九州×SBI金融アプリ展開に対するSNS上のユーザー比較・乗り換え意向の動向</li><li>みんなの銀行のBaaS新規提携およびクリエイター決済領域でのオーガニック言及推移</li></ul>
+      </div>
+      <div>
+        <h4>調査方法と出典</h4>
+        <ul>
+          <li>対象期間：2026年9月25日〜2026年12月24日（90日間・日本時間）</li>
+          <li>対象範囲：国内日本語Webニュース・SNS（同音異義語・無関係ノイズを除外した独自クエリ集計）</li>
+          <li>センチメント比率は未判定（unknown）を分母から除外し、ポジティブ・ニュートラル・ネガティブの合計を100%として算出</li>
+          <li>個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」と表記</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-credit">
+      <span>株式会社ふくおかフィナンシャルグループ 向けサンプルレポート</span>
+      <span>データ：Meltwater</span>
+    </div>
+  </footer>
+</div>
+
+<div class="popover-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="popover-box">
+    <div class="popover-head">
+      <strong id="infoTitle">指標の算出ロジック</strong>
+      <button type="button" class="popover-close" id="infoClose">閉じる</button>
+    </div>
+    <p class="popover-body" id="infoBody"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Tabs
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-tab');
+      tabBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      panels.forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      var target = document.getElementById(id);
+      if(target) target.classList.add('active');
+    });
   });
-  var areaPath = 'M ' + pts[0].x + ' ' + (padT + plotH) + ' ' + pts.map(function(p){ return 'L ' + p.x + ' ' + p.y; }).join(' ') + ' L ' + pts[pts.length - 1].x + ' ' + (padT + plotH) + ' Z';
-  var linePath = pts.map(function(p, idx){ return (idx === 0 ? 'M ' : 'L ') + p.x + ' ' + p.y; }).join(' ');
-  out += '<path d="' + areaPath + '" fill="' + color + '" fill-opacity="0.12"/>';
-  out += '<path d="' + linePath + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round"/>';
-  pts.forEach(function(p, idx) {
-    if (idx % 2 === 0 || idx === pts.length - 1) {
-      out += '<text x="' + p.x + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="#64748B">' + mdLabel(p.date) + '</text>';
-    }
-    out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="' + color + '" stroke="#fff" stroke-width="1.5" class="pt-dot" data-date="' + p.date + '" data-count="' + p.count + '"/>';
+
+  // Info popovers (clickable ⓘ)
+  var modal = document.getElementById('infoModal');
+  var infoBody = document.getElementById('infoBody');
+  var infoClose = document.getElementById('infoClose');
+  document.querySelectorAll('.info-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      infoBody.textContent = btn.getAttribute('data-info') || '';
+      modal.classList.add('open');
+    });
   });
-  svg.innerHTML = out;
-  svg.querySelectorAll('.pt-dot').forEach(function(dot) {
-    dot.addEventListener('mouseenter', function(e) {
-      var d = dot.getAttribute('data-date');
-      var c = Number(dot.getAttribute('data-count')).toLocaleString();
-      tip.textContent = weekLabel(d) + '：' + c + '件';
+  function closeModal(){ modal.classList.remove('open'); }
+  infoClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  // Trend chart hover tooltip
+  var tip = document.getElementById('trendTip');
+  var chartWrap = document.querySelector('.chart-wrap');
+  document.querySelectorAll('.trend-pt').forEach(function(pt){
+    pt.style.cursor = 'pointer';
+    pt.addEventListener('mouseenter', function(e){
+      if(!tip || !chartWrap) return;
+      tip.textContent = pt.getAttribute('data-week') + '：' + pt.getAttribute('data-count') + '件';
       tip.style.display = 'block';
-      var rect = svg.getBoundingClientRect();
-      tip.style.left = Math.min(rect.width - 130, Math.max(8, e.clientX - rect.left - 45)) + 'px';
-      tip.style.top = Math.max(4, e.clientY - rect.top - 36) + 'px';
     });
-    dot.addEventListener('mouseleave', function() { tip.style.display = 'none'; });
-  });
-}
-document.querySelectorAll('.tab-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var target = btn.getAttribute('data-tab');
-    document.querySelectorAll('.tab-btn').forEach(function(b) {
-      b.classList.toggle('active', b === btn);
-      b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+    pt.addEventListener('mousemove', function(e){
+      if(!tip || !chartWrap) return;
+      var rect = chartWrap.getBoundingClientRect();
+      tip.style.left = Math.min(Math.max(e.clientX - rect.left + 12, 8), rect.width - 180) + 'px';
+      tip.style.top = Math.max(e.clientY - rect.top - 36, 4) + 'px';
     });
-    document.querySelectorAll('.tab-panel').forEach(function(p) {
-      p.classList.toggle('active', p.id === 'tab-' + target);
+    pt.addEventListener('mouseleave', function(){ if(tip) tip.style.display = 'none'; });
+  });
+
+  // Copy MCP prompts
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy') || '';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          var orig = btn.textContent;
+          btn.textContent = 'コピー済み ✓';
+          setTimeout(function(){ btn.textContent = orig; }, 1600);
+        });
+      }
     });
   });
-});
-var backdrop = document.getElementById('popover-backdrop');
-var popBody = document.getElementById('popover-body');
-var popTitle = document.getElementById('popover-title');
-var titleMap = { media: 'メディア報道総数の算出方法', social: 'ソーシャル投稿総数の算出方法', msent: '報道センチメントの算出方法', ssent: 'SNSセンチメントの算出方法' };
-document.querySelectorAll('.info-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var key = btn.getAttribute('data-info');
-    popTitle.textContent = titleMap[key] || '算出方法';
-    popBody.textContent = REPORT_DATA.infos[key] || '';
-    backdrop.classList.add('open');
-  });
-});
-document.getElementById('popover-close').addEventListener('click', function() { backdrop.classList.remove('open'); });
-backdrop.addEventListener('click', function(e) { if (e.target === backdrop) backdrop.classList.remove('open'); });
-document.querySelectorAll('.copy-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var id = btn.getAttribute('data-copy');
-    var el = document.getElementById(id);
-    if (!el || !navigator.clipboard) return;
-    navigator.clipboard.writeText(el.textContent || '').then(function() {
-      var old = btn.textContent;
-      btn.textContent = 'コピーしました';
-      setTimeout(function() { btn.textContent = old; }, 1500);
-    }).catch(function(){});
-  });
-});
-renderChart('media-chart', 'media-tip', REPORT_DATA.mediaDates, REPORT_DATA.primary);
-renderChart('social-chart', 'social-tip', REPORT_DATA.socialDates, REPORT_DATA.accent);
+})();
 </script>
-</body></html>
+</body>
+</html>

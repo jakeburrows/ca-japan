@@ -1,618 +1,530 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>明治学院大学 | メディア＆ソーシャル動向レポート（Meltwater MCP）</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>明治学院大学 メディア・SNS会話分析レポート（2026年Q4）</title>
+<meta name="claude:search" content="明治学院大学を対象に、直近90日間のニュースとSNSの言及を、入試・キャンパスライフ・研究や社会連携・スポーツや卒業生といった会話カテゴリ別に分析した大学広報向けレポート。近隣の私立大学との比較、ニュースとSNSの論調の差、注目記事・投稿の一覧、2027年第1四半期に向けた発信提言を含みます。学術誌風のタブ式レイアウトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --brand: #1B365D;
-  --brand-deep: #0E1F38;
-  --accent: #C59B00;
-  --soft: #F3F6FA;
-  --tint: #E1E9F4;
-  --ink: #0F172A;
-  --muted: #475569;
-  --line: #E2E8F0;
-  --bg: #F8FAFC;
-  --card: #FFFFFF;
-  --pos: #15803D;
-  --pos-bg: #DCFCE7;
-  --neu: #475569;
-  --neu-bg: #F1F5F9;
-  --neg: #B91C1C;
-  --neg-bg: #FEE2E2;
+:root{
+  --paper:#FAF6EC; --card:#FFFDF6; --soft:#F1EAD6; --line:#D9D0B8;
+  --navy:#1B365D; --head:#1B365D; --text:#24282F; --muted:#5C6575;
+  --gold:#D4A017; --gold-ink:#8A6508; --neg:#9B2D30; --pos:#1B365D;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1829; --card:#142238; --soft:#1A2B45; --line:#2B3C58;
+    --navy:#8FB0E0; --head:#EDE6D0; --text:#E7E3D6; --muted:#A5AFC1;
+    --gold:#E3B341; --gold-ink:#E3B341; --neg:#E58A8D; --pos:#8FB0E0;
+    color-scheme:dark;
+  }
 }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-.topbar {
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  backdrop-filter: blur(8px);
+:root[data-theme="dark"]{
+  --paper:#0E1829; --card:#142238; --soft:#1A2B45; --line:#2B3C58;
+  --navy:#8FB0E0; --head:#EDE6D0; --text:#E7E3D6; --muted:#A5AFC1;
+  --gold:#E3B341; --gold-ink:#E3B341; --neg:#E58A8D; --pos:#8FB0E0;
+  color-scheme:dark;
 }
-.topbar-in {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 64px;
-  gap: 12px;
-  padding: 10px 0;
-}
-.co-brand { display: flex; align-items: center; gap: 12px; }
-.co-dot {
-  width: 12px; height: 34px; border-radius: 6px;
-  background: linear-gradient(180deg, var(--brand), var(--accent));
-  flex-shrink: 0;
-}
-.co-ja { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
-.co-en { font-size: 11.5px; color: var(--muted); font-weight: 500; }
-.top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.sample-badge {
-  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-  background: var(--soft); color: var(--brand); border: 1px solid var(--tint);
-}
-.mw-mark {
-  font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: #111827;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.mw-mark::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%; background: #28BBBB; display: inline-block;
-}
-.hero {
-  background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand) 68%, var(--accent) 140%);
-  color: #FFFFFF;
-  padding: 34px 0 38px;
-}
-.hero-meta {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px;
-}
-.hero-pill {
-  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
-  padding: 3px 10px; border-radius: 999px; color: #FFFFFF; font-weight: 600;
-}
-.hero h1 {
-  font-size: clamp(22px, 3.2vw, 31px); font-weight: 800; line-height: 1.3; margin-bottom: 10px; letter-spacing: -0.02em;
-}
-.hero-sub {
-  font-size: 14.5px; color: rgba(255,255,255,0.9); max-width: 780px;
-}
-.kpi-section { margin-top: -22px; position: relative; z-index: 10; }
-.section-eyebrow {
-  font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--brand);
-  text-transform: uppercase; margin-bottom: 10px;
-}
-.kpi-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-}
-.kpi-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 18px 18px 16px; box-shadow: 0 6px 20px rgba(15,23,42,0.05);
-  position: relative;
-}
-.kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
-.kpi-label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-.info-btn {
-  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line);
-  background: var(--soft); color: var(--brand); font-size: 12px; font-weight: 800;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  transition: all 0.15s ease; flex-shrink: 0;
-}
-.info-btn:hover, .info-btn[aria-expanded="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
-.kpi-val { font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; }
-.kpi-val small { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 3px; }
-.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
-.popover {
-  display: none; position: absolute; left: 12px; right: 12px; top: 44px; z-index: 40;
-  background: #0F172A; color: #F8FAFC; border-radius: 10px; padding: 12px 13px;
-  font-size: 11.8px; line-height: 1.55; box-shadow: 0 12px 28px rgba(15,23,42,0.28);
-}
-.popover.open { display: block; }
-.popover strong { color: #7DD3FC; display: block; margin-bottom: 3px; }
-.pop-close {
-  position: absolute; top: 6px; right: 8px; background: none; border: none;
-  color: #94A3B8; font-size: 14px; cursor: pointer;
-}
-.tabs-wrap { margin-top: 26px; }
-.tab-bar {
-  display: flex; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 0; overflow-x: auto;
-}
-.tab-btn {
-  appearance: none; border: none; background: transparent; cursor: pointer;
-  padding: 12px 18px; font-size: 14px; font-weight: 700; color: var(--muted);
-  border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
-  transition: color 0.15s, border-color 0.15s;
-}
-.tab-btn:hover { color: var(--ink); }
-.tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); }
-.tab-panel { display: none; padding: 24px 0 40px; }
-.tab-panel.active { display: block; }
-.grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
-.card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 20px 22px; box-shadow: 0 2px 10px rgba(15,23,42,0.03);
-}
-.card + .card { margin-top: 18px; }
-.card-title {
-  font-size: 15.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-}
-.card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
-.chart-box { position: relative; }
-.trend-svg { width: 100%; height: auto; display: block; }
-.chart-tip {
-  position: absolute; pointer-events: none; background: #0F172A; color: #fff;
-  font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 6px;
-  opacity: 0; transition: opacity 0.12s; transform: translate(-50%, -120%); white-space: nowrap;
-}
-.sent-bar {
-  display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 10px 0 10px;
-}
-.sent-pos { background: #16A34A; }
-.sent-neu { background: #94A3B8; }
-.sent-neg { background: #DC2626; }
-.sent-legend {
-  display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted);
-}
-.sent-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.bar-row { margin-bottom: 11px; }
-.bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; gap: 8px; }
-.bar-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bar-val { font-weight: 700; color: var(--muted); flex-shrink: 0; }
-.bar-track { height: 8px; background: #F1F5F9; border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; background: var(--brand); border-radius: 999px; }
-.bar-fill.accent { background: var(--accent); }
-.takeaways { list-style: none; display: grid; gap: 10px; margin-top: 8px; }
-.takeaways li {
-  background: var(--soft); border-left: 4px solid var(--brand);
-  padding: 11px 14px; border-radius: 0 10px 10px 0; font-size: 13.5px; color: var(--ink);
-}
-.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-.chip {
-  background: var(--soft); color: var(--brand-deep); border: 1px solid var(--tint);
-  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-}
-.chip small { opacity: 0.72; margin-left: 3px; }
-.ev-toggle {
-  margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
-  background: var(--brand); color: #FFFFFF; border: none; border-radius: 10px;
-  padding: 10px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-  transition: opacity 0.15s;
-}
-.ev-toggle:hover { opacity: 0.92; }
-.ev-drawer { display: none; margin-top: 16px; }
-.ev-drawer.open { display: block; }
-.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-.ev-card {
-  border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; background: #FFFFFF;
-  display: flex; flex-direction: column; gap: 7px;
-}
-.ev-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
-.ev-src { font-weight: 700; color: var(--brand); }
-.ev-date { color: var(--muted); }
-.pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: auto; }
-.pill.pos { background: var(--pos-bg); color: var(--pos); }
-.pill.neu { background: var(--neu-bg); color: var(--neu); }
-.pill.neg { background: var(--neg-bg); color: var(--neg); }
-.ev-title { font-size: 13.5px; font-weight: 700; line-height: 1.45; color: var(--ink); }
-.ev-excerpt { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
-.ev-link { font-size: 12px; font-weight: 700; color: var(--brand); text-decoration: none; margin-top: auto; }
-.ev-link:hover { text-decoration: underline; }
-.mcp-grid { display: grid; gap: 12px; margin-top: 10px; }
-.mcp-card {
-  display: flex; gap: 14px; align-items: flex-start;
-  background: var(--soft); border: 1px solid var(--tint); border-radius: 12px; padding: 15px 16px;
-}
-.mcp-num {
-  width: 34px; height: 34px; border-radius: 10px; background: var(--brand); color: #fff;
-  font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.mcp-body { flex: 1; }
-.mcp-q { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
-.copy-btn {
-  background: #FFFFFF; color: var(--brand); border: 1px solid var(--brand);
-  border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
-}
-.copy-btn:hover { background: var(--brand); color: #FFFFFF; }
-.watch-list { padding-left: 20px; display: grid; gap: 8px; font-size: 13.8px; color: var(--ink); margin-top: 8px; }
-.method-box {
-  background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
-  font-size: 12.5px; color: var(--muted); margin-top: 14px;
-}
-.method-box code {
-  display: block; margin-top: 6px; padding: 8px 10px; background: #FFFFFF;
-  border: 1px solid var(--line); border-radius: 8px; color: var(--ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; word-break: break-all;
-}
-footer {
-  border-top: 1px solid var(--line); background: #FFFFFF; padding: 20px 0;
-  font-size: 12px; color: var(--muted);
-}
-.foot-in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 860px) {
-  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  .grid-2 { grid-template-columns: 1fr; }
-}
-@media (max-width: 520px) {
-  .kpi-grid { grid-template-columns: 1fr; }
-  .topbar-in { flex-direction: column; align-items: flex-start; }
-}
-</style>
-<style>
-  .hero-pill-dept { background: rgba(255,255,255,0.24); font-weight: 800; }
-  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
-  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
-  .dept-name { font-size: 0.9rem; font-weight: 800; color: var(--brand-deep); margin-bottom: 6px; }
-  .dept-text { margin: 0; font-size: 13px; color: #334155; line-height: 1.65; }
-  .dept-tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--brand-deep); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 8px; }
-  .note-small { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
-  .chip-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-  @media (max-width: 860px) { .dept-grid { grid-template-columns: 1fr; } }
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.8;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:10}
+a{color:var(--navy)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+/* masthead */
+.mast{padding:34px 0 22px;border-bottom:3px double var(--gold)}
+.mast .org{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.mast h1{font-family:var(--serif);font-weight:700;color:var(--head);font-size:clamp(25px,4.6vw,40px);line-height:1.35;margin:8px 0 10px}
+.mast p{margin:3px 0;color:var(--muted);font-size:13.5px;max-width:70ch}
+.mast .stamp{display:inline-block;margin-top:10px;padding:2px 10px;border:1px solid var(--gold);color:var(--gold-ink);font-size:12px}
+/* tabs */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+.tabs button{flex:0 0 auto;border:0;background:none;font:inherit;font-size:14px;color:var(--muted);padding:13px 14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--head);font-weight:700;border-bottom-color:var(--gold)}
+.tabs button:focus-visible,.ii:focus-visible,.chip:focus-visible,.copy:focus-visible,.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.panel{display:none;padding:28px 0 60px}
+.panel.on{display:block}
+h2{font-family:var(--serif);font-weight:700;color:var(--head);font-size:clamp(21px,3.2vw,28px);line-height:1.4;margin:0 0 6px}
+h3{font-family:var(--serif);font-weight:700;color:var(--head);font-size:18px;margin:28px 0 8px}
+.lead{max-width:68ch;color:var(--text);margin:0 0 18px}
+.src{font-size:12px;color:var(--muted);margin-top:10px;max-width:90ch}
+.measured,.inferred{display:inline-block;font-size:11.5px;padding:0 8px;border-radius:2px;margin-right:6px;vertical-align:1px}
+.measured{border:1px solid var(--navy);color:var(--navy)}
+.inferred{border:1px dashed var(--gold-ink);color:var(--gold-ink)}
+/* kpi */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin:18px 0}
+.kpi{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
+.kpi .l{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.kpi .v{font-family:var(--serif);font-weight:700;font-size:28px;color:var(--head);line-height:1.3}
+.kpi .n{font-size:11.5px;color:var(--muted);line-height:1.5}
+.kpi.warn .v{color:var(--neg)}
+.ii{border:0;background:none;color:var(--gold-ink);font:inherit;font-size:13px;padding:0 3px;cursor:pointer;line-height:1}
+.pop{position:fixed;z-index:60;background:var(--card);color:var(--text);border:1px solid var(--gold);padding:10px 12px;font-size:12.5px;line-height:1.65;max-width:320px}
+.pop[hidden]{display:none}
+/* findings */
+.finds{display:grid;gap:0;margin:8px 0 6px}
+.find{display:grid;grid-template-columns:5px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.find:last-child{border-bottom:1px solid var(--line)}
+.find i{background:var(--gold);display:block}
+.find.risk i{background:var(--neg)}
+.find b{font-family:var(--serif);color:var(--head);font-size:16.5px}
+.find p{margin:4px 0 0;max-width:72ch}
+/* chart */
+.fig{background:var(--card);border:1px solid var(--line);padding:14px 14px 10px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+svg text{font-family:var(--sans);fill:var(--text)}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.lg span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+/* tables */
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--card)}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:190px}
+thead th{font-weight:700;color:var(--head);border-bottom:2px solid var(--gold);background:var(--soft)}
+td small{display:block;color:var(--muted);font-size:11.5px;line-height:1.4}
+.neg{color:var(--neg)} .pos{color:var(--pos)}
+.hm{--a:0;background:color-mix(in srgb,var(--c) calc(var(--a)*100%),transparent)}
+.seg{display:inline-flex;border:1px solid var(--gold);margin:6px 0 4px}
+.seg button{border:0;background:none;font:inherit;font-size:13px;padding:6px 14px;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#1a1405;font-weight:700}
+.callout{border-left:5px solid var(--gold);background:var(--soft);padding:12px 16px;margin:16px 0;max-width:78ch}
+.callout.risk{border-left-color:var(--neg)}
+.callout b{font-family:var(--serif);color:var(--head)}
+.callout p{margin:5px 0 0}
+details{margin:10px 0;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+summary{cursor:pointer;font-weight:700;color:var(--head)}
+details p,details li{font-size:13.5px}
+/* cards */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid var(--line);background:var(--card);font:inherit;font-size:13px;padding:5px 13px;border-radius:2px;color:var(--muted);cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--gold);background:var(--gold);color:#1a1405;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.card .th{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--line);background:var(--soft)}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .meta{font-size:12px;color:var(--muted)}
+.card .tag{display:inline-block;font-size:11.5px;border:1px solid var(--gold);color:var(--gold-ink);padding:0 6px;margin-right:6px}
+.card.riskc{border-top:3px solid var(--neg)}
+.card h4{margin:0;font-family:var(--serif);font-size:15.5px;line-height:1.55;color:var(--head)}
+.card p{margin:0;font-size:13px;color:var(--text)}
+.card .m{font-size:12px;color:var(--muted);margin-top:auto;padding-top:6px;line-height:1.6}
+.card .m b{color:var(--text);font-weight:500}
+.card a.go{font-size:13px;font-weight:700;text-decoration:none;border-top:1px solid var(--line);padding:9px 14px;color:var(--navy);display:block}
+.card a.go:hover{background:var(--soft)}
+/* timeline */
+.tl{list-style:none;margin:14px 0;padding:0;border-left:2px solid var(--gold)}
+.tl li{position:relative;padding:2px 0 16px 20px;max-width:76ch}
+.tl li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;background:var(--paper);border:2px solid var(--gold);border-radius:50%}
+.tl b{font-family:var(--serif);color:var(--head)}
+.pr{background:var(--card);border:1px solid var(--line);padding:12px 14px;margin:12px 0}
+.pr h4{margin:0 0 6px;font-family:var(--serif);color:var(--head);font-size:16px}
+.pr pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:13.5px;background:var(--soft);padding:10px 12px;margin:6px 0 8px}
+.copy{border:1px solid var(--gold);background:none;color:var(--gold-ink);font:inherit;font-size:12.5px;padding:4px 12px;cursor:pointer}
+.foot{border-top:3px double var(--gold);padding:18px 0 30px;font-size:12px;color:var(--muted)}
+@media (max-width:620px){body{font-size:14.5px}.wrap{padding:0 14px}.kpi .v{font-size:24px}}
+@media (prefers-reduced-motion:no-preference){.panel.on{animation:none}}
+@media print{.tabs{display:none}.panel{display:block!important;page-break-inside:avoid}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <div class="co-brand">
-      <div class="co-dot"></div>
-      <div>
-        <div class="co-ja">明治学院大学</div>
-        <div class="co-en">Meiji Gakuin University</div>
-      </div>
-    </div>
-    <div class="top-right">
-      <span class="sample-badge">サンプル</span>
-      <span class="mw-mark">Meltwater</span>
-    </div>
-  </div>
-</header>
+<header class="mast"><div class="wrap">
+  <div class="org">Meltwater Japan 特別分析レポート　明治学院大学 広報課・入試広報・ブランド推進ご担当者様向け</div>
+  <h1>明治学院大学を取り巻く会話の地図<br>入試・キャンパス・研究・スポーツ、そして2026年11月の事案</h1>
+  <p>分析期間：2026年9月25日〜12月24日（直近90日・日本・日本語）。ニュース・SNSなどMeltwaterが収集した公開情報が対象です。</p>
+  <p>数値はすべてMeltwaterの実測値です。解釈・推定は「推定」の印で区別しています。ⓘをクリックすると算出式をご覧いただけます。</p>
+  <span class="stamp">ドラフト：外部共有の前に担当者様による確認をお願いいたします</span>
+</div></header>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-meta">
-      <span class="hero-pill hero-pill-dept">私立大学・高等教育｜広報課／入試・入学広報／社会連携・リスク管理部門向け</span>
-      <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（90日間）</span>
-      <span class="hero-pill">対象市場：日本市場（JP）</span>
-    </div>
-    <h1>明治学院大学様<br>直近90日間 メディア・SNS動向インサイト</h1>
-    <p class="hero-sub">Meltwaterのリアルタイムデータ（MCP連携）をもとに、明治学院大学様に関する国内ニュース報道・SNS発話トレンド、論調構成、および広報課／入試・入学広報／社会連携・リスク管理に向けた2027年Q1の活用テーマをまとめました。</p>
-  </div>
-</section>
+<nav class="tabs" aria-label="章の切り替え"><div class="wrap" role="tablist">
+  <button role="tab" data-t="summary">総括</button>
+  <button role="tab" data-t="cep">会話カテゴリ別SOV</button>
+  <button role="tab" data-t="peers">近隣大学との比較</button>
+  <button role="tab" data-t="gap">ニュースとSNSの差</button>
+  <button role="tab" data-t="cards">注目記事・投稿</button>
+  <button role="tab" data-t="q1">Q1の提言とプロンプト</button>
+  <button role="tab" data-t="method">手法と注記</button>
+</div></nav>
 
 <main class="wrap">
-  <section class="kpi-section" aria-label="要点KPI">
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点① ニュース報道件数</span>
-          <button type="button" class="info-btn" data-pop="pop1" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="media">1,753<small>件</small></div>
-        <div class="kpi-sub">全体の8.1% ・ 最大 2026/11/16週（229件）</div>
-        <div class="popover" id="pop1">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ニュース報道件数）</strong>
-          2026/09/25〜2026/12/24（JST）の90日間に、Meltwaterの日本国内ニュース・放送・RSS・ブログ等（メディア区分）で検索条件に一致した記事件数（doc count）＝1,753件。週次バケット14週の合計（1,753件）と一致。全体比＝1,753 ÷ 21,711 × 100 ＝ 8.1%。
-        </div>
-      </div>
 
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点② ソーシャル言及件数</span>
-          <button type="button" class="info-btn" data-pop="pop2" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="social">19,958<small>件</small></div>
-        <div class="kpi-sub">全体の91.9% ・ 主力 X (旧Twitter)（94.6%）</div>
-        <div class="popover" id="pop2">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ソーシャル言及件数）</strong>
-          同90日間に、日本国内の主要SNS（X・Instagram・YouTube・TikTok・ブログ・掲示板/Q&amp;A等）で検索条件に一致した公開投稿件数＝19,958件。週次バケット14週の合計（19,958件）と一致。主力プラットフォーム比率＝18,871 ÷ 19,958 × 100 ＝ 94.6%。
-        </div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点③ 総合センチメント</span>
-          <button type="button" class="info-btn" data-pop="pop3" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="pos">22.5<small>% ポジティブ</small></div>
-        <div class="kpi-sub">中立 64.3% ／ ネガティブ 13.3%</div>
-        <div class="popover" id="pop3">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（総合センチメント比率）</strong>
-          ニュース＋SNSのセンチメント判定済み件数（ポジティブ4,876＋ニュートラル13,950＋ネガティブ2,883＝21,709件）を分母とします。<br>
-          ポジティブ＝4,876 ÷ 21,709 × 100 ＝ 22.5%<br>
-          ニュートラル＝13,950 ÷ 21,709 × 100 ＝ 64.3%<br>
-          ネガティブ＝2,883 ÷ 21,709 × 100 ＝ 13.3%<br>判定なし（unknown）2件は分母から除外。
-        </div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点④ 最大話題ピーク週</span>
-          <button type="button" class="info-btn" data-pop="pop4" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
-        </div>
-        <div class="kpi-val" data-kpi="peak">11/16<small>週</small></div>
-        <div class="kpi-sub">合計 6,750件（90日総計 21,711件）</div>
-        <div class="popover" id="pop4">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（最大話題ピーク週）</strong>
-          週次バケット（月曜始まり・JST）ごとにニュース件数＋SNS件数を合算し、最大の週を抽出。最大は2026/11/16週（6,750件、90日総計21,711件の31.1%）。ニュース単独の最大は2026/11/16週（229件）、SNS単独の最大は2026/11/16週（6,521件）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" data-tab="media" aria-selected="true">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="social" aria-selected="false">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="mcp" aria-selected="false">3. MCP活用＆年明けアクション</button>
-    </div>
-
-    <div class="tab-panel active" id="tab-media">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">ニュース露出 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/11/16週 229件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-media" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1B365D" stop-opacity="0.24"/><stop offset="100%" stop-color="#1B365D" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">65</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">130</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">195</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">260</text><path d="M44.0,164.7 L91.5,93.7 L139.1,70.0 L186.6,129.8 L234.2,77.1 L281.7,69.4 L329.2,64.1 L376.8,135.7 L424.3,40.4 L471.8,107.3 L519.4,125.7 L566.9,129.2 L614.5,67.6 L662.0,151.1 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-media)"/><path d="M44.0,164.7 L91.5,93.7 L139.1,70.0 L186.6,129.8 L234.2,77.1 L281.7,69.4 L329.2,64.1 L376.8,135.7 L424.3,40.4 L471.8,107.3 L519.4,125.7 L566.9,129.2 L614.5,67.6 L662.0,151.1" fill="none" stroke="#1B365D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="164.7" r="4.5" fill="#fff" stroke="#1B365D" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="19件"/><circle class="pt" cx="91.5" cy="93.7" r="4.5" fill="#fff" stroke="#1B365D" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="139件"/><circle class="pt" cx="139.1" cy="70.0" r="4.5" fill="#fff" stroke="#1B365D" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="179件"/><circle class="pt" cx="186.6" cy="129.8" r="4.5" fill="#fff" stroke="#1B365D" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="78件"/><circle class="pt" cx="234.2" cy="77.1" r="4.5" fill="#fff" stroke="#1B365D" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="167件"/><circle class="pt" cx="281.7" cy="69.4" r="4.5" fill="#fff" stroke="#1B365D" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="180件"/><circle class="pt" cx="329.2" cy="64.1" r="4.5" fill="#fff" stroke="#1B365D" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="189件"/><circle class="pt" cx="376.8" cy="135.7" r="4.5" fill="#fff" stroke="#1B365D" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="68件"/><circle class="pt" cx="424.3" cy="40.4" r="4.5" fill="#fff" stroke="#1B365D" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="229件"/><circle class="pt" cx="471.8" cy="107.3" r="4.5" fill="#fff" stroke="#1B365D" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="116件"/><circle class="pt" cx="519.4" cy="125.7" r="4.5" fill="#fff" stroke="#1B365D" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="85件"/><circle class="pt" cx="566.9" cy="129.2" r="4.5" fill="#fff" stroke="#1B365D" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="79件"/><circle class="pt" cx="614.5" cy="67.6" r="4.5" fill="#fff" stroke="#1B365D" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="183件"/><circle class="pt" cx="662.0" cy="151.1" r="4.5" fill="#fff" stroke="#1B365D" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="42件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道センチメント構成（判定済み 1,751件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:3.1%"></div>
-              <div class="sent-neu" style="width:94.7%"></div>
-              <div class="sent-neg" style="width:2.2%"></div>
-            </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 3.1%（54件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 94.7%（1,659件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 2.2%（38件）</span>
-            </div><div class="chip-note">センチメント判定なし（unknown）2件は分母から除外</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">主要掲載メディア Top 6</div>
-          <div class="card-sub">直近90日間で露出の多かった掲載元（配信元表記の違いを統一して合算）</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">PR TIMES</span><span class="bar-val">107件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">みんなの経済新聞ネットワーク</span><span class="bar-val">82件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:77%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Infoseekニュース</span><span class="bar-val">74件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:69%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Excite エキサイト</span><span class="bar-val">66件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:62%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Yahoo!ニュース Japan</span><span class="bar-val">47件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:44%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">ライブドアニュース</span><span class="bar-val">44件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:41%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道の主なキーワード</div>
-            <div class="chips"><span class="chip">白金祭 <small>92</small></span><span class="chip">学習講座 <small>85</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">メディア分析の主要インサイト（広報課／入試・入学広報／社会連携・リスク管理向け）</div>
-        <ul class="takeaways"><li>ニュース報道は90日間で<strong>1,753件</strong>、最大週は<strong>2026/11/16週（229件）</strong>。報道センチメントはポジティブ 3.1%（54件）／ニュートラル 94.7%（1,659件）／ネガティブ 2.2%（38件）（判定済み1,751件が分母）。</li><li>ニュース露出のピークは<strong>11/16週（229件）</strong>。同週には、日仏バイリンガル狂言「世界を旅する狂言会II：Voyage」（12/8開催）へのフランス語翻訳・発音指導協力の発表や、「祖国革新党の曺国前代表、日本で入国拒否」（11/17）の報道がありました。12月には「明治学院プラチナカレッジ」特別講座や箱根駅伝への挑戦をテーマにした特別講座（12/18〜19）も報じられています。</li><li>主要掲載元の最多は<strong>PR TIMES（107件）</strong>。第7回明治学院大学ボランティア大賞（11/7開催）や、翻訳・発音指導で協力した狂言公演「世界を旅する狂言会Ⅱ：Voyage」など、社会連携・文化発信の話題も見られます。</li><li>広報課にとっては、生涯学習講座・スポーツ・文化・ボランティアといった多様な発信が報道につながっています。媒体ごとにどのテーマが取り上げられやすいかを整理すると、Q1の発信計画に活かせます。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-media" aria-expanded="false">根拠と事例を見る（実記事 5件）</button>
-        <div class="ev-drawer" id="ev-media"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">NEWS jp</span><span class="ev-date">2026/12/19</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">明治学院大学が箱根駅伝への挑戦を語る特別講座を開催</div>
-          <p class="ev-excerpt">明治学院プラチナカレッジが、陸上競技部監督の中村匠吾氏らを招いた特別講座『Road to HAKONE-中村匠吾氏とともに箱根路を目指す明治学院大学の挑戦-』を2027年1月29日（金）に開講します。 特別講座の概要 地域や社会に開かれた生涯学習の場として提供…</p>
-          <a class="ev-link" href="https://news.jp/i/1506685777214784269" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">smt.docomo.ne.jp</span><span class="ev-date">2026/10/23</span><span class="pill pos">ポジティブ</span></div>
-          <div class="ev-title">明治学院大学が11/7(土)に 「第7回明治学院大学ボランティア大賞」開催</div>
-          <p class="ev-excerpt">明治学院大学が11/7(土)に 「第7回明治学院大学ボランティア大賞」開催 明治学院大学ボランティアセンターは、2026年11月7日(土)に「第7回明治学院大学ボランティア大賞」を開催します。当日は応募学生によるプレゼンテーションにより受賞者を決定します。 明…</p>
-          <a class="ev-link" href="https://topics.smt.docomo.ne.jp/article/womanapps/trend/womanapps-20261022-20625" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">ライブドアニュース</span><span class="ev-date">2026/11/19</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">伝統の狂言とフランス語の響きが融合！明治学院大学が翻訳・発音指導で協力“世界を旅する狂言会Ⅱ：Voyage”</div>
-          <p class="ev-excerpt">写真拡大 (全6枚) 記事ポイント 日仏バイリンガル狂言「盆山」と日本語の伝統狂言「蟹山伏」を楽しめます。明治学院大学の教員がフランス語翻訳・発音指導を担当しています。和泉元彌、和泉淳子、十世三宅藤九郎らが出演する狂言公演です。 “世界を旅する狂言会Ⅱ：Voy…</p>
-          <a class="ev-link" href="https://news.livedoor.com/article/detail/32854064/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">ライブドアニュース</span><span class="ev-date">2026/12/18</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">明治学院大学「明治学院プラチナカレッジ」特別講座｜ペットやお墓など法廷外の弁護士の仕事を紹介</div>
-          <p class="ev-excerpt">写真拡大 (全2枚) 記事ポイント 明治学院大学が白金キャンパスで無料特別講座を開催認知症の方のペットや管理者がいないお墓の支援を紹介高齢者や障がい者の支援に携わる弁護士2名が登壇 明治学院大学は、どなたでも参加できる生涯学習講座「明治学院プラチナカレッジ」の…</p>
-          <a class="ev-link" href="https://news.livedoor.com/article/detail/33088113/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">ライブドアニュース</span><span class="ev-date">2026/11/05</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">現役の闘牛士との対談も実現！明治学院大学「明治学院プラチナカレッジ」第4シリーズ 文化と越境-文学、翻訳、伝統をめぐって-</div>
-          <p class="ev-excerpt">写真拡大 (全2枚) 記事ポイント 明治学院大学「明治学院プラチナカレッジ」第4シリーズは、全3回で文化と越境を学ぶ講座です。チェコ語翻訳家や現役の闘牛士ら、多彩な講師が登壇します。受講料は4,500円で、港区在住・在勤・在学者は1,500円です。 明治学院大…</p>
-          <a class="ev-link" href="https://news.livedoor.com/article/detail/32736170/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div></div></div>
-      </div>
-    </div>
-
-    <div class="tab-panel" id="tab-social">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">SNS言及 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/11/16週 6,521件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-social" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C59B00" stop-opacity="0.24"/><stop offset="100%" stop-color="#C59B00" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">1,874</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">3,748</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">5,622</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">7,496</text><path d="M44.0,170.7 L91.5,163.3 L139.1,147.3 L186.6,157.3 L234.2,150.5 L281.7,148.4 L329.2,84.6 L376.8,158.6 L424.3,42.0 L471.8,165.2 L519.4,160.6 L566.9,167.5 L614.5,164.2 L662.0,173.8 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-social)"/><path d="M44.0,170.7 L91.5,163.3 L139.1,147.3 L186.6,157.3 L234.2,150.5 L281.7,148.4 L329.2,84.6 L376.8,158.6 L424.3,42.0 L471.8,165.2 L519.4,160.6 L566.9,167.5 L614.5,164.2 L662.0,173.8" fill="none" stroke="#C59B00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="170.7" r="4.5" fill="#fff" stroke="#C59B00" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="257件"/><circle class="pt" cx="91.5" cy="163.3" r="4.5" fill="#fff" stroke="#C59B00" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="620件"/><circle class="pt" cx="139.1" cy="147.3" r="4.5" fill="#fff" stroke="#C59B00" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="1,398件"/><circle class="pt" cx="186.6" cy="157.3" r="4.5" fill="#fff" stroke="#C59B00" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="912件"/><circle class="pt" cx="234.2" cy="150.5" r="4.5" fill="#fff" stroke="#C59B00" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="1,242件"/><circle class="pt" cx="281.7" cy="148.4" r="4.5" fill="#fff" stroke="#C59B00" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="1,342件"/><circle class="pt" cx="329.2" cy="84.6" r="4.5" fill="#fff" stroke="#C59B00" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="4,448件"/><circle class="pt" cx="376.8" cy="158.6" r="4.5" fill="#fff" stroke="#C59B00" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="849件"/><circle class="pt" cx="424.3" cy="42.0" r="4.5" fill="#fff" stroke="#C59B00" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="6,521件"/><circle class="pt" cx="471.8" cy="165.2" r="4.5" fill="#fff" stroke="#C59B00" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="524件"/><circle class="pt" cx="519.4" cy="160.6" r="4.5" fill="#fff" stroke="#C59B00" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="752件"/><circle class="pt" cx="566.9" cy="167.5" r="4.5" fill="#fff" stroke="#C59B00" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="412件"/><circle class="pt" cx="614.5" cy="164.2" r="4.5" fill="#fff" stroke="#C59B00" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="576件"/><circle class="pt" cx="662.0" cy="173.8" r="4.5" fill="#fff" stroke="#C59B00" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="105件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNSセンチメント構成（判定済み 19,958件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:24.2%"></div>
-              <div class="sent-neu" style="width:61.6%"></div>
-              <div class="sent-neg" style="width:14.3%"></div>
-            </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 24.2%（4,822件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 61.6%（12,291件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 14.3%（2,845件）</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">プラットフォーム別シェア</div>
-          <div class="card-sub">直近90日間のSNS言及のプラットフォーム内訳</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">X (旧Twitter)</span><span class="bar-val">18,871件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Instagram</span><span class="bar-val">725件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:4%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">掲示板・Q&amp;A</span><span class="bar-val">156件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">YouTube</span><span class="bar-val">153件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">ブログ</span><span class="bar-val">32件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Bluesky</span><span class="bar-val">21件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNS上の主な話題キーワード</div>
-            <div class="chips"><span class="chip">有意なキーワードなし</span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">ソーシャル分析の主要インサイト（広報課／入試・入学広報／社会連携・リスク管理向け）</div>
-        <ul class="takeaways"><li>SNS言及は90日間で<strong>19,958件</strong>、最大週は<strong>2026/11/16週（6,521件）</strong>。X (旧Twitter)が18,871件（94.6%）で最多。SNSセンチメントはポジティブ 24.2%（4,822件）／ニュートラル 61.6%（12,291件）／ネガティブ 14.3%（2,845件）。</li><li>SNS言及のピークは<strong>11/16週（6,521件）</strong>。韓国の曺国元法相が日本への入国を拒否されたという報道に関連し、同氏が明治学院大学でのセミナーに参加予定だったことへの言及が大量に拡散しました。</li><li>プラットフォームは<strong>X (旧Twitter)が94.6%</strong>。SNSのネガティブ比率は14.3%で、ピーク週の政治的文脈の投稿が影響しています。平常時は受験生による入試相談（英検利用、併願校、学部選び）が目立ちます。</li><li>社会連携・リスク管理部門では、大学が主催しない外部要因で大学名が拡散するケースを想定し、言及の経緯と論調を把握しておくことが重要です。入試・入学広報では、受験生の質問内容をFAQや説明会の設計に活かせます。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-social" aria-expanded="false">根拠と事例を見る（実投稿 5件・個人名は匿名化済）</button>
-        <div class="ev-drawer" id="ev-social"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">YouTube</span><span>一般ユーザー</span><span class="ev-date">2026/12/17</span><span>Eng 25</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">【検証】武田塾参考書ルート終わったら明治学院大学の過去問は何点取れる?</div><p class="ev-excerpt">武田塾の参考書ルートを一通りやり終えた状態で、明治学院大学の過去問（A日程）に挑戦してみました！ 「参考書ルートが終わったら、実際どれくらい戦えるの？」 「合格ラインまであと何点足りない？逆に余裕はある？」 そんな受験生のリアルな疑問に答える検証企画です🔥 ▼今回の検証内容・結果 ・対象：明治学院大…</p>
-          <a class="ev-link" href="https://www.youtube.com/watch?v=HVrANfPnrQY" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">掲示板・Q&amp;A</span><span>一般ユーザー</span><span class="ev-date">2026/12/10</span><span>Eng 0</span><span class="pill pos">ポジティブ</span></div>
-          <div class="ev-title">今年度、明治学院大学を受験する予定です。 - 将来はキャビンアテンダント（CA... - Yahoo!知恵袋</div><p class="ev-excerpt">今年度、明治学院大学を受験する予定です。 将来はキャビンアテンダント（CA）になりたいと考えており、文学部英文学科と経済学部国際経営学科のどちらに進学するべきか迷っています。自分としては、大学で英語力を大きく伸ばしたいという思いがあり、留学にも積極的に挑戦して、さまざまな経験を積みたいと考えています…</p>
-          <a class="ev-link" href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q14333364169" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">掲示板・Q&amp;A</span><span>一般ユーザー</span><span class="ev-date">2026/12/11</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">実力相応校として、成蹊大学と明治学院大学を英検準一級利用で受けます。そ... - Yahoo!知恵袋</div><p class="ev-excerpt">実力相応校として、成蹊大学と明治学院大学を英検準一級利用で受けます。その下のランクで滑りどまりそうなオススメの英検利用が出来る大学はありますか？</p>
-          <a class="ev-link" href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10333384085" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">掲示板・Q&amp;A</span><span>一般ユーザー</span><span class="ev-date">2026/12/10</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">明治学院大学の国際学部A日程志望の高校三年生です。選択は、日本史で英... - Yahoo!知恵袋</div><p class="ev-excerpt">明治学院大学の国際学部A日程志望の高校三年生です。選択は、日本史で英検は準一級（2300前半）を持っています。得点換算で140/150になると聞いています。 得点調整前の素点ベースで国語と日本史で何割取れば受かりますか？また、情報があれば、英検を持っていない人は大体何点くらい取ってくるのかも知りたい…</p>
-          <a class="ev-link" href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q14333379764" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">掲示板・Q&amp;A</span><span>一般ユーザー</span><span class="ev-date">2026/11/26</span><span>Eng 0</span><span class="pill pos">ポジティブ</span></div>
-          <div class="ev-title">明治学院大学経済学部の雰囲気と男女の感じと2年から白金に行けるか... - Yahoo!知恵袋</div><p class="ev-excerpt">明治学院大学経済学部の雰囲気と男女の感じと2年から白金に行けるかどうか教えてほしいです！また経営学科との違いもお願いします！</p>
-          <a class="ev-link" href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12333057932" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div></div></div>
-      </div>
-    </div>
-
-    <div class="tab-panel" id="tab-mcp">
-      <div class="card">
-        <div class="card-title">想定活用部門別・Q1活用ポイント</div>
-        <div class="card-sub">私立大学・高等教育｜広報課／入試・入学広報／社会連携・リスク管理部門向け　｜　直近90日間の実データ（ニュース最大 2026/11/16週・SNS最大 2026/11/16週）に基づく部門別の活用ポイント</div>
-        <div class="dept-grid"><div class="dept-card"><div class="dept-name">広報課</div><p class="dept-text">プラチナカレッジ特別講座、箱根駅伝への挑戦をテーマにした講座、ボランティア大賞、狂言公演への協力など、大学主催・協力イベントの報道到達を確認する。</p></div><div class="dept-card"><div class="dept-name">入試・入学広報部門</div><p class="dept-text">SNS・Q&amp;Aサイトでは受験生による入試方式・併願・学部選びに関する質問が多い。志願者が知りたい情報と不安を把握し、入試広報コンテンツに反映する。</p></div><div class="dept-card"><div class="dept-name">社会連携・リスク管理部門</div><p class="dept-text">11/16週に拡散した韓国の元法相の入国拒否報道に関連する投稿など、大学名が政治的文脈で言及されるケースの広がりと論調を把握する。</p></div></div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">Meltwater MCP × 生成AI 部門別プロンプト例</div>
-        <div class="card-sub">部門ごとに、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです（明治学院大学の直近90日間の話題に基づく）</div>
-        <div class="mcp-grid"><div class="mcp-card">
-          <div class="mcp-num">Q1</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【広報課向け】</span>
-            <p class="mcp-q">直近90日の明治学院大学に関するニュース記事のうち、大学が主催・協力した講座、イベント、研究、社会連携に関するものを抽出し、主要媒体と論調を整理して</p>
-            <button type="button" class="copy-btn" data-copy="直近90日の明治学院大学に関するニュース記事のうち、大学が主催・協力した講座、イベント、研究、社会連携に関するものを抽出し、主要媒体と論調を整理して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q2</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【入試・入学広報部門向け】</span>
-            <p class="mcp-q">明治学院大学の受験・入試に関するSNSやQ&amp;Aサイトの投稿から、受験生がよく質問しているテーマ（入試方式、併願、学部選び、英語資格利用）を多い順にまとめて</p>
-            <button type="button" class="copy-btn" data-copy="明治学院大学の受験・入試に関するSNSやQ&amp;Aサイトの投稿から、受験生がよく質問しているテーマ（入試方式、併願、学部選び、英語資格利用）を多い順にまとめて">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q3</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【社会連携・リスク管理部門向け】</span>
-            <p class="mcp-q">11月中旬に明治学院大学の名前が挙がったSNS投稿の推移を日別で示し、主な論点と拡散した投稿の傾向を要約して</p>
-            <button type="button" class="copy-btn" data-copy="11月中旬に明治学院大学の名前が挙がったSNS投稿の推移を日別で示し、主な論点と拡散した投稿の傾向を要約して">プロンプトをコピー</button>
-          </div>
-        </div></div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">今後の注目点（2027年Q1に向けた部門別ウォッチ項目）</div>
-        <ul class="watch-list"><li>広報課：プラチナカレッジ特別講座、箱根駅伝への挑戦をテーマにした講座、ボランティア大賞、狂言公演への協力など、大学主催・協力イベントの報道到達を確認する。</li><li>入試・入学広報部門：SNS・Q&amp;Aサイトでは受験生による入試方式・併願・学部選びに関する質問が多い。</li><li>社会連携・リスク管理部門：11/16週に拡散した韓国の元法相の入国拒否報道に関連する投稿など、大学名が政治的文脈で言及されるケースの広がりと論調を把握する。</li></ul>
-        <div class="method-box">
-          <strong>調査方法と出典</strong><br>
-          Meltwaterのリアルタイムデータ（MCP経由）を用いて集計しています。対象期間：2026年9月25日〜2026年12月24日（JST）／対象市場：日本市場（JP）。週次バケットは月曜始まり（JST）で、グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」です。根拠欄は対象企業との関連が確認できる実記事・実投稿から選定しています。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。
-          <code>検索クエリ：(&quot;明治学院大学&quot; OR &quot;Meiji Gakuin University&quot;)</code>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap foot-in">
-    <span>データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</span>
-    <span>明治学院大学</span>
+<!-- 総括 -->
+<section class="panel" id="summary">
+  <h2>総括：日常の会話の厚みと、11月17日以降の一極集中</h2>
+  <p class="lead">90日間の言及の約3分の1は、11月17日に報じられた「曺国氏の入国拒否とセミナー共催」関連が占めました。事案を除いた日常の会話では、キャンパスライフと研究・社会連携が主役であり、入試・受験の話題は薄いことが分かりました。</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="finds">
+    <div class="find risk"><i></i><div><b>事案関連が言及の33.8%、エンゲージメントの32.2%を占めています</b>
+      <p>該当は9,368件で、ネットセンチメントは−20.4です。11/16週の9,940件のうち8,822件が事案関連でした。その97%がXで、ニュース・放送は2.5%（230件）にとどまります。SNSが大学名を「招聘・共催の当事者」として拡散した構図です。</p></div></div>
+    <div class="find"><i></i><div><b>事案を除く日常SOVでは、キャンパスライフが21.4%で首位です</b>
+      <p>次いで研究・社会連携16.4%、スポーツ・卒業生10.7%、入試・受験7.3%の順です。白金祭、クリスマスツリー点灯式、箱根駅伝2030といった「学内で起きる出来事」が話題の中心になっています。</p></div></div>
+    <div class="find"><i></i><div><b>反応の質が最も高いのは、スポーツ・卒業生（ネット+28.0）です</b>
+      <p>言及量では7.1%ですが、エンゲージメントでは10.6%を占め、量以上に反応されています。キャンパスライフも+16.9と良好です。</p></div></div>
+    <div class="find"><i></i><div><b>入試・受験は、同規模の成蹊・成城・武蔵のなかで、成城と並んで最も薄い水準です</b>
+      <p>受験生・保護者の会話は、成成明学・GMARCHといった「序列の呼び方」に偏っています。Q1の共通テスト〜合格発表期に向け、比較軸を再提示する余地があります。</p></div></div>
   </div>
-</footer>
+  <h3>週次の言及量と事案の影響</h3>
+  <figure class="fig">
+    <div class="lg"><span style="--c:var(--navy)">事案を除く言及</span><span style="--c:var(--neg)">曺国氏セミナー・入国拒否関連</span></div>
+    <svg id="trend" viewBox="0 0 760 330" role="img" aria-label="週次の言及件数。11月16日週に事案関連が急増"></svg>
+    <figcaption>週は月曜始まり（日本時間）。最初の週は9/25から、最後の週は12/24までの部分週です。</figcaption>
+  </figure>
+  <p class="src">Source: Meltwater ／ 検索：「明治学院大学」「明治学院大」「明治学院」（附属校名・政治家プロフィール定型文を除外）／ 2026/09/25〜12/24 JST ／ 日本・日本語 ／ n=27,704</p>
+</section>
+
+<!-- CEP -->
+<section class="panel" id="cep">
+  <h2>会話カテゴリ（進路選択の入り口）別のシェア・オブ・ボイス</h2>
+  <p class="lead">受験生・保護者・在学生・社会がどの入り口で明治学院大学に触れているかを、6つの会話カテゴリに排他的に分類しました（優先順：事案→思想批判→入試→キャンパス→研究→スポーツ）。表示を切り替えて、事案の影響を除いた姿もご確認いただけます。</p>
+  <div class="seg" role="group" aria-label="表示範囲">
+    <button type="button" data-m="all" aria-pressed="true">事案を含む全体</button>
+    <button type="button" data-m="ex" aria-pressed="false">事案を除く日常SOV</button>
+  </div>
+  <figure class="fig">
+    <div class="lg"><span style="--c:var(--navy)">言及件数のシェア</span><span style="--c:var(--gold)">エンゲージメントのシェア</span></div>
+    <svg id="cepchart" viewBox="0 0 760 430" role="img" aria-label="会話カテゴリ別のシェア"></svg>
+  </figure>
+  <div class="tw"><table id="ceptable"></table></div>
+  <details><summary>カテゴリの定義（主な語）</summary>
+    <ul>
+      <li><b>事案：</b>曺国、入国拒否、竹島、祖国革新党、基調講演、入管、犯罪者、招聘、呼ぶ など</li>
+      <li><b>思想・教育批判：</b>洗脳、左翼、左派、反日、カルト</li>
+      <li><b>入試・受験・併願比較：</b>入試、受験、偏差値、併願、共通テスト、一般選抜、総合型選抜、出願、合格、オープンキャンパス、MARCH、成成明学、難易度、Fラン</li>
+      <li><b>キャンパスライフ・学園祭・クリスマス：</b>キャンパス、白金、戸塚、学園祭、大学祭、クリスマス、礼拝、学食、サークル、授業、ヘボン</li>
+      <li><b>研究・社会連携・国際性：</b>教授、研究、国際、留学、SDGs、Do for Others、社会連携、シンポジウム、共同研究、提携、ボランティア、平和、チャプレン</li>
+      <li><b>スポーツ・卒業生・就職：</b>箱根駅伝、野球、サッカー、ラグビー、体育会、部活、卒業生、出身、就職、内定、優勝、アメリカンフットボール</li>
+      <li><b>その他・横断：</b>上記の語を含まない言及。11/3の著名人×在学生の投稿など、語に頼らずに拡散した話題もここに入ります。</li>
+    </ul>
+  </details>
+  <div class="callout"><b>読み方のポイント</b>
+    <p><span class="measured">実測</span>入試・受験は言及量で4.8%（日常SOVで7.3%）ですが、エンゲージメントでは9.2%を占めます。話題の数は少なくても、序列や偏差値の投稿は拡散しやすいカテゴリです。</p>
+    <p><span class="inferred">推定</span>「その他・横断」が日常SOVの38.3%に達するのは、学内行事や著名人の来訪など、キーワードに表れにくい話題が多いためと考えられます。</p></div>
+  <p class="src">Source: Meltwater ／ 上記検索を6カテゴリに分類（優先順位付きの排他分類）／ 2026/09/25〜12/24 JST ／ 日本・日本語 ／ n=27,704</p>
+</section>
+
+<!-- Peers -->
+<section class="panel" id="peers">
+  <h2>近隣大学との比較：量は強み、論調の質に差があります</h2>
+  <p class="lead">成蹊・成城・武蔵・國學院・獨協、およびキリスト教系比較として立教・青山学院を、同じ期間・同じ条件で比較しました。明治学院大学は「事案を含む全体」と「事案関連語を除いた値」の2本を示します。</p>
+  <figure class="fig">
+    <svg id="scatter" viewBox="0 0 760 400" role="img" aria-label="言及件数とネットセンチメントの散布図"></svg>
+    <figcaption>横軸は言及件数（対数）、縦軸はネットセンチメント、円の大きさはエンゲージメントの平方根です。点線は明治学院大学の「全体」から「事案除外」への移動を示します。</figcaption>
+  </figure>
+  <div class="tw"><table id="peertable"></table></div>
+  <h3>会話カテゴリ別の比較（各大学の言及に占める割合とネットセンチメント）</h3>
+  <p class="lead" style="margin-bottom:6px">割合は各大学の総言及に対するカテゴリ該当の比率です（カテゴリは重複を許す設定）。青山学院・國學院は箱根駅伝の言及が大きく、他カテゴリの割合は相対的に小さく出ます。</p>
+  <div class="tw"><table id="heat"></table></div>
+  <div class="callout"><b>明治学院大学が「第一想起」されている強み</b>
+    <p><span class="measured">実測</span>スポーツ・卒業生のネット+28.0とエンゲージメント比率10.6%が、日常の会話のなかで最も反応の良い領域です。キャンパスライフも、同規模の成蹊・成城・武蔵（12〜14%）を上回る18.2%の言及があります。</p>
+    <p><span class="inferred">推定</span>白金祭の著名人来訪、クリスマスツリー点灯式、箱根駅伝2030（中村匠吾監督の就任、予選会21位、学生連合への選手選出）が、受験生にとって「目に見える明学らしさ」になっていると考えられます。</p></div>
+  <div class="callout risk"><b>差が出ている点（要対応）</b>
+    <p><span class="measured">実測</span>同規模の3校（成蹊・成城・武蔵）と比べると、キャンパスライフの言及は多い一方でネットは+8.2にとどまります（成蹊+30.5、成城+51.7、武蔵+22.4）。研究・国際のネットは−11.0で、比較対象のなかで最も低い値です。入試の言及割合は5.1%で、成城と並んで最小水準です。</p>
+    <p><span class="inferred">推定</span>比較用の集計では事案関連語の除外が主要5語のみのため、事案の余波が研究・国際やキャンパスの論調に一部残っている可能性があります。</p></div>
+  <p class="src">Source: Meltwater ／ 各大学の名称バリエーション（例：「成蹊大学」「成蹊大」）／ 2026/09/25〜12/24 JST ／ 日本・日本語。獨協大学は総量439件と少なく、カテゴリ比較から除外しました（表記ゆれで過少の可能性があります）。</p>
+</section>
+
+<!-- Gap -->
+<section class="panel" id="gap">
+  <h2>ニュース報道とSNSの声のギャップ</h2>
+  <p class="lead">同じカテゴリでも、ニュース（オンライン・新聞・放送）で語られる姿と、SNSで語られる姿は異なります。各カテゴリの言及に占めるニュース比率とX比率を並べました。</p>
+  <figure class="fig">
+    <div class="lg"><span style="--c:var(--gold)">ニュース・新聞・放送</span><span style="--c:var(--navy)">X</span><span style="--c:var(--line)">その他のSNS・掲示板など</span></div>
+    <svg id="gapchart" viewBox="0 0 760 330" role="img" aria-label="カテゴリ別のニュース比率とX比率"></svg>
+  </figure>
+  <div class="finds">
+    <div class="find risk"><i></i><div><b>事案：SNSの声がニュースの約40倍</b>
+      <p><span class="measured">実測</span>Xが9,082件に対し、ニュース・放送は230件です。ニュースは入管判断と竹島問題が中心で、大学は共催者として言及されます。SNSでは「招聘した大学」への批判へと論点が広がりました。</p></div></div>
+    <div class="find"><i></i><div><b>入試・研究：ニュース比率が高い領域は「公式リリースと識者コメント」です</b>
+      <p><span class="measured">実測</span>ニュース比率は入試27.6%、研究・社会連携26.2%です。進学フェスタの資料参加、ボランティア大賞、地域連携の記事などが中心です。一方、Xでは入試の話題が序列の呼び方や合格者出身校の一覧として語られています。</p></div></div>
+    <div class="find"><i></i><div><b>キャンパス・スポーツ：SNSと公式Instagramが主戦場です</b>
+      <p><span class="measured">実測</span>ニュース比率は12%台で、Instagramがスポーツ・卒業生の12.9%、キャンパスの6.3%を占めます。学生・著名人・公式アカウントの発信が会話を生んでいます。</p></div></div>
+  </div>
+  <div class="callout"><b>株式・IR報道の比率について</b>
+    <p>明治学院大学は学校法人で上場企業・親会社上場企業には該当しないため、株式・IR報道と非株式（ブランド・PR）報道の比較は対象外です。代わりに、ニュース・放送の内訳を「事案報道」と「ブランド・PR報道」で見ると、事案は230件、入試・キャンパス・研究・スポーツの4カテゴリは合計1,887件です（カテゴリ別の件数は下記の表のとおりです）。</p></div>
+  <div class="tw"><table id="gaptable"></table></div>
+  <p class="src">Source: Meltwater ／ 2026/09/25〜12/24 JST ／ 日本・日本語 ／ ニュース＝news-online＋news-print＋broadcast-tv ／ X＝twitter</p>
+</section>
+
+<!-- Cards -->
+<section class="panel" id="cards">
+  <h2>注目の記事・投稿</h2>
+  <p class="lead">各カテゴリで反応・リーチが大きかった実際の記事・投稿です。個人アカウントは「一般ユーザー」と匿名化しています。エンゲージメントとリーチは別の指標として併記しています。</p>
+  <div class="chips" id="chips" role="group" aria-label="カテゴリで絞り込み"></div>
+  <div class="cards" id="cardgrid"></div>
+  <p class="src">掲載は取得できたURLのみです。画像サムネイルは取得できたもののみ表示し、読み込めない環境では自動で非表示になります。Yahoo!ニュースのリーチはポータル全体の媒体推定値です。</p>
+</section>
+
+<!-- Q1 -->
+<section class="panel" id="q1">
+  <h2>2027年Q1に向けた発信提言</h2>
+  <p class="lead">共通テスト〜一般選抜〜合格発表・入学手続きの時期は、受験生・保護者が大学名を検索・比較する時期です。実測値から導いた提言を、時系列でまとめました。</p>
+  <ol class="tl">
+    <li><b>1月2〜3日　第103回箱根駅伝</b><br>関東学生連合に明治学院大学の4年生選手が選出されています（関東学連Instagram）。「Road to HAKONE 2030」を、予選会21位・第104回の予選会枠15校への拡大という文脈で発信します。スポーツ・卒業生は反応の質が最も高いカテゴリです。</li>
+    <li><b>1月中旬〜　共通テスト・出願期</b><br>「偏差値の序列」ではなく「何を学び、誰の役に立つか」という比較軸を提示します。ボランティア大賞、2024年開設の情報数理学部と2027年4月開設の大学院、地域連携の学生登壇など、すでにニュースで取り上げられた事実が素材になります。</li>
+    <li><b>1月29日　プラチナカレッジ特別講座（無料・白金キャンパス）</b><br>中村匠吾監督が登壇する公開講座です。受験生・保護者・卒業生を含む接点として、事前告知と当日の発信をセットで設計できます。</li>
+    <li><b>2月〜3月　一般選抜・合格発表・入学手続き</b><br>白金祭やクリスマスの在学生・来訪者の「良い声」を、合格者向けに再編集して届けます。キャンパスライフの量は強みですが、同規模校との論調差（ネット+8.2）を埋める施策になります。</li>
+  </ol>
+  <div class="callout risk"><b>事案への備え（推奨）</b>
+    <p>受験生・保護者・高校の進路指導の先生に向けて、セミナーの趣旨と大学の立場を一次情報として簡潔に示せる状態を整えることをご提案します。SNSの論点は「招聘の判断」に広がっているため、ニュース報道よりもSNS上の論点を日次でモニタリングする運用が有効です。事実関係と大学の見解の確認は、貴学にて行っていただく前提です。</p>
+    <p>併せて、未検証の風評（例：10/20のゼミ運営に関する引用拡散）や、第三者の事案の会見で大学の名前が経歴として言及された件（10/30）も、入試期の検索想起に影響し得るため、監視対象に加えることをお勧めします。</p></div>
+  <h3>明日から使えるMeltwaterプロンプト3選</h3>
+  <div class="pr"><h4>日常SOVの週次レポート</h4><pre id="p1">過去7日間の「明治学院大学」の言及を、入試・受験、キャンパスライフ、研究・社会連携、スポーツ・卒業生の4カテゴリに分類し、件数・エンゲージメント・ネットセンチメントを前週と比較してください。各カテゴリで最も反応の大きかった投稿を3件ずつ、URL付きで示してください。</pre><button class="copy" type="button" data-p="p1">コピー</button></div>
+  <div class="pr"><h4>論点の日次モニタリング</h4><pre id="p2">「明治学院大学」と「招聘」「共催」「セミナー」を含む直近24時間の投稿を集計し、論点（入管判断／招聘の判断／学問の自由／大学の対応）別に件数と感情を分類してください。ニュースとXで論点がどう違うかも、代表的な記事・投稿とともに整理してください。</pre><button class="copy" type="button" data-p="p2">コピー</button></div>
+  <div class="pr"><h4>受験期の競合比較</h4><pre id="p3">成蹊・成城・武蔵・國學院・獨協・立教・青山学院と明治学院大学について、共通テストから合格発表までの期間の「入試・併願・偏差値」の言及を比較してください。大学ごとの件数、ネットセンチメント、併願先として一緒に語られる大学の上位5校を示してください。</pre><button class="copy" type="button" data-p="p3">コピー</button></div>
+</section>
+
+<!-- Method -->
+<section class="panel" id="method">
+  <h2>手法と注記</h2>
+  <p class="lead">再現性と、実測値と推定の区別のために、条件を明記します。</p>
+  <details open><summary>集計条件</summary>
+    <ul>
+      <li>期間：2026年9月25日〜12月24日（日本時間）、日本国内・日本語、Meltwater一般インデックス。</li>
+      <li>基本クエリ：「明治学院大学」「明治学院大」「明治学院」。ただし「明治学院高」「明治学院中」「明治学院東村山」、および政治家プロフィールの出身校定型文（平塚江南・日本保守党）を除外しました。</li>
+      <li>略称「明学」単独は、別の意味での一致が多く確認されたため、集計から除外しています。</li>
+      <li>比較では各大学の「〜大学」「〜大」表記を使用しています。獨協大学は表記ゆれにより過少の可能性があります。</li>
+    </ul></details>
+  <details><summary>指標の注意</summary>
+    <ul>
+      <li>ユニーク投稿者数は概数で、カテゴリ間で合算できません。</li>
+      <li>リーチは媒体・アカウントの推定値で、ニュースやポータルでは大きな数字になります。エンゲージメントとは別の指標で、合算しません。</li>
+      <li>カテゴリはキーワードによる分類で、センチメントはMeltwaterの自動判定です。内容の精査は個別記事でご確認ください。</li>
+      <li>カテゴリの解釈や原因の見立ては、「推定」の印を付けて実測値と区別しています。</li>
+    </ul></details>
+  <p class="src">本レポートの出力は、Meltwaterの規定に基づき、人による確認を経て外部に共有してください。</p>
+</section>
+
+</main>
+<footer class="foot"><div class="wrap">Meltwater Japan ／ 明治学院大学 特別分析（ドラフト）／ 検索エンジンへの掲載は想定しておりません。</div></footer>
 
 <script>
-(function() {
-  var tabBtns = document.querySelectorAll('.tab-btn');
-  var tabPanels = document.querySelectorAll('.tab-panel');
-  tabBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var target = btn.getAttribute('data-tab');
-      tabBtns.forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-      tabPanels.forEach(function(p) { p.classList.remove('active'); });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      var panel = document.getElementById('tab-' + target);
-      if (panel) panel.classList.add('active');
-    });
+(function(){
+const fmt=n=>n.toLocaleString('ja-JP');
+const pct=(a,b,d=1)=>(a/b*100).toFixed(d)+'%';
+const sgn=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const ii=(t,h)=>'<button type="button" class="ii" aria-expanded="false" aria-label="算出式" data-h="'+esc(h||'算出式')+'" data-t="'+esc(t)+'">ⓘ</button>';
+const NS='ネットセンチメント＝（ポジティブ件数−ネガティブ件数）÷ 全言及件数 × 100（Meltwater定義、−100〜+100）。';
+
+/* ---------- data (Meltwater, 2026/09/25-12/24 JST) ---------- */
+const TOT={docs:27704,eng:464637,reach:28762496353,auth:16467,ns:6.959};
+const weeks=['9/21','9/28','10/5','10/12','10/19','10/26','11/2','11/9','11/16','11/23','11/30','12/7','12/14','12/21'];
+const wTot=[500,1024,1231,1455,1656,1912,5054,1225,9940,962,1023,677,816,229];
+const wInc=[2,65,46,1,10,17,27,260,8822,49,8,17,38,6];
+const CEP=[
+ {k:'inc',n:'曺国氏セミナー・入国拒否の事案',docs:9368,eng:149678,au:7163,ns:-20.4,news:230,x:9082,risk:1},
+ {k:'cam',n:'キャンパスライフ・学園祭・クリスマス',docs:3919,eng:67191,au:2001,ns:16.9,news:492,x:3147},
+ {k:'res',n:'研究・社会連携・国際性',docs:3003,eng:36422,au:1649,ns:-5.8,news:788,x:1976},
+ {k:'spt',n:'スポーツ・卒業生・就職',docs:1957,eng:49471,au:813,ns:28.0,news:239,x:1401},
+ {k:'adm',n:'入試・受験・併願比較',docs:1334,eng:42679,au:682,ns:-3.1,news:368,x:842},
+ {k:'ide',n:'思想・教育批判（洗脳・左派言説）',docs:1108,eng:6086,au:1043,ns:-4.8,news:42,x:1063,risk:1},
+ {k:'oth',n:'その他・横断（語に表れにくい話題）',docs:7015,eng:113110,au:null,ns:null,news:null,x:null}
+];
+const PEERS=[
+ {n:'青山学院大学',d:173932,e:2812637,a:64587,ns:21.8},
+ {n:'國學院大學',d:88706,e:1073519,a:31024,ns:25.5},
+ {n:'立教大学',d:72633,e:1158162,a:32798,ns:21.5},
+ {n:'明治学院大学（全体）',d:25667,e:399255,a:15897,ns:7.5,mg:1},
+ {n:'明治学院大学（事案関連語を除外）',d:16404,e:250314,a:9531,ns:23.0,mg:1},
+ {n:'成蹊大学',d:15826,e:197296,a:6249,ns:22.3},
+ {n:'武蔵大学',d:10887,e:123130,a:5451,ns:13.6},
+ {n:'成城大学',d:8175,e:147026,a:2984,ns:37.0},
+ {n:'獨協大学',d:439,e:2064,a:348,ns:-18.2,low:1}
+];
+const HM=[
+ {n:'明治学院大学',t:16404,mg:1,adm:[844,3.4],cam:[2990,8.2],res:[4345,-11.0],spt:[2981,17.4]},
+ {n:'成蹊大学',t:15826,adm:[1183,2.5],cam:[1986,30.5],res:[3625,0.3],spt:[1463,18.0]},
+ {n:'成城大学',t:8175,adm:[416,6.7],cam:[1119,51.7],res:[2026,12.3],spt:[890,29.9]},
+ {n:'武蔵大学',t:10887,adm:[665,3.6],cam:[1341,22.4],res:[3305,-3.7],spt:[2683,7.9]},
+ {n:'國學院大學',t:88706,adm:[1747,6.2],cam:[3368,32.0],res:[14418,18.1],spt:[27259,31.4]},
+ {n:'立教大学',t:72633,adm:[6715,7.1],cam:[18637,46.4],res:[20286,24.0],spt:[18979,20.8]},
+ {n:'青山学院大学',t:173932,adm:[5324,10.0],cam:[5665,21.9],res:[20205,-8.2],spt:[74121,33.2]}
+];
+
+/* ---------- popover ---------- */
+const pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','dialog');pop.hidden=true;document.body.appendChild(pop);
+let cur=null;
+function closePop(){pop.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur=null;}}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.ii');
+  if(b){e.preventDefault();if(cur===b){closePop();return;}closePop();cur=b;b.setAttribute('aria-expanded','true');
+    pop.innerHTML='<strong>'+b.dataset.h+'</strong><br>'+b.dataset.t;pop.hidden=false;
+    const r=b.getBoundingClientRect(),w=Math.min(320,innerWidth-24);pop.style.width=w+'px';
+    pop.style.left=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12)+'px';
+    let top=r.bottom+8;pop.style.top=top+'px';const ph=pop.offsetHeight;
+    if(top+ph>innerHeight-12)pop.style.top=Math.max(12,r.top-ph-8)+'px';return;}
+  if(!e.target.closest('.pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});
+addEventListener('scroll',closePop,{passive:true});
+
+/* ---------- KPIs ---------- */
+const incShare=pct(9368,TOT.docs);
+document.getElementById('kpis').innerHTML=[
+ ['言及件数',fmt(TOT.docs)+'件','90日間の合計',ii('Meltwater一般インデックスで、基本クエリ（明治学院大学／明治学院大／明治学院、附属校名・政治家プロフィール定型文を除外）に一致した文書数。日本・日本語、2026/09/25〜12/24。'),''],
+ ['エンゲージメント',fmt(TOT.eng),'いいね・コメント・共有などの合計',ii('対象文書に付いた反応（いいね・コメント・共有・引用など）の合計。リーチとは別の指標で、合算しません。'),''],
+ ['ユニーク投稿者（概数）',fmt(TOT.auth),'重複を除いた概数',ii('対象文書の投稿者を重複排除した近似値。カテゴリ別の値は合算できません。'),''],
+ ['推定リーチ（媒体）',(TOT.reach/1e8).toFixed(1)+'億','ニュース媒体の値が大きく出ます',ii('各文書のリーチ（媒体自身の推定値とアカウントのフォロワー数の大きい方）の合計。ニュースポータルの数値が大きく出るため、エンゲージメントとは分けてご覧ください。'),''],
+ ['ネットセンチメント（全体）',sgn(TOT.ns),'事案を含む',ii(NS+' 事案を含む全期間の実測値は+6.96です（母数27,704件）。'),''],
+ ['事案を除くネットセンチメント','+23.0','事案関連語を除外（n=16,404）',ii(NS+' 「明治学院大学」「明治学院大」表記で、曺国・入国拒否・竹島・祖国革新党・基調講演・入管・犯罪者・玉ねぎ・極左・招聘・呼ぶ・招く等の語を除外した件数16,404件が母数。'),''],
+ ['事案関連の言及シェア',incShare,'9,368件 ÷ 27,704件',ii('事案カテゴリ件数9,368 ÷ 言及件数27,704 × 100。エンゲージメントでは149,678 ÷ 464,637 = 32.2%。'),'warn']
+].map(a=>'<div class="kpi '+a[4]+'"><div class="l">'+a[0]+a[3]+'</div><div class="v">'+a[1]+'</div><div class="n">'+a[2]+'</div></div>').join('');
+
+/* ---------- trend chart ---------- */
+(function(){
+  const W=760,H=330,L=54,R=14,T=30,B=44,mx=11000,pw=(W-L-R)/weeks.length,bw=pw*.66;
+  const y=v=>T+(H-T-B)*(1-v/mx);
+  let s='';
+  [0,2500,5000,7500,10000].forEach(t=>{s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(y(t)+4)+'" text-anchor="end" font-size="11">'+fmt(t)+'</text>';});
+  weeks.forEach((w,i)=>{
+    const x=L+i*pw+(pw-bw)/2,non=wTot[i]-wInc[i];
+    s+='<rect x="'+x+'" y="'+y(non)+'" width="'+bw+'" height="'+(y(0)-y(non))+'" fill="var(--navy)"/>';
+    s+='<rect x="'+x+'" y="'+y(wTot[i])+'" width="'+bw+'" height="'+(y(non)-y(wTot[i]))+'" fill="var(--neg)"/>';
+    s+='<text x="'+(x+bw/2)+'" y="'+(H-B+16)+'" text-anchor="middle" font-size="11">'+w+'</text>';
+    s+='<text x="'+(x+bw/2)+'" y="'+(y(wTot[i])-5)+'" text-anchor="middle" font-size="10.5">'+fmt(wTot[i])+'</text>';
   });
-  function closeAllPops() {
-    document.querySelectorAll('.popover.open').forEach(function(el) { el.classList.remove('open'); });
-    document.querySelectorAll('.info-btn').forEach(function(b) { b.setAttribute('aria-expanded', 'false'); });
-  }
-  document.querySelectorAll('.info-btn').forEach(function(btn) {
-    btn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      var pop = document.getElementById(btn.getAttribute('data-pop'));
-      var wasOpen = pop && pop.classList.contains('open');
-      closeAllPops();
-      if (pop && !wasOpen) { pop.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
-    });
+  s+='<text x="'+(L+8*pw-14)+'" y="'+(T+14)+'" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--neg)">11/17 曺国氏の入国拒否が報じられた週：事案関連 8,822件</text>';
+  s+='<text x="'+(L+6*pw+pw/2)+'" y="'+(y(wTot[6])-20)+'" text-anchor="middle" font-size="11" style="fill:var(--gold-ink)">白金祭の週</text>';
+  s+='<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" style="fill:var(--muted)">週の開始日（月曜）</text>';
+  document.getElementById('trend').innerHTML=s;
+})();
+
+/* ---------- CEP chart + table ---------- */
+let mode='all';
+function cepRender(){
+  const ex=mode==='ex',baseD=ex?TOT.docs-9368:TOT.docs,baseE=ex?TOT.eng-149678:TOT.eng;
+  const rows=CEP.filter(c=>!(ex&&c.k==='inc'));
+  const W=760,rh=56,L=250,T=14,mxv=ex?45:40,sx=v=>(W-L-70)*v/mxv;
+  let s='';
+  rows.forEach((c,i)=>{
+    const y0=T+i*rh,d=c.docs/baseD*100,e=c.eng/baseE*100;
+    s+='<text x="'+(L-12)+'" y="'+(y0+22)+'" text-anchor="end" font-size="12.5">'+c.n+'</text>';
+    s+='<rect x="'+L+'" y="'+(y0+8)+'" width="'+sx(d)+'" height="15" fill="'+(c.risk?'var(--neg)':'var(--navy)')+'"/><text x="'+(L+sx(d)+6)+'" y="'+(y0+20)+'" font-size="12">'+d.toFixed(1)+'%（'+fmt(c.docs)+'件）</text>';
+    s+='<rect x="'+L+'" y="'+(y0+27)+'" width="'+sx(e)+'" height="15" fill="var(--gold)"/><text x="'+(L+sx(e)+6)+'" y="'+(y0+39)+'" font-size="12">'+e.toFixed(1)+'%（'+fmt(c.eng)+'）</text>';
   });
-  document.querySelectorAll('.pop-close').forEach(function(btn) {
-    btn.addEventListener('click', function(e) { e.stopPropagation(); closeAllPops(); });
+  s+='<line x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(T+rows.length*rh)+'" stroke="var(--line)"/>';
+  const cs=document.getElementById('cepchart');cs.setAttribute('viewBox','0 0 760 '+(T+rows.length*rh+8));cs.innerHTML=s;
+  const head='<thead><tr><th>会話カテゴリ</th><th>言及件数</th><th>SOV'+ii('SOV＝カテゴリの言及件数 ÷ '+(ex?'事案を除く言及件数18,336（27,704−9,368）':'言及件数27,704')+' × 100。')+'</th><th>エンゲージメント</th><th>エンゲージメント比'+ii('カテゴリのエンゲージメント ÷ '+(ex?'事案を除く314,959（464,637−149,678）':'464,637')+' × 100。')+'</th><th>ネットセンチメント'+ii(NS)+'</th><th>ニュース比率'+ii('ニュース＝news-online＋news-print＋broadcast-tv の件数 ÷ カテゴリ件数 × 100。')+'</th></tr></thead>';
+  const body=rows.map(c=>'<tr><td>'+c.n+'</td><td>'+fmt(c.docs)+'</td><td>'+(c.docs/baseD*100).toFixed(1)+'%</td><td>'+fmt(c.eng)+'</td><td>'+(c.eng/baseE*100).toFixed(1)+'%</td><td class="'+(c.ns==null?'':c.ns<0?'neg':'pos')+'">'+(c.ns==null?'—':sgn(c.ns))+'</td><td>'+(c.news==null?'—':pct(c.news,c.docs))+'</td></tr>').join('');
+  document.getElementById('ceptable').innerHTML=head+'<tbody>'+body+'</tbody>';
+}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cepRender();}));
+cepRender();
+
+/* ---------- peers ---------- */
+(function(){
+  const W=760,H=400,L=56,R=24,T=24,B=48,lx=v=>Math.log10(v),x0=lx(300),x1=lx(300000),ymin=-30,ymax=45;
+  const X=v=>L+(W-L-R)*(lx(v)-x0)/(x1-x0),Y=v=>T+(H-T-B)*(1-(v-ymin)/(ymax-ymin));
+  let s='';
+  [-20,0,20,40].forEach(t=>{s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="'+(t===0?'var(--muted)':'var(--line)')+'"/><text x="'+(L-8)+'" y="'+(Y(t)+4)+'" text-anchor="end" font-size="11">'+(t>0?'+':'')+t+'</text>';});
+  [1000,10000,100000].forEach(t=>{s+='<line y1="'+T+'" y2="'+(H-B)+'" x1="'+X(t)+'" x2="'+X(t)+'" stroke="var(--line)"/><text x="'+X(t)+'" y="'+(H-B+18)+'" text-anchor="middle" font-size="11">'+fmt(t)+'</text>';});
+  s+='<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" style="fill:var(--muted)">言及件数（対数目盛）</text>';
+  s+='<text transform="translate(14,'+(H/2)+') rotate(-90)" text-anchor="middle" font-size="11" style="fill:var(--muted)">ネットセンチメント</text>';
+  const a=PEERS[3],b=PEERS[4];
+  s+='<line x1="'+X(a.d)+'" y1="'+Y(a.ns)+'" x2="'+X(b.d)+'" y2="'+Y(b.ns)+'" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5 4"/>';
+  PEERS.forEach(p=>{
+    const r=Math.max(5,Math.sqrt(p.e)/22),cx=X(p.d),cy=Y(p.ns);
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(p.mg?'var(--gold)':'var(--navy)')+'" fill-opacity="'+(p.mg?.9:.55)+'" stroke="'+(p.mg?'var(--gold-ink)':'var(--navy)')+'"/>';
+    const lab=p.mg?(p===a?'明学（全体）':'明学（事案除外）'):p.n.replace('大学','');
+    const dy=(p===a)?r+14:(-r-5);
+    s+='<text x="'+cx+'" y="'+(cy+dy)+'" text-anchor="middle" font-size="11.5" '+(p.mg?'font-weight="700"':'')+'>'+lab+'</text>';
   });
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('.popover') && !e.target.closest('.info-btn')) closeAllPops();
+  document.getElementById('scatter').innerHTML=s;
+  const head='<thead><tr><th>大学</th><th>言及件数</th><th>エンゲージメント</th><th>1件あたり'+ii('エンゲージメント ÷ 言及件数。小数点第1位で四捨五入。')+'</th><th>ネットセンチメント'+ii(NS)+'</th><th>投稿者（概数）</th></tr></thead>';
+  const body=PEERS.map(p=>'<tr><td>'+p.n+(p.low?'<small>総量が少なく参考値です</small>':'')+'</td><td>'+fmt(p.d)+'</td><td>'+fmt(p.e)+'</td><td>'+(p.e/p.d).toFixed(1)+'</td><td class="'+(p.ns<0?'neg':'pos')+'">'+sgn(p.ns)+'</td><td>'+fmt(p.a)+'</td></tr>').join('');
+  document.getElementById('peertable').innerHTML=head+'<tbody>'+body+'</tbody>';
+  const cols=[['adm','入試・受験'],['cam','キャンパス・学園祭'],['res','研究・国際・社会連携'],['spt','スポーツ・卒業生・就職']];
+  const h2='<thead><tr><th>大学（総言及）</th>'+cols.map(c=>'<th>'+c[1]+ii('各大学の「'+c[1]+'」該当件数 ÷ その大学の総言及件数 × 100。下段は同条件のネットセンチメント。セルの色は、青＝ポジティブ寄り、赤＝ネガティブ寄りを表します。明治学院大学は事案関連の主要語を除外しています。','比率とネットの見方')+'</th>').join('')+'</tr></thead>';
+  const b2=HM.map(r=>'<tr><td>'+r.n+'<small>'+fmt(r.t)+'件'+(r.mg?'（事案関連語を除外）':'')+'</small></td>'+cols.map(c=>{
+    const v=r[c[0]],share=v[0]/r.t*100,n=v[1],al=Math.min(Math.abs(n)/60,1)*.55;
+    return '<td class="hm" style="--c:'+(n<0?'var(--neg)':'var(--navy)')+';--a:'+al.toFixed(2)+'">'+share.toFixed(1)+'%<small>'+sgn(n)+'（'+fmt(v[0])+'件）</small></td>';}).join('')+'</tr>').join('');
+  document.getElementById('heat').innerHTML=h2+'<tbody>'+b2+'</tbody>';
+})();
+
+/* ---------- gap ---------- */
+(function(){
+  const rows=CEP.filter(c=>c.news!=null);
+  const W=760,L=250,rh=46,T=8,bw=W-L-20;
+  let s='';
+  rows.forEach((c,i)=>{
+    const y=T+i*rh,n=c.news/c.docs,x=c.x/c.docs,o=Math.max(0,1-n-x);
+    s+='<text x="'+(L-12)+'" y="'+(y+22)+'" text-anchor="end" font-size="12.5">'+c.n+'</text>';
+    let cx=L;
+    [[n,'var(--gold)',(n*100).toFixed(1)+'%'],[x,'var(--navy)',(x*100).toFixed(1)+'%'],[o,'var(--line)','']].forEach(p=>{
+      s+='<rect x="'+cx+'" y="'+(y+8)+'" width="'+(bw*p[0])+'" height="22" fill="'+p[1]+'"/>';
+      if(p[0]>.07)s+='<text x="'+(cx+bw*p[0]/2)+'" y="'+(y+24)+'" text-anchor="middle" font-size="11.5" style="fill:'+(p[1]==='var(--gold)'?'#1a1405':p[1]==='var(--navy)'?'var(--paper)':'var(--text)')+'">'+p[2]+'</text>';
+      cx+=bw*p[0];});
   });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAllPops(); });
-  document.querySelectorAll('.ev-toggle').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var el = document.getElementById(btn.getAttribute('data-drawer'));
-      if (!el) return;
-      var open = el.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
-  document.querySelectorAll('.chart-box').forEach(function(box) {
-    var tip = box.querySelector('.chart-tip');
-    var svg = box.querySelector('svg');
-    if (!tip || !svg) return;
-    svg.querySelectorAll('.pt').forEach(function(pt) {
-      function show() {
-        var rect = pt.getBoundingClientRect();
-        var brect = box.getBoundingClientRect();
-        tip.textContent = pt.getAttribute('data-label') + '：' + pt.getAttribute('data-val');
-        tip.style.left = (rect.left - brect.left + rect.width / 2) + 'px';
-        tip.style.top = (rect.top - brect.top) + 'px';
-        tip.style.opacity = '1';
-      }
-      pt.addEventListener('mouseenter', show);
-      pt.addEventListener('click', show);
-      pt.addEventListener('mouseleave', function() { tip.style.opacity = '0'; });
-    });
-  });
-  document.querySelectorAll('.copy-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var txt = btn.getAttribute('data-copy') || '';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          var orig = btn.textContent;
-          btn.textContent = 'コピーしました ✓';
-          setTimeout(function() { btn.textContent = orig; }, 1500);
-        });
-      }
-    });
-  });
+  const g=document.getElementById('gapchart');g.setAttribute('viewBox','0 0 760 '+(T+rows.length*rh+6));g.innerHTML=s;
+  const head='<thead><tr><th>会話カテゴリ</th><th>ニュース・放送</th><th>X</th><th>ニュース比率</th><th>X比率'+ii('X＝twitterの件数 ÷ カテゴリ件数 × 100。')+'</th></tr></thead>';
+  document.getElementById('gaptable').innerHTML=head+'<tbody>'+rows.map(c=>'<tr><td>'+c.n+'</td><td>'+fmt(c.news)+'</td><td>'+fmt(c.x)+'</td><td>'+pct(c.news,c.docs)+'</td><td>'+pct(c.x,c.docs)+'</td></tr>').join('')+'</tbody>';
+})();
+
+/* ---------- cards ---------- */
+const CARDS=[
+ {c:'inc',risk:1,t:'ニュース',d:'2026/11/17',src:'日本経済新聞',h:'日本政府、韓国の曺国元法相を入国拒否 2年半前に竹島上陸',s:'入国拒否を伝える主要経済紙の報道です。',m:[['媒体推定リーチ','21,439,290']],u:'https://www.nikkei.com/article/DGXZQOGM176QL0X11C26A1000000/'},
+ {c:'inc',risk:1,t:'ニュース',d:'2026/11/17',src:'中央日報 日本語版',h:'祖国革新党の曺国前代表、日本で入国拒否…「日本政府は謝罪せよ」',s:'韓国側の主張を伝える報道です。',m:[['媒体推定リーチ','1,254,862']],u:'https://japanese.joins.com/JArticle/357783?sectcode=A10&servcode=A00'},
+ {c:'inc',risk:1,t:'X',d:'2026/11/17',src:'産経ニュース（公式）',h:'竹島上陸の韓国野党前代表、日本に入国拒否され謝罪要求',s:'明治学院大などが共催するセミナーで基調講演する予定だったと記しています。多くの引用投稿が、この投稿を引用しています。',m:[['エンゲージメント','11,190'],['推定リーチ','880,726']],u:'https://x.com/Sankei_news/status/2122624548646551893'},
+ {c:'inc',risk:1,t:'X',d:'2026/11/18',src:'一般ユーザー（著名アカウント）',h:'入国拒否を支持する引用投稿',s:'事案関連で最もエンゲージメントが大きかった投稿です。',m:[['エンゲージメント','36,079'],['推定リーチ','873,163']],u:'https://x.com/kitamuraharuo/status/2122893466611130872'},
+ {c:'inc',risk:1,t:'X',d:'2026/11/18',src:'一般ユーザー',h:'大学の招聘判断を批判する引用投稿',s:'論点が「入管判断」から「大学の判断」へ広がった例です。',m:[['エンゲージメント','10,796'],['推定リーチ','308,857']],u:'https://x.com/smith796000/status/2122839310022136249'},
+ {c:'inc',risk:1,t:'X',d:'2026/10/30',src:'ニコニコニュース（公式）',h:'同志社国際高の会見で、船長の経歴として明学のチャプレン歴に言及',s:'第三者の事案の会見で、大学名が経歴として言及された投稿です。',m:[['エンゲージメント','2,812'],['推定リーチ','233,110']],u:'https://x.com/nico_nico_news/status/2116081041161228324'},
+ {c:'inc',risk:1,t:'X',d:'2026/10/20',src:'一般ユーザー',h:'ゼミ運営に関する未検証の風評を引用拡散',s:'真偽は本分析の対象外です。入試期の検索想起に影響し得るため、風評モニタリングの対象としています。',m:[['エンゲージメント','11,284'],['閲覧数','992,140']],u:'https://x.com/Ruri_2028/status/2112390800961372597'},
+ {c:'cam',t:'X',d:'2026/11/3',src:'一般ユーザー',h:'大学で在学生と再会した喜びの投稿',s:'来訪した著名人が、子役出身の在学生との再会を喜ぶ内容です。語に頼らず広がった話題で、日常SOVの「その他」に含まれます。',m:[['エンゲージメント','24,878'],['推定リーチ','159,895']],u:'https://x.com/kensuke_mr6/status/2117550039958761736'},
+ {c:'cam',t:'Instagram',d:'2026/11/6',src:'一般ユーザー',h:'白金祭「Meiji Gakuin Contest 2026」のトークショー出演報告',s:'学生が作る温かい空間への感謝が述べられています。',m:[['エンゲージメント','16,680'],['推定リーチ','1,300,608']],u:'https://www.instagram.com/p/DfZgVj-k5wK/'},
+ {c:'cam',t:'Instagram',d:'2026/11/27',src:'mguniv（公式）',h:'2026年度クリスマスツリー点灯式のリール',s:'白金・横浜キャンパスそれぞれのツリーの雰囲気を紹介しています。',m:[['エンゲージメント','959']],u:'https://www.instagram.com/reel/DgOt_UkRev9/'},
+ {c:'cam',t:'Instagram',d:'2026/12/10',src:'mguniv（公式）',h:'白金キャンパス本館に3種類の校舎サインが完成',s:'夜にはライトアップされる新しい校舎サインの紹介です。',m:[['エンゲージメント','1,097']],u:'https://www.instagram.com/p/DgwPuScGz8R/'},
+ {c:'spt',t:'Instagram',d:'2026/12/13',src:'関東学連（公式）',h:'第103回箱根駅伝：関東学生連合の選手を紹介',s:'明治学院大学の4年生選手がエントリーメンバーに含まれています。',m:[['エンゲージメント','7,811'],['推定リーチ','10,400']],u:'https://www.instagram.com/p/Dg2iXnUAf4Z/'},
+ {c:'spt',t:'ニュース',d:'2026/10/18',src:'Yahoo!ニュース（エキスパート）',h:'箱根駅伝予選会、来年は15校が通過！ 新たな「5枠」をつかむ大学は？',s:'21位の明治学院大学は、中村匠吾監督のもとで改革が進み、上位10人中9人が残るとして、追加枠の有力候補に挙げられています。',m:[['媒体推定リーチ（ポータル）','125,527,061']],u:'https://news.yahoo.co.jp/expert/articles/931445bbccd24ac5f26a41ea3bbcee464afb9860'},
+ {c:'spt',t:'Instagram',d:'2026/10/1',src:'一般ユーザー',h:'中村匠吾監督の練習に参加した体験の紹介',s:'監督就任後のチームの雰囲気を紹介する動画の告知です。',m:[['エンゲージメント','1,603'],['推定リーチ','301,362']],u:'https://www.instagram.com/p/Dd8jb1jEmCW/'},
+ {c:'spt',t:'ニュース（PR配信）',d:'2026/12/18',src:'@Press（Dow Jones配信）',h:'箱根駅伝への挑戦をテーマに特別講座を開講（2027年1月29日・無料）',s:'中村匠吾監督らが登壇するプラチナカレッジ特別講座の案内です。リンク先はリリース記載の公式ページです。',m:[['媒体推定リーチ','1,893,264']],u:'https://www.meijigakuin.ac.jp/about/activities/regionalalliances/platinum_college/index.html',img:'https://www.atpress.ne.jp/releases/658106/LL_img_658106_1.jpg'},
+ {c:'res',t:'ニュース（PR配信）',d:'2026/10/22',src:'@Press（Dow Jones配信）',h:'第7回「明治学院大学ボランティア大賞」を11/7に開催',s:'教育理念「Do for Others」を体現する学生の活動を表彰します。リンク先はリリース記載の公式ページです。',m:[['媒体推定リーチ','1,818,533']],u:'https://www.meijigakuin.ac.jp/volunteer_activities/about/',img:'https://www.atpress.ne.jp/releases/642337/LL_img_642337_1.jpg'},
+ {c:'res',t:'ニュース',d:'2026/9/29',src:'Yahoo!ニュース（逗子葉山経済新聞）',h:'逗子市、フェアトレードタウン認定10周年で記念フォーラム',s:'ユースフォーラムに明治学院大学の学生が登壇し、国際協力と学生間の連携を語りました。',m:[['媒体推定リーチ（ポータル）','129,518,229']],u:'https://news.yahoo.co.jp/articles/7ec4950ba5123e9998ad1041342aa9cc9fd65a57'},
+ {c:'adm',t:'X',d:'2026/11/9',src:'一般ユーザー',h:'大学群の序列の呼び方が崩れているという投稿',s:'東洋大学が成蹊・國學院・明治学院を抜いてGMARCHに並ぶとし、成成明学の括りが崩れたと論じています。',m:[['エンゲージメント','2,362'],['閲覧数','1,160,896']],u:'https://x.com/home33/status/2119584158850896279'},
+ {c:'adm',t:'X',d:'2026/12/6',src:'一般ユーザー',h:'成成明学獨國武の合格者数が最多の高校を一覧化',s:'明治学院大学は山手学院が最多とする集計で、偏差値65前後の高校が中心とされています。',m:[['エンゲージメント','689'],['推定リーチ','124,414']],u:'https://x.com/jyusouken_jp/status/2129504690442485901'},
+ {c:'adm',t:'ニュース',d:'2026/9/25',src:'Yahoo!ニュース（京都新聞主催イベント）',h:'「大学進学フェスタ」9月27日に京都で開催、62校が参加',s:'明治学院大学は資料参加校として掲載されています。',m:[['媒体推定リーチ（ポータル）','129,518,229']],u:'https://news.yahoo.co.jp/articles/d83a0bbc3cf3ec08efdc5100946449c3c2f45077'}
+];
+const LAB={all:'すべて',inc:'事案・リスク',cam:'キャンパス',spt:'スポーツ・卒業生',res:'研究・社会連携',adm:'入試・受験'};
+let flt='all';
+function cardsRender(){
+  document.getElementById('chips').innerHTML=Object.keys(LAB).map(k=>'<button type="button" class="chip" data-f="'+k+'" aria-pressed="'+(flt===k)+'">'+LAB[k]+'</button>').join('');
+  document.getElementById('cardgrid').innerHTML=CARDS.filter(x=>flt==='all'||x.c===flt).map(x=>
+    '<article class="card'+(x.risk?' riskc':'')+'">'+(x.img?'<img class="th" src="'+x.img+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'')+
+    '<div class="bd"><div class="meta"><span class="tag">'+x.t+'</span>'+x.d+'　'+x.src+'</div><h4>'+x.h+'</h4><p>'+x.s+'</p>'+
+    '<div class="m">'+x.m.map(m=>m[0]+'：<b>'+m[1]+'</b>').join('　')+'</div></div>'+
+    '<a class="go" href="'+x.u+'" target="_blank" rel="noopener">元の記事・投稿を開く</a></article>').join('');
+  document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{flt=b.dataset.f;cardsRender();}));
+}
+cardsRender();
+
+/* ---------- copy ---------- */
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.p).textContent;
+  const done=()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent='コピー',1800);};
+  try{navigator.clipboard.writeText(t).then(done,()=>{b.textContent='選択してコピーしてください';});}catch(e){b.textContent='選択してコピーしてください';}
+}));
+
+/* ---------- tabs (hash routing) ---------- */
+const ids=['summary','cep','peers','gap','cards','q1','method'];
+function show(){
+  let id=(location.hash||'').replace('#','');if(!ids.includes(id))id='summary';
+  ids.forEach(i=>document.getElementById(i).classList.toggle('on',i===id));
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id?'true':'false'));
+  closePop();window.scrollTo({top:0});
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.t;}));
+addEventListener('hashchange',show);show();
 })();
 </script>
 </body>

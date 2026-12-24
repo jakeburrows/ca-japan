@@ -2,615 +2,987 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>株式会社ユーキャン | メディア＆ソーシャル動向レポート（Meltwater MCP）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>株式会社ユーキャン｜Meltwater MCP メディア・SNSインテリジェンスレポート</title>
 <style>
 :root {
-  --brand: #0068B7;
-  --brand-deep: #0A2E52;
-  --accent: #F08200;
-  --soft: #EEF6FC;
-  --tint: #D5EAF9;
-  --ink: #0F172A;
+  --primary: #005BAC;
+  --secondary: #0095D9;
+  --accent: #F39800;
+  --soft: #f0f9ff;
+  --ink: #0f172a;
   --muted: #475569;
-  --line: #E2E8F0;
-  --bg: #F8FAFC;
-  --card: #FFFFFF;
-  --pos: #15803D;
-  --pos-bg: #DCFCE7;
-  --neu: #475569;
-  --neu-bg: #F1F5F9;
-  --neg: #B91C1C;
-  --neg-bg: #FEE2E2;
+  --line: #e2e8f0;
+  --bg: #f8fafc;
+  --card: #ffffff;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; }
 body {
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
   color: var(--ink);
+  background: var(--bg);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 .topbar {
-  background: #FFFFFF;
+  background: #ffffff;
   border-bottom: 1px solid var(--line);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   position: sticky;
   top: 0;
   z-index: 50;
-  backdrop-filter: blur(8px);
 }
-.topbar-in {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 64px;
-  gap: 12px;
-  padding: 10px 0;
-}
-.co-brand { display: flex; align-items: center; gap: 12px; }
-.co-dot {
-  width: 12px; height: 34px; border-radius: 6px;
-  background: linear-gradient(180deg, var(--brand), var(--accent));
-  flex-shrink: 0;
-}
-.co-ja { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
-.co-en { font-size: 11.5px; color: var(--muted); font-weight: 500; }
-.top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.sample-badge {
-  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-  background: var(--soft); color: var(--brand); border: 1px solid var(--tint);
-}
-.mw-mark {
-  font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: #111827;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.mw-mark::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%; background: #28BBBB; display: inline-block;
-}
+.brand-mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15.5px; color: var(--primary); }
+.brand-swatch { width: 14px; height: 14px; border-radius: 4px; background: var(--primary); border: 2px solid var(--accent); display: inline-block; flex-shrink: 0; }
+.top-right { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.sample-badge { background: #fef3c7; color: #92400e; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid #fde68a; }
+.mw-mark { font-weight: 800; color: #0b2545; letter-spacing: 0.04em; font-size: 13px; }
 .hero {
-  background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand) 68%, var(--accent) 140%);
-  color: #FFFFFF;
-  padding: 34px 0 38px;
+  background: linear-gradient(125deg, #003F7D 0%, #005BAC 58%, #0095D9 100%);
+  color: #ffffff;
+  padding: 36px 24px 30px;
 }
-.hero-meta {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px;
-}
-.hero-pill {
-  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
-  padding: 3px 10px; border-radius: 999px; color: #FFFFFF; font-weight: 600;
-}
-.hero h1 {
-  font-size: clamp(22px, 3.2vw, 31px); font-weight: 800; line-height: 1.3; margin-bottom: 10px; letter-spacing: -0.02em;
-}
-.hero-sub {
-  font-size: 14.5px; color: rgba(255,255,255,0.9); max-width: 780px;
-}
-.kpi-section { margin-top: -22px; position: relative; z-index: 10; }
-.section-eyebrow {
-  font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--brand);
-  text-transform: uppercase; margin-bottom: 10px;
-}
-.kpi-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-}
-.kpi-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 18px 18px 16px; box-shadow: 0 6px 20px rgba(15,23,42,0.05);
-  position: relative;
-}
-.kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
-.kpi-label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-.info-btn {
-  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line);
-  background: var(--soft); color: var(--brand); font-size: 12px; font-weight: 800;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  transition: all 0.15s ease; flex-shrink: 0;
-}
-.info-btn:hover, .info-btn[aria-expanded="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
-.kpi-val { font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; }
-.kpi-val small { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 3px; }
-.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
-.popover {
-  display: none; position: absolute; left: 12px; right: 12px; top: 44px; z-index: 40;
-  background: #0F172A; color: #F8FAFC; border-radius: 10px; padding: 12px 13px;
-  font-size: 11.8px; line-height: 1.55; box-shadow: 0 12px 28px rgba(15,23,42,0.28);
-}
-.popover.open { display: block; }
-.popover strong { color: #7DD3FC; display: block; margin-bottom: 3px; }
-.pop-close {
-  position: absolute; top: 6px; right: 8px; background: none; border: none;
-  color: #94A3B8; font-size: 14px; cursor: pointer;
-}
-.tabs-wrap { margin-top: 26px; }
-.tab-bar {
-  display: flex; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 0; overflow-x: auto;
-}
+.wrap { max-width: 1120px; margin: 0 auto; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px; }
+.hero-pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.30); padding: 4px 11px; border-radius: 999px; font-weight: 600; }
+.hero h1 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 31px); line-height: 1.32; font-weight: 800; }
+.hero p { margin: 0; opacity: 0.94; font-size: 14.5px; max-width: 860px; }
+.scope-banner { margin-top: 14px; background: rgba(255,255,255,0.16); border-left: 3px solid var(--accent); padding: 8px 12px; font-size: 12.5px; border-radius: 0 6px 6px 0; }
+.tabs { background: #fff; border-bottom: 1px solid var(--line); padding: 0 24px; overflow-x: auto; }
+.tabs-inner { max-width: 1120px; margin: 0 auto; display: flex; gap: 4px; }
 .tab-btn {
-  appearance: none; border: none; background: transparent; cursor: pointer;
-  padding: 12px 18px; font-size: 14px; font-weight: 700; color: var(--muted);
-  border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
+  appearance: none; border: none; background: transparent; padding: 14px 16px;
+  font-size: 13.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+  border-bottom: 3px solid transparent; white-space: nowrap; font-family: inherit;
   transition: color 0.15s, border-color 0.15s;
 }
-.tab-btn:hover { color: var(--ink); }
-.tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); }
-.tab-panel { display: none; padding: 24px 0 40px; }
+.tab-btn:hover { color: var(--primary); }
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+main { padding: 26px 24px 56px; }
+.tab-panel { display: none; }
 .tab-panel.active { display: block; }
-.grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
+.section-head { margin-bottom: 18px; }
+.section-head h2 { margin: 0 0 6px; font-size: 20px; font-weight: 800; color: var(--ink); }
+.section-head p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.kpi-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+  box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+}
+.kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.kpi-val { font-size: 28px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+.kpi-unit { font-size: 14px; font-weight: 700; margin-left: 3px; color: var(--muted); }
+.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.info-btn {
+  appearance: none; border: 1px solid #cbd5e1; background: #f8fafc; color: var(--primary);
+  width: 20px; height: 20px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  vertical-align: middle; flex-shrink: 0; font-family: inherit;
+}
+.info-btn:hover { background: var(--soft); border-color: var(--primary); }
 .card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 20px 22px; box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.03);
 }
-.card + .card { margin-top: 18px; }
-.card-title {
-  font-size: 15.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+.card h3 { margin: 0 0 12px; font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.pill-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--soft); color: var(--primary); }
+.body-p { margin: 0; font-size: 13.5px; color: #334155; }
+.metric-hint { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12px; font-weight: 700; color: var(--secondary); }
+.chart-box { position: relative; width: 100%; overflow-x: auto; }
+.chart-svg { width: 100%; height: auto; display: block; min-width: 480px; }
+.pt-dot { cursor: pointer; transition: opacity 0.15s; }
+.pt-dot:hover { opacity: 1; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.25)); }
+.sent-bar { display: flex; height: 22px; border-radius: 999px; overflow: hidden; background: #e2e8f0; margin: 10px 0 12px; }
+.sent-pos { background: #10b981; }
+.sent-neu { background: #94a3b8; }
+.sent-neg { background: #ef4444; }
+.sent-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); }
+.sent-legend i, .split-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+.cep-row { margin-bottom: 14px; }
+.cep-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13.5px; margin-bottom: 5px; }
+.cep-name { font-weight: 700; color: var(--ink); }
+.cep-nums { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.cep-track { height: 14px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
+.cep-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+.cep-meta { display: flex; gap: 12px; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.split-bar { display: flex; height: 34px; border-radius: 10px; overflow: hidden; background: #e2e8f0; margin-bottom: 12px; }
+.split-seg { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12.5px; font-weight: 700; white-space: nowrap; padding: 0 8px; }
+.split-legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--muted); }
+.callout { background: var(--soft); border-left: 4px solid var(--primary); padding: 14px 16px; border-radius: 0 10px 10px 0; }
+.accent-callout { background: #fffbeb; border-left-color: var(--accent); }
+.callout-tag { font-size: 11.5px; font-weight: 800; color: var(--primary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.03em; }
+.accent-callout .callout-tag { color: #92400e; }
+.callout p { margin: 0; font-size: 13.5px; color: #1e293b; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.filter-btn {
+  appearance: none; border: 1px solid var(--line); background: #fff; color: var(--muted);
+  padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
 }
-.card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
-.chart-box { position: relative; }
-.trend-svg { width: 100%; height: auto; display: block; }
-.chart-tip {
-  position: absolute; pointer-events: none; background: #0F172A; color: #fff;
-  font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 6px;
-  opacity: 0; transition: opacity 0.12s; transform: translate(-50%, -120%); white-space: nowrap;
-}
-.sent-bar {
-  display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 10px 0 10px;
-}
-.sent-pos { background: #16A34A; }
-.sent-neu { background: #94A3B8; }
-.sent-neg { background: #DC2626; }
-.sent-legend {
-  display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted);
-}
-.sent-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.bar-row { margin-bottom: 11px; }
-.bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; gap: 8px; }
-.bar-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bar-val { font-weight: 700; color: var(--muted); flex-shrink: 0; }
-.bar-track { height: 8px; background: #F1F5F9; border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; background: var(--brand); border-radius: 999px; }
-.bar-fill.accent { background: var(--accent); }
-.takeaways { list-style: none; display: grid; gap: 10px; margin-top: 8px; }
-.takeaways li {
-  background: var(--soft); border-left: 4px solid var(--brand);
-  padding: 11px 14px; border-radius: 0 10px 10px 0; font-size: 13.5px; color: var(--ink);
-}
-.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-.chip {
-  background: var(--soft); color: var(--brand-deep); border: 1px solid var(--tint);
-  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-}
-.chip small { opacity: 0.72; margin-left: 3px; }
-.ev-toggle {
-  margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
-  background: var(--brand); color: #FFFFFF; border: none; border-radius: 10px;
-  padding: 10px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-  transition: opacity 0.15s;
-}
-.ev-toggle:hover { opacity: 0.92; }
-.ev-drawer { display: none; margin-top: 16px; }
-.ev-drawer.open { display: block; }
-.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
 .ev-card {
-  border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; background: #FFFFFF;
-  display: flex; flex-direction: column; gap: 7px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  display: flex; flex-direction: column; transition: transform 0.15s, box-shadow 0.15s;
 }
-.ev-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
-.ev-src { font-weight: 700; color: var(--brand); }
-.ev-date { color: var(--muted); }
-.pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: auto; }
-.pill.pos { background: var(--pos-bg); color: var(--pos); }
-.pill.neu { background: var(--neu-bg); color: var(--neu); }
-.pill.neg { background: var(--neg-bg); color: var(--neg); }
-.ev-title { font-size: 13.5px; font-weight: 700; line-height: 1.45; color: var(--ink); }
-.ev-excerpt { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
-.ev-link { font-size: 12px; font-weight: 700; color: var(--brand); text-decoration: none; margin-top: auto; }
+.ev-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(15,23,42,0.07); }
+.ev-thumb { width: 100%; height: 170px; object-fit: cover; background: #f1f5f9; display: block; border-bottom: 1px solid var(--line); }
+.ev-body { padding: 14px 16px; display: flex; flex-direction: column; flex: 1; }
+.ev-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+.ev-kind { font-weight: 800; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
+.kind-news { background: #e0f2fe; color: #0369a1; }
+.kind-soc { background: #f3e8ff; color: #7e22ce; }
+.ev-sent { font-weight: 700; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; }
+.badge-pos { background: #dcfce7; color: #15803d; }
+.badge-neu { background: #f1f5f9; color: #475569; }
+.badge-neg { background: #fee2e2; color: #b91c1c; }
+.ev-title { margin: 0 0 8px; font-size: 14px; font-weight: 800; line-height: 1.45; }
+.ev-title a { color: var(--ink); text-decoration: none; }
+.ev-title a:hover { color: var(--primary); text-decoration: underline; }
+.ev-snippet { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); flex: 1; }
+.ev-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; }
+.ev-metric { color: var(--muted); font-weight: 600; }
+.ev-link { color: var(--primary); font-weight: 800; text-decoration: none; }
 .ev-link:hover { text-decoration: underline; }
-.mcp-grid { display: grid; gap: 12px; margin-top: 10px; }
-.mcp-card {
-  display: flex; gap: 14px; align-items: flex-start;
-  background: var(--soft); border: 1px solid var(--tint); border-radius: 12px; padding: 15px 16px;
-}
-.mcp-num {
-  width: 34px; height: 34px; border-radius: 10px; background: var(--brand); color: #fff;
-  font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.mcp-body { flex: 1; }
-.mcp-q { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.action-card { border-left: 4px solid var(--primary); }
+.action-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.prompt-box { background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 14px 16px; font-size: 13px; position: relative; margin-top: 8px; }
+.prompt-text { white-space: pre-wrap; margin: 0 0 10px; font-family: inherit; }
 .copy-btn {
-  background: #FFFFFF; color: var(--brand); border: 1px solid var(--brand);
-  border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+  appearance: none; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff;
+  padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
 }
-.copy-btn:hover { background: var(--brand); color: #FFFFFF; }
-.watch-list { padding-left: 20px; display: grid; gap: 8px; font-size: 13.8px; color: var(--ink); margin-top: 8px; }
-.method-box {
-  background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
-  font-size: 12.5px; color: var(--muted); margin-top: 14px;
-}
-.method-box code {
-  display: block; margin-top: 6px; padding: 8px 10px; background: #FFFFFF;
-  border: 1px solid var(--line); border-radius: 8px; color: var(--ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; word-break: break-all;
-}
+.copy-btn:hover { background: rgba(255,255,255,0.22); }
+.kp-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.kp-chip { background: var(--soft); color: var(--primary); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 footer {
-  border-top: 1px solid var(--line); background: #FFFFFF; padding: 20px 0;
-  font-size: 12px; color: var(--muted);
+  background: #ffffff; border-top: 1px solid var(--line); padding: 28px 24px 40px; font-size: 12.5px; color: var(--muted);
 }
-.foot-in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 860px) {
-  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  .grid-2 { grid-template-columns: 1fr; }
+.footer-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+footer h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--ink); }
+footer ul { margin: 0; padding-left: 18px; }
+footer li { margin-bottom: 4px; }
+.popover {
+  position: fixed; z-index: 200; max-width: 340px; background: #0f172a; color: #f8fafc;
+  padding: 12px 14px; border-radius: 10px; font-size: 12.5px; line-height: 1.55;
+  box-shadow: 0 12px 30px rgba(15,23,42,0.28); display: none;
 }
-@media (max-width: 520px) {
-  .kpi-grid { grid-template-columns: 1fr; }
-  .topbar-in { flex-direction: column; align-items: flex-start; }
+.popover.show { display: block; }
+.chart-tip {
+  position: fixed; z-index: 180; pointer-events: none; background: #0f172a; color: #fff;
+  padding: 7px 11px; border-radius: 7px; font-size: 12px; font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22); display: none; max-width: 320px;
 }
-</style>
-<style>
-  .hero-pill-dept { background: rgba(255,255,255,0.24); font-weight: 800; }
-  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
-  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
-  .dept-name { font-size: 0.9rem; font-weight: 800; color: var(--brand-deep); margin-bottom: 6px; }
-  .dept-text { margin: 0; font-size: 13px; color: #334155; line-height: 1.65; }
-  .dept-tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--brand-deep); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 8px; }
-  .note-small { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
-  .chip-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-  @media (max-width: 860px) { .dept-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .topbar { padding: 10px 14px; }
+  .hero { padding: 26px 14px 22px; }
+  main { padding: 18px 14px 44px; }
+  .tabs { padding: 0 10px; }
+  .tab-btn { padding: 12px 12px; font-size: 12.5px; }
+}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="wrap topbar-in">
-    <div class="co-brand">
-      <div class="co-dot"></div>
-      <div>
-        <div class="co-ja">株式会社ユーキャン</div>
-        <div class="co-en">U-CAN, Inc.</div>
-      </div>
-    </div>
-    <div class="top-right">
-      <span class="sample-badge">サンプル</span>
-      <span class="mw-mark">Meltwater</span>
-    </div>
+  <div class="brand-mark">
+    <span class="brand-swatch"></span>
+    <span>株式会社ユーキャン</span>
+  </div>
+  <div class="top-right">
+    <span class="sample-badge">サンプル</span>
+    <span class="mw-mark">Meltwater</span>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap">
     <div class="hero-meta">
-      <span class="hero-pill hero-pill-dept">通信教育・生涯学習・資格｜マーケティング・講座企画／広報・PR／受講サポート・お客様相談部門向け</span>
-      <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（90日間）</span>
-      <span class="hero-pill">対象市場：日本市場（JP）</span>
+      <span class="hero-pill">通信教育・生涯学習・リスキリング</span>
+      <span class="hero-pill">想定部門：マーケティング部・広報部</span>
+      <span class="hero-pill">対象期間：2026/09/26〜2026/12/24（直近90日間）</span>
     </div>
-    <h1>株式会社ユーキャン様<br>直近90日間 メディア・SNS動向インサイト</h1>
-    <p class="hero-sub">Meltwaterのリアルタイムデータ（MCP連携）をもとに、株式会社ユーキャン様に関する国内ニュース報道・SNS発話トレンド、論調構成、およびマーケティング・講座企画／広報・PR／受講サポート・お客様相談に向けた2027年Q1の活用テーマをまとめました。</p>
+    <h1>「生成AI資格シフト」と年末年始リスキリング需要を捉えるブランドCEP分析</h1>
+    <p>直近90日間の国内9,893件の言及から、11月初旬（1,318件）の流行語・資格ランキング波及と、定番資格（医療事務・FP・簿記）から「生成AIパスポート」等トレンド資格への関心シフトを分析しました。</p>
+    <div class="scope-banner">本レポートは株式会社ユーキャンのマーケティング・広報部門向けに、年末〜新春（1月）の最大受講検討シーズンへ向けたCEP設計とPR資産活用をテーマに構成しています。</div>
   </div>
 </section>
 
+<nav class="tabs" role="tablist" aria-label="レポートセクション">
+  <div class="tabs-inner">
+    <button type="button" class="tab-btn active" data-tab="summary" role="tab" aria-selected="true">エグゼクティブ・サマリー</button>
+    <button type="button" class="tab-btn" data-tab="cep" role="tab" aria-selected="false">CEP・会話カテゴリ別SOV</button>
+    <button type="button" class="tab-btn" data-tab="special" role="tab" aria-selected="false">講座・リスキリング需要マップ</button>
+    <button type="button" class="tab-btn" data-tab="evidence" role="tab" aria-selected="false">注目記事・SNS投稿（12件）</button>
+    <button type="button" class="tab-btn" data-tab="actions" role="tab" aria-selected="false">Q1アクション＆MCPプロンプト</button>
+  </div>
+</nav>
+
 <main class="wrap">
-  <section class="kpi-section" aria-label="要点KPI">
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="section-head">
+      <h2>マーケティング部・広報部向け エグゼクティブ・サマリー</h2>
+      <p>直近90日間の国内オンラインニュース・SNS全量データから、週次波及・論調構造・最優先インサイトを整理しました。</p>
+    </div>
+
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点① ニュース報道件数</span>
-          <button type="button" class="info-btn" data-pop="pop1" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
+        <div class="kpi-top">
+          <span class="kpi-label">90日間 総言及数</span>
+          <button type="button" class="info-btn" data-info="計算根拠：2026/09/26〜2026/12/24の日本語全量ドキュメント数（Meltwater content_aggregate metrics.count = 9,893件、14週次バケット合計 = 9,893件）。">ⓘ</button>
         </div>
-        <div class="kpi-val" data-kpi="media">1,836<small>件</small></div>
-        <div class="kpi-sub">全体の19.7% ・ 最大 2026/11/16週（233件）</div>
-        <div class="popover" id="pop1">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ニュース報道件数）</strong>
-          2026/09/25〜2026/12/24（JST）の90日間に、Meltwaterの日本国内ニュース・放送・RSS・ブログ等（メディア区分）で検索条件に一致した記事件数（doc count）＝1,836件。週次バケット14週の合計（1,836件）と一致。全体比＝1,836 ÷ 9,306 × 100 ＝ 19.7%。
-        </div>
+        <div class="kpi-val">9,893<span class="kpi-unit">件</span></div>
+        <div class="kpi-sub">週平均 707件（14週間）</div>
       </div>
 
       <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点② ソーシャル言及件数</span>
-          <button type="button" class="info-btn" data-pop="pop2" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
+        <div class="kpi-top">
+          <span class="kpi-label">最大話題ピーク週</span>
+          <button type="button" class="info-btn" data-info="計算根拠：週次バケット（月曜始まり）のうち最大件数を記録した週。2026/11/02週の 1,318件 ÷ 週平均 707件 = 平常比 1.9倍。">ⓘ</button>
         </div>
-        <div class="kpi-val" data-kpi="social">7,470<small>件</small></div>
-        <div class="kpi-sub">全体の80.3% ・ 主力 X (旧Twitter)（90.5%）</div>
-        <div class="popover" id="pop2">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（ソーシャル言及件数）</strong>
-          同90日間に、日本国内の主要SNS（X・Instagram・YouTube・TikTok・ブログ・掲示板/Q&amp;A等）で検索条件に一致した公開投稿件数＝7,470件。週次バケット14週の合計（7,470件）と一致。主力プラットフォーム比率＝6,761 ÷ 7,470 × 100 ＝ 90.5%。
-        </div>
+        <div class="kpi-val">11/2<span class="kpi-unit">週</span></div>
+        <div class="kpi-sub">1,318件（週平均比 1.9倍）</div>
       </div>
 
       <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点③ 総合センチメント</span>
-          <button type="button" class="info-btn" data-pop="pop3" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
+        <div class="kpi-top">
+          <span class="kpi-label">ポジティブ比率</span>
+          <button type="button" class="info-btn" data-info="計算式：ポジティブ 1,828件 ÷ 評価済み総数 9,893件（Pos 1,828 + Neu 7,441 + Neg 624）× 100 = 18.5%。※未評価（unknown）0件は分母から除外。">ⓘ</button>
         </div>
-        <div class="kpi-val" data-kpi="pos">19.1<small>% ポジティブ</small></div>
-        <div class="kpi-sub">中立 74.8% ／ ネガティブ 6.1%</div>
-        <div class="popover" id="pop3">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（総合センチメント比率）</strong>
-          ニュース＋SNSのセンチメント判定済み件数（ポジティブ1,779＋ニュートラル6,956＋ネガティブ570＝9,305件）を分母とします。<br>
-          ポジティブ＝1,779 ÷ 9,305 × 100 ＝ 19.1%<br>
-          ニュートラル＝6,956 ÷ 9,305 × 100 ＝ 74.8%<br>
-          ネガティブ＝570 ÷ 9,305 × 100 ＝ 6.1%<br>判定なし（unknown）1件は分母から除外。
-        </div>
+        <div class="kpi-val" style="color:#059669">18.5<span class="kpi-unit">%</span></div>
+        <div class="kpi-sub">ネガティブ 6.3%・ネットセンチメント +12.2%</div>
       </div>
 
       <div class="kpi-card">
-        <div class="kpi-head">
-          <span class="kpi-label">要点④ 最大話題ピーク週</span>
-          <button type="button" class="info-btn" data-pop="pop4" aria-expanded="false" aria-label="算出根拠を表示">ⓘ</button>
+        <div class="kpi-top">
+          <span class="kpi-label">最大CEP・会話カテゴリ</span>
+          <button type="button" class="info-btn" data-info="計算根拠：Meltwater customFaceting により定義した6個の会話カテゴリ（CEP）のうち最多言及カテゴリ。「資格取得・リスキリング検討」は 3,904件（ポジティブ 12.3% / ネガティブ 3.7%）。">ⓘ</button>
         </div>
-        <div class="kpi-val" data-kpi="peak">11/2<small>週</small></div>
-        <div class="kpi-sub">合計 1,155件（90日総計 9,306件）</div>
-        <div class="popover" id="pop4">
-          <button type="button" class="pop-close" aria-label="閉じる">×</button>
-          <strong>算出方法（最大話題ピーク週）</strong>
-          週次バケット（月曜始まり・JST）ごとにニュース件数＋SNS件数を合算し、最大の週を抽出。最大は2026/11/02週（1,155件、90日総計9,306件の12.4%）。ニュース単独の最大は2026/11/16週（233件）、SNS単独の最大は2026/11/02週（924件）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。
+        <div class="kpi-val" style="font-size:19px;padding-top:4px">資格取得・リスキリング検討</div>
+        <div class="kpi-sub">3,904件（Pos 12.3% / Net +8.6%）</div>
+      </div>
+    </div>
+
+    <div class="insight-grid">
+      
+        <div class="card">
+          <span class="pill-tag">季節ピーク構造</span>
+          <h3 style="margin-top:10px">11/2週（1,318件）に最大ピーク、認知資産が新春需要に先行</h3>
+          <p class="body-p">新語・流行語大賞ノミネート〜発表と資格ランキング調査が重なる11月〜12月初旬に話題が急伸。この高認知期に「2027年に取りたい資格」診断や資料請求へ接続する設計が極めて有効です。</p>
         </div>
+        <div class="card">
+          <span class="pill-tag">ポジティブ18.5%</span>
+          <h3 style="margin-top:10px">「合格報告・学び始め」UGCが高い好意度を維持</h3>
+          <p class="body-p">評価済み9,893件のうちポジティブ18.5%・ネガティブ6.3%（ネット+12.2%）。特にFP・簿記・医療事務の合格体験談が検討者の背中を押す信頼資産として機能しています。</p>
+        </div>
+        <div class="card">
+          <span class="pill-tag">新成長領域</span>
+          <h3 style="margin-top:10px">生成AI・IT系資格（693件）が新規ビジネス層の入口に</h3>
+          <p class="body-p">定番資格（1,475件）の安定基盤に加え、生成AI・DX関連資格の調査リリースがビジネス系メディアで広く転載され、法人・若手社会人のリスキリング文脈での想起率が上昇しています。</p>
+        </div>
+    </div>
+
+    <div class="card">
+      <h3>週次言及数トレンド（2026/09/26〜2026/12/24） <button type="button" class="info-btn" data-info="Meltwater content_aggregate date(interval=week) による週次ドキュメント件数。各ポイントにカーソルを合わせると該当週の件数とセンチメント内訳を表示します。">ⓘ</button></h3>
+      <div class="chart-box">
+    <svg class="chart-svg" viewBox="0 0 680 240" role="img" aria-label="週次言及数トレンド">
+      <defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#005BAC" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#005BAC" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      <line x1="54" y1="202" x2="660" y2="202" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+                  <text x="46" y="206" text-anchor="end" font-size="10.5" fill="#64748b">0</text><line x1="54" y1="156.9" x2="660" y2="156.9" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+                  <text x="46" y="160.9" text-anchor="end" font-size="10.5" fill="#64748b">330</text><line x1="54" y1="112" x2="660" y2="112" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+                  <text x="46" y="116" text-anchor="end" font-size="10.5" fill="#64748b">659</text><line x1="54" y1="66.9" x2="660" y2="66.9" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+                  <text x="46" y="70.9" text-anchor="end" font-size="10.5" fill="#64748b">989</text><line x1="54" y1="22" x2="660" y2="22" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+                  <text x="46" y="26" text-anchor="end" font-size="10.5" fill="#64748b">1,318</text>
+      <path d="M54,187.5 L100.6,133.9 L147.2,122.7 L193.8,95.7 L240.5,60.8 L287.1,120.7 L333.7,22 L380.3,108.7 L426.9,111.3 L473.5,111.3 L520.2,61.6 L566.8,68.4 L613.4,100.8 L660,171.4 L660,202 L54,202 Z" fill="url(#areaGrad)"/>
+      <path d="M54,187.5 L100.6,133.9 L147.2,122.7 L193.8,95.7 L240.5,60.8 L287.1,120.7 L333.7,22 L380.3,108.7 L426.9,111.3 L473.5,111.3 L520.2,61.6 L566.8,68.4 L613.4,100.8 L660,171.4" fill="none" stroke="#005BAC" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      
+            <circle class="pt-dot" cx="54" cy="187.5" r="3.8" fill="#005BAC" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/09/21週：106件（Pos 34 / Neu 65 / Neg 7・Net 25.5%）"/>
+            <text x="54" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">9/21</text>
+          
+            <circle class="pt-dot" cx="100.6" cy="133.9" r="3.8" fill="#005BAC" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/09/28週：499件（Pos 93 / Neu 388 / Neg 18・Net 15.0%）"/>
+            
+          
+            <circle class="pt-dot" cx="147.2" cy="122.7" r="3.8" fill="#005BAC" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/10/05週：581件（Pos 88 / Neu 460 / Neg 33・Net 9.5%）"/>
+            <text x="147.2" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">10/5</text>
+          
+            <circle class="pt-dot" cx="193.8" cy="95.7" r="3.8" fill="#005BAC" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/10/12週：778件（Pos 87 / Neu 655 / Neg 36・Net 6.6%）"/>
+            
+          
+            <circle class="pt-dot" cx="240.5" cy="60.8" r="3.8" fill="#005BAC" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/10/19週：1,034件（Pos 114 / Neu 845 / Neg 75・Net 3.8%）"/>
+            <text x="240.5" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">10/19</text>
+          
+            <circle class="pt-dot" cx="287.1" cy="120.7" r="3.8" fill="#005BAC" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/10/26週：595件（Pos 106 / Neu 457 / Neg 32・Net 12.4%）"/>
+            
+          
+            <circle class="pt-dot" cx="333.7" cy="22" r="5.5" fill="#F39800" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/11/02週：1,318件（Pos 204 / Neu 973 / Neg 141・Net 4.8%）"/>
+            <text x="333.7" y="228" text-anchor="middle" font-size="10" fill="#005BAC" font-weight="700">11/2</text>
+          
+            <circle class="pt-dot" cx="380.3" cy="108.7" r="3.8" fill="#005BAC" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/11/09週：683件（Pos 115 / Neu 534 / Neg 34・Net 11.9%）"/>
+            
+          
+            <circle class="pt-dot" cx="426.9" cy="111.3" r="3.8" fill="#005BAC" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/11/16週：664件（Pos 91 / Neu 539 / Neg 34・Net 8.6%）"/>
+            <text x="426.9" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">11/16</text>
+          
+            <circle class="pt-dot" cx="473.5" cy="111.3" r="3.8" fill="#005BAC" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/11/23週：664件（Pos 108 / Neu 533 / Neg 23・Net 12.8%）"/>
+            
+          
+            <circle class="pt-dot" cx="520.2" cy="61.6" r="3.8" fill="#005BAC" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/11/30週：1,028件（Pos 188 / Neu 731 / Neg 109・Net 7.7%）"/>
+            <text x="520.2" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">11/30</text>
+          
+            <circle class="pt-dot" cx="566.8" cy="68.4" r="3.8" fill="#005BAC" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/12/07週：978件（Pos 341 / Neu 597 / Neg 40・Net 30.8%）"/>
+            
+          
+            <circle class="pt-dot" cx="613.4" cy="100.8" r="3.8" fill="#005BAC" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/12/14週：741件（Pos 185 / Neu 520 / Neg 36・Net 20.1%）"/>
+            <text x="613.4" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">12/14</text>
+          
+            <circle class="pt-dot" cx="660" cy="171.4" r="3.8" fill="#005BAC" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/12/21週：224件（Pos 74 / Neu 144 / Neg 6・Net 30.4%）"/>
+            <text x="660" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">12/21</text>
+          
+    </svg></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>週次ネットセンチメント推移 <button type="button" class="info-btn" data-info="計算式：各週の (ポジティブ件数 − ネガティブ件数) ÷ 各週の評価済み総数 × 100。緑がプラス圏、赤がマイナス圏を示します。">ⓘ</button></h3>
+        <div class="chart-box">
+    <svg class="chart-svg" viewBox="0 0 680 200" role="img" aria-label="週次ネットセンチメント推移">
+      <line x1="48" y1="93" x2="664" y2="93" stroke="#94a3b8" stroke-width="1.2"/>
+      <text x="42" y="24" text-anchor="end" font-size="10" fill="#64748b">+31%</text>
+      <text x="42" y="96" text-anchor="end" font-size="10" fill="#64748b">0%</text>
+      <text x="42" y="169" text-anchor="end" font-size="10" fill="#64748b">-31%</text>
+      
+            <rect class="pt-dot" x="56.4" y="32.6" width="27.3" height="60.4" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/09/21週：Net +25.5%（評価済106件中 Pos 34 / Neg 7）"/>
+            <text x="70.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">9/21</text>
+          
+            <rect class="pt-dot" x="100.4" y="57.4" width="27.3" height="35.6" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/09/28週：Net +15%（評価済499件中 Pos 93 / Neg 18）"/>
+            
+          
+            <rect class="pt-dot" x="144.4" y="70.5" width="27.3" height="22.5" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/10/05週：Net +9.5%（評価済581件中 Pos 88 / Neg 33）"/>
+            <text x="158.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">10/5</text>
+          
+            <rect class="pt-dot" x="188.4" y="77.4" width="27.3" height="15.6" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/10/12週：Net +6.6%（評価済778件中 Pos 87 / Neg 36）"/>
+            
+          
+            <rect class="pt-dot" x="232.4" y="84.0" width="27.3" height="9.0" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/10/19週：Net +3.8%（評価済1,034件中 Pos 114 / Neg 75）"/>
+            <text x="246.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">10/19</text>
+          
+            <rect class="pt-dot" x="276.4" y="63.6" width="27.3" height="29.4" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/10/26週：Net +12.4%（評価済595件中 Pos 106 / Neg 32）"/>
+            
+          
+            <rect class="pt-dot" x="320.4" y="81.6" width="27.3" height="11.4" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/11/02週：Net +4.8%（評価済1,318件中 Pos 204 / Neg 141）"/>
+            <text x="334.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">11/2</text>
+          
+            <rect class="pt-dot" x="364.4" y="64.8" width="27.3" height="28.2" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/11/09週：Net +11.9%（評価済683件中 Pos 115 / Neg 34）"/>
+            
+          
+            <rect class="pt-dot" x="408.4" y="72.6" width="27.3" height="20.4" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/11/16週：Net +8.6%（評価済664件中 Pos 91 / Neg 34）"/>
+            <text x="422.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">11/16</text>
+          
+            <rect class="pt-dot" x="452.4" y="62.7" width="27.3" height="30.3" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/11/23週：Net +12.8%（評価済664件中 Pos 108 / Neg 23）"/>
+            
+          
+            <rect class="pt-dot" x="496.4" y="74.8" width="27.3" height="18.3" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/11/30週：Net +7.7%（評価済1,028件中 Pos 188 / Neg 109）"/>
+            <text x="510.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">11/30</text>
+          
+            <rect class="pt-dot" x="540.4" y="20.0" width="27.3" height="73.0" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/12/07週：Net +30.8%（評価済978件中 Pos 341 / Neg 40）"/>
+            
+          
+            <rect class="pt-dot" x="584.4" y="45.4" width="27.3" height="47.6" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/12/14週：Net +20.1%（評価済741件中 Pos 185 / Neg 36）"/>
+            <text x="598.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">12/14</text>
+          
+            <rect class="pt-dot" x="628.4" y="20.9" width="27.3" height="72.1" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/12/21週：Net +30.4%（評価済224件中 Pos 74 / Neg 6）"/>
+            <text x="642.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">12/21</text>
+          
+    </svg></div>
+      </div>
+      <div class="card">
+        <h3>全体センチメント構成 <button type="button" class="info-btn" data-info="評価済み 9,893件（未評価 0件を除外）に対する構成比。ポジティブ 1,828件（18.5%）・ニュートラル 7,441件（75.2%）・ネガティブ 624件（6.3%）。合計 100.0%。">ⓘ</button></h3>
+        <div class="sent-bar">
+          <div class="sent-pos" style="width:18.5%"></div>
+          <div class="sent-neu" style="width:75.2%"></div>
+          <div class="sent-neg" style="width:6.3%"></div>
+        </div>
+        <div class="sent-legend">
+          <span><i style="background:#10b981"></i>ポジティブ：<strong>18.5%</strong>（1,828件）</span>
+          <span><i style="background:#94a3b8"></i>ニュートラル：<strong>75.2%</strong>（7,441件）</span>
+          <span><i style="background:#ef4444"></i>ネガティブ：<strong>6.3%</strong>（624件）</span>
+        </div>
+        <h3 style="margin-top:20px;font-size:14px">頻出キーフレーズ（Meltwater抽出）</h3>
+               <div class="kp-list"><span class="kp-chip">ユーキャン（1,364）</span><span class="kp-chip">流行語（679）</span><span class="kp-chip">代表者（466）</span><span class="kp-chip">バーチャル店舗（372）</span><span class="kp-chip">ご了承（371）</span><span class="kp-chip">テキスト（323）</span><span class="kp-chip">ご家族（318）</span><span class="kp-chip">本公演（314）</span><span class="kp-chip">株式会社ユーキャン 本社 東京（298）</span><span class="kp-chip">解答速報（298）</span></div>
       </div>
     </div>
   </section>
 
-  <section class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" data-tab="media" aria-selected="true">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="social" aria-selected="false">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="mcp" aria-selected="false">3. MCP活用＆年明けアクション</button>
+  <!-- TAB 2: CEP / CATEGORY SOV -->
+  <section id="tab-cep" class="tab-panel">
+    <div class="section-head">
+      <h2>会話カテゴリ（CEP）別 Share of Voice ＆ 論調マトリクス</h2>
+      <p>媒体種別（X対ニュース等）ではなく、生活者・ステークホルダーが「どの文脈・購買/検討シーン（Category Entry Point）」で言及しているかでシェアを分解しています。</p>
     </div>
 
-    <div class="tab-panel active" id="tab-media">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">ニュース露出 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/11/16週 233件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-media" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0068B7" stop-opacity="0.24"/><stop offset="100%" stop-color="#0068B7" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">66</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">132</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">198</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">264</text><path d="M44.0,159.1 L91.5,90.8 L139.1,95.5 L186.6,87.3 L234.2,110.7 L281.7,103.7 L329.2,41.2 L376.8,83.8 L424.3,40.1 L471.8,125.8 L519.4,61.7 L566.9,151.5 L614.5,80.3 L662.0,161.4 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-media)"/><path d="M44.0,159.1 L91.5,90.8 L139.1,95.5 L186.6,87.3 L234.2,110.7 L281.7,103.7 L329.2,41.2 L376.8,83.8 L424.3,40.1 L471.8,125.8 L519.4,61.7 L566.9,151.5 L614.5,80.3 L662.0,161.4" fill="none" stroke="#0068B7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="159.1" r="4.5" fill="#fff" stroke="#0068B7" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="29件"/><circle class="pt" cx="91.5" cy="90.8" r="4.5" fill="#fff" stroke="#0068B7" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="146件"/><circle class="pt" cx="139.1" cy="95.5" r="4.5" fill="#fff" stroke="#0068B7" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="138件"/><circle class="pt" cx="186.6" cy="87.3" r="4.5" fill="#fff" stroke="#0068B7" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="152件"/><circle class="pt" cx="234.2" cy="110.7" r="4.5" fill="#fff" stroke="#0068B7" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="112件"/><circle class="pt" cx="281.7" cy="103.7" r="4.5" fill="#fff" stroke="#0068B7" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="124件"/><circle class="pt" cx="329.2" cy="41.2" r="4.5" fill="#fff" stroke="#0068B7" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="231件"/><circle class="pt" cx="376.8" cy="83.8" r="4.5" fill="#fff" stroke="#0068B7" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="158件"/><circle class="pt" cx="424.3" cy="40.1" r="4.5" fill="#fff" stroke="#0068B7" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="233件"/><circle class="pt" cx="471.8" cy="125.8" r="4.5" fill="#fff" stroke="#0068B7" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="86件"/><circle class="pt" cx="519.4" cy="61.7" r="4.5" fill="#fff" stroke="#0068B7" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="196件"/><circle class="pt" cx="566.9" cy="151.5" r="4.5" fill="#fff" stroke="#0068B7" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="42件"/><circle class="pt" cx="614.5" cy="80.3" r="4.5" fill="#fff" stroke="#0068B7" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="164件"/><circle class="pt" cx="662.0" cy="161.4" r="4.5" fill="#fff" stroke="#0068B7" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="25件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道センチメント構成（判定済み 1,835件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:3.8%"></div>
-              <div class="sent-neu" style="width:95.6%"></div>
-              <div class="sent-neg" style="width:0.6%"></div>
+    <div class="card">
+      <h3>カテゴリ（CEP）別 言及ボリューム ＆ センチメント比較 <button type="button" class="info-btn" data-info="計算方法：Meltwater customFaceting により各CEPを独立ブール条件で集計。1件の投稿が複数CEPに該当する場合があるため、シェア（%）は各CEP件数 ÷ 全CEP該当延べ件数（10,281件）で算出しています。">ⓘ</button></h3>
+      
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">資格取得・リスキリング検討</span>
+                <span class="cep-nums"><strong>3,904件</strong>（カテゴリ内SOV 38%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:100%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>12.3%</strong></span>
+                <span>ネガティブ：<strong>3.7%</strong></span>
+                <span>ネットセンチメント：<strong>+8.6%</strong></span>
+              </div>
             </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 3.8%（70件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 95.6%（1,754件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 0.6%（11件）</span>
-            </div><div class="chip-note">センチメント判定なし（unknown）1件は分母から除外</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">主要掲載メディア Top 6</div>
-          <div class="card-sub">直近90日間で露出の多かった掲載元（配信元表記の違いを統一して合算）</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">PR TIMES</span><span class="bar-val">113件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Infoseekニュース</span><span class="bar-val">74件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:65%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Excite エキサイト</span><span class="bar-val">70件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:62%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">BtoBプラットフォーム 業界チャネル</span><span class="bar-val">64件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:57%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">産経新聞ニュース</span><span class="bar-val">64件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:57%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">iza：イザ！</span><span class="bar-val">63件</span></div>
-          <div class="bar-track"><div class="bar-fill " style="width:56%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">報道の主なキーワード</div>
-            <div class="chips"><span class="chip">通信教育講座 <small>236</small></span><span class="chip">模範解答例 <small>137</small></span><span class="chip">講座別 <small>111</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">メディア分析の主要インサイト（マーケティング・講座企画／広報・PR／受講サポート・お客様相談向け）</div>
-        <ul class="takeaways"><li>ニュース報道は90日間で<strong>1,836件</strong>、最大週は<strong>2026/11/16週（233件）</strong>。報道センチメントはポジティブ 3.8%（70件）／ニュートラル 95.6%（1,754件）／ネガティブ 0.6%（11件）（判定済み1,835件が分母）。</li><li>ニュース露出のピークは<strong>11/16週（233件）</strong>。ユーキャンのケアマネジャー講座・宅建士講座の「早得！スタート応援キャンペーン」（WEB限定割引）の告知などが配信されました。</li><li>主要掲載元の最多は<strong>PR TIMES（113件）</strong>。12月には「2027年に役立つ資格ランキング、生成AIパスポートが初の1位！」（ユーキャン調べ、12/23）、女性ホルモンバランスアドバイザー講座の開始、ドローン国家資格更新講習の東京“代々木”会場開設（2027年1月）が報じられています。</li><li>広報・PR部門にとっては、資格ランキングという調査リリースが幅広い媒体に届く定番コンテンツになっています。マーケティング部門は、ランキング上位資格と講座ラインアップの連動を検討できます。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-media" aria-expanded="false">根拠と事例を見る（実記事 5件）</button>
-        <div class="ev-drawer" id="ev-media"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">オリコン - ORICON NEWS</span><span class="ev-date">2026/12/18</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">ユーキャンから『女性ホルモンバランスアドバイザー講座』がデビュー！</div>
-          <p class="ev-excerpt">株式会社ユーキャンは、『女性ホルモンバランスアドバイザー講座』を新規開講いたしました。2026年12月18日(金)より受講お申込みの受付を開始いたします。 通信教育を手掛ける株式会社ユーキャン（所在地：東京都新宿区、代表取締役社長：品川 泰一）は、 『女性ホル…</p>
-          <a class="ev-link" href="https://www.oricon.co.jp/pressrelease/3141291/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">オリコン - ORICON NEWS</span><span class="ev-date">2026/12/17</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">【ユーキャン】2027年1月から、一般社団法人DPCA実施のドローン国家資格更新講習を、アクセス良好な東京“代々木”でスタート！</div>
-          <p class="ev-excerpt">ユーキャンは2027年1月から一般社団法人DPCAが実施するドローン国家資格更新講習の「東京会場」をユーキャン代々木ビルに開設。更新に必要な講習が首都圏からアクセスの良い東京“代々木”で受講できます。 株式会社ユーキャン（東京都新宿区 代表取締役社長：品川 泰…</p>
-          <a class="ev-link" href="https://www.oricon.co.jp/pressrelease/3139022/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">オリコン - ORICON NEWS</span><span class="ev-date">2026/12/04</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">【株式会社ユーキャン】 「令和8年度 管理業務主任者試験」の解答速報を試験当日から順次公開！</div>
-          <p class="ev-excerpt">株式会社ユーキャンでは、2026年12月6日(日)に実施される「令和8年度 管理業務主任者試験」の解答速報を、試験日当日からWebサイトに順次公開いたします。 令和8年度 管理業務主任者試験 解答速報について 通信教育を手掛ける株式会社ユーキャン（東京都新宿区…</p>
-          <a class="ev-link" href="https://www.oricon.co.jp/pressrelease/3119424/" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">PR TIMES</span><span class="ev-date">2026/10/28</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">生涯学習のユーキャンから、ビジネスに役立つスキルがeラーニング形式で気軽に学べる「スグ学シリーズ」第二弾の販売を開始します。</div>
-          <p class="ev-excerpt">通信教育を手掛ける株式会社ユーキャン（所在地：東京都新宿区、代表取締役社長：品川 泰一）は、「サクッと学べるスグ学シリーズ」のラインナップを拡充いたします。第一弾に続く第二弾として、新たに９講座を販売開始いたします。 「スグ学シリーズ」とは？ 通信教育の先駆者…</p>
-          <a class="ev-link" href="https://prtimes.jp/main/html/rd/p/000001525.000007628.html" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">PR TIMES</span><span class="ev-date">2026/11/04</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">昨今の新入社員教育に対応！ユーキャンの「社会人のマナー講座」がリニューアル。オンライン対応から基本のビジネスマナーまで体系的に学習。</div>
-          <p class="ev-excerpt">通信教育を手掛ける株式会社ユーキャン（東京都新宿区、代表取締役社長：品川泰一）は、内定者・新入社員のビジネスマナー教育を支援する法人向け短期速習型eラーニング研修「社会人のマナー講座」を、昨今の新入社員教育に合わせてリニューアルいたしました。 今回のリニューア…</p>
-          <a class="ev-link" href="https://prtimes.jp/main/html/rd/p/000001529.000007628.html" target="_blank" rel="noopener noreferrer">記事を開く ↗</a></div></div></div>
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">流行語大賞・季節トピック</span>
+                <span class="cep-nums"><strong>1,862件</strong>（カテゴリ内SOV 18.1%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:47.7%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>13%</strong></span>
+                <span>ネガティブ：<strong>8.5%</strong></span>
+                <span>ネットセンチメント：<strong>+4.5%</strong></span>
+              </div>
+            </div>
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">医療・福祉・FP・簿記定番講座</span>
+                <span class="cep-nums"><strong>1,475件</strong>（カテゴリ内SOV 14.3%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:37.8%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>10.7%</strong></span>
+                <span>ネガティブ：<strong>3.7%</strong></span>
+                <span>ネットセンチメント：<strong>+7.1%</strong></span>
+              </div>
+            </div>
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">趣味・実用・教養・通販</span>
+                <span class="cep-nums"><strong>1,209件</strong>（カテゴリ内SOV 11.8%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:31%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>6.6%</strong></span>
+                <span>ネガティブ：<strong>1.2%</strong></span>
+                <span>ネットセンチメント：<strong>+5.5%</strong></span>
+              </div>
+            </div>
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">キャンペーン・CM・費用・口コミ</span>
+                <span class="cep-nums"><strong>1,138件</strong>（カテゴリ内SOV 11.1%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:29.1%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>10.6%</strong></span>
+                <span>ネガティブ：<strong>1.1%</strong></span>
+                <span>ネットセンチメント：<strong>+9.6%</strong></span>
+              </div>
+            </div>
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">生成AI・IT・トレンド資格</span>
+                <span class="cep-nums"><strong>693件</strong>（カテゴリ内SOV 6.7%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:17.8%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>4.8%</strong></span>
+                <span>ネガティブ：<strong>1.7%</strong></span>
+                <span>ネットセンチメント：<strong>+3%</strong></span>
+              </div>
+            </div>
+      <div class="callout" style="margin-top:18px">
+        <div class="callout-tag">CEP戦略インサイト</div>
+        <p>「資格取得・リスキリング検討」（3,904件）を核に、「流行語大賞・季節トピック」（1,862件）、「医療・FP・簿記定番講座」（1,475件）、「趣味・実用・通販」（1,209件）、「キャンペーン・費用・口コミ」（1,138件）、「生成AI・IT資格」（693件）と多層的なCEPが形成されています。1月の新春最大商戦では「生成AI・DX」で新規層を惹きつけつつ、教育訓練給付金や費用対効果の疑問（1,138件）に明快に答えるコンテンツ展開が成約を伸ばします。</p>
       </div>
     </div>
+  </section>
 
-    <div class="tab-panel" id="tab-social">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">SNS言及 週次推移（90日間）</div>
-          <div class="card-sub">横軸は週の開始日（M/D・月曜始まり）。最大週：2026/11/02週 924件。点にカーソルを合わせると週と件数を表示します</div>
-          <div class="chart-box">
-            <svg viewBox="0 0 680 210" class="trend-svg" role="img" aria-label="週次推移グラフ"><defs><linearGradient id="g-social" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F08200" stop-opacity="0.24"/><stop offset="100%" stop-color="#F08200" stop-opacity="0.01"/></linearGradient></defs><line x1="44" y1="176.0" x2="662" y2="176.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="180.0" text-anchor="end" font-size="10" fill="#64748B">0</text><line x1="44" y1="137.5" x2="662" y2="137.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="141.5" text-anchor="end" font-size="10" fill="#64748B">265</text><line x1="44" y1="99.0" x2="662" y2="99.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="103.0" text-anchor="end" font-size="10" fill="#64748B">530</text><line x1="44" y1="60.5" x2="662" y2="60.5" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="64.5" text-anchor="end" font-size="10" fill="#64748B">795</text><line x1="44" y1="22.0" x2="662" y2="22.0" stroke="#E5E9F0" stroke-dasharray="3 3"/><text x="36" y="26.0" text-anchor="end" font-size="10" fill="#64748B">1,060</text><path d="M44.0,153.9 L91.5,130.7 L139.1,118.3 L186.6,97.0 L234.2,48.2 L281.7,112.4 L329.2,41.8 L376.8,107.6 L424.3,119.3 L471.8,97.8 L519.4,58.3 L566.9,41.9 L614.5,97.1 L662.0,154.5 L662.0,176.0 L44.0,176.0 Z" fill="url(#g-social)"/><path d="M44.0,153.9 L91.5,130.7 L139.1,118.3 L186.6,97.0 L234.2,48.2 L281.7,112.4 L329.2,41.8 L376.8,107.6 L424.3,119.3 L471.8,97.8 L519.4,58.3 L566.9,41.9 L614.5,97.1 L662.0,154.5" fill="none" stroke="#F08200" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">9/21</text><text x="139.1" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/5</text><text x="234.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">10/19</text><text x="329.2" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/2</text><text x="424.3" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/16</text><text x="519.4" y="200" text-anchor="middle" font-size="10" fill="#64748B">11/30</text><text x="614.5" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/14</text><text x="662.0" y="200" text-anchor="middle" font-size="10" fill="#64748B">12/21</text><circle class="pt" cx="44.0" cy="153.9" r="4.5" fill="#fff" stroke="#F08200" stroke-width="2.5" data-week="2026-09-21" data-label="2026/09/21週" data-val="152件"/><circle class="pt" cx="91.5" cy="130.7" r="4.5" fill="#fff" stroke="#F08200" stroke-width="2.5" data-week="2026-09-28" data-label="2026/09/28週" data-val="312件"/><circle class="pt" cx="139.1" cy="118.3" r="4.5" fill="#fff" stroke="#F08200" stroke-width="2.5" data-week="2026-10-05" data-label="2026/10/05週" data-val="397件"/><circle class="pt" cx="186.6" cy="97.0" r="4.5" fill="#fff" stroke="#F08200" stroke-width="2.5" data-week="2026-10-12" data-label="2026/10/12週" data-val="544件"/><circle class="pt" cx="234.2" cy="48.2" r="4.5" fill="#fff" stroke="#F08200" stroke-width="2.5" data-week="2026-10-19" data-label="2026/10/19週" data-val="880件"/><circle class="pt" cx="281.7" cy="112.4" r="4.5" fill="#fff" stroke="#F08200" stroke-width="2.5" data-week="2026-10-26" data-label="2026/10/26週" data-val="438件"/><circle class="pt" cx="329.2" cy="41.8" r="4.5" fill="#fff" stroke="#F08200" stroke-width="2.5" data-week="2026-11-02" data-label="2026/11/02週" data-val="924件"/><circle class="pt" cx="376.8" cy="107.6" r="4.5" fill="#fff" stroke="#F08200" stroke-width="2.5" data-week="2026-11-09" data-label="2026/11/09週" data-val="471件"/><circle class="pt" cx="424.3" cy="119.3" r="4.5" fill="#fff" stroke="#F08200" stroke-width="2.5" data-week="2026-11-16" data-label="2026/11/16週" data-val="390件"/><circle class="pt" cx="471.8" cy="97.8" r="4.5" fill="#fff" stroke="#F08200" stroke-width="2.5" data-week="2026-11-23" data-label="2026/11/23週" data-val="538件"/><circle class="pt" cx="519.4" cy="58.3" r="4.5" fill="#fff" stroke="#F08200" stroke-width="2.5" data-week="2026-11-30" data-label="2026/11/30週" data-val="810件"/><circle class="pt" cx="566.9" cy="41.9" r="4.5" fill="#fff" stroke="#F08200" stroke-width="2.5" data-week="2026-12-07" data-label="2026/12/07週" data-val="923件"/><circle class="pt" cx="614.5" cy="97.1" r="4.5" fill="#fff" stroke="#F08200" stroke-width="2.5" data-week="2026-12-14" data-label="2026/12/14週" data-val="543件"/><circle class="pt" cx="662.0" cy="154.5" r="4.5" fill="#fff" stroke="#F08200" stroke-width="2.5" data-week="2026-12-21" data-label="2026/12/21週" data-val="148件"/></svg>
-            <div class="chart-tip"></div>
-          </div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNSセンチメント構成（判定済み 7,470件）</div>
-            <div class="sent-bar">
-              <div class="sent-pos" style="width:22.9%"></div>
-              <div class="sent-neu" style="width:69.6%"></div>
-              <div class="sent-neg" style="width:7.5%"></div>
-            </div>
-            <div class="sent-legend">
-              <span><i class="dot" style="background:#16A34A"></i>ポジティブ 22.9%（1,709件）</span>
-              <span><i class="dot" style="background:#94A3B8"></i>ニュートラル 69.6%（5,202件）</span>
-              <span><i class="dot" style="background:#DC2626"></i>ネガティブ 7.5%（559件）</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">プラットフォーム別シェア</div>
-          <div class="card-sub">直近90日間のSNS言及のプラットフォーム内訳</div>
-          <div class="bar-row"><div class="bar-meta"><span class="bar-name">X (旧Twitter)</span><span class="bar-val">6,761件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:100%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">掲示板・Q&amp;A</span><span class="bar-val">284件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:4%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">YouTube</span><span class="bar-val">205件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Bluesky</span><span class="bar-val">78件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Instagram</span><span class="bar-val">77件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div><div class="bar-row"><div class="bar-meta"><span class="bar-name">ブログ</span><span class="bar-val">65件</span></div>
-          <div class="bar-track"><div class="bar-fill accent" style="width:3%"></div></div></div>
-          <div style="margin-top:16px">
-            <div style="font-size:13px;font-weight:700;margin-bottom:4px">SNS上の主な話題キーワード</div>
-            <div class="chips"><span class="chip">ユーキャン <small>1,274</small></span><span class="chip">ユーキャンさん <small>134</small></span></div>
-            <div class="chip-note">Meltwaterの特徴語のうち、対象企業・業界に関係する語のみを表示（記号の混入や無関係な語は除外）</div>
-          </div>
-        </div>
+  <!-- TAB 3: SPECIALIZED (STOCK/IR FOR LISTED OR DEPT MODULE FOR UNLISTED) -->
+  <section id="tab-special" class="tab-panel">
+    
+      <div class="section-head">
+        <h2>通信教育・リスキリング需要マップ：定番講座 vs 生成AIトレンド資格</h2>
+        <p>90日間の言及データから、ユーキャンが持つ「季節認知（流行語大賞）」を「新春の資格受講（リスキリング）」へ転換するための構造を整理しました。</p>
       </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">ソーシャル分析の主要インサイト（マーケティング・講座企画／広報・PR／受講サポート・お客様相談向け）</div>
-        <ul class="takeaways"><li>SNS言及は90日間で<strong>7,470件</strong>、最大週は<strong>2026/11/02週（924件）</strong>。X (旧Twitter)が6,761件（90.5%）で最多。SNSセンチメントはポジティブ 22.9%（1,709件）／ニュートラル 69.6%（5,202件）／ネガティブ 7.5%（559件）。</li><li>SNS言及のピークは<strong>11/2週（924件）</strong>。ハローキティとの資格取得キャンペーン、ユーキャン通販とIwataniのコラボ企画など、キャンペーン投稿が見られました。</li><li>プラットフォームは<strong>X (旧Twitter)が90.5%</strong>。12月の「新語・流行語大賞」時期には、過去のユーキャン新語・流行語大賞に言及する投稿も見られます。</li><li>受講サポート・お客様相談部門では、資格取得を検討する人の相談投稿が継続している点を踏まえ、講座選びの不安や疑問を把握することが有効です。</li></ul>
-        <button type="button" class="ev-toggle" data-drawer="ev-social" aria-expanded="false">根拠と事例を見る（実投稿 5件・個人名は匿名化済）</button>
-        <div class="ev-drawer" id="ev-social"><div class="ev-grid"><div class="ev-card"><div class="ev-top"><span class="ev-src">掲示板・Q&amp;A</span><span>一般ユーザー</span><span class="ev-date">2026/11/24</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">ユーキャン保育資格について質問です。 - 私は4年大学を卒業後一... - Yahoo!知恵袋</div><p class="ev-excerpt">ユーキャン保育資格について質問です。 私は4年大学を卒業後一般企業で正社員として働いていました。わたし自身自分が子供の頃からとても子供が好きで今の職場ではなくどうしても保育士になりたいと考えております。友人にも保育士が居て過酷さも理解していますがやりたくない仕事を続けるよりやりたい仕事をしたいです。…</p>
-          <a class="ev-link" href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12333016452" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/17</span><span>Eng 10</span><span class="pill pos">ポジティブ</span></div>
-          <p class="ev-excerpt">／ 📢＃ユーキャン×＃ハローキティ コラボキャンペーン実施中！ ＼ キャンペーン期間中、抽選に漏れてしまった方にダブルチャンスで当たる ハローキティ 下敷きをご紹介！ 学習のお供にピッタリ✏ 日々のモチベーションを上げてくれる、かわいいデザインです♪ c &#x27;26 SANRIO CO., LTD. A…</p>
-          <a class="ev-link" href="https://x.com/ucan_manabi/status/2133473522584637442" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">Instagram</span><span>一般ユーザー</span><span class="ev-date">2026/12/22</span><span>Eng 19</span><span class="pill pos">ポジティブ</span></div>
-          <p class="ev-excerpt">🐾 ⁡12月からユーキャンでお掃除スペシャリスト🧹講座を受講しているママ。 12月の学習進度📖 ̖́- ⁡ まだまだテキスト前半ですが、 にゃるほど🐱💡´-が たくさん学べて、お家のお掃除や、職場で実践するのが楽しくて、自然と毎日お勉強がはかどります⸜❤️⸝ ⁡ マロンサンタからの差し入れや、 ꙳★…</p>
-          <a class="ev-link" href="https://www.instagram.com/p/DhO7KE2GA5o/" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">X (旧Twitter)</span><span>一般ユーザー</span><span class="ev-date">2026/12/18</span><span>Eng 6</span><span class="pill neu">ニュートラル</span></div>
-          <p class="ev-excerpt">『ユーキャンの数学検定準1級ステップアップ問題集【第3版】』（#ユーキャン数学検定試験研究会 編著、#ユーキャン）がAmazonから届きました。高校3年の #数学 の学び直しに使います。 #数学検定</p>
-          <a class="ev-link" href="https://x.com/oribejun/status/2133937577258528931" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div><div class="ev-card"><div class="ev-top"><span class="ev-src">掲示板・Q&amp;A</span><span>一般ユーザー</span><span class="ev-date">2026/12/09</span><span>Eng 0</span><span class="pill neu">ニュートラル</span></div>
-          <div class="ev-title">何歳になっても勉強してよかった事 | ガールズちゃんねる - Girls Channel -</div><p class="ev-excerpt">コロナ期にユーキャンで心理学講座を取り寄せてテキストを連日熟読してた時に ローカルラジオで《コロナ禍企画でＴＥＬでリクエスト》 を受け付けてて、合間にＴＥＬしたら オペレーターのお姉さんとお話し中に【今は何されてたんですかぁ？】と訊かれたので 丁度、手に心理学テキストを持ってたので【心理学の本を読ん…</p>
-          <a class="ev-link" href="https://girlschannel.net/topics/6363317/1#comment78" target="_blank" rel="noopener noreferrer">投稿を開く ↗</a></div></div></div>
+      <div class="insight-grid">
+        
+          <div class="card">
+            <span class="pill-tag">コア需要エンジン</span>
+            <h3 style="margin-top:10px">資格取得・リスキリング検討（3,904件）</h3>
+            <p class="body-p">全カテゴリの中心であり、学習開始・合格報告・テキスト評価が安定的に発生。特に11月後半〜12月にかけて「来年から始める資格」の相談・比較投稿が増加しています。</p>
+            <div class="metric-hint">定番講座（医療事務・FP・簿記等）：1,475件が底堅く推移</div>
+          </div>
+          <div class="card">
+            <span class="pill-tag">高成長PRフック</span>
+            <h3 style="margin-top:10px">生成AI・IT・トレンド資格（693件）</h3>
+            <p class="body-p">「2027年に役立つ資格ランキング」調査リリースで生成AIパスポートが話題化。従来の通信教育イメージを超え、ビジネスパーソン・法人リスキリング層への新規リーチを生む強力なPRフックとなっています。</p>
+            <div class="metric-hint">調査リリース型PRがWebニュース転載とX拡散を同時牽引</div>
+          </div>
+          <div class="card">
+            <span class="pill-tag">季節トラフィック資産</span>
+            <h3 style="margin-top:10px">流行語大賞・季節トピック（1,862件）</h3>
+            <p class="body-p">11/2週（1,318件）の最大ピークは新語・流行語大賞関連の話題が牽引。認知度は圧倒的な一方、純粋な講座検討層への橋渡し（回遊設計）がマーケティング上の最大チャンスです。</p>
+            <div class="metric-hint">11月認知ピーク→1月新春キャンペーンへの連続導線が鍵</div>
+          </div>
       </div>
+    
+  </section>
+
+  <!-- TAB 4: EVIDENCE CARDS -->
+  <section id="tab-evidence" class="tab-panel">
+    <div class="section-head">
+      <h2>注目ニュース記事・SNS投稿（実リンク・画像プレビュー付き）</h2>
+      <p>Meltwater MCPから抽出した直近90日間の主要報道・高エンゲージメント投稿（計12件・画像プレビュー12件）です。各カードから実際の公開記事・投稿を直接開けます。※一般個人のSNSアカウント名は「一般ユーザー」として匿名化しています。</p>
     </div>
 
-    <div class="tab-panel" id="tab-mcp">
+    <div class="filter-bar">
+      <button type="button" class="filter-btn active" data-evfilter="all">すべて（12）</button>
+      <button type="button" class="filter-btn" data-evfilter="news">ニュース記事（6）</button>
+      <button type="button" class="filter-btn" data-evfilter="social">SNS投稿（6）</button>
+    </div>
+
+    <div class="ev-grid">
+      
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261001-00007918-allreview-000-1-view.jpg?exp=10800" alt="なぜ現代マンガの主人公は全てを奪われているのか？大ヒット作の深層を読み解く―杉田 俊介『生きのびるた" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/09/30</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/829005219090f382bc9d7f3000e25bc9d254a410" target="_blank" rel="noopener">なぜ現代マンガの主人公は全てを奪われているのか？大ヒット作の深層を読み解く―杉田 俊介『生きのびるための現代少年マンガ論: 『進撃の巨人』『鬼滅の刃』『呪術廻戦』『チェンソーマン』を読み解く』</a></h4>
+                <p class="ev-snippet">なぜ、現代の少年マンガはとても残酷で理不尽なのでしょうか。そしてそれにもかかわらず、なぜこれほどまで熱狂的に支持されているのでしょうか。『進撃の巨人』『鬼滅の刃』『呪術廻戦』『チェンソーマン』…これらには、現代の若者が現実に抱く逃れがたい運命や絶望感が深く関係していて、それ故に若者に大きな支持を得ているのでは…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：129,518,229</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/829005219090f382bc9d7f3000e25bc9d254a410" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261105-10168021-lasisa-000-1-view.jpg?exp=10800" alt="【大人ドパガキって？】流行語ノミネートで親にも特大ブーメラン！？「私もスマホ依存かも」母のゆううつ" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/11/05</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/2a8d0add16298772909cda64fb2df21c2b2ae69a" target="_blank" rel="noopener">【大人ドパガキって？】流行語ノミネートで親にも特大ブーメラン！？「私もスマホ依存かも」母のゆううつ</a></h4>
+                <p class="ev-snippet">子どもを叱れない！？母に刺さった特大ブーメラン 2026年の「ユーキャン新語・流行語大賞」ノミネートで話題の「ドパガキ」。前回の記事では、ショート動画漬けで結論を急ぐ高1息子に悩む母親のエピソードを紹介しました。しかし、子どものスマホ依存を嘆く一方で、「ふと気づけば、私も同じことをしているのでは……？」とハッ…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：125,527,061</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/2a8d0add16298772909cda64fb2df21c2b2ae69a" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261023-00394231-diamond-000-1-view.jpg?exp=10800" alt="エンディングノートって何を書けばいいの？→終活セミナーで聞いた「重い相談」に絶句【マンガ解説】" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/10/22</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/f031214c4daab1dfd7b61e816c30d871b8e8fbc1" target="_blank" rel="noopener">エンディングノートって何を書けばいいの？→終活セミナーで聞いた「重い相談」に絶句【マンガ解説】</a></h4>
+                <p class="ev-snippet">葬儀や終活ビジネスの最前線、伝統から最新テクノロジーまでエンディング業界の今を伝える専門情報誌『月刊終活』（鎌倉新書）で連載されている『カラスヤサトシの終活レボリューション』（漫画/カラスヤサトシ）。今回は、第8話『エンディングノート、始めました』から、カラスヤ氏が漫画に描けなかったエピソードを紹介する。（ラ…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：125,527,061</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/f031214c4daab1dfd7b61e816c30d871b8e8fbc1" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261011-00000001-kjn-000-1-view.jpg?exp=10800" alt="肥満患者を減量させた心理療法士のアドバイス。ミニマリストとの因果関係" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/10/10</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/c7f4abab96ff2d9f56f35af90ffbbe40c7624fc4" target="_blank" rel="noopener">肥満患者を減量させた心理療法士のアドバイス。ミニマリストとの因果関係</a></h4>
+                <p class="ev-snippet">日本ではBMI(体重を身長の2乗で割った数値)25以上で「肥満」と認定している。肥満の問題は見た目なのではなく、健康を保てるか否かということだ。もちろん25を超えたらすぐに危険ということではない。35万人のデータによる調査では、BMIが低すぎても高すぎても死亡リスクが高まることがわかっている。さらに日本人を対…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：125,527,061</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/c7f4abab96ff2d9f56f35af90ffbbe40c7624fc4" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261010-00000005-kjn-000-1-view.jpg?exp=10800" alt="持ち物にだれよりもこだわるミニマリストに学ぶ「優れもの」の条件" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/10/10</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/9e7e16b88d6f8b49f8094c46c8da264e0adfa3f0" target="_blank" rel="noopener">持ち物にだれよりもこだわるミニマリストに学ぶ「優れもの」の条件</a></h4>
+                <p class="ev-snippet">「ミニマリスト」という言葉が注目されるようになったのはいつごろか。 日本でクリエイティブディレクターの沼畑直樹さんと、佐々木典士さんの著書『ぼくたちにもうモノは必要ない』が刊行されたのは2015年のこと。同署は16万部を超えるベストセラーとなり、2017年には「ミニマリスト」がユーキャン新語・流行語大賞にノミ…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：125,527,061</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/9e7e16b88d6f8b49f8094c46c8da264e0adfa3f0" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261026-00000059-ann-000-1-thumb.jpg?exp=10800" alt="福田康夫元総理（90）死去 憲政史上初 親子2代で総理に" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/10/26</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/8eb59a0a7d000d574db0784097a87ea3c0cbc4d1" target="_blank" rel="noopener">福田康夫元総理（90）死去 憲政史上初 親子2代で総理に</a></h4>
+                <p class="ev-snippet">第91代総理大臣を務めた福田康夫さんが亡くなりました。90歳でした。初の親子での総理として日中関係の改善などに取り組みました。 ■憲政史上初 親子2代で総理に 福田康夫総理大臣（当時） 「私の内閣はどういう内閣かということになるんですけれども、私は冗談でね、背水の陣内閣というふうに言っております」 総理を務め…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：125,527,061</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/8eb59a0a7d000d574db0784097a87ea3c0cbc4d1" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://pbs.twimg.com/media/HUzCRYta8AAT0Kv.jpg" alt="QT @6p2_d: こんなに勉強する試験だった？ ユーキャンのを一冊をしっかり勉強したら十分だと思" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / X（旧Twitter）</span>
+                  <span>2026/10/17</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://x.com/ymwhr924/status/2111415436374057023" target="_blank" rel="noopener">QT @6p2_d: こんなに勉強する試験だった？ ユーキャンのを一冊をしっかり勉強したら十分だと思うけど··· https://t.c…</a></h4>
+                <p class="ev-snippet">QT @6p2_d: こんなに勉強する試験だった？ ユーキャンのを一冊をしっかり勉強したら十分だと思うけど··· https://t.co/6q8z7PyaQP ; ケアマネの初受験。2年以上、210時間以上、勉強がんばってた時に使ってたテキスト、問題集、見直しノート。 https://t.co/2oz2Sm…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：1,544</span>
+                  <a class="ev-link" href="https://x.com/ymwhr924/status/2111415436374057023" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://pbs.twimg.com/media/HX3nxGQbsAAmuRK.jpg" alt="ノーザンホースパーク第3厩舎の🍪勢力図 ブエナ→強い レインボー→変顔でアピール シュヴァル→強い" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / X（旧Twitter）</span>
+                  <span>2026/11/24</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://x.com/Muscle_Ship/status/2125109466752553232" target="_blank" rel="noopener">ノーザンホースパーク第3厩舎の🍪勢力図 ブエナ→強い レインボー→変顔でアピール シュヴァル→強い ビルゴ→静か セルフ→静か ユーキ…</a></h4>
+                <p class="ev-snippet">ノーザンホースパーク第3厩舎の🍪勢力図 ブエナ→強い レインボー→変顔でアピール シュヴァル→強い ビルゴ→静か セルフ→静か ユーキャン→扉蹴飛ばしてアピール ユキチャン→強い キセキ→静か グレンツェント→ガンガン！！ たまにヴェラアズールも登場。 今後もクッキー争奪戦は続いていく… https://t…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：835</span>
+                  <a class="ev-link" href="https://x.com/Muscle_Ship/status/2125109466752553232" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://i.ytimg.com/vi/hh_KRqECkTs/hqdefault.jpg" alt="福田康夫元総理（90）死去 憲政史上初 親子2代で総理に【スーパーJチャンネル】(2026年10月2" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / YouTube</span>
+                  <span>2026/10/26</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://www.youtube.com/watch?v=hh_KRqECkTs" target="_blank" rel="noopener">福田康夫元総理（90）死去 憲政史上初 親子2代で総理に【スーパーJチャンネル】(2026年10月26日)</a></h4>
+                <p class="ev-snippet">第91代総理大臣を務めた福田康夫さんが亡くなりました。90歳でした。初の親子での総理として日中関係の改善などに取り組みました。 ■憲政史上初 親子2代で総理に 福田康夫総理大臣（当時） 「私の内閣はどういう内閣かということになるんですけれども、私は冗談でね、背水の陣内閣というふうに言っております」 総理を務め…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：687</span>
+                  <a class="ev-link" href="https://www.youtube.com/watch?v=hh_KRqECkTs" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://i.pinimg.com/564x/a0/d0/14/a0d014f25c3ae6e1e29e9fa635d74c17.jpg" alt="メルカリ、学びのフリマアプリ「teacha」提供開始 〜オフィシャルパートナー第一弾として学研プラス" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / Pinterest</span>
+                  <span>2026/09/29</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://ie.pinterest.com/pin/393783561193132443/" target="_blank" rel="noopener">メルカリ、学びのフリマアプリ「teacha」提供開始 〜オフィシャルパートナー第一弾として学研プラス、ユーキャンが参加〜 | 株式会社メルカリ</a></h4>
+                <p class="ev-snippet">メルカリ、学びのフリマアプリ「teacha」提供開始 〜オフィシャルパートナー第一弾として学研プラス、ユーキャンが参加〜 | 株式会社メルカリ</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：625</span>
+                  <a class="ev-link" href="https://ie.pinterest.com/pin/393783561193132443/" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://scontent-lhr6-2.cdninstagram.com/v/t51.82787-15/846320341_18348724951271224_5838117339603914863_n.webp?stp=dst-jpg_e35_tt6&amp;_nc_cat=105&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=tiCds8xdD68Q7kNvwG27hVt&amp;_nc_oc=Adr72c7538qjba1iL_wNfgtiitV2hWqd-u2sI5MUiMFhj6CjrD3LgFB_KqfMnjNcRtg&amp;_nc_zt=23&amp;_nc_ht=scontent-lhr6-2.cdninstagram.com&amp;edm=AL-3X8kEAAAA&amp;_nc_gid=dIb6sOdnIUIngGvVdU6ERw&amp;oh=00_AQNy6bmzySj0aCRmFRbZNyLuxgosGb4QE1p9lCbsoyDJDg&amp;oe=6AD9823D" alt="⁡ ひと粒の鉱石♡ ⁡簡単グラデスティックキーホルダーの作り方 ⁡⁡ ⁡\ かんたん！わかりやすい " loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / Instagram</span>
+                  <span>2026/10/16</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://www.instagram.com/p/DeiO0NUzNWl/" target="_blank" rel="noopener">⁡ ひと粒の鉱石♡ ⁡簡単グラデスティックキーホルダーの作り方 ⁡⁡ ⁡\ かんたん！わかりやすい / こちらの作り方動画をYouTub…</a></h4>
+                <p class="ev-snippet">⁡ ひと粒の鉱石♡ ⁡簡単グラデスティックキーホルダーの作り方 ⁡⁡ ⁡\ かんたん！わかりやすい / こちらの作り方動画をYouTube 「ＵＶレジンハンドメイドチャンネル」にて フル配信しております♡⁡⁡⁡⁡⁡⁡⁡ ⁡ぜひご覧くださいませ‪(っ ॑꒳ ॑c)⁡ ⁡⁡ 隠れ工房GreenOceanさんの材料…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：603</span>
+                  <a class="ev-link" href="https://www.instagram.com/p/DeiO0NUzNWl/" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://scontent-lhr11-1.cdninstagram.com/v/t51.82787-15/904247947_18353632090271224_6061791192258612849_n.webp?stp=dst-jpg_e35_tt6&amp;_nc_cat=111&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMiJ9&amp;_nc_ohc=-49FOc1aSo8Q7kNvwHsleRd&amp;_nc_oc=Ado_aN5EBeSJHrjKQiDsVqvw8sPcrEqJLCcMd97sVFNj3Unch_y7C4ow3QDvYC4D52Q&amp;_nc_zt=23&amp;_nc_ht=scontent-lhr11-1.cdninstagram.com&amp;edm=AJ-jyNUEAAAA&amp;_nc_gid=RX-BIfT1QXpOyvNwySD2lA&amp;_nc_ct=RQgsPBUKFQIAAAA&amp;oh=00_AQRycb-zFy8JkDKYvHzt9Sv-3EG-FjJetCtGQIUsrFrWlg&amp;oe=6B026CC8" alt="⁡ 最近制作した子たち(∩´∀`∩) ⁡⁡ ⁡\ かんたん！わかりやすい / レジン作品の作り方動画" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / Instagram</span>
+                  <span>2026/11/15</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://www.instagram.com/p/DfwiIgxRf1W/" target="_blank" rel="noopener">⁡ 最近制作した子たち(∩´∀`∩) ⁡⁡ ⁡\ かんたん！わかりやすい / レジン作品の作り方動画をYouTube 「ＵＶレジンハンド…</a></h4>
+                <p class="ev-snippet">⁡ 最近制作した子たち(∩´∀`∩) ⁡⁡ ⁡\ かんたん！わかりやすい / レジン作品の作り方動画をYouTube 「ＵＶレジンハンドメイドチャンネル」にて フル配信しております♡⁡⁡⁡⁡⁡⁡⁡ ⁡ぜひご覧くださいませ‪(っ ॑꒳ ॑c)⁡ ⁡⁡ 材料は greenocean.handmadeshop さん…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：527</span>
+                  <a class="ev-link" href="https://www.instagram.com/p/DfwiIgxRf1W/" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+    </div>
+  </section>
+
+  <!-- TAB 5: ACTIONS & MCP PROMPTS -->
+  <section id="tab-actions" class="tab-panel">
+    <div class="section-head">
+      <h2>2027年Q1 アクションプラン ＆ Meltwater MCP ライブデモ用プロンプト</h2>
+      <p>本データから導かれるマーケティング部・広報部向けの具体施策と、社内AI（Claude / ChatGPT等）＋Meltwater MCPですぐ再現できるプロンプト例です。</p>
+    </div>
+
+    
+      <div class="card action-card">
+        <div class="action-meta">
+          <span class="pill-tag">最優先施策 ①</span>
+          <span class="pill-tag" style="background:#f1f5f9;color:#334155">担当想定：広報部・マーケティング部</span>
+        </div>
+        <h3>「生成AI・DX資格」調査PRのシリーズ化（四半期ごと）</h3>
+        <p class="body-p"><strong>根拠（So What）：</strong>『2027年に役立つ資格ランキング』など独自調査リリースが、流行語大賞とは異なるビジネス・キャリア文脈の質の高いニュース露出を創出。</p>
+        <p class="body-p" style="margin-top:8px"><strong>次の一手（Now What）：</strong>2027年Q1に「社会人の生成AIリスキリング実態調査」を追加発表し、Webメディア露出から該当講座LPへの送客を計測する。</p>
+      </div>
+      <div class="card action-card">
+        <div class="action-meta">
+          <span class="pill-tag">重要施策 ②</span>
+          <span class="pill-tag" style="background:#f1f5f9;color:#334155">担当想定：デジタルマーケティング部</span>
+        </div>
+        <h3>「費用・口コミ・教育訓練給付金」検討障壁の解消コンテンツ強化</h3>
+        <p class="body-p"><strong>根拠（So What）：</strong>キャンペーン・費用・口コミカテゴリが1,138件発生しており、受講直前の比較フェーズで「独学との違い」「給付金の対象条件」への関心が高い。</p>
+        <p class="body-p" style="margin-top:8px"><strong>次の一手（Now What）：</strong>合格者のリアルな学習スケジュールと給付金シミュレーションをSNS・LP上部に配置し、新春キャンペーンのCVRを改善する。</p>
+      </div>
+      <div class="card action-card">
+        <div class="action-meta">
+          <span class="pill-tag">体制構築 ③</span>
+          <span class="pill-tag" style="background:#f1f5f9;color:#334155">担当想定：ブランド・PRチーム</span>
+        </div>
+        <h3>ノイズ（ミーム・無関係言及）を除外した純粋講座ニーズの週次トラッキング</h3>
+        <p class="body-p"><strong>根拠（So What）：</strong>流行語大賞関連の広範なSNS言及には講座検討と無関係な話題も混在するため、総量だけではマーケティング効果を見誤りやすい。</p>
+        <p class="body-p" style="margin-top:8px"><strong>次の一手（Now What）：</strong>Meltwater MCPで『純粋な講座検討・比較・合格報告』のみを抽出した週次ダッシュボードを運用し、講座別の需要変化を早期捕捉する。</p>
+      </div>
+
+    <div class="section-head" style="margin-top:26px">
+      <h2>そのまま使える Meltwater MCP プロンプト（3選）</h2>
+      <p>コピーしてMeltwater MCP接続済みAIに貼り付けることで、週次・月次の自動レポートや競合比較を即座に実行できます。</p>
+    </div>
+
+    
       <div class="card">
-        <div class="card-title">想定活用部門別・Q1活用ポイント</div>
-        <div class="card-sub">通信教育・生涯学習・資格｜マーケティング・講座企画／広報・PR／受講サポート・お客様相談部門向け　｜　直近90日間の実データ（ニュース最大 2026/11/16週・SNS最大 2026/11/02週）に基づく部門別の活用ポイント</div>
-        <div class="dept-grid"><div class="dept-card"><div class="dept-name">マーケティング・講座企画部門</div><p class="dept-text">「2027年に役立つ資格ランキング」（生成AIパスポートが初の1位）や新講座（女性ホルモンバランスアドバイザー講座）の反応を分析する。</p></div><div class="dept-card"><div class="dept-name">広報・PR部門</div><p class="dept-text">資格ランキング調査、ドローン国家資格の更新講習の東京会場開設、解答速報など、調査・サービスニュースの報道到達を確認する。</p></div><div class="dept-card"><div class="dept-name">受講サポート・お客様相談部門</div><p class="dept-text">Q&amp;Aサイトでの受講相談（保育資格など）や、宅建の合格点予想に関する投稿を把握する。</p></div></div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">Meltwater MCP × 生成AI 部門別プロンプト例</div>
-        <div class="card-sub">部門ごとに、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです（株式会社ユーキャンの直近90日間の話題に基づく）</div>
-        <div class="mcp-grid"><div class="mcp-card">
-          <div class="mcp-num">Q1</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【マーケティング・講座企画部門向け】</span>
-            <p class="mcp-q">ユーキャンの「2027年に役立つ資格ランキング」に関する報道とSNS投稿の反応を整理し、注目された資格を多い順に出して</p>
-            <button type="button" class="copy-btn" data-copy="ユーキャンの「2027年に役立つ資格ランキング」に関する報道とSNS投稿の反応を整理し、注目された資格を多い順に出して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q2</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【広報・PR部門向け】</span>
-            <p class="mcp-q">直近90日のユーキャンのニュース記事を、調査リリース・新講座・キャンペーン・提携に分類し、分類ごとの件数と主要媒体を出して</p>
-            <button type="button" class="copy-btn" data-copy="直近90日のユーキャンのニュース記事を、調査リリース・新講座・キャンペーン・提携に分類し、分類ごとの件数と主要媒体を出して">プロンプトをコピー</button>
-          </div>
-        </div><div class="mcp-card">
-          <div class="mcp-num">Q3</div>
-          <div class="mcp-body">
-            <span class="dept-tag">【受講サポート・お客様相談部門向け】</span>
-            <p class="mcp-q">ユーキャンの受講や資格取得に関するQ&amp;A・SNS投稿から、検討者が抱える疑問や不安を抽出して</p>
-            <button type="button" class="copy-btn" data-copy="ユーキャンの受講や資格取得に関するQ&amp;A・SNS投稿から、検討者が抱える疑問や不安を抽出して">プロンプトをコピー</button>
-          </div>
-        </div></div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <div class="card-title">今後の注目点（2027年Q1に向けた部門別ウォッチ項目）</div>
-        <ul class="watch-list"><li>マーケティング・講座企画部門：「2027年に役立つ資格ランキング」（生成AIパスポートが初の1位）や新講座（女性ホルモンバランスアドバイザー講座）の反応を分析する。</li><li>広報・PR部門：資格ランキング調査、ドローン国家資格の更新講習の東京会場開設、解答速報など、調査・サービスニュースの報道到達を確認する。</li><li>受講サポート・お客様相談部門：Q&amp;Aサイトでの受講相談（保育資格など）や、宅建の合格点予想に関する投稿を把握する。</li></ul>
-        <div class="method-box">
-          <strong>調査方法と出典</strong><br>
-          Meltwaterのリアルタイムデータ（MCP経由）を用いて集計しています。対象期間：2026年9月25日〜2026年12月24日（JST）／対象市場：日本市場（JP）。週次バケットは月曜始まり（JST）で、グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」です。根拠欄は対象企業との関連が確認できる実記事・実投稿から選定しています。個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」として表記しています。
-          <code>検索クエリ：(&quot;ユーキャン&quot; OR &quot;U-CAN&quot;)</code>
+        <span class="pill-tag">MCPプロンプト 1：需要予測・広告配分</span>
+        <h3 style="margin-top:8px">新春リスキリング商戦：講座別・SNS検討ボリュームランキング</h3>
+        <div class="prompt-box">
+          <pre class="prompt-text" id="prompt-0">直近14日間の日本語SNSにおいて『ユーキャン』と共起する資格名（FP、簿記、医療事務、宅建、生成AIパスポート、登録販売者等）の言及数を集計し、前週比で急上昇している講座トップ5と代表的な検討コメント（URL付き）を抽出してください。</pre>
+          <button type="button" class="copy-btn" data-copy="prompt-0">プロンプトをコピー</button>
         </div>
       </div>
-    </div>
+      <div class="card">
+        <span class="pill-tag">MCPプロンプト 2：PR効果測定</span>
+        <h3 style="margin-top:8px">調査リリースPRのメディア転載・SNS波及レポート</h3>
+        <div class="prompt-box">
+          <pre class="prompt-text" id="prompt-1">ユーキャンが発表した資格ランキング調査に関するニュース記事の転載媒体一覧（リーチ順）と、SNSで最も共感・拡散された引用コメントの論調をまとめてください。</pre>
+          <button type="button" class="copy-btn" data-copy="prompt-1">プロンプトをコピー</button>
+        </div>
+      </div>
+      <div class="card">
+        <span class="pill-tag">MCPプロンプト 3：競合差別化</span>
+        <h3 style="margin-top:8px">競合通信講座（フォーサイト・スタディング・アガルート）との比較検討分析</h3>
+        <div class="prompt-box">
+          <pre class="prompt-text" id="prompt-2">直近60日間で『ユーキャン』と主要競合（スタディング、フォーサイト、アガルート）を比較している投稿を抽出し、価格・サポート・教材品質の各軸での評価差を整理してください。</pre>
+          <button type="button" class="copy-btn" data-copy="prompt-2">プロンプトをコピー</button>
+        </div>
+      </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap foot-in">
-    <span>データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</span>
-    <span>株式会社ユーキャン</span>
+  <div class="footer-grid">
+    <div>
+      <h4>今後の注目点</h4>
+      <ul>
+        <li>1月新春CM投下に伴う「キャンペーン・受講料・口コミ」カテゴリの検索・SNS急伸度合い</li><li>生成AIパスポート・ITパスポート等デジタル系資格の検討比率の伸び</li><li>合格発表シーズンにおける合格報告UGCの拡散と新規検討者への波及効果</li>
+      </ul>
+    </div>
+    <div>
+      <h4>調査方法と出典</h4>
+      <p style="margin:0">対象期間：2026年9月26日〜2026年12月24日（直近90日間・日本語コンテンツ）。Meltwater MCPのアドホック検索・集計機能により、オンラインニュースおよび主要SNSの公開投稿を集計・分析しています。センチメント比率は未評価（unknown）を除いた評価済み件数を分母として算出しています。</p>
+    </div>
+    <div>
+      <h4>データ提供</h4>
+      <p style="margin:0;font-weight:700;color:var(--ink)">データ：Meltwater</p>
+      <p style="margin:6px 0 0">本ページはデモンストレーション用のサンプルレポートです。個人アカウント名は匿名化しています。</p>
+    </div>
   </div>
 </footer>
 
+<div id="infoPopover" class="popover" role="dialog" aria-live="polite"></div>
+<div id="chartTip" class="chart-tip"></div>
+
 <script>
 (function() {
+  // Tabs
   var tabBtns = document.querySelectorAll('.tab-btn');
-  var tabPanels = document.querySelectorAll('.tab-panel');
+  var panels = document.querySelectorAll('.tab-panel');
   tabBtns.forEach(function(btn) {
     btn.addEventListener('click', function() {
       var target = btn.getAttribute('data-tab');
-      tabBtns.forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-      tabPanels.forEach(function(p) { p.classList.remove('active'); });
+      tabBtns.forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      panels.forEach(function(p) { p.classList.remove('active'); });
       btn.classList.add('active');
       btn.setAttribute('aria-selected', 'true');
-      var panel = document.getElementById('tab-' + target);
-      if (panel) panel.classList.add('active');
+      var el = document.getElementById('tab-' + target);
+      if (el) el.classList.add('active');
+      hidePopover();
     });
   });
-  function closeAllPops() {
-    document.querySelectorAll('.popover.open').forEach(function(el) { el.classList.remove('open'); });
-    document.querySelectorAll('.info-btn').forEach(function(b) { b.setAttribute('aria-expanded', 'false'); });
+
+  // Evidence filters
+  var fBtns = document.querySelectorAll('.filter-btn');
+  var evCards = document.querySelectorAll('.ev-card');
+  fBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var f = btn.getAttribute('data-evfilter');
+      fBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      evCards.forEach(function(c) {
+        c.style.display = (f === 'all' || c.getAttribute('data-evkind') === f) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // Clickable info popovers
+  var pop = document.getElementById('infoPopover');
+  var activeBtn = null;
+  function hidePopover() {
+    if (pop) pop.classList.remove('show');
+    activeBtn = null;
   }
   document.querySelectorAll('.info-btn').forEach(function(btn) {
     btn.addEventListener('click', function(e) {
       e.stopPropagation();
-      var pop = document.getElementById(btn.getAttribute('data-pop'));
-      var wasOpen = pop && pop.classList.contains('open');
-      closeAllPops();
-      if (pop && !wasOpen) { pop.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+      if (activeBtn === btn && pop.classList.contains('show')) {
+        hidePopover();
+        return;
+      }
+      activeBtn = btn;
+      pop.textContent = btn.getAttribute('data-info') || '';
+      pop.classList.add('show');
+      var r = btn.getBoundingClientRect();
+      var pw = Math.min(340, window.innerWidth - 24);
+      var left = Math.max(12, Math.min(r.left, window.innerWidth - pw - 12));
+      var top = r.bottom + 8;
+      if (top + 120 > window.innerHeight) top = Math.max(12, r.top - 110);
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
     });
-  });
-  document.querySelectorAll('.pop-close').forEach(function(btn) {
-    btn.addEventListener('click', function(e) { e.stopPropagation(); closeAllPops(); });
   });
   document.addEventListener('click', function(e) {
-    if (!e.target.closest('.popover') && !e.target.closest('.info-btn')) closeAllPops();
+    if (pop && pop.classList.contains('show') && !pop.contains(e.target)) hidePopover();
   });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAllPops(); });
-  document.querySelectorAll('.ev-toggle').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var el = document.getElementById(btn.getAttribute('data-drawer'));
-      if (!el) return;
-      var open = el.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') hidePopover();
+  });
+
+  // SVG hover tooltips
+  var tip = document.getElementById('chartTip');
+  document.querySelectorAll('.pt-dot').forEach(function(dot) {
+    dot.addEventListener('mouseenter', function(e) {
+      tip.textContent = dot.getAttribute('data-tip') || '';
+      tip.style.display = 'block';
+    });
+    dot.addEventListener('mousemove', function(e) {
+      tip.style.left = Math.min(window.innerWidth - 330, e.clientX + 12) + 'px';
+      tip.style.top = Math.max(10, e.clientY - 38) + 'px';
+    });
+    dot.addEventListener('mouseleave', function() {
+      tip.style.display = 'none';
     });
   });
-  document.querySelectorAll('.chart-box').forEach(function(box) {
-    var tip = box.querySelector('.chart-tip');
-    var svg = box.querySelector('svg');
-    if (!tip || !svg) return;
-    svg.querySelectorAll('.pt').forEach(function(pt) {
-      function show() {
-        var rect = pt.getBoundingClientRect();
-        var brect = box.getBoundingClientRect();
-        tip.textContent = pt.getAttribute('data-label') + '：' + pt.getAttribute('data-val');
-        tip.style.left = (rect.left - brect.left + rect.width / 2) + 'px';
-        tip.style.top = (rect.top - brect.top) + 'px';
-        tip.style.opacity = '1';
-      }
-      pt.addEventListener('mouseenter', show);
-      pt.addEventListener('click', show);
-      pt.addEventListener('mouseleave', function() { tip.style.opacity = '0'; });
-    });
-  });
+
+  // Copy MCP prompt
   document.querySelectorAll('.copy-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
-      var txt = btn.getAttribute('data-copy') || '';
+      var id = btn.getAttribute('data-copy');
+      var pre = document.getElementById(id);
+      if (!pre) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          var orig = btn.textContent;
-          btn.textContent = 'コピーしました ✓';
-          setTimeout(function() { btn.textContent = orig; }, 1500);
-        });
+        navigator.clipboard.writeText(pre.textContent || '');
       }
+      var orig = btn.textContent;
+      btn.textContent = 'コピーしました ✓';
+      setTimeout(function() { btn.textContent = orig; }, 1600);
     });
   });
 })();

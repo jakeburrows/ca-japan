@@ -1,639 +1,991 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>ケルヒャー ジャパン株式会社 | メディア＆ソーシャル分析サンプル（Meltwater MCP）</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ケルヒャー ジャパン株式会社｜Meltwater MCP メディア・SNSインテリジェンスレポート</title>
 <style>
-  :root {
-    --brand: #1A1A1A;
-    --brand-dark: #111111;
-    --brand-accent: #D4A800;
-    --brand-soft: #FFFBE6;
-    --ink: #1A1A1A;
-    --muted: #556070;
-    --line: #E2E8F0;
-    --bg: #F7F9FC;
-    --card: #FFFFFF;
-    --pos: #15803D;
-    --neu: #64748B;
-    --neg: #B91C1C;
-    --radius: 14px;
-    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
-  }
-
-    * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  a { color: var(--brand); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-
-  /* Top bar */
-  .topbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 10px 0; }
-  .brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .brand-dot { width: 12px; height: 34px; border-radius: 6px; background: linear-gradient(180deg, var(--brand), var(--brand-accent)); flex-shrink: 0; }
-  .brand-ja { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .brand-en { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
-  .top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-  .badge-sample { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: var(--brand-soft); color: var(--brand-dark); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent); }
-  .mw-mark { font-size: 0.88rem; font-weight: 800; letter-spacing: 0.02em; color: #0B192C; display: inline-flex; align-items: center; gap: 6px; }
-  .mw-mark::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #00B5B8; display: inline-block; }
-
-  /* Hero */
-  .hero { background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%); color: #FFFFFF; padding: 36px 0 32px; position: relative; overflow: hidden; }
-  .hero::after { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%); pointer-events: none; }
-  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 0.8rem; opacity: 0.92; margin-bottom: 10px; }
-  .hero-pill { background: rgba(255,255,255,0.16); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
-  .hero h1 { margin: 0 0 10px; font-size: clamp(1.4rem, 2.8vw, 1.95rem); font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
-  .hero-lead { margin: 0; max-width: 820px; font-size: 0.96rem; opacity: 0.95; }
-
-  .scope-banner { margin: 18px 0 0; padding: 12px 16px; border-radius: 10px; background: #FFFBEB; border: 1px solid #F59E0B; color: #78350F; font-size: 0.86rem; }
-
-  /* Section & KPIs */
-  .section-title { font-size: 0.84rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); margin: 26px 0 12px; display: flex; align-items: center; gap: 8px; }
-  .section-title::before { content: ""; width: 18px; height: 3px; border-radius: 2px; background: var(--brand-accent); }
-  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .kpi-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px; box-shadow: var(--shadow); transition: transform .15s ease, border-color .15s ease; }
-  .kpi-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); }
-  .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  .kpi-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
-  .info-btn { appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--brand); width: 24px; height: 24px; border-radius: 50%; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1; transition: all .15s ease; }
-  .info-btn:hover, .info-btn[aria-expanded="true"] { background: var(--brand); color: #FFF; border-color: var(--brand); }
-  .kpi-value { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.2; }
-  .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
-  .info-popover { position: absolute; left: 12px; right: 12px; top: 52px; z-index: 30; background: #0F172A; color: #F8FAFC; border-radius: 12px; padding: 14px 15px; font-size: 0.79rem; line-height: 1.55; box-shadow: 0 14px 32px rgba(15,23,42,0.28); }
-  .pop-title { font-weight: 800; color: #7DD3FC; margin-bottom: 6px; font-size: 0.82rem; }
-  .pop-body strong { color: #FFFFFF; }
-
-  /* Tabs */
-  .tabs-nav { margin: 28px 0 18px; border-bottom: 2px solid var(--line); display: flex; gap: 6px; overflow-x: auto; }
-  .tab-btn { appearance: none; border: none; background: transparent; padding: 12px 18px; font-size: 0.92rem; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: color .15s ease, border-color .15s ease; }
-  .tab-btn:hover { color: var(--ink); }
-  .tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); }
-  .tab-panel[hidden] { display: none; }
-
-  /* Grid & Cards */
-  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
-  .grid-2 .card { margin-bottom: 0; }
-  .card h2 { margin: 0 0 4px; font-size: 1.04rem; font-weight: 800; color: var(--ink); }
-  .card-sub { margin: 0 0 14px; font-size: 0.82rem; color: var(--muted); }
-
-  /* Charts */
-  .chart-wrap { position: relative; width: 100%; overflow: hidden; }
-  .chart-svg { width: 100%; height: 220px; display: block; }
-  .chart-tooltip { position: absolute; pointer-events: none; background: #0F172A; color: #FFF; padding: 7px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; box-shadow: 0 8px 20px rgba(15,23,42,0.22); opacity: 0; transition: opacity .12s ease; white-space: nowrap; z-index: 10; }
-
-  /* Sentiment bar */
-  .sent-bar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 12px 0; }
-  .sent-seg-pos { background: var(--pos); }
-  .sent-seg-neu { background: var(--neu); }
-  .sent-seg-neg { background: var(--neg); }
-  .sent-legend { display: flex; flex-wrap: wrap; gap: 12px 20px; font-size: 0.82rem; }
-  .sent-item { display: inline-flex; align-items: center; gap: 6px; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .dot-pos { background: var(--pos); }
-  .dot-neu { background: var(--neu); }
-  .dot-neg { background: var(--neg); }
-
-  /* Ranking bars */
-  .rank-list { display: flex; flex-direction: column; gap: 10px; }
-  .rank-row { display: grid; grid-template-columns: minmax(110px, 1.3fr) 2fr auto; align-items: center; gap: 10px; font-size: 0.83rem; }
-  .rank-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rank-track { height: 10px; border-radius: 999px; background: var(--brand-soft); overflow: hidden; }
-  .rank-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), var(--brand-accent)); }
-  .rank-val { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-  /* Chips */
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-dark); font-size: 0.8rem; font-weight: 600; }
-  .chip small { opacity: 0.72; font-weight: 700; }
-
-  /* Takeaways */
-  .takeaways { margin: 0; padding-left: 20px; }
-  .takeaways li { margin-bottom: 10px; font-size: 0.9rem; }
-  .takeaways li:last-child { margin-bottom: 0; }
-
-  /* Evidence toggle & list */
-  .ev-toggle { appearance: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--brand); background: var(--brand-soft); color: var(--brand-dark); font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all .15s ease; }
-  .ev-toggle:hover { background: var(--brand); color: #FFF; }
-  .ev-panel { margin-top: 16px; display: grid; gap: 12px; }
-  .ev-panel[hidden] { display: none; }
-  .ev-item { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #FAFBFD; }
-  .ev-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.77rem; color: var(--muted); margin-bottom: 6px; }
-  .ev-src { font-weight: 700; color: var(--brand-dark); }
-  .ev-sent { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; }
-  .ev-sent-positive { background: #DCFCE7; color: #166534; }
-  .ev-sent-neutral { background: #E2E8F0; color: #334155; }
-  .ev-sent-negative { background: #FEE2E2; color: #991B1B; }
-  .ev-title { font-size: 0.93rem; font-weight: 700; margin: 0 0 6px; color: var(--ink); }
-  .ev-excerpt { font-size: 0.84rem; color: #334155; margin: 0 0 8px; }
-  .ev-link { font-size: 0.8rem; font-weight: 700; }
-
-  /* MCP Prompts */
-  .prompt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .prompt-card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--brand-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-  .prompt-num { font-size: 0.75rem; font-weight: 800; color: var(--brand); letter-spacing: 0.05em; }
-  .prompt-text { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
-  .copy-btn { align-self: flex-start; appearance: none; border: 1px solid var(--brand); background: #FFF; color: var(--brand-dark); border-radius: 8px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all .15s ease; }
-  .copy-btn:hover { background: var(--brand); color: #FFF; }
-
-  /* Method & Footer */
-  .method-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-  .method-table th, .method-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  .method-table th { width: 160px; color: var(--muted); font-weight: 700; }
-  .code-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; background: #F1F5F9; padding: 3px 7px; border-radius: 6px; word-break: break-all; display: inline-block; }
-  footer { margin: 36px 0 42px; text-align: center; font-size: 0.8rem; color: var(--muted); }
-
-  @media (max-width: 900px) {
-    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-2 { grid-template-columns: 1fr; }
-    .prompt-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 520px) {
-    .kpi-grid { grid-template-columns: 1fr; }
-    .topbar-inner { flex-wrap: wrap; }
-  }
-
-
-  .dept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .dept-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; background: #FFFFFF; }
-  .dept-name { font-size: 0.86rem; font-weight: 800; color: var(--brand-dark); margin-bottom: 6px; }
-  .dept-text { margin: 0; font-size: 0.86rem; color: #334155; }
-  .dept-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--brand-dark); background: #FFFFFF; border: 1px solid var(--brand); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
-  .hero-pill-dept { background: rgba(255,255,255,0.26); }
-  .note-small { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
-  @media (max-width: 900px) { .dept-grid { grid-template-columns: 1fr; } }
-
+:root {
+  --primary: #1A1A1A;
+  --secondary: #B45309;
+  --accent: #FFD100;
+  --soft: #fefce8;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --bg: #f8fafc;
+  --card: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.brand-mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15.5px; color: var(--primary); }
+.brand-swatch { width: 14px; height: 14px; border-radius: 4px; background: var(--primary); border: 2px solid var(--accent); display: inline-block; flex-shrink: 0; }
+.top-right { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.sample-badge { background: #fef3c7; color: #92400e; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid #fde68a; }
+.mw-mark { font-weight: 800; color: #0b2545; letter-spacing: 0.04em; font-size: 13px; }
+.hero {
+  background: linear-gradient(125deg, #FFD100 0%, #F5C400 62%, #E5A900 100%);
+  color: #1A1A1A;
+  padding: 36px 24px 30px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px; }
+.hero-pill { background: rgba(26,26,26,0.10); border: 1px solid rgba(26,26,26,0.24); padding: 4px 11px; border-radius: 999px; font-weight: 600; }
+.hero h1 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 31px); line-height: 1.32; font-weight: 800; }
+.hero p { margin: 0; opacity: 0.94; font-size: 14.5px; max-width: 860px; }
+.scope-banner { margin-top: 14px; background: rgba(26,26,26,0.10); border-left: 3px solid var(--accent); padding: 8px 12px; font-size: 12.5px; border-radius: 0 6px 6px 0; }
+.tabs { background: #fff; border-bottom: 1px solid var(--line); padding: 0 24px; overflow-x: auto; }
+.tabs-inner { max-width: 1120px; margin: 0 auto; display: flex; gap: 4px; }
+.tab-btn {
+  appearance: none; border: none; background: transparent; padding: 14px 16px;
+  font-size: 13.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+  border-bottom: 3px solid transparent; white-space: nowrap; font-family: inherit;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab-btn:hover { color: var(--primary); }
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+main { padding: 26px 24px 56px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.section-head { margin-bottom: 18px; }
+.section-head h2 { margin: 0 0 6px; font-size: 20px; font-weight: 800; color: var(--ink); }
+.section-head p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.kpi-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+  box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+}
+.kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.kpi-val { font-size: 28px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+.kpi-unit { font-size: 14px; font-weight: 700; margin-left: 3px; color: var(--muted); }
+.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.info-btn {
+  appearance: none; border: 1px solid #cbd5e1; background: #f8fafc; color: var(--primary);
+  width: 20px; height: 20px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  vertical-align: middle; flex-shrink: 0; font-family: inherit;
+}
+.info-btn:hover { background: var(--soft); border-color: var(--primary); }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+}
+.card h3 { margin: 0 0 12px; font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.pill-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--soft); color: var(--primary); }
+.body-p { margin: 0; font-size: 13.5px; color: #334155; }
+.metric-hint { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12px; font-weight: 700; color: var(--secondary); }
+.chart-box { position: relative; width: 100%; overflow-x: auto; }
+.chart-svg { width: 100%; height: auto; display: block; min-width: 480px; }
+.pt-dot { cursor: pointer; transition: opacity 0.15s; }
+.pt-dot:hover { opacity: 1; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.25)); }
+.sent-bar { display: flex; height: 22px; border-radius: 999px; overflow: hidden; background: #e2e8f0; margin: 10px 0 12px; }
+.sent-pos { background: #10b981; }
+.sent-neu { background: #94a3b8; }
+.sent-neg { background: #ef4444; }
+.sent-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); }
+.sent-legend i, .split-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+.cep-row { margin-bottom: 14px; }
+.cep-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13.5px; margin-bottom: 5px; }
+.cep-name { font-weight: 700; color: var(--ink); }
+.cep-nums { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.cep-track { height: 14px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
+.cep-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+.cep-meta { display: flex; gap: 12px; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.split-bar { display: flex; height: 34px; border-radius: 10px; overflow: hidden; background: #e2e8f0; margin-bottom: 12px; }
+.split-seg { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12.5px; font-weight: 700; white-space: nowrap; padding: 0 8px; }
+.split-legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--muted); }
+.callout { background: var(--soft); border-left: 4px solid var(--primary); padding: 14px 16px; border-radius: 0 10px 10px 0; }
+.accent-callout { background: #fffbeb; border-left-color: var(--accent); }
+.callout-tag { font-size: 11.5px; font-weight: 800; color: var(--primary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.03em; }
+.accent-callout .callout-tag { color: #92400e; }
+.callout p { margin: 0; font-size: 13.5px; color: #1e293b; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.filter-btn {
+  appearance: none; border: 1px solid var(--line); background: #fff; color: var(--muted);
+  padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.ev-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  display: flex; flex-direction: column; transition: transform 0.15s, box-shadow 0.15s;
+}
+.ev-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(15,23,42,0.07); }
+.ev-thumb { width: 100%; height: 170px; object-fit: cover; background: #f1f5f9; display: block; border-bottom: 1px solid var(--line); }
+.ev-body { padding: 14px 16px; display: flex; flex-direction: column; flex: 1; }
+.ev-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+.ev-kind { font-weight: 800; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
+.kind-news { background: #e0f2fe; color: #0369a1; }
+.kind-soc { background: #f3e8ff; color: #7e22ce; }
+.ev-sent { font-weight: 700; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; }
+.badge-pos { background: #dcfce7; color: #15803d; }
+.badge-neu { background: #f1f5f9; color: #475569; }
+.badge-neg { background: #fee2e2; color: #b91c1c; }
+.ev-title { margin: 0 0 8px; font-size: 14px; font-weight: 800; line-height: 1.45; }
+.ev-title a { color: var(--ink); text-decoration: none; }
+.ev-title a:hover { color: var(--primary); text-decoration: underline; }
+.ev-snippet { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); flex: 1; }
+.ev-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; }
+.ev-metric { color: var(--muted); font-weight: 600; }
+.ev-link { color: var(--primary); font-weight: 800; text-decoration: none; }
+.ev-link:hover { text-decoration: underline; }
+.action-card { border-left: 4px solid var(--primary); }
+.action-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.prompt-box { background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 14px 16px; font-size: 13px; position: relative; margin-top: 8px; }
+.prompt-text { white-space: pre-wrap; margin: 0 0 10px; font-family: inherit; }
+.copy-btn {
+  appearance: none; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff;
+  padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.copy-btn:hover { background: rgba(255,255,255,0.22); }
+.kp-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.kp-chip { background: var(--soft); color: var(--primary); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+footer {
+  background: #ffffff; border-top: 1px solid var(--line); padding: 28px 24px 40px; font-size: 12.5px; color: var(--muted);
+}
+.footer-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+footer h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--ink); }
+footer ul { margin: 0; padding-left: 18px; }
+footer li { margin-bottom: 4px; }
+.popover {
+  position: fixed; z-index: 200; max-width: 340px; background: #0f172a; color: #f8fafc;
+  padding: 12px 14px; border-radius: 10px; font-size: 12.5px; line-height: 1.55;
+  box-shadow: 0 12px 30px rgba(15,23,42,0.28); display: none;
+}
+.popover.show { display: block; }
+.chart-tip {
+  position: fixed; z-index: 180; pointer-events: none; background: #0f172a; color: #fff;
+  padding: 7px 11px; border-radius: 7px; font-size: 12px; font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22); display: none; max-width: 320px;
+}
+@media (max-width: 640px) {
+  .topbar { padding: 10px 14px; }
+  .hero { padding: 26px 14px 22px; }
+  main { padding: 18px 14px 44px; }
+  .tabs { padding: 0 10px; }
+  .tab-btn { padding: 12px 12px; font-size: 12.5px; }
+}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="wrap topbar-inner">
-    <div class="brand-lockup">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <div style="min-width:0">
-        <div class="brand-ja">ケルヒャー ジャパン株式会社</div>
-        <div class="brand-en">Kärcher Japan Co., Ltd.</div>
-      </div>
-    </div>
-    <div class="top-right">
-      <span class="badge-sample">サンプル</span>
-      <span class="mw-mark">Meltwater</span>
-    </div>
+  <div class="brand-mark">
+    <span class="brand-swatch"></span>
+    <span>ケルヒャー ジャパン株式会社</span>
+  </div>
+  <div class="top-right">
+    <span class="sample-badge">サンプル</span>
+    <span class="mw-mark">Meltwater</span>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap">
     <div class="hero-meta">
-      <span class="hero-pill hero-pill-dept">清掃機器メーカー｜ブランドマーケ／EC・リテール販促／広報・PR部門向け</span>
-      <span class="hero-pill">対象期間：2026/09/25〜2026/12/24（直近90日間）</span>
-      <span class="hero-pill">データ：Meltwater MCP</span>
+      <span class="hero-pill">清掃機器メーカー</span>
+      <span class="hero-pill">想定部門：マーケティング・PR・ECプロモーション</span>
+      <span class="hero-pill">対象期間：2026/09/26〜2026/12/24（直近90日間）</span>
     </div>
-    <h1>ケルヒャー ジャパン株式会社 メディア＆ソーシャル動向レポート</h1>
-    <p class="hero-lead">メディア報道 1,286件（最大 10/26週 215件）・SNS言及 13,193件（最大 11/23週 2,709件）。SNS好意度 24.5%、SNS言及の中心はX（旧Twitter）（12,083件）。</p>
+    <h1>「年末大掃除×ハンズ渋谷洗浄PR×スチーム新作」：季節ピーク＆清掃CEP購買ファネル分析</h1>
+    <p>直近90日間の国内15,735件の言及から、11/23週（3,109件：ブラックフライデー＆年末大掃除始動）の爆発的需要と、ハンズ渋谷店「洗浄寄せ書き」PR・新製品SC 1 Multiのインフルエンサー波及が購買検討を押し上げる構造を可視化しました。</p>
+    <div class="scope-banner">本レポートはケルヒャー ジャパン株式会社のマーケティング・PR・EC部門向けに、年末商戦〜春の新生活/洗車シーズンへ向けたCEP別の購買トリガーとPR施策効果をテーマに設計しています。</div>
   </div>
 </section>
 
+<nav class="tabs" role="tablist" aria-label="レポートセクション">
+  <div class="tabs-inner">
+    <button type="button" class="tab-btn active" data-tab="summary" role="tab" aria-selected="true">エグゼクティブ・サマリー</button>
+    <button type="button" class="tab-btn" data-tab="cep" role="tab" aria-selected="false">CEP・会話カテゴリ別SOV</button>
+    <button type="button" class="tab-btn" data-tab="special" role="tab" aria-selected="false">季節ピーク＆清掃CEP購買ファネル</button>
+    <button type="button" class="tab-btn" data-tab="evidence" role="tab" aria-selected="false">注目記事・SNS投稿（12件）</button>
+    <button type="button" class="tab-btn" data-tab="actions" role="tab" aria-selected="false">Q1アクション＆MCPプロンプト</button>
+  </div>
+</nav>
+
 <main class="wrap">
-  <div class="section-title">要点（直近90日間の主要KPI・各カードの ⓘ で算出式を表示）</div>
-  <section class="kpi-grid" aria-label="主要KPI">
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">メディア報道件数</span>
-            <button type="button" class="info-btn" aria-label="メディア報道件数の算出方法" aria-expanded="false" data-info-target="pop-0">ⓘ</button>
-          </div>
-          <div class="kpi-value">1,286件</div>
-          <div class="kpi-sub">推定リーチ 119.4億</div>
-          <div class="info-popover" id="pop-0" role="dialog" aria-label="メディア報道件数の算出根拠" hidden>
-            <div class="pop-title">メディア報道件数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内のニュース・放送で検索条件に一致した記事・番組の総件数（doc count）＝1,286件。週次バケット14週の合計（1,286件）と一致。<br><strong>推定リーチ：</strong>各掲載媒体の推定閲覧者数（reach）の合算値（11,939,197,345）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
-          </div>
-        </article>
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">ソーシャル言及数</span>
-            <button type="button" class="info-btn" aria-label="ソーシャル言及数の算出方法" aria-expanded="false" data-info-target="pop-1">ⓘ</button>
-          </div>
-          <div class="kpi-value">13,193件</div>
-          <div class="kpi-sub">総エンゲージメント 119,360</div>
-          <div class="info-popover" id="pop-1" role="dialog" aria-label="ソーシャル言及数の算出根拠" hidden>
-            <div class="pop-title">ソーシャル言及数の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>対象期間（2026/09/25〜2026/12/24・JST）に日本国内の主要SNS（X・Instagram・YouTube・TikTok・Bluesky・ブログ・掲示板等）で一致した公開投稿の総件数＝13,193件。週次バケット14週の合計（13,193件）と一致。<br><strong>総エンゲージメント：</strong>いいね・返信・リポスト・シェア等の総アクション数（119,360件）。<br><strong>対象範囲：</strong>日本市場・ブランド言及（直近90日間）</div>
-          </div>
-        </article>
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">ソーシャル好意度</span>
-            <button type="button" class="info-btn" aria-label="ソーシャル好意度の算出方法" aria-expanded="false" data-info-target="pop-2">ⓘ</button>
-          </div>
-          <div class="kpi-value">24.5%</div>
-          <div class="kpi-sub">ポジ 3,234件 / ネガ 6.3%</div>
-          <div class="info-popover" id="pop-2" role="dialog" aria-label="ソーシャル好意度の算出根拠" hidden>
-            <div class="pop-title">ソーシャル好意度の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>ソーシャルポジティブ比率 ＝ ポジティブ3,234件 ÷ センチメント判定済み件数（ポジ3,234＋ニュートラル9,123＋ネガ836＝13,193件）× 100 ＝ 24.5%。<br><strong>内訳：</strong>ポジティブ 24.5%（3,234件）／ニュートラル 69.2%（9,123件）／ネガティブ 6.3%（836件）。<br><strong>判定：</strong>Meltwater自然言語センチメント解析（日本語対応）。</div>
-          </div>
-        </article>
-        <article class="kpi-card">
-          <div class="kpi-head">
-            <span class="kpi-label">最大話題ピーク週</span>
-            <button type="button" class="info-btn" aria-label="最大話題ピーク週の算出方法" aria-expanded="false" data-info-target="pop-3">ⓘ</button>
-          </div>
-          <div class="kpi-value">11/23週</div>
-          <div class="kpi-sub">SNS 2,709件（メディア最大：10/26週 215件）</div>
-          <div class="info-popover" id="pop-3" role="dialog" aria-label="最大話題ピーク週の算出根拠" hidden>
-            <div class="pop-title">最大話題ピーク週の算出根拠</div>
-            <div class="pop-body"><strong>計算式：</strong>90日間の週次バケット（月曜始まり・JST）のうち、ソーシャル言及数が最大の週を抽出。最大は 2026/11/23週（2,709件、SNS全体 13,193件の20.5%）。メディア報道の最大週は 2026/10/26週（215件）。<br><strong>期間：</strong>2026/09/25〜2026/12/24（直近90日間・JST基準）。最初の週（9/21週）は9/25以降、最終週（12/21週）は12/24までの分を集計。</div>
-          </div>
-        </article>
-  </section>
+  <!-- TAB 1: SUMMARY -->
+  <section id="tab-summary" class="tab-panel active">
+    <div class="section-head">
+      <h2>マーケティング・PR・ECプロモーション向け エグゼクティブ・サマリー</h2>
+      <p>直近90日間の国内オンラインニュース・SNS全量データから、週次波及・論調構造・最優先インサイトを整理しました。</p>
+    </div>
 
-  <nav class="tabs-nav" role="tablist" aria-label="分析タブ">
-    <button type="button" class="tab-btn active" role="tab" id="tab-media" aria-selected="true" aria-controls="panel-media">1. メディアモニタリング（Media）</button>
-    <button type="button" class="tab-btn" role="tab" id="tab-social" aria-selected="false" aria-controls="panel-social">2. ソーシャルリスニング（Social）</button>
-    <button type="button" class="tab-btn" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">3. MCP活用＆年明けアクション</button>
-  </nav>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">90日間 総言及数</span>
+          <button type="button" class="info-btn" data-info="計算根拠：2026/09/26〜2026/12/24の日本語全量ドキュメント数（Meltwater content_aggregate metrics.count = 15,735件、14週次バケット合計 = 15,735件）。">ⓘ</button>
+        </div>
+        <div class="kpi-val">15,735<span class="kpi-unit">件</span></div>
+        <div class="kpi-sub">週平均 1,124件（14週間）</div>
+      </div>
 
-  <section class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media">
-    <div class="card">
-      <h2>週次メディア報道推移（ニュース・放送）</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次記事数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/10/26週 215件。点にカーソルを合わせると件数と構成比を表示</p>
-      <div class="chart-wrap">
-        <svg class="chart-svg" id="svg-media-trend" role="img" aria-label="週次メディア報道推移チャート"></svg>
-        <div class="chart-tooltip" id="tip-media"></div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">最大話題ピーク週</span>
+          <button type="button" class="info-btn" data-info="計算根拠：週次バケット（月曜始まり）のうち最大件数を記録した週。2026/11/23週の 3,109件 ÷ 週平均 1,124件 = 平常比 2.8倍。">ⓘ</button>
+        </div>
+        <div class="kpi-val">11/23<span class="kpi-unit">週</span></div>
+        <div class="kpi-sub">3,109件（週平均比 2.8倍）</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">ポジティブ比率</span>
+          <button type="button" class="info-btn" data-info="計算式：ポジティブ 3,401件 ÷ 評価済み総数 15,733件（Pos 3,401 + Neu 11,454 + Neg 878）× 100 = 21.6%。※未評価（unknown）2件は分母から除外。">ⓘ</button>
+        </div>
+        <div class="kpi-val" style="color:#059669">21.6<span class="kpi-unit">%</span></div>
+        <div class="kpi-sub">ネガティブ 5.6%・ネットセンチメント +16%</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">最大CEP・会話カテゴリ</span>
+          <button type="button" class="info-btn" data-info="計算根拠：Meltwater customFaceting により定義した6個の会話カテゴリ（CEP）のうち最多言及カテゴリ。「高圧洗浄機・Kシリーズ製品評価」は 7,341件（ポジティブ 13.6% / ネガティブ 2.4%）。">ⓘ</button>
+        </div>
+        <div class="kpi-val" style="font-size:19px;padding-top:4px">高圧洗浄機・Kシリーズ製品評価</div>
+        <div class="kpi-sub">7,341件（Pos 13.6% / Net +11.3%）</div>
       </div>
     </div>
-    <div class="grid-2">
+
+    <div class="insight-grid">
+      
+        <div class="card">
+          <span class="pill-tag">11/23週に最大ピーク</span>
+          <h3 style="margin-top:10px">ブラックフライデー×年末大掃除で3,109件（週平均比2.8倍）へ急伸</h3>
+          <p class="body-p">11月中旬〜12月にかけてベランダ・外壁・窓掃除の投稿とAmazon/楽天セール購入報告が集中。高圧洗浄機（7,341件）に加え、購入検討・セール文脈（3,022件）がEC需要を直接牽引しました。</p>
+        </div>
+        <div class="card">
+          <span class="pill-tag">PR施策の大成功</span>
+          <h3 style="margin-top:10px">ハンズ渋谷店「洗浄寄せ書き」＆新製品「SC 1 Multi」が好意度21.6%を牽引</h3>
+          <p class="body-p">閉店迫るハンズ渋谷店の外壁に高圧洗浄でメッセージを描く体験型PRがニュース・SNS双方で高評価を獲得。ポジティブ21.6%・ネガティブ5.6%（ネット+16.0%）の強いブランド熱量を記録しました。</p>
+        </div>
+        <div class="card">
+          <span class="pill-tag">通年需要の拡大余地</span>
+          <h3 style="margin-top:10px">洗車（2,622件）・業務用/自治体（2,014件）・スチーム（1,509件）が分散成長</h3>
+          <p class="body-p">年末大掃除一極集中から、春の洗車・梅雨のカビ対策・キッチンの高温スチームへとCEPを季節横断で設計することで、Q1〜Q2のオフピーク底上げが可能です。</p>
+        </div>
+    </div>
+
+    <div class="card">
+      <h3>週次言及数トレンド（2026/09/26〜2026/12/24） <button type="button" class="info-btn" data-info="Meltwater content_aggregate date(interval=week) による週次ドキュメント件数。各ポイントにカーソルを合わせると該当週の件数とセンチメント内訳を表示します。">ⓘ</button></h3>
+      <div class="chart-box">
+    <svg class="chart-svg" viewBox="0 0 680 240" role="img" aria-label="週次言及数トレンド">
+      <defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1A1A1A" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#1A1A1A" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      <line x1="54" y1="202" x2="660" y2="202" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+                  <text x="46" y="206" text-anchor="end" font-size="10.5" fill="#64748b">0</text><line x1="54" y1="157" x2="660" y2="157" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+                  <text x="46" y="161" text-anchor="end" font-size="10.5" fill="#64748b">777</text><line x1="54" y1="112" x2="660" y2="112" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+                  <text x="46" y="116" text-anchor="end" font-size="10.5" fill="#64748b">1,555</text><line x1="54" y1="67" x2="660" y2="67" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+                  <text x="46" y="71" text-anchor="end" font-size="10.5" fill="#64748b">2,332</text><line x1="54" y1="22" x2="660" y2="22" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+                  <text x="46" y="26" text-anchor="end" font-size="10.5" fill="#64748b">3,109</text>
+      <path d="M54,182.5 L100.6,148.3 L147.2,148 L193.8,124.4 L240.5,154.4 L287.1,157.9 L333.7,147.3 L380.3,165.6 L426.9,141.3 L473.5,22 L520.2,133.4 L566.8,98.1 L613.4,127.8 L660,165.9 L660,202 L54,202 Z" fill="url(#areaGrad)"/>
+      <path d="M54,182.5 L100.6,148.3 L147.2,148 L193.8,124.4 L240.5,154.4 L287.1,157.9 L333.7,147.3 L380.3,165.6 L426.9,141.3 L473.5,22 L520.2,133.4 L566.8,98.1 L613.4,127.8 L660,165.9" fill="none" stroke="#1A1A1A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      
+            <circle class="pt-dot" cx="54" cy="182.5" r="3.8" fill="#1A1A1A" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/09/21週：337件（Pos 51 / Neu 265 / Neg 21・Net 8.9%）"/>
+            <text x="54" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">9/21</text>
+          
+            <circle class="pt-dot" cx="100.6" cy="148.3" r="3.8" fill="#1A1A1A" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/09/28週：927件（Pos 160 / Neu 688 / Neg 79・Net 8.7%）"/>
+            
+          
+            <circle class="pt-dot" cx="147.2" cy="148" r="3.8" fill="#1A1A1A" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/10/05週：932件（Pos 215 / Neu 587 / Neg 130・Net 9.1%）"/>
+            <text x="147.2" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">10/5</text>
+          
+            <circle class="pt-dot" cx="193.8" cy="124.4" r="3.8" fill="#1A1A1A" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/10/12週：1,341件（Pos 290 / Neu 1,010 / Neg 41・Net 18.6%）"/>
+            
+          
+            <circle class="pt-dot" cx="240.5" cy="154.4" r="3.8" fill="#1A1A1A" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/10/19週：823件（Pos 203 / Neu 559 / Neg 61・Net 17.3%）"/>
+            <text x="240.5" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">10/19</text>
+          
+            <circle class="pt-dot" cx="287.1" cy="157.9" r="3.8" fill="#1A1A1A" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/10/26週：761件（Pos 115 / Neu 598 / Neg 48・Net 8.8%）"/>
+            
+          
+            <circle class="pt-dot" cx="333.7" cy="147.3" r="3.8" fill="#1A1A1A" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/11/02週：944件（Pos 173 / Neu 712 / Neg 59・Net 12.1%）"/>
+            <text x="333.7" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">11/2</text>
+          
+            <circle class="pt-dot" cx="380.3" cy="165.6" r="3.8" fill="#1A1A1A" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/11/09週：628件（Pos 114 / Neu 469 / Neg 45・Net 11.0%）"/>
+            
+          
+            <circle class="pt-dot" cx="426.9" cy="141.3" r="3.8" fill="#1A1A1A" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/11/16週：1,048件（Pos 222 / Neu 782 / Neg 44・Net 17.0%）"/>
+            <text x="426.9" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">11/16</text>
+          
+            <circle class="pt-dot" cx="473.5" cy="22" r="5.5" fill="#FFD100" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/11/23週：3,109件（Pos 569 / Neu 2,461 / Neg 79・Net 15.8%）"/>
+            <text x="473.5" y="228" text-anchor="middle" font-size="10" fill="#1A1A1A" font-weight="700">11/23</text>
+          
+            <circle class="pt-dot" cx="520.2" cy="133.4" r="3.8" fill="#1A1A1A" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/11/30週：1,185件（Pos 234 / Neu 835 / Neg 116・Net 10.0%）"/>
+            <text x="520.2" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">11/30</text>
+          
+            <circle class="pt-dot" cx="566.8" cy="98.1" r="3.8" fill="#1A1A1A" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/12/07週：1,794件（Pos 490 / Neu 1,236 / Neg 66・Net 23.7%）"/>
+            
+          
+            <circle class="pt-dot" cx="613.4" cy="127.8" r="3.8" fill="#1A1A1A" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/12/14週：1,282件（Pos 363 / Neu 864 / Neg 55・Net 24.0%）"/>
+            <text x="613.4" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">12/14</text>
+          
+            <circle class="pt-dot" cx="660" cy="165.9" r="3.8" fill="#1A1A1A" stroke="#fff" stroke-width="1.8"
+              data-tip="2026/12/21週：624件（Pos 202 / Neu 388 / Neg 34・Net 26.9%）"/>
+            <text x="660" y="228" text-anchor="middle" font-size="10" fill="#64748b" font-weight="400">12/21</text>
+          
+    </svg></div>
+    </div>
+
+    <div class="two-col">
       <div class="card">
-        <h2>メディア論調（センチメント構成）</h2>
-        <p class="card-sub">Meltwater自動センチメント解析に基づく報道トーン内訳（判定済み 1,283件）</p>
-        <div class="sent-bar" aria-label="メディアセンチメント比率">
-          <div class="sent-seg-pos" style="width:5.4%"></div>
-          <div class="sent-seg-neu" style="width:94.4%"></div>
-          <div class="sent-seg-neg" style="width:0.2%"></div>
+        <h3>週次ネットセンチメント推移 <button type="button" class="info-btn" data-info="計算式：各週の (ポジティブ件数 − ネガティブ件数) ÷ 各週の評価済み総数 × 100。緑がプラス圏、赤がマイナス圏を示します。">ⓘ</button></h3>
+        <div class="chart-box">
+    <svg class="chart-svg" viewBox="0 0 680 200" role="img" aria-label="週次ネットセンチメント推移">
+      <line x1="48" y1="93" x2="664" y2="93" stroke="#94a3b8" stroke-width="1.2"/>
+      <text x="42" y="24" text-anchor="end" font-size="10" fill="#64748b">+27%</text>
+      <text x="42" y="96" text-anchor="end" font-size="10" fill="#64748b">0%</text>
+      <text x="42" y="169" text-anchor="end" font-size="10" fill="#64748b">-27%</text>
+      
+            <rect class="pt-dot" x="56.4" y="68.8" width="27.3" height="24.2" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/09/21週：Net +8.9%（評価済337件中 Pos 51 / Neg 21）"/>
+            <text x="70.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">9/21</text>
+          
+            <rect class="pt-dot" x="100.4" y="69.4" width="27.3" height="23.6" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/09/28週：Net +8.7%（評価済927件中 Pos 160 / Neg 79）"/>
+            
+          
+            <rect class="pt-dot" x="144.4" y="68.3" width="27.3" height="24.7" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/10/05週：Net +9.1%（評価済932件中 Pos 215 / Neg 130）"/>
+            <text x="158.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">10/5</text>
+          
+            <rect class="pt-dot" x="188.4" y="42.5" width="27.3" height="50.5" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/10/12週：Net +18.6%（評価済1,341件中 Pos 290 / Neg 41）"/>
+            
+          
+            <rect class="pt-dot" x="232.4" y="46.1" width="27.3" height="46.9" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/10/19週：Net +17.3%（評価済823件中 Pos 203 / Neg 61）"/>
+            <text x="246.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">10/19</text>
+          
+            <rect class="pt-dot" x="276.4" y="69.1" width="27.3" height="23.9" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/10/26週：Net +8.8%（評価済761件中 Pos 115 / Neg 48）"/>
+            
+          
+            <rect class="pt-dot" x="320.4" y="60.2" width="27.3" height="32.8" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/11/02週：Net +12.1%（評価済944件中 Pos 173 / Neg 59）"/>
+            <text x="334.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">11/2</text>
+          
+            <rect class="pt-dot" x="364.4" y="63.1" width="27.3" height="29.9" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/11/09週：Net +11%（評価済628件中 Pos 114 / Neg 45）"/>
+            
+          
+            <rect class="pt-dot" x="408.4" y="46.9" width="27.3" height="46.1" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/11/16週：Net +17%（評価済1,048件中 Pos 222 / Neg 44）"/>
+            <text x="422.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">11/16</text>
+          
+            <rect class="pt-dot" x="452.4" y="50.1" width="27.3" height="42.9" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/11/23週：Net +15.8%（評価済3,109件中 Pos 569 / Neg 79）"/>
+            
+          
+            <rect class="pt-dot" x="496.4" y="65.9" width="27.3" height="27.1" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/11/30週：Net +10%（評価済1,185件中 Pos 234 / Neg 116）"/>
+            <text x="510.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">11/30</text>
+          
+            <rect class="pt-dot" x="540.4" y="28.7" width="27.3" height="64.3" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/12/07週：Net +23.7%（評価済1,792件中 Pos 490 / Neg 66）"/>
+            
+          
+            <rect class="pt-dot" x="584.4" y="27.9" width="27.3" height="65.1" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/12/14週：Net +24%（評価済1,282件中 Pos 363 / Neg 55）"/>
+            <text x="598.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">12/14</text>
+          
+            <rect class="pt-dot" x="628.4" y="20.0" width="27.3" height="73.0" rx="3" fill="#10b981" opacity="0.88"
+              data-tip="2026/12/21週：Net +26.9%（評価済624件中 Pos 202 / Neg 34）"/>
+            <text x="642.0" y="190" text-anchor="middle" font-size="10" fill="#64748b">12/21</text>
+          
+    </svg></div>
+      </div>
+      <div class="card">
+        <h3>全体センチメント構成 <button type="button" class="info-btn" data-info="評価済み 15,733件（未評価 2件を除外）に対する構成比。ポジティブ 3,401件（21.6%）・ニュートラル 11,454件（72.8%）・ネガティブ 878件（5.6%）。合計 100.0%。">ⓘ</button></h3>
+        <div class="sent-bar">
+          <div class="sent-pos" style="width:21.6%"></div>
+          <div class="sent-neu" style="width:72.8%"></div>
+          <div class="sent-neg" style="width:5.6%"></div>
         </div>
         <div class="sent-legend">
-          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>5.4%</strong>（69件）</span>
-          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>94.4%</strong>（1,211件）</span>
-          <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>0.2%</strong>（3件）</span>
+          <span><i style="background:#10b981"></i>ポジティブ：<strong>21.6%</strong>（3,401件）</span>
+          <span><i style="background:#94a3b8"></i>ニュートラル：<strong>72.8%</strong>（11,454件）</span>
+          <span><i style="background:#ef4444"></i>ネガティブ：<strong>5.6%</strong>（878件）</span>
         </div>
-        <div style="margin-top:16px">
-          <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:6px">報道の頻出キーワード</div>
-          <div class="chips" id="media-kps"></div>
-        </div>
-      </div>
-      <div class="card">
-        <h2>主要掲載媒体ランキング</h2>
-        <p class="card-sub">直近90日間で言及件数が多かった上位ニュース・経済媒体（配信元表記を統一して合算）</p>
-        <div class="rank-list" id="media-sources"></div>
-      </div>
-    </div>
-    <div class="card">
-      <h2>メディア分析の主要インサイト（ブランドマーケ／EC・リテール販促／広報・PR部門向け）</h2>
-      <ul class="takeaways"><li>メディア報道は90日間で1,286件、最大ピークは2026/10/26週の215件（報道全体の16.7%）。SNS言及の最大ピークは2026/11/23週の2,709件。</li><li>根拠欄には、ケルヒャー WV 2の窓掃除紹介、姫路城クリーン作戦、ダムでの高圧洗浄による壁画制作、年末のおすすめ日用品記事、購入満足度の高い家電としての紹介がある。</li><li>報道センチメントはポジティブ 5.4%（69件）／ニュートラル 94.4%（1,211件）／ネガティブ 0.2%（3件）。最も掲載が多かった媒体は「Note」（60件）。</li></ul>
-      <div style="margin-top:18px">
-        <button type="button" class="ev-toggle" id="btn-media-ev" aria-expanded="false" aria-controls="media-ev-panel">
-          <span>根拠と事例を見る（実記事 5件）</span>
-          <span class="ev-arrow">▼</span>
-        </button>
-        <div class="ev-panel" id="media-ev-panel" hidden></div>
+        <h3 style="margin-top:20px;font-size:14px">頻出キーフレーズ（Meltwater抽出）</h3>
+               <div class="kp-list"><span class="kp-chip">高圧洗浄機（3,155）</span><span class="kp-chip">ケルヒャー（1,572）</span><span class="kp-chip">コラボレーション（1,454）</span><span class="kp-chip">リバースグラフィティ（1,407）</span><span class="kp-chip">大掃除（885）</span><span class="kp-chip">手のひらサイズ（841）</span><span class="kp-chip">応募方法（796）</span><span class="kp-chip">当選者（788）</span><span class="kp-chip">フォロー ②（772）</span><span class="kp-chip">お送り（760）</span></div>
       </div>
     </div>
   </section>
 
-  <section class="tab-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
-    <div class="card">
-      <h2>週次ソーシャル言及推移</h2>
-      <p class="card-sub">2026/09/25〜2026/12/24 の週次投稿数（月曜始まり・横軸は週の開始日 M/D）。最大週：2026/11/23週 2,709件。点にカーソルを合わせると件数と構成比を表示</p>
-      <div class="chart-wrap">
-        <svg class="chart-svg" id="svg-social-trend" role="img" aria-label="週次ソーシャル言及推移チャート"></svg>
-        <div class="chart-tooltip" id="tip-social"></div>
-      </div>
+  <!-- TAB 2: CEP / CATEGORY SOV -->
+  <section id="tab-cep" class="tab-panel">
+    <div class="section-head">
+      <h2>会話カテゴリ（CEP）別 Share of Voice ＆ 論調マトリクス</h2>
+      <p>媒体種別（X対ニュース等）ではなく、生活者・ステークホルダーが「どの文脈・購買/検討シーン（Category Entry Point）」で言及しているかでシェアを分解しています。</p>
     </div>
-    <div class="grid-2">
-      <div class="card">
-        <h2>ソーシャルセンチメント構成</h2>
-        <p class="card-sub">生活者・ユーザー投稿の感情トーン内訳（総エンゲージメント 119,360）</p>
-        <div class="sent-bar" aria-label="ソーシャルセンチメント比率">
-          <div class="sent-seg-pos" style="width:24.5%"></div>
-          <div class="sent-seg-neu" style="width:69.2%"></div>
-          <div class="sent-seg-neg" style="width:6.3%"></div>
-        </div>
-        <div class="sent-legend">
-          <span class="sent-item"><span class="dot dot-pos"></span>ポジティブ：<strong>24.5%</strong>（3,234件）</span>
-          <span class="sent-item"><span class="dot dot-neu"></span>ニュートラル：<strong>69.2%</strong>（9,123件）</span>
-          <span class="sent-item"><span class="dot dot-neg"></span>ネガティブ：<strong>6.3%</strong>（836件）</span>
-        </div>
-        <div style="margin-top:16px">
-          <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:6px">SNS上の主な話題キーワード</div>
-          <div class="chips" id="social-kps"></div>
-        </div>
-      </div>
-      <div class="card">
-        <h2>プラットフォーム別シェア</h2>
-        <p class="card-sub">言及数・エンゲージメントの多い主要SNSプラットフォーム</p>
-        <div class="rank-list" id="social-platforms"></div>
-      </div>
-    </div>
+
     <div class="card">
-      <h2>想定活用部門への示唆（ブランドマーケ／EC・リテール販促／広報・PR部門向け）</h2>
-      <ul class="takeaways"><li>SNS言及は90日間で13,193件、最大ピークは2026/11/23週の2,709件（SNS全体の20.5%）。X（旧Twitter）が12,083件（91.6%）で最多。</li><li>SNS事例には、スチームクリーナーのビフォーアフター紹介、購入者の満足投稿、カインズ公式によるモバイル高圧洗浄機の紹介、公式アカウントによる「推しぬい」掃除の提案、外壁清掃業者の施工事例がある。</li><li>SNSセンチメントはポジティブ 24.5%（3,234件）／ニュートラル 69.2%（9,123件）／ネガティブ 6.3%（836件）。想定活用部門：ブランドマーケ／EC・リテール販促／広報・PR部門。</li></ul>
-      <div style="margin-top:18px">
-        <button type="button" class="ev-toggle" id="btn-social-ev" aria-expanded="false" aria-controls="social-ev-panel">
-          <span>根拠と事例を見る（実投稿 5件・個人名は匿名化済）</span>
-          <span class="ev-arrow">▼</span>
-        </button>
-        <div class="ev-panel" id="social-ev-panel" hidden></div>
+      <h3>カテゴリ（CEP）別 言及ボリューム ＆ センチメント比較 <button type="button" class="info-btn" data-info="計算方法：Meltwater customFaceting により各CEPを独立ブール条件で集計。1件の投稿が複数CEPに該当する場合があるため、シェア（%）は各CEP件数 ÷ 全CEP該当延べ件数（21,178件）で算出しています。">ⓘ</button></h3>
+      
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">高圧洗浄機・Kシリーズ製品評価</span>
+                <span class="cep-nums"><strong>7,341件</strong>（カテゴリ内SOV 34.7%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:100%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>13.6%</strong></span>
+                <span>ネガティブ：<strong>2.4%</strong></span>
+                <span>ネットセンチメント：<strong>+11.3%</strong></span>
+              </div>
+            </div>
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">年末大掃除・ベランダ・外壁清掃</span>
+                <span class="cep-nums"><strong>4,670件</strong>（カテゴリ内SOV 22.1%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:63.6%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>28.4%</strong></span>
+                <span>ネガティブ：<strong>6.6%</strong></span>
+                <span>ネットセンチメント：<strong>+21.8%</strong></span>
+              </div>
+            </div>
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">購入検討・セール・比較・コスパ</span>
+                <span class="cep-nums"><strong>3,022件</strong>（カテゴリ内SOV 14.3%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:41.2%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>16.6%</strong></span>
+                <span>ネガティブ：<strong>2.8%</strong></span>
+                <span>ネットセンチメント：<strong>+13.8%</strong></span>
+              </div>
+            </div>
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">洗車・愛車メンテナンス</span>
+                <span class="cep-nums"><strong>2,622件</strong>（カテゴリ内SOV 12.4%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:35.7%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>16.8%</strong></span>
+                <span>ネガティブ：<strong>3.8%</strong></span>
+                <span>ネットセンチメント：<strong>+13.1%</strong></span>
+              </div>
+            </div>
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">業務用・プロ向け・自治体/地域清掃</span>
+                <span class="cep-nums"><strong>2,014件</strong>（カテゴリ内SOV 9.5%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:27.4%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>22.3%</strong></span>
+                <span>ネガティブ：<strong>4.6%</strong></span>
+                <span>ネットセンチメント：<strong>+17.7%</strong></span>
+              </div>
+            </div>
+            <div class="cep-row">
+              <div class="cep-head">
+                <span class="cep-name">スチームクリーナー・室内・リンサー</span>
+                <span class="cep-nums"><strong>1,509件</strong>（カテゴリ内SOV 7.1%）</span>
+              </div>
+              <div class="cep-track"><div class="cep-fill" style="width:20.6%"></div></div>
+              <div class="cep-meta">
+                <span>ポジティブ：<strong>13.2%</strong></span>
+                <span>ネガティブ：<strong>7.4%</strong></span>
+                <span>ネットセンチメント：<strong>+5.8%</strong></span>
+              </div>
+            </div>
+      <div class="callout" style="margin-top:18px">
+        <div class="callout-tag">CEP戦略インサイト</div>
+        <p>「高圧洗浄機・Kシリーズ」（7,341件）と「年末大掃除・ベランダ・外壁」（4,670件）が二大柱ですが、「購入検討・セール・比較」（3,022件）、「洗車・愛車メンテナンス」（2,622件）、「業務用・自治体清掃」（2,014件）、「スチーム・室内・リンサー」（1,509件）と購買シーンが明確に細分化されています。特にSC 1 MultiのInstagram実演（1.4万超エンゲージメント）は、室内カテゴリ拡大の再現性高い勝ちパターンを示しています。</p>
       </div>
     </div>
   </section>
 
-  <section class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp" hidden>
-    <div class="card">
-      <h2>想定活用部門別・Q1活用ポイント</h2>
-      <p class="card-sub">清掃機器メーカー｜ブランドマーケ／EC・リテール販促／広報・PR部門向け　｜　直近90日間の実データ（メディア最大 2026/10/26週・SNS最大 2026/11/23週）に基づく部門別の活用ポイント</p>
-      <div class="dept-grid">
-        <div class="dept-card"><div class="dept-name">ブランドマーケティング部門</div><p class="dept-text">SNS言及は11/23週に最大2,709件。SNS好意度は24.5%。上位投稿はスチームクリーナー「SC 1 Multi &amp; Up」やモバイル高圧洗浄機の実使用レビューが中心で、年末の大掃除需要と重なる。</p></div>
-        <div class="dept-card"><div class="dept-name">EC・リテール販促部門</div><p class="dept-text">根拠欄には、カインズ・ヨドバシなど流通パートナーによるモバイル高圧洗浄機の紹介やキャンペーン、楽天大感謝祭・Amazonセールのおすすめ記事での掲載がある。販売パートナー経由の露出を商品別に把握する。</p></div>
-        <div class="dept-card"><div class="dept-name">広報・PR部門</div><p class="dept-text">メディア報道は10/26週に最大215件。窓用バキュームクリーナー「WV 2」の年末掃除紹介、姫路城の迎春清掃でのケルヒャー製掃除機の使用など、季節文脈での露出が見られる。</p></div>
+  <!-- TAB 3: SPECIALIZED (STOCK/IR FOR LISTED OR DEPT MODULE FOR UNLISTED) -->
+  <section id="tab-special" class="tab-panel">
+    
+      <div class="section-head">
+        <h2>ケルヒャー購買ファネル分析：ブランド資産（名詞化）→ 季節トリガー → EC成約</h2>
+        <p>15,735件の生活者インサイトから、高圧洗浄機の一強イメージを保ちつつ「室内スチーム・リンサー」へ年間需要を広げる戦略を整理しました。</p>
       </div>
+      <div class="insight-grid">
+        
+          <div class="card">
+            <span class="pill-tag">究極のブランド資産</span>
+            <h3 style="margin-top:10px">「ケルヒャー並み」と日常語化する圧倒的想起力</h3>
+            <p class="body-p">プロ野球ビールかけの水圧が「ケルヒャー並み」と全国ニュース化するほど、高圧洗浄＝ケルヒャーの第一想起（7,341件）が盤石。さらに11月のハンズ渋谷店「洗浄寄せ書き」PRが情緒的共感を呼び、好意度（Pos 21.6%）を底上げしました。</p>
+            <div class="metric-hint">機能訴求＋情緒的PRスタントの両輪がSNS自然拡散を創出</div>
+          </div>
+          <div class="card">
+            <span class="pill-tag">最大需要スパイク</span>
+            <h3 style="margin-top:10px">11/23週（3,109件）：ブラックフライデー × 年末大掃除の同時爆発</h3>
+            <p class="body-p">「年末大掃除・ベランダ・外壁」（4,670件）と「購入検討・Amazon/楽天セール」（3,022件）が11月下旬に一気に重なり、週平均比2.8倍の最大ピークを形成。購入前の比較論点は「静音性（サイレント）」「コードレス/モバイル（OC3）」「価格」の3点です。</p>
+            <div class="metric-hint">11月第3〜4週が年間最大のEC刈り取りウィンドウ</div>
+          </div>
+          <div class="card">
+            <span class="pill-tag">通年化の次手</span>
+            <h3 style="margin-top:10px">スチームクリーナー「SC 1 Multi」（1,509件）× インフルエンサー実演</h3>
+            <p class="body-p">10月末発売のハンディスチームクリーナー「SC 1 Multi」がInstagramの掃除系クリエイター実演（1.4万エンゲージメント超）で油汚れ・キッチン・シワ取り用途として大反響。屋外（高圧洗浄）から屋内（毎日掃除）への年間需要拡大に成功しています。</p>
+            <div class="metric-hint">動画ビフォーアフターは室内カテゴリの最強CVRドライバー</div>
+          </div>
+      </div>
+    
+  </section>
+
+  <!-- TAB 4: EVIDENCE CARDS -->
+  <section id="tab-evidence" class="tab-panel">
+    <div class="section-head">
+      <h2>注目ニュース記事・SNS投稿（実リンク・画像プレビュー付き）</h2>
+      <p>Meltwater MCPから抽出した直近90日間の主要報道・高エンゲージメント投稿（計12件・画像プレビュー12件）です。各カードから実際の公開記事・投稿を直接開けます。※一般個人のSNSアカウント名は「一般ユーザー」として匿名化しています。</p>
     </div>
 
-    <div class="card">
-      <h2>Meltwater MCP × 生成AI（Claude / ChatGPT）実践プロンプト例</h2>
-      <p class="card-sub">部門別に、Meltwater MCPを接続したAIにそのまま聞けるプロンプトです</p>
-      <div class="prompt-grid">
-      <div class="prompt-card">
-        <div><span class="dept-tag">【ブランドマーケティング向け】</span><div class="prompt-num">MCP活用例 1</div></div>
-        <p class="prompt-text" id="mcp-p-0">直近90日間のケルヒャーに関するSNS投稿を商品カテゴリ（高圧洗浄機・スチームクリーナー・窓用バキューム）ごとに分け、好意的な声と不満の声を整理して。</p>
-        <button type="button" class="copy-btn" data-copy-target="mcp-p-0">プロンプトをコピー</button>
-      </div>
-      <div class="prompt-card">
-        <div><span class="dept-tag">【EC・リテール販促担当向け】</span><div class="prompt-num">MCP活用例 2</div></div>
-        <p class="prompt-text" id="mcp-p-1">ケルヒャー商品が紹介された流通・EC系メディア記事とSNS投稿を販売パートナー別にまとめ、年末商戦で反応が大きかった商品を教えて。</p>
-        <button type="button" class="copy-btn" data-copy-target="mcp-p-1">プロンプトをコピー</button>
-      </div>
-      <div class="prompt-card">
-        <div><span class="dept-tag">【広報・PR部向け】</span><div class="prompt-num">MCP活用例 3</div></div>
-        <p class="prompt-text" id="mcp-p-2">ケルヒャーに関する日本国内報道のうち、季節行事・地域清掃・コラボ企画など商品レビュー以外の文脈での露出を抽出し、広報企画のヒントをまとめて。</p>
-        <button type="button" class="copy-btn" data-copy-target="mcp-p-2">プロンプトをコピー</button>
-      </div>
-      </div>
+    <div class="filter-bar">
+      <button type="button" class="filter-btn active" data-evfilter="all">すべて（12）</button>
+      <button type="button" class="filter-btn" data-evfilter="news">ニュース記事（6）</button>
+      <button type="button" class="filter-btn" data-evfilter="social">SNS投稿（6）</button>
     </div>
 
-    <div class="card">
-      <h2>今後の注目点（2027年Q1に向けた優先ウォッチ項目）</h2>
-      <ul class="takeaways"><li>年末年始〜春の掃除シーズンに向けたSNS言及の推移</li><li>新生活シーズン前のスチームクリーナー・高圧洗浄機のレビュー傾向</li><li>流通パートナーのキャンペーンによる露出効果</li></ul>
+    <div class="ev-grid">
+      
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261004-02026034-fullcount-000-1-view.jpg?exp=10800" alt="大山悠輔のビールかけが「ケルヒャー並み」 異次元水圧にSNS騒然…神業テクが「プロ」" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/10/04</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/c8ed16c215baa5ec2ceb113bc30733993c63e0ea" target="_blank" rel="noopener">大山悠輔のビールかけが「ケルヒャー並み」 異次元水圧にSNS騒然…神業テクが「プロ」</a></h4>
+                <p class="ev-snippet">阪神は広島に敗れるも、巨人の敗戦により連覇が決定した 阪神は3日、敵地で行われた広島戦に4-6で敗れたものの、2位の巨人がDeNAに敗れたため、2年連続のリーグ優勝が決定した。4年で3度目となる黄金期を迎え、試合後には歓喜のビールかけが行われたが、そこで見せた大山悠輔内野手の“熟練の技術”が「すごい技術や」と…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：129,518,229</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/c8ed16c215baa5ec2ceb113bc30733993c63e0ea" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261104-00000084-minkei-000-1-view.jpg?exp=10800" alt="清掃機器メーカー「ケルヒャー」、閉店迫るハンズ渋谷店に洗浄「寄せ書き」" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/11/04</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/15f2bbb7809af1de7e8b2d6913c1fa5f459c1800" target="_blank" rel="noopener">清掃機器メーカー「ケルヒャー」、閉店迫るハンズ渋谷店に洗浄「寄せ書き」</a></h4>
+                <p class="ev-snippet">ドイツの清掃機器メーカー「ケルヒャー」が11月4日、今月15日に閉店するハンズ渋谷店（渋谷区宇田川町）で「洗浄アート」による寄せ書きイベント「洗（せん）キュー！ハンズ」を行った。主催は日本法人のケルヒャージャパン（神奈川県横浜市港北区）。（シブヤ経済新聞） 同社が4月から展開する「ケルヒャー洗伝（せんでん）プ…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：125,527,061</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/15f2bbb7809af1de7e8b2d6913c1fa5f459c1800" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261029-00000017-imptrw-000-1-view.jpg?exp=10800" alt="ケルヒャー、ハンディスチームクリーナー「SC 1 Multi」全国販売。頑固な汚れを水だけで一掃" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/10/29</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/9b7830b8f47792b90bde3ecb01270eb6f7176c82" target="_blank" rel="noopener">ケルヒャー、ハンディスチームクリーナー「SC 1 Multi」全国販売。頑固な汚れを水だけで一掃</a></h4>
+                <p class="ev-snippet">ケルヒャー ジャパンは、年末の大掃除シーズンに向けてスチームクリーナー「SC 1 Multi シリーズ」の販路を実店舗へ拡充し、11月から全国の主要ホームセンターや家電量販店での取り扱いを開始する。 対象商品はハンディスチーム「SC 1 Multi」（1万9800円）とハンディスチームモップ「SC 1 Mul…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：125,527,061</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/9b7830b8f47792b90bde3ecb01270eb6f7176c82" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261030-00000004-impkdw-000-1-view.jpg?exp=10800" alt="ケルヒャーの人気スチームクリーナー、量販店やホムセン店頭でも販売" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/10/30</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/2e6fbc5cb074e2ee6d876a9f809611000d826ddf" target="_blank" rel="noopener">ケルヒャーの人気スチームクリーナー、量販店やホムセン店頭でも販売</a></h4>
+                <p class="ev-snippet">ケルヒャー ジャパンは、スチームクリーナー「SC 1 Multi シリーズ」の販売チャネルを拡充し、11月より全国の主要ホームセンターおよび家電量販店等の実店舗で順次販売を開始する。標準付属品の「SC 1 Multi」、床清掃用のフロアノズルとパイプも付属する「SC 1 Multi &amp; Up」をラインナップ。…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：125,527,061</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/2e6fbc5cb074e2ee6d876a9f809611000d826ddf" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261019-10173238-it_favlog-000-1-view.jpg?exp=10800" alt="「高圧洗浄機」売れ筋ピックアップ3選 ケルヒャーのモバイルモデルが人気【2026年10月版】" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/10/19</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/4bc63ac9ddfc447bb129b996a7cfd5c6a0c88b72" target="_blank" rel="noopener">「高圧洗浄機」売れ筋ピックアップ3選 ケルヒャーのモバイルモデルが人気【2026年10月版】</a></h4>
+                <p class="ev-snippet">外壁や玄関まわり、車などの汚れを、水の勢いで洗い流す「高圧洗浄機」。ブラシでこする手間を減らせるため、屋外の掃除を効率よく進めたいときに便利です。 今回は、Amazonの売れ筋ランキングから人気の高圧洗浄機をピックアップして紹介します。 ＊Amazon.co.jpの売れ筋ランキング（2026年10月19日現在…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：125,527,061</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/4bc63ac9ddfc447bb129b996a7cfd5c6a0c88b72" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="news">
+              <img class="ev-thumb" src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261105-10175807-it_favlog-000-1-view.jpg?exp=10800" alt="今売れている「ハンディタイプの高圧洗浄機」 「もっと早く買えばよかった」「ベランダ掃除が劇的に楽にな" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-news">ニュース記事</span>
+                  <span>Yahoo!ニュース</span>
+                  <span>2026/11/05</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://news.yahoo.co.jp/articles/932dd422bcd5d84f3385f82c037a8818fa97431a" target="_blank" rel="noopener">今売れている「ハンディタイプの高圧洗浄機」 「もっと早く買えばよかった」「ベランダ掃除が劇的に楽になった」【2026年11月版】</a></h4>
+                <p class="ev-snippet">年末の大掃除シーズンが近づいてきました。大通りに面した我が家のベランダは、すす汚れで窓や網戸がすぐに汚れます。週末になるとバケツに水をくんで、ブラシでこする――という掃除を一変させてくれたのが、充電式でコードレスのハンディタイプ高圧洗浄機です。今回は、ショッピングサイトで人気の「コードレスハンディ高圧洗浄機お…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">リーチ：125,527,061</span>
+                  <a class="ev-link" href="https://news.yahoo.co.jp/articles/932dd422bcd5d84f3385f82c037a8818fa97431a" target="_blank" rel="noopener">記事を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://scontent-lhr6-1.cdninstagram.com/v/t51.82787-15/893214883_1844887349914282_7019552247549698332_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=108&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=DtgGC70n9V8Q7kNvwFsLp5W&amp;_nc_oc=AdqYUs9gT4QD8DTPcBWUpD4yAP_BeA_Ar6oDLFmGrVdWCp0Dm4KaWuQlCribVT7r5I4&amp;_nc_zt=23&amp;_nc_ht=scontent-lhr6-1.cdninstagram.com&amp;edm=AL-3X8kEAAAA&amp;_nc_gid=3l0D1dOMvFCx2WZS7QLr5g&amp;_nc_tpa=Q5bMBQKMYtBFu8pFrpOkN3SxRleu0fl9_PZqvhgYJzafcBqETm2jkv6RfHLnn-Yq7GD4PsGv90J2f7vyQg&amp;oh=00_AQRx63VLjD8xQOsxt14UDeMJKU4W45BvM2lPoERjHtz_7g&amp;oe=6AF8173E" alt="⁡特別クーポンはハイライトへ！ ⁡ さすがケルヒャー😳✨ 2年放置したギトギト油汚れも 100℃の" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / Instagram</span>
+                  <span>2026/11/08</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://www.instagram.com/reel/DfeYI5uT4W5/" target="_blank" rel="noopener">⁡特別クーポンはハイライトへ！ ⁡ さすがケルヒャー😳✨ 2年放置したギトギト油汚れも 100℃の高温スチームと圧倒的パワーで スルス…</a></h4>
+                <p class="ev-snippet">⁡特別クーポンはハイライトへ！ ⁡ さすがケルヒャー😳✨ 2年放置したギトギト油汚れも 100℃の高温スチームと圧倒的パワーで スルスル落ちて新品のように🥹 ⁡ キッチン、洗面所、お風呂、リビング、窓掃除まで 一台で何役！？ってほど家中使えるのが本当に便利🤝 ⁡ 動画では撮りきれてないけど なんとシャツ…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：14,892</span>
+                  <a class="ev-link" href="https://www.instagram.com/reel/DfeYI5uT4W5/" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://pbs.twimg.com/media/HYA4mnrbgAArqC3.jpg" alt="Stray Kids、JAPAN 4th Mini Album『SUIATSU』の発売を記念して、「" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / X（旧Twitter）</span>
+                  <span>2026/11/26</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://x.com/Stray_Kids_JP/status/2125761544462159899" target="_blank" rel="noopener">Stray Kids、JAPAN 4th Mini Album『SUIATSU』の発売を記念して、「洗伝プロジェクト by KÄRCHE…</a></h4>
+                <p class="ev-snippet">Stray Kids、JAPAN 4th Mini Album『SUIATSU』の発売を記念して、「洗伝プロジェクト by KÄRCHER」とのコラボレーションが決定！高圧洗浄機で描くリバースグラフィティを公開！ 詳細はこちら https://t.co/9MoeV7SF3M #StrayKids #スキズ #…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：12,590</span>
+                  <a class="ev-link" href="https://x.com/Stray_Kids_JP/status/2125761544462159899" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://pbs.twimg.com/media/HXUnhSfasAAUGUD.jpg" alt="人生で一度は使ってみたいと思っていた「ケルヒャー」を、ついに購入。コンパクトなガンタイプ。 これがも" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / X（旧Twitter）</span>
+                  <span>2026/11/17</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://x.com/seeeeeeeeeeeeno/status/2122646266832392620" target="_blank" rel="noopener">人生で一度は使ってみたいと思っていた「ケルヒャー」を、ついに購入。コンパクトなガンタイプ。 これがもう、本当に買ってよかった🤭 ベラン…</a></h4>
+                <p class="ev-snippet">人生で一度は使ってみたいと思っていた「ケルヒャー」を、ついに購入。コンパクトなガンタイプ。 これがもう、本当に買ってよかった🤭 ベランダ、窓のサッシ、網戸、風呂場、自転車など、手当たり次第にケル＆ヒャーしまくる。 もっとケルしたいし、もっとヒャーしたいのに、もうケルする場所もヒャーする物も残っていないのが目…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：4,703</span>
+                  <a class="ev-link" href="https://x.com/seeeeeeeeeeeeno/status/2122646266832392620" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://scontent-ams2-1.cdninstagram.com/v/t51.82787-15/912093874_1714819900280562_5647834583754129426_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=-aJyW2buRRMQ7kNvwErvU_o&amp;_nc_oc=AdrWJDcrXjSH52d_zzsjbCaVuRJM72KkT7xz30xaYwu4xURJmXoLdotnoAN8kEyhlx8&amp;_nc_zt=23&amp;_nc_ht=scontent-ams2-1.cdninstagram.com&amp;edm=AJ-jyNUEAAAA&amp;_nc_gid=2OlFTZU8D1Qqk8Y3a3ZGfg&amp;_nc_tpa=Q5bMBQKgX3YeUWiwmYF4cFYtRjWDjXWrg7xB7zMeYy3yEVHI6sQudpuJXsRhAhZVf9RPjgqA84jMVBV9Gg&amp;_nc_ct=RQosPBUKFQwAAAA&amp;oh=00_AQTw2U9bUX8XR8Iqw54MU61gEfDbnvFcBf8NnMj9nalBuw&amp;oe=6B075727" alt="どっちが好き？ぜひコメントで教えてください！ どこでも使えるケルヒャーモバイル高圧洗浄機シリーズ！ " loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / Instagram</span>
+                  <span>2026/11/21</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://www.instagram.com/reel/Df_PA86zBZg/" target="_blank" rel="noopener">どっちが好き？ぜひコメントで教えてください！ どこでも使えるケルヒャーモバイル高圧洗浄機シリーズ！ ■モバイルシリーズの特徴 ・電源不要…</a></h4>
+                <p class="ev-snippet">どっちが好き？ぜひコメントで教えてください！ どこでも使えるケルヒャーモバイル高圧洗浄機シリーズ！ ■モバイルシリーズの特徴 ・電源不要でどこでも使える！ ・水源も不要（容器にためた水でOK） ・セットが簡単ですぐに使える ・収納もコンパクトでかさばらない！ ■ OC Handy Compact（ハンディエア…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：3,866</span>
+                  <a class="ev-link" href="https://www.instagram.com/reel/Df_PA86zBZg/" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://scontent-lhr11-1.cdninstagram.com/o1/v/t2/f2/m86/AQPohoVaMmb6hjk7ACvYd9F1lHhBnP8s5igRKJR59z_--CR9_O3m5sz2M-5OUMX4yU1CAaOADbYModfvnkDbZQA_iGRIN8-OnhBgO9o.mp4?_nc_cat=105&amp;_nc_sid=5e9851&amp;_nc_ht=scontent-lhr11-1.cdninstagram.com&amp;_nc_ohc=J5njjEnlfJcQ7kNvwE_kLFv&amp;efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MjUwMDkzNjYzNzEwMjk5NywiYXNzZXRfYWdlX2RheXMiOjAsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjo4OSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&amp;ccb=17-1&amp;vs=5e5d3c05b4c279aa&amp;_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC82MEVEMUY3RjQ2NTI0RTlCOENERDhCRjkxMzNFMDkwNl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0M5MjYyNTUzQTYwQjRENzM4RDREOTlFOTZFM0JBODQxX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaq7uH91aXxCBUCKAJDMywXQFZIgxJul40YEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&amp;_nc_gid=txx4Gr56LnVJdWD_WV-pcg&amp;edm=AJ-jyNUEAAAA&amp;_nc_map=urlgen_bucketless&amp;_nc_zt=28&amp;_nc_ct=FQQlBhUKAA&amp;_nc_enc=U57R7yOJmyzaq-1zD-4cd-15IADObXmUPpuzXuojlm_3F_kpXl-LnUCDooI0ugs68v20cgQrPeaxiVC46kRPYf_o2W-w3ES_u0PHsYN_ckSXBbd3W6YL4t-8La_AqWHWMrJr&amp;oh=00_AQX8yg-MFTbLKySHJsp8RDrzlwGgnLEfO5FJJvmJPYl-yw&amp;oe=6B269A3E" alt="お得なクーポンを送ります🎁 気になる方は 「おでん」or「お鍋」？ どちらが好きかコメントで教えて" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / Instagram</span>
+                  <span>2026/12/17</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://www.instagram.com/reel/DhDZ2HMT3OL/" target="_blank" rel="noopener">お得なクーポンを送ります🎁 気になる方は 「おでん」or「お鍋」？ どちらが好きかコメントで教えてね！ 5%OFFクーポンコードを D…</a></h4>
+                <p class="ev-snippet">お得なクーポンを送ります🎁 気になる方は 「おでん」or「お鍋」？ どちらが好きかコメントで教えてね！ 5%OFFクーポンコードを DMでお送りします♡ それなりにキレイは保っているし 大掃除をしなくてもいいと思ってた なのに 汚れが落ちていくのが面白くて 気づけば家中を掃除してた😂 今回使ったのは ケル…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：3,435</span>
+                  <a class="ev-link" href="https://www.instagram.com/reel/DhDZ2HMT3OL/" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="ev-card" data-evkind="social">
+              <img class="ev-thumb" src="https://i.ytimg.com/vi/x4dFsUho5zQ/hqdefault.jpg" alt="コストコ購入品で作る1週間分の作り置きと冷凍弁当🍱／忙しい平日に備える週末VLOG" loading="lazy" onerror="this.style.display='none'">
+              <div class="ev-body">
+                <div class="ev-meta">
+                  <span class="ev-kind kind-soc">SNS投稿</span>
+                  <span>一般ユーザー / YouTube</span>
+                  <span>2026/10/07</span>
+                  <span class="ev-sent badge-neu">ニュートラル</span>
+                </div>
+                <h4 class="ev-title"><a href="https://www.youtube.com/watch?v=x4dFsUho5zQ" target="_blank" rel="noopener">コストコ購入品で作る1週間分の作り置きと冷凍弁当🍱／忙しい平日に備える週末VLOG</a></h4>
+                <p class="ev-snippet">コストコでまとめて買い物をした週末。 来週は少し忙しくなりそうなので、購入品を片づけながら作り置きと冷凍弁当を準備しました。 忙しい日のごはん作りが、少しでもラクになるヒントになりましたらうれしいです。 季節の変わり目、みなさんもどうぞ体調に気をつけてお過ごしください☺️ ▼タイムスタンプ 00:00 イント…</p>
+                <div class="ev-foot">
+                  <span class="ev-metric">エンゲージメント：1,988</span>
+                  <a class="ev-link" href="https://www.youtube.com/watch?v=x4dFsUho5zQ" target="_blank" rel="noopener">元の投稿を開く ↗</a>
+                </div>
+              </div>
+            </article>
+    </div>
+  </section>
+
+  <!-- TAB 5: ACTIONS & MCP PROMPTS -->
+  <section id="tab-actions" class="tab-panel">
+    <div class="section-head">
+      <h2>2027年Q1 アクションプラン ＆ Meltwater MCP ライブデモ用プロンプト</h2>
+      <p>本データから導かれるマーケティング・PR・ECプロモーション向けの具体施策と、社内AI（Claude / ChatGPT等）＋Meltwater MCPですぐ再現できるプロンプト例です。</p>
     </div>
 
-    <div class="card">
-      <h2>調査方法と出典</h2>
-      <table class="method-table">
-        <tr><th>データソース</th><td>Meltwater グローバル・日本メディア＆ソーシャルインデックス（Meltwater MCP経由で集計）</td></tr>
-        <tr><th>集計期間</th><td>2026年9月25日 00:00 〜 2026年12月24日 23:59（JST・直近90日間）</td></tr>
-        <tr><th>対象スコープ</th><td>日本市場・ブランド言及（直近90日間）</td></tr>
-        <tr><th>検索条件（Boolean）</th><td><span class="code-pill">(&quot;ケルヒャー&quot; OR &quot;Kärcher&quot; OR &quot;Karcher&quot;)</span></td></tr>
-        <tr><th>週次の定義</th><td>週次バケットは月曜始まり（JST）。グラフ横軸は各週の開始日（M/D）、ピーク表記は「YYYY/MM/DD週」。</td></tr>
-        <tr><th>根拠事例</th><td>根拠欄はブランドとの関連が確認できる実記事・実投稿から選定しています（期間内の話題量上位とは限りません）。</td></tr>
-        <tr><th>プライバシー配慮</th><td>ソーシャル投稿事例における個人アカウント名はすべて「一般ユーザー」として匿名化しています。</td></tr>
-      </table>
+    
+      <div class="card action-card">
+        <div class="action-meta">
+          <span class="pill-tag">最優先施策 ①</span>
+          <span class="pill-tag" style="background:#f1f5f9;color:#334155">担当想定：マーケティング・SNS/ECチーム</span>
+        </div>
+        <h3>「SC 1 Multi」Instagram実演勝ちパターンの春の新生活・梅雨前横展開</h3>
+        <p class="body-p"><strong>根拠（So What）：</strong>2年放置の油汚れが100℃スチームで落ちる動画投稿が14,892エンゲージメントを記録し、年末以外の「毎日使えるケルヒャー」需要を開拓できた。</p>
+        <p class="body-p" style="margin-top:8px"><strong>次の一手（Now What）：</strong>2027年Q1〜Q2に向け、「花粉・新生活のソファ/カーテン除菌」「梅雨前のキッチン・浴室カビ対策」をテーマに掃除系クリエイター実演企画を継続投下する。</p>
+      </div>
+      <div class="card action-card">
+        <div class="action-meta">
+          <span class="pill-tag">重要施策 ②</span>
+          <span class="pill-tag" style="background:#f1f5f9;color:#334155">担当想定：広報・ブランドPR</span>
+        </div>
+        <h3>ハンズ渋谷店「洗浄アート/寄せ書き」型・地域共創PRのシリーズ化</h3>
+        <p class="body-p"><strong>根拠（So What）：</strong>機能説明だけでは届かない一般層に、高圧洗浄の圧倒的な汚れ落ちとブランドの遊び心を同時に伝えることに成功。</p>
+        <p class="body-p" style="margin-top:8px"><strong>次の一手（Now What）：</strong>春の観光地・自治体・商業施設リニューアルに合わせ、地域清掃・洗浄アートPR（業務用・自治体CEP：2,014件との連動）を年2〜3回展開する。</p>
+      </div>
+      <div class="card action-card">
+        <div class="action-meta">
+          <span class="pill-tag">体制構築 ③</span>
+          <span class="pill-tag" style="background:#f1f5f9;color:#334155">担当想定：EC・商品企画</span>
+        </div>
+        <h3>「静音性・収納・水道直結不要（OC3）」などマンション検討障壁の継続モニタリング</h3>
+        <p class="body-p"><strong>根拠（So What）：</strong>購入検討（3,022件）のネガティブ・迷い要因の多くは「集合住宅での音・水ハネ・電源/水道確保」に集中する。</p>
+        <p class="body-p" style="margin-top:8px"><strong>次の一手（Now What）：</strong>Meltwater MCPで毎週『ケルヒャー＋マンション/ベランダ/音/OC3』のリアルな使用感を収集し、EC商品ページFAQと動画訴求を毎月アップデートする。</p>
+      </div>
+
+    <div class="section-head" style="margin-top:26px">
+      <h2>そのまま使える Meltwater MCP プロンプト（3選）</h2>
+      <p>コピーしてMeltwater MCP接続済みAIに貼り付けることで、週次・月次の自動レポートや競合比較を即座に実行できます。</p>
     </div>
+
+    
+      <div class="card">
+        <span class="pill-tag">MCPプロンプト 1：EC販促・商品訴求最適化</span>
+        <h3 style="margin-top:8px">主要製品別（Kサイレント・OC3・SC 1 Multi・リンサー）SNS購買検討比較</h3>
+        <div class="prompt-box">
+          <pre class="prompt-text" id="prompt-0">直近30日間の日本語SNSでケルヒャーの『K2/K3/K5サイレント』『OC3（モバイル）』『SC 1 Multi（スチーム）』『リンサー』に言及した投稿を比較し、各モデルの購入決め手トップ3と購入前の懸念点トップ2をURL付きで整理してください。</pre>
+          <button type="button" class="copy-btn" data-copy="prompt-0">プロンプトをコピー</button>
+        </div>
+      </div>
+      <div class="card">
+        <span class="pill-tag">MCPプロンプト 2：クリエイター起用・広告素材</span>
+        <h3 style="margin-top:8px">季節CEP（洗車・ベランダ・室内スチーム）別の高エンゲージメントUGC発掘</h3>
+        <div class="prompt-box">
+          <pre class="prompt-text" id="prompt-1">直近60日間のInstagram・X・YouTubeでケルヒャーを使ったビフォーアフター投稿のうちエンゲージメント上位10件を抽出し、使用シーン（洗車・キッチン・外壁等）と視聴者が最も驚いたポイントをまとめてください。</pre>
+          <button type="button" class="copy-btn" data-copy="prompt-1">プロンプトをコピー</button>
+        </div>
+      </div>
+      <div class="card">
+        <span class="pill-tag">MCPプロンプト 3：競合対策・価格戦略</span>
+        <h3 style="margin-top:8px">競合高圧洗浄機・スチーム製品（アイリスオーヤマ・マキタ・ヒダカ等）との比較分析</h3>
+        <div class="prompt-box">
+          <pre class="prompt-text" id="prompt-2">直近90日間で『ケルヒャー』と『アイリスオーヤマ』『マキタ』『京セラ』を比較している検討投稿を抽出し、価格・水圧・静音性・持ち運びやすさの各軸での勝敗ポイントを整理してください。</pre>
+          <button type="button" class="copy-btn" data-copy="prompt-2">プロンプトをコピー</button>
+        </div>
+      </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">データ：Meltwater ／ 本ページはMeltwater MCPによる分析サンプルです（検索エンジン非公開）</div>
+  <div class="footer-grid">
+    <div>
+      <h4>今後の注目点</h4>
+      <ul>
+        <li>年末大掃除ピーク（12月末）後の実使用レビュー・満足度・不満点（静音性・収納）の推移</li><li>1〜3月の春洗車・花粉/黄砂シーズンに向けた「洗車・OC3モバイル」CEPの立ち上がり</li><li>SC 1 Multiをはじめとする室内スチーム・リンサー製品の非年末期のリピート話題維持</li>
+      </ul>
+    </div>
+    <div>
+      <h4>調査方法と出典</h4>
+      <p style="margin:0">対象期間：2026年9月26日〜2026年12月24日（直近90日間・日本語コンテンツ）。Meltwater MCPのアドホック検索・集計機能により、オンラインニュースおよび主要SNSの公開投稿を集計・分析しています。センチメント比率は未評価（unknown）を除いた評価済み件数を分母として算出しています。</p>
+    </div>
+    <div>
+      <h4>データ提供</h4>
+      <p style="margin:0;font-weight:700;color:var(--ink)">データ：Meltwater</p>
+      <p style="margin:6px 0 0">本ページはデモンストレーション用のサンプルレポートです。個人アカウント名は匿名化しています。</p>
+    </div>
+  </div>
 </footer>
 
-<script id="report-data" type="application/json">{"slug": "karcher-japan", "company_ja": "ケルヒャー ジャパン株式会社", "company_en": "Kärcher Japan Co., Ltd.", "palette": {"primary": "#1A1A1A", "dark": "#111111", "accent": "#D4A800", "soft": "#FFFBE6", "ink": "#1A1A1A"}, "media": {"count": 1286, "reach": 11939197345, "sentiment": {"positive": 69, "neutral": 1211, "negative": 3, "unknown": 3}, "sentimentDenominator": 1283, "sentPct": {"pos": 5.4, "neu": 94.4, "neg": 0.2}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 12}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 66}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 33}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 73}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 89}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 215}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 114}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 109}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 143}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 78}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 67}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 151}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 89}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 47}], "sources": [{"name": "Note", "count": 60, "reach": 3566021968}, {"name": "Roomie", "count": 50, "reach": 74700469}, {"name": "みんなの経済新聞ネットワーク", "count": 48, "reach": 123016998}, {"name": "Excite エキサイト", "count": 35, "reach": 115527061}, {"name": "Infoseekニュース", "count": 34, "reach": 81955712}, {"name": "オールアバウト", "count": 29, "reach": 168537397}, {"name": "PR TIMES", "count": 28, "reach": 51193451}, {"name": "iza：イザ！", "count": 27, "reach": 86851001}], "keyphrases": [{"phrase": "高圧洗浄機", "count": 399}, {"phrase": "洗浄技術", "count": 282}, {"phrase": "清掃機器", "count": 227}, {"phrase": "ケルヒャー ジャパン株式会社 お客様", "count": 225}, {"phrase": "清掃体験", "count": 172}, {"phrase": "ケルヒャー ジャパンwebサイト", "count": 133}, {"phrase": "床洗浄機", "count": 130}, {"phrase": "洗浄アート", "count": 128}], "evidence": [{"title": "いよいよこの時期が来ましたがな。仕事納めよりも大変な大掃除や……窓掃除に｜ケルヒャー WV 2 Black Edition", "source": "Note", "date": "2026/12/17", "sentiment": "neutral", "excerpt": "記事は、ケルヒャーの窓用バキュームクリーナー「WV 2 Black Edition」を年末の窓掃除に役立つ道具として紹介する。ガラスや鏡、浴室、結露などの水分を吸い取り、水ダレや拭き跡を減らせる。コードレスで連続使用約35分、本体約0.6kg、幅280mmと170mmのヘッドが付属する。汚れを浮かせる作業は必要で、平らな面向けだが、日常の…", "url": "https://note.com/rejimae_lounge/n/na09e260c7094"}, {"title": "2026年、買ってよかったガジェット・家電7つ。PLAUD、Osmo Action 6、ケルヒャーまで", "source": "Note", "date": "2026/12/19", "sentiment": "neutral", "excerpt": "著者が2026年に使い続けてよかった道具を紹介し、家電ではケルヒャーの小型高圧洗浄機「OC 5 Handy CB」を選んだ。水道ホースが届かないベランダでも、バケツやペットボトルの水を使って手軽に掃除できるという。ランキング上位のApple製品以外に、PLAUD、Osmo Action 6、DJI Mic Mini、Osmo Pocket…", "url": "https://note.com/takk_/n/n145e34ed4677"}, {"title": "世界遺産・姫路城で迎春準備 自衛隊が出動、「クリーン作戦」を城内全域に展開", "source": "Yahoo!ニュース Japan", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "姫路城で陸上自衛隊姫路駐屯地の隊員約400人が恒例の「クリーン作戦」を行い、城壁や石垣、堀を清掃して迎春準備を整えた。車両約50両とボート12隻も使い、普段は近づきにくい場所の草木やごみを除去した。大天守では、独ケルヒャー製の背負い式掃除機が初めて使われ、1年分の汚れやほこりを落とした。", "url": "https://news.yahoo.co.jp/articles/02902692874249d084b7a42978afb08667e8898b"}, {"title": "【楽天大感謝祭】年末に買っておきたい日用品・便利グッズおすすめ10選", "source": "Note", "date": "2026/12/19", "sentiment": "neutral", "excerpt": "楽天大感謝祭（12月19日20時〜24日1時59分）のおすすめ日用品・便利グッズ10選として、ケルヒャーの高圧洗浄機K2サイレント（25,480円〜）などを紹介。玄関やベランダ、車の外回りの大掃除に役立ち、音を抑えた設計でマンションでも使いやすいとしています。セールは12月20日が最もお得で、買いまわりは1ショップ税込1,000円以上、上…", "url": "https://note.com/kurashi_jikken1/n/nd54dc73faefb"}, {"title": "#11 ゴジラとダムカード｜「消えていく巨大ゴジラ」とその記録になったトレカ", "source": "Note", "date": "2026/12/22", "sentiment": "neutral", "excerpt": "佐賀県の「ゴジラ対サガ」企画では、ケルヒャーの高圧洗浄で岩屋川内ダムの50年分の汚れを落とし、巨大なゴジラ壁画を制作した。高さ約60mの壁画は2024年11月22日に完成し、約2か月で21,696人が訪れた。現地配布の記念ダムカードは、完成前の予想図を載せたVer.1.0と、完成後の実写を載せ、誤植や堤頂長も修正したVer.2.0がある。…", "url": "https://note.com/plus_tc/n/n23f4224f44eb"}], "peak": {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 215}}, "social": {"count": 13193, "engagement": 119360, "reach": 643023624, "sentiment": {"positive": 3234, "neutral": 9123, "negative": 836, "unknown": 0}, "sentimentDenominator": 13193, "sentPct": {"pos": 24.5, "neu": 69.2, "neg": 6.3}, "weekly": [{"week": "2026-09-21", "label": "9/21", "weekLabel": "2026/09/21週", "count": 346}, {"week": "2026-09-28", "label": "9/28", "weekLabel": "2026/09/28週", "count": 735}, {"week": "2026-10-05", "label": "10/5", "weekLabel": "2026/10/05週", "count": 826}, {"week": "2026-10-12", "label": "10/12", "weekLabel": "2026/10/12週", "count": 1165}, {"week": "2026-10-19", "label": "10/19", "weekLabel": "2026/10/19週", "count": 641}, {"week": "2026-10-26", "label": "10/26", "weekLabel": "2026/10/26週", "count": 489}, {"week": "2026-11-02", "label": "11/2", "weekLabel": "2026/11/02週", "count": 749}, {"week": "2026-11-09", "label": "11/9", "weekLabel": "2026/11/09週", "count": 455}, {"week": "2026-11-16", "label": "11/16", "weekLabel": "2026/11/16週", "count": 838}, {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 2709}, {"week": "2026-11-30", "label": "11/30", "weekLabel": "2026/11/30週", "count": 1052}, {"week": "2026-12-07", "label": "12/7", "weekLabel": "2026/12/07週", "count": 1576}, {"week": "2026-12-14", "label": "12/14", "weekLabel": "2026/12/14週", "count": 1139}, {"week": "2026-12-21", "label": "12/21", "weekLabel": "2026/12/21週", "count": 473}], "platforms": [{"key": "twitter", "name": "X（旧Twitter）", "count": 12083, "engagement": 63238}, {"key": "social_message_boards", "name": "掲示板・フォーラム", "count": 421, "engagement": 0}, {"key": "youtube", "name": "YouTube", "count": 257, "engagement": 8449}, {"key": "instagram", "name": "Instagram", "count": 191, "engagement": 47457}, {"key": "bluesky", "name": "Bluesky", "count": 122, "engagement": 203}, {"key": "social_blogs", "name": "ブログ", "count": 96, "engagement": 0}, {"key": "social_reviews", "name": "レビュー", "count": 14, "engagement": 0}], "keyphrases": [{"phrase": "高圧洗浄機", "count": 2396}, {"phrase": "ケルヒャー", "count": 1474}, {"phrase": "コラボレーション", "count": 1244}, {"phrase": "リバースグラフィティ", "count": 1205}, {"phrase": "手のひらサイズ", "count": 833}, {"phrase": "お送り", "count": 768}, {"phrase": "当選者", "count": 765}, {"phrase": "x限定", "count": 757}], "evidence": [{"platform": "Instagram", "author": "一般ユーザー", "date": "2026/11/08", "sentiment": "neutral", "engagement": 14892, "excerpt": "特別クーポンはハイライトへ！ さすがケルヒャー😳✨ 2年放置したギトギト油汚れも 100℃の高温スチームと圧倒的パワーで スルスル落ちて新品のように🥹 キッチン、洗面所、お風呂、リビング、窓掃除まで 一台で何役！？ってほど家中使えるのが本当に便利🤝 動画では撮りきれてないけど なんとシャツのシワまでとれる優れもの！！ コンパクトだから収納も使いやすさも抜群◎…", "url": "https://www.instagram.com/reel/DfeYI5uT4W5/"}, {"platform": "X（旧Twitter）", "author": "一般ユーザー", "date": "2026/11/17", "sentiment": "neutral", "engagement": 4705, "excerpt": "人生で一度は使ってみたいと思っていた「ケルヒャー」を、ついに購入。コンパクトなガンタイプ。 これがもう、本当に買ってよかった🤭 ベランダ、窓のサッシ、網戸、風呂場、自転車など、手当たり次第にケル＆ヒャーしまくる。 もっとケルしたいし、もっとヒャーしたいのに、もうケルする場所もヒャーする物も残っていないのが目下の悩みです。 ケルヒャーッハッハッハッハ🤣", "url": "https://x.com/seeeeeeeeeeeeno/status/2122646266832392620"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/11/21", "sentiment": "neutral", "engagement": 3866, "excerpt": "どっちが好き？ぜひコメントで教えてください！ どこでも使えるケルヒャーモバイル高圧洗浄機シリーズ！ ■モバイルシリーズの特徴 ・電源不要でどこでも使える！ ・水源も不要（容器にためた水でOK） ・セットが簡単ですぐに使える ・収納もコンパクトでかさばらない！ ■ OC Handy Compact（ハンディエア） 軽量コンパクトで折りたたむと手のひらサイズに収…", "url": "https://www.instagram.com/reel/Df_PA86zBZg/"}, {"platform": "Instagram", "author": "一般ユーザー", "date": "2026/12/17", "sentiment": "positive", "engagement": 3435, "excerpt": "お得なクーポンを送ります🎁 気になる方は 「おでん」or「お鍋」？ どちらが好きかコメントで教えてね！ 5%OFFクーポンコードを DMでお送りします♡ それなりにキレイは保っているし 大掃除をしなくてもいいと思ってた なのに 汚れが落ちていくのが面白くて 気づけば家中を掃除してた😂 今回使ったのは ケルヒャーのスチームクリーナー 「SC 1 Multi &…", "url": "https://www.instagram.com/reel/DhDZ2HMT3OL/"}, {"platform": "X（旧Twitter）", "author": "ケルヒャー ジャパン公式アカウント", "date": "2026/12/13", "sentiment": "positive", "engagement": 1791, "excerpt": "丸洗いしにくい大切な「ぬい」も、「蒸気のケルヒャー」におまかせ👌洗剤を使わず除菌＆消臭できて、すぐ乾く！ フワフワの仕上がりに、ヴィヴィくんも大満足🙌 今年お出かけを頑張った推しぬい、年末にキレイにしませんか？🧸 #ケルヒャー #スチームクリーナー #ぬい活 #ヴィヴィくん #大掃除", "url": "https://x.com/KarcherJapan/status/2131924568134599027"}], "peak": {"week": "2026-11-23", "label": "11/23", "weekLabel": "2026/11/23週", "count": 2709}}}</script>
+<div id="infoPopover" class="popover" role="dialog" aria-live="polite"></div>
+<div id="chartTip" class="chart-tip"></div>
+
 <script>
-
 (function() {
-  const DATA = JSON.parse(document.getElementById("report-data").textContent);
-
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function fmt(n) { return Number(n || 0).toLocaleString("ja-JP"); }
-
-  // 1. KPI Info Popovers
-  const infoBtns = Array.from(document.querySelectorAll(".info-btn"));
-  function closeAllPopovers() {
-    infoBtns.forEach(function(b) {
-      b.setAttribute("aria-expanded", "false");
-      const pop = document.getElementById(b.getAttribute("data-info-target"));
-      if (pop) pop.hidden = true;
+  // Tabs
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = btn.getAttribute('data-tab');
+      tabBtns.forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      panels.forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      var el = document.getElementById('tab-' + target);
+      if (el) el.classList.add('active');
+      hidePopover();
     });
+  });
+
+  // Evidence filters
+  var fBtns = document.querySelectorAll('.filter-btn');
+  var evCards = document.querySelectorAll('.ev-card');
+  fBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var f = btn.getAttribute('data-evfilter');
+      fBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      evCards.forEach(function(c) {
+        c.style.display = (f === 'all' || c.getAttribute('data-evkind') === f) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // Clickable info popovers
+  var pop = document.getElementById('infoPopover');
+  var activeBtn = null;
+  function hidePopover() {
+    if (pop) pop.classList.remove('show');
+    activeBtn = null;
   }
-  infoBtns.forEach(function(btn) {
-    btn.addEventListener("click", function(e) {
+  document.querySelectorAll('.info-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
       e.stopPropagation();
-      const target = document.getElementById(btn.getAttribute("data-info-target"));
-      const willOpen = target ? target.hidden : false;
-      closeAllPopovers();
-      if (target && willOpen) {
-        target.hidden = false;
-        btn.setAttribute("aria-expanded", "true");
+      if (activeBtn === btn && pop.classList.contains('show')) {
+        hidePopover();
+        return;
       }
+      activeBtn = btn;
+      pop.textContent = btn.getAttribute('data-info') || '';
+      pop.classList.add('show');
+      var r = btn.getBoundingClientRect();
+      var pw = Math.min(340, window.innerWidth - 24);
+      var left = Math.max(12, Math.min(r.left, window.innerWidth - pw - 12));
+      var top = r.bottom + 8;
+      if (top + 120 > window.innerHeight) top = Math.max(12, r.top - 110);
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
     });
   });
-  document.addEventListener("click", function(e) {
-    if (!e.target.closest(".info-popover") && !e.target.closest(".info-btn")) closeAllPopovers();
+  document.addEventListener('click', function(e) {
+    if (pop && pop.classList.contains('show') && !pop.contains(e.target)) hidePopover();
   });
-  document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") closeAllPopovers();
-  });
-
-  // 2. Tabs
-  const tabs = Array.from(document.querySelectorAll(".tab-btn"));
-  const panels = Array.from(document.querySelectorAll(".tab-panel"));
-  tabs.forEach(function(t) {
-    t.addEventListener("click", function() {
-      tabs.forEach(function(x) { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
-      panels.forEach(function(p) { p.hidden = true; });
-      t.classList.add("active");
-      t.setAttribute("aria-selected", "true");
-      const panel = document.getElementById(t.getAttribute("aria-controls"));
-      if (panel) panel.hidden = false;
-    });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') hidePopover();
   });
 
-  // 3. Interactive SVG Trend Chart
-  function renderTrend(svgId, tipId, series, total, color) {
-    const svg = document.getElementById(svgId);
-    const tip = document.getElementById(tipId);
-    if (!svg || !series || !series.length) return;
-    const W = 960, H = 220, padL = 52, padR = 24, padT = 22, padB = 34;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
-    const maxV = Math.max(1, ...series.map(function(d) { return d.count; }));
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-
-    let out = "";
-    // Horizontal grid lines
-    for (let i = 0; i <= 4; i++) {
-      const y = padT + (plotH * i / 4);
-      const v = Math.round(maxV * (4 - i) / 4);
-      out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-dasharray="3 3"/>';
-      out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#64748B">' + fmt(v) + '</text>';
-    }
-
-    const pts = series.map(function(d, i) {
-      const x = padL + (series.length === 1 ? plotW / 2 : (plotW * i / (series.length - 1)));
-      const y = padT + plotH - (d.count / maxV) * plotH;
-      return { x: x, y: y, d: d };
+  // SVG hover tooltips
+  var tip = document.getElementById('chartTip');
+  document.querySelectorAll('.pt-dot').forEach(function(dot) {
+    dot.addEventListener('mouseenter', function(e) {
+      tip.textContent = dot.getAttribute('data-tip') || '';
+      tip.style.display = 'block';
     });
-
-    // Area fill
-    const areaD = "M " + pts[0].x + " " + (padT + plotH) + " " +
-      pts.map(function(p) { return "L " + p.x.toFixed(1) + " " + p.y.toFixed(1); }).join(" ") +
-      " L " + pts[pts.length - 1].x.toFixed(1) + " " + (padT + plotH) + " Z";
-    out += '<path d="' + areaD + '" fill="' + color + '" fill-opacity="0.12"/>';
-
-    // Line
-    const lineD = pts.map(function(p, i) { return (i === 0 ? "M " : "L ") + p.x.toFixed(1) + " " + p.y.toFixed(1); }).join(" ");
-    out += '<path d="' + lineD + '" fill="none" stroke="' + color + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';
-
-    // Points & X labels
-    pts.forEach(function(p, i) {
-      if (i % 2 === 0 || i === pts.length - 1) {
-        out += '<text x="' + p.x.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="#64748B">' + esc(p.d.label) + '</text>';
-      }
-      out += '<circle class="pt" data-idx="' + i + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="5" fill="#FFFFFF" stroke="' + color + '" stroke-width="2.5" style="cursor:pointer"/>';
+    dot.addEventListener('mousemove', function(e) {
+      tip.style.left = Math.min(window.innerWidth - 330, e.clientX + 12) + 'px';
+      tip.style.top = Math.max(10, e.clientY - 38) + 'px';
     });
-    svg.innerHTML = out;
-
-    svg.querySelectorAll(".pt").forEach(function(c) {
-      function showTip() {
-        const idx = Number(c.getAttribute("data-idx"));
-        const p = pts[idx];
-        const share = total > 0 ? ((p.d.count / total) * 100).toFixed(1) : "0.0";
-        tip.innerHTML = esc(p.d.weekLabel) + "：<strong>" + fmt(p.d.count) + "件</strong>（全体の " + share + "%）";
-        const rect = svg.getBoundingClientRect();
-        const leftPct = p.x / W;
-        const leftPx = Math.min(Math.max(leftPct * rect.width - 70, 8), Math.max(8, rect.width - 210));
-        const topPx = Math.max(6, (p.y / H) * rect.height - 42);
-        tip.style.left = leftPx + "px";
-        tip.style.top = topPx + "px";
-        tip.style.opacity = "1";
-        c.setAttribute("r", "7");
-      }
-      function hideTip() {
-        tip.style.opacity = "0";
-        c.setAttribute("r", "5");
-      }
-      c.addEventListener("mouseenter", showTip);
-      c.addEventListener("click", showTip);
-      c.addEventListener("mouseleave", hideTip);
-    });
-  }
-
-  renderTrend("svg-media-trend", "tip-media", DATA.media.weekly, DATA.media.count, DATA.palette.primary);
-  renderTrend("svg-social-trend", "tip-social", DATA.social.weekly, DATA.social.count, DATA.palette.accent);
-
-  // 4. Rankings & Chips
-  function renderRank(elId, rows, suffix) {
-    const el = document.getElementById(elId);
-    if (!el) return;
-    if (!rows || !rows.length) {
-      el.innerHTML = '<div style="font-size:0.84rem;color:var(--muted)">対象期間内の集計データなし</div>';
-      return;
-    }
-    const maxV = Math.max(1, ...rows.map(function(r) { return r.count; }));
-    el.innerHTML = rows.map(function(r) {
-      const pct = Math.max(4, Math.round((r.count / maxV) * 100));
-      const extra = r.engagement ? " / Eng " + fmt(r.engagement) : "";
-      return '<div class="rank-row">' +
-        '<div class="rank-name" title="' + esc(r.name) + '">' + esc(r.name) + '</div>' +
-        '<div class="rank-track"><div class="rank-fill" style="width:' + pct + '%"></div></div>' +
-        '<div class="rank-val">' + fmt(r.count) + suffix + extra + '</div>' +
-      '</div>';
-    }).join("");
-  }
-  renderRank("media-sources", DATA.media.sources, "件");
-  renderRank("social-platforms", DATA.social.platforms, "件");
-
-  function renderChips(elId, rows) {
-    const el = document.getElementById(elId);
-    if (!el) return;
-    if (!rows || !rows.length) {
-      el.innerHTML = '<span class="chip">関連キーワード集計中</span>';
-      return;
-    }
-    el.innerHTML = rows.map(function(r) {
-      return '<span class="chip">' + esc(r.phrase) + ' <small>' + fmt(r.count) + '</small></span>';
-    }).join("");
-  }
-  renderChips("media-kps", DATA.media.keyphrases);
-  renderChips("social-kps", DATA.social.keyphrases);
-
-  // 5. Evidence panels
-  const sentLabel = { positive: "ポジティブ", neutral: "ニュートラル", negative: "ネガティブ" };
-  function renderMediaEv() {
-    const el = document.getElementById("media-ev-panel");
-    if (!el) return;
-    el.innerHTML = DATA.media.evidence.map(function(item) {
-      const s = item.sentiment in sentLabel ? item.sentiment : "neutral";
-      return '<article class="ev-item">' +
-        '<div class="ev-meta"><span class="ev-src">' + esc(item.source) + '</span><span>' + esc(item.date) + '</span>' +
-        '<span class="ev-sent ev-sent-' + s + '">' + sentLabel[s] + '</span></div>' +
-        '<h3 class="ev-title">' + esc(item.title) + '</h3>' +
-        '<p class="ev-excerpt">' + esc(item.excerpt) + '</p>' +
-        '<a class="ev-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">記事リンクを開く ↗</a>' +
-      '</article>';
-    }).join("");
-  }
-  function renderSocialEv() {
-    const el = document.getElementById("social-ev-panel");
-    if (!el) return;
-    el.innerHTML = DATA.social.evidence.map(function(item) {
-      const s = item.sentiment in sentLabel ? item.sentiment : "neutral";
-      return '<article class="ev-item">' +
-        '<div class="ev-meta"><span class="ev-src">' + esc(item.platform) + '</span><span>' + esc(item.author) + '</span><span>' + esc(item.date) + '</span>' +
-        '<span>Eng ' + fmt(item.engagement) + '</span>' +
-        '<span class="ev-sent ev-sent-' + s + '">' + sentLabel[s] + '</span></div>' +
-        '<p class="ev-excerpt">' + esc(item.excerpt) + '</p>' +
-        '<a class="ev-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">投稿リンクを開く ↗</a>' +
-      '</article>';
-    }).join("");
-  }
-  renderMediaEv();
-  renderSocialEv();
-
-  [["btn-media-ev", "media-ev-panel"], ["btn-social-ev", "social-ev-panel"]].forEach(function(pair) {
-    const btn = document.getElementById(pair[0]);
-    const panel = document.getElementById(pair[1]);
-    if (!btn || !panel) return;
-    btn.addEventListener("click", function() {
-      const open = panel.hidden;
-      panel.hidden = !open;
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      const arrow = btn.querySelector(".ev-arrow");
-      if (arrow) arrow.textContent = open ? "▲" : "▼";
+    dot.addEventListener('mouseleave', function() {
+      tip.style.display = 'none';
     });
   });
 
-  // 6. Copy MCP prompt
-  document.querySelectorAll(".copy-btn").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      const el = document.getElementById(btn.getAttribute("data-copy-target"));
-      if (!el) return;
-      const text = el.textContent.trim();
+  // Copy MCP prompt
+  document.querySelectorAll('.copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var id = btn.getAttribute('data-copy');
+      var pre = document.getElementById(id);
+      if (!pre) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function() {
-          const orig = btn.textContent;
-          btn.textContent = "コピーしました ✓";
-          setTimeout(function() { btn.textContent = orig; }, 1600);
-        });
+        navigator.clipboard.writeText(pre.textContent || '');
       }
+      var orig = btn.textContent;
+      btn.textContent = 'コピーしました ✓';
+      setTimeout(function() { btn.textContent = orig; }, 1600);
     });
   });
 })();
-
 </script>
 </body>
 </html>

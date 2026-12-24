@@ -1,251 +1,791 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>株式会社ワコール | Meltwater MCP メディア＆ソーシャル分析サンプル</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ワコール マルチブランド体験＆採寸CX・上場報道インテリジェンス｜株式会社ワコール</title>
 <style>
-:root { --primary:#B5295A; --secondary:#4A2033; --accent:#E06D94; --tint:#FDF3F6; --hero-ink:#FFFFFF; --ink:#1B1F24; --mid:#5A6572; --line:#E2E7ED; --bg:#F8FAFC; --white:#FFFFFF; --pos:#15803D; --neu:#64748B; --neg:#C81E1E; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; -webkit-font-smoothing:antialiased; }
-.container { max-width:1080px; margin:0 auto; padding:0 20px; }
-.topbar { background:var(--white); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
-.topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:62px; padding:10px 0; }
-.brand-block { display:flex; align-items:center; gap:12px; min-width:0; }
-.brand-dot { width:14px; height:34px; border-radius:3px; background:linear-gradient(180deg,var(--primary) 0%,var(--accent) 100%); flex:none; }
-.brand-ja { font-size:16px; font-weight:700; color:var(--ink); line-height:1.25; }
-.brand-en { font-size:11px; color:var(--mid); letter-spacing:.04em; }
-.topright { display:flex; align-items:center; gap:12px; flex:none; }
-.badge-sample { border:1px solid var(--ink); padding:2px 10px; font-size:11px; font-weight:600; letter-spacing:.12em; border-radius:2px; }
-.mw-mark { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#1B365D; }
-.mw-mark svg { width:16px; height:16px; }
-.hero { background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%); color:var(--hero-ink); padding:36px 0 32px; }
-.hero-eyebrow { font-size:12px; opacity:.88; letter-spacing:.06em; margin:0 0 8px; }
-.hero h1 { font-size:26px; line-height:1.4; margin:0 0 10px; font-weight:700; }
-.hero-sub { font-size:14px; opacity:.92; margin:0; }
-.hero-meta { display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.22); font-size:12px; opacity:.9; }
-section.summary-sec { padding:26px 0 12px; }
-.sec-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
-.sec-head h2 { font-size:18px; margin:0; font-weight:700; }
-.sec-head .muted { font-size:12px; color:var(--mid); }
-.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-.kpi { background:var(--white); border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:6px; padding:16px; position:relative; transition:box-shadow .15s; }
-.kpi:hover { box-shadow:0 4px 14px rgba(0,0,0,0.06); }
-.kpi-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-.kpi-lbl { font-size:12px; font-weight:600; color:var(--mid); }
-.info-btn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; border:1px solid var(--mid); background:transparent; color:var(--mid); font-size:12px; line-height:1; cursor:pointer; padding:0; flex:none; transition:all .15s; }
-.info-btn:hover,.info-btn:focus-visible { background:var(--primary); border-color:var(--primary); color:var(--hero-ink); outline:none; }
-.kpi-val { font-size:28px; font-weight:700; margin:6px 0 4px; color:var(--ink); line-height:1.2; }
-.kpi-val small { font-size:13px; font-weight:500; margin-left:2px; color:var(--mid); }
-.kpi-note { font-size:12px; color:var(--mid); }
-.tabs-wrap { margin-top:18px; }
-.tab-bar { display:flex; gap:6px; border-bottom:2px solid var(--line); overflow-x:auto; }
-.tab-btn { appearance:none; border:none; background:transparent; padding:12px 18px; font-size:14px; font-weight:600; color:var(--mid); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; white-space:nowrap; font-family:inherit; }
-.tab-btn:hover { color:var(--ink); }
-.tab-btn.active { color:var(--primary); border-bottom-color:var(--primary); }
-.tab-panel { display:none; padding:24px 0 40px; }
-.tab-panel.active { display:block; }
-.grid-2 { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; margin-bottom:18px; }
-.card { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:20px; }
-.card h3 { font-size:15px; margin:0 0 12px; font-weight:700; }
-.chart-box { position:relative; width:100%; }
-.chart-svg { width:100%; height:220px; display:block; }
-.chart-tip { position:absolute; pointer-events:none; display:none; background:rgba(27,31,36,0.94); color:#fff; font-size:12px; padding:6px 10px; border-radius:4px; white-space:nowrap; z-index:10; }
-.sent-bar { display:flex; height:14px; border-radius:7px; overflow:hidden; background:#E2E8F0; margin:10px 0 12px; }
-.sent-seg-pos { background:var(--pos); } .sent-seg-neu { background:var(--neu); } .sent-seg-neg { background:var(--neg); }
-.sent-legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; }
-.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
-.bar-row { display:grid; grid-template-columns:minmax(110px,1.3fr) 1.5fr auto; align-items:center; gap:10px; margin-bottom:9px; font-size:12.5px; }
-.bar-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.bar-track { height:10px; background:#EDF2F7; border-radius:5px; overflow:hidden; }
-.bar-fill { height:100%; background:var(--primary); border-radius:5px; }
-.bar-fill-sec { background:var(--accent); }
-.bar-val { font-variant-numeric:tabular-nums; color:var(--mid); font-size:12px; text-align:right; }
-.takeaways { margin:0; padding-left:18px; } .takeaways li { margin-bottom:10px; font-size:13.5px; }
-.evidence-toggle { margin-top:14px; background:var(--tint); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-.evidence-toggle summary { cursor:pointer; padding:14px 18px; font-weight:700; font-size:14px; list-style:none; display:flex; align-items:center; justify-content:space-between; }
-.evidence-toggle summary::-webkit-details-marker { display:none; }
-.evidence-toggle summary::after { content:"＋ 開く"; font-size:12px; color:var(--primary); font-weight:600; }
-.evidence-toggle[open] summary::after { content:"− 閉じる"; }
-.ev-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px; padding:0 18px 18px; }
-.ev-card { background:var(--white); border:1px solid var(--line); border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:6px; }
-.ev-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:11px; color:var(--mid); }
-.ev-title { margin:0; font-size:13.5px; line-height:1.45; font-weight:700; }
-.ev-excerpt { margin:0; font-size:12.5px; color:#374151; line-height:1.55; }
-.ev-link { margin-top:auto; font-size:12px; font-weight:600; color:var(--primary); text-decoration:none; }
-.ev-link:hover { text-decoration:underline; }
-.sent-pill { padding:1px 7px; border-radius:10px; font-size:10.5px; font-weight:600; }
-.sent-pos { background:#DCFCE7; color:#166534; } .sent-neu { background:#F1F5F9; color:#475569; } .sent-neg { background:#FEE2E2; color:#991B1B; }
-.mcp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
-.mcp-card { background:var(--white); border:1px solid var(--line); border-left:4px solid var(--primary); border-radius:6px; padding:16px; display:flex; flex-direction:column; gap:10px; }
-.mcp-num { font-size:11px; font-weight:700; color:var(--primary); letter-spacing:.06em; }
-.mcp-text { margin:0; font-size:13.5px; line-height:1.55; flex:1; }
-.copy-btn { align-self:flex-start; border:1px solid var(--line); background:var(--tint); color:var(--ink); font-size:12px; font-weight:600; padding:5px 12px; border-radius:4px; cursor:pointer; font-family:inherit; }
-.copy-btn:hover { border-color:var(--primary); color:var(--primary); }
-.method-box { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:18px 20px; font-size:12.5px; color:var(--mid); margin-top:18px; }
-.method-box code { background:#F1F5F9; padding:2px 6px; border-radius:3px; color:var(--ink); font-family:ui-monospace,Menlo,monospace; font-size:11.5px; word-break:break-all; }
-.popover-backdrop { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.42); z-index:100; align-items:center; justify-content:center; padding:16px; }
-.popover-backdrop.open { display:flex; }
-.popover-card { background:var(--white); max-width:500px; width:100%; border-radius:10px; padding:20px 22px; box-shadow:0 18px 40px rgba(0,0,0,0.2); border-top:4px solid var(--primary); }
-.popover-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
-.popover-head h4 { margin:0; font-size:15px; }
-.popover-close { border:none; background:#F1F5F9; width:28px; height:28px; border-radius:50%; cursor:pointer; font-size:16px; color:var(--ink); }
-.popover-body { font-size:13px; color:#334155; white-space:pre-line; line-height:1.65; }
-footer { border-top:1px solid var(--line); background:var(--white); padding:18px 0; font-size:12px; color:var(--mid); }
-.foot-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-@media (max-width:860px) { .kpis { grid-template-columns:repeat(2,1fr); } .grid-2,.mcp-grid { grid-template-columns:1fr; } .hero h1 { font-size:21px; } }
-@media (max-width:520px) { .kpis { grid-template-columns:1fr; } }
-
-.dept-pill { display:inline-flex; align-items:center; gap:6px; margin-top:14px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.35); color:var(--hero-ink); font-size:12.5px; font-weight:600; letter-spacing:0.01em; }
-.dept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
-.dept-card { border:1px solid var(--line); border-top:3px solid var(--primary); border-radius:10px; padding:14px 16px; background:var(--white); }
-.dept-name { font-size:13.5px; font-weight:700; color:var(--primary); margin-bottom:6px; }
-.dept-card p { margin:0; font-size:13px; line-height:1.7; color:var(--ink); }
-.mcp-dept { display:inline-block; font-size:11.5px; font-weight:700; color:var(--primary); background:var(--tint); border-radius:6px; padding:2px 8px; margin-bottom:8px; }
-.peak-note { font-size:12px; color:var(--mid); margin-top:8px; }
-.sent-note { font-size:12px; color:var(--mid); margin-top:8px; }
+:root{
+  --primary:#8C1D40;
+  --secondary:#C59B5F;
+  --accent:#B83B5E;
+  --soft:#FDF2F5;
+  --bg:#FCF9FA;
+  --ink:#2B2327;
+  --muted:#526071;
+  --line:#E2E8F0;
+  --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 20px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
+.brand-mark{display:flex;align-items:center;gap:10px}
+.brand-dot{width:14px;height:14px;border-radius:4px;background:var(--primary);display:inline-block}
+.brand-word{font-weight:800;font-size:1.05rem;letter-spacing:.03em;color:var(--ink)}
+.brand-sub{font-size:.78rem;color:var(--muted);padding-left:8px;border-left:1px solid var(--line)}
+.top-right{display:flex;align-items:center;gap:10px}
+.sample-badge{background:var(--soft);color:var(--primary);border:1px solid var(--primary);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.mw-mark{font-size:.75rem;color:#475569;font-weight:700;letter-spacing:.04em}
+.hero{background:linear-gradient(135deg,#2B2327 0%,#6B1531 60%,#8C1D40 100%);color:#FFFFFF;margin-bottom:22px}
+.dept-chip{display:inline-block;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);color:#FFFFFF;border:1px solid rgba(255,255,255,.28);font-size:.76rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.hero h1{margin:0 0 10px;font-size:clamp(1.38rem,2.7vw,2rem);line-height:1.3;font-weight:800}
+.hero-sub{margin:0 0 16px;font-size:.94rem;opacity:.92;max-width:820px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;opacity:.88}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi-card{background:var(--card);border:1px solid var(--line);padding:16px 18px;box-shadow:0 2px 10px rgba(15,23,42,.04);position:relative}
+.kpi-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.kpi-label{font-size:.78rem;color:var(--muted);font-weight:700}
+.kpi-val{font-size:1.62rem;font-weight:800;color:var(--ink);line-height:1.2}
+.kpi-note{font-size:.76rem;color:var(--muted);margin-top:4px}
+.info-btn{background:var(--soft);color:var(--primary);border:1px solid rgba(0,0,0,.08);width:22px;height:22px;border-radius:50%;font-size:.76rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s}
+.info-btn:hover{transform:scale(1.1);background:var(--primary);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.tab-btn{background:#fff;border:1px solid var(--line);color:var(--muted);font-size:.86rem;font-weight:700;padding:9px 16px;border-radius:10px;cursor:pointer;transition:all .15s}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.card h3{margin:0;font-size:1.08rem;font-weight:800;color:var(--ink)}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--primary);margin-bottom:6px}
+.pill-listed{background:#EEF2FF;color:#1E3A8A}
+.exec-box{background:var(--soft);border-left:4px solid var(--primary);padding:16px 18px;border-radius:10px;margin-bottom:18px}
+.exec-box h4{margin:0 0 6px;font-size:.96rem;color:var(--primary)}
+.exec-box p{margin:0;font-size:.9rem;color:var(--ink)}
+.chart-wrap{position:relative;width:100%;overflow-x:auto}
+.chart-svg{width:100%;height:auto;display:block;min-width:520px}
+.trend-tooltip{position:absolute;pointer-events:none;background:#0F172A;color:#fff;padding:7px 11px;border-radius:8px;font-size:.78rem;font-weight:700;display:none;z-index:20;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.sent-bar{display:flex;height:18px;border-radius:999px;overflow:hidden;margin:12px 0 10px;background:#E2E8F0}
+.sent-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.cep-list{display:flex;flex-direction:column;gap:12px}
+.cep-row{display:grid;grid-template-columns:230px 1fr 126px;gap:12px;align-items:center}
+.cep-name{font-size:.86rem;font-weight:700;color:var(--ink)}
+.bar-track{height:14px;background:#EEF2F6;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .4s ease}
+.cep-val{font-size:.82rem;font-weight:700;color:var(--muted);text-align:right;white-space:nowrap}
+.two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.tag-wall{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag-chip{background:var(--soft);color:var(--primary);padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:700}
+.outlet-list{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.outlet-list li{display:flex;justify-content:space-between;font-size:.85rem;padding:7px 10px;background:#F8FAFC;border-radius:8px}
+.ir-split-grid{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+.donut-svg{width:176px;height:176px;display:block;margin:0 auto}
+.ir-row{margin-bottom:12px}
+.ir-row-head{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;margin-bottom:5px;gap:8px;flex-wrap:wrap}
+.ir-insight{margin:10px 0 0;font-size:.88rem;color:var(--ink);background:#F8FAFC;padding:12px 14px;border-radius:10px;border-left:3px solid var(--primary)}
+.sowhat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sowhat-card{background:#F8FAFC;border:1px solid var(--line);border-radius:14px;padding:16px}
+.sowhat-card h4{margin:6px 0 8px;font-size:.95rem;color:var(--ink)}
+.sowhat-card p{margin:0 0 10px;font-size:.84rem;color:var(--muted)}
+.now-what{background:#fff;border-left:3px solid var(--accent);padding:8px 10px;border-radius:6px;font-size:.81rem;color:var(--ink);font-weight:600}
+.ev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ev-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.ev-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08)}
+.ev-thumb-wrap{position:relative;height:156px;background:linear-gradient(135deg,var(--soft),#F1F5F9);overflow:hidden}
+.ev-thumb{width:100%;height:100%;object-fit:cover;display:block}
+.ev-thumb-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.12em;color:var(--primary);opacity:.55;font-size:.95rem}
+.ev-badge{position:absolute;top:10px;left:10px;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff}
+.sent-pos{background:#16A34A}.sent-neg{background:#DC2626}.sent-neu{background:#475569}
+.ev-body{padding:14px 16px;display:flex;flex-direction:column;flex:1}
+.ev-meta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:6px}
+.ev-title{margin:0 0 6px;font-size:.92rem;line-height:1.45;color:var(--ink)}
+.ev-excerpt{margin:0 0 10px;font-size:.8rem;color:var(--muted);line-height:1.5}
+.ev-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #F1F5F9;font-size:.78rem}
+.ev-metric{color:var(--muted);font-weight:700}
+.ev-link{color:var(--primary);font-weight:800;text-decoration:none}
+.ev-link:hover{text-decoration:underline}
+.action-list{display:flex;flex-direction:column;gap:12px}
+.action-item{display:grid;grid-template-columns:86px 1fr;gap:14px;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.prio{background:var(--primary);color:#fff;font-size:.74rem;font-weight:800;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;height:fit-content}
+.action-item h4{margin:0 0 4px;font-size:.94rem}
+.action-item p{margin:0 0 6px;font-size:.84rem;color:var(--muted)}
+.action-kpi{font-size:.78rem;color:var(--primary);font-weight:700}
+.prompt-card{background:#0F172A;color:#F8FAFC;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.prompt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.prompt-label{font-size:.78rem;font-weight:700;color:#93C5FD}
+.copy-btn{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:5px 12px;font-size:.76rem;font-weight:700;cursor:pointer}
+.copy-btn:hover{opacity:.9}
+.prompt-text{margin:0 0 8px;font-size:.86rem;line-height:1.6;color:#F1F5F9;font-family:inherit;white-space:pre-wrap}
+.prompt-why{margin:0;font-size:.76rem;color:#94A3B8}
+.popover-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.38);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.popover-backdrop.open{display:flex}
+.popover-box{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:20px 22px;box-shadow:0 20px 50px rgba(15,23,42,.25);border-top:4px solid var(--primary)}
+.popover-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.popover-head strong{font-size:.95rem;color:var(--ink)}
+.popover-close{background:#F1F5F9;border:none;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700}
+.popover-body{font-size:.86rem;color:#334155;line-height:1.68;margin:0}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:22px;font-size:.82rem;color:var(--muted)}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px}
+.footer-grid h4{margin:0 0 8px;font-size:.88rem;color:var(--ink)}
+.footer-grid ul{margin:0;padding-left:18px}
+.footer-grid li{margin-bottom:4px}
+.footer-credit{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+.hero{border-radius:20px;padding:32px 36px;box-shadow:0 12px 32px rgba(15,23,42,.08)}.kpi-card{border-bottom:3px solid #8C1D40;border-radius:16px}
+@media(max-width:860px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .sowhat-grid,.two-col,.ev-grid,.footer-grid,.ir-split-grid{grid-template-columns:1fr}
+  .cep-row{grid-template-columns:1fr;gap:5px}
+  .cep-val{text-align:left}
+}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="container topbar-inner">
-  <div class="brand-block"><div class="brand-dot" aria-hidden="true"></div><div><div class="brand-ja">株式会社ワコール</div><div class="brand-en">Wacoal Corporation</div></div></div>
-  <div class="topright"><span class="badge-sample">サンプル</span><span class="mw-mark" aria-label="Meltwater">Meltwater</span></div>
-</div></header>
-<div class="hero"><div class="container">
-  <p class="hero-eyebrow">MELTWATER MCP LIVE INTELLIGENCE REPORT</p>
-  <h1>株式会社ワコール｜過去90日間のメディア＆ソーシャル分析</h1>
-  <p class="hero-sub">インナーウェアの新事業・商品・グローバル展開に関する90日間メディア・SNS分析</p>
-  <div class="hero-meta"><span>分析期間：2026年9月25日〜2026年12月24日（過去90日間）</span><span>対象市場：日本国内（JP）</span><span>総言及数：21,453件（報道 3,034件 ＋ SNS 18,419件）</span></div>
-  <div class="dept-pill">業界 × 想定活用部門：インナーウェア・アパレル｜ブランドマーケティング（ワコール／CW-X／マタニティ）／サステナビリティ・CSV／経営企画・海外事業部門向け</div>
-</div></div>
-<main class="container">
-  <section class="summary-sec" aria-label="要点">
-    <div class="sec-head"><h2>要点（90日間ヘッドラインKPI）</h2><span class="muted">各カードの ⓘ をクリックすると算出式・検索条件を表示します</span></div>
-    <div class="kpis">
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">メディア報道総数</span><button type="button" class="info-btn" data-info="media" aria-label="メディア報道総数の算出方法">ⓘ</button></div><div class="kpi-val">3,034<small>件</small></div><div class="kpi-note">週次ピーク：2026/10/12週（446件）</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">ソーシャル投稿総数</span><button type="button" class="info-btn" data-info="social" aria-label="ソーシャル投稿総数の算出方法">ⓘ</button></div><div class="kpi-val">18,419<small>件</small></div><div class="kpi-note">週次ピーク：2026/09/28週（3,470件）</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">報道センチメント</span><button type="button" class="info-btn" data-info="msent" aria-label="報道センチメントの算出方法">ⓘ</button></div><div class="kpi-val">7.8<small>% ポジティブ</small></div><div class="kpi-note">中立 91.9% ／ ネガティブ 0.3%</div></div>
-      <div class="kpi"><div class="kpi-top"><span class="kpi-lbl">SNSセンチメント</span><button type="button" class="info-btn" data-info="ssent" aria-label="SNSセンチメントの算出方法">ⓘ</button></div><div class="kpi-val">23.2<small>% ポジティブ</small></div><div class="kpi-note">中立 66.8% ／ ネガティブ 10.0%</div></div>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-mark">
+      <span class="brand-dot"></span>
+      <span class="brand-word">WACOAL</span>
+      <span class="brand-sub">株式会社ワコール</span>
     </div>
-    <p class="peak-note">週次グラフは月曜始まりの週単位で集計しています（最初の週 2026/09/21 は分析開始日 9/25 より前の 9/21 から始まるため一部期間のみ、最終週 2026/12/21 は 12/24 までの集計）。</p>
+    <div class="top-right">
+      <span class="sample-badge">サンプル</span>
+      <span class="mw-mark">Meltwater MCP Intelligence</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="dept-chip">ブランドマーケティング・広報・IR連携部門向け</span>
+    <h1>ワコール マルチブランド体験＆採寸CX・上場報道インテリジェンス</h1>
+    <p class="hero-sub">3.1万件の会話から、サルート・CW-X・メンズ・採寸体験の熱量構造と、伝統メディア報道の株式・IR対非株式PR比率を可視化します。</p>
+    <div class="hero-meta">
+      <span>分析期間：2026年9月25日〜12月24日（90日間）</span>
+      <span>対象言語：日本語（国内報道・SNS）</span>
+      <span>業界：インナーウェア・アパレル</span>
+      <span>区分：東証プライム 3591（ワコールHD）</span>
+    </div>
   </section>
-  <div class="tabs-wrap">
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="media">1. メディアモニタリング（Media）</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="social">2. ソーシャルリスニング（Social）</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mcp">3. MCP活用＆年明けアクション</button>
+
+  <section class="kpi-grid" aria-label="主要KPI">
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">90日間 総言及数</span>
+        <button type="button" class="info-btn" data-info="【総言及数の算出根拠】Meltwater一般インデックスにて2026年9月25日〜12月24日（90日間）・日本語（ja）で貴社関連クエリに一致した全ドキュメント件数。metrics.count = 31,598件（週次バケット合計：31,598件）。" aria-label="総言及数の算出根拠">ⓘ</button>
+      </div>
+      <div class="kpi-val">31,598<span style="font-size:.9rem;font-weight:600"> 件</span></div>
+      <div class="kpi-note">週平均 2,257件（全14週）</div>
     </div>
-    <section id="tab-media" class="tab-panel active" role="tabpanel">
-      <div class="grid-2">
-        <div class="card"><h3>週次報道ボリューム推移（90日間）</h3><div class="chart-box"><svg id="media-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次報道ボリューム推移"></svg><div id="media-tip" class="chart-tip"></div></div></div>
-        <div class="card"><h3>報道センチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:7.8%"></div><div class="sent-seg-neu" style="width:91.9%"></div><div class="sent-seg-neg" style="width:0.3%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 7.8%（238件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 91.9%（2,786件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 0.3%（8件）</span></div><div class="sent-note">構成比は感情判定済み3,032件を分母に算出（判定なし unknown 2件は分母から除外）。</div><h3 style="margin-top:20px">主要掲載メディア（上位）</h3><div class="bar-row"><div class="bar-label" title="Note">Note</div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-val">139件</div></div><div class="bar-row"><div class="bar-label" title="Yahoo!ファイナンス">Yahoo!ファイナンス</div><div class="bar-track"><div class="bar-fill" style="width:67.6%"></div></div><div class="bar-val">94件</div></div><div class="bar-row"><div class="bar-label" title="TRILL">TRILL</div><div class="bar-track"><div class="bar-fill" style="width:52.5%"></div></div><div class="bar-val">73件</div></div><div class="bar-row"><div class="bar-label" title="Infoseekニュース">Infoseekニュース</div><div class="bar-track"><div class="bar-fill" style="width:51.1%"></div></div><div class="bar-val">71件</div></div><div class="bar-row"><div class="bar-label" title="Yahoo!ニュース Japan">Yahoo!ニュース Japan</div><div class="bar-track"><div class="bar-fill" style="width:50.4%"></div></div><div class="bar-val">70件</div></div><div class="bar-row"><div class="bar-label" title="Kabutan.jp">Kabutan.jp</div><div class="bar-track"><div class="bar-fill" style="width:48.2%"></div></div><div class="bar-val">67件</div></div><div class="bar-row"><div class="bar-label" title="Excite エキサイト">Excite エキサイト</div><div class="bar-track"><div class="bar-fill" style="width:46.8%"></div></div><div class="bar-val">65件</div></div></div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">最大ピーク週</span>
+        <button type="button" class="info-btn" data-info="【ピーク週の算出根拠】90日間の週次推移バケット（全14週）のうち最大件数を記録した週。2026/09/28週＝5,519件（週平均 2,257件に対し約2.4倍）。" aria-label="最大ピーク週の算出根拠">ⓘ</button>
       </div>
-      <div class="card" style="margin-top:18px"><h3>メディア報道の主要インサイト（業界・企業トピック・活用部門の視点）</h3><ul class="takeaways"><li>報道は90日間で3,034件。週次ピークは10/12週の446件でした。12月22日にはITmediaビジネスオンラインが『なぜ下着のワコールが自動車業界へ？ 既存技術で新市場を開いた「逆転の発想」3選』を掲載し、新素材「Melooop」の自動車部品への活用なども話題になっています。</li><li>商品・ブランドでは、大王製紙と共同開発した『アテント 極うす吸水パンツ』（12月15日）、大谷翔平選手も愛用する『ワコール「CW-X」』（12月13日）、『ワコール マタニティ』の「ママリ口コミ大賞2027」複数部門受賞（12月2日）が報じられました。海外では12月20日に日本経済新聞が『ワコール、インド現地の製品調達7割に フォロワー2300万人の俳優起用』と報じています。</li><li>報道センチメントはポジティブ7.8%・中立91.9%・ネガティブ0.3%（判定済み3,032件ベース）。掲載上位はNote（139件）、Yahoo!ファイナンス（94件）、TRILL（73件）。ブランドマーケティング部門では、ワコール・CW-X・マタニティなどブランド別の露出と論調を比較し、施策ごとの効果確認に活用できます。</li></ul></div>
-      <details class="evidence-toggle"><summary>根拠と事例を見る（対象企業に関する実収録ニュース記事 5件）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-22</span><span class="ev-src">ITmediaビジネスオンライン</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">なぜ下着のワコールが自動車業界へ？ 既存技術で新市場を開いた「逆転の発想」3選</h4><p class="ev-excerpt">既存の強みや過去の成功体験が、変化の激しい現代では足かせになる――。そんな危機感を持つ読者に向け、特集「アセットの再定義」として、自社のコア技術や保有資産を時代に合わせて見つめ直し、新たな価値へと転換する取り組みを取材した。 特集「アセットの再定義」でヒットした記事をまとめて紹介する（提供：ゲッティイメージズ） 音響技…</p><a href="https://www.itmedia.co.jp/business/articles/2612/23/news014.html" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-15</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">【下着のプロ×吸水ケア】開発に足掛け6年。大王製紙とワコールが生んだ「アテント 極うす吸水パンツ」が大人の毎日に寄り添う理由</h4><p class="ev-excerpt">くしゃみや大笑いした瞬間、ふと訪れる「ちょいモレ」。実は多くの人が経験しているごく自然なからだの変化です。そんな大人の日常を心地よく支えるため、ワコールと大王製紙がタッグを組んで生み出した「アテント 極うす吸水パンツ エレガントピンクベージュ」。下着のように自然にはける1枚の誕生秘話に迫ります。 「まだ、おむつに見える…</p><a href="https://news.yahoo.co.jp/articles/0942f1eca7812b5f9907c95f8eb57e549c7d216d" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-13</span><span class="ev-src">Yahoo!ニュース Japan</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">大谷翔平も愛用する“着るテーピング”って知ってる？ワコール「CW-X」の真価を徹底解説！</h4><p class="ev-excerpt">プロのアスリートや仕事人がこぞって愛用するタイツをご存じか？ 日本の老舗下着メーカー、ワコールが開発したコンディショニングウェア「CW-X」である。 ▶︎すべての写真を見る “着るテーピング”と呼ばれる一枚は、OCEANS世代の最強チートとなるか？ 商品企画のキーパーソンと、ふたりの愛用者から真価に迫る。 教えてくれた…</p><a href="https://news.yahoo.co.jp/articles/2f80502b3fdd5536d4725edd6971321e2b6b536a" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-20</span><span class="ev-src">日本経済新聞</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">ワコール、インド現地の製品調達7割に フォロワー2300万人の俳優起用</h4><p class="ev-excerpt">ワコールホールディングス （HD）が女性用下着でインド市場の開拓を急ぐ。インド映画で活躍するボリウッド俳優を広告に起用した。インドでの製品調達比率は足元の4割から7割に引き上げ、価格競争力を高める。 日本や中国で女性用下着事業の立て直しを迫られるなか、成長するインド市場で日本ブランドを打ち出し存在感を高める。 車やバイ…</p><a href="https://www.nikkei.com/article/DGXZQOUF08AZR0Y6A201C2000000/" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-02</span><span class="ev-src">TBS NEWS DIG</span><span class="sent-pill sent-neu">中立</span></div><h4 class="ev-title">「ワコール マタニティ」が「ママリ口コミ大賞2027」を複数部門で受賞！「授乳ブラブランド部門」では3年連続【大賞】に選出</h4><p class="ev-excerpt">株式会社ワコール 株式会社ワコール 「ワコール マタニティ」［リボンブラ(TM) for ママ］ 品番：MBY266 カラー：PI 株式会社ワコール（本社：京都府京都市、代表取締役社長執行役員：川西啓介）が展開する「ワコール マタニティ」が、「ママリ口コミ大賞2027」（主催：コネヒト株式会社）を複数部門で受賞しました…</p><a href="https://newsdig.tbs.co.jp/articles/prtimes/3127973?display=1" target="_blank" rel="noopener noreferrer" class="ev-link">記事を開く ↗</a></article></div></details>
-    </section>
-    <section id="tab-social" class="tab-panel" role="tabpanel">
-      <div class="grid-2">
-        <div class="card"><h3>週次ソーシャル投稿推移（90日間）</h3><div class="chart-box"><svg id="social-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="週次ソーシャル投稿推移"></svg><div id="social-tip" class="chart-tip"></div></div></div>
-        <div class="card"><h3>ソーシャルセンチメント構成</h3><div class="sent-bar"><div class="sent-seg-pos" style="width:23.2%"></div><div class="sent-seg-neu" style="width:66.8%"></div><div class="sent-seg-neg" style="width:10.0%"></div></div><div class="sent-legend"><span><i class="dot" style="background:var(--pos)"></i>ポジティブ 23.2%（4,264件）</span><span><i class="dot" style="background:var(--neu)"></i>中立 66.8%（12,313件）</span><span><i class="dot" style="background:var(--neg)"></i>ネガティブ 10.0%（1,842件）</span></div><div class="sent-note">構成比は感情判定済み18,419件を分母に算出。</div><h3 style="margin-top:20px">プラットフォーム別内訳</h3><div class="bar-row"><div class="bar-label" title="X（旧Twitter）">X（旧Twitter）</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:100.0%"></div></div><div class="bar-val">16,665件（90.5%）</div></div><div class="bar-row"><div class="bar-label" title="Instagram">Instagram</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:5.1%"></div></div><div class="bar-val">857件（4.7%）</div></div><div class="bar-row"><div class="bar-label" title="掲示板・Q&amp;A">掲示板・Q&amp;A</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:2.0%"></div></div><div class="bar-val">339件（1.8%）</div></div><div class="bar-row"><div class="bar-label" title="Bluesky">Bluesky</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:1.5%"></div></div><div class="bar-val">242件（1.3%）</div></div><div class="bar-row"><div class="bar-label" title="YouTube">YouTube</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:1.4%"></div></div><div class="bar-val">225件（1.2%）</div></div><div class="bar-row"><div class="bar-label" title="ブログ">ブログ</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.5%"></div></div><div class="bar-val">79件（0.4%）</div></div><div class="bar-row"><div class="bar-label" title="口コミ・レビュー">口コミ・レビュー</div><div class="bar-track"><div class="bar-fill bar-fill-sec" style="width:0.1%"></div></div><div class="bar-val">11件（0.1%）</div></div></div>
+      <div class="kpi-val">9/28<span style="font-size:.9rem;font-weight:600"> 週</span></div>
+      <div class="kpi-note">5,519件（週平均の約2.4倍）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">ポジティブ比率</span>
+        <button type="button" class="info-btn" data-info="【ポジティブ比率の算出根拠】センチメント判定済みドキュメント 31,598件を分母（未判定 0件を除外）として算出。ポジティブ 6,159件 ÷ 31,598件 ＝ 19.5%（ニュートラル 69.9%／ネガティブ 10.6%、合計100.0%）。" aria-label="ポジティブ比率の算出根拠">ⓘ</button>
       </div>
-      <div class="card" style="margin-top:18px"><h3>ソーシャルリスニングの主要インサイト（業界・企業トピック・活用部門の視点）</h3><ul class="takeaways"><li>ソーシャルは90日間で18,419件、X（旧Twitter）が90.5%、Instagramが4.7%です。週次ピークは9/28週の3,470件でした。</li><li>公式アカウントでは、ブラリサイクルキャンペーン、乳がん経験者向けの「ワコール リマンマ」、CW-Xのランナー向けコンテンツなどが発信されています。掲示板では『ワコールの睡眠科学ってどうなのかな』といった商品への関心も見られます。</li><li>センチメントはポジティブ23.2%・中立66.8%・ネガティブ10.0%。サステナビリティ・CSV部門では、環境・社会貢献の取り組みに対する生活者の反応を把握し、発信内容の改善に役立てられます。</li></ul></div>
-      <details class="evidence-toggle"><summary>根拠と事例を見る（対象企業に関する実収録ソーシャル投稿 5件・個人は匿名化済）</summary><div class="ev-grid"><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-20</span><span class="ev-src">X（旧Twitter） / メディア公式アカウント</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">ワコール、インド現地の製品調達7割に フォロワー2300万人の俳優起用</p><a href="https://x.com/nikkei_business/status/2134741948078649387" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-21</span><span class="ev-src">Instagram / 公式・企業アカウント</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">＼♻️ブラリサイクルキャンペーン実施中♻️／ ブラジャーを捨てるときに分別が必要って知ってた？ 実はブラリサイクルなら、頑張って分別しなくてもいいんです！ 不用になったブラジャーは中身が見えない袋に入れて、近くの店舗で販売員に渡すだけでOK✨ 回収されたブラジャーは、「BRING」提携リサイクル工場へ運ばれて、プラスチックの原料などに生まれかわります🌱 店舗…</p><a href="https://www.instagram.com/reel/DhNABIwhRwS/" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-19</span><span class="ev-src">Instagram / 公式・企業アカウント</span><span class="sent-pill sent-pos">ポジティブ</span></div><p class="ev-excerpt">🎀19日はピンクの日～乳房を意識する生活習慣～🎀 乳房を手術されたお客様に寄り添う「ワコール リマンマ」をご存じですか？ 乳房を手術されたお客様に 快適な生活を送っていただけるために ワコールだからできるお手伝いを・・・・ そんな想いをこめて、ワコールは1974年から 『リマンマ』商品をお届けしています。 #WACOAL #ピンクリボン #Remamma #…</p><a href="https://www.instagram.com/p/DhH2cuNj59p/" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-23</span><span class="ev-src">X（旧Twitter） / 公式・企業アカウント</span><span class="sent-pill sent-pos">ポジティブ</span></div><p class="ev-excerpt">ランナーが語る！効率的な走りへ導く「CW-X」速さのカギは“肩甲骨と股関節/骨盤の連動” 【JYURYU】編 ---- サブ2.5の柔道整復師ランナー 宮川 浩太さん（42歳） -フル２時間22分15秒 肩甲骨を内側に寄せる動きができないと、いくら腕を振っても脚は前に進みません。わかっていても、レース後半になると、この動きをキープするのが難しいです。そういう…</p><a href="https://x.com/cwx_jp/status/2135646593726771287" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article><article class="ev-card"><div class="ev-meta"><span class="ev-date">2026-12-20</span><span class="ev-src">掲示板・Q&amp;A / 一般ユーザー</span><span class="sent-pill sent-neu">中立</span></div><p class="ev-excerpt">ワコールの睡眠科学ってどうなのかな</p><a href="https://girlschannel.net/topics/6375491/1#comment38" target="_blank" rel="noopener noreferrer" class="ev-link">投稿を確認 ↗</a></article></div></details>
+      <div class="kpi-val" style="color:#15803D">19.5%</div>
+      <div class="kpi-note">6,159件（判定済 31,598件中）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-head">
+        <span class="kpi-label">ネガティブ比率</span>
+        <button type="button" class="info-btn" data-info="【ネガティブ比率の算出根拠】判定済み 31,598件を分母（未判定 0件を除外）。ネガティブ 3,357件 ÷ 31,598件 ＝ 10.6%。リスク・CX摩擦の早期検知指標として活用します。" aria-label="ネガティブ比率の算出根拠">ⓘ</button>
+      </div>
+      <div class="kpi-val" style="color:#B91C1C">10.6%</div>
+      <div class="kpi-note">3,357件（ニュートラル 69.9%）</div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-0">ブランド熱量サマリー</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-1">ライン別CEP＆上場報道</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-2">注目報道＆生活者UGC</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-3">Q1施策＆MCPプロンプト</button>
+  </nav>
+
+  <!-- TAB 0: Overview & Trend -->
+  <div id="tab-0" class="tab-panel active" role="tabpanel">
+    <div class="exec-box">
+      <h4>エグゼクティブ要約：報道の85.7%が技術・エコ・商品PR、サルート首位に加え「採寸CX」と「CW-X」「メンズ」が成長軸</h4>
+      <p>90日間で31,598件の言及を獲得（ピーク9月28日週・5,519件、ポジティブ19.5%）。上場企業（ワコールHD 3591）としての伝統メディア報道3,286件のうち85.7%（2,816件）が「ブラリサイクル」「CW-X人体研究」「米国人間科学研究開発センター設立」「リフィットブラ」などの非株式ブランド・技術PR報道であり、研究開発力と社会性がメディアから高く評価されています。SNSではサルート（6,274件）に次ぎ、採寸・フィッティング店舗CX（4,621件）とCW-X（4,235件）、さらにメンズボクサーパンツの自然発火UGC（28,042エンゲージメント）が注目されます。</p>
+    </div>
+
+    
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">週次ボリューム推移</span>
+          <h3>90日間の話題量トレンドとスパイク要因</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【ピーク週の算出根拠】90日間の週次推移バケット（全14週）のうち最大件数を記録した週。2026/09/28週＝5,519件（週平均 2,257件に対し約2.4倍）。" aria-label="週次推移の算出根拠">ⓘ</button>
+      </div>
+      <div class="chart-wrap">
+        <div class="trend-tooltip" id="trendTip"></div>
+        
+<svg viewBox="0 0 760 260" class="chart-svg" role="img" aria-label="週次言及推移グラフ">
+  <defs>
+    <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8C1D40" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8C1D40" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <line x1="56" y1="218" x2="736" y2="218" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="222" text-anchor="end" font-size="10.5" fill="#64748B">0</text><line x1="56" y1="170.5" x2="736" y2="170.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="174.5" text-anchor="end" font-size="10.5" fill="#64748B">1,380</text><line x1="56" y1="123" x2="736" y2="123" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="127" text-anchor="end" font-size="10.5" fill="#64748B">2,760</text><line x1="56" y1="75.5" x2="736" y2="75.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="79.5" text-anchor="end" font-size="10.5" fill="#64748B">4,139</text><line x1="56" y1="28" x2="736" y2="28" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="48" y="32" text-anchor="end" font-size="10.5" fill="#64748B">5,519</text>
+  <path d="M56,191.2 L108.3,28 L160.6,158.4 L212.9,141.2 L265.2,155.6 L317.5,153.8 L369.8,108.6 L422.2,132.3 L474.5,156.4 L526.8,140.5 L579.1,157.2 L631.4,158.4 L683.7,171 L736,111.6 L736,218 L56,218 Z" fill="url(#trendGrad)"/>
+  <path d="M56,191.2 L108.3,28 L160.6,158.4 L212.9,141.2 L265.2,155.6 L317.5,153.8 L369.8,108.6 L422.2,132.3 L474.5,156.4 L526.8,140.5 L579.1,157.2 L631.4,158.4 L683.7,171 L736,111.6" fill="none" stroke="#8C1D40" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  
+    <g class="trend-pt" data-week="2026/09/21週" data-count="779">
+      <circle cx="56" cy="191.2" r="4" fill="#8C1D40" stroke="#fff" stroke-width="2"/>
+      
+      <text x="56" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">9/21</text>
+    </g>
+    <g class="trend-pt" data-week="2026/09/28週" data-count="5,519">
+      <circle cx="108.3" cy="28" r="6" fill="#B83B5E" stroke="#fff" stroke-width="2"/>
+      <rect x="56.3" y="4" width="108" height="22" rx="6" fill="#2B2327"/>
+      <text x="110.3" y="19" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">ピーク 5,519件</text>
+      <text x="108.3" y="246" text-anchor="middle" font-size="10.5" fill="#8C1D40" font-weight="700">9/28</text>
+    </g>
+    <g class="trend-pt" data-week="2026/10/05週" data-count="1,731">
+      <circle cx="160.6" cy="158.4" r="4" fill="#8C1D40" stroke="#fff" stroke-width="2"/>
+      
+      <text x="160.6" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">10/5</text>
+    </g>
+    <g class="trend-pt" data-week="2026/10/12週" data-count="2,232">
+      <circle cx="212.9" cy="141.2" r="4" fill="#8C1D40" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/10/19週" data-count="1,814">
+      <circle cx="265.2" cy="155.6" r="4" fill="#8C1D40" stroke="#fff" stroke-width="2"/>
+      
+      <text x="265.2" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">10/19</text>
+    </g>
+    <g class="trend-pt" data-week="2026/10/26週" data-count="1,865">
+      <circle cx="317.5" cy="153.8" r="4" fill="#8C1D40" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/02週" data-count="3,178">
+      <circle cx="369.8" cy="108.6" r="4" fill="#8C1D40" stroke="#fff" stroke-width="2"/>
+      
+      <text x="369.8" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/2</text>
+    </g>
+    <g class="trend-pt" data-week="2026/11/09週" data-count="2,488">
+      <circle cx="422.2" cy="132.3" r="4" fill="#8C1D40" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/16週" data-count="1,788">
+      <circle cx="474.5" cy="156.4" r="4" fill="#8C1D40" stroke="#fff" stroke-width="2"/>
+      
+      <text x="474.5" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/16</text>
+    </g>
+    <g class="trend-pt" data-week="2026/11/23週" data-count="2,251">
+      <circle cx="526.8" cy="140.5" r="4" fill="#8C1D40" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/11/30週" data-count="1,765">
+      <circle cx="579.1" cy="157.2" r="4" fill="#8C1D40" stroke="#fff" stroke-width="2"/>
+      
+      <text x="579.1" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">11/30</text>
+    </g>
+    <g class="trend-pt" data-week="2026/12/07週" data-count="1,732">
+      <circle cx="631.4" cy="158.4" r="4" fill="#8C1D40" stroke="#fff" stroke-width="2"/>
+      
+      
+    </g>
+    <g class="trend-pt" data-week="2026/12/14週" data-count="1,365">
+      <circle cx="683.7" cy="171" r="4" fill="#8C1D40" stroke="#fff" stroke-width="2"/>
+      
+      <text x="683.7" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">12/14</text>
+    </g>
+    <g class="trend-pt" data-week="2026/12/21週" data-count="3,091">
+      <circle cx="736" cy="111.6" r="4" fill="#8C1D40" stroke="#fff" stroke-width="2"/>
+      
+      <text x="736" y="246" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="400">12/21</text>
+    </g>
+</svg>
+      </div>
+      <div style="margin-top:16px">
+        <div class="card-head" style="margin-bottom:4px">
+          <strong style="font-size:.88rem">センチメント構成（判定済 31,598件／未判定 0件除外）</strong>
+          <button type="button" class="info-btn" data-info="【ポジティブ比率の算出根拠】センチメント判定済みドキュメント 31,598件を分母（未判定 0件を除外）として算出。ポジティブ 6,159件 ÷ 31,598件 ＝ 19.5%（ニュートラル 69.9%／ネガティブ 10.6%、合計100.0%）。" aria-label="センチメント構成の算出根拠">ⓘ</button>
+        </div>
+        <div class="sent-bar" aria-label="センチメント比率バー">
+          <div style="width:19.5%;background:#16A34A" title="ポジティブ 19.5%"></div>
+          <div style="width:69.9%;background:#94A3B8" title="ニュートラル 69.9%"></div>
+          <div style="width:10.6%;background:#DC2626" title="ネガティブ 10.6%"></div>
+        </div>
+        <div class="sent-legend">
+          <span><span class="dot" style="background:#16A34A"></span>ポジティブ 19.5%（6,159件）</span>
+          <span><span class="dot" style="background:#94A3B8"></span>ニュートラル 69.9%（22,082件）</span>
+          <span><span class="dot" style="background:#DC2626"></span>ネガティブ 10.6%（3,357件）</span>
+        </div>
+      </div>
     </section>
-    <section id="tab-mcp" class="tab-panel" role="tabpanel">
-      <div class="card" style="margin-bottom:18px"><h3>想定活用部門別・Q1活用ポイント</h3><div class="dept-grid"><div class="dept-card"><div class="dept-name">ブランドマーケティング（ワコール／CW-X／マタニティ）</div><p>CW-X、マタニティ、吸水ケアなどブランド・カテゴリ別の露出と反応を比較し、ブランドごとの訴求を検証する。</p></div><div class="dept-card"><div class="dept-name">サステナビリティ・CSV</div><p>ブラリサイクルキャンペーンやリマンマなど、環境・社会課題に関わる取り組みの発信と反応を把握する。</p></div><div class="dept-card"><div class="dept-name">経営企画・海外事業</div><p>自動車業界への技術展開やインド事業など、新規事業・海外展開の報道論調を整理する。</p></div></div></div>
-      <div class="card" style="margin-bottom:18px"><h3>Claude / ChatGPT × Meltwater MCP でそのまま聞ける部門別の質問</h3><p style="margin:0 0 16px;font-size:13px;color:var(--mid)">Meltwater MCP を連携すると、以下のような自然言語の質問に対して、最新の報道・SNS実データに基づいた根拠付きレポートを数秒で生成できます。部門ごとの関心に合わせてご利用ください。</p><div class="mcp-grid"><div class="mcp-card"><div class="mcp-dept">【ブランドマーケティング（ワコール／CW-X／マタニティ）向け】</div><div class="mcp-num">活用プロンプト 1</div><p class="mcp-text" id="mcp-q-1">過去90日のワコール、CW-X、ワコール マタニティに関する報道とSNS投稿をブランド別に集計し、話題と論調を比較して</p><button type="button" class="copy-btn" data-copy="mcp-q-1">コピー</button></div><div class="mcp-card"><div class="mcp-dept">【サステナビリティ・CSV向け】</div><div class="mcp-num">活用プロンプト 2</div><p class="mcp-text" id="mcp-q-2">ワコールのブラリサイクルキャンペーンやリマンマに関するSNS投稿の反応を教えて</p><button type="button" class="copy-btn" data-copy="mcp-q-2">コピー</button></div><div class="mcp-card"><div class="mcp-dept">【経営企画・海外事業向け】</div><div class="mcp-num">活用プロンプト 3</div><p class="mcp-text" id="mcp-q-3">ワコールの自動車業界向け新素材やインド事業に関する報道を一覧にし、論調を整理して</p><button type="button" class="copy-btn" data-copy="mcp-q-3">コピー</button></div></div></div>
-      <div class="card"><h3>今後の注目点（2027年Q1に向けたモニタリング指針）</h3><ul class="takeaways"><li>新規事業（新素材・異業種展開）の報道の広がり</li><li>CW-X・マタニティなどカテゴリ別の反応</li><li>サステナビリティ施策のSNS反応</li></ul></div>
-      <div class="method-box"><strong style="color:var(--ink)">調査方法と出典</strong><br>データ：Meltwater（Meltwater MCP 経由で取得・集計）<br>対象期間：2026年9月25日〜2026年12月24日（過去90日間） ／ 対象エリア：日本国内（JP）<br>検索クエリ：<code>(&quot;ワコール&quot; OR &quot;Wacoal&quot;)</code><br>センチメント構成比は感情判定済み件数を分母としています。根拠事例は、対象企業・ブランドを主題とする記事・投稿を選定しています。<br>※本ページは公開メディア記事および公開ソーシャル投稿をもとに集計したサンプルレポートです。個人アカウントは「一般ユーザー」として匿名化しています。</div>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">So What + Now What</span>
+          <h3>データから浮かび上がる3つの戦略インサイト</h3>
+        </div>
+      </div>
+      <div class="sowhat-grid">
+        
+          <div class="sowhat-card">
+            <span class="pill">店舗体験の資産</span>
+            <h4>「採寸・フィッティング店舗CX」が4,621件でCEP第2位</h4>
+            <p>3Dスキャンや店頭採寸の感動体験、サイズ選びの悩み解決がSNSで継続的に語られています。EC専業ブランドには模倣困難な最大の差別化CEPです。</p>
+            <div class="now-what">次の一手：新生活・春の買い替え期に向け、「3Dスキャン体験レビュー」と「ブラリサイクル持参特典」をセットにした来店UGC企画を展開。</div>
+          </div>
+          <div class="sowhat-card">
+            <span class="pill">意外な成長芽</span>
+            <h4>CW-X（4,235件）とメンズインナーの自然拡散ポテンシャル</h4>
+            <p>原監督おすすめCW-Xキャンペーン（5,533エンゲージメント）に加え、ワコール製メンズボクサーパンツの着用満足を語る一般投稿が28,042エンゲージメントを獲得。</p>
+            <div class="now-what">次の一手：バレンタイン・新生活ギフト向けに「ワコールメンズ×人間科学の快適性」を男性・女性双方へ訴求するSNSクリエイティブを強化。</div>
+          </div>
+          <div class="sowhat-card">
+            <span class="pill">研究開発PR</span>
+            <h4>米国「人間科学研究開発センター」設立とエコ習慣の好意報道</h4>
+            <p>『ブラリサイクル』や『リフィットブラ』など、女性の一生・社会課題に寄り添う記事がYahoo!ニュース等で高リーチを獲得しています。</p>
+            <div class="now-what">次の一手：フェムケア・快適インナー文脈（現在900件）を人間科学エビデンス付きで定期発信し、若年〜ミドル層の健康・快適CEPを拡大。</div>
+          </div>
+      </div>
     </section>
   </div>
-</main>
-<div id="popover-backdrop" class="popover-backdrop" role="dialog" aria-modal="true" aria-labelledby="popover-title"><div class="popover-card"><div class="popover-head"><h4 id="popover-title">指標の算出方法</h4><button type="button" class="popover-close" id="popover-close" aria-label="閉じる">×</button></div><div class="popover-body" id="popover-body"></div></div></div>
-<footer><div class="container foot-inner"><span>データ：Meltwater（2026年9月25日〜2026年12月24日（過去90日間））</span><span>株式会社ワコール 向けサンプルレポート</span></div></footer>
-<script>var REPORT_DATA = {"mediaDates": [{"date": "2026-09-21", "count": 23}, {"date": "2026-09-28", "count": 342}, {"date": "2026-10-05", "count": 193}, {"date": "2026-10-12", "count": 446}, {"date": "2026-10-19", "count": 255}, {"date": "2026-10-26", "count": 144}, {"date": "2026-11-02", "count": 168}, {"date": "2026-11-09", "count": 423}, {"date": "2026-11-16", "count": 159}, {"date": "2026-11-23", "count": 314}, {"date": "2026-11-30", "count": 315}, {"date": "2026-12-07", "count": 91}, {"date": "2026-12-14", "count": 137}, {"date": "2026-12-21", "count": 24}], "socialDates": [{"date": "2026-09-21", "count": 586}, {"date": "2026-09-28", "count": 3470}, {"date": "2026-10-05", "count": 1000}, {"date": "2026-10-12", "count": 1234}, {"date": "2026-10-19", "count": 1153}, {"date": "2026-10-26", "count": 1378}, {"date": "2026-11-02", "count": 1161}, {"date": "2026-11-09", "count": 1430}, {"date": "2026-11-16", "count": 1156}, {"date": "2026-11-23", "count": 1016}, {"date": "2026-11-30", "count": 1143}, {"date": "2026-12-07", "count": 1281}, {"date": "2026-12-14", "count": 911}, {"date": "2026-12-21", "count": 1500}], "primary": "#B5295A", "accent": "#E06D94", "infos": {"media": "算出方法：Meltwater ニュース・メディア収録記事のうち、対象クエリに一致する90日間の記事総数（doc count）＝ 3,034件。\n週次の合計 3,034件と一致。\n週次ピーク：2026/10/12週 446件（週次バケットの最大値）\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"ワコール\" OR \"Wacoal\")", "social": "算出方法：X（旧Twitter）・Instagram・YouTube・掲示板・ブログ・口コミ等ソーシャル媒体における90日間の投稿総数（doc count）＝ 18,419件。\n週次の合計 18,419件と一致。\n週次ピーク：2026/09/28週 3,470件（週次バケットの最大値）\n対象期間：2026年9月25日〜2026年12月24日（過去90日間）\n対象エリア：日本国内（JP）\n検索クエリ：(\"ワコール\" OR \"Wacoal\")", "msent": "算出方法：ニュース記事に対するMeltwater AI感情判定の構成比。\nポジティブ 238件 ÷ 3,032件 ＝ 7.8%\n中立 2,786件 ÷ 3,032件 ＝ 91.9%\nネガティブ 8件 ÷ 3,032件 ＝ 0.3%\n分母：感情判定済み件数 3,032件 ＝ 総数 3,034件 − 判定なし（unknown）2件\n式：各感情件数 ÷ 感情判定済み件数 × 100（小数第2位を四捨五入。合計が100.0%になるよう最大剰余法で調整）", "ssent": "算出方法：ソーシャル投稿に対するMeltwater AI感情判定の構成比。\nポジティブ 4,264件 ÷ 18,419件 ＝ 23.2%\n中立 12,313件 ÷ 18,419件 ＝ 66.8%\nネガティブ 1,842件 ÷ 18,419件 ＝ 10.0%\n分母：感情判定済み件数 18,419件 ＝ 総数 18,419件\n式：各感情件数 ÷ 感情判定済み件数 × 100（小数第2位を四捨五入。合計が100.0%になるよう最大剰余法で調整）"}};
-function mdLabel(iso) { var p = String(iso).slice(0, 10).split('-'); return String(Number(p[1])) + '/' + String(Number(p[2])); }
-function weekLabel(iso) { return String(iso).slice(0, 10).replace(/-/g, '/') + '週'; }
-function renderChart(svgId, tipId, series, color) {
-  var svg = document.getElementById(svgId);
-  var tip = document.getElementById(tipId);
-  if (!svg || !series || !series.length) return;
-  var W = 600, H = 220, padL = 48, padR = 16, padT = 20, padB = 36;
-  var plotW = W - padL - padR, plotH = H - padT - padB;
-  var maxVal = Math.max.apply(null, series.map(function(d){ return d.count; }).concat([1]));
-  var stepX = series.length > 1 ? plotW / (series.length - 1) : plotW;
-  var out = '';
-  for (var i = 0; i <= 4; i++) {
-    var y = padT + (plotH * i) / 4;
-    var v = Math.round(maxVal * (1 - i / 4));
-    out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#E2E8F0" stroke-width="1"/>';
-    out += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748B">' + v.toLocaleString() + '</text>';
-  }
-  var pts = series.map(function(d, idx) {
-    return { x: padL + idx * stepX, y: padT + plotH - (d.count / maxVal) * plotH, date: d.date, count: d.count };
+
+  <!-- TAB 1: CEP / Category SOV & Stock/IR -->
+  <div id="tab-1" class="tab-panel" role="tabpanel">
+    
+    <section class="card ir-split-card">
+      <div class="card-head">
+        <div>
+          <span class="pill pill-listed">上場企業分析｜東証プライム 3591（ワコールHD）</span>
+          <h3>伝統メディア報道内訳：株式・IR報道 vs. 非株式ブランド／PR報道</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【上場企業 報道内訳の算出根拠】対象：株式会社ワコール（東証プライム 3591（ワコールHD））の日本語伝統メディア報道（Webニュース等）合計 3,286件（2026/09/25〜2026/12/24）。うち株式・IR関連キーワード（株価・決算・配当・証券・業績・投資家・適時開示等）を含む報道 470件（14.3%）、非株式（事業・商品・ブランド・PR）報道 2,816件（85.7%）。合計100.0%。" aria-label="株式・IR報道の算出根拠">ⓘ</button>
+      </div>
+      <div class="ir-split-grid">
+        <div class="ir-donut-wrap">
+          <svg viewBox="0 0 180 180" class="donut-svg" role="img" aria-label="株式IR対非株式ブランド報道比率">
+            <circle cx="90" cy="90" r="64" fill="none" stroke="#8C1D40" stroke-width="24"
+              stroke-dasharray="344.6 402.1" transform="rotate(-90 90 90)"/>
+            <circle cx="90" cy="90" r="64" fill="none" stroke="#94A3B8" stroke-width="24"
+              stroke-dasharray="57.5 402.1" stroke-dashoffset="-344.6" transform="rotate(-90 90 90)"/>
+            <text x="90" y="84" text-anchor="middle" font-size="11" fill="#64748B">非株式PR比率</text>
+            <text x="90" y="108" text-anchor="middle" font-size="23" font-weight="800" fill="#8C1D40">85.7%</text>
+          </svg>
+        </div>
+        <div class="ir-metrics">
+          <div class="ir-row">
+            <div class="ir-row-head"><span class="dot" style="background:#8C1D40"></span><strong>非株式：事業・商品・ブランド／PR報道</strong><span>2,816件（85.7%）</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:85.7%;background:#8C1D40"></div></div>
+          </div>
+          <div class="ir-row">
+            <div class="ir-row-head"><span class="dot" style="background:#94A3B8"></span><strong>株式・IR報道（株価・決算・配当・証券ニュース）</strong><span>470件（14.3%）</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:14.3%;background:#94A3B8"></div></div>
+          </div>
+          <p class="ir-insight">ワコールホールディングス（東証プライム3591）の伝統メディア報道3,286件のうち、株式・IR報道は14.3%（470件）、非株式のブランド・研究開発・ESG報道は85.7%（2,816件）です。構造改革や株価動向の報道がある中でも、人間科学研究・CW-X・ブラリサイクルといった本質的なブランド資産が圧倒的に多く報じられている強みが明確です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">CEP・会話カテゴリ別 Share of Voice</span>
+          <h3>どの文脈・購買起点（CEP）で語られているか</h3>
+        </div>
+        <button type="button" class="info-btn" data-info="【CEP・会話カテゴリSOVの算出根拠】全体コーパス（31,598件）に対し、貴社・業界特有の6つの会話テーマ（Category Entry Points）をカスタムファセットで集計。複数テーマにまたがる投稿は各テーマで重複計上されるため、棒グラフ上の構成比は6カテゴリ延べ件数（19,010件）に対するシェア、カッコ内は全体比を示しています。媒体種別（X対ニュース等）のSOVは除外しています。" aria-label="CEP別SOVの算出根拠">ⓘ</button>
+      </div>
+      <div class="cep-list">
+        
+          <div class="cep-row">
+            <div class="cep-name">サルート・主力ブランド反響</div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#8C1D40"></div></div>
+            <div class="cep-val">6,274件（33%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">採寸・フィッティング・店舗CX</div>
+            <div class="bar-track"><div class="bar-fill" style="width:74%;background:#C59B5F"></div></div>
+            <div class="cep-val">4,621件（24.3%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">CW-X・スポーツ・アスリート</div>
+            <div class="bar-track"><div class="bar-fill" style="width:68%;background:#B83B5E"></div></div>
+            <div class="cep-val">4,235件（22.3%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">ウンナナクール・ウイング・若年層</div>
+            <div class="bar-track"><div class="bar-fill" style="width:34%;background:#64748B"></div></div>
+            <div class="cep-val">2,116件（11.1%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">フェムケア・機能性・快適インナー</div>
+            <div class="bar-track"><div class="bar-fill" style="width:14%;background:#64748B"></div></div>
+            <div class="cep-val">900件（4.7%）</div>
+          </div>
+          <div class="cep-row">
+            <div class="cep-name">株価・決算・構造改革・IR</div>
+            <div class="bar-track"><div class="bar-fill" style="width:14%;background:#64748B"></div></div>
+            <div class="cep-val">864件（4.5%）</div>
+          </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill">注目ハッシュタグ</span>
+            <h3>SNS上で拡散を牽引した主要タグ</h3>
+          </div>
+        </div>
+        <div class="tag-wall">
+          <span class="tag-chip">#サルート <small>(2,533)</small></span><span class="tag-chip">#ワコール <small>(2,403)</small></span><span class="tag-chip">#salute <small>(2,125)</small></span><span class="tag-chip">#下着 <small>(1,800)</small></span><span class="tag-chip">#ランジェリー <small>(1,731)</small></span><span class="tag-chip">#wacoal <small>(1,482)</small></span><span class="tag-chip">#サルート女子 <small>(954)</small></span><span class="tag-chip">#ブラジャー <small>(934)</small></span>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="pill">主要掲載メディア</span>
+            <h3>露出を牽引した上位ニュース媒体</h3>
+          </div>
+        </div>
+        <ul class="outlet-list">
+          <li><span>Note</span><strong>149件</strong></li><li><span>Yahoo!ファイナンス</span><strong>96件</strong></li><li><span>Infoseekニュース</span><strong>78件</strong></li><li><span>TRILL</span><strong>73件</strong></li><li><span>ライブドアニュース</span><strong>73件</strong></li><li><span>Excite エキサイト</span><strong>72件</strong></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- TAB 2: Featured News & Social Evidence -->
+  <div id="tab-2" class="tab-panel" role="tabpanel">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">主要Web報道（クリックで原典記事へ）</span>
+          <h3>期間中の注目ニュース・メディア掲載</h3>
+        </div>
+      </div>
+      <div class="ev-grid">
+        
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261001-00002570-crssntv-000-1-view.jpg?exp=10800" alt="捨て方に悩むブラジャー、どうしてる？ 「ブラリサイクル」で始めるエコ習慣" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/01</span>
+        </div>
+        <h4 class="ev-title">捨て方に悩むブラジャー、どうしてる？ 「ブラリサイクル」で始めるエコ習慣</h4>
+        <p class="ev-excerpt">捨てにくいから……と溜め込みがちな不用ブラ。ワコールの「ブラリサイクル」ならメーカー問わずに回収してくれて、新たな資源に生まれ変わります。すっきり手放して、地球にも心地よい取り組みに参加してみませんか。 他社製品もOK！ 「捨てにくい」ブラが新しい資源に生まれ…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/cbb4965675d09d19b4ca6f508956a0ff4b00bd1b" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261002-00010000-fashiontn-000-1-view.jpg?exp=10800" alt="人体研究が生んだ“身にまとうテーピング”！ ワコールのスポーツタイツ「CW-X」" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/01</span>
+        </div>
+        <h4 class="ev-title">人体研究が生んだ“身にまとうテーピング”！ ワコールのスポーツタイツ「CW-X」の技術とは？</h4>
+        <p class="ev-excerpt">スポーツタイツは脚を締めつけるもの。そんなイメージを持つ人は少なくない。しかし、ワコールのコンディショニングウエアブランド「CW-X」が目指してきたのは、単なる着圧ではなく、テーピングの発想をウエアに落とし込むことだった。 “身にまとうテーピング”と形容される…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/606b7e9e74b050b64a3df1daae100e304ad590ef" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261005-00001225-crssntv-000-1-view.jpg?exp=10800" alt="“ブラジャー、お久しぶり”という人へ。ワコール『リフィットブラ』が提案する、無理" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/10/05</span>
+        </div>
+        <h4 class="ev-title">“ブラジャー、お久しぶり”という人へ。ワコール『リフィットブラ』が提案する、無理のない「きれい」と新しいフィット体験</h4>
+        <p class="ev-excerpt">出産後など、ブラキャミの楽さに慣れて長年過ごしてきたけれど、仕事復帰などを機に「そろそろブラジャーに戻したい」と悩む女性は少なくありません。実は、約7割が自分のサイズを誤認しているというデータも。そんな“ブラ迷子”に届けたいのが、ワコールのリフィットブラ。造形…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/ed2d9be032b868bb0a394f9f1900ba0c87d3d57b" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260930-02510606-wwdjapan-000-1-view.jpg?exp=10800" alt="ワコールが米国に「人間科学研究開発センター」を設立 グローバルな商品やサービス開" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">NEWS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">Yahoo!ニュース</span>
+          <span class="ev-date">2026/09/30</span>
+        </div>
+        <h4 class="ev-title">ワコールが米国に「人間科学研究開発センター」を設立 グローバルな商品やサービス開発を強化</h4>
+        <p class="ev-excerpt">ワコールホールディングス(HD)の米国子会社である米国ワコールは10月1日、米ニューヨークに研究開発拠点「米国人間科学研究開発センター」を設立する。同施設では、「ワコール人間科学研究開発センター（ワコール人科研）」が1964年の創設以来培ってきた知見と米市場で…</p>
+        <div class="ev-foot">
+          <span class="ev-metric">Web報道</span>
+          <a href="https://news.yahoo.co.jp/articles/793e24921e507e9f16396c321725dccbc0481ee7" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">主要SNS反響（クリックで原典投稿へ）</span>
+          <h3>高エンゲージメント投稿・生活者のリアルな声</h3>
+        </div>
+      </div>
+      <div class="ev-grid">
+        
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://pbs.twimg.com/media/HaOS4zCbMAAgAf7.jpg" alt="色々あってワコールのメンズボクサーパンツを手に入れたのでたまに履いている これを" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/12/23</span>
+        </div>
+        <h4 class="ev-title">色々あってワコールのメンズボクサーパンツを手に入れたのでたまに履いている これを履いてると仕事で嫌味を言われた時に「こいつスケスケの赤いパンツ履いてる男に何を突っかかってんだろう バカみたい」と思えるのでおすすめです https://t.c</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 28,042</span>
+          <a href="https://x.com/igis_0914/status/2135712162740142097" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://pbs.twimg.com/media/HWhaVwrawAAn6X3.jpg" alt="ワコール① 全摘の可能性があると考えたら、 今の胸があるうちに若い頃好きだったフ" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">一般ユーザー</span>
+          <span class="ev-date">2026/11/07</span>
+        </div>
+        <h4 class="ev-title">ワコール① 全摘の可能性があると考えたら、 今の胸があるうちに若い頃好きだったフリフリのレースのついた下着を着たくなり、伊勢丹のワコールに走った。 もし1ヶ月しか使わなくても、 最後を納得していない下着で過ごしたくなかった。 着替えながらち</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 5,608</span>
+          <a href="https://x.com/hobbyheath/status/2119042963758264419" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="ev-card">
+      <div class="ev-thumb-wrap">
+        <img src="https://scontent-lhr11-1.cdninstagram.com/v/t39.30808-6/888601687_1151413584211611_6010465142027871398_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=101&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=prrbe3PInUYQ7kNvwGJ1qAd&amp;_nc_oc=AdoMaSMQ3d5UbwXGUUsXLt_CEBySI0usOsMK6Bun4Hmn0kHggaSoBchYIHKjNA7iIow&amp;_nc_zt=23&amp;_nc_ht=scontent-lhr11-1.cdninstagram.com&amp;edm=AL-3X8kEAAAA&amp;_nc_gid=PdKArWX0Tr4qsYuo5FtmOA&amp;oh=00_AQQjHb5Dwh1Hcq0XO8wPCxNgQ2xGGspuRTvNUrtzj3GJoA&amp;oe=6AF298EB" alt="【プレゼントキャンペーン🎁】原監督もおすすめ！強い走りを支えるCW-X機能性タ" class="ev-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="ev-thumb-fallback" style="display:none">SNS</div>
+        <span class="ev-badge sent-neu">ニュートラル</span>
+      </div>
+      <div class="ev-body">
+        <div class="ev-meta">
+          <span class="ev-source">cwx.jp（公式・関連アカウント）</span>
+          <span class="ev-date">2026/11/05</span>
+        </div>
+        <h4 class="ev-title">【プレゼントキャンペーン🎁】原監督もおすすめ！強い走りを支えるCW-X機能性タイツが当たるチャンス！カラダを動かす人・記録向上を目指すランナーに！今すぐキャンペーンに応募しよう🏃 ------ ♦応募方法 ①CW-X公式アカウント（＠c</h4>
+        
+        <div class="ev-foot">
+          <span class="ev-metric">エンゲージメント 5,533</span>
+          <a href="https://www.instagram.com/p/DfVzUiHgk87/" target="_blank" rel="noopener" class="ev-link">原典を開く ↗</a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 3: Q1 Playbook & Meltwater MCP Prompts -->
+  <div id="tab-3" class="tab-panel" role="tabpanel">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">Q1 実行ロードマップ</span>
+          <h3>明日から動ける部門別アクションプラン</h3>
+        </div>
+      </div>
+      <div class="action-list">
+        
+          <div class="action-item">
+            <div class="prio">最優先</div>
+            <div>
+              <h4>春の「採寸×ブラリサイクル」来店体験キャンペーン展開 <small style="color:var(--muted);font-weight:600">（担当：店舗CX・マーケティング）</small></h4>
+              <p>CEP第2位の採寸・フィッティング需要と高評価のブラリサイクル報道を接続し、店頭体験のSNSシェアを促進します。</p>
+              <div class="action-kpi">目標KPI：採寸・フィッティングCEP言及 前期比+30%</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="prio">高</div>
+            <div>
+              <h4>CW-X駅伝・マラソン需要＆メンズギフトのSNS連動強化 <small style="color:var(--muted);font-weight:600">（担当：スポーツ・メンズ事業部）</small></h4>
+              <p>1月の駅伝・マラソンシーズンにCW-X機能性解説を集中投下し、2月バレンタインにはメンズインナーの体験レビュー企画を展開します。</p>
+              <div class="action-kpi">目標KPI：CW-X・メンズ関連ポジティブ言及 5,500件超</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="prio">中</div>
+            <div>
+              <h4>人間科学研究×構造改革の統合ストーリー発信 <small style="color:var(--muted);font-weight:600">（担当：広報・IR室）</small></h4>
+              <p>非株式PR報道85.7%の強みを活かし、グローバルR&amp;D拠点と高付加価値商品戦略を経済メディア・投資家向けに分かりやすく伝えます。</p>
+              <div class="action-kpi">目標KPI：研究開発・ESG関連Web報道 四半期40件以上</div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="pill">Meltwater MCP ライブデモ用プロンプト</span>
+          <h3>Claude・ChatGPTからそのまま聞ける業務プロンプト</h3>
+        </div>
+      </div>
+      
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 1｜ブランド別CX・購買要因比較</span>
+            <button type="button" class="copy-btn" data-copy="過去90日間のワコール関連SNS投稿を対象に、サルート・ウンナナクール・ウイング・CW-Xの4ブランドそれぞれの言及数、ポジティブ比率、および生活者が評価しているポイント（デザイン・着心地・機能性・価格）を比較してください。">コピー</button>
+          </div>
+          <p class="prompt-text">過去90日間のワコール関連SNS投稿を対象に、サルート・ウンナナクール・ウイング・CW-Xの4ブランドそれぞれの言及数、ポジティブ比率、および生活者が評価しているポイント（デザイン・着心地・機能性・価格）を比較してください。</p>
+          <p class="prompt-why">活用意図：ポートフォリオ内のブランドごとの強みと若年層獲得の課題を可視化するため。</p>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 2｜3Dスキャン・店頭採寸のリアルな声</span>
+            <button type="button" class="copy-btn" data-copy="ワコールの「採寸」「3D」「スキャン」「試着」「店員」に言及しているSNS投稿を抽出し、来店前の心理的ハードルと体験後の感動ポイントをそれぞれ上位5つ整理してください。">コピー</button>
+          </div>
+          <p class="prompt-text">ワコールの「採寸」「3D」「スキャン」「試着」「店員」に言及しているSNS投稿を抽出し、来店前の心理的ハードルと体験後の感動ポイントをそれぞれ上位5つ整理してください。</p>
+          <p class="prompt-why">活用意図：初回来店ハードルを下げるWeb案内と店頭接客マニュアル改善に活かすため。</p>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <span class="prompt-label">プロンプト 3｜株式・IR報道と商品PR報道の分離</span>
+            <button type="button" class="copy-btn" data-copy="過去90日間のワコール・ワコールHDに関するWebニュースを「株価・決算・構造改革」と「商品・研究開発・サステナビリティ」に分け、それぞれの論調と主要掲載媒体をまとめてください。">コピー</button>
+          </div>
+          <p class="prompt-text">過去90日間のワコール・ワコールHDに関するWebニュースを「株価・決算・構造改革」と「商品・研究開発・サステナビリティ」に分け、それぞれの論調と主要掲載媒体をまとめてください。</p>
+          <p class="prompt-why">活用意図：経営・IR報告とブランドPR評価を明確に切り分けてレポーティングするため。</p>
+        </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>今後の注目点</h4>
+        <ul><li>1〜3月の駅伝・春マラソンシーズンにおけるCW-Xおよびアスリート共起露出の推移</li><li>新生活・バレンタイン時期のメンズインナー・サルート新作・ウンナナクール来店UGC</li><li>決算発表に伴う株式・IR報道の増減と、米国R&amp;D・ブラリサイクル等ブランドPRの露出維持</li></ul>
+      </div>
+      <div>
+        <h4>調査方法と出典</h4>
+        <ul>
+          <li>対象期間：2026年9月25日〜2026年12月24日（90日間・日本時間）</li>
+          <li>対象範囲：国内日本語Webニュース・SNS（同音異義語・無関係ノイズを除外した独自クエリ集計）</li>
+          <li>センチメント比率は未判定（unknown）を分母から除外し、ポジティブ・ニュートラル・ネガティブの合計を100%として算出</li>
+          <li>個人アカウントの投稿はプライバシー配慮のため「一般ユーザー」と表記</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-credit">
+      <span>株式会社ワコール 向けサンプルレポート</span>
+      <span>データ：Meltwater</span>
+    </div>
+  </footer>
+</div>
+
+<div class="popover-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="popover-box">
+    <div class="popover-head">
+      <strong id="infoTitle">指標の算出ロジック</strong>
+      <button type="button" class="popover-close" id="infoClose">閉じる</button>
+    </div>
+    <p class="popover-body" id="infoBody"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Tabs
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-tab');
+      tabBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      panels.forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      var target = document.getElementById(id);
+      if(target) target.classList.add('active');
+    });
   });
-  var areaPath = 'M ' + pts[0].x + ' ' + (padT + plotH) + ' ' + pts.map(function(p){ return 'L ' + p.x + ' ' + p.y; }).join(' ') + ' L ' + pts[pts.length - 1].x + ' ' + (padT + plotH) + ' Z';
-  var linePath = pts.map(function(p, idx){ return (idx === 0 ? 'M ' : 'L ') + p.x + ' ' + p.y; }).join(' ');
-  out += '<path d="' + areaPath + '" fill="' + color + '" fill-opacity="0.12"/>';
-  out += '<path d="' + linePath + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round"/>';
-  pts.forEach(function(p, idx) {
-    if (idx % 2 === 0 || idx === pts.length - 1) {
-      out += '<text x="' + p.x + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="#64748B">' + mdLabel(p.date) + '</text>';
-    }
-    out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="' + color + '" stroke="#fff" stroke-width="1.5" class="pt-dot" data-date="' + p.date + '" data-count="' + p.count + '"/>';
+
+  // Info popovers (clickable ⓘ)
+  var modal = document.getElementById('infoModal');
+  var infoBody = document.getElementById('infoBody');
+  var infoClose = document.getElementById('infoClose');
+  document.querySelectorAll('.info-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      infoBody.textContent = btn.getAttribute('data-info') || '';
+      modal.classList.add('open');
+    });
   });
-  svg.innerHTML = out;
-  svg.querySelectorAll('.pt-dot').forEach(function(dot) {
-    dot.addEventListener('mouseenter', function(e) {
-      var d = dot.getAttribute('data-date');
-      var c = Number(dot.getAttribute('data-count')).toLocaleString();
-      tip.textContent = weekLabel(d) + '：' + c + '件';
+  function closeModal(){ modal.classList.remove('open'); }
+  infoClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  // Trend chart hover tooltip
+  var tip = document.getElementById('trendTip');
+  var chartWrap = document.querySelector('.chart-wrap');
+  document.querySelectorAll('.trend-pt').forEach(function(pt){
+    pt.style.cursor = 'pointer';
+    pt.addEventListener('mouseenter', function(e){
+      if(!tip || !chartWrap) return;
+      tip.textContent = pt.getAttribute('data-week') + '：' + pt.getAttribute('data-count') + '件';
       tip.style.display = 'block';
-      var rect = svg.getBoundingClientRect();
-      tip.style.left = Math.min(rect.width - 130, Math.max(8, e.clientX - rect.left - 45)) + 'px';
-      tip.style.top = Math.max(4, e.clientY - rect.top - 36) + 'px';
     });
-    dot.addEventListener('mouseleave', function() { tip.style.display = 'none'; });
-  });
-}
-document.querySelectorAll('.tab-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var target = btn.getAttribute('data-tab');
-    document.querySelectorAll('.tab-btn').forEach(function(b) {
-      b.classList.toggle('active', b === btn);
-      b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+    pt.addEventListener('mousemove', function(e){
+      if(!tip || !chartWrap) return;
+      var rect = chartWrap.getBoundingClientRect();
+      tip.style.left = Math.min(Math.max(e.clientX - rect.left + 12, 8), rect.width - 180) + 'px';
+      tip.style.top = Math.max(e.clientY - rect.top - 36, 4) + 'px';
     });
-    document.querySelectorAll('.tab-panel').forEach(function(p) {
-      p.classList.toggle('active', p.id === 'tab-' + target);
+    pt.addEventListener('mouseleave', function(){ if(tip) tip.style.display = 'none'; });
+  });
+
+  // Copy MCP prompts
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy') || '';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          var orig = btn.textContent;
+          btn.textContent = 'コピー済み ✓';
+          setTimeout(function(){ btn.textContent = orig; }, 1600);
+        });
+      }
     });
   });
-});
-var backdrop = document.getElementById('popover-backdrop');
-var popBody = document.getElementById('popover-body');
-var popTitle = document.getElementById('popover-title');
-var titleMap = { media: 'メディア報道総数の算出方法', social: 'ソーシャル投稿総数の算出方法', msent: '報道センチメントの算出方法', ssent: 'SNSセンチメントの算出方法' };
-document.querySelectorAll('.info-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var key = btn.getAttribute('data-info');
-    popTitle.textContent = titleMap[key] || '算出方法';
-    popBody.textContent = REPORT_DATA.infos[key] || '';
-    backdrop.classList.add('open');
-  });
-});
-document.getElementById('popover-close').addEventListener('click', function() { backdrop.classList.remove('open'); });
-backdrop.addEventListener('click', function(e) { if (e.target === backdrop) backdrop.classList.remove('open'); });
-document.querySelectorAll('.copy-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var id = btn.getAttribute('data-copy');
-    var el = document.getElementById(id);
-    if (!el || !navigator.clipboard) return;
-    navigator.clipboard.writeText(el.textContent || '').then(function() {
-      var old = btn.textContent;
-      btn.textContent = 'コピーしました';
-      setTimeout(function() { btn.textContent = old; }, 1500);
-    }).catch(function(){});
-  });
-});
-renderChart('media-chart', 'media-tip', REPORT_DATA.mediaDates, REPORT_DATA.primary);
-renderChart('social-chart', 'social-tip', REPORT_DATA.socialDates, REPORT_DATA.accent);
+})();
 </script>
-</body></html>
+</body>
+</html>
