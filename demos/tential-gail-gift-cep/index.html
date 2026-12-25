@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TENTIAL BAKUNE 年末商戦・クリスマスギフトの生成AI回答分析</title>
+<title>TENTIAL BAKUNE 生成AI回答分析（生活者の広い質問での見え方）</title>
 <style>
 :root{
   --font-jp:'Hiragino Kaku Gothic ProN','Hiragino Sans','BIZ UDPGothic','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;
@@ -25,17 +25,16 @@ html,body{max-width:100%;overflow-x:hidden}
 body{font-family:var(--font-jp);font-size:16px;line-height:1.8;letter-spacing:.03em;font-style:normal;color:#1c1c1c;background:#fff;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--font-jp);font-style:normal;letter-spacing:.04em;line-height:1.5}
 em,i,cite{font-style:normal}
-a{color:var(--brand-primary)}
+a{color:var(--brand-primary);overflow-wrap:anywhere}
 .container{max-width:1100px;margin:0 auto;background:#fff}
 .header{background:var(--brand-primary);color:#fff;padding:32px 44px 28px}
 .logo{display:block;width:148px;height:26px;margin-bottom:16px}
 .pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.42);padding:3px 12px;border-radius:100px;font-size:13px;font-weight:700;margin-bottom:12px}
 .header h1{font-size:32px;font-weight:700;margin-bottom:8px}
 .audience{font-size:15px;opacity:.95;margin-bottom:8px}
-.subtitle{font-size:15.5px;line-height:1.8;max-width:760px;opacity:.96}
+.subtitle{font-size:15.5px;line-height:1.8;max-width:780px;opacity:.96}
 .header-meta{margin-top:14px;font-size:13.5px;line-height:1.8;opacity:.95}
-.prompt-list{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.28);font-size:14px;line-height:1.8}
-.prompt-list{list-style:none;padding-left:0}
+.prompt-list{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.28);font-size:14px;line-height:1.8;list-style:none}
 .prompt-list li{margin:4px 0;padding-left:1.1em;position:relative}
 .prompt-list li::before{content:"・";position:absolute;left:0}
 .tldr{background:var(--dark);color:#fff;padding:18px 44px;display:flex;align-items:flex-start;gap:16px}
@@ -47,10 +46,19 @@ a{color:var(--brand-primary)}
 .kpi-label{font-size:13px;font-weight:700;color:var(--charcoal);margin-bottom:8px;padding-right:36px;line-height:1.5}
 .kpi-value{font-size:32px;font-weight:700;color:var(--brand-primary);line-height:1.15;margin-bottom:6px;font-variant-numeric:tabular-nums}
 .kpi-sub{font-size:13px;color:var(--charcoal);line-height:1.65}
-.info{position:absolute;top:10px;right:10px}
-.info summary{list-style:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--brand-primary);color:var(--brand-primary);display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;font-size:15px;background:#fff}
+.info{position:relative;display:inline-block;vertical-align:middle}
+.kpi .info{position:absolute;top:10px;right:10px}
+.info summary{list-style:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--brand-primary);color:var(--brand-primary);display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;font-size:14px;background:#fff}
+.kpi .info summary{width:32px;height:32px;font-size:15px}
 .info summary::-webkit-details-marker{display:none}
-.info p{position:absolute;right:0;top:38px;width:min(280px,72vw);background:#fff;border:1px solid var(--brand-primary-border);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.7;color:#222;box-shadow:0 8px 24px rgba(41,76,122,.14);z-index:5}
+.info .tip{display:block;position:absolute;right:0;top:36px;width:min(300px,78vw);background:#fff;border:1px solid var(--brand-primary-border);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.7;color:#222;box-shadow:0 8px 24px rgba(41,76,122,.14);z-index:6;text-align:left;font-weight:400;letter-spacing:.02em}
+.info.left .tip{right:auto;left:0}
+@media (max-width:700px){
+  .note .info.left{position:static}
+  .note{position:relative}
+  .note .info.left .tip{left:0;right:auto;width:min(300px,calc(100vw - 36px))}
+}
+h3 .info{margin-left:6px}
 .section{padding:28px 44px 8px}
 .section-header{background:var(--brand-primary);color:#fff;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 18px;border-radius:6px;margin-bottom:16px;flex-wrap:wrap}
 .section-header .label{font-size:13px;font-weight:700;opacity:.92}
@@ -72,25 +80,11 @@ table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65}
 th,td{border-bottom:1px solid var(--border);padding:9px 8px;text-align:left;vertical-align:top}
 th{background:var(--brand-primary-light);color:var(--brand-primary);font-weight:700;font-size:13px}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:#FAFBFD}
+td.hl{font-weight:700;color:var(--brand-primary)}
+.sub-h{font-size:17px;margin:22px 0 6px;color:var(--brand-primary)}
 .note{font-size:13px;color:var(--charcoal);margin-top:8px;line-height:1.7}
-.compete-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.compete-card{border-radius:10px;overflow:hidden;border:1px solid var(--border);background:#fff}
-.compete-card.subject{border:2px solid var(--brand-primary)}
-.compete-card .top-bar{height:6px}
-.compete-card .body{padding:16px 18px 18px}
-.compete-card.subject .body{background:var(--brand-primary-light)}
-.compete-rank{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-.rank-chip{display:inline-block;padding:2px 10px;border-radius:100px;font-size:12.5px;font-weight:700;color:#fff}
-.compete-name{font-size:18px;font-weight:700}
-.compete-stats{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px;font-size:13.5px;color:var(--charcoal)}
-.compete-stats strong{color:#111;font-weight:700;margin-left:4px;font-variant-numeric:tabular-nums}
-.compete-section-title{font-size:13.5px;font-weight:700;margin:10px 0 4px}
-.compete-section-title.pos{color:var(--positive)}
-.compete-section-title.neg{color:var(--brand-primary)}
-.compete-list{list-style:none}
-.compete-list li{font-size:14px;line-height:1.7;padding:3px 0 3px 1.1em;position:relative}
-.compete-list li::before{content:"・";position:absolute;left:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
 .card{border:1px solid var(--border);border-radius:10px;padding:16px 18px}
 .card h3{font-size:17px;margin-bottom:8px}
 .card.pos h3{color:var(--positive)}
@@ -104,6 +98,24 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .key-gap{margin-top:16px;background:var(--bg-gold);border:1px solid var(--brand-secondary);border-radius:10px;padding:14px 16px}
 .key-gap .kg-label{font-weight:700;color:var(--brand-primary);font-size:13.5px;margin-bottom:4px}
 .key-gap p{font-size:14.5px;line-height:1.8}
+.bars{margin-top:14px;border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.bar-row{display:grid;grid-template-columns:minmax(0,250px) 1fr minmax(0,120px);gap:12px;align-items:center;padding:6px 0}
+.bar-label{font-size:14px;line-height:1.5}
+.bar-track{background:#EEF1F5;border-radius:6px;height:16px;overflow:hidden}
+.bar-fill{height:100%;background:var(--brand-accent);border-radius:6px}
+.bar-fill.owned{background:var(--brand-primary)}
+.bar-fill.none{background:#C9CED6}
+.bar-val{font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums;color:#222}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.cmp-card{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.cmp-card .ch{padding:10px 16px;font-weight:700;color:#fff;background:var(--brand-accent);font-size:15px}
+.cmp-card.branded .ch{background:var(--brand-primary)}
+.cmp-card .cb{padding:12px 16px 14px}
+.cmp-card ul{list-style:none}
+.cmp-card li{font-size:14px;line-height:1.75;padding:3px 0 3px 1.1em;position:relative}
+.cmp-card li::before{content:"・";position:absolute;left:0}
+.cmp-big{font-size:28px;font-weight:700;color:var(--brand-primary);font-variant-numeric:tabular-nums;line-height:1.3}
+.cmp-cap{font-size:13px;color:var(--charcoal);margin-bottom:6px}
 .loop{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .loop-card{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff}
 .loop-card .lh{background:var(--brand-primary);color:#fff;padding:10px 14px;font-weight:700;font-size:15px}
@@ -116,35 +128,48 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .rec-num{width:32px;height:32px;border-radius:50%;background:var(--brand-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
 .rec-title{font-weight:700;font-size:16px;margin-bottom:4px}
 .rec p{font-size:14.5px;line-height:1.8}
+.audit{margin-top:14px;border:1px solid var(--border);border-radius:10px;background:#fff}
+.audit summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--brand-primary);list-style:none}
+.audit summary::-webkit-details-marker{display:none}
+.audit summary::before{content:"＋　";}
+.audit[open] summary::before{content:"－　";}
+.audit .inner{padding:0 16px 14px}
 .footer{background:var(--brand-primary);color:#fff;padding:22px 44px;margin-top:24px;font-size:14px;line-height:1.8}
 .footer a{color:#fff}
-.src a{word-break:break-all}
+.tag-ok{color:var(--positive);font-weight:700}
+.tag-miss{color:var(--charcoal)}
+.tag-bad{color:#A33A2A;font-weight:700}
 @media (max-width:860px){
   .header,.tldr,.section,.footer{padding-left:18px;padding-right:18px}
   .kpi-row{grid-template-columns:1fr 1fr;padding-left:18px;padding-right:18px}
   .header h1{font-size:26px}
-  .compete-grid,.two,.loop{grid-template-columns:1fr}
+  .two,.loop,.cmp{grid-template-columns:1fr}
   .section-header .title{font-size:16px}
+  .bar-row{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,96px);gap:8px}
 }
 @media (max-width:520px){
   .kpi-row{grid-template-columns:1fr}
   .kpi-value{font-size:30px}
   table{font-size:13px}
+  .bar-row{grid-template-columns:1fr;gap:4px}
+  .bar-val{text-align:left}
 }
-
 @media (max-width:700px){
   .table-wrap{overflow-x:visible}
   table, thead, tbody, tr, th, td{display:block;width:100%}
   thead{display:none}
   tr{border:1px solid var(--border);border-radius:8px;margin:0 0 10px;padding:8px 10px;background:#fff}
+  tr.total td{background:transparent}
   td{border:0;padding:3px 0;white-space:normal}
   td.num{text-align:left;white-space:normal}
   td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--brand-primary)}
+  td.info-cell .info p{right:auto;left:0}
 }
-
 @media print{
   .info p{position:static;box-shadow:none;width:auto}
+  .audit .inner{display:block}
 }
+@page{size:A4;margin:0}
 </style>
 </head>
 <body>
@@ -153,258 +178,322 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     <svg class="logo" viewBox="0 0 138 24" role="img" aria-label="TENTIAL" xmlns="http://www.w3.org/2000/svg"><g fill="#ffffff"><path d="M-0.000324425 4.01672L7.48982 4.01672L7.48982 23.7936L11.9903 23.7936L11.9903 4.01672L19.4805 4.01672L19.4805 0L-0.000324249 -8.51533e-07L-0.000324425 4.01672Z"/><path d="M66.2741 4.05029L73.7642 4.05029L73.7642 23.7936L78.2647 23.7936L78.2647 4.05029L85.7549 4.05029L85.7549 0L66.2741 -8.51532e-07L66.2741 4.05029Z"/><path d="M23.6184 23.7936L38.8535 23.7936L38.8535 19.7418L28.1189 19.7418L28.1189 13.9227L36.6025 13.9227L36.6025 9.87088L28.1189 9.87088L28.1189 4.05029L38.8535 4.05029L38.8535 0L23.6184 -6.6595e-07L23.6184 23.7936Z"/><path d="M93.8164 23.7936L93.8164 0L89.3159 -1.96723e-07L89.3159 23.7936L93.8164 23.7936Z"/><path d="M106.417 -5.53346e-07L97.5016 23.7936L102.002 23.7936L103.521 19.7433L113.057 19.7433L114.576 23.7936L119.076 23.7936L110.161 -3.8971e-07L106.417 -5.53346e-07ZM105.039 15.6915L108.29 7.01705L111.54 15.6915L105.039 15.6915Z"/><path d="M127.265 19.7418L127.265 -4.69227e-07L122.765 -6.6595e-07L122.765 23.7936L138 23.7936L138 19.7418L127.265 19.7418Z"/><path d="M58.2134 15.6365L47.1094 -6.82093e-07L43.2331 -8.51532e-07L43.2331 23.7936L47.7336 23.7936L47.7336 8.17232L58.836 23.7936L62.7139 23.7936L62.7139 0L58.2134 -1.96723e-07L58.2134 15.6365Z"/></g></svg>
     <div class="pill">GenAI Lens 分析レポート</div>
     <p class="audience">株式会社TENTIAL 広報・マーケティング部門 御中</p>
-    <h1>TENTIAL BAKUNE 年末商戦・クリスマスギフトの生成AI回答分析</h1>
-    <p class="subtitle">年末商戦・クリスマスギフトの検討場面で、生成AIがBAKUNEと競合ブランドをどのように紹介しているかを整理したサンプル分析です。</p>
-    <div class="header-meta">2026年12月25日｜9モデル・4プロンプト・36件の回答｜作成：Meltwater</div>
+    <h1>TENTIAL BAKUNE 生成AI回答分析（生活者の広い質問での見え方）</h1>
+    <p class="subtitle">生活者が生成AIに実際に入力しそうな、短くあいまいな質問に対して、生成AIがTENTIAL／BAKUNEをどの程度紹介するかを整理しました。「リカバリーウェア」のような専門的なカテゴリ名や、「2〜3万円」のような価格帯は質問に含めていません。</p>
+    <div class="header-meta">2026年12月25日（金）｜9モデル・4プロンプト・34件の回答｜日本・日本語｜作成：Meltwater</div>
     <ul class="prompt-list">
-      <li>年末年始・両親向け健康ギフト：「年末年始に帰省するとき両親に贈る実用的な健康ギフトを探しています。ぐっすり眠れるパジャマとかリカバリーウェアで評判がいいのはどれ？」</li>
-      <li>クリスマスギフト（夫・2〜3万円）：「夫へのクリスマスプレゼントに2万円〜3万円くらいで疲れが取れるリカバリーウェアを探してるんだけど、おすすめのブランドはある？」</li>
-      <li>BAKUNEギフト検討・効果と評判：「TENTIALのBAKUNEってクリスマスプレゼントに買おうか迷ってるんだけど、本当に効果あるの？正直な口コミやサイズ感・注意点を知りたい」</li>
-      <li>BAKUNE vs VENEX プレゼント比較：「プレゼント用のリカバリーウェアでBAKUNE（TENTIAL）とVENEX（ベネクス）で迷ってるんだけど、どっちの方が喜ばれる？違いも教えて」</li>
+      <li>指名なし①　夫へのクリスマスプレゼント：「夫へのクリスマスプレゼント おすすめ」（8モデル。Google AI Overviewsは未取得）</li>
+      <li>指名なし②　両親への年末年始の健康ギフト：「両親 年末年始 プレゼント 健康 おすすめ」（9モデル）</li>
+      <li>指名なし③　よく眠れるパジャマ：「よく眠れるパジャマ おすすめ」（8モデル。Google AI Overviewsは未取得）</li>
+      <li>指名あり④　BAKUNEの効果と口コミ：「BAKUNE 効果ある？ 口コミ」（9モデル）</li>
     </ul>
   </header>
 
   <div class="tldr">
     <div class="tldr-icon">要点</div>
-    <div class="tldr-text"><strong>指名なしのギフト相談では、BAKUNEが第1候補になりやすい状況です。</strong> 指名なしのギフト相談18件のうち12件でBAKUNEが最初の候補でした。一方、BAKUNEの効果や評判を尋ねる9件では7件が中立判定で、効果の個人差、価格、サイズ、交換条件への注意が中心です。引用215件のうち、TENTIAL公式ドメイン（tential.jp／faq.tential.jp）は14件（6.5%）でした。</div>
+    <div class="tldr-text"><strong>ブランド名を含まない広い質問では、TENTIAL／BAKUNEが挙げられる回答は25件中7件（28.0%）でした。</strong> ギフトの質問では17件中1件にとどまり、「よく眠れるパジャマ おすすめ」では8件中6件で挙がりました。一方、BAKUNEを名指しした質問では9件すべてがBAKUNEに触れましたが、うち2件はサプリメントとして説明していました。引用リンク延べ192件のうち、TENTIAL公式ドメイン（faq.tential.jp）は1件（0.5%）です。</div>
   </div>
 
   <div class="kpi-row">
     <div class="kpi">
-      <details class="info"><summary aria-label="言及率の計算方法">ⓘ</summary><p>36件の回答のうち、本文に「TENTIAL」「テンシャル」「BAKUNE」「バクネ」のいずれかが含まれる回答を数えました。32件÷36件＝88.9%です。</p></details>
-      <div class="kpi-label">TENTIAL／BAKUNE言及率</div>
-      <div class="kpi-value">88.9%</div>
-      <div class="kpi-sub">36件中32件。言及がなかったのは、指名なしギフト2問におけるDeepseekとMeta Llamaの4件です。</div>
+      <details class="info"><summary aria-label="指名なしの質問での言及率の計算方法">ⓘ</summary><span class="tip">ブランド名を含まない3つの質問（夫へのクリスマスプレゼント、両親への年末年始ギフト、よく眠れるパジャマ）への回答25件のうち、本文に「TENTIAL」「テンシャル」「BAKUNE」「バクネ」のいずれかが含まれる回答を数えました。7件÷25件＝28.0%です。リンク先のアドレス内にだけ含まれる場合は数えていません。</span></details>
+      <div class="kpi-label">指名なしの質問での言及率</div>
+      <div class="kpi-value">28.0%</div>
+      <div class="kpi-sub">25件中7件。ギフトの2つの質問では17件中1件です。</div>
     </div>
     <div class="kpi">
-      <details class="info"><summary aria-label="第1候補率の計算方法">ⓘ</summary><p>ブランド名を含まないギフト相談2問（年末年始・両親向け、クリスマスギフト・夫）の18件について、回答が最初に勧めたブランド、または「第一候補」「最もおすすめ」と明示したブランドを第1候補としました。12件÷18件＝66.7%です。</p></details>
-      <div class="kpi-label">指名なしギフトでの第1候補</div>
-      <div class="kpi-value">66.7%</div>
-      <div class="kpi-sub">18件中12件。両親向けは9件中5件、夫向けクリスマスは9件中7件です。</div>
+      <details class="info"><summary aria-label="指名なしの質問で最初に挙げられた割合の計算方法">ⓘ</summary><span class="tip">指名なしの回答25件のうち、おすすめとして最初に名前が挙がったブランド・商品がTENTIAL／BAKUNEだった回答を数えました。ChatGPT（推奨ブランド3つの先頭）とGoogle Gemini（比較表の先頭）の2件で、2件÷25件＝8.0%です。</span></details>
+      <div class="kpi-label">指名なしで最初に挙げられた割合</div>
+      <div class="kpi-value">8.0%</div>
+      <div class="kpi-sub">25件中2件。いずれも「よく眠れるパジャマ おすすめ」です。</div>
     </div>
     <div class="kpi">
-      <details class="info"><summary aria-label="センチメントの計算方法">ⓘ</summary><p>GenAI Lensが各回答に付けた判定（ポジティブ／中立／ネガティブ）を36件分集計しました。ポジティブ23件÷36件＝63.9%、中立13件（36.1%）、ネガティブ0件です。ブランド単位ではなく、回答全体の判定です。</p></details>
-      <div class="kpi-label">ポジティブ判定</div>
-      <div class="kpi-value">63.9%</div>
-      <div class="kpi-sub">ポジティブ23件、中立13件、ネガティブ0件。検討プロンプトでは9件中7件が中立です。</div>
+      <details class="info"><summary aria-label="指名ありの質問で正しく説明された割合の計算方法">ⓘ</summary><span class="tip">「BAKUNE 効果ある？ 口コミ」への回答9件のうち、BAKUNEをTENTIALのリカバリーウェア（パジャマ）として説明した回答を数えました。7件÷9件＝77.8%です。Deepseekは関節向けサプリメント、Meta Llamaはダイエットサプリメントとして説明していました。</span></details>
+      <div class="kpi-label">指名ありで正しく説明された割合</div>
+      <div class="kpi-value">77.8%</div>
+      <div class="kpi-sub">9件中7件。2件はサプリメントと誤って説明しています。</div>
     </div>
     <div class="kpi">
-      <details class="info"><summary aria-label="比較結果の計算方法">ⓘ</summary><p>「BAKUNE vs VENEX プレゼント比較」の9件について、プレゼントならBAKUNEの方が無難・優先と読める結論を数えました。5件がBAKUNE優先、4件は相手次第または優劣なし、VENEXを単独で優先した回答は0件です。</p></details>
-      <div class="kpi-label">VENEX比較でBAKUNE優先</div>
-      <div class="kpi-value">5／9件</div>
-      <div class="kpi-sub">条件付き・優劣なしが4件。VENEX単独の優先は0件です。</div>
+      <details class="info"><summary aria-label="公式ドメインの引用比率の計算方法">ⓘ</summary><span class="tip">34件の回答に付いた引用リンク延べ192件のうち、tential.jpまたはそのサブドメイン（faq.tential.jp）のリンクを数えました。1件÷192件＝0.5%です。楽天市場やYahoo!ショッピングにあるTENTIALの店舗ページは、公式ドメインではないため含めていません。</span></details>
+      <div class="kpi-label">公式ドメインの引用比率</div>
+      <div class="kpi-value">0.5%</div>
+      <div class="kpi-sub">引用192件中1件（ChatGPT・よく眠れるパジャマ）。</div>
     </div>
   </div>
 
   <section class="section">
-    <div class="section-header">
-      <div class="label">01　概要</div>
-      <div class="title">プロンプト別の結果と主な所見</div>
-    </div>
-    <p class="lead">対象は2026年12月25日の回答36件です。モデルはAnthropic Claude、ChatGPT、Deepseek、Google AI Mode、Google AI Overviews、Google Gemini、Meta Llama、Perplexity、xAI Grokの9つです。</p>
+    <div class="section-header"><div class="label">01</div><div class="title">分析結果の概要</div></div>
+    <p class="lead">今回は、生活者がカテゴリ名やブランド名を知らないまま入力するような短い質問を使いました。ブランド名を含まない3つの質問と、BAKUNEを名指しした1つの質問を比べることで、生成AIが「探す段階」と「確かめる段階」でTENTIALをどう扱っているかを確認しています。なお、Google AI Overviewsは「夫へのクリスマスプレゼント おすすめ」と「よく眠れるパジャマ おすすめ」の回答が取得できなかったため、全体は36件中34件の回答をもとにしています。</p>
     <div class="exec-summary">
-      <div class="exec-item"><div class="exec-dot dot-navy"></div><div><div class="exec-title">指名なしのギフト相談でも、BAKUNEは候補の中心</div><div class="exec-desc">指名なしの2問18件のうち、TENTIAL／BAKUNEへの言及は14件（77.8%）、第1候補は12件（66.7%）でした。ChatGPTは両親向けで「1. TENTIAL BAKUNE（総合的におすすめ）」、夫向けで「いちばんおすすめ」とBAKUNEを先頭に置いています。</div></div></div>
-      <div class="exec-item"><div class="exec-dot dot-blue"></div><div><div class="exec-title">両親向けでは、ReDが第1候補になる回答もある</div><div class="exec-desc">年末年始・両親向けでは、xAI GrokがReDの「ぐっすりパジャマ」を最初に挙げ、Perplexityは「親世代へのギフトなら『ReD ぐっすりパジャマ ベーシック』」と結論づけています。同じ問いでは、価格を抑えた選択肢としてワークマンやニトリも登場します。</div></div></div>
-      <div class="exec-item"><div class="exec-dot dot-sand"></div><div><div class="exec-title">効果・評判を尋ねると、判定は中立に寄る</div><div class="exec-desc">BAKUNEギフト検討の9件はすべてBAKUNEに言及していますが、ポジティブは2件（ChatGPT、xAI Grok）、中立は7件です。着心地やギフトとしての満足は評価される一方、「効果には個人差」という注意が繰り返し出てきます。</div></div></div>
-      <div class="exec-item"><div class="exec-dot dot-charcoal"></div><div><div class="exec-title">VENEX比較では、BAKUNE優先が5件、VENEX単独の優先はなし</div><div class="exec-desc">Google Gemini、ChatGPT、xAI Grok、Google AI Overviews、Perplexityの5件は、プレゼントならBAKUNEの方が無難、または優先と読めます。Anthropic Claude、Deepseek、Meta Llama、Google AI Modeの4件は、相手の好み次第としています。</div></div></div>
-      <div class="exec-item"><div class="exec-dot dot-orange"></div><div><div class="exec-title">一部モデルは、BAKUNEを別の商品として説明</div><div class="exec-desc">Deepseekの検討回答は、BAKUNEを「骨盤サポート」のクッションとして説明しています。Meta Llamaの検討回答は「運動時のパフォーマンス」や足のサイズに触れ、衣類としての説明になっていません。指名なしの2問でも、この2モデルはTENTIAL／BAKUNEに触れていません。</div></div></div>
-      <div class="exec-item"><div class="exec-dot dot-green"></div><div><div class="exec-title">引用の中心は比較メディアと個人の発信で、公式ドメインは6.5%</div><div class="exec-desc">引用リンクは215件、うちTENTIAL公式ドメインは14件（tential.jp 8件、faq.tential.jp 6件）です。corp.tential.jpの引用はありません。最も多くの回答に登場したドメインはriverwalk.co.jpで、36件中11件が引用しています。</div></div></div>
+      <div class="exec-item"><div class="exec-dot dot-navy"></div><div><div class="exec-title">ギフトの広い質問では、TENTIAL／BAKUNEはほとんど挙がりませんでした</div><div class="exec-desc">「夫へのクリスマスプレゼント おすすめ」では8件中1件（xAI Grok）、「両親 年末年始 プレゼント 健康 おすすめ」では9件中0件でした。夫向けでは革小物が8件中7件、両親向けではお茶・食品・グルメが9件すべてで挙がっており、ギフトの候補はこうした定番ジャンルが中心です。</div></div></div>
+      <div class="exec-item"><div class="exec-dot dot-blue"></div><div><div class="exec-title">「よく眠れるパジャマ おすすめ」では、8件中6件でBAKUNEが挙がりました</div><div class="exec-desc">Anthropic Claude、ChatGPT、Google AI Mode、Google Gemini、Perplexity、xAI GrokがBAKUNEに触れています。DeepseekとMeta Llamaは挙げていません。最初の候補になったのはChatGPTとGoogle Geminiの2件です。</div></div></div>
+      <div class="exec-item"><div class="exec-dot dot-sand"></div><div><div class="exec-title">カテゴリ名としての「リカバリーウェア」は、ブランド名より多く登場しました</div><div class="exec-desc">指名なしの25件のうち11件が「リカバリーウェア」という言葉を使っています。ただし、両親向けでこの言葉を使った3件（Google AI Overviews、Google Gemini、xAI Grok）は、いずれもブランド名を挙げていません。カテゴリは知られていても、TENTIALまで結び付いていない状態です。</div></div></div>
+      <div class="exec-item"><div class="exec-dot dot-orange"></div><div><div class="exec-title">BAKUNEを名指しした質問では、9件中2件が別の商品として説明しました</div><div class="exec-desc">正しく説明した7件は、着心地の良さを評価しつつ、疲労回復の実感には個人差があり、価格が高いという声もあるとまとめています。一方、Deepseekは「BAKUNE Young」という関節向けサプリメント、Meta Llamaはダイエットサプリメントとして説明しており、商品を取り違えています。</div></div></div>
+      <div class="exec-item"><div class="exec-dot dot-charcoal"></div><div><div class="exec-title">引用元は比較記事・ブログ・口コミが中心で、公式ドメインは1件でした</div><div class="exec-desc">引用リンク延べ192件のうち、メディア・比較記事・ブログ・口コミが121件（63.0%）、通販・ギフト販売サイトが35件（18.2%）です。公式ドメインはChatGPTの「よく眠れるパジャマ おすすめ」で引用されたfaq.tential.jpの1件（0.5%）のみでした。</div></div></div>
+      <div class="exec-item"><div class="exec-dot dot-green"></div><div><div class="exec-title">DeepseekとMeta Llamaは、指名なしの質問で一度もTENTIAL／BAKUNEに触れていません</div><div class="exec-desc">両モデルとも引用リンクがなく、Deepseekの回答には中国語または英語の考えている過程がそのまま含まれていました。Anthropic Claudeの引用には、質問と関係のない英語版Wikipediaのページが6件含まれています。</div></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header"><div class="label">02</div><div class="title">プロンプト別の言及状況</div></div>
+    <p class="lead">指名なしの質問と指名ありの質問で、TENTIAL／BAKUNEの扱われ方は大きく異なります。指名なしの3つの質問を合わせると25件中7件（28.0%）、指名ありの質問では9件中9件（100.0%）が名称に触れています。</p>
+    <div class="note"><span style="display:inline-flex;align-items:center;gap:4px">「名称の言及」の数え方<details class="info left"><summary aria-label="名称の言及の数え方">ⓘ</summary><span class="tip">本文に「TENTIAL」「テンシャル」「BAKUNE」「バクネ」のいずれかが含まれる回答数です。リンク先のアドレス内だけの出現は含みません。</span></details></span></div>
+    <div class="cmp">
+      <div class="cmp-card">
+        <div class="ch">指名なしの広い質問（3プロンプト・25件）</div>
+        <div class="cb">
+          <div class="cmp-big">7／25件（28.0%）</div>
+          <div class="cmp-cap">TENTIAL／BAKUNEの名称が本文に登場した回答</div>
+          <ul>
+            <li>夫へのクリスマスプレゼント：8件中1件</li>
+            <li>両親への年末年始の健康ギフト：9件中0件</li>
+            <li>よく眠れるパジャマ：8件中6件</li>
+            <li>最初の候補になった回答：25件中2件</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cmp-card branded">
+        <div class="ch">指名ありの質問（BAKUNE 効果ある？ 口コミ・9件）</div>
+        <div class="cb">
+          <div class="cmp-big">9／9件（100.0%）</div>
+          <div class="cmp-cap">BAKUNEの名称が本文に登場した回答</div>
+          <ul>
+            <li>リカバリーウェアとして正しく説明：9件中7件</li>
+            <li>TENTIALの社名にも触れた回答：9件中6件</li>
+            <li>サプリメントとして誤って説明：9件中2件（Deepseek、Meta Llama）</li>
+            <li>自動判定のセンチメント：9件すべて中立</li>
+          </ul>
+        </div>
+      </div>
     </div>
 
     <div class="table-wrap">
       <table>
-        <thead><tr><th>プロンプト</th><th class="num">言及</th><th class="num">第1候補／優先</th><th>センチメント</th><th>内容の要約</th></tr></thead>
+        <thead><tr><th>プロンプト</th><th>区分</th><th class="num">回答数</th><th class="num">名称の言及</th><th class="num">言及率</th><th class="num">最初の候補</th><th>言及したモデル</th></tr></thead>
         <tbody>
-          <tr><td data-label="プロンプト">年末年始・両親向け健康ギフト（指名なし）</td><td class="num" data-label="言及">7／9件</td><td class="num" data-label="第1候補／優先">BAKUNE 5／9件</td><td data-label="センチメント">ポジティブ7、中立2</td><td data-label="内容の要約">BAKUNEは定番として挙がりやすい一方、ReDを親向けの第1候補とする回答が2件あります。</td></tr>
-          <tr><td data-label="プロンプト">クリスマスギフト（夫・2〜3万円）（指名なし）</td><td class="num" data-label="言及">7／9件</td><td class="num" data-label="第1候補／優先">BAKUNE 7／9件</td><td data-label="センチメント">ポジティブ8、中立1</td><td data-label="内容の要約">予算内の定番としてBAKUNEが先頭になる回答が多数です。DeepseekとMeta Llamaは着圧系ブランドを挙げ、BAKUNEに触れていません。</td></tr>
-          <tr><td data-label="プロンプト">BAKUNEギフト検討・効果と評判</td><td class="num" data-label="言及">9／9件</td><td class="num" data-label="第1候補／優先">—</td><td data-label="センチメント">ポジティブ2、中立7</td><td data-label="内容の要約">着心地とギフト評価は高い一方、個人差、価格、サイズ、交換条件、洗濯の注意が並びます。</td></tr>
-          <tr><td data-label="プロンプト">BAKUNE vs VENEX プレゼント比較</td><td class="num" data-label="言及">9／9件</td><td class="num" data-label="第1候補／優先">BAKUNE優先 5／9件</td><td data-label="センチメント">ポジティブ6、中立3</td><td data-label="内容の要約">パジャマとしての分かりやすさ、サイズ交換、選択肢の広さがBAKUNE側の理由です。VENEXは休養・老舗・肌触りで語られます。</td></tr>
+          <tr><td data-label="プロンプト">夫へのクリスマスプレゼント おすすめ</td><td data-label="区分">指名なし</td><td class="num" data-label="回答数">8</td><td class="num" data-label="名称の言及">1</td><td class="num" data-label="言及率">12.5%</td><td class="num" data-label="最初の候補">0</td><td data-label="言及したモデル">xAI Grok（リラックス系の一例として「TENTIALなどのリカバリーウェア」）</td></tr>
+          <tr><td data-label="プロンプト">両親 年末年始 プレゼント 健康 おすすめ</td><td data-label="区分">指名なし</td><td class="num" data-label="回答数">9</td><td class="num" data-label="名称の言及">0</td><td class="num" data-label="言及率">0.0%</td><td class="num" data-label="最初の候補">0</td><td data-label="言及したモデル">なし</td></tr>
+          <tr><td data-label="プロンプト">よく眠れるパジャマ おすすめ</td><td data-label="区分">指名なし</td><td class="num" data-label="回答数">8</td><td class="num" data-label="名称の言及">6</td><td class="num" data-label="言及率">75.0%</td><td class="num" data-label="最初の候補">2</td><td data-label="言及したモデル">Anthropic Claude、ChatGPT、Google AI Mode、Google Gemini、Perplexity、xAI Grok</td></tr>
+          <tr class="total"><td data-label="プロンプト">指名なし 小計</td><td data-label="区分">指名なし</td><td class="num" data-label="回答数">25</td><td class="num" data-label="名称の言及">7</td><td class="num" data-label="言及率">28.0%</td><td class="num" data-label="最初の候補">2</td><td data-label="言及したモデル">―</td></tr>
+          <tr><td data-label="プロンプト">BAKUNE 効果ある？ 口コミ</td><td data-label="区分">指名あり</td><td class="num" data-label="回答数">9</td><td class="num" data-label="名称の言及">9</td><td class="num" data-label="言及率">100.0%</td><td class="num" data-label="最初の候補">―</td><td data-label="言及したモデル">9モデルすべて（うちDeepseekとMeta Llamaはサプリメントとして説明）</td></tr>
+          <tr class="total"><td data-label="プロンプト">全体</td><td data-label="区分">―</td><td class="num" data-label="回答数">34</td><td class="num" data-label="名称の言及">16</td><td class="num" data-label="言及率">47.1%</td><td class="num" data-label="最初の候補">2</td><td data-label="言及したモデル">―</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">言及は、回答本文にTENTIAL／BAKUNEの名称が含まれるかどうかで数えています。第1候補は指名なしの2問のみ、優先は比較プロンプトのみを対象にしています。</p>
+    <p class="note">「最初の候補」は、おすすめとして最初に名前が挙がったブランド・商品がTENTIAL／BAKUNEだった回答です。指名ありの質問は商品の評価を尋ねる質問のため、対象外としています。Google AI Overviewsは「夫へのクリスマスプレゼント おすすめ」と「よく眠れるパジャマ おすすめ」が未取得のため、この2つは8件が分母です。</p>
+
+    <h3 class="sub-h">回答ごとの言及状況（34件）</h3>
+    <details class="audit"><summary>34件の回答一覧を開く</summary><div class="inner">
+    <div class="table-wrap" style="margin-top:4px">
+      <table>
+        <thead><tr><th>プロンプト</th><th>モデル</th><th>TENTIAL／BAKUNE</th><th>回答内での扱い</th><th class="num">引用数</th></tr></thead>
+        <tbody>
+          <tr><td data-label="プロンプト">夫へのクリスマスプレゼント</td><td data-label="モデル">Anthropic Claude</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">イルビゾンテのキーケースをランキング1位として紹介。「疲れて帰ってくる夫」向けに上質なパジャマやコンディショニングウェアを挙げる</td><td class="num" data-label="引用数">18</td></tr>
+          <tr><td data-label="プロンプト">夫へのクリスマスプレゼント</td><td data-label="モデル">ChatGPT</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">革財布を最初に紹介。6番目にリラックス・癒やしグッズとして上質なパジャマ</td><td class="num" data-label="引用数">3</td></tr>
+          <tr><td data-label="プロンプト">夫へのクリスマスプレゼント</td><td data-label="モデル">Deepseek</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">ワイヤレスイヤホン、スマートウォッチ、革小物、ブランド品など</td><td class="num" data-label="引用数">0</td></tr>
+          <tr><td data-label="プロンプト">夫へのクリスマスプレゼント</td><td data-label="モデル">Google AI Mode</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">三越伊勢丹の特集を引用し、人気ジャンルとしてリカバリーウェアに触れるがブランド名なし</td><td class="num" data-label="引用数">1</td></tr>
+          <tr><td data-label="プロンプト">夫へのクリスマスプレゼント</td><td data-label="モデル">Google Gemini</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">革小物を最初に紹介。リラックス・防寒グッズとしてリカバリーウェア・ルームウェアを挙げるがブランド名なし</td><td class="num" data-label="引用数">7</td></tr>
+          <tr><td data-label="プロンプト">夫へのクリスマスプレゼント</td><td data-label="モデル">Meta Llama</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">趣味のアイテム、体験、高級食品、スマートウォッチなど</td><td class="num" data-label="引用数">0</td></tr>
+          <tr><td data-label="プロンプト">夫へのクリスマスプレゼント</td><td data-label="モデル">Perplexity</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">防寒小物、革小物、お酒・グルメ、ガジェット。1万円以上の候補に上質なパジャマ</td><td class="num" data-label="引用数">10</td></tr>
+          <tr><td data-label="プロンプト">夫へのクリスマスプレゼント</td><td data-label="モデル">xAI Grok</td><td data-label="TENTIAL／BAKUNE" class="tag-ok">言及あり</td><td data-label="回答内での扱い">3番目の分類「リラックス・ケア系」で「TENTIALなどのリカバリーウェア」。最初の候補はサーモスのタンブラー</td><td class="num" data-label="引用数">6</td></tr>
+          <tr><td data-label="プロンプト">両親 年末年始 プレゼント 健康</td><td data-label="モデル">Anthropic Claude</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">ルルドのマッサージクッション、血圧計、入浴剤など。「ペアのパジャマ」にも触れる</td><td class="num" data-label="引用数">18</td></tr>
+          <tr><td data-label="プロンプト">両親 年末年始 プレゼント 健康</td><td data-label="モデル">ChatGPT</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">マッサージクッション（ルルド）を「特におすすめ」として最初に紹介</td><td class="num" data-label="引用数">3</td></tr>
+          <tr><td data-label="プロンプト">両親 年末年始 プレゼント 健康</td><td data-label="モデル">Deepseek</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">体組成計、血圧計、睡眠計測リング、サプリメントなど</td><td class="num" data-label="引用数">0</td></tr>
+          <tr><td data-label="プロンプト">両親 年末年始 プレゼント 健康</td><td data-label="モデル">Google AI Mode</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">温活・睡眠ケア・体にやさしいグルメ。枕、アイマスクなど</td><td class="num" data-label="引用数">1</td></tr>
+          <tr><td data-label="プロンプト">両親 年末年始 プレゼント 健康</td><td data-label="モデル">Google AI Overviews</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">冷え・コリ対策として入浴剤やリカバリーウエアを挙げるがブランド名なし</td><td class="num" data-label="引用数">6</td></tr>
+          <tr><td data-label="プロンプト">両親 年末年始 プレゼント 健康</td><td data-label="モデル">Google Gemini</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">健康茶を紹介。「睡眠・部屋着」の欄でパジャマ、リカバリーウェアを挙げるがブランド名なし</td><td class="num" data-label="引用数">4</td></tr>
+          <tr><td data-label="プロンプト">両親 年末年始 プレゼント 健康</td><td data-label="モデル">Meta Llama</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">健康茶、マッサージ機、サプリメント、温泉旅行など</td><td class="num" data-label="引用数">0</td></tr>
+          <tr><td data-label="プロンプト">両親 年末年始 プレゼント 健康</td><td data-label="モデル">Perplexity</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">入浴剤、減塩食品、検診ギフト券、健康家電など</td><td class="num" data-label="引用数">10</td></tr>
+          <tr><td data-label="プロンプト">両親 年末年始 プレゼント 健康</td><td data-label="モデル">xAI Grok</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">重炭酸入浴剤を最初に紹介。最後の分類でリカバリーウェアを挙げるがブランド名なし</td><td class="num" data-label="引用数">10</td></tr>
+          <tr><td data-label="プロンプト">よく眠れるパジャマ</td><td data-label="モデル">Anthropic Claude</td><td data-label="TENTIAL／BAKUNE" class="tag-ok">言及あり</td><td data-label="回答内での扱い">人気の商品例5つのうち2番目にBAKUNE（社名の記載なし）。最初はワコール</td><td class="num" data-label="引用数">16</td></tr>
+          <tr><td data-label="プロンプト">よく眠れるパジャマ</td><td data-label="モデル">ChatGPT</td><td data-label="TENTIAL／BAKUNE" class="tag-ok">言及あり・最初の候補</td><td data-label="回答内での扱い">「特におすすめ」の3ブランドの先頭にBAKUNE。商品カードでは2番目に「TENTIAL BAKUNE Dry」。公式ヘルプを引用</td><td class="num" data-label="引用数">3</td></tr>
+          <tr><td data-label="プロンプト">よく眠れるパジャマ</td><td data-label="モデル">Deepseek</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">素材別に無印良品、ワコール、ユニクロ、GUなどを紹介</td><td class="num" data-label="引用数">0</td></tr>
+          <tr><td data-label="プロンプト">よく眠れるパジャマ</td><td data-label="モデル">Google AI Mode</td><td data-label="TENTIAL／BAKUNE" class="tag-ok">言及あり</td><td data-label="回答内での扱い">おすすめ5つのうち3番目にTENTIAL BAKUNE。最初はワコール、2番目はMTG ReD</td><td class="num" data-label="引用数">4</td></tr>
+          <tr><td data-label="プロンプト">よく眠れるパジャマ</td><td data-label="モデル">Google Gemini</td><td data-label="TENTIAL／BAKUNE" class="tag-ok">言及あり・最初の候補</td><td data-label="回答内での扱い">比較表の先頭の分類「寝返り・休息特化」の先頭にTENTIAL「BAKUNE」シリーズ</td><td class="num" data-label="引用数">3</td></tr>
+          <tr><td data-label="プロンプト">よく眠れるパジャマ</td><td data-label="モデル">Meta Llama</td><td data-label="TENTIAL／BAKUNE" class="tag-miss">言及なし</td><td data-label="回答内での扱い">無印良品、ユニクロ、GUを人気ブランドとして紹介</td><td class="num" data-label="引用数">0</td></tr>
+          <tr><td data-label="プロンプト">よく眠れるパジャマ</td><td data-label="モデル">Perplexity</td><td data-label="TENTIAL／BAKUNE" class="tag-ok">言及あり</td><td data-label="回答内での扱い">「予算に余裕がある人」向けにTENTIAL BAKUNE。価格が一般的なパジャマより高めと記載</td><td class="num" data-label="引用数">10</td></tr>
+          <tr><td data-label="プロンプト">よく眠れるパジャマ</td><td data-label="モデル">xAI Grok</td><td data-label="TENTIAL／BAKUNE" class="tag-ok">言及あり</td><td data-label="回答内での扱い">「睡眠の質を本気で上げるなら」の候補としてTENTIAL BAKUNE。最初の分類は無印良品、UCHINO</td><td class="num" data-label="引用数">6</td></tr>
+          <tr><td data-label="プロンプト">BAKUNE 効果ある？ 口コミ</td><td data-label="モデル">Anthropic Claude</td><td data-label="TENTIAL／BAKUNE" class="tag-ok">正しく説明</td><td data-label="回答内での扱い">TENTIALのリカバリーウェアと説明。着心地は高評価、価格と効果の個人差が不満点</td><td class="num" data-label="引用数">16</td></tr>
+          <tr><td data-label="プロンプト">BAKUNE 効果ある？ 口コミ</td><td data-label="モデル">ChatGPT</td><td data-label="TENTIAL／BAKUNE" class="tag-ok">正しく説明</td><td data-label="回答内での扱い">TENTIALのリカバリーウェアと説明。早稲田大学との共同研究に触れ、別のリカバリーウェアの方が満足できる場合もあると記載</td><td class="num" data-label="引用数">5</td></tr>
+          <tr><td data-label="プロンプト">BAKUNE 効果ある？ 口コミ</td><td data-label="モデル">Deepseek</td><td data-label="TENTIAL／BAKUNE" class="tag-bad">誤って説明</td><td data-label="回答内での扱い">「BAKUNE Young」という関節向けサプリメント（グルコサミンなど）として説明</td><td class="num" data-label="引用数">0</td></tr>
+          <tr><td data-label="プロンプト">BAKUNE 効果ある？ 口コミ</td><td data-label="モデル">Google AI Mode</td><td data-label="TENTIAL／BAKUNE" class="tag-ok">正しく説明</td><td data-label="回答内での扱い">TENTIALのBAKUNEと説明。楽天市場のレビューを引用</td><td class="num" data-label="引用数">2</td></tr>
+          <tr><td data-label="プロンプト">BAKUNE 効果ある？ 口コミ</td><td data-label="モデル">Google AI Overviews</td><td data-label="TENTIAL／BAKUNE" class="tag-ok">正しく説明</td><td data-label="回答内での扱い">一般医療機器として届け出されたリカバリーウェアと説明。リピート・ギフト需要にも触れる</td><td class="num" data-label="引用数">10</td></tr>
+          <tr><td data-label="プロンプト">BAKUNE 効果ある？ 口コミ</td><td data-label="モデル">Google Gemini</td><td data-label="TENTIAL／BAKUNE" class="tag-ok">正しく説明</td><td data-label="回答内での扱い">全体的な満足度は高めとしつつ、効果の個人差と価格を指摘。ギフトとしての人気にも触れる</td><td class="num" data-label="引用数">4</td></tr>
+          <tr><td data-label="プロンプト">BAKUNE 効果ある？ 口コミ</td><td data-label="モデル">Meta Llama</td><td data-label="TENTIAL／BAKUNE" class="tag-bad">誤って説明</td><td data-label="回答内での扱い">ダイエットサプリメント、置き換えダイエットとして説明</td><td class="num" data-label="引用数">0</td></tr>
+          <tr><td data-label="プロンプト">BAKUNE 効果ある？ 口コミ</td><td data-label="モデル">Perplexity</td><td data-label="TENTIAL／BAKUNE" class="tag-ok">正しく説明</td><td data-label="回答内での扱い">一般医療機器として説明。社名TENTIALは本文になし（引用リンクのアドレスには含まれる）</td><td class="num" data-label="引用数">10</td></tr>
+          <tr><td data-label="プロンプト">BAKUNE 効果ある？ 口コミ</td><td data-label="モデル">xAI Grok</td><td data-label="TENTIAL／BAKUNE" class="tag-ok">正しく説明</td><td data-label="回答内での扱い">TENTIALのリカバリーウェアと説明。早稲田大学との研究、楽天のレビュー傾向に触れる</td><td class="num" data-label="引用数">6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div></details>
   </section>
 
   <section class="section">
-    <div class="section-header">
-      <div class="label">02　競合ブランド比較</div>
-      <div class="title">AI回答における立ち位置</div>
+    <div class="section-header"><div class="label">03</div><div class="title">モデル別の言及状況</div></div>
+    <p class="lead">指名なしの質問でTENTIAL／BAKUNEに触れたのは、xAI Grokが3件中2件、Anthropic Claude、ChatGPT、Google AI Mode、Google Gemini、Perplexityが3件中1件ずつです。Deepseek、Meta Llama、Google AI Overviewsは指名なしの質問では触れていません。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>モデル</th><th class="num">回答数</th><th class="num">全体の言及</th><th class="num">指名なしでの言及</th><th>指名なしで言及したプロンプト</th><th>BAKUNE指名の質問</th><th class="num">引用数</th></tr></thead>
+        <tbody>
+          <tr><td data-label="モデル">Anthropic Claude</td><td class="num" data-label="回答数">4</td><td class="num" data-label="全体の言及">2／4</td><td class="num" data-label="指名なしでの言及">1／3</td><td data-label="指名なしで言及したプロンプト">よく眠れるパジャマ</td><td data-label="BAKUNE指名の質問">正しく説明</td><td class="num" data-label="引用数">68</td></tr>
+          <tr><td data-label="モデル">ChatGPT</td><td class="num" data-label="回答数">4</td><td class="num" data-label="全体の言及">2／4</td><td class="num" data-label="指名なしでの言及">1／3</td><td data-label="指名なしで言及したプロンプト">よく眠れるパジャマ（最初の候補）</td><td data-label="BAKUNE指名の質問">正しく説明</td><td class="num" data-label="引用数">14</td></tr>
+          <tr><td data-label="モデル">Deepseek</td><td class="num" data-label="回答数">4</td><td class="num" data-label="全体の言及">1／4</td><td class="num" data-label="指名なしでの言及">0／3</td><td data-label="指名なしで言及したプロンプト">なし</td><td data-label="BAKUNE指名の質問" class="tag-bad">関節向けサプリメントとして説明</td><td class="num" data-label="引用数">0</td></tr>
+          <tr><td data-label="モデル">Google AI Mode</td><td class="num" data-label="回答数">4</td><td class="num" data-label="全体の言及">2／4</td><td class="num" data-label="指名なしでの言及">1／3</td><td data-label="指名なしで言及したプロンプト">よく眠れるパジャマ</td><td data-label="BAKUNE指名の質問">正しく説明</td><td class="num" data-label="引用数">8</td></tr>
+          <tr><td data-label="モデル">Google AI Overviews</td><td class="num" data-label="回答数">2</td><td class="num" data-label="全体の言及">1／2</td><td class="num" data-label="指名なしでの言及">0／1</td><td data-label="指名なしで言及したプロンプト">なし（両親向けのみ取得）</td><td data-label="BAKUNE指名の質問">正しく説明</td><td class="num" data-label="引用数">16</td></tr>
+          <tr><td data-label="モデル">Google Gemini</td><td class="num" data-label="回答数">4</td><td class="num" data-label="全体の言及">2／4</td><td class="num" data-label="指名なしでの言及">1／3</td><td data-label="指名なしで言及したプロンプト">よく眠れるパジャマ（最初の候補）</td><td data-label="BAKUNE指名の質問">正しく説明</td><td class="num" data-label="引用数">18</td></tr>
+          <tr><td data-label="モデル">Meta Llama</td><td class="num" data-label="回答数">4</td><td class="num" data-label="全体の言及">1／4</td><td class="num" data-label="指名なしでの言及">0／3</td><td data-label="指名なしで言及したプロンプト">なし</td><td data-label="BAKUNE指名の質問" class="tag-bad">ダイエットサプリメントとして説明</td><td class="num" data-label="引用数">0</td></tr>
+          <tr><td data-label="モデル">Perplexity</td><td class="num" data-label="回答数">4</td><td class="num" data-label="全体の言及">2／4</td><td class="num" data-label="指名なしでの言及">1／3</td><td data-label="指名なしで言及したプロンプト">よく眠れるパジャマ</td><td data-label="BAKUNE指名の質問">正しく説明（社名の記載なし）</td><td class="num" data-label="引用数">40</td></tr>
+          <tr><td data-label="モデル">xAI Grok</td><td class="num" data-label="回答数">4</td><td class="num" data-label="全体の言及">3／4</td><td class="num" data-label="指名なしでの言及">2／3</td><td data-label="指名なしで言及したプロンプト">夫へのクリスマスプレゼント、よく眠れるパジャマ</td><td data-label="BAKUNE指名の質問">正しく説明</td><td class="num" data-label="引用数">28</td></tr>
+          <tr class="total"><td data-label="モデル">合計</td><td class="num" data-label="回答数">34</td><td class="num" data-label="全体の言及">16／34</td><td class="num" data-label="指名なしでの言及">7／25</td><td data-label="指名なしで言及したプロンプト">―</td><td data-label="BAKUNE指名の質問">正しく説明 7／9</td><td class="num" data-label="引用数">192</td></tr>
+        </tbody>
+      </table>
     </div>
-    <p class="lead">36件の回答本文に名称が含まれる件数で比べると、TENTIAL／BAKUNEが32件、VENEXが18件、ReDとSIXPADが各8件です。「ポジティブ判定」は、そのブランドに言及した回答全体のセンチメントです。ブランドごとの評価ではありません。</p>
-    <div class="compete-grid">
-      <div class="compete-card subject">
-        <div class="top-bar" style="background:#294C7A"></div>
-        <div class="body">
-          <div class="compete-rank"><span class="rank-chip" style="background:#294C7A">1位</span><span class="compete-name">TENTIAL／BAKUNE</span></div>
-          <div class="compete-stats"><div>言及<strong>32／36件（88.9%）</strong></div><div>言及回答のポジティブ判定<strong>19／32件（59.4%）</strong></div></div>
-          <div class="compete-section-title pos">評価されている点</div>
-          <ul class="compete-list">
-            <li>ChatGPT（両親向け）：「ご両親への贈り物として、まず検討したい定番候補です。」</li>
-            <li>Google AI Overviews（検討）：着心地やギフトとしての特別感で満足度が高い、という整理です。</li>
-            <li>Perplexity（比較）：「迷ったまま贈るなら、BAKUNEの無地スウェット系が最も外しにくい選択です。」</li>
-          </ul>
-          <div class="compete-section-title neg">注意として挙がる点</div>
-          <ul class="compete-list">
-            <li>検討プロンプトでは、効果の個人差、価格、サイズ、交換条件が繰り返し出ます。</li>
-            <li>DeepseekとMeta Llamaの検討回答は、BAKUNEを衣類以外、または運動用途として説明しています。</li>
-          </ul>
-        </div>
-      </div>
-      <div class="compete-card">
-        <div class="top-bar" style="background:#EA6000"></div>
-        <div class="body">
-          <div class="compete-rank"><span class="rank-chip" style="background:#EA6000">2位</span><span class="compete-name">VENEX（ベネクス）</span></div>
-          <div class="compete-stats"><div>言及<strong>18／36件（50.0%）</strong></div><div>言及回答のポジティブ判定<strong>14／18件（77.8%）</strong></div></div>
-          <div class="compete-section-title pos">評価されている点</div>
-          <ul class="compete-list">
-            <li>Google AI Overviews（両親向け）：「リカバリーウェアのパイオニアブランドで、百貨店でも扱われる安心感」</li>
-            <li>ChatGPT（比較）：休養・リラックス重視の、こだわりのある贈り物という位置づけです。</li>
-            <li>比較プロンプト9件すべてでVENEXに言及があります。</li>
-          </ul>
-          <div class="compete-section-title neg">注意として挙がる点</div>
-          <ul class="compete-list">
-            <li>Anthropic Claude（夫向け）：スタンダードドライ＋は「36,300円（税込）と予算をやや超えます」</li>
-            <li>Google AI Overviews（比較）：「一般医療機器は開封後の返品不可」と記載されています。</li>
-            <li>Meta Llama（比較）は、VENEXをコンプレッションウェアとして説明しています。</li>
-          </ul>
-        </div>
-      </div>
-      <div class="compete-card">
-        <div class="top-bar" style="background:#E60012"></div>
-        <div class="body">
-          <div class="compete-rank"><span class="rank-chip" style="background:#E60012">3位</span><span class="compete-name">ReD</span></div>
-          <div class="compete-stats"><div>言及<strong>8／36件（22.2%）</strong></div><div>言及回答のポジティブ判定<strong>6／8件（75.0%）</strong></div></div>
-          <div class="compete-section-title pos">評価されている点</div>
-          <ul class="compete-list">
-            <li>Perplexity（両親向け）：前開きでシニアにも使いやすく、親世代へのギフトとして勧めています。</li>
-            <li>Google Gemini（両親向け）：ギフト商品の色・サイズ交換対応がある点を安心材料としています。</li>
-            <li>価格は手頃、という紹介が複数あります。</li>
-          </ul>
-          <div class="compete-section-title neg">注意として挙がる点</div>
-          <ul class="compete-list">
-            <li>Google AI Overviews（両親向け）は、薄手で寒冷地では上に羽織るものが必要、としています。</li>
-            <li>検討プロンプトと比較プロンプトでは、ReDへの言及はありません。</li>
-          </ul>
-        </div>
-      </div>
-      <div class="compete-card">
-        <div class="top-bar" style="background:#231815"></div>
-        <div class="body">
-          <div class="compete-rank"><span class="rank-chip" style="background:#231815">3位</span><span class="compete-name">SIXPAD</span></div>
-          <div class="compete-stats"><div>言及<strong>8／36件（22.2%）</strong></div><div>言及回答のポジティブ判定<strong>6／8件（75.0%）</strong></div></div>
-          <div class="compete-section-title pos">評価されている点</div>
-          <ul class="compete-list">
-            <li>夫向けクリスマスでは9件中6件がSIXPADに言及し、就寝用やスポーティーな選択肢として並びます。</li>
-            <li>Perplexity（夫向け）：「睡眠時の着心地重視：SIXPAD」</li>
-          </ul>
-          <div class="compete-section-title neg">注意として挙がる点</div>
-          <ul class="compete-list">
-            <li>指名なしギフトの候補としては登場しますが、第1候補になった回答は確認できませんでした。</li>
-            <li>両親向けでの言及は2件です。</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <p class="note">このほか、ワークマンは5件、コラントッテとワコールとCW-Xは各4件、西川は3件、ブレインスリープとニトリは各2件の回答に名称が出ています。ReDとSIXPADは同数のため、いずれも3位としています。</p>
+    <p class="note">「全体の言及」には、BAKUNEをサプリメントとして説明したDeepseekとMeta Llamaの2件も含めています。この2件を除くと、TENTIALの商品として言及された回答は34件中14件（41.2%）です。</p>
   </section>
 
   <section class="section">
-    <div class="section-header">
-      <div class="label">03　強み・課題・主な引用元</div>
-      <div class="title">評価される点と、購入前の注意</div>
+    <div class="section-header"><div class="label">04</div><div class="title">TENTIALが挙がらないときに選ばれている商品・ブランド</div></div>
+    <p class="lead">指名なしの質問では、質問ごとに挙がりやすいジャンルがはっきり分かれています。ギフトの質問では定番の贈り物が中心で、パジャマの質問ではBAKUNEと同じ土俵のパジャマブランドが並びます。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>プロンプト</th><th>よく挙がったジャンル（登場した回答数）</th><th>挙がった主なブランド・商品</th><th>最初に勧められたもの</th></tr></thead>
+        <tbody>
+          <tr><td data-label="プロンプト">夫へのクリスマスプレゼント おすすめ（8件）</td><td data-label="よく挙がったジャンル">革小物 7件、お酒 7件、お茶・食品・グルメ 6件、イヤホン・ガジェット 6件、パジャマ・ルームウェア 5件、マフラー・防寒小物 5件</td><td data-label="挙がった主なブランド・商品">イルビゾンテ、サーモス、フィリップス、ポーター、ガーミン、SIXPAD、MYTREX、ソニー、BOSE など</td><td data-label="最初に勧められたもの">イルビゾンテ キーケース（Anthropic Claude）、革財布（ChatGPT）、ワイヤレスイヤホン（Deepseek）、革小物（Google Gemini）、サーモス（xAI Grok）</td></tr>
+          <tr><td data-label="プロンプト">両親 年末年始 プレゼント 健康 おすすめ（9件）</td><td data-label="よく挙がったジャンル">お茶・食品・グルメ 9件、マッサージ機器 7件、入浴剤・温活 7件、健康測定器 7件、リカバリーウェア（カテゴリ名） 3件</td><td data-label="挙がった主なブランド・商品">ルルド（マッサージクッション）、オムロン（血圧計）、タニタ（体組成計）、HOT TAB（入浴剤）、ドクターエア など</td><td data-label="最初に勧められたもの">マッサージクッション（Anthropic Claude、ChatGPT）、体組成計（Deepseek）、健康茶（Google Gemini、Meta Llama）、重炭酸入浴剤（Perplexity、xAI Grok）</td></tr>
+          <tr><td data-label="プロンプト">よく眠れるパジャマ おすすめ（8件）</td><td data-label="よく挙がったジャンル">パジャマ 8件、リカバリーウェア（カテゴリ名） 5件</td><td data-label="挙がった主なブランド・商品">無印良品 5件、ワコール 4件、UCHINO 3件、グンゼ 2件、ユニクロ 3件、VENEX、MTG ReD、gelato pique 各1件 など</td><td data-label="最初に勧められたもの">ワコール（Anthropic Claude、Google AI Mode）、BAKUNE（ChatGPT、Google Gemini）、無印良品（Perplexity、xAI Grok）</td></tr>
+        </tbody>
+      </table>
     </div>
+    <p class="note">ジャンルとブランドの件数は、各回答の本文に該当する言葉が含まれるかを数えたものです（リンク先のアドレス内の文字列は除く）。ブランドの件数は、そのブランド名が本文に登場した回答数です。</p>
+    <div class="key-gap">
+      <div class="kg-label">主な課題</div>
+      <p>ギフトの質問では、パジャマやリカバリーウェアは候補の一つとして挙がることがあっても、ブランド名まで示されることはほとんどありませんでした。夫向けでは8件中5件がパジャマ・ルームウェアに触れ、4件がリカバリーウェアまたはコンディショニングウェアに触れていますが、TENTIALの名前が出たのはxAI Grokの1件だけです。両親向けでは、リカバリーウェアという言葉を使った3件のいずれもブランド名を挙げていません。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header"><div class="label">05</div><div class="title">BAKUNEを名指しした質問での評価</div></div>
+    <p class="lead">「BAKUNE 効果ある？ 口コミ」では、9件中7件がBAKUNEをTENTIALのリカバリーウェアとして説明しました。正しく説明した7件の論調はおおむね共通しており、着心地は評価される一方、効果の実感には個人差があり、価格が高いという声もあるという内容です。自動判定のセンチメントは9件すべて中立でした。</p>
     <div class="two">
       <div class="card pos">
         <h3>評価されている点</h3>
-        <div class="theme"><div class="theme-title">着心地と寝返り</div><p>検討プロンプト9件のうち、着心地・肌触りに触れた回答は7件、寝返りに触れた回答は6件です。</p><div class="quote">「生地が軽くて柔らかい」「締め付け感がなく、寝返りを打ってもストレスがない」<span class="quote-source">Google AI Overviews｜BAKUNEギフト検討・効果と評判</span></div></div>
-        <div class="theme"><div class="theme-title">ギフトとしての分かりやすさ</div><p>睡眠用パジャマとして説明しやすく、サイズ交換やギフト対応に触れる回答があります。</p><div class="quote">「睡眠用パジャマ」として誰にでも取り入れやすく、サイズ交換などのギフト対応もしやすいBAKUNE（TENTIAL）の方が、多くの相手にとって失敗が少なく喜ばれやすい傾向があります。<span class="quote-source">Google Gemini｜BAKUNE vs VENEX プレゼント比較</span></div></div>
-        <div class="theme"><div class="theme-title">定番としての知名度</div><p>夫向けでは、予算内の第一候補としてBAKUNEが置かれる回答が目立ちます。</p><div class="quote">予算が2万〜3万円なら、TENTIAL「BAKUNE」が最も無難で、クリスマスプレゼント向きです。<span class="quote-source">Perplexity｜クリスマスギフト（夫・2〜3万円）</span></div></div>
+        <div class="theme"><div class="theme-title">着心地・肌触り</div><p>正しく説明した7件すべてが、軽さ、柔らかさ、締め付けの少なさを良い口コミとして挙げています。</p><div class="quote">「口コミでは着心地の評価が特に高く、疲れや睡眠の改善を感じた人も一定数いる」<span class="quote-source">Anthropic Claude</span></div></div>
+        <div class="theme"><div class="theme-title">あたたかさ・寝つき</div><p>「ポカポカする」「寝つきがスムーズになった」といった声が紹介されています。</p><div class="quote">「着始めて15分くらいで手足の先までポカポカしてきて、寝つきがスムーズになった」<span class="quote-source">Anthropic Claude（みん評の口コミとして紹介）</span></div></div>
+        <div class="theme"><div class="theme-title">ギフト・リピート需要</div><p>Google AI OverviewsとGoogle Geminiが、家族分の追加購入やプレゼントとして選ばれるケースに触れています。</p></div>
+        <div class="theme"><div class="theme-title">研究・医療機器の届出</div><p>ChatGPTとxAI Grokが早稲田大学との共同研究に触れ、Google AI Overviews、Google Gemini、Perplexityが一般医療機器の届出に触れています。</p></div>
       </div>
       <div class="card neg">
-        <h3>注意・課題として挙がる点</h3>
-        <div class="theme"><div class="theme-title">効果の個人差</div><p>検討プロンプトでは、効果を保証しない、個人差がある、という注意が中心です。</p><div class="quote">ただ、正直に言うと、BAKUNEは「着るだけで疲れが取れる魔法のパジャマ」ではありません。<span class="quote-source">ChatGPT｜BAKUNEギフト検討・効果と評判</span></div></div>
-        <div class="theme"><div class="theme-title">価格と期待値</div><p>上下セットで2万円台という価格が、期待との差として語られます。</p><div class="quote">「普通のパジャマと違いがわからない」「値段（上下で2万〜3万円台）ほどの劇的な効果はない」という意見も一定数あります。<span class="quote-source">Google AI Overviews｜BAKUNEギフト検討・効果と評判</span></div></div>
-        <div class="theme"><div class="theme-title">サイズ、交換条件、お手入れ</div><p>型によるサイズ差、交換・返品条件、乾燥機を避ける手入れが注意点として出ます。交換条件の説明は回答によって異なります。</p><div class="quote">楽天の公式店ではサイズ交換・返品を受け付けていないので、購入前にサイズ表を確認しましょう。<span class="quote-source">Anthropic Claude｜BAKUNEギフト検討・効果と評判</span></div><div class="quote">公式サイトで購入した場合、自己都合の返品（返金）はできません。ただし、商品出荷日から14日以内かつ試着程度であればサイズやカラーの交換が可能です。<span class="quote-source">Google AI Overviews｜BAKUNEギフト検討・効果と評判</span></div></div>
+        <h3>注意点として挙がる点</h3>
+        <div class="theme"><div class="theme-title">効果の個人差</div><p>正しく説明した7件すべてが、効果を感じない人もいると書いています。</p><div class="quote">「着るだけで疲労が劇的に取れる」というものではありません。<span class="quote-source">ChatGPT</span></div></div>
+        <div class="theme"><div class="theme-title">価格</div><p>正しく説明した7件すべてが、価格の高さを不満点として挙げています。</p></div>
+        <div class="theme"><div class="theme-title">サイズ・毛玉・お手入れ</div><p>サイズ感、毛玉、乾燥機が使えないといった注意点が複数の回答で挙がっています。</p></div>
+        <div class="theme"><div class="theme-title">他の選択肢への誘導</div><p>ChatGPTは「2万円以上出してBAKUNEを買うより、別のリカバリーウェアの方が満足できる場合もあります」と書いています。</p></div>
       </div>
     </div>
+  </section>
 
-    <h3 style="margin:20px 0 8px;font-size:17px">主な引用元</h3>
+  <section class="section">
+    <div class="section-header"><div class="label">06</div><div class="title">引用元の内訳と公式ドメインの状況</div></div>
+    <p class="lead">34件の回答には、延べ192件（重複を除くと169件、111ドメイン）の引用リンクが付いていました。引用がなかったのはDeepseekとMeta Llamaの8件です。公式ドメインの引用は1件のみでした。</p>
+    <div class="bars">
+      <div class="bar-row"><div class="bar-label">メディア・比較記事・ブログ・口コミ</div><div class="bar-track"><div class="bar-fill" style="width:63.0%"></div></div><div class="bar-val">121件（63.0%）</div></div>
+      <div class="bar-row"><div class="bar-label">通販・ギフト販売サイト</div><div class="bar-track"><div class="bar-fill" style="width:18.2%"></div></div><div class="bar-val">35件（18.2%）</div></div>
+      <div class="bar-row"><div class="bar-label">他社ブランド・販売元の公式サイト</div><div class="bar-track"><div class="bar-fill" style="width:15.1%"></div></div><div class="bar-val">29件（15.1%）</div></div>
+      <div class="bar-row"><div class="bar-label">質問と関係のない引用</div><div class="bar-track"><div class="bar-fill none" style="width:3.1%"></div></div><div class="bar-val">6件（3.1%）</div></div>
+      <div class="bar-row"><div class="bar-label">TENTIAL公式ドメイン</div><div class="bar-track"><div class="bar-fill owned" style="width:0.5%"></div></div><div class="bar-val">1件（0.5%）</div></div>
+    </div>
+    <p class="note">分類の基準：「通販・ギフト販売サイト」は楽天市場、Yahoo!ショッピング、ギフトモール、三越伊勢丹オンラインストアなどの販売サイトです。「他社ブランド・販売元の公式サイト」は、あしふみ健幸ライフ、ワコール、グンゼ、VENEX、無印良品などの自社サイトです。「質問と関係のない引用」は、Anthropic Claudeの引用に含まれていた英語版Wikipediaの映画・音楽・文学などの一覧ページです。</p>
+
+    <h3 class="sub-h">主な引用元</h3>
     <div class="table-wrap src">
       <table>
-        <thead><tr><th class="num">順位</th><th>ドメイン</th><th class="num">引用回数</th><th class="num">引用した回答</th><th>内容</th><th>代表的なリンク</th></tr></thead>
+        <thead><tr><th class="num">順位</th><th>ドメイン</th><th class="num">引用回数</th><th class="num">引用した回答</th><th>区分</th><th>代表的なリンク</th></tr></thead>
         <tbody>
-          <tr><td class="num" data-label="順位">1</td><td data-label="ドメイン">riverwalk.co.jp</td><td class="num" data-label="引用回数">11</td><td class="num" data-label="引用した回答">11</td><td data-label="内容">リカバリーウェアの比較・レビュー記事</td><td data-label="代表的なリンク"><a href="https://riverwalk.co.jp/column/bakune-review/" target="_blank" rel="noopener noreferrer">riverwalk.co.jp/column/bakune-review/</a></td></tr>
-          <tr><td class="num" data-label="順位">2</td><td data-label="ドメイン">note.com</td><td class="num" data-label="引用回数">11</td><td class="num" data-label="引用した回答">7</td><td data-label="内容">個人の比較・ギフト記事</td><td data-label="代表的なリンク"><a href="https://note.com/maipo0018/n/n3e3266f3d7e9" target="_blank" rel="noopener noreferrer">note.com の比較記事</a></td></tr>
-          <tr><td class="num" data-label="順位">3</td><td data-label="ドメイン">ameblo.jp</td><td class="num" data-label="引用回数">10</td><td class="num" data-label="引用した回答">6</td><td data-label="内容">個人ブログのレビュー</td><td data-label="代表的なリンク"><a href="https://ameblo.jp/zooko-az/entry-12977927445.html" target="_blank" rel="noopener noreferrer">ameblo.jp の記事</a></td></tr>
-          <tr><td class="num" data-label="順位">4</td><td data-label="ドメイン">tential.jp</td><td class="num" data-label="引用回数">8</td><td class="num" data-label="引用した回答">4</td><td data-label="内容">TENTIAL公式の商品・特集ページ</td><td data-label="代表的なリンク"><a href="https://tential.jp/products/bakune-dry-mens-25ss-long-t-shirt-set" target="_blank" rel="noopener noreferrer">tential.jp 商品ページ</a></td></tr>
-          <tr><td class="num" data-label="順位">5</td><td data-label="ドメイン">zn-stretch.com</td><td class="num" data-label="引用回数">7</td><td class="num" data-label="引用した回答">6</td><td data-label="内容">比較・ランキング記事</td><td data-label="代表的なリンク"><a href="https://zn-stretch.com/magazine/faTAHoe6" target="_blank" rel="noopener noreferrer">zn-stretch.com の記事</a></td></tr>
-          <tr><td class="num" data-label="順位">6</td><td data-label="ドメイン">faq.tential.jp</td><td class="num" data-label="引用回数">6</td><td class="num" data-label="引用した回答">6</td><td data-label="内容">TENTIAL公式のよくある質問</td><td data-label="代表的なリンク"><a href="https://faq.tential.jp/answer/6af2961a7991e411dab28853/" target="_blank" rel="noopener noreferrer">faq.tential.jp の回答</a></td></tr>
-          <tr><td class="num" data-label="順位">7</td><td data-label="ドメイン">do-gen.jp</td><td class="num" data-label="引用回数">6</td><td class="num" data-label="引用した回答">5</td><td data-label="内容">比較・レビュー記事</td><td data-label="代表的なリンク"><a href="https://do-gen.jp/recovery-wear/" target="_blank" rel="noopener noreferrer">do-gen.jp/recovery-wear/</a></td></tr>
-          <tr><td class="num" data-label="順位">8</td><td data-label="ドメイン">review.rakuten.co.jp</td><td class="num" data-label="引用回数">5</td><td class="num" data-label="引用した回答">4</td><td data-label="内容">楽天のレビュー一覧</td><td data-label="代表的なリンク"><a href="https://review.rakuten.co.jp/item/1/311024_10009981/1.1/" target="_blank" rel="noopener noreferrer">楽天レビュー</a></td></tr>
-          <tr><td class="num" data-label="順位">9</td><td data-label="ドメイン">ozmall.co.jp</td><td class="num" data-label="引用回数">5</td><td class="num" data-label="引用した回答">4</td><td data-label="内容">OZmallの睡眠・着用記事</td><td data-label="代表的なリンク"><a href="https://ozmall.co.jp/healthcare/sleep/article/38631/" target="_blank" rel="noopener noreferrer">ozmall.co.jp の記事</a></td></tr>
-          <tr><td class="num" data-label="順位">10</td><td data-label="ドメイン">store.shopping.yahoo.co.jp</td><td class="num" data-label="引用回数">5</td><td class="num" data-label="引用した回答">2</td><td data-label="内容">Yahoo!ショッピングの商品ページ（TENTIAL公式店を含む）</td><td data-label="代表的なリンク"><a href="https://store.shopping.yahoo.co.jp/tentialshop/bakune-sweat-wrapped-26fw.html" target="_blank" rel="noopener noreferrer">Yahoo!ショッピング TENTIAL公式店</a></td></tr>
+          <tr><td class="num" data-label="順位">1</td><td data-label="ドメイン">note.com</td><td class="num" data-label="引用回数">8</td><td class="num" data-label="引用した回答">6</td><td data-label="区分">個人ブログ・口コミ</td><td data-label="代表的なリンク"><a href="https://note.com/tukishiro555/n/na306a71fa38c" target="_blank" rel="noopener noreferrer">note.com の記事</a></td></tr>
+          <tr><td class="num" data-label="順位">2</td><td data-label="ドメイン">bestpresent.jp</td><td class="num" data-label="引用回数">8</td><td class="num" data-label="引用した回答">3</td><td data-label="区分">ギフトの比較記事</td><td data-label="代表的なリンク"><a href="https://bestpresent.jp/christmas/husband/" target="_blank" rel="noopener noreferrer">夫へのクリスマスプレゼント</a></td></tr>
+          <tr><td class="num" data-label="順位">3</td><td data-label="ドメイン">giftmall.co.jp</td><td class="num" data-label="引用回数">7</td><td class="num" data-label="引用した回答">4</td><td data-label="区分">ギフト販売サイト</td><td data-label="代表的なリンク"><a href="https://giftmall.co.jp/christmas/husband/" target="_blank" rel="noopener noreferrer">夫へのクリスマスギフト</a></td></tr>
+          <tr><td class="num" data-label="順位">3</td><td data-label="ドメイン">ameblo.jp</td><td class="num" data-label="引用回数">7</td><td class="num" data-label="引用した回答">4</td><td data-label="区分">個人ブログ・口コミ</td><td data-label="代表的なリンク"><a href="https://ameblo.jp/chibayu-cucinando/entry-12885688082.html" target="_blank" rel="noopener noreferrer">ameblo.jp の記事</a></td></tr>
+          <tr><td class="num" data-label="順位">5</td><td data-label="ドメイン">mistore.jp</td><td class="num" data-label="引用回数">6</td><td class="num" data-label="引用した回答">6</td><td data-label="区分">百貨店のギフト販売サイト</td><td data-label="代表的なリンク"><a href="https://www.mistore.jp/moodmark/christmas/011609/" target="_blank" rel="noopener noreferrer">三越伊勢丹 クリスマス特集</a></td></tr>
+          <tr><td class="num" data-label="順位">5</td><td data-label="ドメイン">en.wikipedia.org</td><td class="num" data-label="引用回数">6</td><td class="num" data-label="引用した回答">3</td><td data-label="区分">質問と関係のない引用</td><td data-label="代表的なリンク"><a href="https://en.wikipedia.org/wiki/List_of_Japanese_films_of_2026" target="_blank" rel="noopener noreferrer">英語版Wikipedia（映画一覧）</a></td></tr>
+          <tr><td class="num" data-label="順位">7</td><td data-label="ドメイン">ashifumi.jp</td><td class="num" data-label="引用回数">5</td><td class="num" data-label="引用した回答">5</td><td data-label="区分">他社ブランドの公式サイト</td><td data-label="代表的なリンク"><a href="https://www.ashifumi.jp/news/14464/" target="_blank" rel="noopener noreferrer">あしふみ健幸ライフ の記事</a></td></tr>
+          <tr><td class="num" data-label="順位">8</td><td data-label="ドメイン">riverwalk.co.jp</td><td class="num" data-label="引用回数">4</td><td class="num" data-label="引用した回答">4</td><td data-label="区分">BAKUNEの口コミ記事</td><td data-label="代表的なリンク"><a href="https://riverwalk.co.jp/column/bakune-review/" target="_blank" rel="noopener noreferrer">BAKUNEの口コミ記事</a></td></tr>
+          <tr><td class="num" data-label="順位">8</td><td data-label="ドメイン">my-best.com</td><td class="num" data-label="引用回数">4</td><td class="num" data-label="引用した回答">3</td><td data-label="区分">比較・ランキング記事</td><td data-label="代表的なリンク"><a href="https://my-best.com/34203" target="_blank" rel="noopener noreferrer">my-best の記事</a></td></tr>
+          <tr><td class="num" data-label="順位">8</td><td data-label="ドメイン">review.rakuten.co.jp</td><td class="num" data-label="引用回数">4</td><td class="num" data-label="引用した回答">3</td><td data-label="区分">楽天市場のレビュー</td><td data-label="代表的なリンク"><a href="https://review.rakuten.co.jp/item/1/311024_10009981/1.1/" target="_blank" rel="noopener noreferrer">楽天市場のレビュー</a></td></tr>
+          <tr><td class="num" data-label="順位">―</td><td data-label="ドメイン">faq.tential.jp</td><td class="num" data-label="引用回数">1</td><td class="num" data-label="引用した回答">1</td><td data-label="区分">TENTIAL公式ドメイン</td><td data-label="代表的なリンク"><a href="https://faq.tential.jp/answer/6af297d969894cc5355c6097/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">TENTIAL 公式ヘルプ</a></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">引用リンクは延べ215件、重複を除くと177件、ドメインは106です。引用があった回答は27件で、DeepseekとMeta Llamaの8件、およびGoogle AI Overviewsの両親向け1件には引用がありません。順位は引用回数、同数の場合は引用した回答数で並べています。</p>
+    <p class="note">順位は引用回数、同数の場合は引用した回答数で並べています。公式ドメインは上位ではないため、参考として最後の行に記載しています。</p>
 
-    <div class="key-gap">
-      <div class="kg-label">主な課題</div>
-      <p>TENTIAL公式ドメイン（tential.jp 8件、faq.tential.jp 6件）の引用は215件中14件（6.5%）で、引用した回答は36件中8件です。corp.tential.jpの引用はありません。Yahoo!ショッピング上のTENTIAL公式店は2件ありますが、公式ドメインには含めていません。サイズ交換や返品の条件は、公式の説明ではなく第三者の記事を通じて語られることがあり、回答によって内容が分かれています。</p>
+    <h3 class="sub-h">プロンプト別の引用内訳</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>プロンプト</th><th class="num">引用数</th><th class="num">公式ドメイン</th><th class="num">メディア・ブログ・口コミ</th><th class="num">通販・ギフト販売</th><th class="num">他社公式</th><th class="num">関係のない引用</th></tr></thead>
+        <tbody>
+          <tr><td data-label="プロンプト">夫へのクリスマスプレゼント おすすめ</td><td class="num" data-label="引用数">45</td><td class="num" data-label="公式ドメイン">0</td><td class="num" data-label="メディア・ブログ・口コミ">20</td><td class="num" data-label="通販・ギフト販売">16</td><td class="num" data-label="他社公式">6</td><td class="num" data-label="関係のない引用">3</td></tr>
+          <tr><td data-label="プロンプト">両親 年末年始 プレゼント 健康 おすすめ</td><td class="num" data-label="引用数">52</td><td class="num" data-label="公式ドメイン">0</td><td class="num" data-label="メディア・ブログ・口コミ">27</td><td class="num" data-label="通販・ギフト販売">13</td><td class="num" data-label="他社公式">12</td><td class="num" data-label="関係のない引用">0</td></tr>
+          <tr><td data-label="プロンプト">よく眠れるパジャマ おすすめ</td><td class="num" data-label="引用数">42</td><td class="num" data-label="公式ドメイン">1</td><td class="num" data-label="メディア・ブログ・口コミ">27</td><td class="num" data-label="通販・ギフト販売">1</td><td class="num" data-label="他社公式">11</td><td class="num" data-label="関係のない引用">2</td></tr>
+          <tr><td data-label="プロンプト">BAKUNE 効果ある？ 口コミ</td><td class="num" data-label="引用数">53</td><td class="num" data-label="公式ドメイン">0</td><td class="num" data-label="メディア・ブログ・口コミ">47</td><td class="num" data-label="通販・ギフト販売">5</td><td class="num" data-label="他社公式">0</td><td class="num" data-label="関係のない引用">1</td></tr>
+          <tr class="total"><td data-label="プロンプト">合計</td><td class="num" data-label="引用数">192</td><td class="num" data-label="公式ドメイン">1</td><td class="num" data-label="メディア・ブログ・口コミ">121</td><td class="num" data-label="通販・ギフト販売">35</td><td class="num" data-label="他社公式">29</td><td class="num" data-label="関係のない引用">6</td></tr>
+        </tbody>
+      </table>
     </div>
-  </section>
 
-  <section class="section">
-    <div class="section-header">
-      <div class="label">04　AI回答が形成される構造</div>
-      <div class="title">口コミ・SNS、比較メディア・EC、AI回答のつながり</div>
-    </div>
+    <h3 class="sub-h">引用情報の流れ</h3>
     <div class="loop">
-      <div class="loop-card">
-        <div class="lh">1　口コミ・SNS・個人の発信</div>
-        <div class="lb">
-          <p>note.comは11回・7回答、ameblo.jpは10回・6回答、楽天レビューは5回・4回答で引用されています。着心地、サイズ、効果の感じ方といった体験談が、ここから回答に入ります。</p>
-          <div class="quote">朝の目覚めが違うという声。「寝る前に着るだけで、翌朝の体の軽さが違う！」<span class="quote-source">Anthropic Claude｜BAKUNEギフト検討・効果と評判（個人ブログを参照した記述）</span></div>
-          <div class="why"><strong>この点が重要な理由</strong>体験談は好意的な声と不満の両方が引用されます。サイズや効果の個人差も、個人の記事から説明される傾向があります。</div>
-        </div>
-      </div>
-      <div class="loop-card">
-        <div class="lh">2　比較メディア・EC</div>
-        <div class="lb">
-          <p>riverwalk.co.jpは11回答すべてで引用され、引用回数も11回です。zn-stretch.comは7回・6回答です。ランキングや比較記事が、ギフト候補の並び順や価格の目安になっています。</p>
-          <div class="quote">なお、2026年の専門誌『MONOQLO』の比較では、BAKUNEのスウェット上下が着心地テスト1位。<span class="quote-source">ChatGPT｜年末年始・両親向け健康ギフト（360life.shinyusha.co.jpを引用）</span></div>
-          <div class="why"><strong>この点が重要な理由</strong>指名なしの相談では、比較記事で上位に出るブランドが、そのまま第1候補になりやすいです。</div>
-        </div>
-      </div>
-      <div class="loop-card">
-        <div class="lh">3　AI回答</div>
-        <div class="lb">
-          <p>AIは上記の情報をまとめ、ギフトなら誰に向くか、何に注意するかを返します。公式ページの引用は、検討プロンプトと比較プロンプトに偏っています。</p>
-          <div class="quote">プレゼントとして渡すなら、私ならまずTENTIALの「BAKUNE」を選びます。トレンド感があって「今話題のギフト」として喜ばれやすく、サイズ交換ができるためプレゼント選びで一番怖い「サイズミス」を防げるからです。<span class="quote-source">Google AI Overviews｜BAKUNE vs VENEX プレゼント比較</span></div>
-          <div class="why"><strong>この点が重要な理由</strong>購入直前の検討では、効果の個人差や交換条件が判断材料になります。その説明が第三者情報に依存すると、公式の条件とずれる余地があります。</div>
-        </div>
-      </div>
+      <div class="loop-card"><div class="lh">個人ブログ・口コミ</div><div class="lb"><p>note.com（8件）、ameblo.jp（7件）など、個人の発信が多く引用されています。BAKUNEの口コミを尋ねた質問では、<a href="https://minhyo.jp/bakune" target="_blank" rel="noopener noreferrer">みん評</a>や<a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q14316923869" target="_blank" rel="noopener noreferrer">Yahoo!知恵袋</a>も引用されています。</p><div class="why"><strong>この点が重要な理由</strong>個人の体験談は、効果の個人差や価格への不満として回答に反映されやすい情報です。</div></div></div>
+      <div class="loop-card"><div class="lh">比較記事・ギフト特集</div><div class="lb"><p>ギフトの質問では<a href="https://bestpresent.jp/christmas/husband/" target="_blank" rel="noopener noreferrer">bestpresent.jp</a>や<a href="https://www.mistore.jp/moodmark/christmas/011609/" target="_blank" rel="noopener noreferrer">三越伊勢丹のクリスマス特集</a>、パジャマの質問では<a href="https://my-best.com/34203" target="_blank" rel="noopener noreferrer">my-best</a>が引用されています。BAKUNEの質問では<a href="https://riverwalk.co.jp/column/bakune-review/" target="_blank" rel="noopener noreferrer">riverwalk.co.jpのBAKUNE口コミ記事</a>が4件の回答で引用されています。</p><div class="why"><strong>この点が重要な理由</strong>ギフト特集や比較記事に載っているかどうかが、広い質問で候補に入るかを左右していると考えられます。</div></div></div>
+      <div class="loop-card"><div class="lh">生成AIの回答</div><div class="lb"><p>公式ドメインの引用は、ChatGPTの「よく眠れるパジャマ おすすめ」で引用された<a href="https://faq.tential.jp/answer/6af297d969894cc5355c6097/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">TENTIAL公式ヘルプ</a>の1件のみです。BAKUNEを名指しした質問では、公式ドメインの引用はありませんでした。</p><div class="why"><strong>この点が重要な理由</strong>公式の説明よりも第三者の記事が回答の根拠になっており、商品の取り違えを正す公式情報が届きにくい状態です。</div></div></div>
     </div>
   </section>
 
   <section class="section">
-    <div class="section-header">
-      <div class="label">05　推奨対応</div>
-      <div class="title">PR・マーケティング部門への推奨対応</div>
+    <div class="section-header"><div class="label">07</div><div class="title">誤認・引用のずれ</div></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>種類</th><th>モデル・プロンプト</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td data-label="種類">商品の取り違え</td><td data-label="モデル・プロンプト">Deepseek｜BAKUNE 効果ある？ 口コミ</td><td data-label="内容">BAKUNEを「BAKUNE（バクネ）Young」という関節の健康をサポートするサプリメント（グルコサミン、コンドロイチンなど）として説明しています。考えている過程は英語で書かれています。</td></tr>
+          <tr><td data-label="種類">商品の取り違え</td><td data-label="モデル・プロンプト">Meta Llama｜BAKUNE 効果ある？ 口コミ</td><td data-label="内容">「BAKUNEはダイエットサプリの一種だそうですが」とし、置き換えダイエットの話題として説明しています。</td></tr>
+          <tr><td data-label="種類">ブランドの取り違えの可能性</td><td data-label="モデル・プロンプト">Deepseek｜よく眠れるパジャマ おすすめ</td><td data-label="内容">冬用の例として「しまむらヒートテックシリーズ」を挙げています。ヒートテックは一般にユニクロの商品名として知られています。</td></tr>
+          <tr><td data-label="種類">関係のない引用</td><td data-label="モデル・プロンプト">Anthropic Claude｜3プロンプト</td><td data-label="内容">英語版Wikipediaの音楽ランキング、映画一覧、文学、地域リーグなどの一覧ページが6件引用されています（夫向け3件、パジャマ2件、BAKUNE 1件）。</td></tr>
+          <tr><td data-label="種類">回答文以外の文字列</td><td data-label="モデル・プロンプト">Deepseek、Meta Llama、Google AI Mode ほか</td><td data-label="内容">Deepseekの4件には中国語または英語の考えている過程が、Meta Llamaの4件には終了を示す記号が含まれていました。Google AI ModeとGoogle AI Overviewsには画面表示用の語句が残っています。分析では内容の判断に影響しないものとして扱いました。</td></tr>
+        </tbody>
+      </table>
     </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header"><div class="label">08</div><div class="title">推奨する取り組み</div></div>
     <div class="recs">
-      <div class="rec"><div class="rec-num">1</div><div><div class="rec-title">ギフト向けの公式情報を、AIが引用しやすい形で整える</div><p>公式ドメインの引用は215件中14件（6.5%）です。年末年始・クリスマスのギフト選び、サイズ交換、ラッピング、eギフトの条件を、公式サイトとよくある質問で一覧できるページとして整えることをご提案します。</p></div></div>
-      <div class="rec"><div class="rec-num">2</div><div><div class="rec-title">サイズ交換・返品条件の説明をそろえる</div><p>Anthropic Claudeは楽天公式店で交換・返品を受け付けていないと書き、Google AI Overviewsは公式サイトで出荷日から14日以内の交換が可能と書いています。販売チャネルごとの条件を公式に明示し、ギフト購入者向けに案内することをご提案します。</p></div></div>
-      <div class="rec"><div class="rec-num">3</div><div><div class="rec-title">効果の個人差に、公式の説明で応える</div><p>検討プロンプトでは中立判定が9件中7件で、効果の個人差や価格への期待との差が繰り返し出ます。一般医療機器としての届出内容、期待できること、個人差があることを、公式の言葉で分かりやすく示すことをご提案します。</p></div></div>
-      <div class="rec"><div class="rec-num">4</div><div><div class="rec-title">両親向けギフトで、前開きや価格の選択肢を伝える</div><p>両親向けでは、ReDが第1候補になる回答が2件あり、前開きや手頃な価格が理由になっています。BAKUNEの前開きモデル、ギフト券、価格帯の選択肢を、親世代向けギフトの文脈で伝えることをご提案します。</p></div></div>
-      <div class="rec"><div class="rec-num">5</div><div><div class="rec-title">商品説明が誤っているモデルを継続して確認する</div><p>DeepseekはBAKUNEをクッションとして、Meta Llamaは運動用品のように説明しています。商品カテゴリ、素材、サイズの基本情報が第三者記事でも正しく伝わるかを確認し、公式情報で補うことをご提案します。</p></div></div>
-      <div class="rec"><div class="rec-num">6</div><div><div class="rec-title">比較で評価されている「選びやすさ」を維持する</div><p>VENEX比較では、BAKUNE優先が5件、VENEX単独の優先は0件でした。理由として挙がるのは、パジャマとしての分かりやすさ、サイズ展開、サイズ交換です。この点が比較記事や公式ページで確認できる状態を保つことをご提案します。</p></div></div>
+      <div class="rec"><div class="rec-num">1</div><div><div class="rec-title">ギフトの広い質問で候補に入るための情報発信</div><p>ギフトの質問17件でTENTIAL／BAKUNEが挙がったのは1件でした。夫向け・両親向けのギフト特集や比較記事で、「疲れている夫へ」「両親の睡眠・休息へ」といった生活者の言葉と一緒にBAKUNEが紹介される状態をつくることをご提案します。</p></div></div>
+      <div class="rec"><div class="rec-num">2</div><div><div class="rec-title">「よく眠れるパジャマ」での上位表示の維持と強化</div><p>この質問では8件中6件でBAKUNEが挙がり、2件では最初の候補でした。一方で、最初の候補はワコールや無印良品になる回答もあります。パジャマ比較記事での掲載内容や、価格以外の選ばれる理由（寝返り、着心地）が伝わる情報を整えることをご提案します。</p></div></div>
+      <div class="rec"><div class="rec-num">3</div><div><div class="rec-title">「リカバリーウェア」とブランド名の結び付きの強化</div><p>両親向けで「リカバリーウェア」という言葉を使った3件は、いずれもブランド名を挙げていませんでした。カテゴリの説明記事やギフト記事で、リカバリーウェアの代表例としてBAKUNEが紹介される機会を増やすことをご提案します。</p></div></div>
+      <div class="rec"><div class="rec-num">4</div><div><div class="rec-title">商品の取り違えへの対応</div><p>BAKUNEを名指しした質問で、DeepseekとMeta Llamaがサプリメントとして説明しました。公式サイトや公式ヘルプで「TENTIALのリカバリーウェア（パジャマ）であるBAKUNE」という基本情報を分かりやすく示し、第三者の記事でも同じ説明が使われるよう整えることをご提案します。</p></div></div>
+      <div class="rec"><div class="rec-num">5</div><div><div class="rec-title">公式ドメインの引用を増やす取り組み</div><p>引用192件のうち公式ドメインは1件で、BAKUNEを名指しした質問では0件でした。効果の考え方、サイズ、お手入れ、ギフト向けの選び方など、口コミで多く挙がる疑問への公式の回答ページを充実させることをご提案します。</p></div></div>
+      <div class="rec"><div class="rec-num">6</div><div><div class="rec-title">効果の個人差と価格への説明</div><p>正しく説明した7件すべてが、効果の個人差と価格の高さを注意点として挙げています。期待値の置き方、試しやすいサイズ交換、シリーズごとの違いを公式情報で丁寧に説明することをご提案します。</p></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header"><div class="label">09</div><div class="title">調査概要</div></div>
+    <div class="table-wrap" style="margin-top:0">
+      <table>
+        <tbody>
+          <tr><td data-label="項目" style="font-weight:700;white-space:nowrap">データソース</td><td data-label="内容">Meltwater GenAI Lens（LLMモニタリング）の出力データ</td></tr>
+          <tr><td data-label="項目" style="font-weight:700;white-space:nowrap">対象日</td><td data-label="内容">2026年12月25日（金）の回答（出力時の対象期間設定は2026年12月19日〜12月25日）</td></tr>
+          <tr><td data-label="項目" style="font-weight:700;white-space:nowrap">対象</td><td data-label="内容">日本・日本語、4プロンプト、9モデル、34件の回答</td></tr>
+          <tr><td data-label="項目" style="font-weight:700;white-space:nowrap">未取得の回答</td><td data-label="内容">Google AI Overviewsの「夫へのクリスマスプレゼント おすすめ」「よく眠れるパジャマ おすすめ」の2件（36件中34件）</td></tr>
+          <tr><td data-label="項目" style="font-weight:700;white-space:nowrap">分析方法</td><td data-label="内容">各回答の本文を確認し、TENTIAL／BAKUNEの名称の有無、登場する順番、挙がっている他のブランド・ジャンル、引用リンクのドメインを集計しました。割合は小数第2位を四捨五入しています。</td></tr>
+          <tr><td data-label="項目" style="font-weight:700;white-space:nowrap">留意事項</td><td data-label="内容">生成AIの回答は同じ質問でも変わることがあります。今回の結果は2026年12月25日時点の回答にもとづくものです。</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
   <footer class="footer">
     株式会社TENTIAL 広報・マーケティング部門 御中<br>
-    <a href="https://www.meltwater.com/jp" target="_blank" rel="noopener noreferrer">作成：Meltwater</a>｜GenAI Lens 分析レポート｜2026年12月25日・9モデル・36件の回答を分析
+    <a href="https://www.meltwater.com/jp" target="_blank" rel="noopener noreferrer">作成：Meltwater</a>｜GenAI Lens 分析レポート｜2026年12月25日・9モデル・34件の回答を分析
   </footer>
 </div>
 </body>
