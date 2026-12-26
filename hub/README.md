@@ -1,10 +1,10 @@
 # CA Japan dashboard hub
 
-One page for every live CA Japan dashboard, scoreboard, and playbook.
+One page for every live CA Japan Salesforce and Claude × Snowflake dashboard.
 
 Live URL after merge: https://jakeburrows.github.io/ca-japan/hub/
 
-The flagship Forecast Explorer is the Claude artifact linked from the catalog: https://claude.ai/artifact/8sRLgKjyMZ5NqNKTNGHiF5. The previous GitHub Pages forecast at https://jakeburrows.github.io/ca-japan/ remains published at the site root.
+The flagship Forecast Explorer is the Claude artifact linked from the catalog: https://claude.ai/artifact/GnmjczxwrRup632E8gsKhF. The previous GitHub Pages forecast at https://jakeburrows.github.io/ca-japan/ remains published at the site root.
 
 ## Add or update a link
 
