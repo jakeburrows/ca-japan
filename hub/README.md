@@ -4,7 +4,7 @@ One page for every live CA Japan dashboard, scoreboard, and playbook.
 
 Live URL after merge: https://jakeburrows.github.io/ca-japan/hub/
 
-The Q4 pipeline forecast stays at https://jakeburrows.github.io/ca-japan/. This hub does not replace that page.
+The flagship Forecast Explorer is the Claude artifact linked from the catalog: https://claude.ai/artifact/8sRLgKjyMZ5NqNKTNGHiF5. The previous GitHub Pages forecast at https://jakeburrows.github.io/ca-japan/ remains published at the site root.
 
 ## Add or update a link
 
