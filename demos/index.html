@@ -154,6 +154,15 @@
       stroke: var(--td);
       stroke-width: 2;
     }
+    .filter-block { display: grid; gap: 8px; }
+    .filter-label {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
     .pills {
       display: flex;
       flex-wrap: wrap;
@@ -319,6 +328,13 @@
       header, .toolbar, main, footer { padding-left: 16px; padding-right: 16px; }
       .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .card { min-height: 0; }
+      .toolbar {
+        position: static;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+      .toolbar-inner { gap: 10px; }
+      .pill { font-size: 12px; padding: 6px 10px; }
     }
   </style>
   <style>
@@ -339,6 +355,22 @@
       line-height: 1.35;
       overflow-wrap: anywhere;
     }
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .product-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--td);
+      background: var(--white);
+      border: 1px solid var(--t1);
+      border-radius: 999px;
+      padding: 2px 8px;
+      line-height: 1.35;
+    }
     .meta-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .meta-list span { font-size: 11px; color: var(--muted); background: var(--gray); border-radius: 999px; padding: 2px 8px; }
     .tabs-list { margin-top: 8px; font-size: 12px; color: var(--td); font-weight: 600; }
@@ -350,7 +382,7 @@
     <div class="wrap">
       <p class="eyebrow">Meltwater CA Japan</p>
       <h1>CA Japan MCP Demo Hub</h1>
-      <p class="lede">Every account-branded Meltwater MCP demo page (Media, Social, GenAI Lens) built for a #ca-jp booking, on one page. Search by company, industry, department, rep or tag.</p>
+      <p class="lede">Every account-branded Meltwater MCP demo page built for a #ca-jp booking, on one page. Search by company, industry, use case, department, rep or tag.</p>
       <div class="meta">
         <span id="owner">Jake Burrows · Managing Director</span>
         <span id="updated">Catalog dated 23 Dec 2026</span>
@@ -367,7 +399,14 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
         <input id="q" type="search" placeholder="Search by company, use case, industry, department, rep or tag" autocomplete="off">
       </label>
-      <div class="pills" id="pills" role="toolbar" aria-label="Filter by industry"></div>
+      <div class="filter-block">
+        <p class="filter-label" id="industry-label">Industry</p>
+        <div class="pills" id="pills" role="toolbar" aria-labelledby="industry-label"></div>
+      </div>
+      <div class="filter-block">
+        <p class="filter-label" id="usecase-label">Use Case / Product</p>
+        <div class="pills" id="use-pills" role="toolbar" aria-labelledby="usecase-label"></div>
+      </div>
       <p class="count" id="count"></p>
     </div>
   </div>
@@ -384,11 +423,12 @@
     (function () {
       const app = document.getElementById("app");
       const pillsEl = document.getElementById("pills");
+      const usePillsEl = document.getElementById("use-pills");
       const countEl = document.getElementById("count");
       const statsEl = document.getElementById("stats");
       const queryEl = document.getElementById("q");
       const updatedEl = document.getElementById("updated");
-      const state = { catalog: null, category: "all", query: "" };
+      const state = { catalog: null, category: "all", useCase: "all", query: "" };
 
       function escapeHtml(v) {
         return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -396,13 +436,18 @@
       function statusClass(s) { return s === "live" ? "live" : (s === "building" ? "building" : "queued"); }
       function norm(s) { return String(s || "").toLowerCase().normalize("NFKC"); }
 
-      function matches(item, cats) {
+      function matches(item, cats, useCats) {
         if (state.category !== "all" && item.category !== state.category) return false;
+        if (state.useCase !== "all" && (item.use_cases || []).indexOf(state.useCase) === -1) return false;
         const q = norm(state.query).trim();
         if (!q) return true;
         const cat = cats[item.category] || {};
+        const useLabels = (item.use_cases || []).map(function (id) {
+          const u = useCats[id] || {};
+          return [u.label, u.short, u.blurb].join(" ");
+        }).join(" ");
         const hay = norm([item.company, item.company_ja, item.title, item.description, item.use_case, item.industry, item.department, item.rep,
-          item.meeting_date, item.status, item.statusLabel, cat.label, (item.tags || []).join(" "), (item.tabs || []).join(" ")].join(" "));
+          item.meeting_date, item.status, item.statusLabel, cat.label, useLabels, (item.tags || []).join(" "), (item.tabs || []).join(" ")].join(" "));
         return q.split(/\s+/).every(function (t) { return hay.indexOf(t) !== -1; });
       }
 
@@ -422,7 +467,17 @@
         }).join("");
       }
 
-      function cardHtml(item) {
+      function renderUsePills(filters, demos) {
+        const used = (filters || []).filter(function (c) {
+          return demos.some(function (d) { return (d.use_cases || []).indexOf(c.id) !== -1; });
+        });
+        const items = [{ id: "all", label: "All" }].concat(used);
+        usePillsEl.innerHTML = items.map(function (c) {
+          return '<button type="button" class="pill" data-usecase="' + escapeHtml(c.id) + '" aria-pressed="' + (state.useCase === c.id ? "true" : "false") + '">' + escapeHtml(c.label) + "</button>";
+        }).join("");
+      }
+
+      function cardHtml(item, useCats) {
         const live = item.status === "live" && item.url;
         const action = live
           ? '<a class="btn primary" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">Open demo page</a>'
@@ -433,6 +488,10 @@
         const meta = [["Industry", item.industry], ["Department", item.department], ["Rep", item.rep], ["Meeting", item.meeting_date]]
           .filter(function (p) { return p[1]; })
           .map(function (p) { return "<span>" + escapeHtml(p[0]) + ": " + escapeHtml(p[1]) + "</span>"; }).join("");
+        const products = (item.use_cases || []).map(function (id) {
+          const u = useCats[id] || {};
+          return '<span class="product-tag">' + escapeHtml(u.short || u.label || id) + "</span>";
+        }).join("");
         return '<article class="card' + (live ? "" : " unavailable") + '">' +
           '<div class="card-top"><span class="badge ' + statusClass(item.status) + '"><i></i>' + escapeHtml(item.statusLabel || item.status) + "</span></div>" +
           logo +
@@ -440,6 +499,7 @@
           "<h3>" + escapeHtml(item.title || item.company) + "</h3>" +
           '<p class="card-desc">' + escapeHtml(item.description) + "</p>" +
           (item.use_case ? '<div class="use-case">' + escapeHtml(item.use_case) + "</div>" : "") +
+          (products ? '<div class="product-tags">' + products + "</div>" : "") +
           '<div class="meta-list">' + meta + "</div>" +
           ((item.tabs || []).length ? '<div class="tabs-list">Tabs: ' + escapeHtml(item.tabs.join(" · ")) + "</div>" : "") +
           '<div class="actions">' + action + "</div></article>";
@@ -449,8 +509,11 @@
         const c = state.catalog; if (!c) return;
         const categories = c.categories || []; const demos = c.demos || [];
         const cats = {}; categories.forEach(function (x) { cats[x.id] = x; });
+        const useFilters = c.use_case_filters || [];
+        const useCats = {}; useFilters.forEach(function (x) { useCats[x.id] = x; });
         renderPills(categories, demos);
-        const visible = demos.filter(function (d) { return matches(d, cats); })
+        renderUsePills(useFilters, demos);
+        const visible = demos.filter(function (d) { return matches(d, cats, useCats); })
           .sort(function (a, b) { return String(b.meeting_date || "").localeCompare(String(a.meeting_date || "")); });
         countEl.textContent = visible.length + " of " + demos.length + " shown";
         if (!visible.length) { app.className = "empty"; app.innerHTML = demos.length ? "No demo pages match that search." : "No demo pages yet."; return; }
@@ -459,7 +522,7 @@
           .filter(function (g) { return g.items.length; });
         app.className = "";
         app.innerHTML = groups.map(function (g) {
-          return '<section class="section"><h2>' + escapeHtml(g.cat.label) + '</h2><p class="blurb">' + escapeHtml(g.cat.blurb || "") + '</p><div class="grid">' + g.items.map(cardHtml).join("") + "</div></section>";
+          return '<section class="section"><h2>' + escapeHtml(g.cat.label) + '</h2><p class="blurb">' + escapeHtml(g.cat.blurb || "") + '</p><div class="grid">' + g.items.map(function (item) { return cardHtml(item, useCats); }).join("") + "</div></section>";
         }).join("");
       }
 
@@ -473,6 +536,10 @@
       pillsEl.addEventListener("click", function (e) {
         const b = e.target.closest("[data-category]"); if (!b) return;
         state.category = b.getAttribute("data-category"); render();
+      });
+      usePillsEl.addEventListener("click", function (e) {
+        const b = e.target.closest("[data-usecase]"); if (!b) return;
+        state.useCase = b.getAttribute("data-usecase"); render();
       });
       queryEl.addEventListener("input", function () { state.query = queryEl.value; render(); });
 
