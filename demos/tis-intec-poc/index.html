@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TISインテックグループ｜PoC設計に向けたメディア・SNS・業界インテリジェンス サンプル</title>
+<style>
+:root{--teal:#12b3c7;--teal-d:#027e9b;--teal-dd:#0e8999;--ink:#333;--ink2:#4c4948;--muted:#6b6b6b;--line:#d6d6d6;--bg:#f5f7f8;--rose:#c83a5f;--rose-l:#fbedf1;--teal-l:#e6f7f9;--amber:#f2b705;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Yu Gothic UI",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:15px}
+a{color:var(--teal-d)}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:16px}
+.logo{height:40px;width:auto}
+.brandname{font-weight:700;font-size:17px;color:var(--ink2);letter-spacing:.02em}
+.brandname small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.spacer{flex:1}
+.sample{border:1px solid var(--teal);color:var(--teal-d);font-size:12px;padding:2px 10px;border-radius:2px;font-weight:700}
+.pw{font-size:11px;color:var(--muted);text-align:right;line-height:1.3}
+.pw b{color:#1c7070;font-size:13px}
+.hero{background:linear-gradient(90deg,#027e9b 0%,#12b3c7 100%);color:#fff}
+.hero .in{max-width:1180px;margin:0 auto;padding:30px 22px 26px}
+.hero h1{margin:0 0 6px;font-size:28px;font-weight:700;letter-spacing:.01em}
+.hero p{margin:0;font-size:14px;opacity:.95}
+.hero .meta{margin-top:12px;display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+.hero .meta span{background:rgba(255,255,255,.16);padding:3px 10px;border-radius:2px}
+nav.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.tabs .in{max-width:1180px;margin:0 auto;display:flex;overflow-x:auto;padding:0 14px}
+.tabbtn{appearance:none;border:0;background:none;font:inherit;font-weight:700;color:var(--muted);padding:14px 18px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabbtn[aria-selected=true]{color:var(--teal-d);border-bottom-color:var(--teal)}
+main{max-width:1180px;margin:0 auto;padding:26px 22px 40px}
+.panel[hidden]{display:none}
+h2{font-size:21px;margin:0 0 4px;color:var(--ink2)}
+h3{font-size:16px;margin:0 0 10px;color:var(--ink2)}
+.lead{margin:0 0 18px;color:var(--muted);font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:18px 20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:4px;padding:14px 16px}
+.kpi .l{font-size:13px;color:var(--muted)}
+.kpi .v{font-size:32px;font-weight:800;color:var(--teal-d);line-height:1.2}
+.kpi .v small{font-size:14px;font-weight:600;margin-left:3px;color:var(--ink2)}
+.kpi .s{font-size:12px;color:var(--muted)}
+.take{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+.tk{background:#fff;border:1px solid var(--line);border-radius:4px;padding:20px;position:relative;overflow:hidden}
+.tk .n{font-size:44px;font-weight:800;color:var(--teal);line-height:1;opacity:.35;position:absolute;right:14px;top:10px}
+.tk h3{font-size:17px;line-height:1.5;margin:0 0 10px;padding-right:40px}
+.tk .big{font-size:34px;font-weight:800;color:var(--teal-d);line-height:1.1;margin:4px 0}
+.tk .big small{font-size:15px;color:var(--ink2);font-weight:600}
+.tk p{margin:6px 0 0;font-size:13.5px}
+.tk .nw{margin-top:10px;background:var(--teal-l);padding:8px 10px;font-size:13px;border-left:3px solid var(--teal)}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+.ph{padding:18px 20px;border-right:1px solid var(--line);position:relative}
+.ph:last-child{border-right:0}
+.ph .d{display:inline-block;background:var(--teal-d);color:#fff;font-weight:700;font-size:12px;padding:2px 10px;border-radius:2px;margin-bottom:8px}
+.ph h3{margin-bottom:6px}
+.ph ul{margin:0;padding-left:18px;font-size:13.5px}
+.crit{margin-top:8px;font-size:12.5px;color:var(--teal-d);font-weight:700}
+.info{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1px solid var(--teal-d);color:var(--teal-d);font-size:11px;cursor:pointer;background:#fff;margin-left:4px;vertical-align:middle;padding:0;font-family:inherit;line-height:1}
+.pop{position:absolute;z-index:50;max-width:340px;background:#fff;border:1px solid var(--teal-d);box-shadow:0 6px 20px rgba(0,0,0,.12);padding:10px 12px;font-size:12.5px;color:var(--ink);border-radius:3px;line-height:1.6}
+.pop[hidden]{display:none}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar .bl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px;gap:8px}
+.bar .bl b{font-weight:600}
+.bar .tr{background:#eef1f2;height:14px;border-radius:2px;overflow:hidden;display:flex}
+.bar .fl{height:100%;background:var(--teal)}
+.bar .fl.alt{background:var(--teal-d)}
+.bar .fl.rose{background:var(--rose)}
+.bar .fl.gray{background:#9aa5a8}
+.split{display:flex;height:34px;border-radius:3px;overflow:hidden;font-size:13px;color:#fff;font-weight:700}
+.split div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;margin-top:8px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px;border-radius:2px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 8px;border-bottom:1px solid #e6e9ea;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12.5px;color:var(--muted);font-weight:600;background:#fafbfb}
+td.up{color:var(--teal-d);font-weight:700}td.dn{color:var(--rose);font-weight:700}
+.chart{width:100%;height:auto;display:block}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ev{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.ev .thumb{aspect-ratio:16/9;background:#eef3f4;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ev .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ev .thumb.noimg{background:linear-gradient(135deg,#027e9b,#12b3c7);color:#fff;font-weight:700;font-size:14px;letter-spacing:.04em}
+.ev .bd{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ev .src{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.ev .tag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:2px;background:var(--teal-l);color:var(--teal-d)}
+.ev .tag.p{background:#eef1f2;color:var(--ink2)}
+.ev .tag.r{background:var(--rose-l);color:var(--rose)}
+.ev h4{margin:0;font-size:14.5px;line-height:1.5}
+.ev h4 a{color:var(--ink);text-decoration:none}
+.ev h4 a:hover{text-decoration:underline}
+.ev p{margin:0;font-size:12.5px;color:var(--muted)}
+.ev .go{margin-top:auto;font-size:12.5px;font-weight:700;text-decoration:none}
+.note{font-size:12.5px;color:var(--muted)}
+.callout{border-left:4px solid var(--rose);background:#fff;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--rose);border-radius:3px}
+.callout.t{border-left-color:var(--teal)}
+.jl{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.j{background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 14px;display:grid;grid-template-columns:64px 1fr;gap:12px}
+.j img{width:64px;height:64px;object-fit:cover;border-radius:3px;background:#eef3f4}
+.j .nm{font-weight:800;font-size:15px}
+.j .ol{font-size:12px;color:var(--muted)}
+.j ul{margin:4px 0 0;padding-left:16px;font-size:12.5px}
+.prompts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.prompt{background:#fff;border:1px dashed var(--teal-d);border-radius:4px;padding:12px 14px;font-size:13px}
+.prompt b{display:block;font-size:12px;color:var(--teal-d);margin-bottom:4px}
+footer{max-width:1180px;margin:0 auto;padding:10px 22px 40px;color:var(--muted);font-size:12.5px}
+footer h3{font-size:14px}
+footer ul{margin:4px 0 14px;padding-left:18px}
+.mt{margin-top:18px}.mb{margin-bottom:14px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+@media (max-width:900px){.g2,.g3,.g4,.kpis,.take,.cards,.prompts,.jl,.two{grid-template-columns:1fr}.plan{grid-template-columns:1fr}.ph{border-right:0;border-bottom:1px solid var(--line)}.hero h1{font-size:22px}.brandname small{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img class="logo" src="logo_tisi.svg" alt="TISI">
+  <div class="brandname">TISインテックグループ<small>TISI株式会社</small></div>
+  <div class="spacer"></div>
+  <span class="sample">サンプル</span>
+  <div class="pw">Powered by<br><b>Meltwater</b></div>
+</div></header>
+<section class="hero"><div class="in">
+  <h1>PoC設計に向けたメディア・SNS・業界インテリジェンス</h1>
+  <p>広報・コーポレートコミュニケーション部門向け ─ 自社発信と報道の切り分け、評判リスクの早期検知、競合を追う記者の把握まで</p>
+  <div class="meta"><span>対象期間：2026/09/30〜2026/12/29（90日間）</span><span>対象：日本語の言及</span><span>データ取得：2026/12/29</span></div>
+</div></section>
+<nav class="tabs" aria-label="タブ"><div class="in" role="tablist">
+  <button class="tabbtn" role="tab" data-tab="summary" aria-selected="true">サマリー</button>
+  <button class="tabbtn" role="tab" data-tab="media" aria-selected="false">メディア（自社発信 vs 報道）</button>
+  <button class="tabbtn" role="tab" data-tab="social" aria-selected="false">ソーシャル（ブランド・リスク）</button>
+  <button class="tabbtn" role="tab" data-tab="genai" aria-selected="false">GenAI Lens</button>
+  <button class="tabbtn" role="tab" data-tab="industry" aria-selected="false">業界・記者</button>
+</div></nav>
+<main>
+
+<!-- ============ SUMMARY ============ -->
+<section class="panel" id="summary" role="tabpanel">
+  <h2>PoCで確かめたい3つのこと</h2>
+  <p class="lead">過去90日間の日本語での言及をもとに、PoCの成功基準につながる論点を3つに絞りました。</p>
+  <div class="kpis">
+    <div class="kpi"><div class="l">総言及数（90日間）<button class="info" data-tip="Meltwaterのキーワード検索に一致した日本語の記事件数とSNS投稿数の合計です。対象期間は2026/09/30〜2026/12/29です。同名の他社（朝日インテックなど）や英語圏のノイズを除くため、ブランド名の表記を限定し、言語を日本語に絞っています。">ⓘ</button></div><div class="v">8,455<small>件</small></div><div class="s">ニュース 1,606件 ／ SNSなど 6,849件</div></div>
+    <div class="kpi"><div class="l">ニュースのうち報道（アーンド）<button class="info" data-tip="報道（アーンド）1,079件 ÷ ニュース全体 1,606件 ＝ 67.2%。自社発信は、Meltwaterがプレスリリースに分類した記事と、PR TIMES・共同通信PRワイヤー・アットプレス・DreamNewsの配信記事です（527件）。">ⓘ</button></div><div class="v">67.2<small>%</small></div><div class="s">報道 1,079件 ／ 自社発信 527件</div></div>
+    <div class="kpi"><div class="l">SNSでのブランドCM関連の比率<button class="info" data-tip="SNSなど（ニュース以外）6,849件のうち、「CM」「草彅」「吉村界人」「カナエッティ」「新しい地図」のいずれかを含む投稿 5,071件 ＝ 74.0%。">ⓘ</button></div><div class="v">74.0<small>%</small></div><div class="s">5,071件 ／ 6,849件</div></div>
+    <div class="kpi"><div class="l">ネガティブ比率<button class="info" data-tip="ネガティブ 81件 ÷ 判定済み 8,454件 ＝ 1.0%。分母はポジティブ1,346件＋ニュートラル7,027件＋ネガティブ81件で、判定なしの1件は除いています。">ⓘ</button></div><div class="v">1.0<small>%</small></div><div class="s">ポジティブ 15.9% ／ ニュートラル 83.1%</div></div>
+  </div>
+
+  <div class="take">
+    <div class="tk"><div class="n">1</div><h3>SNSの会話はブランドCMが中心で、事業テーマの会話はまだ小さい</h3>
+      <div class="big">74.0<small>% がCM関連</small></div>
+      <p>SNSなど6,849件のうち5,071件が新CM関連です。生成AI関連は173件（2.5%）、DX・クラウド関連は336件（4.9%）にとどまります。</p>
+      <div class="nw"><b>PoCで確かめること：</b>CM以外の事業テーマ（生成AI、決済、クラウド）の会話を切り出して追えるか。</div></div>
+    <div class="tk"><div class="n">2</div><h3>報道での「生成AI」の浸透は、自社発信より7.0ポイント低い</h3>
+      <div class="big">28.7<small>% → 21.7%</small></div>
+      <p>「生成AI・AIエージェント」に触れた比率は、自社発信527件中151件（28.7%）、報道1,079件中234件（21.7%）です。クラウド・モダナイゼーションも26.0%から18.7%へ下がります。</p>
+      <div class="nw"><b>PoCで確かめること：</b>発信したメッセージが報道でどれだけ再現されたか（キーメッセージ浸透率）を定点で測れるか。</div></div>
+    <div class="tk"><div class="n">3</div><h3>12月下旬、提供サービスへの不正アクセスが報道とSNSに広がった</h3>
+      <div class="big">12/25<small>・12/28 報道</small></div>
+      <p>12/25に「Dialog Play」への不正アクセス、12/28に東邦ガスのチャットボットで使うTISIのシステムへの不正アクセスが報じられました。ネガティブ判定は全体の1.0%と低いため、件数ではなく事案単位で早く捉える設計が要ります。</p>
+      <div class="nw"><b>PoCで確かめること：</b>こうした事案の初報から、報道・SNSへの広がりを時系列で追えるか。</div></div>
+  </div>
+
+  <h2 class="mt">90日間でご一緒すること（PoC案）</h2>
+  <p class="lead">各段階の終わりに、成功基準を満たしたかを一緒に確認します。</p>
+  <div class="plan">
+    <div class="ph"><span class="d">1〜30日目</span><h3>基準値づくり</h3><ul><li>ブランド検索条件の確定（同名他社・英語ノイズの除外）</li><li>自社発信と報道の切り分け、見出し・リード掲載の判定</li><li>競合セットの合意（NTTデータ、野村総合研究所、SCSK、BIPROGY、CTC など）</li></ul><div class="crit">成功基準：対象記事の抽出精度を双方で確認できること</div></div>
+    <div class="ph"><span class="d">31〜60日目</span><h3>メッセージ浸透と早期検知</h3><ul><li>キーメッセージ別の浸透率を週次で計測</li><li>報道のSNSでの反響（ソーシャルエコー）を比較</li><li>不正アクセスなどの事案を、初報から拡散まで追跡</li></ul><div class="crit">成功基準：浸透率と事案の広がりを、広報の報告資料にそのまま使える形で出せること</div></div>
+    <div class="ph"><span class="d">61〜90日目</span><h3>競合比較と記者開拓</h3><ul><li>競合との話題別シェア・オブ・ボイス比較</li><li>競合を継続的に取材する記者のリスト化</li><li>生成AIの回答での見え方の確認（GenAI Lens）</li></ul><div class="crit">成功基準：次の打ち手（狙う記者・テーマ）を決められること</div></div>
+  </div>
+
+  <h3 class="mt">週ごとの言及数（全体）<button class="info" data-tip="日本語の言及を週単位（月曜始まり）で集計しました。最初の週（9/28週）は9/30から、最後の週（12/28週）は12/29までの部分集計です。最大は10/26週の2,540件で、新CMの放映決定・開始の時期と重なります。">ⓘ</button></h3>
+  <div class="card"><svg class="chart" id="wkAll" viewBox="0 0 1100 260" role="img" aria-label="週ごとの言及数"></svg></div>
+</section>
+
+<!-- ============ MEDIA ============ -->
+<section class="panel" id="media" role="tabpanel" hidden>
+  <h2>メディア：自社発信（プレスリリース）と報道</h2>
+  <p class="lead">日本語のニュース記事1,606件を、自社発信と報道に分けて比べました。<button class="info" data-tip="自社発信＝Meltwaterがプレスリリースに分類した記事、またはPR TIMES・共同通信PRワイヤー・アットプレス・DreamNewsの配信記事（527件）。報道＝ニュース記事のうち自社発信以外（1,079件）。527＋1,079＝1,606件です。">ⓘ</button></p>
+  <div class="kpis">
+    <div class="kpi"><div class="l">ニュース記事</div><div class="v">1,606<small>件</small></div><div class="s">掲載媒体 204</div></div>
+    <div class="kpi"><div class="l">自社発信</div><div class="v">527<small>件</small></div><div class="s">ニュースの32.8%</div></div>
+    <div class="kpi"><div class="l">報道（アーンド）</div><div class="v">1,079<small>件</small></div><div class="s">ニュースの67.2% ／ 媒体 150</div></div>
+    <div class="kpi"><div class="l">SNSでの反響（ソーシャルエコー）<button class="info" data-tip="ニュース記事がX・Facebook・Reddit・Blueskyで共有された回数の合計です。ニュース全体で425回、うち自社発信119回、報道306回。">ⓘ</button></div><div class="v">425<small>回</small></div><div class="s">自社発信 119回 ／ 報道 306回</div></div>
+  </div>
+
+  <div class="two">
+    <div class="card"><h3>週ごとの記事数：自社発信と報道<button class="info" data-tip="ニュース記事を週単位で、自社発信と報道に分けて数えました。報道の最大は10/26週の183件、自社発信の最大は10/26週の75件です。12/28週は0件です。">ⓘ</button></h3><svg class="chart" id="wkMedia" viewBox="0 0 640 280" role="img" aria-label="週ごとの自社発信と報道"></svg>
+      <div class="legend"><span><i style="background:#027e9b"></i>報道（アーンド）</span><span><i style="background:#9adfe8"></i>自社発信（プレスリリース）</span></div></div>
+    <div class="card"><h3>掲載の目立ち度<button class="info" data-tip="見出し掲載＝見出しに「TISインテック」「TIS」「TISI」「インテック」「アグレックス」「PAYCIERGE」のいずれかを含む記事。リード掲載＝見出しには含まないが、書き出し（リード）に含む記事。本文での言及＝どちらにも含まない記事。">ⓘ</button></h3>
+      <div class="note mb">自社発信（527件）</div>
+      <div class="split mb"><div style="width:53.1%;background:#027e9b">見出し 53.1%</div><div style="width:12.5%;background:#12b3c7">12.5%</div><div style="width:34.3%;background:#9aa5a8">本文 34.3%</div></div>
+      <div class="note mb">報道（1,079件）</div>
+      <div class="split"><div style="width:50.1%;background:#027e9b">見出し 50.1%</div><div style="width:13.8%;background:#12b3c7">13.8%</div><div style="width:36.1%;background:#9aa5a8">本文 36.1%</div></div>
+      <div class="legend"><span><i style="background:#027e9b"></i>見出しに掲載</span><span><i style="background:#12b3c7"></i>リードに掲載</span><span><i style="background:#9aa5a8"></i>本文での言及</span></div>
+      <p class="note mt">見出しまたはリードに社名が出る記事は、自社発信65.7%（346件）、報道63.9%（690件）で、ほぼ同じ水準です。</p>
+    </div>
+  </div>
+
+  <div class="card mt"><h3>キーメッセージの浸透率：自社発信と報道の比較<button class="info" data-tip="各メッセージのキーワードを含む記事の比率です。自社発信は527件、報道は1,079件が分母です。1本の記事が複数のメッセージに数えられることがあります。キーワード例：生成AI・AIエージェント＝「生成AI」「AIエージェント」「LLM」、金融・決済＝「決済」「PAYCIERGE」「金融」「銀行」「証券」「トークン」。">ⓘ</button></h3>
+    <table><thead><tr><th>メッセージ</th><th>自社発信</th><th>報道</th><th>差（報道−自社発信）</th><th style="width:34%">浸透の比較</th></tr></thead><tbody id="msgTable"></tbody></table>
+    <p class="note mt">金融・決済はどちらも6割台で、報道にもよく届いています。生成AIとクラウド・モダナイゼーションは、報道での比率が自社発信より低く、ここが浸透の伸びしろです。セキュリティは報道のほうが高く、12月下旬の事案報道が影響している可能性があります。</p>
+  </div>
+
+  <div class="two mt">
+    <div class="card"><h3>報道でのソーシャルエコー</h3>
+      <div class="bars">
+        <div class="bar"><div class="bl"><b>自社発信</b><span>119回 ／ 1記事あたり 0.23回</span></div><div class="tr"><div class="fl alt" style="width:80%"></div></div></div>
+        <div class="bar"><div class="bl"><b>報道（アーンド）</b><span>306回 ／ 1記事あたり 0.28回</span></div><div class="tr"><div class="fl" style="width:100%"></div></div></div>
+      </div>
+      <p class="note mt">報道のほうが1記事あたりの共有がやや多く、第三者の記事がSNSに広がっています。なお、報道のリード掲載記事149件だけで119回の共有があり、書き出しで社名が示される記事が拡散されやすい傾向です。</p></div>
+    <div class="card"><h3>報道の掲載媒体（上位）<button class="info" data-tip="報道（自社発信を除く）の掲載媒体を記事数順に並べました。編集記事の媒体ランキングからは、ユーザー投稿型のnote（note.com）27件を除いています。noteの記事は総言及数には含めています。">ⓘ</button></h3>
+      <div class="bars" id="outletBars"></div>
+      <p class="note mt">転載・ポータル系の媒体が多く、独自取材の記事は日経、東洋経済、時事などが中心です。</p></div>
+  </div>
+
+  <h3 class="mt">記事の例（実際の記事へのリンク）</h3>
+  <div class="cards" id="mediaCards"></div>
+</section>
+
+<!-- ============ SOCIAL ============ -->
+<section class="panel" id="social" role="tabpanel" hidden>
+  <h2>ソーシャル：コーポレートブランドと評判リスク</h2>
+  <p class="lead">ニュース以外の日本語の言及6,849件（うちX 6,626件）を対象に、ブランドの語られ方と注意すべき兆候を整理しました。</p>
+  <div class="kpis">
+    <div class="kpi"><div class="l">SNSなどの言及</div><div class="v">6,849<small>件</small></div><div class="s">エンゲージメント 61,136</div></div>
+    <div class="kpi"><div class="l">ポジティブ比率<button class="info" data-tip="ポジティブ1,323件 ÷ 6,849件 ＝ 19.3%。SNSなどでは判定なしの投稿はありませんでした。">ⓘ</button></div><div class="v">19.3<small>%</small></div><div class="s">全体（15.9%）より高め</div></div>
+    <div class="kpi"><div class="l">ネガティブ件数<button class="info" data-tip="SNSなどのネガティブ判定は80件（1.2%）です。内容を確認したところ、自社キャラクター投稿の自動判定や、英語の「Tis」（〜である）を含む投稿など、企業への批判ではないものが多く含まれていました。">ⓘ</button></div><div class="v">80<small>件</small></div><div class="s">1.2%（判定の誤差に注意）</div></div>
+    <div class="kpi"><div class="l">不正アクセス・情報漏えいに触れた言及<button class="info" data-tip="ブランド検索条件に「不正アクセス」「情報漏」「Dialog Play」「流出」のいずれかを加えた日本語の言及は94件です。うちニュース55件、SNSなど39件。事案と関係のない記事も一部含みます。">ⓘ</button></div><div class="v">94<small>件</small></div><div class="s">ニュース 55件 ／ SNSなど 39件</div></div>
+  </div>
+
+  <div class="two">
+    <div class="card"><h3>評判テーマ（SNSなど）<button class="info" data-tip="SNSなどの言及6,849件のうち、各テーマのキーワードを含む投稿の比率です。テーマ同士は重なることがあります。">ⓘ</button></h3><div class="bars" id="socialTheme"></div></div>
+    <div class="card"><h3>会話カテゴリ別シェア・オブ・ボイス（全言及）<button class="info" data-tip="日本語の全言及8,455件について、8つの会話カテゴリのキーワードに一致した件数を数え、その合計13,588件に占める比率を示しました。1件が複数カテゴリに数えられることがあります。媒体の種類別ではなく、話題のカテゴリ別のシェアです。">ⓘ</button></h3><div class="bars" id="cepBars"></div></div>
+  </div>
+
+  <div class="card mt"><h3>週ごとのSNS言及とネガティブ判定<button class="info" data-tip="SNSなどの言及を週単位で集計し、ネガティブ判定の件数を重ねました。ネガティブは11/30週の21件が最大です。">ⓘ</button></h3><svg class="chart" id="wkSocial" viewBox="0 0 1100 260" role="img" aria-label="週ごとのSNS言及"></svg>
+    <div class="legend"><span><i style="background:#12b3c7"></i>SNSなどの言及</span><span><i style="background:#c83a5f"></i>ネガティブ判定</span></div></div>
+
+  <div class="two mt">
+    <div class="callout"><h3>注意して見たい論点</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13.5px">
+        <li><b>提供サービスへの不正アクセス：</b>12/25に「Dialog Play」への不正アクセスによる情報漏えいのお詫びが公表され、日本経済新聞などが報道しました。12/28には東邦ガスが、チャットボットで利用するTISIのシステムへの不正アクセスで顧客情報261件が流出したと発表し、共同通信・産経新聞などが報じました。</li>
+        <li><b>CMの放送エリア：</b>新CMについて「関東・関西・東海エリアは放送ないんですか？」といった残念がる声が公式アカウント宛てに届いています。</li>
+        <li><b>就活での見え方：</b>エンゲージメントの高いSNS投稿には、就活生向けの「SIer Tier表」など他社と並べて評価する投稿が多く、採用広報の観点で定点観測する価値があります。</li>
+      </ul></div>
+    <div class="callout t"><h3>早期検知の設計（PoCでの提案）</h3>
+      <ul style="margin:0;padding-left:18px;font-size:13.5px">
+        <li>ネガティブ判定だけに頼らず、「不正アクセス」「情報漏えい」「障害」などの事案キーワードと、報道機関の初報を組み合わせて検知します。</li>
+        <li>自社キャラクター投稿など、判定が実態と合わない投稿を除外するルールを最初の30日で整えます。</li>
+        <li>事案ごとに、初報の媒体、転載の広がり、SNSでの反応を1枚で追えるようにします。</li>
+      </ul></div>
+  </div>
+
+  <h3 class="mt">SNS投稿の例</h3>
+  <div class="cards" id="socialCards"></div>
+  <p class="note">個人のアカウントによる投稿は「一般ユーザー」と表記しています。</p>
+</section>
+
+<!-- ============ GENAI ============ -->
+<section class="panel" id="genai" role="tabpanel" hidden>
+  <h2>GenAI Lens：生成AIの回答での見え方</h2>
+  <p class="lead">生活者やビジネス担当者が生成AIに尋ねたとき、TISインテックグループと競合がどう紹介されるかを見るタブです。</p>
+  <div class="callout"><h3>データ未取得</h3>
+    <p style="margin:0;font-size:14px">今回のサンプルでは、GenAI Lensのプロンプトデータは取得していません。数値や回答例は掲載していません。PoCの61〜90日目に、下記のプロンプト案で計測することを想定しています。</p></div>
+  <h3 class="mt">計測プロンプト案（B2Bの情報収集を想定）</h3>
+  <div class="prompts">
+    <div class="prompt"><b>幅広い相談</b>システム開発を頼める大手IT企業 おすすめ</div>
+    <div class="prompt"><b>テーマ指定</b>金融機関のシステムに強いSIerは？</div>
+    <div class="prompt"><b>ブランド確認</b>TISインテックグループってどんな会社？</div>
+  </div>
+  <h3 class="mt">このタブで示す予定の内容</h3>
+  <div class="g3 grid">
+    <div class="card"><b>自社の登場率</b><p class="note">各プロンプトの回答で自社が紹介される割合</p></div>
+    <div class="card"><b>代わりに挙がる競合</b><p class="note">NTTデータ、野村総合研究所、SCSKなどとの比較</p></div>
+    <div class="card"><b>引用される情報源</b><p class="note">回答の根拠として引用されるサイトや記事</p></div>
+  </div>
+</section>
+
+<!-- ============ INDUSTRY ============ -->
+<section class="panel" id="industry" role="tabpanel" hidden>
+  <h2>業界：国内SIer・ITサービス業界の動き</h2>
+  <p class="lead">「SIer」「システムインテグレーター」「ITサービス」「システムインテグレーション」のいずれかを含む日本語の言及は、90日間で114,632件でした。<button class="info" data-tip="業界キーワードに一致した日本語の言及数です。TISインテックグループ以外の企業や個人の投稿も含む、業界全体の会話量です。">ⓘ</button></p>
+  <div class="two">
+    <div class="card"><h3>業界の話題<button class="info" data-tip="業界キーワードの言及114,632件のうち、各話題のキーワードを含む件数です。話題同士は重なります。どの話題も約2万件前後で、大きな偏りはありません。">ⓘ</button></h3><div class="bars" id="indBars"></div></div>
+    <div class="card"><h3>業界の週ごとの会話量</h3><svg class="chart" id="wkInd" viewBox="0 0 640 260" role="img" aria-label="業界の週ごとの会話量"></svg></div>
+  </div>
+
+  <h3 class="mt">競合との比較：IT専門メディアでの報道（自社発信・noteを除く）<button class="info" data-tip="ITmedia、日経、東洋経済、ASCII、クラウドWatch、ZDNET Japan、エンタープライズジン、インプレスなどのIT専門メディアの記事のうち、自社発信とnoteを除いた記事件数です。TISは「TISインテックグループ」「TIS株式会社」「TISI」で数えています。富士通・NECはSIer以外の事業の記事も含みます。">ⓘ</button></h3>
+  <div class="card"><div class="bars" id="rivalBars"></div>
+    <p class="note mt">同じ専門メディアでのTISの記事は122件で、CTC（127件）やSCSK（121件）とほぼ同じ水準です。NTTデータ（383件）とは差があります。</p></div>
+
+  <h3 class="mt">最近の業界ニュース</h3>
+  <div class="cards" id="indCards"></div>
+
+  <h2 class="mt">記者：競合を継続して取材している記者</h2>
+  <p class="lead">IT専門メディアの記事ページに記載された執筆者名を確認し、競合のSIer・ITサービス企業を取材している記者を挙げました。媒体のデータベースではなく、公開記事の署名にもとづく一覧です。</p>
+  <div class="jl" id="journos"></div>
+  <p class="note mt">PR記事（「PR／ITmedia」表記）は記者の取材記事ではないため、一覧から除いています。</p>
+
+  <h3 class="mt">Meltwater MCPで試せる質問例</h3>
+  <div class="prompts">
+    <div class="prompt"><b>メッセージ浸透</b>過去90日で、TISインテックグループの自社発信と報道それぞれで「生成AI」に触れた記事の比率を比べて</div>
+    <div class="prompt"><b>早期検知</b>先週、TISIの不正アクセスに触れた報道とSNS投稿を日付順に並べて</div>
+    <div class="prompt"><b>競合比較</b>NTTデータ、野村総合研究所、SCSK、TISの専門メディアでの記事件数を月ごとに比べて</div>
+  </div>
+</section>
+</main>
+<footer>
+  <h3>今後の注目点</h3>
+  <ul><li>12月下旬の不正アクセス事案について、続報と顧客企業側の発表がどう広がるか</li><li>新CM以降、生成AI・決済などの事業テーマが報道とSNSでどれだけ語られるか</li><li>競合各社のAI・モダナイゼーション関連の発表と、それを取材する記者の動き</li></ul>
+  <h3>調査方法と出典</h3>
+  <ul><li>データ：Meltwater（キーワード検索による集計と記事・投稿の抽出）。対象期間 2026/09/30〜2026/12/29、日本語の言及。</li><li>検索条件：「TISインテックグループ」「TIS株式会社」「株式会社インテック」「PAYCIERGE」、または「TIS」と事業関連語の組み合わせ。朝日インテックなどを除外。</li><li>記事・投稿のリンクは各掲載元のページです。リンク先が削除・変更されている場合があります。</li></ul>
+  <div>データ：Meltwater</div>
+</footer>
+<div class="pop" id="pop" hidden></div>
+<script>
+const tabs=[...document.querySelectorAll('.tabbtn')];
+function show(id){tabs.forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===id));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==id);drawAll();}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+const pop=document.getElementById('pop');
+document.addEventListener('click',e=>{const b=e.target.closest('.info');if(b){e.stopPropagation();pop.textContent=b.dataset.tip;pop.hidden=false;const r=b.getBoundingClientRect();let left=r.left+window.scrollX-10;left=Math.max(8,Math.min(left,window.scrollX+document.documentElement.clientWidth-pop.offsetWidth-8));pop.style.left=left+'px';pop.style.top=(r.bottom+window.scrollY+6)+'px';}else if(!e.target.closest('.pop')){pop.hidden=true;}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')pop.hidden=true;});
+
+const weeks=['9/28','10/5','10/12','10/19','10/26','11/2','11/9','11/16','11/23','11/30','12/7','12/14','12/21','12/28'];
+const all=[662,308,341,289,2540,1865,323,343,351,233,366,389,393,52];
+const earned=[31,30,41,22,183,103,88,112,104,40,132,103,90,0];
+const press=[19,20,28,28,75,39,38,55,52,18,59,60,36,0];
+const soc=[612,258,272,239,2282,1723,197,176,195,175,175,226,267,52];
+const socNeg=[0,1,1,0,1,5,16,1,1,21,15,16,2,0];
+const ind=[4969,7999,6238,10796,8194,8599,7269,10239,10486,12096,9561,9352,7698,1136];
+function line(svgId, series, opt){
+  const svg=document.getElementById(svgId); if(!svg||svg.closest('.panel').hidden) return;
+  const W=svg.viewBox.baseVal.width,H=svg.viewBox.baseVal.height,L=56,R=16,T=22,B=40;
+  const n=weeks.length, max=Math.max(...series.flatMap(s=>s.v)); const step=Math.pow(10,Math.floor(Math.log10(max))); const top=Math.ceil(max/(step/2))*(step/2);
+  const x=i=>L+(W-L-R)*(i+0.5)/n, y=v=>T+(H-T-B)*(1-v/top);
+  let h='';
+  for(let k=0;k<=4;k++){const v=top*k/4;h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e3e7e8"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="12" fill="#6b6b6b">'+Math.round(v).toLocaleString()+'</text>';}
+  weeks.forEach((w,i)=>{h+='<text x="'+x(i)+'" y="'+(H-16)+'" text-anchor="middle" font-size="12" fill="#6b6b6b">'+w+'</text>';});
+  const bw=(W-L-R)/n*0.62;
+  series.forEach((s,si)=>{
+    if(s.type==='bar'||s.type==='stack'){
+      s.v.forEach((v,i)=>{const base=(s.type==='stack'&&si>0)?series[0].v[i]:0;const y0=y(base),y1=y(base+v);h+='<rect x="'+(x(i)-bw/2)+'" y="'+y1+'" width="'+bw+'" height="'+Math.max(0,y0-y1)+'" fill="'+s.c+'"><title>'+weeks[i]+'週 '+s.name+' '+v.toLocaleString()+'件</title></rect>';});
+    } else {
+      h+='<polyline fill="none" stroke="'+s.c+'" stroke-width="2.5" points="'+s.v.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+      s.v.forEach((v,i)=>{h+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3.5" fill="#fff" stroke="'+s.c+'" stroke-width="2"><title>'+weeks[i]+'週 '+s.name+' '+v.toLocaleString()+'件</title></circle>';});
+    }
+  });
+  if(opt&&opt.peak){const i=opt.peak;const v=series[0].type==='stack'?series[0].v[i]+series[1].v[i]:series[0].v[i];h+='<text x="'+x(i)+'" y="'+(y(v)-8)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#027e9b">最大 '+v.toLocaleString()+'</text>';}
+  svg.innerHTML=h;
+}
+function drawAll(){
+  line('wkAll',[{v:all,c:'#12b3c7',type:'bar',name:'言及'}],{peak:4});
+  line('wkMedia',[{v:earned,c:'#027e9b',type:'stack',name:'報道'},{v:press,c:'#9adfe8',type:'stack',name:'自社発信'}],{peak:4});
+  line('wkSocial',[{v:soc,c:'#12b3c7',type:'bar',name:'SNSなど'},{v:socNeg,c:'#c83a5f',type:'line',name:'ネガティブ'}],{peak:4});
+  line('wkInd',[{v:ind,c:'#027e9b',type:'line',name:'業界'}],{peak:9});
+}
+function bars(id, rows, color){const el=document.getElementById(id);const m=Math.max(...rows.map(r=>r.p));el.innerHTML=rows.map(r=>'<div class="bar"><div class="bl"><b>'+r.n+'</b><span>'+r.t+'</span></div><div class="tr"><div class="fl '+(r.c||color||'')+'" style="width:'+(r.p/m*100)+'%"></div></div></div>').join('');}
+const msgs=[['金融・決済・トークン',363,68.9,711,65.9],['ブランドCM・社会課題',280,53.1,530,49.1],['DX・業務変革',241,45.7,447,41.4],['生成AI・AIエージェント',151,28.7,234,21.7],['クラウド・モダナイゼーション',137,26.0,202,18.7],['セキュリティ',107,20.3,259,24.0]];
+document.getElementById('msgTable').innerHTML=msgs.map(m=>{const d=(m[4]-m[2]).toFixed(1);return '<tr><td>'+m[0]+'</td><td>'+m[2].toFixed(1)+'%（'+m[1]+'件）</td><td>'+m[4].toFixed(1)+'%（'+m[3]+'件）</td><td class="'+(d<0?'dn':'up')+'">'+(d>0?'+':'')+d+'pt</td><td><div class="tr" style="background:#eef1f2;height:8px;margin-bottom:3px"><div style="height:100%;width:'+m[2]+'%;background:#9adfe8"></div></div><div class="tr" style="background:#eef1f2;height:8px"><div style="height:100%;width:'+m[4]+'%;background:#027e9b"></div></div></td></tr>';}).join('');
+bars('outletBars',[['keizai.biz',99],['BtoBプラットフォーム 業界チャネル',77],['exciteニュース',47],['産経新聞',47],['iza（産経デジタル）',46],['Infoseekニュース',45],['時事ドットコム',36],['東洋経済オンライン',35],['日本経済新聞',13]].map(o=>({n:o[0],p:o[1],t:o[1]+'件'})),'alt');
+bars('socialTheme',[['ブランドCM・タレント起用',5071,74.0],['採用・働き方',885,12.9],['金融・決済・PAYCIERGE',841,12.3],['業績・M&A・資本',647,9.4],['DX・業務変革・クラウド',336,4.9],['セキュリティ・システム障害',228,3.3],['生成AI・AIエージェント',173,2.5],['スポーツ・社会貢献・イベント',135,2.0]].map(o=>({n:o[0],p:o[2],t:o[1].toLocaleString()+'件（'+o[2].toFixed(1)+'%）'})));
+bars('cepBars',[['ブランドCM・タレント起用',5128,37.7],['業績・M&A・資本',2089,15.4],['金融・決済・PAYCIERGE',1940,14.3],['採用・働き方',1321,9.7],['DX・業務変革・クラウド',1132,8.3],['生成AI・AIエージェント',790,5.8],['セキュリティ・システム障害',611,4.5],['スポーツ・社会貢献・イベント',577,4.2]].map(o=>({n:o[0],p:o[2],t:o[1].toLocaleString()+'件（'+o[2].toFixed(1)+'%）'})),'alt');
+bars('indBars',[['セキュリティ・サイバー攻撃',23487],['クラウド・モダナイゼーション・レガシー',20308],['生成AI・AIエージェント',19976],['金融・決済',19792],['人材不足・採用',19701],['DX・業務改革',19214]].map(o=>({n:o[0],p:o[1],t:o[1].toLocaleString()+'件'})));
+bars('rivalBars',[['富士通',651],['NEC',594],['NTTデータ',383],['野村総合研究所',183],['伊藤忠テクノソリューションズ（CTC）',127],['TISインテックグループ',122,'rose'],['SCSK',121],['BIPROGY',92]].map(o=>({n:o[0],p:o[1],t:o[1].toLocaleString()+'件',c:o[2]||'alt'})));
+
+function card(c){const img=c.img?'<div class="thumb"><img src="'+c.img+'" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\');this.parentNode.textContent=\''+c.src+'\'"></div>':'<div class="thumb noimg">'+c.src+'</div>';
+ return '<article class="ev">'+img+'<div class="bd"><div class="src"><span>'+c.src+'　'+c.d+'</span><span class="tag '+(c.tc||'')+'">'+c.tag+'</span></div><h4><a href="'+c.u+'" target="_blank" rel="noopener">'+c.t+'</a></h4>'+(c.x?'<p>'+c.x+'</p>':'')+'<a class="go" href="'+c.u+'" target="_blank" rel="noopener">元の記事・投稿を開く ↗</a></div></article>';}
+const media=[
+ {src:'トラベルボイス（Yahoo!ニュース）',d:'2026/11/04',tag:'報道',t:'北海道中央バス、GPS連動の多言語AI音声ガイドを共同開発、訪日客のスマホで車窓の観光案内',u:'https://news.yahoo.co.jp/articles/2164c9774bfb3c53e78df3b5188c3685909627fb',img:'img/p15.jpg'},
+ {src:'STVニュース北海道（Yahoo!ニュース）',d:'2026/11/01',tag:'報道',t:'定期観光バスで“多言語”観光案内 生成AI使った「音声ガイド」を開発 北海道中央バスとTISI',u:'https://news.yahoo.co.jp/articles/c9c251e67199a6e01e3bbc59966dd54927a00ea3',img:'img/p13.jpg'},
+ {src:'NADA NEWS（Yahoo!ニュース）',d:'2026/10/16',tag:'報道',t:'3メガ銀、ステーブルコイン共同発行の実現性を確認と発表',u:'https://news.yahoo.co.jp/articles/7208760008795bda3d91dae8a4985ccd54bbb41b',img:'img/p12.jpg'},
+ {src:'NADA NEWS（Yahoo!ニュース）',d:'2026/11/02',tag:'報道',t:'TISIとCARDNET、社員食堂でステーブルコイン決済を実証',u:'https://news.yahoo.co.jp/articles/9e6be4ac65b8e5c45f799a124002225217329e34',img:'img/p14.jpg'},
+ {src:'PR TIMES',d:'2026/10/30',tag:'自社発信',tc:'p',t:'TISIと北海道中央バス、持続可能な観光サービスの実現に向け、AIを活用したモビリティ型音声ガイドを共同開発',u:'https://prtimes.jp/main/html/rd/p/000001993.000011650.html',img:'img/p18.jpg'},
+ {src:'ITmedia エンタープライズ',d:'2026/12/16',tag:'PR記事',tc:'p',t:'レガシー移行からAI時代のセキュリティまで TISIとAWSが築く次世代IT基盤',u:'https://www.itmedia.co.jp/enterprise/articles/2612/16/news001.html',img:'img/p6.jpg'},
+ {src:'日本経済新聞',d:'2026/12/28',tag:'事案の報道',tc:'r',t:'東邦ガス、チャットボットで個人情報流出 TISIに不正アクセスで',u:'https://www.nikkei.com/article/DGXZQOFD282H10Y6A221C2000000/'},
+ {src:'共同通信（Yahoo!ニュース）',d:'2026/12/28',tag:'事案の報道',tc:'r',t:'東邦ガス、顧客情報流出 不正アクセスで261件',u:'https://news.yahoo.co.jp/articles/7e64d77de0cebfd5b09c66d45b267c5312a7f96a'},
+ {src:'BtoBプラットフォーム 業界チャネル',d:'2026/12/25',tag:'自社発信',tc:'p',t:'当社サービス「Dialog Play」への不正アクセスによる情報漏えいのお詫びとお知らせ [TISI]',u:'https://b2b-ch.infomart.co.jp/news/detail.page?IMNEWS1=7149412'}
+];
+document.getElementById('mediaCards').innerHTML=media.map(card).join('');
+const social=[
+ {src:'新しい地図（X）',d:'2026/10/28',tag:'公式関連',t:'TISインテックグループの新CM 「その願い、ほっとけない。最適なAI」篇 放映決定',x:'エンゲージメント 5,652',u:'https://x.com/atarashiichizu/status/2115262596953915392'},
+ {src:'TISインテックグループ公式（X）',d:'2026/10/28',tag:'公式',t:'新CM放映決定 11月1日(日)より新CM放映がスタートします',x:'エンゲージメント 3,449',u:'https://x.com/tisintecgroup/status/2115264789597630732'},
+ {src:'TISインテックグループ公式（X）',d:'2026/11/02',tag:'公式',t:'新CM放映スタート 11月1日(日)より新CM放映がスタートしました',x:'エンゲージメント 2,783',u:'https://x.com/tisintecgroup/status/2117085965118489012'},
+ {src:'一般ユーザー（X）',d:'2026/12/16',tag:'就活での比較',t:'【永久保存版】SIer tier表',x:'エンゲージメント 1,892',u:'https://x.com/nqmjqe/status/2133023114825232791'},
+ {src:'一般ユーザー（X）',d:'2026/11/02',tag:'CMへの反応',tc:'r',t:'関東・関西・東海エリアは新CMの放送ないんですか？！ 残念・・・',x:'公式アカウントへの返信',u:'https://x.com/JinaJina24/status/2117131835612508635'},
+ {src:'一般ユーザー（X）',d:'2026/12/25',tag:'事案への言及',tc:'r',t:'NECやCTCに続いて、大手SIerのTISインテックグループが情報漏えい（引用投稿）',x:'山陽新聞の記事を引用',u:'https://x.com/icea2099/status/2136451431528099916'}
+];
+document.getElementById('socialCards').innerHTML=social.map(card).join('');
+const indc=[
+ {src:'ZDNET Japan（Yahoo!ニュース）',d:'2026/12/24',tag:'業界',t:'AI時代のSIerの役割と価値とは--日鉄ソリューションズ社長に聞いてみた',u:'https://news.yahoo.co.jp/articles/93e9a551e5fd2b7e857622fc879dddcb3fdb6565',img:'img/p17.jpg'},
+ {src:'ZDNET Japan（Yahoo!ニュース）',d:'2026/12/21',tag:'業界',t:'伝統的SIモデルへの挑戦--NEC子会社AIネイティブファクトリーが目指すシステム開発の「工場化」',u:'https://news.yahoo.co.jp/articles/0ceed903855bf4def2e22a3ec1eb89a499a20912',img:'img/p16.jpg'},
+ {src:'ITmedia エンタープライズ',d:'2026/12/23',tag:'競合：富士通',t:'富士通の「脱人月」宣言が示す未来 2027年に向けたIT調達の現実解は？',u:'https://www.itmedia.co.jp/enterprise/articles/2612/23/news039.html',img:'img/p9.jpg'},
+ {src:'ITmedia エンタープライズ',d:'2026/12/20',tag:'AIのPoC',t:'「AIツールを足しただけ」からどう脱却する？ PoC止まりを越えた企業の共通点',u:'https://www.itmedia.co.jp/enterprise/articles/2612/18/news006.html',img:'img/p7.jpg'},
+ {src:'TechTargetジャパン',d:'2026/12/24',tag:'基幹システム',t:'基幹システム刷新は2027年が山場？ 「100億円級」「完了未定」が相次ぐ現実',u:'https://techtarget.itmedia.co.jp/tt/article/2612/24/2000004345/',img:'img/p19.jpg'},
+ {src:'ITmedia NEWS',d:'2026/12/17',tag:'競合：CTC',tc:'r',t:'伊藤忠テクノソリューションズのクラウドサービスで認証情報漏えい 顧客システムに侵入試みた形跡も',u:'https://www.itmedia.co.jp/news/article/2612/17/2000004154/',img:'img/p20.jpg'}
+];
+document.getElementById('indCards').innerHTML=indc.map(card).join('');
+const js=[
+ {n:'荒岡瑛一郎',o:'ITmedia ビジネスオンライン',img:'img/p2.jpg',a:[['NEC「全員AIの部署」を外販へ、相談は「非常にたくさん」','https://www.itmedia.co.jp/business/articles/2612/15/news040.html'],['富士通CTO、国産CPU「モナカ」は「断トツでNo.1」と自信','https://www.itmedia.co.jp/business/articles/2612/09/news064.html'],['NEC「委託先のセキュリティ管理が課題」','https://www.itmedia.co.jp/business/articles/2612/10/news045.html']]},
+ {n:'末岡洋子',o:'ITmedia エンタープライズ',img:'img/p8.jpg',a:[['Cisco、AI DefenseにMythosを採用 共同顧客のNECに聞く','https://www.itmedia.co.jp/enterprise/articles/2612/22/news022.html'],['SAP、顧客担当のボーナスを「AIの利用率」で決める','https://www.itmedia.co.jp/enterprise/articles/2612/23/news016.html']]},
+ {n:'武田信晃',o:'ITmedia ビジネスオンライン',img:'img/p5.jpg',a:[['富士通社長「フィジカルAIこそ日本の勝ち筋」 NVIDIAと挑む“脳”の開発','https://www.itmedia.co.jp/business/articles/2612/27/news009.html']]},
+ {n:'河嶌太郎',o:'ITmedia ビジネスオンライン',img:'img/p4.jpg',a:[['NEC社長に聞く「フィジカルAI」の勝算','https://www.itmedia.co.jp/business/articles/2612/26/news007.html']]},
+ {n:'米倉志保',o:'ITmedia ビジネスオンライン',img:'img/p3.jpg',a:[['NEC、AIで働き方が“激変” 長田CHROが語る「人的資本経営」の現在地','https://www.itmedia.co.jp/business/articles/2612/17/news034.html']]},
+ {n:'田渕聖人',o:'＠IT',img:'img/p1.jpg',a:[['約3万2000台の端末に「3週間でパッチを当てろ」 CTCが情シスのお願い運用を捨てたワケ','https://atmarkit.itmedia.co.jp/ait/articles/2612/11/news006.html']]},
+ {n:'土肥正弘',o:'キーマンズネット',img:'img/p11.jpg',a:[['富士通、問い合わせ有人対応が75％減 AI日常利用の基礎となった「フジトラ」の5年間','https://kn.itmedia.co.jp/kn/article/2612/10/2000003867/']]},
+ {n:'坪田澪樹',o:'MONOist',img:'img/p10.jpg',a:[['富士通のフィジカルAI向けOSが始動','https://monoist.itmedia.co.jp/mn/articles/2612/18/news062.html']]},
+ {n:'梅林日奈子',o:'ITmedia NEWS',img:'img/p20.jpg',a:[['伊藤忠テクノソリューションズのクラウドサービスで認証情報漏えい','https://www.itmedia.co.jp/news/article/2612/17/2000004154/']]},
+ {n:'指田昌夫',o:'ITmedia エンタープライズ',img:'img/p7.jpg',a:[['「AIツールを足しただけ」からどう脱却する？ PoC止まりを越えた企業の共通点','https://www.itmedia.co.jp/enterprise/articles/2612/18/news006.html']]},
+ {n:'垣内郁栄',o:'TechTargetジャパン',img:'img/p19.jpg',a:[['基幹システム刷新は2027年が山場？ 「100億円級」「完了未定」が相次ぐ現実','https://techtarget.itmedia.co.jp/tt/article/2612/24/2000004345/']]}
+];
+document.getElementById('journos').innerHTML=js.map(j=>'<div class="j"><img src="'+j.img+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div><div class="nm">'+j.n+'</div><div class="ol">'+j.o+'</div><ul>'+j.a.map(a=>'<li><a href="'+a[1]+'" target="_blank" rel="noopener">'+a[0]+'</a></li>').join('')+'</ul></div></div>').join('');
+drawAll();
+</script>
+</body>
+</html>
