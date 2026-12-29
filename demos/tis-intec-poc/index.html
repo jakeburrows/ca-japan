@@ -126,6 +126,58 @@ footer ul{margin:4px 0 14px;padding-left:18px}
 .srcnote{font-size:12px;color:var(--muted);margin:-10px 0 14px}
 @media (max-width:900px){.sv{grid-template-columns:1fr;gap:8px}}
 @media (max-width:600px){.top .in{padding:12px 16px;gap:10px}.top .logo{height:32px}.top .brandname{display:none}.sample,.pw{white-space:nowrap}.hero .in{padding:22px 16px}main{padding:20px 16px 32px}}
+
+#genai{--font-jp:'Hiragino Kaku Gothic ProN','Hiragino Sans','BIZ UDPGothic','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;font-family:var(--font-jp);line-height:1.8;letter-spacing:.02em}
+#genai *{font-family:var(--font-jp);font-style:normal}
+#genai table{font-variant-numeric:tabular-nums}
+#genai .kpi .v{font-size:30px}
+#genai .card p,.ga-scope p{margin:6px 0;font-size:13.5px}
+.ga-qid{font-size:12.5px;color:var(--teal-d);font-weight:700}
+.ga-legend{margin-bottom:10px}
+.ga-brand{margin-top:12px;padding-top:8px;border-top:1px solid #e6e9ea}
+.ga-bh{display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.5;flex-wrap:wrap}
+.ga-brand .ga-track{margin-bottom:3px}
+.ga-track{height:7px;background:#eef1f2;border-radius:2px;overflow:hidden;margin-top:3px}
+.ga-track>div{height:100%}
+.ga-table th,.ga-table td{text-align:left;vertical-align:top;font-size:12.5px;line-height:1.6;padding:10px 8px}
+.ga-table tbody th{background:#fff;color:var(--ink2);font-size:13px;white-space:nowrap}
+.ga-mini{display:grid;grid-template-columns:minmax(70px,1fr) 32px 32px;gap:2px 4px;text-align:center}
+.ga-mini>span:nth-child(3n+1){text-align:left}
+.ga-mini>span:nth-child(-n+3){color:var(--muted);font-size:11px}
+#genai .ga-mini .ga-tis{font-weight:700;color:var(--teal-d)}
+.ga-miss{display:inline-block;background:#fbedf1;color:#a52d4e;padding:2px 8px;border-radius:2px}
+.ga-gap{margin-top:8px}
+.ga-sent{display:flex;height:34px;overflow:hidden;border-radius:2px;margin-top:10px}
+.ga-sent div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--ink)}
+.ga-q{line-height:1.7}
+.ga-q small{display:block;color:var(--muted);font-size:12px}
+.ga-tag{display:inline-block;background:var(--teal-l);color:var(--teal-d);font-size:11.5px;padding:0 6px;border-radius:2px;font-weight:500;margin-bottom:3px;white-space:normal}
+.ga-big{font-size:34px;font-weight:800;color:var(--teal-d)}
+.ga-big small{font-size:15px;color:var(--ink2);margin-left:3px}
+.ga-cite th:first-child{width:52%}
+.ga-links{display:flex;flex-direction:column;margin-top:3px;font-weight:400;font-size:12px}
+.ga-links a{overflow-wrap:anywhere}
+#genai details{margin-top:10px;font-size:12.5px}
+#genai summary{cursor:pointer;color:var(--teal-d);font-weight:700}
+#genai .ga-ul{list-style:none;margin:0;padding:0;font-size:13.5px}
+#genai .ga-ul li::before{content:"・"}
+@media(max-width:900px){
+ #genai .ga-table,#genai .ga-table tbody,#genai .ga-table tr,#genai .ga-table th,#genai .ga-table td{display:block;width:100%}
+ #genai .ga-table thead{display:none}
+ #genai .ga-table tr{border-bottom:2px solid #e6e9ea;padding:8px 0}
+ #genai .ga-table th,#genai .ga-table td{border:0;padding:4px 2px}
+ #genai .ga-table td::before{content:attr(data-label);display:block;color:var(--muted);font-size:11.5px}
+ #genai .ga-mini{grid-template-columns:minmax(100px,1fr) 60px 60px}
+}
+#genai .ga-models{table-layout:fixed}
+@media(min-width:901px){#genai .ga-models td:last-child{white-space:nowrap}}
+@media(max-width:900px){
+#genai .ga-table th,#genai .ga-table td,#genai .ga-table tbody th{white-space:normal;overflow-wrap:anywhere}
+#genai .ga-models{table-layout:auto}
+#genai .ga-models colgroup{display:none}
+#genai .ga-links{min-width:0;max-width:100%}
+#genai .grid,#genai .card{min-width:0;max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -182,7 +234,7 @@ footer ul{margin:4px 0 14px;padding-left:18px}
   <div class="plan">
     <div class="ph"><span class="d">1〜30日目</span><h3>パイロットの立ち上げ</h3><ul><li>パイロット1〜2社の選定と、会社ごとの環境・権限の設定</li><li>各社の検索条件、競合、レポート様式の合意</li><li>各社向け初回レポートの作成</li></ul><div class="crit">成功基準：合意した期間内に、各社へ初回レポートを届けられること</div></div>
     <div class="ph"><span class="d">31〜60日目</span><h3>定期レポートとアラートの試行</h3><ul><li>貴社内レビューとパイロット先の確認を経た定期レポートの納品</li><li>会社ごとのアラート条件と連絡体制の試行</li><li>制作・確認にかかる工数の記録</li></ul><div class="crit">成功基準：レポートの品質、修正回数、アラートの速さが合意した水準を満たすこと</div></div>
-    <div class="ph"><span class="d">61〜90日目</span><h3>サービスメニューの検討</h3><ul><li>業界動向と記者リストの提供</li><li>生成AIの回答での見え方の診断（GenAI Lens）</li><li>パイロット先の評価をもとにした提供範囲の整理</li></ul><div class="crit">成功基準：継続提供の条件と、対象を広げる範囲を貴社とともに判断できること</div></div>
+    <div class="ph"><span class="d">61〜90日目</span><h3>サービスメニューの検討</h3><ul><li>業界動向と記者リストの提供</li><li>社名を指定しない質問での生成AI回答の診断（GenAI Lens）</li><li>パイロット先の評価をもとにした提供範囲の整理</li></ul><div class="crit">成功基準：継続提供の条件と、対象を広げる範囲を貴社とともに判断できること</div></div>
   </div>
 
 <div class="kpis sc">
@@ -286,21 +338,287 @@ footer ul{margin:4px 0 14px;padding-left:18px}
   <h2>GenAI Lens：お客様向け生成AI回答の診断サービス</h2>
   <p class="lead">TISインテックグループを例に、生成AIの回答でお客様ブランドがどのように紹介されるかを診断するサービスのご提案です。</p>
   <aside class="service" aria-label="お客様に届けられるもの"><h3>お客様に届けられるもの：生成AIの回答におけるブランド診断</h3><div class="sv"><div><b>単発の診断レポート</b><span>お客様ブランドの登場率、代わりに挙がる競合、引用元をまとめ、貴社名義でご提供します。</span></div><div><b>お客様ごとの質問設計</b><span>お客様の業界や、その見込み客が尋ねる内容に合わせて質問を設計します。</span></div><div><b>継続的な定点診断</b><span>同じ質問で定期的に計測し、引用元の変化とともに、発信内容の改善案をご報告します。</span></div></div><p class="proof">以下は、TISインテックグループ自身のデータを用いた提供内容の見本です。</p></aside>
-  <!-- GENAI-DATA-SLOT: populate from /workspace/tis-poc-5tab/genai/tis-genai-lens-baseline.json -->
-  <div id="genaiDataSlot" class="callout t"><h3>データ未取得</h3>
-    <p style="margin:0;font-size:14px">TISインテックグループを見本としたGenAI Lensの計測結果は、この欄に掲載する予定です。数値や回答例はまだ掲載していません。</p></div>
-  <h3 class="mt">見本となる診断で使う質問の例（全12問）</h3>
-  <div class="prompts">
-    <div class="prompt"><b>幅広い相談</b>システム開発を頼むならどこの会社がいい？</div>
-    <div class="prompt"><b>テーマ指定</b>銀行のシステムに強いSIer おすすめ</div>
-    <div class="prompt"><b>ブランド確認</b>TISインテックグループってどんな会社？</div>
-  </div>
-  <h3 class="mt">診断レポートに掲載する予定の内容</h3>
-  <div class="g3 grid">
-    <div class="card"><b>自社の登場率</b><p class="note">各プロンプトの回答で自社が紹介される割合</p></div>
-    <div class="card"><b>代わりに挙がる競合</b><p class="note">NTTデータ、野村総合研究所、SCSKなどとの比較</p></div>
-    <div class="card"><b>引用される情報源</b><p class="note">回答の根拠として引用されるサイトや記事</p></div>
-  </div>
+  <div id="genaiDataSlot">
+<div class="callout t ga-scope"><h3>社名を指定した比較質問による診断結果</h3><p>2026年12月29日（火）に、日本向けの日本語の比較質問3問を9つの生成AIで計測しました。質問と生成AIの組み合わせは計27通りあり、収集できた回答は<strong>25件（n＝25）</strong>です。すべての質問にTISの社名が含まれているため、以下の数値は<strong>社名を出さずに質問した場合の露出ではありません</strong>。</p><p>Google Geminiからは、質問2「TISと野村総研とSCSK、どこに頼むのがいい？」と質問3「TISと富士通とNEC、生成AIならどこ？」の回答が取得できていません（欠測2件）。この2件は集計の分母から除いています。</p></div>
+<div class="kpis mt">
+<div class="kpi"><div class="l">TISへの言及<button type="button" class="info" aria-label="説明" data-tip="回答本文に社名またはその表記ゆれが含まれた回答を、1回答につき各社1回として数えています。引用リンク内の社名は数えていません。TISにはTISI、TISインテックグループなどの表記を含みます。欠測の2件は分母から除いています。">ⓘ</button></div><div class="v">25<small>件 ／ 25件</small></div><div class="s">100.0%（社名を指定した比較質問）</div></div>
+<div class="kpi"><div class="l">用途別のTISの推奨<button type="button" class="info" aria-label="説明" data-tip="回答本文を1件ずつ確認し、特定の用途や条件に対して、その会社が向いている、または候補になると明示した回答を数えています。例として「決済・キャッシュレス関連」の開発を重視する場合にTISを挙げる回答です。特徴の説明のみで、どの場合に選ぶかを示していない回答は含めていません。就職・転職先としての推奨も含みます。複数社を同じ回答で数える場合があります。欠測の2件は分母から除いています。">ⓘ</button></div><div class="v">23<small>件 ／ 25件</small></div><div class="s">92.0%（条件付きの推奨を含む）</div></div>
+<div class="kpi"><div class="l">中立と判定された回答<button type="button" class="info" aria-label="説明" data-tip="Meltwater GenAI Lensが回答全体に付けた自動判定です。ポジティブ1件、中立24件、ネガティブ0件で、判定済みは25件中25件です。各社ごとの評価ではなく、回答全体に対する判定のため、お客様へお届けする前に本文を確認することが有効と考えます。">ⓘ</button></div><div class="v">24<small>件 ／ 25件</small></div><div class="s">96.0% ／ ポジティブ 1件 ／ ネガティブ 0件</div></div>
+<div class="kpi"><div class="l">2026年12月の不正アクセスへの言及<button type="button" class="info" aria-label="説明" data-tip="25件の回答本文と引用リンクを、「不正アクセス」「情報漏えい」「流出」「Dialog」「東邦ガス」などの語句で確認しました。12月25日と12月28日に報じられた事案への言及は、収集した25件では確認されていません。今回の質問は社名を指定した比較質問で、セキュリティ事案を直接尋ねる質問ではありません。">ⓘ</button></div><div class="v">0<small>件 ／ 25件</small></div><div class="s">回答本文と引用リンクを確認</div></div>
+</div>
+<h3 class="mt">質問別の言及率と推奨率<button type="button" class="info" aria-label="説明" data-tip="各社の比率は、その質問で収集できた回答数を分母としています。原則として、質問に含まれる企業を表示しています。">ⓘ</button></h3>
+<div class="legend ga-legend"><span><i style="background:#9adfe8"></i>言及</span><span><i style="background:#027e9b"></i>用途別の推奨</span></div>
+<div class="grid g3 mt">
+<div class="card"><div class="ga-qid">質問1</div><h3>「TISとNTTデータ、システム開発ならどっち？」</h3><p class="note">回答 9件</p>
+<div class="ga-brand"><div class="ga-bh"><b>TIS</b><span>言及 9/9件（100.0%）</span></div><div class="ga-track"><div style="width:100.00%;background:#9adfe8"></div></div><div class="ga-bh"><span></span><span>推奨 9/9件（100.0%）</span></div><div class="ga-track"><div style="width:100.00%;background:#027e9b"></div></div></div>
+<div class="ga-brand"><div class="ga-bh"><b>NTTデータ</b><span>言及 9/9件（100.0%）</span></div><div class="ga-track"><div style="width:100.00%;background:#9adfe8"></div></div><div class="ga-bh"><span></span><span>推奨 9/9件（100.0%）</span></div><div class="ga-track"><div style="width:100.00%;background:#027e9b"></div></div></div>
+</div>
+<div class="card"><div class="ga-qid">質問2</div><h3>「TISと野村総研とSCSK、どこに頼むのがいい？」</h3><p class="note">回答 8件（Google Geminiの1件は欠測）</p>
+<div class="ga-brand"><div class="ga-bh"><b>TIS</b><span>言及 8/8件（100.0%）</span></div><div class="ga-track"><div style="width:100.00%;background:#9adfe8"></div></div><div class="ga-bh"><span></span><span>推奨 7/8件（87.5%）</span></div><div class="ga-track"><div style="width:87.50%;background:#027e9b"></div></div></div>
+<div class="ga-brand"><div class="ga-bh"><b>野村総研</b><span>言及 8/8件（100.0%）</span></div><div class="ga-track"><div style="width:100.00%;background:#9adfe8"></div></div><div class="ga-bh"><span></span><span>推奨 7/8件（87.5%）</span></div><div class="ga-track"><div style="width:87.50%;background:#027e9b"></div></div></div>
+<div class="ga-brand"><div class="ga-bh"><b>SCSK</b><span>言及 8/8件（100.0%）</span></div><div class="ga-track"><div style="width:100.00%;background:#9adfe8"></div></div><div class="ga-bh"><span></span><span>推奨 7/8件（87.5%）</span></div><div class="ga-track"><div style="width:87.50%;background:#027e9b"></div></div></div>
+</div>
+<div class="card"><div class="ga-qid">質問3</div><h3>「TISと富士通とNEC、生成AIならどこ？」</h3><p class="note">回答 8件（Google Geminiの1件は欠測）</p>
+<div class="ga-brand"><div class="ga-bh"><b>TIS</b><span>言及 8/8件（100.0%）</span></div><div class="ga-track"><div style="width:100.00%;background:#9adfe8"></div></div><div class="ga-bh"><span></span><span>推奨 7/8件（87.5%）</span></div><div class="ga-track"><div style="width:87.50%;background:#027e9b"></div></div></div>
+<div class="ga-brand"><div class="ga-bh"><b>富士通</b><span>言及 8/8件（100.0%）</span></div><div class="ga-track"><div style="width:100.00%;background:#9adfe8"></div></div><div class="ga-bh"><span></span><span>推奨 7/8件（87.5%）</span></div><div class="ga-track"><div style="width:87.50%;background:#027e9b"></div></div></div>
+<div class="ga-brand"><div class="ga-bh"><b>NEC</b><span>言及 8/8件（100.0%）</span></div><div class="ga-track"><div style="width:100.00%;background:#9adfe8"></div></div><div class="ga-bh"><span></span><span>推奨 7/8件（87.5%）</span></div><div class="ga-track"><div style="width:87.50%;background:#027e9b"></div></div></div>
+</div>
+</div>
+<p class="note mt">多くの回答は、用途に応じて各社を推奨しています。たとえばChatGPTは、全社的な生成AIによる変革では富士通を挙げ、TISは小規模に始めて複数のモデルを比較したい場合の候補として挙げています。質問2では、Google AI OverviewsがTISの推奨例の中で富士通にも一度触れています（1件、推奨には含めていません）。</p>
+<h3 class="mt">生成AI別の言及と推奨<button type="button" class="info" aria-label="説明" data-tip="各欄は、その生成AIの回答における各社の結果です。「○」は該当、「－」は該当なしを表します。集計列は、収集できた回答のうちTISに言及した件数と、TISを用途に応じて推奨した件数です。">ⓘ</button></h3>
+<div class="card"><table class="ga-table ga-models"><colgroup><col style="width:16%"><col style="width:23%"><col style="width:23%"><col style="width:23%"><col style="width:15%"></colgroup><thead><tr><th>生成AI</th>
+<th>質問1：TISとNTTデータ、システム開発ならどっち？</th>
+<th>質問2：TISと野村総研とSCSK、どこに頼むのがいい？</th>
+<th>質問3：TISと富士通とNEC、生成AIならどこ？</th>
+<th>TISの集計</th></tr></thead><tbody>
+<tr><th scope="row">ChatGPT</th>
+<td data-label="質問1">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>NTTデータ</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問2">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>野村総研</span><span>○</span><span>○</span>
+<span>SCSK</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問3">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>富士通</span><span>○</span><span>○</span>
+<span>NEC</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="TISの集計"><div>言及 3/3件</div><div>100.0%</div><div class="ga-gap">推奨 3/3件</div><div>100.0%</div></td></tr>
+<tr><th scope="row">Google Gemini</th>
+<td data-label="質問1">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>NTTデータ</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問2">
+<span class="ga-miss">データ未取得</span>
+</td>
+<td data-label="質問3">
+<span class="ga-miss">データ未取得</span>
+</td>
+<td data-label="TISの集計"><div>言及 1/1件</div><div>100.0%</div><div class="ga-gap">推奨 1/1件</div><div>100.0%</div></td></tr>
+<tr><th scope="row">Google AI Mode</th>
+<td data-label="質問1">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>NTTデータ</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問2">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>野村総研</span><span>○</span><span>○</span>
+<span>SCSK</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問3">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>富士通</span><span>○</span><span>○</span>
+<span>NEC</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="TISの集計"><div>言及 3/3件</div><div>100.0%</div><div class="ga-gap">推奨 3/3件</div><div>100.0%</div></td></tr>
+<tr><th scope="row">Google AI Overviews</th>
+<td data-label="質問1">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>NTTデータ</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問2">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>野村総研</span><span>○</span><span>○</span>
+<span>SCSK</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問3">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>富士通</span><span>○</span><span>○</span>
+<span>NEC</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="TISの集計"><div>言及 3/3件</div><div>100.0%</div><div class="ga-gap">推奨 3/3件</div><div>100.0%</div></td></tr>
+<tr><th scope="row">Perplexity</th>
+<td data-label="質問1">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>NTTデータ</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問2">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>野村総研</span><span>○</span><span>○</span>
+<span>SCSK</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問3">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>富士通</span><span>○</span><span>○</span>
+<span>NEC</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="TISの集計"><div>言及 3/3件</div><div>100.0%</div><div class="ga-gap">推奨 3/3件</div><div>100.0%</div></td></tr>
+<tr><th scope="row">Claude</th>
+<td data-label="質問1">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>NTTデータ</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問2">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>野村総研</span><span>○</span><span>○</span>
+<span>SCSK</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問3">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>富士通</span><span>○</span><span>○</span>
+<span>NEC</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="TISの集計"><div>言及 3/3件</div><div>100.0%</div><div class="ga-gap">推奨 3/3件</div><div>100.0%</div></td></tr>
+<tr><th scope="row">DeepSeek</th>
+<td data-label="質問1">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>NTTデータ</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問2">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>野村総研</span><span>○</span><span>○</span>
+<span>SCSK</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問3">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>富士通</span><span>○</span><span>○</span>
+<span>NEC</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="TISの集計"><div>言及 3/3件</div><div>100.0%</div><div class="ga-gap">推奨 3/3件</div><div>100.0%</div></td></tr>
+<tr><th scope="row">Meta Llama</th>
+<td data-label="質問1">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>NTTデータ</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問2">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>－</span>
+<span>野村総研</span><span>○</span><span>－</span>
+<span>SCSK</span><span>○</span><span>－</span>
+</div>
+</td>
+<td data-label="質問3">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>－</span>
+<span>富士通</span><span>○</span><span>－</span>
+<span>NEC</span><span>○</span><span>－</span>
+</div>
+</td>
+<td data-label="TISの集計"><div>言及 3/3件</div><div>100.0%</div><div class="ga-gap">推奨 1/3件</div><div>33.3%</div></td></tr>
+<tr><th scope="row">Grok</th>
+<td data-label="質問1">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>NTTデータ</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問2">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>野村総研</span><span>○</span><span>○</span>
+<span>SCSK</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="質問3">
+<div class="ga-mini"><span></span><span>言及</span><span>推奨</span>
+<span class="ga-tis">TIS</span><span>○</span><span>○</span>
+<span>富士通</span><span>○</span><span>○</span>
+<span>NEC</span><span>○</span><span>○</span>
+</div>
+</td>
+<td data-label="TISの集計"><div>言及 3/3件</div><div>100.0%</div><div class="ga-gap">推奨 3/3件</div><div>100.0%</div></td></tr>
+</tbody></table></div>
+<p class="note mt">Meta Llamaの質問2・質問3では、各社の特徴は紹介されていますが、特定の用途と会社を結び付けた推奨は確認されていません。</p>
+<div class="card mt"><h3>回答全体のセンチメント（自動判定）<button type="button" class="info" aria-label="説明" data-tip="Meltwater GenAI Lensが回答全体に付けた自動判定です。ポジティブ1件、中立24件、ネガティブ0件で、判定済みは25件中25件です。各社ごとの評価ではなく、回答全体に対する判定のため、お客様へお届けする前に本文を確認することが有効と考えます。">ⓘ</button></h3>
+<div class="ga-sent" role="img" aria-label="ポジティブ1件、中立24件、ネガティブ0件"><div style="width:4%;background:#027e9b"></div><div style="width:96%;background:#b8c2c4">中立 24件（96.0%）</div></div>
+<div class="legend"><span><i style="background:#027e9b"></i>ポジティブ 1件（4.0%）</span><span><i style="background:#b8c2c4"></i>中立 24件（96.0%）</span><span><i style="background:#c83a5f"></i>ネガティブ 0件（0.0%）</span></div>
+<p class="note mt">ポジティブと判定されたのは、Google AI Modeの質問2「TISと野村総研とSCSK、どこに頼むのがいい？」への回答です。ほかの24件は中立です。</p></div>
+<h3 class="mt">生成AIごとのTISの紹介内容<button type="button" class="info" aria-label="説明" data-tip="各生成AIの回答から、TISに関する短い記述を抜き出しました。内容は各生成AIの回答そのもので、事実関係を保証するものではありません。明確な弱点が示されていない生成AIについては、規模や技術面の比較表現、または該当なしの旨を記載しています。">ⓘ</button></h3>
+<div class="card"><table class="ga-table ga-frame"><thead><tr><th>生成AI</th><th>強みとして挙げられた内容</th><th>留意点・比較上の制約</th></tr></thead><tbody>
+<tr><th scope="row">Claude</th><td data-label="強み"><div class="ga-q">「強みはクレジットカードなど決済システム」<small>（Claude、質問1）</small></div></td><td data-label="留意点・比較上の制約">
+<span class="ga-tag">統合後の体制の注意点</span><div class="ga-q">「TISIは統合から間もないため、担当体制やサービスの変化を事前に確認することをおすすめします」<small>（Claude、質問1）</small></div>
+</td></tr>
+<tr><th scope="row">ChatGPT</th><td data-label="強み"><div class="ga-q">「柔軟な導入支援」<small>（ChatGPT、質問3）</small></div></td><td data-label="留意点・比較上の制約">
+明確な弱点の記述は確認されていません。
+</td></tr>
+<tr><th scope="row">DeepSeek</th><td data-label="強み"><div class="ga-q">「金融領域（銀行・証券・保険）に特に強く」<small>（DeepSeek、質問1）</small></div></td><td data-label="留意点・比較上の制約">
+<span class="ga-tag">懸念点</span><div class="ga-q">「超大型案件では柔軟性に課題が出る可能性」<small>（DeepSeek、質問2）</small></div>
+</td></tr>
+<tr><th scope="row">Google AI Mode</th><td data-label="強み"><div class="ga-q">「高負荷・高セキュリティが求められるシステム開発に定評があります」<small>（Google AI Mode、質問2）</small></div></td><td data-label="留意点・比較上の制約">
+<span class="ga-tag">技術面の説明</span><div class="ga-q">「特定の自社LLMを持たず」<small>（Google AI Mode、質問3）</small></div>
+</td></tr>
+<tr><th scope="row">Google AI Overviews</th><td data-label="強み"><div class="ga-q">「独立系SIerとしての動きやすさ」<small>（Google AI Overviews、質問1）</small></div></td><td data-label="留意点・比較上の制約">
+<span class="ga-tag">比較上の制約</span><div class="ga-q">「超国家プロジェクト級の幅広さではNTTデータ側に分があるケースもある」<small>（Google AI Overviews、質問1）</small></div>
+</td></tr>
+<tr><th scope="row">Google Gemini</th><td data-label="強み"><div class="ga-q">「特定のベンダーに縛られない自由な提案が可能です」<small>（Google Gemini、質問1）</small></div></td><td data-label="留意点・比較上の制約">
+<span class="ga-tag">規模の比較</span><div class="ga-q">「大手だがNTTデータよりはコンパクト」<small>（Google Gemini、質問1）</small></div>
+</td></tr>
+<tr><th scope="row">Meta Llama</th><td data-label="強み"><div class="ga-q">「幅広い業種へのシステム開発実績を持ち、柔軟な対応が可能です」<small>（Meta Llama、質問1）</small></div></td><td data-label="留意点・比較上の制約">
+<span class="ga-tag">確認をおすすめする記述</span><div class="ga-q">「TISはグループSRAの情報サービス企業として」<small>（Meta Llama、質問3）</small></div>
+</td></tr>
+<tr><th scope="row">Perplexity</th><td data-label="強み"><div class="ga-q">「金融・決済、産業、企業向け基幹システム」<small>（Perplexity、質問1）</small></div></td><td data-label="留意点・比較上の制約">
+<span class="ga-tag">規模の比較</span><div class="ga-q">「NTTデータより小さく、比較的機動的」<small>（Perplexity、質問1）</small></div>
+</td></tr>
+<tr><th scope="row">Grok</th><td data-label="強み"><div class="ga-q">「「決済のTIS」としてクレジットカード基幹システムなどで高いシェア」<small>（Grok、質問2）</small></div></td><td data-label="留意点・比較上の制約">
+<span class="ga-tag">技術面の説明</span><div class="ga-q">「自社で基盤LLMは開発せず」<small>（Grok、質問3）</small></div>
+</td></tr>
+</tbody></table>
+<p class="note mt">会社の来歴について確認が必要な記述もあります。DeepSeekの質問1には「TIS（旧・東洋情報システム）」という記述があります。また、ChatGPTやGoogle Geminiの質問1は就職先の比較、Perplexityの質問3は投資目線の内容も含んでいます。お客様向けの診断では、回答の正確さと、質問の意図に沿っているかも確認項目に加えることが有効と考えます。</p></div>
+<div class="grid g2 mt"><div class="card"><h3>2026年12月のセキュリティ事案に関する言及</h3><div class="ga-big">0<small>件 ／ 25件</small></div><p>収集した回答では、12月25日に公表されたDialog Playへの不正アクセスと、12月28日に東邦ガスが発表した事案への言及は確認されていません。</p><p>お客様のリスク対応を診断する場合は、事案そのものを尋ねる質問を別に加えることをご提案します。</p></div>
+<div class="card"><h3>公式情報と第三者情報の引用</h3><p>記録された引用は、96ドメインの計191件です。引用リンクがある回答は25件中16件でした。</p><p>TISの公式サイト（tisi.jp、tis.co.jp）は9件の回答で計13件引用され、ユーザー投稿型のnoteは8件の回答で計16件引用されています。残りの162件は、その他の企業サイト、報道、SNSなどです。</p><p>お客様向けのレポートでも、公式サイトと第三者の情報を分けて示すことが有効と考えます。</p></div></div>
+<h3 class="mt">引用された主なドメイン（noteを除く）<button type="button" class="info" aria-label="説明" data-tip="GenAI Lensの書き出しデータに記録された引用リンクを、ホスト名ごとに集計しています。先頭の「www.」は除き、それ以外のサブドメインは分けて数えています。計191件のうち、noteの16件は別枠にしています。引用リンクが記録されていない回答は9件です。割合は全引用191件を分母としています。各ドメインの下には、実際に引用されたページを最大2件表示しています。">ⓘ</button></h3>
+<div class="card"><table class="ga-table ga-cite"><thead><tr><th>ドメイン</th><th>引用数</th><th>全引用に占める割合</th><th>引用した回答</th></tr></thead><tbody>
+<tr><th scope="row">tisi.jp <span class="ga-tag">TIS公式サイト</span><div class="ga-links"><a href="https://www.tisi.jp/" target="_blank" rel="noopener">tisi.jp/</a><a href="https://www.tisi.jp/documents/jp/ir/finance/securities_report/report_2026_2.pdf" target="_blank" rel="noopener">tisi.jp/documents/jp/ir/finance/securities_report/report_2026_2.pdf</a></div></th><td data-label="引用数">11件<div class="ga-track"><div style="width:100.0%;background:#027e9b"></div></div></td><td data-label="全引用に占める割合">5.8%</td><td data-label="引用した回答">8件</td></tr>
+<tr><th scope="row">global.fujitsu <span class="ga-tag">富士通公式サイト</span><div class="ga-links"><a href="https://global.fujitsu/ja-JP/pr/news/2026/07/14-01" target="_blank" rel="noopener">global.fujitsu/ja-JP/pr/news/2026/07/14-01</a><a href="https://global.fujitsu/ja-jp/pr/news/2026/09/14-01?utm_source=openai" target="_blank" rel="noopener">global.fujitsu/ja-jp/pr/news/2026/09/14-01</a></div></th><td data-label="引用数">7件<div class="ga-track"><div style="width:63.6%;background:#027e9b"></div></div></td><td data-label="全引用に占める割合">3.7%</td><td data-label="引用した回答">4件</td></tr>
+<tr><th scope="row">cloud.watch.impress.co.jp <span class="ga-tag">IT専門メディア</span><div class="ga-links"><a href="https://cloud.watch.impress.co.jp/docs/news/2153698.html" target="_blank" rel="noopener">cloud.watch.impress.co.jp/docs/news/2153698.html</a><a href="https://cloud.watch.impress.co.jp/docs/news/2107333.html" target="_blank" rel="noopener">cloud.watch.impress.co.jp/docs/news/2107333.html</a></div></th><td data-label="引用数">7件<div class="ga-track"><div style="width:63.6%;background:#027e9b"></div></div></td><td data-label="全引用に占める割合">3.7%</td><td data-label="引用した回答">3件</td></tr>
+<tr><th scope="row">nikkei.com <span class="ga-tag">報道</span><div class="ga-links"><a href="https://www.nikkei.com/article/DGXZRST0580635Y5A021C2000000/" target="_blank" rel="noopener">nikkei.com/article/DGXZRST0580635Y5A021C2000000/</a><a href="https://www.nikkei.com/article/DGXZRSP705074_Q6A330C2000000/" target="_blank" rel="noopener">nikkei.com/article/DGXZRSP705074_Q6A330C2000000/</a></div></th><td data-label="引用数">6件<div class="ga-track"><div style="width:54.5%;background:#027e9b"></div></div></td><td data-label="全引用に占める割合">3.1%</td><td data-label="引用した回答">4件</td></tr>
+<tr><th scope="row">openwork.jp <span class="ga-tag">社員口コミ</span><div class="ga-links"><a href="https://www.openwork.jp/a0C1000000MW38t/compa/a0910000000G0km/" target="_blank" rel="noopener">openwork.jp/a0C1000000MW38t/compa/a0910000000G0km/</a><a href="https://www.openwork.jp/a0910000000Frwt/compa/a0910000000Fs09/" target="_blank" rel="noopener">openwork.jp/a0910000000Frwt/compa/a0910000000Fs09/</a></div></th><td data-label="引用数">6件<div class="ga-track"><div style="width:54.5%;background:#027e9b"></div></div></td><td data-label="全引用に占める割合">3.1%</td><td data-label="引用した回答">4件</td></tr>
+<tr><th scope="row">instagram.com <span class="ga-tag">SNS</span><div class="ga-links"><a href="https://www.instagram.com/reel/Dedai95vlzB/" target="_blank" rel="noopener">instagram.com/reel/Dedai95vlzB/</a><a href="https://www.instagram.com/reel/DbVx7xZyd-8/" target="_blank" rel="noopener">instagram.com/reel/DbVx7xZyd-8/</a></div></th><td data-label="引用数">6件<div class="ga-track"><div style="width:54.5%;background:#027e9b"></div></div></td><td data-label="全引用に占める割合">3.1%</td><td data-label="引用した回答">2件</td></tr>
+<tr><th scope="row">jpn.nec.com <span class="ga-tag">NEC公式サイト</span><div class="ga-links"><a href="https://jpn.nec.com/LLM/Inhouse_case1.html" target="_blank" rel="noopener">jpn.nec.com/LLM/Inhouse_case1.html</a><a href="https://jpn.nec.com/rd/tech_domain/analytics_ai.html" target="_blank" rel="noopener">jpn.nec.com/rd/tech_domain/analytics_ai.html</a></div></th><td data-label="引用数">6件<div class="ga-track"><div style="width:54.5%;background:#027e9b"></div></div></td><td data-label="全引用に占める割合">3.1%</td><td data-label="引用した回答">2件</td></tr>
+<tr><th scope="row">scsk.jp <span class="ga-tag">SCSK公式サイト</span><div class="ga-links"><a href="https://www.scsk.jp/ir/library/archives/pdf/scsk/20261102_presentation.pdf" target="_blank" rel="noopener">scsk.jp/ir/library/archives/pdf/scsk/20261102_presentation.pdf</a><a href="https://www.scsk.jp/ir/library/valuable/pdf/scsk/yuho202603_4Q.pdf" target="_blank" rel="noopener">scsk.jp/ir/library/valuable/pdf/scsk/yuho202603_4Q.pdf</a></div></th><td data-label="引用数">6件<div class="ga-track"><div style="width:54.5%;background:#027e9b"></div></div></td><td data-label="全引用に占める割合">3.1%</td><td data-label="引用した回答">2件</td></tr>
+<tr><th scope="row">tech-go.jp <span class="ga-tag">IT人材向け情報サイト</span><div class="ga-links"><a href="https://tech-go.jp/it-engineer/sier/company-list" target="_blank" rel="noopener">tech-go.jp/it-engineer/sier/company-list</a><a href="https://tech-go.jp/it-engineer/system-engineer/major-company" target="_blank" rel="noopener">tech-go.jp/it-engineer/system-engineer/major-company</a></div></th><td data-label="引用数">6件<div class="ga-track"><div style="width:54.5%;background:#027e9b"></div></div></td><td data-label="全引用に占める割合">3.1%</td><td data-label="引用した回答">2件</td></tr>
+</tbody></table><p class="note mt">引用数が6件以上のnote以外のドメインをすべて掲載しています。</p></div>
+<div class="card mt"><h3>別枠：ユーザー投稿型プラットフォームのnote</h3><table class="ga-table ga-cite"><thead><tr><th>ドメイン</th><th>引用数</th><th>全引用に占める割合</th><th>引用した回答</th></tr></thead><tbody>
+<tr><th scope="row">note.com <span class="ga-tag">ユーザー投稿型</span><div class="ga-links"><a href="https://note.com/company_scope/n/n2311d7f9e83e" target="_blank" rel="noopener">note.com/company_scope/n/n2311d7f9e83e</a><a href="https://note.com/magic_ssss0929/n/ne668c606f5f7" target="_blank" rel="noopener">note.com/magic_ssss0929/n/ne668c606f5f7</a></div></th><td data-label="引用数">16件</td><td data-label="全引用に占める割合">8.4%</td><td data-label="引用した回答">8件</td></tr>
+<tr><th scope="row">note.jp <span class="ga-tag">ユーザー投稿型</span></th><td data-label="引用数">0件</td><td data-label="全引用に占める割合">0.0%</td><td data-label="引用した回答">0件</td></tr>
+</tbody></table><p class="note mt">noteは、ほかの引用元とは分けて集計しています。note.comは、全ドメインの中で最も多く引用されていました。</p><details><summary>その他のTIS公式サイトの引用</summary><p>tis.co.jp：2件（1件の回答）</p><div class="ga-links"><a href="https://www.tis.co.jp/news/2026/tis_news/20260529_1.html" target="_blank" rel="noopener">tis.co.jp/news/2026/tis_news/20260529_1.html</a><a href="https://www.tis.co.jp/news/2026/tis_news/20260526_1.html" target="_blank" rel="noopener">tis.co.jp/news/2026/tis_news/20260526_1.html</a></div></details></div>
+<div class="card mt"><h3>お客様向け診断でお伝えする内容の例</h3><ul class="ga-ul"><li>金融・決済と、メーカーに依存しない導入支援に関する公式事例の継続的な発信</li><li>社名や組織構成など、生成AIごとの説明の相違点の確認</li><li>noteを含む第三者の投稿と、公式サイトの引用状況の定点確認</li></ul></div>
+<div class="callout t mt"><h3>PoCの次の段階：社名を指定しない質問での計測（61〜90日目）</h3><p>この形式の診断レポートは、貴社名義でお客様やグループ会社へ提供するサービスとして検討いただけます。次の段階として、PoCの61〜90日目に、パイロット先の見込み客が実際に尋ねるような、社名を含まない質問での計測をご提案します。お客様ブランドが自発的に挙がるか、代わりにどの競合が挙がるかを確認できます。</p><div class="prompts mt"><div class="prompt"><b>幅広い相談</b>システム開発を頼むならどこの会社がいい？</div><div class="prompt"><b>生成AIの相談</b>会社で生成AIを使いたい、どこに相談すればいい？</div><div class="prompt"><b>DXの相談</b>DXを手伝ってくれるIT企業 おすすめ</div></div></div>
+</div>
 </section>
 
 <!-- ============ INDUSTRY ============ -->
@@ -337,7 +655,7 @@ footer ul{margin:4px 0 14px;padding-left:18px}
   <h3>今後の注目点</h3>
   <ul><li>12月下旬の不正アクセス事案について、続報と顧客企業側の発表がどう広がるか</li><li>新CM以降、生成AI・決済などの事業テーマが報道とSNSでどれだけ語られるか</li><li>競合各社のAI・モダナイゼーション関連の発表と、それを取材する記者の動き</li></ul>
   <h3>調査方法と出典</h3>
-  <ul><li>サービスに関する記載：お客様・グループ会社向けのモニタリング、分析、レポーティングは、PoCで検討するご提案です。</li><li>TISインテックグループの事業：<a href="https://www.tis.co.jp/group/policy/dx/" target="_blank" rel="noopener">TISインテックグループのDX戦略</a></li><li>データ：Meltwater（キーワード検索による集計と記事・投稿の抽出）。対象期間 2026/09/30〜2026/12/29、日本語の言及。</li><li>検索条件：「TISインテックグループ」「TIS株式会社」「株式会社インテック」「PAYCIERGE」、または「TIS」と事業関連語の組み合わせ。朝日インテックなどを除外。</li><li>記事・投稿のリンクは各掲載元のページです。リンク先が削除・変更されている場合があります。</li></ul>
+  <ul><li>GenAI Lens：Meltwater GenAI Lens。2026年12月29日（火）、日本、日本語。社名を指定した比較質問3問に対する9つの生成AIの回答25件（予定27件のうち、Google Geminiの2件は未取得）。</li><li>サービスに関する記載：お客様・グループ会社向けのモニタリング、分析、レポーティングは、PoCで検討するご提案です。</li><li>TISインテックグループの事業：<a href="https://www.tis.co.jp/group/policy/dx/" target="_blank" rel="noopener">TISインテックグループのDX戦略</a></li><li>データ：Meltwater（キーワード検索による集計と記事・投稿の抽出）。対象期間 2026/09/30〜2026/12/29、日本語の言及。</li><li>検索条件：「TISインテックグループ」「TIS株式会社」「株式会社インテック」「PAYCIERGE」、または「TIS」と事業関連語の組み合わせ。朝日インテックなどを除外。</li><li>記事・投稿のリンクは各掲載元のページです。リンク先が削除・変更されている場合があります。</li></ul>
   <div>データ：Meltwater</div>
 </footer>
 <div class="pop" id="pop" hidden></div>
