@@ -159,6 +159,7 @@ svg text{font-family:"Noto Sans JP",sans-serif;fill:var(--muted)}
   <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" data-i="2">コラボ別：熱量の効率</button>
   <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" data-i="3">競合との会話文脈</button>
   <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" data-i="4">Q1の打ち手</button>
+  <button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false" data-i="5">業界：記者リスト</button>
 </div></nav>
 
 <main class="wrap">
@@ -276,6 +277,147 @@ svg text{font-family:"Noto Sans JP",sans-serif;fill:var(--muted)}
       <p class="why">新生活・春物キーワードの実測は未実施です。下のプロンプト2で測れます。</p></div>
   </div>
 </section>
+
+<!-- ===== POD12 JOURNALISTS SECTION: START (Industry tab) ===== -->
+<style>
+/* Pod 12 journalists section — scoped to #p5, reuses .card/.evid/.ev/.act/.tag/.insight */
+#p5 .jr-sum{display:flex;gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 0 22px}
+#p5 .jr-sum div{flex:1;padding:12px 16px;border-right:1px solid var(--line)}
+#p5 .jr-sum div:last-child{border-right:0}
+#p5 .jr-sum .l{font-size:12px;color:var(--muted)}
+#p5 .jr-sum .n{font-family:"Noto Serif JP",serif;font-weight:900;font-size:26px;line-height:1.3}
+#p5 .jr-sum .n small{font-size:12px;font-weight:500;color:var(--muted);margin-left:3px;font-family:"Noto Sans JP",sans-serif}
+#p5 .jr-grid{margin-bottom:8px}
+#p5 .jr{display:flex;flex-direction:column;gap:6px;min-width:0}
+#p5 .jr .who{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+#p5 .jr .nm{font-family:"Noto Serif JP",serif;font-weight:900;font-size:18px;line-height:1.4}
+#p5 .jr .nm small{font-family:"Noto Sans JP",sans-serif;font-weight:500;font-size:12px;color:var(--muted);margin-left:6px}
+#p5 .jr .dt{font-size:12px;color:var(--muted);white-space:nowrap}
+#p5 .jr .t{margin:0;line-height:1.65}
+#p5 .jr .beat{margin:0;font-size:12.5px;color:var(--muted)}
+#p5 .jr .rel{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px}
+#p5 .jr .rel b{color:var(--orange);font-weight:700;margin-right:4px}
+#p5 .jr-note{font-size:12.5px;color:var(--muted);margin:4px 0 6px}
+#p5 .jr-src{font-size:12px;color:var(--muted);margin:0 0 10px}
+#p5 .jr-pitch{margin-top:30px}
+#p5 .jr-pitch .lbl{font-size:12px;color:var(--muted);margin:0 0 12px}
+#p5 .jr-pitch .to{font-size:12px;color:var(--muted);margin:8px 0 0}
+@media (max-width:760px){
+  #p5 .jr-sum{flex-wrap:wrap}
+  #p5 .jr-sum div{flex:1 1 40%}
+}
+</style>
+<section class="panel" id="p5" role="tabpanel" aria-labelledby="t5" hidden>
+  <h2>今、御社とカテゴリを書いている<span style="white-space:nowrap">記者</span></h2>
+  <p class="sub">直近90日（2026/10/01〜12/30）に、ビームス自身またはセレクトショップ・アパレルのカテゴリ（ユナイテッドアローズ、SHIPS、ジャーナル スタンダードなど）について署名記事を書いた記者です。宣伝・企業PRの観点から、「誰に、どの切り口で届けるか」を考えるための一覧です。</p>
+
+  <div class="jr-sum" id="jr-sum"></div>
+
+  <!-- POD12-JOURNALISTS-DATA: START
+       記者データはこの配列だけで管理します。行を追加するときは、下の { ... } を1つコピーして
+       name / outlet / title / url / date / beat / relation / relationNote を書き換えてください。
+       relation は "direct"（御社を直接取材・掲載）または "category"（競合・カテゴリを取材）。
+       date は JST の YYYY/MM/DD。署名のない記事（WWD STAFF・編集部など）は入れないでください。 -->
+  <script>
+  window.POD12_JOURNALISTS = [
+    {
+      name: "木村 和花",
+      outlet: "WWDJAPAN",
+      title: "ビームスが新ブランド「マアイ」で30代女性開拓　27年春夏はサファリやワーク",
+      url: "https://www.wwdjapan.com/articles/2576120",
+      date: "2026/12/18",
+      beat: "ウィメンズのトレンド・ブランド戦略を取材。セレクトショップ分野も担当。",
+      relation: "direct",
+      relationNote: "新ウィメンズブランド「マアイ」と30代女性の開拓を報道"
+    },
+    {
+      name: "津布久 光平",
+      outlet: "WWDJAPAN",
+      title: "メンズリアルトレンド“セレクトショップ“編　ヘリテージを再編集し現れるミックススタイル",
+      url: "https://www.wwdjapan.com/articles/2568737",
+      date: "2026/12/11",
+      beat: "メンズのリアルトレンドとセレクトショップの売場提案を継続取材。",
+      relation: "direct",
+      relationNote: "ビームスの2027年春夏の提案を掲載（ジャーナル スタンダードも掲載）"
+    },
+    {
+      name: "田中敏惠（キミテラス）",
+      outlet: "アエラスタイルマガジン",
+      title: "50周年のビームス、アーカイブズで 次の50年を見据える【センスの因数分解】",
+      url: "https://asm.asahi.com/article/17054210",
+      date: "2026/11/17",
+      beat: "企業やブランドの背景にある「センス」を掘り下げる連載を執筆。",
+      relation: "direct",
+      relationNote: "創業50周年とビームスのアーカイブズ事業を取材"
+    },
+    {
+      name: "戸松 沙紀",
+      outlet: "WWDJAPAN",
+      title: "「ビームス」社員のデスクコスメと、お供にしている“あれこれ”",
+      url: "https://www.wwdjapan.com/articles/2543646",
+      date: "2026/11/16",
+      beat: "ビューティ領域で、企業で働く人の愛用品を紹介する企画を担当。",
+      relation: "direct",
+      relationNote: "ビームスのプレス担当者のデスクを取材"
+    },
+    {
+      name: "相神優波",
+      outlet: "繊研新聞",
+      title: "ビームスの新ウィメンズ「マアイ」、ディレクションを担う二人に聞く　上質さとカジュアルの両立で30代にリーチ",
+      url: "https://senken.co.jp/posts/beams-261023",
+      date: "2026/10/23",
+      beat: "アパレル業界紙のインタビュー記事で、新ブランドの狙いを取材。",
+      relation: "direct",
+      relationNote: "「マアイ」のディレクター陣にインタビュー"
+    }
+  ];
+  </script>
+  <!-- POD12-JOURNALISTS-DATA: END -->
+
+  <div class="evid jr-grid" id="jr-list"></div>
+  <p class="jr-note" id="jr-short"></p>
+  <p class="jr-src"><span aria-hidden="true">ⓘ</span> 無料公開情報から抽出（直近90日・署名記事のみ）。Meltwater Media Relationsでは連絡先・担当領域・過去記事まで一覧化できます。</p>
+
+  <div class="jr-pitch">
+    <h3 style="margin-top:0">ピッチ案・サンプル <span class="tag">サンプル</span></h3>
+    <p class="lbl">宣伝・企業PR向けに作成したサンプルです。実際の配信前に、各記者の直近記事と担当領域をご確認ください。</p>
+    <div class="act">
+      <div class="card"><h3>1. 創業50周年を「アーカイブ」から語る企業PR</h3>
+        <p>50周年の節目に、アーカイブズ事業や歴代の別注・コラボを「ビームスらしさ」の物語として紹介します。</p>
+        <p class="to">届け先の例：企業の歩みや周年企画を書く記者（カルチャー・ビジネス系メディア）</p></div>
+      <div class="card"><h3>2. 新ウィメンズ「マアイ」と30代女性への提案</h3>
+        <p>新ブランドの立ち上げ背景と、ディレクターが語る「上質さとカジュアルの両立」を、ウィメンズ強化の流れの中で紹介します。</p>
+        <p class="to">届け先の例：ウィメンズのトレンド・ブランド戦略を書く記者、業界紙のインタビュー担当</p></div>
+      <div class="card"><h3>3. 2027年春夏の別注・コラボを「着る理由」で見せる</h3>
+        <p>話題量ではなく着用シーンが伝わる写真とコメントを揃え、セレクトショップのトレンド特集に提案します。</p>
+        <p class="to">届け先の例：メンズ・ウィメンズのリアルトレンド特集を担当する記者</p></div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var data=(window.POD12_JOURNALISTS||[]).slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  var list=document.getElementById("jr-list");
+  list.innerHTML=data.map(function(j){
+    var direct=j.relation==="direct";
+    return '<article class="ev jr">'+
+      '<div class="who"><div class="nm">'+esc(j.name)+'<small>'+esc(j.outlet)+'</small></div><div class="dt">'+esc(j.date)+'</div></div>'+
+      '<p class="t"><a href="'+esc(j.url)+'" target="_blank" rel="noopener">'+esc(j.title)+'</a></p>'+
+      '<p class="beat">担当領域：'+esc(j.beat)+'</p>'+
+      '<div class="rel"><span class="tag'+(direct?' m':'')+'">'+(direct?'御社を直接掲載':'競合・カテゴリを掲載')+'</span><b>御社との接点：</b>'+esc(j.relationNote)+'</div>'+
+    '</article>';
+  }).join("");
+  var outlets={},direct=0;
+  data.forEach(function(j){outlets[j.outlet]=1;if(j.relation==="direct")direct++});
+  document.getElementById("jr-sum").innerHTML=
+    '<div><div class="l">署名記事の記者</div><div class="n">'+data.length+'<small>名</small></div></div>'+
+    '<div><div class="l">掲載媒体</div><div class="n">'+Object.keys(outlets).length+'<small>媒体</small></div></div>'+
+    '<div><div class="l">御社を直接掲載</div><div class="n">'+direct+'<small>名</small></div></div>';
+  if(data.length<5){document.getElementById("jr-short").textContent="※無料公開情報で確認できた署名記事は"+data.length+"件です。署名のない記事（配信記事・編集部名義など）は除外しています。"}
+})();
+</script>
+<!-- ===== POD12 JOURNALISTS SECTION: END ===== -->
 
 </main>
 
