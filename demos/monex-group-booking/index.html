@@ -155,6 +155,7 @@ footer p{margin:0;font-size:12.5px;line-height:1.7;color:var(--muted)}
  <button class="tab-btn" role="tab" data-tab="tab-media" aria-selected="true">メディア</button>
  <button class="tab-btn" role="tab" data-tab="tab-social" aria-selected="false">ソーシャル</button>
  <button class="tab-btn" role="tab" data-tab="tab-genai" aria-selected="false">GenAI Lens<span class="tag">サンプル</span></button>
+ <button class="tab-btn" role="tab" data-tab="tab-industry" aria-selected="false">業界</button>
 </div></div></nav>
 <main class="wrap">
 
@@ -299,6 +300,132 @@ footer p{margin:0;font-size:12.5px;line-height:1.7;color:var(--muted)}
 </section>
 
 <div class="mcp"><h3><span class="lm"></span>Meltwater MCP ライブデモ用プロンプト</h3><ol><li>「過去90日間のマネックスグループの報道を、株式・IR報道とブランド・PR報道に分けて、週ごとの推移と論調を教えて」</li><li>「不正アクセス以降、マネックス証券への信頼に関するSNSの声はどう変化した？ポジティブな投稿の例も見せて」</li><li>「米国株・新NISAのカテゴリで、マネックス証券と SBI証券・楽天証券の報道シェアを比較して」</li></ol></div>
+<!-- ===== POD12 JOURNALISTS SECTION: START (Industry tab) ===== -->
+<style>
+/* Pod 12 journalists section — scoped to #tab-industry, reuses .card/.evgrid/.ev/.grid3/.chip/.geo/.fine */
+#tab-industry .jr-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+#tab-industry .jr-sum .kpi .val{font-size:32px}
+#tab-industry .jr-grid{margin-bottom:10px}
+#tab-industry .jr{padding:16px 18px 16px;gap:8px;border-top:3px solid var(--blue)}
+#tab-industry .jr.cat{border-top-color:var(--lime)}
+#tab-industry .jr .who{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+#tab-industry .jr .nm{font-size:18px;font-weight:800;color:var(--ink);line-height:1.4}
+#tab-industry .jr .nm small{font-size:12px;font-weight:700;color:var(--blue);margin-left:6px}
+#tab-industry .jr .dt{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+#tab-industry .jr .ttl{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.5;text-decoration:underline;text-decoration-color:var(--grey);text-underline-offset:3px}
+#tab-industry .jr .ttl:hover{text-decoration-color:var(--blue)}
+#tab-industry .jr .beat{font-size:12.5px;color:var(--text);line-height:1.55}
+#tab-industry .jr .rel{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55}
+#tab-industry .jr .rel .chip{margin-right:6px}
+#tab-industry .jr-note{font-size:12.5px;color:var(--muted);margin:4px 0 6px}
+#tab-industry .jr-src{font-size:12px;color:var(--muted);margin:0 0 8px}
+#tab-industry .pitch{background:#fff;padding:16px 18px;border-top:3px solid var(--lime);min-width:0}
+#tab-industry .pitch h4{margin:0 0 6px;font-size:15px;color:var(--ink);font-weight:800;line-height:1.45}
+#tab-industry .pitch p{margin:4px 0;font-size:13.5px;line-height:1.6}
+#tab-industry .pitch .to{font-size:12px;color:var(--muted)}
+#tab-industry .samplelbl{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;background:var(--lime);color:var(--ink);padding:2px 6px;border-radius:2px;vertical-align:middle;margin-left:6px}
+@media (max-width:640px){#tab-industry .jr-sum{grid-template-columns:1fr 1fr;gap:10px}}
+</style>
+<section class="panel" id="tab-industry" role="tabpanel">
+ <h3 class="sec">今、御社とカテゴリを書いている記者</h3>
+ <p class="fine" style="margin:-6px 0 16px;font-size:13px">直近90日（2026/10/01〜12/30）に、マネックスグループ・マネックス証券・コインチェック自身、またはネット証券・暗号資産のカテゴリ（SBI証券、楽天証券など）について署名記事を書いた記者です。コーポレートブランドの観点から、「誰に、どの切り口で届けるか」を考えるための一覧です。</p>
+
+ <div class="jr-sum" id="jr-sum"></div>
+
+ <!-- POD12-JOURNALISTS-DATA: START
+      記者データはこの配列だけで管理します。行を追加するときは、下の { ... } を1つコピーして
+      name / outlet / title / url / date / beat / relation / relationNote を書き換えてください。
+      relation は "direct"（御社グループを直接掲載）または "category"（競合・カテゴリを掲載）。
+      date は JST の YYYY/MM/DD。署名のない記事（編集部名義など）は入れないでください。 -->
+ <script>
+ window.POD12_JOURNALISTS = [
+  {
+   name: "大津賀新也",
+   outlet: "あたらしい経済",
+   title: "マネックス証券、ナスダックと提携。米国株のリアルタイム市場データ提供へ",
+   url: "https://www.neweconomy.jp/posts/635197",
+   date: "2026/12/16",
+   beat: "暗号資産・ブロックチェーンと金融の提携ニュースを継続的に執筆。",
+   relation: "direct",
+   relationNote: "マネックス証券とナスダックの提携を報道"
+  },
+  {
+   name: "渡邉洋輔",
+   outlet: "あたらしい経済",
+   title: "コインチェック、詐欺被害者保護に向け規約改定へ。暗号資産の全売却などを規定",
+   url: "https://www.neweconomy.jp/posts/627382",
+   date: "2026/11/17",
+   beat: "暗号資産取引所のサービス・規約の動きを報道。",
+   relation: "direct",
+   relationNote: "グループ会社コインチェックの顧客保護の取り組みを報道"
+  },
+  {
+   name: "Enzo",
+   outlet: "CoinPost",
+   title: "楽天ウォレット、現物と証拠金のアプリを統合　パスキー必須に",
+   url: "https://coinpost.jp/?p=743139",
+   date: "2026/10/15",
+   beat: "暗号資産取引所のアプリ・サービス刷新を報道。",
+   relation: "category",
+   relationNote: "競合の楽天グループの暗号資産サービスを報道"
+  },
+  {
+   name: "菊谷ルイス",
+   outlet: "CoinPost",
+   title: "SBI証券ら9社、ステーブルコインでデジタル証券の同時決済──実現性を一定程度確認",
+   url: "https://coinpost.jp/?p=741303",
+   date: "2026/10/06",
+   beat: "デジタル証券・ステーブルコインなどオンチェーン金融の実証を報道。",
+   relation: "category",
+   relationNote: "競合のSBI証券が参加する実証を報道"
+  }
+ ];
+ </script>
+ <!-- POD12-JOURNALISTS-DATA: END -->
+
+ <div class="evgrid jr-grid" id="jr-list"></div>
+ <p class="jr-note" id="jr-short"></p>
+ <p class="jr-src"><span aria-hidden="true">ⓘ</span> 無料公開情報から抽出（直近90日・署名記事のみ）。Meltwater Media Relationsでは連絡先・担当領域・過去記事まで一覧化できます。</p>
+
+ <h3 class="sec">ピッチ案・サンプル<span class="samplelbl">サンプル</span></h3>
+ <p class="fine" style="margin:-6px 0 14px;font-size:12.5px">コーポレートブランド室向けに作成したサンプルです。実際のご提案前に、各記者の直近記事と担当領域をご確認ください。</p>
+ <div class="grid3">
+  <div class="pitch"><h4>1. 米国株の情報力を「投資家に寄り添うブランド」として伝える</h4>
+   <p>ナスダックとの提携による米国株リアルタイムデータの提供を、個人投資家の意思決定を支える取り組みとして紹介します。</p>
+   <p class="to">届け先の例：米国株・ネット証券のサービスを書く記者</p></div>
+  <div class="pitch"><h4>2. コインチェックの顧客保護を、グループの信頼の取り組みとして紹介</h4>
+   <p>詐欺被害者の保護に向けた規約改定など、利用者が安心して使える環境づくりをグループ全体の姿勢として伝えます。</p>
+   <p class="to">届け先の例：暗号資産取引所のサービス・制度を書く記者</p></div>
+  <div class="pitch"><h4>3. オンチェーン金融への取り組みを、金融の未来像として語る</h4>
+   <p>デジタル証券やステーブルコインの実証が進むなかで、グループの研究・事業化支援の取り組みを解説記事向けに提案します。</p>
+   <p class="to">届け先の例：デジタル証券・ステーブルコインなどオンチェーン金融を書く記者</p></div>
+ </div>
+</section>
+<script>
+(function(){
+ var data=(window.POD12_JOURNALISTS||[]).slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ var list=document.getElementById("jr-list");
+ list.innerHTML=data.map(function(j){
+  var direct=j.relation==="direct";
+  return '<div class="ev jr'+(direct?'':' cat')+'">'+
+   '<div class="who"><div class="nm">'+esc(j.name)+'<small>'+esc(j.outlet)+'</small></div><div class="dt">'+esc(j.date)+'</div></div>'+
+   '<a class="ttl" href="'+esc(j.url)+'" target="_blank" rel="noopener">'+esc(j.title)+'</a>'+
+   '<div class="beat">担当領域：'+esc(j.beat)+'</div>'+
+   '<div class="rel"><span class="chip'+(direct?'':' ir')+'">'+(direct?'御社グループを直接掲載':'競合・カテゴリを掲載')+'</span>御社との接点：'+esc(j.relationNote)+'</div>'+
+  '</div>';
+ }).join("");
+ var outlets={},direct=0;
+ data.forEach(function(j){outlets[j.outlet]=1;if(j.relation==="direct")direct++});
+ document.getElementById("jr-sum").innerHTML=
+  '<div class="kpi"><div class="lbl">署名記事の記者</div><div class="val">'+data.length+'<small>名</small></div></div>'+
+  '<div class="kpi"><div class="lbl">掲載媒体</div><div class="val">'+Object.keys(outlets).length+'<small>媒体</small></div></div>'+
+  '<div class="kpi accent"><div class="lbl">御社グループを直接掲載</div><div class="val">'+direct+'<small>名</small></div></div>';
+ if(data.length<5){document.getElementById("jr-short").textContent="※無料公開情報で確認できた署名記事は"+data.length+"件です。署名のない記事（編集部名義・通信社配信など）は除外しています。"}
+})();
+</script>
+<!-- ===== POD12 JOURNALISTS SECTION: END ===== -->
+
 </main>
 <footer><div class="wrap">
  <div class="fgrid">
