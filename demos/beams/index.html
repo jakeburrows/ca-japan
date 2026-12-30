@@ -306,6 +306,30 @@ svg text{font-family:"Noto Sans JP",sans-serif;fill:var(--muted)}
   #p5 .jr-sum{flex-wrap:wrap}
   #p5 .jr-sum div{flex:1 1 40%}
 }
+
+#p5 #jr-list{display:block}
+#p5 .jr-group{margin:0 0 28px}
+#p5 .jr-group h3{font-family:"Noto Serif JP",serif;font-weight:900;font-size:19px;line-height:1.5;margin:24px 0 12px;padding-left:10px;border-left:4px solid var(--orange);color:var(--ink)}
+#p5 .jr-group h3 small{font-family:inherit;font-size:12px;font-weight:500;color:var(--muted);margin-left:6px}
+#p5 .jr-art{margin:2px 0;overflow-wrap:anywhere}
+#p5 .jr-art + .jr-art{padding-top:8px;border-top:1px solid var(--line)}
+#p5 .jr-al,#p5 .jr-ad{font-size:11.5px;color:var(--muted);line-height:1.6}
+#p5 .jr-al{font-weight:700}
+#p5 .jr-art .t,#p5 .jr-art .ttl{display:block;font-weight:700;font-size:14px;line-height:1.65}
+#p5 .jr-art a{color:inherit}
+#p5 .jr .nm small{display:block;margin:2px 0 0}
+#p5 .jr .rel{margin-top:auto;padding-top:8px}
+#p5 .jr-contact{display:block;margin-top:4px}
+#p5 .jr-contact b{color:var(--orange)}
+#p5 .jp{display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}
+#p5 .jp h3,#p5 .jp h4{margin:0}
+#p5 .jp p{margin:0}
+#p5 .jp-labels{display:flex;gap:6px;flex-wrap:wrap}
+#p5 .jp-label{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--orange);color:var(--orange);padding:1px 6px}
+#p5 .jp-label2{display:inline-block;font-size:11px;border:1px solid var(--line);color:var(--muted);padding:1px 6px}
+#p5 .jp .jp-subject{background:var(--bg);padding:8px 10px;font-size:13px;line-height:1.65}
+#p5 .jp .jp-links{margin-top:auto;padding-top:8px;font-size:12px;line-height:1.7}
+#p5 .jp a{color:inherit}
 </style>
 <section class="panel" id="p5" role="tabpanel" aria-labelledby="t5" hidden>
   <h2>今、御社とカテゴリを書いている<span style="white-space:nowrap">記者</span></h2>
@@ -314,107 +338,334 @@ svg text{font-family:"Noto Sans JP",sans-serif;fill:var(--muted)}
   <div class="jr-sum" id="jr-sum"></div>
 
   <!-- POD12-JOURNALISTS-DATA: START
-       記者データはこの配列だけで管理します。行を追加するときは、下の { ... } を1つコピーして
-       name / outlet / title / url / date / beat / relation / relationNote を書き換えてください。
-       relation は "direct"（御社を直接取材・掲載）または "category"（競合・カテゴリを取材）。
-       date は JST の YYYY/MM/DD。署名のない記事（WWD STAFF・編集部など）は入れないでください。 -->
+記者が増える場合は、下記配列に同じ項目のデータを追加します。 -->
   <script>
   window.POD12_JOURNALISTS = [
     {
-      name: "木村 和花",
-      outlet: "WWDJAPAN",
-      title: "ビームスが新ブランド「マアイ」で30代女性開拓　27年春夏はサファリやワーク",
-      url: "https://www.wwdjapan.com/articles/2576120",
-      date: "2026/12/18",
-      beat: "ウィメンズのトレンド・ブランド戦略を取材。セレクトショップ分野も担当。",
-      relation: "direct",
-      relationNote: "新ウィメンズブランド「マアイ」と30代女性の開拓を報道"
+      "name": "木村和花",
+      "outlet": "WWDJAPAN",
+      "beat": "セレクトショップ、地域との協業、サステナビリティ（著者紹介・記事）",
+      "title": "ユナイテッドアローズが人口約2400人の長野県・小谷村のふるさと納税返礼品をプロデュース　伝統工芸を現代の暮らしに",
+      "url": "https://www.wwdjapan.com/articles/2562357",
+      "date_jst": "2026-11-26",
+      "rival_or_category": "ユナイテッドアローズ",
+      "covers_account": true,
+      "account_article_url": "https://www.wwdjapan.com/articles/2576120",
+      "account_note": "あり：MAAIの記事（2026-12-18 JST）"
     },
     {
-      name: "津布久 光平",
-      outlet: "WWDJAPAN",
-      title: "メンズリアルトレンド“セレクトショップ“編　ヘリテージを再編集し現れるミックススタイル",
-      url: "https://www.wwdjapan.com/articles/2568737",
-      date: "2026/12/11",
-      beat: "メンズのリアルトレンドとセレクトショップの売場提案を継続取材。",
-      relation: "direct",
-      relationNote: "ビームスの2027年春夏の提案を掲載（ジャーナル スタンダードも掲載）"
+      "name": "津布久光平",
+      "outlet": "WWDJAPAN",
+      "beat": "セレクトショップのメンズトレンド",
+      "title": "メンズリアルトレンド“セレクトショップ“編 ヘリテージを再編集し現れるミックススタイル",
+      "url": "https://www.wwdjapan.com/articles/2568737",
+      "date_jst": "2026-12-11",
+      "rival_or_category": "ジャーナル スタンダード、B'2ND",
+      "covers_account": true,
+      "account_article_url": "https://www.wwdjapan.com/articles/2568737",
+      "account_note": "あり（同記事でビームスを紹介）"
     },
     {
-      name: "田中敏惠（キミテラス）",
-      outlet: "アエラスタイルマガジン",
-      title: "50周年のビームス、アーカイブズで 次の50年を見据える【センスの因数分解】",
-      url: "https://asm.asahi.com/article/17054210",
-      date: "2026/11/17",
-      beat: "企業やブランドの背景にある「センス」を掘り下げる連載を執筆。",
-      relation: "direct",
-      relationNote: "創業50周年とビームスのアーカイブズ事業を取材"
+      "name": "鴨井里枝",
+      "outlet": "WWDJAPAN",
+      "beat": "ウィメンズブランドのシーズン戦略",
+      "title": "「ロペ」「シンゾーン」「スナイデル」「ロンハーマン」など、2027年春夏の代表ルックと打ち出し戦略",
+      "url": "https://www.wwdjapan.com/articles/2575384",
+      "date_jst": "2026-12-18",
+      "rival_or_category": "ロンハーマンほか（共同執筆）",
+      "covers_account": true,
+      "account_article_url": "https://www.wwdjapan.com/articles/2575384",
+      "account_note": "あり（共同執筆記事でレイ ビームスを紹介）"
     },
     {
-      name: "戸松 沙紀",
-      outlet: "WWDJAPAN",
-      title: "「ビームス」社員のデスクコスメと、お供にしている“あれこれ”",
-      url: "https://www.wwdjapan.com/articles/2543646",
-      date: "2026/11/16",
-      beat: "ビューティ領域で、企業で働く人の愛用品を紹介する企画を担当。",
-      relation: "direct",
-      relationNote: "ビームスのプレス担当者のデスクを取材"
+      "name": "向千鶴",
+      "outlet": "WWDJAPAN",
+      "beat": "ファッションの循環・サステナビリティ",
+      "title": "最大の壁は「素材」、回収は課題から可能性へ——48社が挙げた循環の課題と、これから力を入れる領域",
+      "url": "https://www.wwdjapan.com/articles/2507906",
+      "date_jst": "2026-10-02",
+      "rival_or_category": "ベイクルーズほか48社調査",
+      "covers_account": true,
+      "account_article_url": "https://www.wwdjapan.com/articles/2507906",
+      "account_note": "あり（同記事でリセールの事例として言及）"
     },
     {
-      name: "相神優波",
-      outlet: "繊研新聞",
-      title: "ビームスの新ウィメンズ「マアイ」、ディレクションを担う二人に聞く　上質さとカジュアルの両立で30代にリーチ",
-      url: "https://senken.co.jp/posts/beams-261023",
-      date: "2026/10/23",
-      beat: "アパレル業界紙のインタビュー記事で、新ブランドの狙いを取材。",
-      relation: "direct",
-      relationNote: "「マアイ」のディレクター陣にインタビュー"
+      "name": "柏木均之",
+      "outlet": "繊研新聞",
+      "beat": "セレクトショップ経営、メンズトレンド",
+      "title": "「ビューティー＆ユース ユナイテッドアローズ」岩町執行役員に聞く、20年目の成長戦略",
+      "url": "https://senken.co.jp/posts/ua-261104",
+      "date_jst": "2026-11-04 06:30（更新表示）",
+      "rival_or_category": "ユナイテッドアローズ",
+      "covers_account": true,
+      "account_article_url": "https://senken.co.jp/posts/mens-styling-261222",
+      "account_note": "あり：メンズドレス記事（2026-12-22 JST）"
+    },
+    {
+      "name": "相神優波",
+      "outlet": "繊研新聞",
+      "beat": "ファッション専門店の販促、ブランド取材",
+      "title": "大手専門店のクリスマス販促、冬の恒例イベントに　手頃な価格で自家需要を狙う",
+      "url": "https://senken.co.jp/posts/christmas-261222",
+      "date_jst": "2026-12-22 08:00（更新表示）",
+      "rival_or_category": "無印良品など専門店",
+      "covers_account": true,
+      "account_article_url": "https://senken.co.jp/posts/beams-261023",
+      "account_note": "あり：MAAIの記事（2026-10-23 JST）"
+    },
+    {
+      "name": "伊藤真帆",
+      "outlet": "FASHIONSNAP",
+      "beat": "セレクトショップ、百貨店・商業施設、EC（著者紹介）",
+      "title": "「ビューティー＆ユース」が20周年　ユナイテッドアローズ譲りの“きれいめカジュアル”が武器に",
+      "url": "https://www.fashionsnap.com/article/2026-10-23/beauty-youth-20th/",
+      "date_jst": "2026-10-23 17:15",
+      "rival_or_category": "ユナイテッドアローズ",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認"
+    },
+    {
+      "name": "河合華子",
+      "outlet": "FASHIONSNAP",
+      "beat": "ファッションとテクノロジー",
+      "title": "ユナイテッドアローズ初のヒューマノイド向けウェアを発表　GMO AIRと共同開発",
+      "url": "https://www.fashionsnap.com/article/2026-10-20/united-arrows-gmo/",
+      "date_jst": "2026-10-20 16:12",
+      "rival_or_category": "ユナイテッドアローズ",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認"
+    },
+    {
+      "name": "菅原まい",
+      "outlet": "FASHIONSNAP",
+      "beat": "ファッション業界のビジネスニュース",
+      "title": "FASHIONSNAPが選ぶ2026年下半期重大ニュース〜ビジネス編〜",
+      "url": "https://www.fashionsnap.com/article/2026-second-half-news/",
+      "date_jst": "2026-12-21 09:00",
+      "rival_or_category": "ユナイテッドアローズ、アパレル業界",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認"
+    },
+    {
+      "name": "マツモトクミコ",
+      "outlet": "FASHIONSNAP",
+      "beat": "地域と連携したファッション店舗（ライター）",
+      "title": "「ゴールドウイン」が福岡からアジアへ　ローカルコミュニティと組んでブランドを発信",
+      "url": "https://www.fashionsnap.com/article/goldwin-fukuoka-store/",
+      "date_jst": "2026-11-27 08:30",
+      "rival_or_category": "ゴールドウイン、地域のセレクトショップ",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認"
+    },
+    {
+      "name": "坂入純平",
+      "outlet": "繊研新聞",
+      "beat": "アパレル業界の月次商況",
+      "title": "総合アパレル11月商況　下旬に冬物が動くも低調、羽織り物は堅調続く",
+      "url": "https://senken.co.jp/posts/apparel-maker-261216",
+      "date_jst": "2026-12-16 06:30（更新表示）",
+      "rival_or_category": "総合アパレル業界",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認"
+    },
+    {
+      "name": "大竹清臣",
+      "outlet": "繊研新聞",
+      "beat": "メンズアパレルの商品・販売戦略",
+      "title": "三陽商会「マッキントッシュロンドン」メンズ　早期投入でプロパー強化",
+      "url": "https://senken.co.jp/posts/sanyo-shokai-261222",
+      "date_jst": "2026-12-22 06:29（更新表示）",
+      "rival_or_category": "三陽商会（マッキントッシュロンドン）",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認"
+    },
+    {
+      "name": "奥田貫",
+      "outlet": "東洋経済オンライン",
+      "beat": "アパレル企業の経営",
+      "title": "三陽商会､夏を5カ月に延ばした｢五季戦略｣の誤算…営業利益半減の老舗アパレルが短い春にコートを増産する理由",
+      "url": "https://toyokeizai.net/articles/-/968479",
+      "date_jst": "2026-12-25 06:00",
+      "rival_or_category": "三陽商会",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認"
+    },
+    {
+      "name": "北野裕子",
+      "outlet": "ダイヤモンド・チェーンストアオンライン",
+      "beat": "アパレル小売・店舗経営",
+      "title": "ユニクロ塚越社長が語った「世界一のブランドになるための個店経営」とは？",
+      "url": "https://diamond-rm.net/management/564925/",
+      "date_jst": "2026-11-25 05:23",
+      "rival_or_category": "ユニクロ",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認"
+    },
+    {
+      "name": "植芝千景",
+      "outlet": "ダイヤモンド・チェーンストアオンライン",
+      "beat": "小売店舗、関西の小売市場",
+      "title": "なぜ京都・河原町なのか。ユニクロ「新・グローバル旗艦店」のしたたかなねらい",
+      "url": "https://diamond-rm.net/store/newstorereport/562989/",
+      "date_jst": "2026-11-10 05:06",
+      "rival_or_category": "ユニクロ",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認"
     }
   ];
   </script>
   <!-- POD12-JOURNALISTS-DATA: END -->
 
-  <div class="evid jr-grid" id="jr-list"></div>
+  <div id="jr-list"></div>
   <p class="jr-note" id="jr-short"></p>
   <p class="jr-src"><span aria-hidden="true">ⓘ</span> 無料公開情報から抽出（直近90日・署名記事のみ）。Meltwater Media Relationsでは連絡先・担当領域・過去記事まで一覧化できます。</p>
 
   <div class="jr-pitch">
     <h3 style="margin-top:0">ピッチ案・サンプル <span class="tag">サンプル</span></h3>
-    <p class="lbl">宣伝・企業PR向けに作成したサンプルです。実際の配信前に、各記者の直近記事と担当領域をご確認ください。</p>
+    <p class="lbl">宣伝・企業PR向けの下書きサンプルです。送信しないでください。</p>
     <div class="act">
-      <div class="card"><h3>1. 創業50周年を「アーカイブ」から語る企業PR</h3>
-        <p>50周年の節目に、アーカイブズ事業や歴代の別注・コラボを「ビームスらしさ」の物語として紹介します。</p>
-        <p class="to">届け先の例：企業の歩みや周年企画を書く記者（カルチャー・ビジネス系メディア）</p></div>
-      <div class="card"><h3>2. 新ウィメンズ「マアイ」と30代女性への提案</h3>
-        <p>新ブランドの立ち上げ背景と、ディレクターが語る「上質さとカジュアルの両立」を、ウィメンズ強化の流れの中で紹介します。</p>
-        <p class="to">届け先の例：ウィメンズのトレンド・ブランド戦略を書く記者、業界紙のインタビュー担当</p></div>
-      <div class="card"><h3>3. 2027年春夏の別注・コラボを「着る理由」で見せる</h3>
-        <p>話題量ではなく着用シーンが伝わる写真とコメントを揃え、セレクトショップのトレンド特集に提案します。</p>
-        <p class="to">届け先の例：メンズ・ウィメンズのリアルトレンド特集を担当する記者</p></div>
+<div class="card jp">
+<div class="jp-labels"><span class="jp-label">【下書き・送信不可／デモ用サンプル】</span><span class="jp-label2">ピッチ案・サンプル</span></div>
+<h3>1. ビームス仙台の移転オープンと商店街での店舗づくり</h3>
+<p class="jp-to"><b>対象記者：</b>伊藤真帆（FASHIONSNAP）</p>
+<p class="jp-subject"><b>件名：</b>【伊藤様】ビームス仙台の移転オープンについての取材のご案内｜株式会社ビームス</p>
+<p>12月10日に仙台市の商店街へ移転オープンした「ビームス 仙台」を紹介します。2フロアで9レーベルを展開する売り場と、商店街に面した店舗づくりについて、店舗内での取材を提案します。</p>
+<p class="jp-links"><a href="https://www.fashionsnap.com/article/2026-10-23/beauty-youth-20th/" target="_blank" rel="noopener">参照記事（FASHIONSNAP）</a> ／ <a href="https://prtimes.jp/main/html/rd/p/000001046.000012471.html" target="_blank" rel="noopener">企業情報の出典</a></p>
+</div>
+<div class="card jp">
+<div class="jp-labels"><span class="jp-label">【下書き・送信不可／デモ用サンプル】</span><span class="jp-label2">ピッチ案・サンプル</span></div>
+<h3>2. 「大名古屋展2027」と地域の伝統工芸</h3>
+<p class="jp-to"><b>対象記者：</b>木村和花（WWDJAPAN）</p>
+<p class="jp-subject"><b>件名：</b>【木村様】BEAMS JAPAN「大名古屋展2027」についての取材のご案内｜株式会社ビームス</p>
+<p>BEAMS JAPANが愛知・名古屋で進める「大名古屋展2027」を紹介します。名古屋グランパスとの尾張七宝の制作体験や、豊田自動織機との共同デザインなど、地域の企業・工芸とファッションの取り組みを提案します。</p>
+<p class="jp-links"><a href="https://www.wwdjapan.com/articles/2562357" target="_blank" rel="noopener">参照記事（WWDJAPAN）</a> ／ <a href="https://prtimes.jp/main/html/rd/p/000001048.000012471.html" target="_blank" rel="noopener">企業情報の出典（1）</a> ／ <a href="https://www.toyota-shokki.co.jp/news/2026/12/15/009143/index.html" target="_blank" rel="noopener">企業情報の出典（2）</a></p>
+</div>
+<div class="card jp">
+<div class="jp-labels"><span class="jp-label">【下書き・送信不可／デモ用サンプル】</span><span class="jp-label2">ピッチ案・サンプル</span></div>
+<h3>3. ウィメンズレーベル「MAAI」の服づくり</h3>
+<p class="jp-to"><b>対象記者：</b>鴨井里枝（WWDJAPAN）</p>
+<p class="jp-subject"><b>件名：</b>【鴨井様】ビームスのウィメンズレーベル「MAAI」についての取材のご案内｜株式会社ビームス</p>
+<p>2026年秋冬に始めた大人の女性向けレーベル「MAAI（マアイ）」を紹介します。「RELAX BASIC」をキーワードにしたベーシックな服について、春に向けた特集などでの担当者取材やサンプル提供を提案します。</p>
+<p class="jp-links"><a href="https://www.wwdjapan.com/articles/2575384" target="_blank" rel="noopener">参照記事（WWDJAPAN）</a> ／ <a href="https://prtimes.jp/main/html/rd/p/000001046.000012471.html" target="_blank" rel="noopener">企業情報の出典</a></p>
+</div>
     </div>
   </div>
 </section>
 <script>
 (function(){
-  var data=(window.POD12_JOURNALISTS||[]).slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
-  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-  var list=document.getElementById("jr-list");
-  list.innerHTML=data.map(function(j){
-    var direct=j.relation==="direct";
-    return '<article class="ev jr">'+
-      '<div class="who"><div class="nm">'+esc(j.name)+'<small>'+esc(j.outlet)+'</small></div><div class="dt">'+esc(j.date)+'</div></div>'+
-      '<p class="t"><a href="'+esc(j.url)+'" target="_blank" rel="noopener">'+esc(j.title)+'</a></p>'+
-      '<p class="beat">担当領域：'+esc(j.beat)+'</p>'+
-      '<div class="rel"><span class="tag'+(direct?' m':'')+'">'+(direct?'御社を直接掲載':'競合・カテゴリを掲載')+'</span><b>御社との接点：</b>'+esc(j.relationNote)+'</div>'+
-    '</article>';
-  }).join("");
-  var outlets={},direct=0;
-  data.forEach(function(j){outlets[j.outlet]=1;if(j.relation==="direct")direct++});
-  document.getElementById("jr-sum").innerHTML=
-    '<div><div class="l">署名記事の記者</div><div class="n">'+data.length+'<small>名</small></div></div>'+
-    '<div><div class="l">掲載媒体</div><div class="n">'+Object.keys(outlets).length+'<small>媒体</small></div></div>'+
-    '<div><div class="l">御社を直接掲載</div><div class="n">'+direct+'<small>名</small></div></div>';
-  if(data.length<5){document.getElementById("jr-short").textContent="※無料公開情報で確認できた署名記事は"+data.length+"件です。署名のない記事（配信記事・編集部名義など）は除外しています。"}
+ var C={"key": "beams", "grid": "evid", "groups": [{"id": "top", "title": "ビームスと競合の両方を取材している記者"}, {"id": "rest", "title": "カテゴリ・競合を取材している記者"}], "topNames": ["木村和花", "津布久光平", "鴨井里枝", "柏木均之", "相神優波"], "category": ["向千鶴", "坂入純平", "相神優波"], "knownTitles": {"https://www.wwdjapan.com/articles/2576120": "ビームスが新ブランド「マアイ」で30代女性開拓　27年春夏はサファリやワーク", "https://senken.co.jp/posts/beams-261023": "ビームスの新ウィメンズ「マアイ」、ディレクションを担う二人に聞く　上質さとカジュアルの両立で30代にリーチ"}};
+ var data=(window.POD12_JOURNALISTS||[]).slice();
+ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ function link(u,t,c){return '<a class="'+(c||'')+'" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>'}
+ var isB=C.key==="beams";
+ function group(j){
+   if(j.section==="業界の情報セキュリティ報道")return "security";
+   if(isB)return C.topNames.indexOf(j.name)>=0?"top":"rest";
+   return j.covers_account?"top":"rest";
+ }
+ function relation(j){
+   if(group(j)==="top")return "direct";
+   if(!isB && j.name==="菊谷ルイス")return "group";
+   if(j.name==="向千鶴")return "category";
+   return C.category.indexOf(j.name)>=0?"category":"rival";
+ }
+ function date(d){return esc(String(d||""))}
+ function accountTitle(j){
+   if(C.knownTitles[j.account_article_url])return C.knownTitles[j.account_article_url];
+   if(j.account_article_url===j.url)return j.title;
+   var m=String(j.account_note||"").match(/^あり：(.+?)（/);
+   if(!isB && String(j.account_note).indexOf('2ページ目')>=0)return 'マネックス証券への言及（2ページ目）'; if(m)return m[1]; return j.title;
+ }
+ function accountDate(j){
+   var m=String(j.account_note||"").match(/(\d{4}-\d{2}-\d{2})/);
+   return m?m[1]:j.date_jst;
+ }
+ function article(l,u,t,d){
+   return '<div class="jr-art">'+(l?'<div class="jr-al">'+esc(l)+'</div>':'')+
+    '<div class="'+(isB?'t':'ttl')+'">'+link(u,t)+'</div>'+
+    (d?'<div class="jr-ad">'+date(d)+'</div>':'')+'</div>';
+ }
+ function card(j){
+   var g=group(j), rel=relation(j);
+   var rc=String(j.rival_or_category||'').replace('（直接の競合取材は未確認）','').replace('（共同執筆）','');
+   var cleanScope=String(j.rival_or_category||'').replace('（直接の競合取材は未確認）','').replace('（共同執筆）','');
+   var head='<div class="who"><div class="nm">'+esc(j.name)+'<small>'+esc(j.outlet)+'</small></div></div>';
+   if(g==="security"){
+     var sec=article("",j.url,j.title,j.date_jst);
+     if(j.account_article_url && j.account_article_url!==j.url)sec+=article("",j.account_article_url,accountTitle(j),accountDate(j));
+     return (isB?'<article class="ev jr">':'<div class="ev jr cat">')+head+sec+(isB?'</article>':'</div>');
+   }
+   var body="";
+   var kind=C.category.indexOf(j.name)>=0?"カテゴリの記事":"競合・カテゴリの記事";
+   if(rel==="rival")kind="競合の記事";
+   if(g==="top"){
+     body=article(isB?"ビームスの記事":"マネックスの記事",j.account_article_url,accountTitle(j),accountDate(j));
+     if(j.account_article_url===j.url){
+       body+= '<div class="jr-art"><div class="jr-al">'+(isB?"競合の記事":"カテゴリの記事")+'（同じ記事に掲載）</div><div class="'+(isB?'t':'ttl')+'">'+link(j.url,isB?("同じ記事："+rc):("同じ記事："+rc))+'</div></div>';
+     }else{
+       body+=article(isB?(C.category.indexOf(j.name)>=0?"カテゴリの記事":"競合・カテゴリの記事"):(C.category.indexOf(j.name)>=0?"カテゴリの記事":"競合・カテゴリの記事"),j.url,j.title,j.date_jst);
+     }
+   }else{
+     body=article("",j.url,j.title,j.date_jst);
+   }
+   var rc=String(rc||'').replace('（直接の競合取材は未確認）','').replace('（共同執筆）','');
+   var labels=isB?
+    {direct:"ビームスと競合・カテゴリの両方を取材",rival:"競合を取材",category:"カテゴリを取材"}:
+    {direct:"マネックスを取材",group:"グループ会社コインチェックを取材",rival:"競合を取材",category:"カテゴリを取材"};
+   var note;
+   if(g==="top"){
+     if(isB){
+       note="ビームスを直接取材。"+(C.category.indexOf(j.name)>=0?"カテゴリ":"競合・カテゴリ")+"も取材："+rc;
+       if(j.name==="鴨井里枝")note="共同執筆記事でレイ ビームスを紹介。競合・カテゴリも取材："+rc;
+     }else{
+       note=(j.account_article_url!==j.url?"同じ記事の2ページ目でマネックス証券に言及。":"マネックスを直接取材。")+"取材対象："+rc;
+     }
+   }else if(j.name==="向千鶴"){
+     note="カテゴリを取材："+rc+"。同じ記事でビームスにリセールの事例として言及。";
+   }else if(rel==="group"){
+     note="マネックスグループのコインチェックを取材："+rc;
+   }else{
+     note=(rel==="rival"?"競合を取材：":"カテゴリを取材：")+rc;
+   }
+   var tag=isB?'<span class="tag'+(g==="top"?' m':'')+'">'+labels[rel]+'</span>':'<span class="chip'+(g==="top"?'':' ir')+'">'+labels[rel]+'</span>';
+   return (isB?'<article class="ev jr">':'<div class="ev jr'+(g==="top"?'':' cat')+'">')+
+    head+body+'<div class="beat">担当領域：'+esc(String(j.beat||'').replace('（著者紹介・記事）','').replace('（著者紹介）',''))+'</div>'+
+    '<div class="rel">'+tag+' <span class="jr-contact"><b>御社との接点：</b>'+esc(note)+'</span></div>'+
+    (isB?'</article>':'</div>');
+ }
+ var counts={top:0,rest:0,security:0};
+ data.forEach(function(j){counts[group(j)]++});
+ var out="";
+ C.groups.forEach(function(g){
+   var rows=data.filter(function(j){return group(j)===g.id});
+   out+='<div class="jr-group" data-group="'+g.id+'"><h3>'+esc(g.title)+' <small>'+rows.length+'名</small></h3><div class="'+C.grid+' jr-grid">'+rows.map(card).join("")+'</div></div>';
+ });
+ document.getElementById("jr-list").innerHTML=out;
+ var security=data.filter(function(j){return group(j)==="security"});
+ var secEl=document.getElementById("jr-security");
+ if(secEl && security.length){
+   secEl.innerHTML='<div class="jr-group" data-group="security"><h3>業界の情報セキュリティ報道 <small>'+security.length+'名</small></h3><div class="'+C.grid+' jr-grid">'+security.map(card).join("")+'</div></div>';
+ }
+ var outlets={}; data.forEach(function(j){outlets[j.outlet]=1});
+ var sums=[
+  ["取材記者",data.length,"名"],
+  ["掲載媒体",Object.keys(outlets).length,"媒体"],
+  [isB?"ビームスと競合の両方を取材":"マネックスを取材している記者",counts.top,"名"]
+ ];
+ document.getElementById("jr-sum").innerHTML=sums.map(function(x){
+   return isB?'<div><div class="l">'+esc(x[0])+'</div><div class="n">'+x[1]+'<small>'+x[2]+'</small></div></div>':
+   '<div class="kpi"><div class="lbl">'+esc(x[0])+'</div><div class="val">'+x[1]+'<small>'+x[2]+'</small></div></div>';
+ }).join("");
+ document.getElementById("jr-short").textContent=data.length<5?"※無料公開情報で確認できた署名記事は"+data.length+"件です。":"";
 })();
 </script>
 <!-- ===== POD12 JOURNALISTS SECTION: END ===== -->
