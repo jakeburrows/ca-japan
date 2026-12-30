@@ -325,6 +325,30 @@ footer p{margin:0;font-size:12.5px;line-height:1.7;color:var(--muted)}
 #tab-industry .pitch .to{font-size:12px;color:var(--muted)}
 #tab-industry .samplelbl{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;background:var(--lime);color:var(--ink);padding:2px 6px;border-radius:2px;vertical-align:middle;margin-left:6px}
 @media (max-width:640px){#tab-industry .jr-sum{grid-template-columns:1fr 1fr;gap:10px}}
+
+#tab-industry #jr-list{display:block}
+#tab-industry .jr-group{margin:0 0 28px}
+#tab-industry .jr-group h3{font-weight:800;font-size:19px;line-height:1.5;margin:24px 0 12px;padding-left:10px;border-left:4px solid var(--blue);color:var(--ink)}
+#tab-industry .jr-group h3 small{font-family:inherit;font-size:12px;font-weight:500;color:var(--muted);margin-left:6px}
+#tab-industry .jr-art{margin:2px 0;overflow-wrap:anywhere}
+#tab-industry .jr-art + .jr-art{padding-top:8px;border-top:1px solid var(--line)}
+#tab-industry .jr-al,#tab-industry .jr-ad{font-size:11.5px;color:var(--muted);line-height:1.6}
+#tab-industry .jr-al{font-weight:700}
+#tab-industry .jr-art .t,#tab-industry .jr-art .ttl{display:block;font-weight:700;font-size:14px;line-height:1.65}
+#tab-industry .jr-art a{color:inherit}
+#tab-industry .jr .nm small{display:block;margin:2px 0 0}
+#tab-industry .jr .rel{margin-top:auto;padding-top:8px}
+#tab-industry .jr-contact{display:block;margin-top:4px}
+#tab-industry .jr-contact b{color:var(--blue)}
+#tab-industry .jp{display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}
+#tab-industry .jp h3,#tab-industry .jp h4{margin:0}
+#tab-industry .jp p{margin:0}
+#tab-industry .jp-labels{display:flex;gap:6px;flex-wrap:wrap}
+#tab-industry .jp-label{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--blue);color:var(--blue);padding:1px 6px}
+#tab-industry .jp-label2{display:inline-block;font-size:11px;border:1px solid var(--line);color:var(--muted);padding:1px 6px}
+#tab-industry .jp .jp-subject{background:var(--bg);padding:8px 10px;font-size:13px;line-height:1.65}
+#tab-industry .jp .jp-links{margin-top:auto;padding-top:8px;font-size:12px;line-height:1.7}
+#tab-industry .jp a{color:inherit}
 </style>
 <section class="panel" id="tab-industry" role="tabpanel">
  <h3 class="sec">今、御社とカテゴリを書いている記者</h3>
@@ -333,95 +357,348 @@ footer p{margin:0;font-size:12.5px;line-height:1.7;color:var(--muted)}
  <div class="jr-sum" id="jr-sum"></div>
 
  <!-- POD12-JOURNALISTS-DATA: START
-      記者データはこの配列だけで管理します。行を追加するときは、下の { ... } を1つコピーして
-      name / outlet / title / url / date / beat / relation / relationNote を書き換えてください。
-      relation は "direct"（御社グループを直接掲載）または "category"（競合・カテゴリを掲載）。
-      date は JST の YYYY/MM/DD。署名のない記事（編集部名義など）は入れないでください。 -->
+記者が増える場合は、下記配列に同じ項目のデータを追加します。 -->
  <script>
- window.POD12_JOURNALISTS = [
-  {
-   name: "大津賀新也",
-   outlet: "あたらしい経済",
-   title: "マネックス証券、ナスダックと提携。米国株のリアルタイム市場データ提供へ",
-   url: "https://www.neweconomy.jp/posts/635197",
-   date: "2026/12/16",
-   beat: "暗号資産・ブロックチェーンと金融の提携ニュースを継続的に執筆。",
-   relation: "direct",
-   relationNote: "マネックス証券とナスダックの提携を報道"
-  },
-  {
-   name: "渡邉洋輔",
-   outlet: "あたらしい経済",
-   title: "コインチェック、詐欺被害者保護に向け規約改定へ。暗号資産の全売却などを規定",
-   url: "https://www.neweconomy.jp/posts/627382",
-   date: "2026/11/17",
-   beat: "暗号資産取引所のサービス・規約の動きを報道。",
-   relation: "direct",
-   relationNote: "グループ会社コインチェックの顧客保護の取り組みを報道"
-  },
-  {
-   name: "Enzo",
-   outlet: "CoinPost",
-   title: "楽天ウォレット、現物と証拠金のアプリを統合　パスキー必須に",
-   url: "https://coinpost.jp/?p=743139",
-   date: "2026/10/15",
-   beat: "暗号資産取引所のアプリ・サービス刷新を報道。",
-   relation: "category",
-   relationNote: "競合の楽天グループの暗号資産サービスを報道"
-  },
-  {
-   name: "菊谷ルイス",
-   outlet: "CoinPost",
-   title: "SBI証券ら9社、ステーブルコインでデジタル証券の同時決済──実現性を一定程度確認",
-   url: "https://coinpost.jp/?p=741303",
-   date: "2026/10/06",
-   beat: "デジタル証券・ステーブルコインなどオンチェーン金融の実証を報道。",
-   relation: "category",
-   relationNote: "競合のSBI証券が参加する実証を報道"
-  }
- ];
- </script>
+  window.POD12_JOURNALISTS = [
+    {
+      "name": "鈴木亮",
+      "outlet": "Forbes JAPAN",
+      "beat": "個人の資産形成、NISA（経済ジャーナリストのコラム）",
+      "title": "出生年から積立、引出しは12歳から可。2027年開始「こどもNISA」の値打ち",
+      "url": "https://forbesjapan.com/articles/detail/109883",
+      "date_jst": "2026-12-23 09:00",
+      "rival_or_category": "SBI証券、楽天証券、松井証券、三菱UFJ eスマート証券",
+      "covers_account": true,
+      "account_article_url": "https://forbesjapan.com/articles/detail/109883/page2",
+      "account_note": "あり（同記事2ページ目でマネックス証券に言及）",
+      "section": "main"
+    },
+    {
+      "name": "金子麟太郎",
+      "outlet": "ITmedia Mobile",
+      "beat": "通信と金融サービスの連携",
+      "title": "ドコモFGとマネックスの提携から3年　「金融×携帯」シナジーの現在地",
+      "url": "https://www.itmedia.co.jp/mobile/articles/2610/14/news072.html",
+      "date_jst": "2026-10-14 15:00",
+      "rival_or_category": "NISAを含む金融×携帯の分野（直接の競合取材は未確認）",
+      "covers_account": true,
+      "account_article_url": "https://www.itmedia.co.jp/mobile/articles/2610/14/news072.html",
+      "account_note": "あり（同記事）",
+      "section": "main"
+    },
+    {
+      "name": "吉川大貴",
+      "outlet": "ITmedia NEWS",
+      "beat": "ネット証券間の口座移管、オンライン証券業界",
+      "title": "SBI証券、他社からの乗り換え急増　国内株の月間移管額が6.5倍に　楽天証券の漏えい影響か",
+      "url": "https://www.itmedia.co.jp/news/article/2612/08/2000003832/",
+      "date_jst": "2026-12-08 16:35",
+      "rival_or_category": "SBI証券、楽天証券",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認",
+      "section": "main"
+    },
+    {
+      "name": "一井純",
+      "outlet": "東洋経済オンライン",
+      "beat": "ネット証券、証券・金融業界の経営",
+      "title": "一度は熊谷氏個人に売られた証券会社 GMOクリック証券が｢FXの巨人｣になるまで…上場準備中の暗号資産は視界不良",
+      "url": "https://toyokeizai.net/articles/-/967536",
+      "date_jst": "2026-12-16 06:00",
+      "rival_or_category": "GMOクリック証券",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認",
+      "section": "main"
+    },
+    {
+      "name": "重石岳史",
+      "outlet": "ダイヤモンド・オンライン",
+      "beat": "証券業界の経営・人事（副編集長）",
+      "title": "【27年の証券トップ人事予測】みずほに交代観測、野村・奥田CEOは長期政権か？SBI後継と、情報漏えいに揺れる楽天証券の行方は",
+      "url": "https://diamond.jp/articles/-/404910",
+      "date_jst": "2026-12-28 04:40",
+      "rival_or_category": "SBI、楽天証券など証券業界",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認（関連企業欄にマネックスグループの表示のみ）",
+      "section": "main"
+    },
+    {
+      "name": "河野拓郎",
+      "outlet": "ダイヤモンド・ザイ（diamond money）",
+      "beat": "こどもNISA、投資信託",
+      "title": "【こどもNISA専用】「信託報酬0％」の投信をSBI証券と楽天証券が投入！「オルカン」との成績の差をシミュレーション！",
+      "url": "https://money.diamond.jp/articles/-/1102",
+      "date_jst": "2026-11-25 12:00",
+      "rival_or_category": "SBI証券、楽天証券",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認",
+      "section": "main"
+    },
+    {
+      "name": "永吉泰貴",
+      "outlet": "ダイヤモンド・オンライン",
+      "beat": "資産運用会社、投資信託、新NISA",
+      "title": "野村・大和・三菱UFJ・三井住友トラスト…資産運用10社の「稼ぐ力」を徹底比較！新NISAと株高の追い風でも埋まらない、世界との“絶対格差”",
+      "url": "https://diamond.jp/articles/-/406075",
+      "date_jst": "2026-12-17 04:53",
+      "rival_or_category": "野村、大和など資産運用業界",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認",
+      "section": "main"
+    },
+    {
+      "name": "菊谷ルイス",
+      "outlet": "CoinPost",
+      "beat": "暗号資産、ステーブルコイン決済",
+      "title": "コインチェック、USDCに対応する決済サービス『Coincheck Pay』を開始",
+      "url": "https://coinpost.jp/?p=751768",
+      "date_jst": "2026-12-11 13:25",
+      "rival_or_category": "コインチェック（暗号資産サービス）",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認",
+      "section": "main"
+    },
+    {
+      "name": "栃山直樹",
+      "outlet": "NADA NEWS",
+      "beat": "証券会社の暗号資産参入、デジタル資産規制",
+      "title": "大和証券、暗号資産取引に参入へ──28年ETF解禁見据え",
+      "url": "https://www.nadanews.com/397598/",
+      "date_jst": "2026-12-22 07:55",
+      "rival_or_category": "大和証券",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認",
+      "section": "main"
+    },
+    {
+      "name": "平木昌宏",
+      "outlet": "NADA NEWS",
+      "beat": "証券・金融グループのデジタル資産事業",
+      "title": "野村、暗号資産子会社を英マレックスに売却へ",
+      "url": "https://www.nadanews.com/398621/",
+      "date_jst": "2026-12-28 18:00",
+      "rival_or_category": "野村ホールディングス（デジタル資産）",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認",
+      "section": "main"
+    },
+    {
+      "name": "大津賀新也",
+      "outlet": "あたらしい経済",
+      "beat": "暗号資産、Web3（副編集長）",
+      "title": "大和証券、2027年度半ばに暗号資産交換業登録目指す。ETF解禁見据え＝報道",
+      "url": "https://www.neweconomy.jp/posts/636188",
+      "date_jst": "2026-12-22 13:22",
+      "rival_or_category": "大和証券",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認",
+      "section": "main"
+    },
+    {
+      "name": "Miho Uranaka",
+      "outlet": "ロイター（Yahoo!ファイナンス配信）",
+      "beat": "証券・金融グループのデジタル資産事業",
+      "title": "野村ＨＤ、デジタル資産子会社を英企業に譲渡 2027年上半期めど",
+      "url": "https://finance.yahoo.co.jp/news/detail/bd1184442e2705cf9d044942a073f5351df77188",
+      "date_jst": "2026-12-28 17:25",
+      "rival_or_category": "野村ホールディングス、大和証券",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認",
+      "section": "main"
+    },
+    {
+      "name": "浅川大樹",
+      "outlet": "毎日新聞",
+      "beat": "暗号資産市場",
+      "title": "ビットコイン暴落、背景にAI脅威　トランプ氏推す仮想通貨に何が",
+      "url": "https://mainichi.jp/articles/20261223/k00/00m/020/027000c",
+      "date_jst": "2026-12-25 10:30",
+      "rival_or_category": "暗号資産市場",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認",
+      "section": "main"
+    },
+    {
+      "name": "岡田有花",
+      "outlet": "ITmedia NEWS",
+      "beat": "IT・オンラインサービスの情報管理",
+      "title": "楽天証券も「KARTE」経由で漏えい　顧客情報最大156万8000件",
+      "url": "https://www.itmedia.co.jp/news/article/2612/11/2000003941/",
+      "date_jst": "2026-12-11 09:34",
+      "rival_or_category": "楽天証券",
+      "covers_account": true,
+      "account_article_url": "https://www.itmedia.co.jp/news/article/2611/16/2000003222/",
+      "account_note": "あり：情報漏えいの記事（2026-11-16 JST）",
+      "section": "業界の情報セキュリティ報道"
+    },
+    {
+      "name": "千葉真",
+      "outlet": "産経新聞",
+      "beat": "証券会社の情報漏えい（社会面）",
+      "title": "楽天証券、顧客最大1125万口座分のログインIDなどが漏洩の可能性　不正アクセスで",
+      "url": "https://www.sankei.com/article/20261118-DBKS3YQXPVAWDN5XGD5UEKD3W4/",
+      "date_jst": "2026-11-18 10:28",
+      "rival_or_category": "楽天証券",
+      "covers_account": false,
+      "account_article_url": null,
+      "account_note": "未確認",
+      "section": "業界の情報セキュリティ報道"
+    }
+  ];
+  </script>
  <!-- POD12-JOURNALISTS-DATA: END -->
 
- <div class="evgrid jr-grid" id="jr-list"></div>
+ <div id="jr-list"></div>
  <p class="jr-note" id="jr-short"></p>
  <p class="jr-src"><span aria-hidden="true">ⓘ</span> 無料公開情報から抽出（直近90日・署名記事のみ）。Meltwater Media Relationsでは連絡先・担当領域・過去記事まで一覧化できます。</p>
 
  <h3 class="sec">ピッチ案・サンプル<span class="samplelbl">サンプル</span></h3>
- <p class="fine" style="margin:-6px 0 14px;font-size:12.5px">コーポレートブランド室向けに作成したサンプルです。実際のご提案前に、各記者の直近記事と担当領域をご確認ください。</p>
+ <p class="fine" style="margin:-6px 0 14px;font-size:12.5px">コーポレートブランド室向けの下書きサンプルです。送信しないでください。</p>
  <div class="grid3">
-  <div class="pitch"><h4>1. 米国株の情報力を「投資家に寄り添うブランド」として伝える</h4>
-   <p>ナスダックとの提携による米国株リアルタイムデータの提供を、個人投資家の意思決定を支える取り組みとして紹介します。</p>
-   <p class="to">届け先の例：米国株・ネット証券のサービスを書く記者</p></div>
-  <div class="pitch"><h4>2. コインチェックの顧客保護を、グループの信頼の取り組みとして紹介</h4>
-   <p>詐欺被害者の保護に向けた規約改定など、利用者が安心して使える環境づくりをグループ全体の姿勢として伝えます。</p>
-   <p class="to">届け先の例：暗号資産取引所のサービス・制度を書く記者</p></div>
-  <div class="pitch"><h4>3. オンチェーン金融への取り組みを、金融の未来像として語る</h4>
-   <p>デジタル証券やステーブルコインの実証が進むなかで、グループの研究・事業化支援の取り組みを解説記事向けに提案します。</p>
-   <p class="to">届け先の例：デジタル証券・ステーブルコインなどオンチェーン金融を書く記者</p></div>
+<div class="pitch jp">
+<div class="jp-labels"><span class="jp-label">【下書き・送信不可／デモ用サンプル】</span><span class="jp-label2">ピッチ案・サンプル</span></div>
+<h4>1. こどもNISA開始と店頭サポート</h4>
+<p class="jp-to"><b>対象記者：</b>河野拓郎（ダイヤモンド・ザイ（diamond money））</p>
+<p class="jp-subject"><b>件名：</b>【河野様】マネックス証券のこどもNISAへの取り組みについての取材のご案内｜マネックスグループ</p>
+<p>2027年1月に始まるこどもNISAに向けて、2026年10月1日から口座開設の事前申込受付を始めた取り組みを紹介します。ドコモショップ191店舗での対面サポートを含め、口座開設までの手続きや相談窓口の取材を提案します。</p>
+<p class="jp-links"><a href="https://money.diamond.jp/articles/-/1102" target="_blank" rel="noopener">参照記事（ダイヤモンド・ザイ（diamond money））</a> ／ <a href="https://info.monex.co.jp/news/2026/20261001_04.html" target="_blank" rel="noopener">企業情報の出典</a></p>
+</div>
+<div class="pitch jp">
+<div class="jp-labels"><span class="jp-label">【下書き・送信不可／デモ用サンプル】</span><span class="jp-label2">ピッチ案・サンプル</span></div>
+<h4>2. Nasdaqとの提携と個人投資家の米国株投資</h4>
+<p class="jp-to"><b>対象記者：</b>一井純（東洋経済オンライン）</p>
+<p class="jp-subject"><b>件名：</b>【一井様】マネックス証券とNasdaqの提携による米国株サービスについての取材のご案内｜マネックスグループ</p>
+<p>Nasdaq Information, LLCとの提携について紹介します。米国株の23時間取引に続き、2027年3月末までにリアルタイムデータ「Nasdaq Basic Plus」を提供する予定です。個人投資家に届ける情報について担当者の説明を提案します。</p>
+<p class="jp-links"><a href="https://toyokeizai.net/articles/-/967536" target="_blank" rel="noopener">参照記事（東洋経済オンライン）</a> ／ <a href="https://info.monex.co.jp/press/pdf/press2026_12_16_Nasdaq_Monex_pr.pdf" target="_blank" rel="noopener">企業情報の出典</a></p>
+</div>
+<div class="pitch jp">
+<div class="jp-labels"><span class="jp-label">【下書き・送信不可／デモ用サンプル】</span><span class="jp-label2">ピッチ案・サンプル</span></div>
+<h4>3. IRBANKとのAPI連携による資産管理</h4>
+<p class="jp-to"><b>対象記者：</b>金子麟太郎（ITmedia Mobile）</p>
+<p class="jp-subject"><b>件名：</b>【金子様】マネックス証券とIRBANKの口座情報連携についての取材のご案内｜マネックスグループ</p>
+<p>11月9日に始まった「IRBANK」とのAPIによる口座情報連携を紹介します。保有銘柄や残高に加え、業績や配当情報もあわせて確認できるサービスを、資産管理の変化を示す一例として提案します。</p>
+<p class="jp-links"><a href="https://www.itmedia.co.jp/mobile/articles/2610/14/news072.html" target="_blank" rel="noopener">参照記事（ITmedia Mobile）</a> ／ <a href="https://info.monex.co.jp/press/pdf/press2026_11_9_IRBANK_pr.pdf" target="_blank" rel="noopener">企業情報の出典</a></p>
+</div>
  </div>
+ <div id="jr-security"></div>
 </section>
 <script>
 (function(){
- var data=(window.POD12_JOURNALISTS||[]).slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+ var C={"key": "monex", "grid": "evgrid", "groups": [{"id": "top", "title": "マネックスグループを取材している記者"}, {"id": "rest", "title": "カテゴリ・競合を取材している記者"}], "topNames": [], "category": ["浅川大樹", "金子麟太郎"], "knownTitles": {"https://www.wwdjapan.com/articles/2576120": "ビームスが新ブランド「マアイ」で30代女性開拓　27年春夏はサファリやワーク", "https://senken.co.jp/posts/beams-261023": "ビームスの新ウィメンズ「マアイ」、ディレクションを担う二人に聞く　上質さとカジュアルの両立で30代にリーチ"}};
+ var data=(window.POD12_JOURNALISTS||[]).slice();
  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
- var list=document.getElementById("jr-list");
- list.innerHTML=data.map(function(j){
-  var direct=j.relation==="direct";
-  return '<div class="ev jr'+(direct?'':' cat')+'">'+
-   '<div class="who"><div class="nm">'+esc(j.name)+'<small>'+esc(j.outlet)+'</small></div><div class="dt">'+esc(j.date)+'</div></div>'+
-   '<a class="ttl" href="'+esc(j.url)+'" target="_blank" rel="noopener">'+esc(j.title)+'</a>'+
-   '<div class="beat">担当領域：'+esc(j.beat)+'</div>'+
-   '<div class="rel"><span class="chip'+(direct?'':' ir')+'">'+(direct?'御社グループを直接掲載':'競合・カテゴリを掲載')+'</span>御社との接点：'+esc(j.relationNote)+'</div>'+
-  '</div>';
+ function link(u,t,c){return '<a class="'+(c||'')+'" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>'}
+ var isB=C.key==="beams";
+ function group(j){
+   if(j.section==="業界の情報セキュリティ報道")return "security";
+   if(isB)return C.topNames.indexOf(j.name)>=0?"top":"rest";
+   return (j.covers_account||j.name==="菊谷ルイス")?"top":"rest";
+ }
+ function relation(j){
+   if(group(j)==="top")return "direct";
+   if(!isB && j.name==="菊谷ルイス")return "group";
+   if(j.name==="向千鶴")return "category";
+   return C.category.indexOf(j.name)>=0?"category":"rival";
+ }
+ function date(d){return esc(String(d||""))}
+ function accountTitle(j){
+   if(C.knownTitles[j.account_article_url])return C.knownTitles[j.account_article_url];
+   if(j.account_article_url===j.url)return j.title;
+   var m=String(j.account_note||"").match(/^あり：(.+?)（/);
+   if(!isB && String(j.account_note).indexOf('2ページ目')>=0)return 'マネックス証券への言及（2ページ目）'; if(m)return m[1]; return j.title;
+ }
+ function accountDate(j){
+   var m=String(j.account_note||"").match(/(\d{4}-\d{2}-\d{2})/);
+   return m?m[1]:j.date_jst;
+ }
+ function article(l,u,t,d){
+   return '<div class="jr-art">'+(l?'<div class="jr-al">'+esc(l)+'</div>':'')+
+    '<div class="'+(isB?'t':'ttl')+'">'+link(u,t)+'</div>'+
+    (d?'<div class="jr-ad">'+date(d)+'</div>':'')+'</div>';
+ }
+ function card(j){
+   var g=group(j), rel=relation(j);
+   var rc=String(j.rival_or_category||'').replace('（直接の競合取材は未確認）','').replace('（共同執筆）','');
+   var cleanScope=String(j.rival_or_category||'').replace('（直接の競合取材は未確認）','').replace('（共同執筆）','');
+   var head='<div class="who"><div class="nm">'+esc(j.name)+'<small>'+esc(j.outlet)+'</small></div></div>';
+   if(g==="security"){
+     var sec=article("",j.url,j.title,j.date_jst);
+     if(j.account_article_url && j.account_article_url!==j.url)sec+=article("",j.account_article_url,accountTitle(j),accountDate(j));
+     return (isB?'<article class="ev jr">':'<div class="ev jr cat">')+head+sec+(isB?'</article>':'</div>');
+   }
+   var body="";
+   var kind=C.category.indexOf(j.name)>=0?"カテゴリの記事":"競合・カテゴリの記事";
+   if(rel==="rival")kind="競合の記事";
+   if(g==="top" && j.name==="菊谷ルイス"){ body=article("グループ会社コインチェックの記事",j.url,j.title,j.date_jst); }else if(g==="top"){
+     body=article(isB?"ビームスの記事":"マネックスの記事",j.account_article_url,accountTitle(j),accountDate(j));
+     if(j.account_article_url===j.url){
+       body+= '<div class="jr-art"><div class="jr-al">'+(isB?"競合の記事":"カテゴリの記事")+'（同じ記事に掲載）</div><div class="'+(isB?'t':'ttl')+'">'+link(j.url,isB?("同じ記事："+rc):("同じ記事："+rc))+'</div></div>';
+     }else{
+       body+=article(isB?(C.category.indexOf(j.name)>=0?"カテゴリの記事":"競合・カテゴリの記事"):(C.category.indexOf(j.name)>=0?"カテゴリの記事":"競合・カテゴリの記事"),j.url,j.title,j.date_jst);
+     }
+   }else{
+     body=article("",j.url,j.title,j.date_jst);
+   }
+   var rc=String(rc||'').replace('（直接の競合取材は未確認）','').replace('（共同執筆）','');
+   var labels=isB?
+    {direct:"ビームスと競合・カテゴリの両方を取材",rival:"競合を取材",category:"カテゴリを取材"}:
+    {direct:(j.name==="菊谷ルイス"?"グループ会社コインチェックを取材":"マネックスを取材"),group:"グループ会社コインチェックを取材",rival:"競合を取材",category:"カテゴリを取材"};
+   var note;
+   if(g==="top" && j.name==="菊谷ルイス"){ note="グループ会社コインチェックの決済サービスを取材。"; }else if(g==="top"){
+     if(isB){
+       note="ビームスを直接取材。"+(C.category.indexOf(j.name)>=0?"カテゴリ":"競合・カテゴリ")+"も取材："+rc;
+       if(j.name==="鴨井里枝")note="共同執筆記事でレイ ビームスを紹介。競合・カテゴリも取材："+rc;
+     }else{
+       note=(j.account_article_url!==j.url?"同じ記事の2ページ目でマネックス証券に言及。":"マネックスを直接取材。")+"取材対象："+rc;
+     }
+   }else if(j.name==="向千鶴"){
+     note="カテゴリを取材："+rc+"。同じ記事でビームスにリセールの事例として言及。";
+   }else if(rel==="group"){
+     note="マネックスグループのコインチェックを取材："+rc;
+   }else{
+     note=(rel==="rival"?"競合を取材：":"カテゴリを取材：")+rc;
+   }
+   var tag=isB?'<span class="tag'+(g==="top"?' m':'')+'">'+labels[rel]+'</span>':'<span class="chip'+(g==="top"?'':' ir')+'">'+labels[rel]+'</span>';
+   return (isB?'<article class="ev jr">':'<div class="ev jr'+(g==="top"?'':' cat')+'">')+
+    head+body+'<div class="beat">担当領域：'+esc(String(j.beat||'').replace('（著者紹介・記事）','').replace('（著者紹介）',''))+'</div>'+
+    '<div class="rel">'+tag+' <span class="jr-contact"><b>御社との接点：</b>'+esc(note)+'</span></div>'+
+    (isB?'</article>':'</div>');
+ }
+ var counts={top:0,rest:0,security:0};
+ data.forEach(function(j){counts[group(j)]++});
+ var out="";
+ C.groups.forEach(function(g){
+   var rows=data.filter(function(j){return group(j)===g.id});
+   out+='<div class="jr-group" data-group="'+g.id+'"><h3>'+esc(g.title)+' <small>'+rows.length+'名</small></h3><div class="'+C.grid+' jr-grid">'+rows.map(card).join("")+'</div></div>';
+ });
+ document.getElementById("jr-list").innerHTML=out;
+ var security=data.filter(function(j){return group(j)==="security"});
+ var secEl=document.getElementById("jr-security");
+ if(secEl && security.length){
+   secEl.innerHTML='<div class="jr-group" data-group="security"><h3>業界の情報セキュリティ報道 <small>'+security.length+'名</small></h3><div class="'+C.grid+' jr-grid">'+security.map(card).join("")+'</div></div>';
+ }
+ var outlets={}; data.forEach(function(j){outlets[j.outlet]=1});
+ var sums=[
+  ["取材記者",data.length,"名"],
+  ["掲載媒体",Object.keys(outlets).length,"媒体"],
+  [isB?"ビームスと競合の両方を取材":"マネックスグループを取材している記者",counts.top,"名"]
+ ];
+ document.getElementById("jr-sum").innerHTML=sums.map(function(x){
+   return isB?'<div><div class="l">'+esc(x[0])+'</div><div class="n">'+x[1]+'<small>'+x[2]+'</small></div></div>':
+   '<div class="kpi"><div class="lbl">'+esc(x[0])+'</div><div class="val">'+x[1]+'<small>'+x[2]+'</small></div></div>';
  }).join("");
- var outlets={},direct=0;
- data.forEach(function(j){outlets[j.outlet]=1;if(j.relation==="direct")direct++});
- document.getElementById("jr-sum").innerHTML=
-  '<div class="kpi"><div class="lbl">署名記事の記者</div><div class="val">'+data.length+'<small>名</small></div></div>'+
-  '<div class="kpi"><div class="lbl">掲載媒体</div><div class="val">'+Object.keys(outlets).length+'<small>媒体</small></div></div>'+
-  '<div class="kpi accent"><div class="lbl">御社グループを直接掲載</div><div class="val">'+direct+'<small>名</small></div></div>';
- if(data.length<5){document.getElementById("jr-short").textContent="※無料公開情報で確認できた署名記事は"+data.length+"件です。署名のない記事（編集部名義・通信社配信など）は除外しています。"}
+ document.getElementById("jr-short").textContent=data.length<5?"※無料公開情報で確認できた署名記事は"+data.length+"件です。":"";
 })();
 </script>
 <!-- ===== POD12 JOURNALISTS SECTION: END ===== -->
