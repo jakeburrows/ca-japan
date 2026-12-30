@@ -264,7 +264,7 @@ footer ul{margin:4px 0 14px;padding-left:18px}
 
   <div class="two">
     <div class="card"><h3>週ごとの記事数：自社発信と報道<button class="info" data-tip="ニュース記事を週単位で、自社発信と報道に分けて数えました。報道の最大は10/26週の183件、自社発信の最大は10/26週の75件です。12/28週は0件です。">ⓘ</button></h3><svg class="chart" id="wkMedia" viewBox="0 0 640 280" role="img" aria-label="週ごとの自社発信と報道"></svg>
-      <div class="legend"><span><i style="background:#027e9b"></i>報道（アーンド）</span><span><i style="background:#9adfe8"></i>自社発信（プレスリリース）</span></div></div>
+      <div class="legend"><span><i style="background:#027e9b"></i>報道（アーンド）</span><span><i style="background:#9adfe8"></i>自社発信（プレスリリース）</span></div><p class="note" id="wkMediaNote" style="margin:8px 0 0">※12/28週は集計途中のため、件数は確定値ではありません。</p></div>
     <div class="card"><h3>掲載の目立ち度<button class="info" data-tip="見出し掲載＝見出しに「TISインテック」「TIS」「TISI」「インテック」「アグレックス」「PAYCIERGE」のいずれかを含む記事。リード掲載＝見出しには含まないが、書き出し（リード）に含む記事。本文での言及＝どちらにも含まない記事。">ⓘ</button></h3>
       <div class="note mb">自社発信（527件）</div>
       <div class="split mb"><div style="width:53.1%;background:#027e9b">見出し 53.1%</div><div style="width:12.5%;background:#12b3c7">12.5%</div><div style="width:34.3%;background:#9aa5a8">本文 34.3%</div></div>
@@ -697,6 +697,15 @@ function line(svgId, series, opt){
   });
   if(opt&&opt.peak){const i=opt.peak;const v=series[0].type==='stack'?series[0].v[i]+series[1].v[i]:series[0].v[i];h+='<text x="'+x(i)+'" y="'+(y(v)-8)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#027e9b">最大 '+v.toLocaleString()+'</text>';}
   svg.innerHTML=h;
+  if(svgId==='wkMedia'){
+    const i=weeks.indexOf('12/28'), msg=document.getElementById('wkMediaNote').textContent;
+    const ns='http://www.w3.org/2000/svg';
+    svg.querySelectorAll('rect > title').forEach(t=>{if(t.textContent.startsWith(weeks[i]+'週 '))t.textContent+='：'+msg;});
+    const area=document.createElementNS(ns,'rect'), title=document.createElementNS(ns,'title');
+    [['x',x(i)-(W-L-R)/n/2],['y',T],['width',(W-L-R)/n],['height',H-T],['fill','transparent'],['class','partial-week']].forEach(([k,v])=>area.setAttribute(k,v));
+    title.textContent=weeks[i]+'週 '+series.map(s=>s.name+' '+s.v[i].toLocaleString()+'件').join(' ／ ')+String.fromCharCode(10)+msg;
+    area.appendChild(title);svg.appendChild(area);
+  }
 }
 function drawAll(){
   line('wkAll',[{v:all,c:'#12b3c7',type:'bar',name:'言及'}],{peak:4});
